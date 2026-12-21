@@ -1,0 +1,294 @@
+{
+  "base": "http://127.0.0.1:40479/index.html",
+  "shots": {
+    "390-tab1-paraphrase.png": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 3204,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2025/de1/view_a_stronger/primary/primary/paraphrase/body1",
+      "notice": "",
+      "selects": [
+        "2025",
+        "de1",
+        "view_a_stronger",
+        "primary",
+        "primary"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 0,
+      "tiles": 6,
+      "firstEn": "People have different views about whether teaching international news as a subject in secondary schools is worthwhile or",
+      "barHeight": 143
+    },
+    "390-tab2-vocab.png": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 10076,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2025/de1/view_a_stronger/primary/primary/vocab/body1",
+      "notice": "",
+      "selects": [
+        "2025",
+        "de1",
+        "view_a_stronger",
+        "primary",
+        "primary"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 1,
+      "tiles": 18,
+      "firstEn": "international news /ˌɪntəˈnæʃnəl njuːz/",
+      "barHeight": 143
+    },
+    "390-tab3-structure.png": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 3308,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
+      "notice": "",
+      "selects": [
+        "2025",
+        "de1",
+        "view_a_stronger",
+        "primary",
+        "primary"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 2,
+      "tiles": 5,
+      "firstEn": "Supporters of the opposing view argue that teaching international news as a school subject is a waste of academic time.",
+      "barHeight": 143
+    },
+    "390-tab4-linking.png": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 7701,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2025/de1/view_a_stronger/primary/primary/linking/body1",
+      "notice": "",
+      "selects": [
+        "2025",
+        "de1",
+        "view_a_stronger",
+        "primary",
+        "primary"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 3,
+      "tiles": 15,
+      "firstEn": "People have different views about whether teaching international news as a subject in secondary schools is worthwhile or",
+      "barHeight": 143
+    },
+    "390-stance-route-switch.png": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 10886,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2025/de1/view_b_stronger/alternative/alternative/vocab/body1",
+      "notice": "",
+      "selects": [
+        "2025",
+        "de1",
+        "view_b_stronger",
+        "alternative",
+        "alternative"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 1,
+      "tiles": 20,
+      "firstEn": "international news /ˌɪntəˈnæʃnəl njuːz/",
+      "barHeight": 143,
+      "contentChanged": true
+    },
+    "1440-tab1-paraphrase.png": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 1818,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2025/de1/view_a_stronger/primary/primary/paraphrase/body1",
+      "notice": "",
+      "selects": [
+        "2025",
+        "de1",
+        "view_a_stronger",
+        "primary",
+        "primary"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 0,
+      "tiles": 6,
+      "firstEn": "People have different views about whether teaching international news as a subject in secondary schools is worthwhile or",
+      "barHeight": 72
+    },
+    "1440-tab2-vocab.png": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 5456,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2025/de1/view_a_stronger/primary/primary/vocab/body1",
+      "notice": "",
+      "selects": [
+        "2025",
+        "de1",
+        "view_a_stronger",
+        "primary",
+        "primary"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 1,
+      "tiles": 18,
+      "firstEn": "international news /ˌɪntəˈnæʃnəl njuːz/",
+      "barHeight": 72
+    },
+    "1440-tab3-structure.png": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 2069,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
+      "notice": "",
+      "selects": [
+        "2025",
+        "de1",
+        "view_a_stronger",
+        "primary",
+        "primary"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 2,
+      "tiles": 5,
+      "firstEn": "Supporters of the opposing view argue that teaching international news as a school subject is a waste of academic time.",
+      "barHeight": 72
+    },
+    "1440-tab4-linking.png": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 5068,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2025/de1/view_a_stronger/primary/primary/linking/body1",
+      "notice": "",
+      "selects": [
+        "2025",
+        "de1",
+        "view_a_stronger",
+        "primary",
+        "primary"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 3,
+      "tiles": 15,
+      "firstEn": "People have different views about whether teaching international news as a subject in secondary schools is worthwhile or",
+      "barHeight": 72
+    },
+    "1440-stance-route-switch.png": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 5597,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2025/de1/view_b_stronger/alternative/alternative/vocab/body1",
+      "notice": "",
+      "selects": [
+        "2025",
+        "de1",
+        "view_b_stronger",
+        "alternative",
+        "alternative"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 1,
+      "tiles": 20,
+      "firstEn": "international news /ˌɪntəˈnæʃnəl njuːz/",
+      "barHeight": 72,
+      "contentChanged": true
+    },
+    "390-stress-de57-vocab.png": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 11256,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2025/de57/agree/primary/g7_n10_intl_monitoring/vocab/body1",
+      "notice": "",
+      "selects": [
+        "2025",
+        "de57",
+        "agree",
+        "primary",
+        "g7_n10_intl_monitoring"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 1,
+      "tiles": 19,
+      "firstEn": "environmental protection /ɪnˌvaɪrənˈmentəl prəˈtekʃən/",
+      "barHeight": 143
+    }
+  },
+  "consoleErrors": []
+}

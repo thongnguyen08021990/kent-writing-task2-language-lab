@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KENT · Task 2 Language Lab</title>
+<link rel="icon" href="data:,">
 <style>
 body{margin:auto;padding:16px;max-width:980px;color:#142e47;font:16px/1.5 Arial,sans-serif}
 nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
@@ -12,6 +13,13 @@ select:focus-visible{outline:3px solid #e14530;outline-offset:2px}
 #lab{border-radius:14px;overflow:hidden}
 #notice{margin:0 0 12px;color:#8f2113;font-weight:bold}
 #notice:empty{display:none}
+/* Mobile: 5 select xếp dọc chiếm ~430px trước nội dung; ghép cặp
+   Năm/Body 1/Body 2 thành 2 cột, Đề + Lập trường (nhãn dài) full hàng. */
+@media(max-width:640px){
+  nav{display:grid;grid-template-columns:1fr 1fr}
+  nav label:nth-child(2),nav label:nth-child(3){grid-column:1/-1}
+  nav select{width:100%}
+}
 </style>
 <h2>Language Lab</h2>
 <nav aria-label="Chọn năm, đề, lập trường và nhánh thân bài"></nav>
