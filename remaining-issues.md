@@ -5,18 +5,32 @@ resolution 1,352 Fixed / 266 Pending / 0 Rejected (P0 20 Fixed / 0 Pending). Not
 Items below are the honest Pending set; do not present the bank as fully
 verified until they are cleared or explicitly accepted by the Owner.
 
-## 1. IPA dictionary verification — Pending (217 entries, 259 findings)
+## 1. IPA dictionary verification — Done (217 entries, 259 findings)
 
-`ipa-sources.csv` verification status: 20 verified, 1 verified
-phrase-entry, 32 composed from verified parts, **217 `url-recorded`** —
-Cambridge/Oxford source URLs are recorded per entry and the corrected IPA
-strings are already in `lab-topics.js`, but the dictionary pages were not
-fetched/checked per entry in this merge. Tab-2 vocabulary IPA likewise
-carries a Cambridge URL per item without per-page fetch evidence.
-Next step: fetch/check each `url-recorded` entry (unique word types, not
-540 strings), flip status in `ipa-sources.csv`, and re-run
-`fix/resolution.py` + `node check.js`. Until then the UI hides unverified
-topic-pair IPA (`topic_pair_pending` prompts).
+`fix/ipa_verify.py` fetched every recorded Cambridge Dictionary (UK)
+source page for the 217 formerly `url-recorded` entries (487 unique
+URLs) plus Oxford Learner's Dictionaries (BrE) pages for words whose
+lab form follows Oxford where Cambridge differs (e.g. surveillance
+/sɜːˈveɪləns/, attitude /ˈætɪtjuːd/); Oxford URLs are recorded in
+`ipa-sources.csv` for those 35 entries. Every IPA token of
+`lab-topics.js` phrase + near-synonym, of `topic_pair_correction`, and
+of `tab2_vocabulary[0]` duplicating the topic phrase was checked
+against the dictionary UK/BrE form (inflections composed with regular
+BrE rules; weak forms and optional-schwa/syllabic variants accepted).
+Evidence: `ipa-verification-evidence.csv` (2,612 token rows, 0
+mismatches after fixes). All 217 entries are now
+`verified-dictionary`; the 164 `topic_pair_pending` prompts became
+`topic_pair_correction` with the verified IPA, so the UI now shows it.
+
+Corrections (forms matching neither dictionary): lab-topics
+deterring /dɪˈterɪŋ/ → /dɪˈtɜːrɪŋ/, recycling /rɪˈsaɪklɪŋ/ →
+/ˌriːˈsaɪklɪŋ/, recycled → /ˌriːˈsaɪkəld/, ideal /aɪˈdɪəl/ →
+/aɪˈdiːəl/ (9 tokens, 6 entries); academic-v2 positive, charitable,
+video, foreign, parenthood, imported stress, plus 12 empty and 3
+copy-pasted `near_synonym_ipa_br` values filled/fixed. Tab-2 IPA
+beyond `tab2_vocabulary[0]` of these 217 prompts was not page-verified
+here. `resolution.csv` was not touched in this branch; its 259 IPA
+rows still read Pending until the parent branch regenerates it.
 
 ## 2. Alternative-route semantics — 62 named findings Fixed; rest systemic-only
 
