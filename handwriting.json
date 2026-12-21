@@ -3,7 +3,7 @@
     "intro1": {
       "section": "intro",
       "en": "In everyday life, writing by hand with a pen, pencil or brush is becoming less and less common.",
-      "vi": "Trong đời sống hằng ngày, việc viết tay bằng bút, bút chì hay bút lông/cọ đang ngày càng ít phổ biến.",
+      "vi": "Trong đời sống hằng ngày, việc viết tay bằng bút, bút chì hay bút lông đang ngày càng ít phổ biến.",
       "idea": "Viết tay ngày càng ít phổ biến",
       "words": [
         "writing by hand",
@@ -17,14 +17,14 @@
       "section": "intro",
       "en": "People increasingly type because digital tools are faster and easier to share, and I see this shift as mainly positive because it saves time in study, administration and teamwork.",
       "vi": "Mọi người ngày càng đánh máy vì công cụ số nhanh hơn và dễ chia sẻ hơn, và tôi cho rằng thay đổi này chủ yếu tích cực vì tiết kiệm thời gian trong học tập, hành chính và làm việc nhóm.",
-      "idea": "Nguyên nhân + positive, phạm vi rộng hơn teams",
+      "idea": "Lập trường của bài: Mọi người ngày càng đánh máy vì công cụ số nhanh hơn và dễ chia sẻ hơn, và tôi cho rằng thay đổi này chủ yếu tích cực vì tiết kiệm thời gian trong học tập, hành chính và làm việc nhóm",
       "words": [
         "mainly positive",
         "saves time"
       ],
       "mark": "S2",
       "title": "Lập trường của bài",
-      "structure": "People increasingly [hành vi] because [nguyên nhân], and I see this shift as mainly positive because [lợi ích]."
+      "structure": "[lập trường + mức độ] + because [lý do] — cụm then chốt: mainly positive."
     },
     "b1s1": {
       "section": "body1",
@@ -43,7 +43,7 @@
       "section": "body1",
       "en": "Messages, forms and documents can now be typed, edited, copied and shared instantly, whereas handwriting is slower and harder to search or store.",
       "vi": "Tin nhắn, biểu mẫu và tài liệu hiện có thể được gõ, chỉnh sửa, sao chép và chia sẻ ngay lập tức, trong khi viết tay chậm hơn và khó tìm kiếm hay lưu trữ.",
-      "idea": "Gõ/sửa/sao chép/chia sẻ tức thì",
+      "idea": "Lý do trực tiếp: Tin nhắn, biểu mẫu và tài liệu hiện có thể được gõ, chỉnh sửa, sao chép và chia sẻ ngay lập tức, trong khi viết tay chậm hơn và khó tìm kiếm hay lưu trữ",
       "words": [
         "can now be typed",
         "harder to search or store"
@@ -95,7 +95,7 @@
       "section": "body2",
       "en": "This shift is mainly positive because typing saves time and reduces routine paperwork in schools, offices and public services.",
       "vi": "Thay đổi này chủ yếu tích cực vì đánh máy tiết kiệm thời gian và giảm thủ tục giấy tờ thường ngày ở trường học, văn phòng và dịch vụ công.",
-      "idea": "Positive: tiết kiệm thời gian, giảm giấy tờ",
+      "idea": "Luận điểm chính: Thay đổi này chủ yếu tích cực vì đánh máy tiết kiệm thời gian và giảm thủ tục giấy tờ thường ngày ở trường học, văn phòng và dịch vụ công",
       "words": [
         "mainly positive",
         "reduces routine paperwork"
@@ -115,7 +115,7 @@
       ],
       "mark": "S2",
       "title": "Lý do trực tiếp",
-      "structure": "[Đối tượng] can be [liệt kê bị động], so [hệ quả tiết kiệm]."
+      "structure": "[lý do trực tiếp của luận điểm] + so [hệ quả] — cụm then chốt: corrected, searched and sent."
     },
     "b2s3": {
       "section": "body2",
@@ -128,7 +128,7 @@
       ],
       "mark": "S3",
       "title": "Minh họa",
-      "structure": "For example, [trường hợp 1], while [trường hợp 2] instead of [cách cũ]."
+      "structure": "For example, [trường hợp cụ thể minh họa luận điểm] + while [mệnh đề đối chiếu/đồng thời] + instead of [lựa chọn bị thay thế] — cụm then chốt: submit it online."
     },
     "b2s4": {
       "section": "body2",
@@ -160,21 +160,21 @@
       "section": "conclusion",
       "en": "Overall, handwriting is declining because digital tools are faster and easier to share, and this is mainly a positive development because it saves time across study, administration and teamwork.",
       "vi": "Nhìn chung, viết tay suy giảm vì công cụ số nhanh hơn và dễ chia sẻ hơn, và đây chủ yếu là thay đổi tích cực vì tiết kiệm thời gian trong học tập, hành chính và làm việc nhóm.",
-      "idea": "Kết: nguyên nhân + mainly positive",
+      "idea": "Khép lập luận: Viết tay suy giảm vì công cụ số nhanh hơn và dễ chia sẻ hơn",
       "words": [
         "mainly a positive development",
         "saves time"
       ],
       "mark": "S1",
       "title": "Khép lập luận",
-      "structure": "Overall, [xu hướng] because [nguyên nhân], and this is mainly a positive development because [lợi ích]."
+      "structure": "Overall, [tổng hợp hai thân bài + lập trường giữ nguyên mức độ] + because [lý do] — cụm then chốt: mainly a positive development."
     }
   },
   "negative": {
     "intro1": {
       "section": "intro",
       "en": "In everyday life, writing by hand with a pen, pencil or brush is becoming less and less common.",
-      "vi": "Trong đời sống hằng ngày, việc viết tay bằng bút, bút chì hay bút lông/cọ đang ngày càng ít phổ biến.",
+      "vi": "Trong đời sống hằng ngày, việc viết tay bằng bút, bút chì hay bút lông đang ngày càng ít phổ biến.",
       "idea": "Viết tay ngày càng ít phổ biến",
       "words": [
         "writing by hand",
@@ -188,7 +188,7 @@
       "section": "intro",
       "en": "Although typing is convenient, I believe the decline of handwriting is mainly a negative development because it removes valuable practice in forming letters and organising ideas.",
       "vi": "Dù đánh máy tiện lợi, tôi cho rằng sự suy giảm của viết tay chủ yếu là thay đổi tiêu cực vì nó loại bỏ việc luyện tập quý giá trong tạo hình chữ và sắp xếp ý tưởng.",
-      "idea": "Mainly negative + hai chi phí giáo dục",
+      "idea": "Lập trường của bài: Tôi cho rằng sự suy giảm của viết tay chủ yếu là thay đổi tiêu cực vì nó loại bỏ việc luyện tập quý giá trong tạo hình chữ và sắp xếp ý tưởng",
       "words": [
         "mainly a negative development",
         "forming letters"
@@ -214,7 +214,7 @@
       "section": "body1",
       "en": "Messages, forms and documents can now be typed, edited, copied and shared instantly, whereas handwriting is slower and harder to search or store.",
       "vi": "Tin nhắn, biểu mẫu và tài liệu hiện có thể được gõ, chỉnh sửa, sao chép và chia sẻ ngay lập tức, trong khi viết tay chậm hơn và khó tìm kiếm hay lưu trữ.",
-      "idea": "Gõ/sửa/sao chép/chia sẻ tức thì",
+      "idea": "Lý do trực tiếp: Tin nhắn, biểu mẫu và tài liệu hiện có thể được gõ, chỉnh sửa, sao chép và chia sẻ ngay lập tức, trong khi viết tay chậm hơn và khó tìm kiếm hay lưu trữ",
       "words": [
         "can now be typed",
         "harder to search or store"
@@ -247,7 +247,7 @@
       ],
       "mark": "S4",
       "title": "Cụ thể hóa",
-      "structure": "For instance, [nhóm] can [hành động] without [việc cũ]."
+      "structure": "For instance, [chi tiết cụ thể hóa ý chung] + without [điều kiện thiếu vắng] — cụm then chốt: enter comments."
     },
     "b1_six_a_result": {
       "section": "body1",
@@ -279,14 +279,14 @@
       "section": "body2",
       "en": "This decline is mainly negative because handwriting still supports fine motor skills and some forms of learning.",
       "vi": "Sự suy giảm này chủ yếu tiêu cực vì viết tay vẫn hỗ trợ kỹ năng vận động tinh và một số hình thức học tập.",
-      "idea": "Mainly negative: vận động tinh và học tập",
+      "idea": "Luận điểm chính: Sự suy giảm này chủ yếu tiêu cực vì viết tay vẫn hỗ trợ kỹ năng vận động tinh và một số hình thức học tập",
       "words": [
         "mainly negative",
         "fine motor skills"
       ],
       "mark": "S1",
       "title": "Luận điểm chính",
-      "structure": "This decline is mainly negative because [chi phí 1] and [chi phí 2]. (Không dùng Overall ở topic sentence.)"
+      "structure": "[luận điểm chính của đoạn] + because [lý do] — cụm then chốt: mainly negative."
     },
     "b2s2": {
       "section": "body2",
@@ -312,7 +312,7 @@
       ],
       "mark": "S3",
       "title": "Cơ chế",
-      "structure": "For [nhóm], [hành động] involves a different kind of learning because it requires [kỹ năng]."
+      "structure": "For [cụm giới từ chỉ bối cảnh/phạm vi], [cơ chế vận hành của luận điểm] + because [lý do] — cụm then chốt: forming letters by hand."
     },
     "b2_six_a_detail": {
       "section": "body2",
@@ -357,7 +357,7 @@
       "section": "conclusion",
       "en": "Digital communication has reduced the practical need to write by hand, but the decline is mainly negative when it removes useful opportunities to practise writing and process information actively.",
       "vi": "Giao tiếp số đã làm giảm nhu cầu viết tay trong thực tế, nhưng xu hướng này chủ yếu tiêu cực khi nó làm mất những cơ hội hữu ích để luyện viết và chủ động xử lý thông tin.",
-      "idea": "Kết: mainly negative khi mất cơ hội luyện tập",
+      "idea": "Khép lập luận: Giao tiếp số đã làm giảm nhu cầu viết tay trong thực tế, nhưng xu hướng này chủ yếu tiêu cực khi nó làm mất những cơ hội hữu ích để luyện viết và chủ động xử lý thông tin",
       "words": [
         "mainly negative",
         "process information actively"

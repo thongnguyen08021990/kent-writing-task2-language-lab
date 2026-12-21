@@ -229,11 +229,11 @@ for (const width of [390, 1440]) {
     const s = document.querySelectorAll('nav select')
     const set = (el, v) => { el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })) }
     set(s[2], 'view_b_stronger')   // stance
-    set(s[3], 'alternative')       // Body 1 route
-    set(s[4], 'alternative')       // Body 2 route
+    set(s[3], 'primary')       // Body 1 route
+    set(s[4], 'primary')       // Body 2 route
     document.querySelectorAll('.t2lab .tabs button')[1].click()  // vocab tab
   })()`)
-  await waitFor(`location.hash.includes('view_b_stronger/alternative/alternative')`, 'stance/route hash')
+  await waitFor(`location.hash.includes('view_b_stronger/primary/primary')`, 'stance/route hash')
   await sleep(150)
   const m = await shot(`${width}-stance-route-switch.png`)
   m.contentChanged = (await evaluate(`document.querySelector('.t2lab .en')?.textContent || ''`)) !== before

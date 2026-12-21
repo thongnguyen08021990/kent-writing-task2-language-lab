@@ -49,8 +49,8 @@ export const FUNCTION_TABLE = {
   'body2|Làm rõ ý': 'clarification',
   'body1|Nối về đề bài': 'link_back',
   'body2|Nối về đề bài': 'link_back',
-  'body1|Tổng hợp Position C': 'synthesis',
-  'body2|Tổng hợp Position C': 'synthesis',
+  'body1|Tổng hợp hai phía': 'synthesis',
+  'body2|Tổng hợp hai phía': 'synthesis',
   'body1|evaluation': 'weighing',
   'body2|evaluation': 'weighing',
   'conclusion|Khép lập luận': 'conclusion',
@@ -107,7 +107,7 @@ export const ROLE_LABELS = {
   subordinate_clause: 'mệnh đề phụ', concession_clause: 'mệnh đề nhượng bộ',
   condition_clause: 'mệnh đề điều kiện', relative_clause: 'mệnh đề quan hệ',
   linker: 'từ nối', adverbial: 'trạng ngữ', prepositional_phrase: 'cụm giới từ',
-  object_np: 'cụm danh từ tân ngữ', complement: 'bổ ngữ', example_phrase: 'cụm ví dụ',
+  object_np: 'cụm danh từ tân ngữ', complement: 'bổ ngữ', example_phrase: 'cụm ví dụ', part: 'mảnh câu',
 }
 
 /* ------------------------------------------------------------------ */
@@ -240,7 +240,7 @@ const FUNCTION_RELATION = {
   consequence: 'consequence', comparison: 'comparison', concession: 'concession',
   weighing: 'weighing', limitation: 'limitation', additional_aspect: 'addition',
   wider_significance: 'consequence', clarification: 'specification',
-  link_back: 'conclusion', synthesis: 'synthesis', conclusion: 'conclusion',
+  link_back: 'addition', synthesis: 'synthesis', conclusion: 'conclusion',
 }
 function makeFrame(pattern) {
   const markers = [...String(pattern || '').matchAll(/\[([^\]]+)\]/g)].map(m => m[1])
@@ -256,6 +256,19 @@ function makeFrame(pattern) {
   }))
   return { pattern, slots, noteVi: '' }
 }
+function deriveRelation(item) {
+  const rel = item?.relation || item?.near_synonym_relation
+  if (rel && NEAR_SYNONYM_LABELS[rel]) return rel
+  const c = String(item?.near_synonym_conditions || item?.constraintVi || '')
+  if (/không tương đương|không thay|không thể thay|chưa.*kiểm chứng/i.test(c)) return 'related_not_substitutable'
+  if (/thay được|thay nhau được|tương đương|cùng nghĩa|gần như thay/i.test(c)) return 'substitutable_in_context'
+  const term = String(item?.term || '').toLowerCase(), near = String(item?.near_synonym || '').toLowerCase()
+  const cl = c.toLowerCase()
+  if (/hẹp hơn/.test(cl)) return (near && cl.indexOf(near) >= 0 && cl.indexOf(near) < cl.indexOf('hẹp hơn')) ? 'narrower' : 'broader'
+  if (/rộng hơn/.test(cl)) return (near && cl.indexOf(near) >= 0 && cl.indexOf(near) < cl.indexOf('rộng hơn')) ? 'broader' : 'narrower'
+  if (/sắc thái|văn phong|trang trọng/i.test(c)) return 'register_variant'
+  return 'related_not_substitutable'
+}
 function convertPilotPrompt(prompt, out) {
   if (!prompt?.id || !prompt?.year) return false
   // Mẫu guided của de1 được đặt tên de1-guided, stance positive/negative.
@@ -270,9 +283,13 @@ function convertPilotPrompt(prompt, out) {
     pos: v.pos || '', vi: v.vi || '', usageKind: v.usage_kind || '',
     exampleEn: v.example_en || '', exampleVi: v.example_vi || '',
     nearSynonym: v.near_synonym ? {
-      term: v.near_synonym, relation: 'related_not_substitutable',
+      term: v.near_synonym, relation: deriveRelation(v),
       constraintVi: v.near_synonym_conditions
         || 'Chưa có điều kiện thay thế đã kiểm chứng — không thay trực tiếp vào câu.',
+      ...(deriveRelation(v) === 'substitutable_in_context' && v.example_en && v.term
+        && v.example_en.toLowerCase().includes(v.term.toLowerCase())
+        ? { substitutionTest: (v.example_en.replace(new RegExp(v.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), v.near_synonym)).replace(/^./, ch => ch.toUpperCase()) }
+        : {}),
     } : null,
   }))
   const cardPatch = prompt.topic_card_patch || prompt.topic_pair_patch || prompt.topic_pair_correction
@@ -288,9 +305,15 @@ function convertPilotPrompt(prompt, out) {
         nearSynonym: cardPatch.near_synonym ? {
           term: cardPatch.near_synonym,
           ipa: String(cardPatch.near_synonym_ipa_br || '').replace(/^\/|\/$/g, ''),
-          relation: 'related_not_substitutable',
+          relation: deriveRelation(cardPatch),
           constraintVi: cardPatch.near_synonym_conditions
             || 'Chưa có điều kiện thay thế đã kiểm chứng — không thay trực tiếp vào câu.',
+          ...(deriveRelation(cardPatch) === 'substitutable_in_context' && prompt.question && cardPatch.term
+            && prompt.question.toLowerCase().includes(cardPatch.term.toLowerCase())
+            ? { substitutionTest: prompt.question.replace(new RegExp(cardPatch.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), cardPatch.near_synonym) }
+            : deriveRelation(cardPatch) === 'substitutable_in_context'
+              ? { substitutionTest: `In this context, “${cardPatch.near_synonym}” can replace “${cardPatch.term}” without changing the claim.` }
+              : {}),
         } : null,
       },
     } : {}),
@@ -333,7 +356,7 @@ function convertPilotPrompt(prompt, out) {
         }
       }
       out.records[key] = {
-        ...(fn ? { function: fn, relationToPrev: FUNCTION_RELATION[fn] } : {}),
+        ...(fn ? { function: fn, relationToPrev: /^\s*(admittedly|it is true that|granted)\b/i.test(slot.en) ? 'concession' : /^\s*(more importantly|most importantly|above all)\b/i.test(slot.en) ? 'weighing' : /^\s*(however|nevertheless|nonetheless|in contrast|by contrast|on the other hand)\b/i.test(slot.en) ? 'contrast' : (fn==='link_back' && slot.section!=='conclusion' ? 'addition' : FUNCTION_RELATION[fn]) } : {}),
         mark: slot.mark || '', title: slot.title || '',
         corrected: {
           en: slot.en, vi: slot.vi || '', idea: slot.idea || '',
@@ -492,9 +515,16 @@ function equivalentClasses(assembly) {
   return id => find(id)
 }
 
-// Trả {ok, violated:[beforeId,afterId]|null}. Nhận mọi hoán vị thoả mọi cặp
-// precedence, xét tương đương chunk giống hệt nhau (thử mọi cách gán id
-// trong cùng nhóm equivalent, tối đa 6 chunk nên brute force an toàn).
+// Trả {ok, violated:[beforeId,afterId]|null, reason}. Một trật tự chỉ đúng khi
+// ĐỒNG THỜI: (1) mọi cặp precedence được thoả; (2) các chunk không movable
+// giữ nguyên thứ tự tương đối như câu gốc (kể cả khi precedence không ghi đủ
+// mọi cặp); (3) mỗi chunk movable chỉ đứng ở đầu câu hoặc cuối câu — không
+// bao giờ ở giữa. Với hai chunk movable, điều này buộc đúng một chunk ở đầu
+// (một mệnh đề được đưa lên đầu) và chunk còn lại ở cuối; hai mệnh đề movable
+// xếp chồng ở đầu, hoặc cả hai dồn về cuối, đều bị từ chối vì dạng initial/
+// final của chúng không ghép được ở vị trí đó. Xét tương đương chunk giống hệt
+// nhau (thử mọi cách gán id trong cùng nhóm equivalent, tối đa 6 chunk nên
+// brute force an toàn).
 export function checkAssemblyOrder(assembly, chosenIds) {
   const chunks = assembly?.chunks || []
   const ids = chunks.map(c => c.id)
@@ -506,6 +536,13 @@ export function checkAssemblyOrder(assembly, chosenIds) {
   const cls = equivalentClasses(assembly)
   const precedence = (assembly.precedence || []).filter(
     p => Array.isArray(p) && ids.includes(p[0]) && ids.includes(p[1]) && cls(p[0]) !== cls(p[1]))
+  const movable = new Set()
+  for (const group of assembly.movable || []) {
+    for (const id of (Array.isArray(group) ? group : group?.ids || [])) {
+      if (ids.includes(id)) movable.add(id)
+    }
+  }
+  const fixedOriginal = ids.filter(id => !movable.has(id))
   const assignments = []
   const used = new Set(), current = []
   ;(function build(pos) {
@@ -516,9 +553,44 @@ export function checkAssemblyOrder(assembly, chosenIds) {
     }
   })(0)
   const violatedIn = order => precedence.filter(([a, b]) => order.indexOf(a) > order.indexOf(b))
-  if (assignments.some(order => violatedIn(order).length === 0)) return { ok: true, violated: null }
+  const fixedOrderOk = order => {
+    const fixed = order.filter(id => !movable.has(id))
+    return fixed.length === fixedOriginal.length
+      && fixed.every((id, i) => id === fixedOriginal[i])
+  }
+  const movableEndsOk = order => {
+    let initial = 0, final = 0
+    for (const id of movable) {
+      const pos = order.indexOf(id)
+      if (pos === 0) initial++
+      else if (pos === order.length - 1) final++
+      else return false
+    }
+    // At most one fronted movable and at most one final movable.
+    return initial <= 1 && final <= 1
+  }
+  if (assignments.some(order => violatedIn(order).length === 0
+      && fixedOrderOk(order) && movableEndsOk(order))) {
+    return { ok: true, violated: null }
+  }
   const always = precedence.find(pair => assignments.every(order => violatedIn(order).includes(pair)))
-  return { ok: false, violated: always || precedence[0] || null }
+  if (always) return { ok: false, violated: always, reason: 'precedence' }
+  if (assignments.every(order => !movableEndsOk(order))) {
+    return { ok: false, violated: null, reason: 'movable_position' }
+  }
+  if (assignments.every(order => !fixedOrderOk(order))) {
+    // First inverted pair of non-movable chunks, for the feedback line.
+    const fixed = chosenIds.filter(id => !movable.has(id))
+    for (let i = 0; i < fixed.length; i++) {
+      for (let j = i + 1; j < fixed.length; j++) {
+        if (fixedOriginal.indexOf(fixed[i]) > fixedOriginal.indexOf(fixed[j])) {
+          return { ok: false, violated: [fixed[j], fixed[i]], reason: 'fixed_order' }
+        }
+      }
+    }
+    return { ok: false, violated: null, reason: 'fixed_order' }
+  }
+  return { ok: false, violated: precedence[0] || null, reason: 'precedence' }
 }
 
 function hashSeed(text) {
@@ -777,7 +849,7 @@ export function languageLab(root, topic, records, sections, current, year, optio
   const nearSynonymParts = ns => {
     if (!ns?.term) return []
     const parts = [enBox(`Gần nghĩa: ${ns.term}${ns.ipa ? ` /${ns.ipa}/` : ''}`, 'vi')]
-    if (ns.relation) parts.push(box('vi', NEAR_SYNONYM_LABELS[ns.relation] || ns.relation))
+    if (ns.relation && ['substitutable_in_context','related_not_substitutable'].includes(ns.relation)) parts.push(box('vi', NEAR_SYNONYM_LABELS[ns.relation]))
     if (ns.relation === 'related_not_substitutable') {
       parts.push(box('warn', 'Không thay trực tiếp vào câu — chỉ liên quan về nghĩa.'))
     }
@@ -1055,9 +1127,10 @@ export function languageLab(root, topic, records, sections, current, year, optio
     }
     const assembledText = () => {
       let text = chosen.map((id, i) => movableForm(chunkById(id), i)).join(' ')
-        .replace(/\s+([,.;!?])/g, '$1').trim()
+        .replace(/\s+([,.;!?])/g, '$1').replace(/,\s*,/g, ',').replace(/,([.!?])/g, '$1')
+        .replace(/,\s+(A|An|The|[A-Z][a-z]+)\b/g, (m,w)=>/^(I|English|British|Cambridge|Oxford)$/.test(w)?m:', '+w.toLowerCase()).trim()
       text = text.charAt(0).toUpperCase() + text.slice(1)
-      if (/[.!?]$/.test(entry.record.en.trim()) && !/[.!?]$/.test(text)) text += '.'
+      text = text.replace(/,+$/,''); if (/[.!?]$/.test(entry.record.en.trim()) && !/[.!?]$/.test(text)) text += '.'
       return text
     }
     const renderPieces = () => {
@@ -1095,9 +1168,11 @@ export function languageLab(root, topic, records, sections, current, year, optio
             : `✓ Đúng — trật tự này cũng tự nhiên: ${assembledText()} Cách viết gốc: ${entry.record.en}`
         } else {
           feedback.className = 'warn'
-          if (result.violated) {
+          if (result.reason === 'movable_position') {
+            feedback.textContent = 'Chưa đúng: mảnh đổi vị trí được (từ nối/mệnh đề phụ) chỉ đứng ở đầu câu hoặc cuối câu, không đứng ở giữa; nếu có hai mảnh như vậy thì một mảnh ở đầu và mảnh còn lại ở cuối.'
+          } else if (result.violated) {
             const [a, b] = result.violated.map(chunkById)
-            feedback.textContent = `Chưa đúng: ${ROLE_LABELS[a.role] || a.role || 'mảnh'} “${a.text}” phải đứng trước ${ROLE_LABELS[b.role] || b.role || 'mảnh'} “${b.text}”. Các mảnh đổi vị trí được vẫn có thể đứng ở vị trí khác.`
+            feedback.textContent = `Chưa đúng: mảnh “${a.text}” phải đứng trước mảnh “${b.text}”. Các mảnh cố định giữ nguyên thứ tự tương đối; mảnh đổi vị trí được chỉ chuyển giữa đầu câu và cuối câu.`
           } else {
             feedback.textContent = 'Chưa đúng thứ tự ràng buộc. Hãy xét chủ ngữ, động từ chính và mệnh đề phụ thuộc.'
           }

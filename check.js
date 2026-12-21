@@ -220,6 +220,26 @@ function checkAssembly(assembly, en, where) {
     const groupIds = Array.isArray(group) ? group : group?.ids || Object.keys(group?.variants || group?.forms || {})
     for (const id of groupIds) if (!ids.includes(id)) fail(`${where}: movable/equivalent tham chiếu id lạ: ${id}`)
   }
+  // Movable chunks may only sit at an end of the sentence (see
+  // checkAssemblyOrder): at most two of them (one initial, one final),
+  // each originally at an end, no duplicates, and the original order
+  // itself must be accepted.
+  const movableIds = (assembly.movable || []).flatMap(g => g?.ids || [])
+  if (movableIds.length > 2) {
+    fail(`${where}: tối đa 2 chunk movable (một ở đầu, một ở cuối), hiện ${movableIds.length}`)
+  }
+  if (new Set(movableIds).size !== movableIds.length) {
+    fail(`${where}: chunk movable bị trùng id`)
+  }
+  for (const id of movableIds) {
+    const pos = ids.indexOf(id)
+    if (pos !== 0 && pos !== ids.length - 1) {
+      fail(`${where}: chunk movable không ở đầu/cuối câu gốc: ${id}`)
+    }
+  }
+  if (chunks.length && !checkAssemblyOrder(assembly, ids).ok) {
+    fail(`${where}: trật tự gốc không được checkAssemblyOrder chấp nhận`)
+  }
   // Movable only for frontable subordinate/adverbial chunks: coordinate
   // but/and/or clauses and when-clauses never move (meaning/attachment
   // changes), and a final while-contrast clause does not front.
@@ -506,7 +526,7 @@ if (overlay) {
     }
     const counts = { badInstead: 0, badGrowing: 0, badPrevent: 0,
       badHints: 0, badMovableLinker: 0, badMovableSub: 0, metaChains: 0,
-      metaLabels: 0 }
+      metaLabels: 0, badVariants: 0, badAssemblyNull: 0 }
     for (const prompt of academic.prompts || []) {
       const where = `${prompt.year}/${prompt.id}`
       if (/key default|additional_lý do|B2g7|B1partialfix|B2_synthesis/
@@ -579,6 +599,22 @@ if (overlay) {
                     && a !== original)
                 && /suffering/i.test(slot.en.slice(cloze.span.end,
                     cloze.span.end + 30))) counts.badPrevent++
+            // Wrong exact-recall variants: suggest (propose/tentative)
+            // is not indicate (evidence shows); significant (important)
+            // is not substantial/considerable (large in amount); and
+            // find/discover do not substitute before determiner-that
+            // ("find that amount" cannot become "discover that amount").
+            if ((answers.some(a => ['suggest', 'suggests'].includes(a))
+                  && answers.some(a => ['indicate', 'indicates'].includes(a)))
+                || answers.filter(a => ['significant', 'substantial',
+                    'considerable'].includes(a)).length > 1
+                || (['find', 'discover'].includes(original)
+                    && answers.some(a => ['find', 'discover'].includes(a)
+                        && a !== original)
+                    && /^\s+that\s+(amount|sum|money)\b/i
+                        .test(slot.en.slice(cloze.span.end)))) {
+              counts.badVariants++
+            }
             const hint = cloze.hintVi || ''
             const en = slot.en
             const wrongHint =
@@ -605,6 +641,97 @@ if (overlay) {
                 && /\b(whether|support|favour|justify|fears|from|aimed at)\s+\w*ing\b/i
                   .test(en))
             if (wrongHint) counts.badHints++
+            // Adjective/noun homographs in context (round-3): an
+            // attributive -ed/-ing head before a noun is an adjective
+            // (protected funding, limited budgets, demanding jobs,
+            // engaging presentation, existing venues, increasing
+            // numbers, shared facilities, stated rules, repeated
+            // exposure, living expenses, working conditions,
+            // developing regions), not a verb/participle/gerund; a
+            // passive/perfect participle (is regarded, are applied,
+            // has corrected, have finished, can be shared) is not a
+            // participle modifier; noun homographs (the claim that,
+            // study habits, support session/networks, pay packet,
+            // funding preference) are not verbs; and complete after a
+            // modal is a verb, not an adjective.
+            {
+              const beforeWords = (en.slice(0, cloze.span.start)
+                .toLowerCase().match(/[a-z']+/g) || [])
+              const afterWords = (en.slice(cloze.span.end)
+                .toLowerCase().match(/[a-z']+/g) || [])
+              const prev = beforeWords[beforeWords.length - 1] || ''
+              const prev2 = beforeWords[beforeWords.length - 2] || ''
+              const nxt = afterWords[0] || ''
+              const BE = ['is', 'are', 'was', 'were', 'am', 'be', 'been',
+                'being', 'get', 'gets', 'got']
+              const HAVE = ['has', 'have', 'had']
+              const MODAL = ['can', 'could', 'may', 'might', 'must',
+                'should', 'would', 'will', 'shall', 'cannot']
+              const NON_NOUN_NEXT = new Set([...BE, ...HAVE, ...MODAL,
+                'in', 'on', 'at', 'for', 'with', 'from', 'by', 'of', 'to',
+                'into', 'through', 'during', 'against', 'between',
+                'among', 'under', 'over', 'without', 'within', 'about',
+                'as', 'than', 'and', 'or', 'but', 'that', 'which', 'who',
+                'the', 'a', 'an', 'this', 'these', 'those', 'it', 'they',
+                'we', 'he', 'she', 'you', 'i', 'entirely', 'instantly',
+                'fairly', 'together', 'hard', 'well'])
+              const attributive = ['protected', 'limited', 'demanding',
+                'engaging', 'existing', 'increasing', 'shared', 'stated',
+                'repeated', 'living', 'working', 'developing']
+                .includes(original)
+                && nxt && !NON_NOUN_NEXT.has(nxt) && !nxt.endsWith('ly')
+                && ![...BE, ...HAVE, ...MODAL, 'to', 'by', 'while',
+                  'when', 'before', 'after', 'spent', 'favour', 'favor']
+                  .includes(prev)
+              const passivePerfect = ['applied', 'regarded', 'corrected',
+                'finished', 'shared'].includes(original)
+                && ([...BE, ...HAVE].includes(prev)
+                  || [...BE, ...HAVE].includes(prev2)
+                  || (['and', 'or'].includes(prev)
+                    && beforeWords.slice(-8).some(w => BE.includes(w))))
+              const nounHomograph =
+                (original === 'claim' && DETERMINERS.has(prev))
+                || (original === 'study' && nxt === 'habits')
+                || (original === 'pay' && nxt === 'packet')
+                || (original === 'support'
+                    && ['session', 'networks', 'afterwards'].includes(nxt))
+                || (original === 'funding'
+                    && (nxt === 'preference'
+                      || ['public', 'university', 'scarce', 'general']
+                        .includes(prev)
+                      || (!prev && ['fails', 'for'].includes(nxt))
+                      || (prev === 'and' && nxt === 'beyond')))
+                || (original === 'disadvantages'
+                    && hint.includes('làm chủ thể')
+                    && beforeWords.includes('outweigh')
+                    && beforeWords.indexOf('outweigh')
+                        > beforeWords.lastIndexOf('whether'))
+              const completeVerb = original === 'complete'
+                && (MODAL.includes(prev) || prev === 'to'
+                  || (prev === 'enough' && prev2 === 'easy'))
+              const supportVerb = original === 'support'
+                && prev === 'and' && nxt === 'affected'
+              if ((attributive
+                    && !hint.startsWith('Tính từ')
+                    && !hint.startsWith('Danh từ bổ nghĩa'))
+                  || (passivePerfect
+                    && !hint.includes('bị động')
+                    && !hint.includes('hoàn thành'))
+                  || (nounHomograph && !hint.startsWith('Danh từ'))
+                  || (completeVerb && !hint.startsWith('Động từ'))
+                  || (supportVerb && !hint.startsWith('Động từ'))) {
+                counts.badHints++
+              }
+            }
+          }
+          if (entry.assembly === null) {
+            const reason = entry.assemblyReasonVi || ''
+            const wordCount = (slot.en.match(/[A-Za-z']+/g) || []).length
+            // A 10+ word sentence is not "too short" for assembly;
+            // the reason must name the real structural obstacle.
+            if (!reason || (/quá ngắn/i.test(reason) && wordCount >= 10)) {
+              counts.badAssemblyNull++
+            }
           }
           const assemblies = Array.isArray(entry.assembly)
             ? entry.assembly : entry.assembly ? [entry.assembly] : []
@@ -635,9 +762,11 @@ if (overlay) {
     if (counts.badInstead) fail(`cloze instead of/rather than sai ngữ cảnh: ${counts.badInstead}`)
     if (counts.badGrowing) fail(`cloze growing/increasing ngoài whitelist: ${counts.badGrowing}`)
     if (counts.badPrevent) fail(`cloze prevent/avoid + suffering: ${counts.badPrevent}`)
-    if (counts.badHints) fail(`gợi ý loại từ sai thang (disadvantages/waste/separate/work/practice/needs/appeared/crucial/gerund): ${counts.badHints}`)
+    if (counts.badHints) fail(`gợi ý loại từ sai ngữ cảnh (homograph tính từ/danh từ/động từ, phân từ bị động/hoàn thành, gerund): ${counts.badHints}`)
     if (counts.badMovableLinker) fail(`linker không đứng cuối câu bị movable: ${counts.badMovableLinker}`)
     if (counts.badMovableSub) fail(`mệnh đề phụ movable qua dấu chấm phẩy/đẳng lập: ${counts.badMovableSub}`)
+    if (counts.badVariants) fail(`cloze variant sai nghĩa (suggest/indicate, significant/substantial/considerable, find/discover + that amount): ${counts.badVariants}`)
+    if (counts.badAssemblyNull) fail(`assembly null thiếu lý do hoặc lý do “quá ngắn” sai cho câu dài: ${counts.badAssemblyNull}`)
     if (counts.metaChains) fail(`chuỗi lập luận còn mã máy/meta: ${counts.metaChains}`)
     if (counts.metaLabels) fail(`nhãn lập trường còn Mặc định/mã máy/tiếng Anh: ${counts.metaLabels}`)
     console.log('re-sample guards:', counts)
@@ -738,9 +867,60 @@ assert.equal(spanIsSafe('unaffordable housing', { start: 2, end: 20, text: 'affo
   assert(checkAssemblyOrder(assembly, ['subj', 'verb', 'pp', 'link']).ok, 'linker cuối câu phải được nhận')
   const bad = checkAssemblyOrder(assembly, ['verb', 'subj', 'pp', 'link'])
   assert(!bad.ok && bad.violated.join() === 'subj,verb')
+  // Movable chunks never sit in the middle, even when every precedence
+  // pair is satisfied (the round-3 blocker).
+  for (const order of [['subj', 'link', 'verb', 'pp'],
+    ['subj', 'verb', 'link', 'pp']]) {
+    const result = checkAssemblyOrder(assembly, order)
+    assert(!result.ok && result.reason === 'movable_position',
+      `movable ở giữa phải bị từ chối: ${order.join(',')}`)
+  }
   for (const order of permutations(['link', 'subj', 'verb', 'pp'])) {
-    const expected = order.indexOf('subj') < order.indexOf('verb') && order.indexOf('verb') < order.indexOf('pp')
+    const expected = (order[0] === 'link' || order[order.length - 1] === 'link')
+      && order.indexOf('subj') < order.indexOf('verb')
+      && order.indexOf('verb') < order.indexOf('pp')
     assert.equal(checkAssemblyOrder(assembly, order).ok, expected, order.join(','))
+  }
+  // Non-movable relative order is enforced even with no precedence pairs.
+  const noPrecedence = { ...assembly, precedence: [] }
+  assert(checkAssemblyOrder(noPrecedence, ['subj', 'verb', 'pp', 'link']).ok)
+  const fixedBad = checkAssemblyOrder(noPrecedence, ['link', 'pp', 'subj', 'verb'])
+  assert(!fixedBad.ok && fixedBad.reason === 'fixed_order',
+    'chunk cố định đảo thứ tự tương đối phải bị từ chối')
+  // Two movable chunks: exactly one fronted, the other final. Stacking
+  // both at the front, both at the end, or parking one in the middle
+  // is rejected; swapping which one fronts is accepted.
+  const twoMovable = {
+    chunks: [
+      { id: 'front', role: 'concession_clause', text: 'Although costs rise,' },
+      { id: 'subj', role: 'subject_np', text: 'the scheme' },
+      { id: 'verb', role: 'verb_phrase', text: 'still helps families' },
+      { id: 'final', role: 'subordinate_clause', text: 'because rents are capped' },
+    ],
+    precedence: [['subj', 'verb']],
+    movable: [
+      { ids: ['front'], variants: { front: { initial: 'Although costs rise,', final: ', although costs rise' } } },
+      { ids: ['final'], variants: { final: { initial: 'Because rents are capped,', final: 'because rents are capped' } } },
+    ],
+    equivalent: [],
+  }
+  assert(checkAssemblyOrder(twoMovable, ['front', 'subj', 'verb', 'final']).ok,
+    'một mệnh đề ở đầu + một mệnh đề ở cuối phải được nhận')
+  assert(checkAssemblyOrder(twoMovable, ['final', 'subj', 'verb', 'front']).ok,
+    'đổi mệnh đề nào lên đầu vẫn phải được nhận')
+  for (const order of [['front', 'final', 'subj', 'verb'],
+    ['final', 'front', 'subj', 'verb'],
+    ['subj', 'verb', 'front', 'final'],
+    ['subj', 'front', 'verb', 'final'],
+    ['front', 'subj', 'final', 'verb']]) {
+    assert(!checkAssemblyOrder(twoMovable, order).ok,
+      `hai movable xếp chồng/ở giữa phải bị từ chối: ${order.join(',')}`)
+  }
+  for (const order of permutations(['front', 'subj', 'verb', 'final'])) {
+    const expected = order.indexOf('subj') < order.indexOf('verb')
+      && [0, 3].includes(order.indexOf('front'))
+      && [0, 3].includes(order.indexOf('final'))
+    assert.equal(checkAssemblyOrder(twoMovable, order).ok, expected, order.join(','))
   }
   const equivalent = {
     chunks: [

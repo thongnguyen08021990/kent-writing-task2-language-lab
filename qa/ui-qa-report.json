@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:39107/index.html",
+  "base": "http://127.0.0.1:37053/index.html",
   "shots": {
     "390-tab1-paraphrase.png": {
       "innerWidth": 390,
@@ -30,7 +30,7 @@
     "390-tab2-vocab.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 10216,
+      "scrollHeight": 10288,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/vocab/body1",
@@ -56,7 +56,7 @@
     "390-tab3-structure.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 6146,
+      "scrollHeight": 6108,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -82,7 +82,7 @@
     "390-tab4-linking.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 8003,
+      "scrollHeight": 8524,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/linking/body1",
@@ -108,7 +108,7 @@
     "390-tab3-exercise.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 6254,
+      "scrollHeight": 6216,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -134,17 +134,17 @@
     "390-stance-route-switch.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 11142,
+      "scrollHeight": 12402,
       "hOverflow": false,
       "overflowEls": [],
-      "hash": "#2025/de1/view_b_stronger/alternative/alternative/vocab/body1",
+      "hash": "#2025/de1/view_b_stronger/primary/primary/vocab/body1",
       "notice": "",
       "selects": [
         "2025",
         "de1",
         "view_b_stronger",
-        "alternative",
-        "alternative"
+        "primary",
+        "primary"
       ],
       "tabLabels": [
         "Diễn đạt lại",
@@ -153,7 +153,7 @@
         "Liên kết lập luận"
       ],
       "selectedTab": 1,
-      "tiles": 20,
+      "tiles": 21,
       "firstEn": "international news /ˌɪntəˈnæʃnəl njuːz/",
       "barHeight": 143,
       "contentChanged": true
@@ -187,7 +187,7 @@
     "1440-tab2-vocab.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 5479,
+      "scrollHeight": 5502,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/vocab/body1",
@@ -213,7 +213,7 @@
     "1440-tab3-structure.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 4062,
+      "scrollHeight": 4089,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -239,7 +239,7 @@
     "1440-tab4-linking.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 5186,
+      "scrollHeight": 5336,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/linking/body1",
@@ -265,7 +265,7 @@
     "1440-tab3-exercise.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 4121,
+      "scrollHeight": 4147,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -291,17 +291,17 @@
     "1440-stance-route-switch.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 5644,
+      "scrollHeight": 6139,
       "hOverflow": false,
       "overflowEls": [],
-      "hash": "#2025/de1/view_b_stronger/alternative/alternative/vocab/body1",
+      "hash": "#2025/de1/view_b_stronger/primary/primary/vocab/body1",
       "notice": "",
       "selects": [
         "2025",
         "de1",
         "view_b_stronger",
-        "alternative",
-        "alternative"
+        "primary",
+        "primary"
       ],
       "tabLabels": [
         "Diễn đạt lại",
@@ -310,7 +310,7 @@
         "Liên kết lập luận"
       ],
       "selectedTab": 1,
-      "tiles": 20,
+      "tiles": 21,
       "firstEn": "international news /ˌɪntəˈnæʃnəl njuːz/",
       "barHeight": 72,
       "contentChanged": true
@@ -318,17 +318,17 @@
     "390-stress-de57-vocab.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 11488,
+      "scrollHeight": 11196,
       "hOverflow": false,
       "overflowEls": [],
-      "hash": "#2025/de57/agree/primary/g7_n10_intl_monitoring/vocab/body1",
+      "hash": "#2025/de57/agree/primary//vocab/body1",
       "notice": "",
       "selects": [
         "2025",
         "de57",
         "agree",
         "primary",
-        "g7_n10_intl_monitoring"
+        ""
       ],
       "tabLabels": [
         "Diễn đạt lại",
@@ -359,7 +359,7 @@
       },
       "afterReveal": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | ",
       "chosenCount": 3,
-      "assemblyFeedback": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | Chưa đúng: cụm động từ chính “argue” phải đứng trước mệnh đề that “that teaching international news as a school subject is a waste of academic time”. Các mảnh đổi vị trí được vẫn có thể đứng ở vị trí khác.",
+      "assemblyFeedback": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | Chưa đúng: mảnh “argue” phải đứng trước mảnh “that teaching international news as a school subject is a waste of academic time”. Các mảnh cố định giữ nguyên thứ tự tương đối; mảnh đổi vị trí được chỉ chuyển giữa đầu câu và cuối câu.",
       "afterReset": 0,
       "afterCorrect": "✓ Đúng với câu mẫu. Đáp án được chấp nhận trong bài nhớ lại này: argue · contend · maintain | ",
       "ok": true
@@ -380,7 +380,7 @@
       },
       "afterReveal": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | ",
       "chosenCount": 3,
-      "assemblyFeedback": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | Chưa đúng: cụm động từ chính “argue” phải đứng trước mệnh đề that “that teaching international news as a school subject is a waste of academic time”. Các mảnh đổi vị trí được vẫn có thể đứng ở vị trí khác.",
+      "assemblyFeedback": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | Chưa đúng: mảnh “argue” phải đứng trước mảnh “that teaching international news as a school subject is a waste of academic time”. Các mảnh cố định giữ nguyên thứ tự tương đối; mảnh đổi vị trí được chỉ chuyển giữa đầu câu và cuối câu.",
       "afterReset": 0,
       "afterCorrect": "✓ Đúng với câu mẫu. Đáp án được chấp nhận trong bài nhớ lại này: argue · contend · maintain | ",
       "ok": true

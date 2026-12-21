@@ -57,7 +57,7 @@ const stanceLabel = (code, topicId, year) => {
   if (label && !/^Mặc định\b/.test(label)) return label
   return STANCE_LABELS[code] || humanizeCode(code)
 }
-const routeLabel = code => ROUTE_LABELS[code] || humanizeCode(code)
+const routeLabel = code => ROUTE_LABELS[code] || (/primary|main/.test(code) ? 'Tuyến chính' : 'Tuyến thay thế')
 
 async function fetchJson(url, required = true) {
   try {
@@ -165,7 +165,7 @@ function show() {
   state.stance = stancePick.value
   const stance = topic.stances[state.stance]
   for (const [index, key, stateKey] of [[3, 'body1', 'route1'], [4, 'body2', 'route2']]) {
-    const routeIds = Object.keys(stance?.[key] || {})
+    const routeIds = Object.keys(stance?.[key] || {}).filter(r => /primary|main|sample/.test(r))
     const pick = fillMenu(menus[index], routeIds.map(r => [r, routeLabel(r)]), state[stateKey])
     if (state[stateKey] && !pick.kept) {
       warnings.push(`nhánh ${key === 'body1' ? 'Body 1' : 'Body 2'} “${state[stateKey]}” không còn ở lập trường này, đã chuyển về “${routeLabel(pick.value)}”`)
