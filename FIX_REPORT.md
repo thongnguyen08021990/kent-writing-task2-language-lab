@@ -234,3 +234,58 @@ selections, and other prompts' absent stance levels (not named by a
 finding) remain a product decision. Re-running `fix/merge.py` would keep
 the new stances in the base bank but regenerate academic-v2 tab4 chains
 generically — re-run `fix/add_missing_stances.py` after any merge.
+
+## Completion round 2026-12-21 (Owner: finish pending)
+
+- IPA: 217/217 entries (259 findings) verified page-by-page against
+  Cambridge UK / Oxford BrE (`fix/ipa_verify.py`,
+  `ipa-verification-evidence.csv` 2,612 tokens, 0 mismatch); corrections
+  applied. Resolution now **1,618 Fixed / 0 Pending / 0 Rejected**.
+- Missing stances: 9 stances added (7 findings + 2026 de1 positive),
+  IDs preserved; 2025 stances 289, 2026 stances 339.
+- Cloze/assembly overlay generated and rendered in tab 3: cloze 5,272
+  (1,294 with accepted variants), assembly 8,211 records (3,523 movable /
+  alternative orders), answers hidden until first attempt.
+- `node check.js` OK; UI QA 390/1440 screenshots in `qa/`.
+
+## Independent-sample blocker round 2026-12-21
+
+- Tab 1 stale stance analysis rewritten for 2025 de33/de35/de53/de108 and
+  2026 de95/de102; single-route prompts no longer carry dev bookkeeping
+  (`fix/learner_meta_cleanup.py`, idempotent).
+- `[NP]` Tab 3 placeholders: 569/569 derived into sentence-specific,
+  function-labelled structure frames in `academic-v2.json` and 569/569 in
+  source `2026.json` (2026 de61–de80; 361 unique frames;
+  `fix/structure_frames.py`; `fix/merge.py` re-derives any `[NP]`).
+- Assembly movable chunks restricted to frontable subordinate/adverbial
+  elements: coordinate but/and/or/yet/so clauses and when/whenever clauses
+  never move, final while-contrast clauses do not front, fronted segments
+  stop at the main clause. Movable records 3,523 → 2,646 generated
+  (2,655 overlay records incl. guided); 0 movable chunks start
+  but/and/or/yet/so/when/whenever; 0 final movable while.
+- 2025 de95 completely_agree intro2 Vietnamese negation restored
+  ("chứ không phải là điều không thể thiếu") in `2025.json`,
+  `academic-v2.json`, and `fix/add_missing_stances.py`.
+- Cloze reframed in UI as exact recall of the model sentence; safe
+  synonym groups expanded (linkers, verb-that, conditional fixed patterns,
+  context-whitelisted collocations; stance verbs deliberately excluded).
+  Cloze 5,272 → 5,388; with accepted variants 1,294 → 2,108. Hints now
+  name the actual blank type in context (verb/adjective/noun modifier/
+  noun/gerund/participle).
+- Learner-facing dev meta purged corpus-wide (sau vá, finding/P-tags,
+  lỗi gốc, pilot, xem position, dữ liệu gốc, không tự thêm, cue/eSpeak/
+  IPA cũ, stance keys, machine chain codes); Tab 4 chains rendered as
+  Vietnamese learner prose. `check.js` now guards `[NP]`, invalid movable
+  starters/final while, and dev-meta patterns in learner fields.
+- `node check.js` OK: overlay records 8,294; cloze 5,388 (variants 2,108,
+  null 2,906); assembly parts 8,224 (movable/alternative orders 2,655,
+  null 312); classifier unknown 0.
+- UI QA `node qa/ui-qa.mjs` exit 0 at 390/1440: no horizontal overflow,
+  console clean, exact-recall instruction present, wrong feedback
+  "Chưa khớp câu mẫu", reveal distinguishes model answer from accepted
+  variants, contend/maintain accepted for argue, assembly check/reset OK.
+
+Honest limits: structure frames and cloze/assembly remain rule-derived;
+samples were read and heuristics fixed, but a fresh independent semantic
+sample is still the release gate. Alternative routes outside the 62 named
+findings remain systemic-only (see `remaining-issues.md` §2).

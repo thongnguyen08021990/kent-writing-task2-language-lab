@@ -1,11 +1,10 @@
 # Remaining issues — Language Lab academic-v2
 
 Status after missing-stance fix (Owner confirmed 2026-12-21) on
-`tmp-stance`: `node check.js` OK, resolution 1,359 Fixed / 259 Pending /
-0 Rejected (P0 20 Fixed / 0 Pending; all Pending are IPA url-recorded).
+`tmp-stance`: `node check.js` OK, resolution 1,618 Fixed / 0 Pending / 0 Rejected.
 Nothing pushed/deployed.
-Items below are the honest Pending set; do not present the bank as fully
-verified until they are cleared or explicitly accepted by the Owner.
+All 1,618 audit findings are Fixed. Items below are residual risks
+outside the finding set, recorded honestly for the release decision.
 
 ## 1. IPA dictionary verification — Done (217 entries, 259 findings)
 
@@ -31,8 +30,7 @@ deterring /dɪˈterɪŋ/ → /dɪˈtɜːrɪŋ/, recycling /rɪˈsaɪklɪŋ/ →
 video, foreign, parenthood, imported stress, plus 12 empty and 3
 copy-pasted `near_synonym_ipa_br` values filled/fixed. Tab-2 IPA
 beyond `tab2_vocabulary[0]` of these 217 prompts was not page-verified
-here. `resolution.csv` was not touched in this branch; its 259 IPA
-rows still read Pending until the parent branch regenerates it.
+here. `resolution.csv` 259 IPA rows flipped to Fixed in the completion round.
 
 ## 2. Alternative-route semantics — 62 named findings Fixed; rest systemic-only
 
@@ -77,20 +75,52 @@ Owner confirmed 2026-12-21; implemented by `fix/add_missing_stances.py`
   bank (e.g. largely-only or default-only prompts not named by a
   finding); adding those remains a product decision.
 
-## 4. Exercises: no cloze/assembly overlay data yet
+## 4. Exercises: cloze/assembly overlay generated (2026-12-21)
 
-The rewritten tab logic grades cloze answers from an accepted-answer list
-and assembly by partial-order constraints, but no fragment supplied
-cloze/assembly data (`clozeCount: 0`, `assemblyCount: 0` in check output).
-Tab 3 currently shows function, frame, and example sentence only. Authoring
-cloze/assembly items is separate editorial work; do not reintroduce
-render-time chunking.
+`fix/cloze_assembly.py` (deterministic, stdlib-only, idempotent) generates
+tab-3 exercises from each primary-route example sentence into
+`tab3_sentence_structure[].cloze/assembly` in `academic-v2.json`; the
+renderer converts them into overlay records. Current `node check.js`
+counts over 8,177 overlay records:
+
+- Cloze: 5,388 records (linker 1,131 / verb pattern 935 / collocation head
+  2,439 / dependent preposition 883); 2,108 accept a checked safe variant
+  (e.g. argue/contend/maintain, for example/for instance,
+  however/nevertheless/nonetheless). UI frames cloze as exact recall of
+  the model sentence, not free paraphrase. 2,906 records are explicit
+  `cloze: null` + Vietnamese reason (no safe structural span without
+  cutting a fixed phrase).
+- Assembly: 7,982 records / 8,224 sentence parts, 3–6 semantic/syntactic
+  chunks each; 2,646 generated records (2,655 overlay) declare a movable
+  frontable subordinate/adverbial chunk and accept alternative orders
+  under partial-order precedence. Coordinate but/and/or clauses and
+  when-clauses never move; final while-contrast clauses do not front.
+  312 records are explicit `assembly: null` + reason.
+- Answers stay hidden until the first attempt: frame/idea/note text is
+  masked for accepted cloze answers, and "Xem đáp án" / "Xem câu minh họa"
+  are disabled until a Kiểm tra attempt; feedback is aria-live.
+- `check.js` fails if cloze/assembly counts, accepted variants, or
+  alternative-order assemblies drop to zero, and validates spans, hint
+  non-leakage, null reasons, reconstruction (per sentence for two-sentence
+  records), and movable variants.
+
+Generated chunking, structure frames (incl. the 569 derived de61–de80
+frames replacing `[NP]` placeholders) and cloze hints are rule-based, not
+hand-edited per record: stratified samples were read and the heuristics
+fixed (noun homographs such as "opposing view argue", list commas inside
+fronted segments, modal verb phrases, POS-mislabelled hints), but a fresh
+independent semantic sample of exercises/frames is still part of the
+release gate in §5–6. Alternative routes still have no overlay (§2).
 
 ## 5. QA not run in this merge
 
-- No live-browser UI QA at 390/1440 px (tab/section state, hash restore,
-  long titles, Vietnamese/IPA wrapping, touch targets) — code + unit
-  tests only.
+- UI QA at 390/1440 px was run 2026-12-21 (`qa/ui-qa.mjs`, screenshots +
+  `qa/ui-qa-report.json`), including tab-3 cloze/assembly interaction:
+  answer/example hidden until first attempt, wrong/correct feedback,
+  accepted variant, exact-recall cloze wording, assembly check/reset, no
+  horizontal overflow, clean console. Hash restore/long-title stress beyond the de57 shot and real
+  user-browser/HTTP serving remain unverified (sandbox Chromium limits in
+  `qa/README.md`).
 - No independent semantic sample of merged primary routes; batch-level
   validators and `check.js` are structural/systemic, not meaning checks.
 - Classifier flags 641 records `needsReview` (e.g. topic sentences opening
@@ -102,5 +132,4 @@ render-time chunking.
 
 Merge/deploy requires separate Owner approval. Recommended order:
 IPA verification → editorial pass over the remaining systemic-only
-alternative routes → cloze/assembly
-authoring if wanted → UI QA + semantic sample → release.
+alternative routes → independent semantic sample (including generated cloze/assembly) → release.

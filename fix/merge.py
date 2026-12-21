@@ -9,7 +9,7 @@ IDs are preserved; exceptions are documented in FIX_REPORT.md
 (guided-positive body2 slot IDs, one inserted synthesis slot).
 No push/deploy. Run from repo root: python3 fix/merge.py
 """
-import copy, csv, glob, json, re, collections, pathlib
+import copy, csv, glob, json, re, collections, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 def load(p): return json.loads((ROOT / p).read_text(encoding="utf-8"))
@@ -368,9 +368,17 @@ for year, tid, sid, section, route, slot, rec in all_records():
     editorial_truncated = key in editorial and idea and idea in vi and len(idea) >= 55
     if not idea or idea == vi or truncated_prefix or editorial_truncated:
         rec["idea"] = gist(vi); stats["ideas_registed"] += 1
-    # structure function-specific
+    # structure function-specific; "[NP]" placeholder frames (batch L
+    # blanked verbs/adverbs as [NP] too) are invalid: derive a real
+    # frame from the sentence + function instead.
     structure = (rec.get("structure") or "").strip()
-    if not structure or structure in GENERIC_STRUCTURES or structure.startswith(GENERIC_PREFIXES):
+    if "[NP]" in structure:
+        sys.path.insert(0, str(ROOT / "fix"))
+        from structure_frames import derive_structure
+        rec["structure"] = derive_structure(rec["en"], rec.get("title"),
+                                            rec.get("words"))
+        stats["structures_derived_np"] += 1
+    elif not structure or structure in GENERIC_STRUCTURES or structure.startswith(GENERIC_PREFIXES):
         canon = canonical_title(section, rec.get("title"))
         frame = FRAMES.get(canon, "[Chủ thể] + [động từ chính] + [bổ ngữ/phạm vi]")
         cue = non_linker[0] if non_linker else kept[0]

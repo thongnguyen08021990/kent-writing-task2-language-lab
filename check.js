@@ -6,7 +6,7 @@
 import { topics } from './lab-topics.js'
 import {
   FUNCTION_TABLE, LINKER_LEXICON, classifyRecord, clozeAccepts, detectLinker, functionForTitle,
-  findCueOccurrences, normalizeAnswer, normalizeOverlay, shuffleChunks,
+  findCueOccurrences, maskClozeAnswers, normalizeAnswer, normalizeOverlay, shuffleChunks,
   checkAssemblyOrder, spanIsSafe,
 } from './language-lab.js'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
@@ -99,7 +99,7 @@ let ideaEqualsVi = 0, placeholderRecords = 0
 for (const entry of canonical.values()) {
   const r = entry.record
   if (String(r.idea || '').trim() === String(r.vi || '').trim()) ideaEqualsVi++
-  if (/\b(undefined|null|TODO|TBD|placeholder|lorem ipsum)\b/i.test(
+  if (/(\b(undefined|null|TODO|TBD|placeholder|lorem ipsum)\b|\[NP\])/i.test(
     [r.en, r.vi, r.idea, r.title, r.structure].join(' '))) placeholderRecords++
 }
 const cueTotals = Object.values(cueStats).reduce((a, x) => ({
@@ -220,6 +220,21 @@ function checkAssembly(assembly, en, where) {
     const groupIds = Array.isArray(group) ? group : group?.ids || Object.keys(group?.variants || group?.forms || {})
     for (const id of groupIds) if (!ids.includes(id)) fail(`${where}: movable/equivalent tham chiếu id lạ: ${id}`)
   }
+  // Movable only for frontable subordinate/adverbial chunks: coordinate
+  // but/and/or clauses and when-clauses never move (meaning/attachment
+  // changes), and a final while-contrast clause does not front.
+  for (const group of assembly.movable || []) {
+    for (const id of group?.ids || []) {
+      const chunk = chunks.find(c => c.id === id)
+      if (!chunk) continue
+      if (/^(but|and|or|yet|so|when|whenever)\b/i.test(chunk.text)) {
+        fail(`${where}: chunk movable không hợp lệ (mệnh đề đẳng lập/when): “${chunk.text}”`)
+      }
+      if (chunks[chunks.length - 1]?.id === id && /^while\b/i.test(chunk.text)) {
+        fail(`${where}: mệnh đề while cuối câu không được đưa lên đầu: “${chunk.text}”`)
+      }
+    }
+  }
   // Không chu trình + tồn tại trật tự hợp lệ tái tạo được câu gốc.
   const variantTexts = (chunk, position, total) => {
     const texts = [chunk.text]
@@ -246,9 +261,18 @@ function checkAssembly(assembly, en, where) {
 }
 
 let overlayRecords = 0, unmatchedRecords = 0, vocabRecords = 0, relationRecords = 0, clozeCount = 0, assemblyCount = 0
+let clozeVariants = 0, clozeNull = 0, assemblyNull = 0, assemblyMovable = 0, assemblyAltOrders = 0
 let functionMismatch = 0
+const DEV_META = /(sau vá|lỗi gốc|\bfinding\s+(?:P[012]|\d)|\bP[012]\s+gốc|\bF\d{2,}\b|\bpilot\b|xem position|dữ liệu gốc|không tự thêm|ghi nhận thiếu|eSpeak|IPA cũ|\[NP\]|body[12]\/|forecast_to_body1)/i
+const checkDevMeta = (text, where) => {
+  if (text && DEV_META.test(String(text))) {
+    fail(`${where}: còn meta dev trong văn bản học viên: “${String(text).slice(0, 120)}”`)
+  }
+}
 if (overlay) {
   for (const [key, topicOv] of Object.entries(overlay.topics)) {
+    checkDevMeta(topicOv.taskNoteVi, `${key}.taskNoteVi`)
+    checkDevMeta(topicOv.topicVocab?.nearSynonym?.constraintVi, `${key}.topicVocab`)
     const [year, id] = key.split('/')
     if (!banks[year]?.[id]) { fail(`overlay.topics khoá thừa: ${key}`); continue }
     if (topicOv.taskType && !ENUMS.taskType.includes(topicOv.taskType)) {
@@ -268,8 +292,22 @@ if (overlay) {
     const stanceKnown = topic?.stances?.[stanceId]
       || (year === '2026' && id === 'de1' && ['guided-positive', 'guided-negative'].includes(stanceId))
     if (!stanceKnown) { fail(`overlay.stances khoá thừa: ${key}`); continue }
+    checkDevMeta(stanceOv.label, `${key}.label`)
+    checkDevMeta(stanceOv.positionVi, `${key}.positionVi`)
+    for (const [i, line] of (stanceOv.argumentChain || []).entries()) {
+      checkDevMeta(line, `${key}.argumentChain[${i}]`)
+    }
     const para = stanceOv.paraphrase
     if (!para) continue
+    for (const [i, line] of (para.analysisVi || []).entries()) {
+      checkDevMeta(line, `${key}.analysisVi[${i}]`)
+    }
+    for (const [i, line] of (para.pitfallsVi || []).entries()) {
+      checkDevMeta(line, `${key}.pitfallsVi[${i}]`)
+    }
+    for (const [i, alt] of (para.alternatives || []).entries()) {
+      checkDevMeta(alt.noteVi, `${key}.alternatives[${i}].noteVi`)
+    }
     const intro1Key = `${year}/${id}/${stanceId}/intro/-/intro1`
     const intro1Entry = canonical.get(intro1Key)
     const intro1Ov = overlay.records[intro1Key]
@@ -352,6 +390,7 @@ if (overlay) {
     }
     if (ov.frame) {
       if (!ov.frame.pattern) fail(`${key}: frame thiếu pattern`)
+      checkDevMeta(ov.frame.pattern, `${key}.frame.pattern`)
       const markers = (String(ov.frame.pattern || '').match(/\[[^\]]+\]/g) || []).length
       if (markers && markers !== (ov.frame.slots || []).length) {
         failOrWarn(`${key}: frame có ${markers} slot trong pattern nhưng khai ${(ov.frame.slots || []).length} slots`)
@@ -361,8 +400,23 @@ if (overlay) {
         if (!slot.labelVi) fail(`${key}: slot thiếu labelVi`)
       }
     }
+    if ('cloze' in ov && ov.cloze === null) {
+      clozeNull++
+      if (!ov.clozeReasonVi) fail(`${key}: cloze null phải kèm clozeReasonVi`)
+    }
+    if ('assembly' in ov && ov.assembly === null) {
+      assemblyNull++
+      if (!ov.assemblyReasonVi) fail(`${key}: assembly null phải kèm assemblyReasonVi`)
+    }
     if (ov.cloze) {
       clozeCount++
+      if ((ov.cloze.answers || []).length > 1) clozeVariants++
+      for (const answer of ov.cloze.answers || []) {
+        if (answer.length > 2 && ov.cloze.hintVi
+            && new RegExp(`(?<![A-Za-z'’-])${answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z'’-])`, 'i').test(ov.cloze.hintVi)) {
+          fail(`${key}: hintVi lộ đáp án cloze “${answer}”`)
+        }
+      }
       const cloze = ov.cloze
       if (!ENUMS.clozeTarget.includes(cloze.target)) fail(`${key}: cloze target không hợp lệ: ${cloze.target}`)
       if (cloze.span) {
@@ -382,13 +436,22 @@ if (overlay) {
     }
     if (ov.assembly) {
       const assemblies = Array.isArray(ov.assembly) ? ov.assembly : [ov.assembly]
-      const sentenceCount = (record.en.match(/[.!?](\s|$)/g) || []).length
+      const sentenceCount = record.en.split(/(?<=[.!?])\s+(?=[A-Z“"])/).length // '9 p.m. could' không phải câu mới
       if (sentenceCount > 1 && !Array.isArray(ov.assembly)) {
         fail(`${key}: record hai câu phải tách assembly thành mảng theo từng câu hoặc ghi assembly: null`)
       }
+      const sentences = record.en.split(/(?<=[.!?])\s+(?=[A-Z“"])/)
+      if (Array.isArray(ov.assembly) && sentences.length !== assemblies.length) {
+        fail(`${key}: assembly có ${assemblies.length} phần nhưng câu gốc có ${sentences.length} câu`)
+      }
       assemblies.forEach((assembly, i) => {
         assemblyCount++
-        checkAssembly(assembly, record.en, `${key}.assembly${assemblies.length > 1 ? `[${i}]` : ''}`)
+        if ((assembly.movable || []).length) assemblyMovable++
+        const validOrders = permutations((assembly.chunks || []).map(c => c.id))
+          .filter(order => checkAssemblyOrder(assembly, order).ok).length
+        if (validOrders > 1) assemblyAltOrders++
+        checkAssembly(assembly, sentences[i] || record.en,
+          `${key}.assembly${assemblies.length > 1 ? `[${i}]` : ''}`)
       })
     }
   }
@@ -399,8 +462,17 @@ console.log('overlay:', {
   stances: overlay ? Object.keys(overlay.stances).length : 0,
   records: overlayRecords,
   coveragePct: canonical.size ? +(100 * overlayRecords / canonical.size).toFixed(2) : 0,
-  vocabRecords, relationRecords, clozeCount, assemblyCount, functionMismatch, unmatchedRecords,
+  vocabRecords, relationRecords, clozeCount, clozeVariants, clozeNull,
+  assemblyCount, assemblyMovable, assemblyAltOrders, assemblyNull,
+  functionMismatch, unmatchedRecords,
 })
+
+if (overlay && overlayRecords) {
+  if (!clozeCount) fail('clozeCount phải > 0: chưa có overlay cloze nào')
+  if (!assemblyCount) fail('assemblyCount phải > 0: chưa có overlay assembly nào')
+  if (!clozeVariants) fail('phải có cloze với đáp án thay thế được chấp nhận')
+  if (!assemblyAltOrders) fail('phải có assembly nhận trật tự thay thế (partial order)')
+}
 
 /* ---------------- Khẳng định âm: logic cũ đã bị xoá ---------------- */
 const labSource = readFileSync('language-lab.js', 'utf8')
@@ -447,6 +519,11 @@ assert.equal(spanIsSafe('unaffordable housing', { start: 2, end: 20, text: 'affo
   assert(clozeAccepts(cloze, 'argue.'))
   assert(!clozeAccepts(cloze, 'claim'))
   assert(!clozeAccepts(cloze, ''))
+  // Frame/ghi chú không được lộ đáp án trước lần thử đầu tiên.
+  assert.equal(maskClozeAnswers('Supporters argue that X; contend that Y.', cloze),
+    'Supporters ____ that X; ____ that Y.')
+  assert.equal(maskClozeAnswers('arguments about arguing', cloze),
+    'arguments about arguing', 'không che mảnh trong từ khác')
 }
 // Assembly: partial order nhận trật tự thay thế, từ chối vi phạm, equivalent, shuffle seed.
 {

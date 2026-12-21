@@ -155,7 +155,7 @@ async function shot(name) {
 }
 
 await mkdir(OUT, { recursive: true })
-const report = { base, shots: {}, consoleErrors }
+const report = { base, shots: {}, exercise: {}, consoleErrors }
 const TABS = ['paraphrase', 'vocab', 'structure', 'linking']
 
 for (const width of [390, 1440]) {
@@ -170,6 +170,59 @@ for (const width of [390, 1440]) {
     await sleep(120)
     report.shots[`${width}-tab${i + 1}-${TABS[i]}.png`] = await shot(`${width}-tab${i + 1}-${TABS[i]}.png`)
   }
+  // Tab 3 exercises: answer hidden until first attempt, then feedback.
+  await evaluate(`document.querySelectorAll('.t2lab .tabs button')[2].click()`)
+  await sleep(150)
+  const exercise = await evaluate(`(() => {
+    const card = document.querySelector('.t2lab .tile')
+    const btns = [...card.querySelectorAll('button')]
+    const byText = t => btns.filter(b => b.textContent === t)
+    const input = card.querySelector('.cloze-input')
+    const before = {
+      clozeInputs: document.querySelectorAll('.t2lab .cloze-input').length,
+      assemblyPieces: document.querySelectorAll('.t2lab .pieces button').length,
+      revealDisabled: byText('Xem đáp án')[0]?.disabled,
+      exampleDisabled: byText('Xem câu minh họa')[0]?.disabled,
+      exampleVisible: card.textContent.includes('Supporters of the opposing view argue that teaching'),
+      exactRecall: card.textContent.includes('nhớ lại chính xác từ/cụm trong câu mẫu'),
+    }
+    input.value = 'zzz-not-the-answer'
+    byText('Kiểm tra')[0].click()
+    const afterWrong = {
+      feedback: [...card.querySelectorAll('[aria-live]')].map(e => e.textContent).join(' | '),
+      revealDisabled: byText('Xem đáp án')[0]?.disabled,
+      exampleDisabled: byText('Xem câu minh họa')[0]?.disabled,
+    }
+    byText('Xem đáp án')[0].click()
+    const afterReveal = [...card.querySelectorAll('[aria-live]')].map(e => e.textContent).join(' | ')
+    // Assembly: pick every tray piece, check, then reset.
+    let guard = 0
+    while (card.querySelector('.pieces button') && guard++ < 10)
+      card.querySelector('.pieces button').click()
+    const chosenCount = card.querySelectorAll('.chosen button').length
+    byText('Kiểm tra')[1].click()
+    const assemblyFeedback = [...card.querySelectorAll('[aria-live]')].map(e => e.textContent).join(' | ')
+    byText('Làm lại')[0].click()
+    const afterReset = card.querySelectorAll('.chosen button').length
+    // Correct cloze variant (contend for argue) must be accepted.
+    input.value = 'contend'
+    byText('Kiểm tra')[0].click()
+    const afterCorrect = [...card.querySelectorAll('[aria-live]')].map(e => e.textContent).join(' | ')
+    return { before, afterWrong, afterReveal, chosenCount, assemblyFeedback, afterReset, afterCorrect }
+  })()`)
+  exercise.ok = exercise.before.clozeInputs > 0 && exercise.before.assemblyPieces > 0
+    && exercise.before.revealDisabled === true && exercise.before.exampleDisabled === true
+    && exercise.before.exampleVisible === false && exercise.before.exactRecall === true
+    && exercise.afterWrong.feedback.includes('Chưa khớp câu mẫu')
+    && exercise.afterWrong.revealDisabled === false && exercise.afterWrong.exampleDisabled === false
+    && exercise.afterReveal.includes('Đáp án trong câu mẫu: argue')
+    && exercise.afterReveal.includes('Biến thể cũng được chấp nhận trong bài nhớ lại này')
+    && exercise.chosenCount >= 3 && /Đúng|Chưa đúng/.test(exercise.assemblyFeedback)
+    && exercise.afterReset === 0 && exercise.afterCorrect.includes('✓ Đúng với câu mẫu')
+  report.exercise[width] = exercise
+  console.log(`${width} tab3 exercise`, JSON.stringify(exercise))
+  report.shots[`${width}-tab3-exercise.png`] = await shot(`${width}-tab3-exercise.png`)
+
   // Stance + route switch via the real <select> change handlers.
   const before = await evaluate(`document.querySelector('.t2lab .en')?.textContent || ''`)
   await evaluate(`(() => {
@@ -199,6 +252,8 @@ report.consoleErrors = consoleErrors
 await writeFile(join(OUT, 'ui-qa-report.json'), JSON.stringify(report, null, 2))
 console.log('consoleErrors:', JSON.stringify(consoleErrors))
 const bad = Object.entries(report.shots).filter(([, m]) => m.hOverflow || m.overflowEls.length || m.notice)
+const exerciseBad = Object.entries(report.exercise).filter(([, e]) => !e.ok).map(([w]) => w)
 console.log(bad.length ? `LAYOUT ISSUES in: ${bad.map(([n]) => n).join(', ')}` : 'no horizontal overflow / notice in any shot')
+console.log(exerciseBad.length ? `EXERCISE ISSUES at widths: ${exerciseBad.join(', ')}` : 'tab3 exercise hide-until-attempt + feedback OK at 390/1440')
 chrome.kill(); server.close()
-process.exit(bad.length || consoleErrors.length ? 1 : 0) // wrapper child keeps pipes open; force exit
+process.exit(bad.length || exerciseBad.length || consoleErrors.length ? 1 : 0) // wrapper child keeps pipes open; force exit
