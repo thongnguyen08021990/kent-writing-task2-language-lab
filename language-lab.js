@@ -343,6 +343,10 @@ function convertPilotPrompt(prompt, out) {
         },
         ...(structure?.formula
           ? { frame: makeFrame(structure.formula) } : {}),
+        ...('cloze' in (structure || {}) ? { cloze: structure.cloze } : {}),
+        ...(structure?.clozeReasonVi ? { clozeReasonVi: structure.clozeReasonVi } : {}),
+        ...('assembly' in (structure || {}) ? { assembly: structure.assembly } : {}),
+        ...(structure?.assemblyReasonVi ? { assemblyReasonVi: structure.assemblyReasonVi } : {}),
         ...(vocab.length ? { vocab } : {}),
       }
     }
@@ -397,6 +401,8 @@ function convertPilotPrompt(prompt, out) {
         },
         ...((data.tab3?.formula || data.structure)
           ? { frame: makeFrame(data.tab3?.formula || data.structure) } : {}),
+        ...('cloze' in (data.tab3 || {}) ? { cloze: data.tab3.cloze } : {}),
+        ...('assembly' in (data.tab3 || {}) ? { assembly: data.tab3.assembly } : {}),
         ...(vocab.length ? { vocab } : {}),
       }
     }
@@ -456,6 +462,18 @@ export function normalizeOverlay(raw) {
 /* ------------------------------------------------------------------ */
 export function normalizeAnswer(value) {
   return String(value ?? '').trim().replace(/\s+/g, ' ').replace(/\.+$/, '').toLowerCase()
+}
+// Che mọi đáp án được chấp nhận khỏi văn bản hiển thị trước bài tập
+// (frame/ghi chú/ý), để đáp án không lộ trước lần thử đầu tiên.
+export function maskClozeAnswers(text, cloze) {
+  let out = String(text || '')
+  const answers = [...(cloze?.answers || [cloze?.span?.text])]
+    .filter(Boolean).sort((a, b) => b.length - a.length)
+  for (const answer of answers) {
+    const escaped = String(answer).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    out = out.replace(new RegExp(`(?<![A-Za-z'’-])${escaped}(?![A-Za-z'’-])`, 'gi'), '____')
+  }
+  return out
 }
 export function clozeAccepts(cloze, value) {
   if (!normalizeAnswer(value)) return false
@@ -578,6 +596,7 @@ dialog[open]:has(.t2lab){width:min(980px,96vw)!important;max-width:96vw;max-heig
 .t2lab .checklist li.bad{color:#8f2113;font-weight:bold}
 .t2lab .cloze-input{width:14ch;display:inline-block;vertical-align:baseline}
 .t2lab .row-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.t2lab button:disabled{opacity:.45;cursor:not-allowed}
 @container(max-width:810px){.t2lab .tabs{order:3;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:2px}.t2lab .grid{grid-template-columns:1fr}.t2lab .bar{padding:9px 12px}.t2lab .sheet{padding:12px}.t2lab .tile{padding:12px}.t2lab .tabs button{padding:6px!important;font-size:13px!important}.t2lab .strip{flex-direction:column;align-items:stretch}}
 `
 
@@ -959,7 +978,7 @@ export function languageLab(root, topic, records, sections, current, year, optio
   }
 
   /* ---------------- Tab 3: Cấu trúc + ghép câu ---------------- */
-  function clozeExercise(entry) {
+  function clozeExercise(entry, onAttempt) {
     const cloze = entry.overlay?.cloze
     if (!cloze) return null
     const wrap = box('')
@@ -979,28 +998,40 @@ export function languageLab(root, topic, records, sections, current, year, optio
       doc.createTextNode(entry.record.en.slice(cloze.span.end)),
     )
     const feedback = box('vi'); feedback.setAttribute('aria-live', 'polite')
+    const revealBtn = btn('Xem đáp án', () => {
+      feedback.className = 'hint'
+      feedback.textContent = `Đáp án gốc: ${cloze.span.text}. Các đáp án cũng đúng trong câu này: ${(cloze.answers || [cloze.span.text]).join(' · ')}.${cloze.hintVi ? ` ${cloze.hintVi}` : ''}`
+    })
+    revealBtn.disabled = true
+    revealBtn.title = 'Hãy thử điền và bấm Kiểm tra trước khi xem đáp án.'
+    const check = () => {
+      if (!normalizeAnswer(input.value)) {
+        feedback.className = 'warn'
+        feedback.textContent = 'Hãy điền một đáp án trước khi kiểm tra.'
+        input.focus()
+        return
+      }
+      onAttempt()
+      revealBtn.disabled = false
+      if (clozeAccepts(cloze, input.value)) {
+        feedback.className = 'okbox'
+        feedback.textContent = `✓ Đúng. Đáp án được chấp nhận: ${(cloze.answers || [cloze.span.text]).join(' · ')}`
+      } else {
+        feedback.className = 'warn'
+        feedback.textContent = `Chưa đúng. ${cloze.hintVi || 'Hãy xét yếu tố cấu trúc mà chỗ trống yêu cầu.'} Bạn có thể thử lại, hoặc xem đáp án.`
+      }
+    }
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter') { event.preventDefault(); check() }
+    })
     const actions = box('row-actions')
-    actions.append(
-      btn('Kiểm tra', () => {
-        if (clozeAccepts(cloze, input.value)) {
-          feedback.className = 'okbox'
-          feedback.textContent = `✓ Đúng. Đáp án được chấp nhận: ${(cloze.answers || [cloze.span.text]).join(' · ')}`
-        } else {
-          feedback.className = 'warn'
-          feedback.textContent = `Chưa đúng. ${cloze.hintVi || 'Hãy xét yếu tố cấu trúc mà chỗ trống yêu cầu.'} Bạn có thể thử lại.`
-        }
-      }),
-      btn('Xem đáp án', () => {
-        feedback.className = 'hint'
-        feedback.textContent = `Đáp án gốc: ${cloze.span.text}. Các đáp án cũng đúng trong câu này: ${(cloze.answers || [cloze.span.text]).join(' · ')}.${cloze.hintVi ? ` ${cloze.hintVi}` : ''}`
-      }),
-    )
+    actions.append(btn('Kiểm tra', check), revealBtn)
     if (cloze.hintVi) wrap.append(box('vi', `Gợi ý: ${cloze.hintVi}`))
     wrap.append(line, actions, feedback)
     return wrap
   }
 
-  function assemblyExercise(entry, assembly, partIndex) {
+  function assemblyExercise(entry, assembly, partIndex, onAttempt) {
     const chunks = assembly?.chunks || []
     if (chunks.length < 3 || chunks.length > 6) return null
     if (new Set(chunks.map(c => c.id)).size !== chunks.length) return null
@@ -1052,6 +1083,7 @@ export function languageLab(root, topic, records, sections, current, year, optio
           feedback.className = 'warn'; feedback.textContent = 'Hãy chọn đủ các mảnh trước khi kiểm tra.'
           return
         }
+        onAttempt()
         const result = checkAssemblyOrder(assembly, chosen)
         if (result.ok) {
           const original = chunks.map(c => c.id).join('|') === chosen.join('|')
@@ -1086,35 +1118,58 @@ export function languageLab(root, topic, records, sections, current, year, optio
           + (modifiers.length ? ` (${modifiers.map(m => MODIFIER_LABELS[m] || m).join(', ')})` : ''),
         entry.overlay ? '' : 'missing',
         entry.overlay ? 'TRONG CÂU' : 'CHƯA CÓ PHÂN TÍCH')
-      card.append(...ideaVi(entry.record))
+      const clozeData = entry.overlay?.cloze || null
+      for (const part of ideaVi(entry.record)) {
+        if (clozeData) part.textContent = maskClozeAnswers(part.textContent, clozeData)
+        card.append(part)
+      }
       if (fn === 'unknown') card.append(box('warn', 'Chưa phân loại chức năng câu này.'))
       else if (needsReview && !entry.overlay && REVIEW_TITLES.has(String(entry.record.title || '').trim())) {
         card.append(box('coverage', 'Nhãn chức năng theo bảng tiêu đề; câu này cần biên tập viên xác nhận lại.'))
       }
       const frame = entry.overlay?.frame
       if (frame?.pattern) {
-        card.append(box('tag', 'Khung cấu trúc của chính câu này'), enBox(frame.pattern, 'hint'))
+        card.append(box('tag', 'Khung cấu trúc của chính câu này'),
+          enBox(maskClozeAnswers(frame.pattern, clozeData), 'hint'))
         for (const slot of frame.slots || []) {
           card.append(make('span', 'slot-chip',
             `${slot.labelVi || ''}: ${SLOT_TYPE_LABELS[slot.type] || slot.type || ''}`))
         }
-        if (frame.noteVi) card.append(box('vi', frame.noteVi))
+        if (frame.noteVi) card.append(box('vi', maskClozeAnswers(frame.noteVi, clozeData)))
       } else if (entry.overlay) {
         card.append(box('vi', 'Chưa có khung cấu trúc đã biên tập cho câu này.'))
       }
-      const cloze = clozeExercise(entry)
+      // Đáp án/câu minh họa chỉ mở sau lần thử đầu tiên (cloze hoặc ghép câu).
+      let attempted = false
+      const exampleBtn = btn('Xem câu minh họa', () => {
+        exampleBtn.replaceWith(enBox(entry.record.en))
+      })
+      exampleBtn.disabled = true
+      exampleBtn.title = 'Hãy thử làm bài tập và bấm Kiểm tra trước khi xem câu minh họa.'
+      const onAttempt = () => {
+        if (attempted) return
+        attempted = true
+        exampleBtn.disabled = false
+        exampleBtn.textContent = 'Xem câu minh họa'
+      }
+      const cloze = clozeExercise(entry, onAttempt)
       if (cloze) card.append(cloze)
+      else if (entry.overlay?.clozeReasonVi) {
+        card.append(box('coverage', `Không có bài điền chỗ trống cho câu này: ${entry.overlay.clozeReasonVi}`))
+      }
       const assemblies = Array.isArray(entry.overlay?.assembly)
         ? entry.overlay.assembly : entry.overlay?.assembly ? [entry.overlay.assembly] : []
       assemblies.forEach((assembly, i) => {
-        const exercise = assemblyExercise(entry, assembly, assemblies.length > 1 ? i : 0)
+        const exercise = assemblyExercise(entry, assembly, assemblies.length > 1 ? i : 0, onAttempt)
         if (exercise) card.append(exercise)
       })
+      if (!assemblies.length && entry.overlay?.assemblyReasonVi) {
+        card.append(box('coverage', `Không có bài ghép câu cho câu này: ${entry.overlay.assemblyReasonVi}`))
+      }
       if (cloze || assemblies.length) {
-        const details = make('details')
-        details.append(make('summary', '', 'Xem câu minh họa'),
-          enBox(entry.record.en), ...ideaVi(entry.record))
-        card.append(details)
+        const actions = box('row-actions')
+        actions.append(exampleBtn)
+        card.append(actions)
       } else {
         card.append(enBox(entry.record.en))
         if (!entry.overlay) {

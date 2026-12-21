@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:40479/index.html",
+  "base": "http://127.0.0.1:38297/index.html",
   "shots": {
     "390-tab1-paraphrase.png": {
       "innerWidth": 390,
@@ -56,7 +56,7 @@
     "390-tab3-structure.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 3308,
+      "scrollHeight": 5663,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -76,7 +76,7 @@
       ],
       "selectedTab": 2,
       "tiles": 5,
-      "firstEn": "Supporters of the opposing view argue that teaching international news as a school subject is a waste of academic time.",
+      "firstEn": "",
       "barHeight": 143
     },
     "390-tab4-linking.png": {
@@ -103,6 +103,32 @@
       "selectedTab": 3,
       "tiles": 15,
       "firstEn": "People have different views about whether teaching international news as a subject in secondary schools is worthwhile or",
+      "barHeight": 143
+    },
+    "390-tab3-exercise.png": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 5747,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
+      "notice": "",
+      "selects": [
+        "2025",
+        "de1",
+        "view_a_stronger",
+        "primary",
+        "primary"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 2,
+      "tiles": 5,
+      "firstEn": "",
       "barHeight": 143
     },
     "390-stance-route-switch.png": {
@@ -187,7 +213,7 @@
     "1440-tab3-structure.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 2069,
+      "scrollHeight": 3858,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -207,7 +233,7 @@
       ],
       "selectedTab": 2,
       "tiles": 5,
-      "firstEn": "Supporters of the opposing view argue that teaching international news as a school subject is a waste of academic time.",
+      "firstEn": "",
       "barHeight": 72
     },
     "1440-tab4-linking.png": {
@@ -234,6 +260,32 @@
       "selectedTab": 3,
       "tiles": 15,
       "firstEn": "People have different views about whether teaching international news as a subject in secondary schools is worthwhile or",
+      "barHeight": 72
+    },
+    "1440-tab3-exercise.png": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3917,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
+      "notice": "",
+      "selects": [
+        "2025",
+        "de1",
+        "view_a_stronger",
+        "primary",
+        "primary"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 2,
+      "tiles": 5,
+      "firstEn": "",
       "barHeight": 72
     },
     "1440-stance-route-switch.png": {
@@ -288,6 +340,48 @@
       "tiles": 19,
       "firstEn": "environmental protection /ɪnˌvaɪrənˈmentəl prəˈtekʃən/",
       "barHeight": 143
+    }
+  },
+  "exercise": {
+    "390": {
+      "before": {
+        "clozeInputs": 3,
+        "assemblyPieces": 17,
+        "revealDisabled": true,
+        "exampleDisabled": true,
+        "exampleVisible": false
+      },
+      "afterWrong": {
+        "feedback": "Chưa đúng. Động từ tường thuật/lập trường đi với mệnh đề that ngay sau chỗ trống. Bạn có thể thử lại, hoặc xem đáp án. | ",
+        "revealDisabled": false,
+        "exampleDisabled": false
+      },
+      "afterReveal": "Đáp án gốc: argue. Các đáp án cũng đúng trong câu này: argue · contend. Động từ tường thuật/lập trường đi với mệnh đề that ngay sau chỗ trống. | ",
+      "chosenCount": 3,
+      "assemblyFeedback": "Đáp án gốc: argue. Các đáp án cũng đúng trong câu này: argue · contend. Động từ tường thuật/lập trường đi với mệnh đề that ngay sau chỗ trống. | Chưa đúng: cụm động từ chính “argue” phải đứng trước mệnh đề that “that teaching international news as a school subject is a waste of academic time”. Các mảnh đổi vị trí được vẫn có thể đứng ở vị trí khác.",
+      "afterReset": 0,
+      "afterCorrect": "✓ Đúng. Đáp án được chấp nhận: argue · contend | ",
+      "ok": true
+    },
+    "1440": {
+      "before": {
+        "clozeInputs": 3,
+        "assemblyPieces": 17,
+        "revealDisabled": true,
+        "exampleDisabled": true,
+        "exampleVisible": false
+      },
+      "afterWrong": {
+        "feedback": "Chưa đúng. Động từ tường thuật/lập trường đi với mệnh đề that ngay sau chỗ trống. Bạn có thể thử lại, hoặc xem đáp án. | ",
+        "revealDisabled": false,
+        "exampleDisabled": false
+      },
+      "afterReveal": "Đáp án gốc: argue. Các đáp án cũng đúng trong câu này: argue · contend. Động từ tường thuật/lập trường đi với mệnh đề that ngay sau chỗ trống. | ",
+      "chosenCount": 3,
+      "assemblyFeedback": "Đáp án gốc: argue. Các đáp án cũng đúng trong câu này: argue · contend. Động từ tường thuật/lập trường đi với mệnh đề that ngay sau chỗ trống. | Chưa đúng: cụm động từ chính “argue” phải đứng trước mệnh đề that “that teaching international news as a school subject is a waste of academic time”. Các mảnh đổi vị trí được vẫn có thể đứng ở vị trí khác.",
+      "afterReset": 0,
+      "afterCorrect": "✓ Đúng. Đáp án được chấp nhận: argue · contend | ",
+      "ok": true
     }
   },
   "consoleErrors": []

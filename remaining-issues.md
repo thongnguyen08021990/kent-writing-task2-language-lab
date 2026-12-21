@@ -53,20 +53,46 @@ a product decision:
   guided samples. Adding it changes 2026 stance count 336 → 337 and the
   `check.js` asserts; needs Owner/dev decision.
 
-## 4. Exercises: no cloze/assembly overlay data yet
+## 4. Exercises: cloze/assembly overlay generated (2026-12-21)
 
-The rewritten tab logic grades cloze answers from an accepted-answer list
-and assembly by partial-order constraints, but no fragment supplied
-cloze/assembly data (`clozeCount: 0`, `assemblyCount: 0` in check output).
-Tab 3 currently shows function, frame, and example sentence only. Authoring
-cloze/assembly items is separate editorial work; do not reintroduce
-render-time chunking.
+`fix/cloze_assembly.py` (deterministic, stdlib-only, idempotent) generates
+tab-3 exercises from each primary-route example sentence into
+`tab3_sentence_structure[].cloze/assembly` in `academic-v2.json`; the
+renderer converts them into overlay records. Current `node check.js`
+counts over 8,177 overlay records:
+
+- Cloze: 5,205 records (linker 1,109 / verb pattern 914 / collocation head
+  2,314 / dependent preposition 868); 1,275 accept a checked variant
+  (e.g. argue/contend, for example/for instance, however/nevertheless).
+  2,972 records are explicit `cloze: null` + Vietnamese reason (no safe
+  structural span without cutting a fixed phrase).
+- Assembly: 7,863 records / 8,105 sentence parts, 3–6 semantic/syntactic
+  chunks each; 3,472 parts declare a movable linker/subordinate/adverbial
+  chunk and accept alternative orders under partial-order precedence.
+  314 records are explicit `assembly: null` + reason.
+- Answers stay hidden until the first attempt: frame/idea/note text is
+  masked for accepted cloze answers, and "Xem đáp án" / "Xem câu minh họa"
+  are disabled until a Kiểm tra attempt; feedback is aria-live.
+- `check.js` fails if cloze/assembly counts, accepted variants, or
+  alternative-order assemblies drop to zero, and validates spans, hint
+  non-leakage, null reasons, reconstruction (per sentence for two-sentence
+  records), and movable variants.
+
+Generated chunking is rule-based, not hand-edited per record: a stratified
+sample was read and the heuristics fixed (noun homographs such as
+"opposing view argue", list commas inside fronted segments, modal verb
+phrases), but an independent semantic sample of exercises is still part of
+the release gate in §5–6. Alternative routes still have no overlay (§2).
 
 ## 5. QA not run in this merge
 
-- No live-browser UI QA at 390/1440 px (tab/section state, hash restore,
-  long titles, Vietnamese/IPA wrapping, touch targets) — code + unit
-  tests only.
+- UI QA at 390/1440 px was run 2026-12-21 (`qa/ui-qa.mjs`, screenshots +
+  `qa/ui-qa-report.json`), including tab-3 cloze/assembly interaction:
+  answer/example hidden until first attempt, wrong/correct feedback,
+  accepted variant, assembly check/reset, no horizontal overflow, clean
+  console. Hash restore/long-title stress beyond the de57 shot and real
+  user-browser/HTTP serving remain unverified (sandbox Chromium limits in
+  `qa/README.md`).
 - No independent semantic sample of merged primary routes; batch-level
   validators and `check.js` are structural/systemic, not meaning checks.
 - Classifier flags 637 records `needsReview` (e.g. topic sentences opening
@@ -78,5 +104,5 @@ render-time chunking.
 
 Merge/deploy requires separate Owner approval. Recommended order:
 IPA verification → editorial pass over the remaining systemic-only
-alternative routes → missing-stance decisions → cloze/assembly
-authoring if wanted → UI QA + semantic sample → release.
+alternative routes → missing-stance decisions → independent semantic
+sample (including generated cloze/assembly) → release.

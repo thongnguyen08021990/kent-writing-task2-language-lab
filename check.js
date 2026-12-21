@@ -6,7 +6,7 @@
 import { topics } from './lab-topics.js'
 import {
   FUNCTION_TABLE, LINKER_LEXICON, classifyRecord, clozeAccepts, detectLinker, functionForTitle,
-  findCueOccurrences, normalizeAnswer, normalizeOverlay, shuffleChunks,
+  findCueOccurrences, maskClozeAnswers, normalizeAnswer, normalizeOverlay, shuffleChunks,
   checkAssemblyOrder, spanIsSafe,
 } from './language-lab.js'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
@@ -246,6 +246,7 @@ function checkAssembly(assembly, en, where) {
 }
 
 let overlayRecords = 0, unmatchedRecords = 0, vocabRecords = 0, relationRecords = 0, clozeCount = 0, assemblyCount = 0
+let clozeVariants = 0, clozeNull = 0, assemblyNull = 0, assemblyMovable = 0, assemblyAltOrders = 0
 let functionMismatch = 0
 if (overlay) {
   for (const [key, topicOv] of Object.entries(overlay.topics)) {
@@ -361,8 +362,23 @@ if (overlay) {
         if (!slot.labelVi) fail(`${key}: slot thiếu labelVi`)
       }
     }
+    if ('cloze' in ov && ov.cloze === null) {
+      clozeNull++
+      if (!ov.clozeReasonVi) fail(`${key}: cloze null phải kèm clozeReasonVi`)
+    }
+    if ('assembly' in ov && ov.assembly === null) {
+      assemblyNull++
+      if (!ov.assemblyReasonVi) fail(`${key}: assembly null phải kèm assemblyReasonVi`)
+    }
     if (ov.cloze) {
       clozeCount++
+      if ((ov.cloze.answers || []).length > 1) clozeVariants++
+      for (const answer of ov.cloze.answers || []) {
+        if (answer.length > 2 && ov.cloze.hintVi
+            && new RegExp(`(?<![A-Za-z'’-])${answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z'’-])`, 'i').test(ov.cloze.hintVi)) {
+          fail(`${key}: hintVi lộ đáp án cloze “${answer}”`)
+        }
+      }
       const cloze = ov.cloze
       if (!ENUMS.clozeTarget.includes(cloze.target)) fail(`${key}: cloze target không hợp lệ: ${cloze.target}`)
       if (cloze.span) {
@@ -382,13 +398,22 @@ if (overlay) {
     }
     if (ov.assembly) {
       const assemblies = Array.isArray(ov.assembly) ? ov.assembly : [ov.assembly]
-      const sentenceCount = (record.en.match(/[.!?](\s|$)/g) || []).length
+      const sentenceCount = record.en.split(/(?<=[.!?])\s+(?=[A-Z“"])/).length // '9 p.m. could' không phải câu mới
       if (sentenceCount > 1 && !Array.isArray(ov.assembly)) {
         fail(`${key}: record hai câu phải tách assembly thành mảng theo từng câu hoặc ghi assembly: null`)
       }
+      const sentences = record.en.split(/(?<=[.!?])\s+(?=[A-Z“"])/)
+      if (Array.isArray(ov.assembly) && sentences.length !== assemblies.length) {
+        fail(`${key}: assembly có ${assemblies.length} phần nhưng câu gốc có ${sentences.length} câu`)
+      }
       assemblies.forEach((assembly, i) => {
         assemblyCount++
-        checkAssembly(assembly, record.en, `${key}.assembly${assemblies.length > 1 ? `[${i}]` : ''}`)
+        if ((assembly.movable || []).length) assemblyMovable++
+        const validOrders = permutations((assembly.chunks || []).map(c => c.id))
+          .filter(order => checkAssemblyOrder(assembly, order).ok).length
+        if (validOrders > 1) assemblyAltOrders++
+        checkAssembly(assembly, sentences[i] || record.en,
+          `${key}.assembly${assemblies.length > 1 ? `[${i}]` : ''}`)
       })
     }
   }
@@ -399,8 +424,17 @@ console.log('overlay:', {
   stances: overlay ? Object.keys(overlay.stances).length : 0,
   records: overlayRecords,
   coveragePct: canonical.size ? +(100 * overlayRecords / canonical.size).toFixed(2) : 0,
-  vocabRecords, relationRecords, clozeCount, assemblyCount, functionMismatch, unmatchedRecords,
+  vocabRecords, relationRecords, clozeCount, clozeVariants, clozeNull,
+  assemblyCount, assemblyMovable, assemblyAltOrders, assemblyNull,
+  functionMismatch, unmatchedRecords,
 })
+
+if (overlay && overlayRecords) {
+  if (!clozeCount) fail('clozeCount phải > 0: chưa có overlay cloze nào')
+  if (!assemblyCount) fail('assemblyCount phải > 0: chưa có overlay assembly nào')
+  if (!clozeVariants) fail('phải có cloze với đáp án thay thế được chấp nhận')
+  if (!assemblyAltOrders) fail('phải có assembly nhận trật tự thay thế (partial order)')
+}
 
 /* ---------------- Khẳng định âm: logic cũ đã bị xoá ---------------- */
 const labSource = readFileSync('language-lab.js', 'utf8')
@@ -447,6 +481,11 @@ assert.equal(spanIsSafe('unaffordable housing', { start: 2, end: 20, text: 'affo
   assert(clozeAccepts(cloze, 'argue.'))
   assert(!clozeAccepts(cloze, 'claim'))
   assert(!clozeAccepts(cloze, ''))
+  // Frame/ghi chú không được lộ đáp án trước lần thử đầu tiên.
+  assert.equal(maskClozeAnswers('Supporters argue that X; contend that Y.', cloze),
+    'Supporters ____ that X; ____ that Y.')
+  assert.equal(maskClozeAnswers('arguments about arguing', cloze),
+    'arguments about arguing', 'không che mảnh trong từ khác')
 }
 // Assembly: partial order nhận trật tự thay thế, từ chối vi phạm, equivalent, shuffle seed.
 {

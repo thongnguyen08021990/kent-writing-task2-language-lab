@@ -2,7 +2,7 @@
 
 Chạy lại: `node qa/ui-qa.mjs` (exit 1 nếu có tràn ngang / notice / console error).
 Kết quả máy đọc: `ui-qa-report.json`. Ảnh full-page trong thư mục này:
-4 tab × {390, 1440}px + đổi stance/route × {390, 1440}px + stress de57 (tiêu đề dài nhất 2025) ở 390px.
+4 tab × {390, 1440}px + tab 3 exercise sau khi thử × {390, 1440}px + đổi stance/route × {390, 1440}px + stress de57 (tiêu đề dài nhất 2025) ở 390px.
 
 ## Cách chạy / giới hạn môi trường
 
@@ -17,7 +17,7 @@ Kết quả máy đọc: `ui-qa-report.json`. Ảnh full-page trong thư mục n
 
 ## Kết quả
 
-- 11/11 ảnh: không tràn ngang (scrollWidth = innerWidth, 0 phần tử vượt viewport),
+- 13/13 ảnh: không tràn ngang (scrollWidth = innerWidth, 0 phần tử vượt viewport),
   không notice lỗi, console sạch sau fix favicon.
 - Đổi stance `view_a_stronger → view_b_stronger` + route Body1/Body2
   `primary → alternative` ở cả 2 bề rộng: hash, select và nội dung đều đổi đúng.
@@ -32,8 +32,10 @@ Kết quả máy đọc: `ui-qa-report.json`. Ảnh full-page trong thư mục n
 
 ## Chưa phủ / ghi nhận
 
-- Cloze + assembly (ghép câu) không có dữ liệu: `check.js` báo
-  `clozeCount: 0, assemblyCount: 0` nên 2 bài tập này không render ở bất kỳ đề nào;
-  layout của chúng chưa được kiểm bằng dữ liệu thật.
+- Cloze + assembly đã có dữ liệu overlay (`check.js`: clozeCount 5.205,
+  assemblyCount 8.105 phần câu) và được kiểm tương tác ở cả 2 bề rộng:
+  đáp án/câu minh họa ẩn (nút disabled) trước lần thử đầu, feedback sai/đúng,
+  đáp án thay thế `contend` được nhận, ghép câu kiểm tra + làm lại reset.
+  Chi tiết máy đọc ở `exercise` trong `ui-qa-report.json`.
 - Thanh tab sticky ở 390px cao 143px (tiêu đề + lưới tab 2×2) — giữ nguyên thiết kế.
 - Mã route dài (vd `g7_n10_intl_monitoring`) bị cắt trong select hẹp: hành vi native, không tràn.

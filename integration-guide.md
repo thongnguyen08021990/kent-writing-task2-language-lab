@@ -58,6 +58,7 @@ From a clean checkout of the base commit plus `fragments/` + `pilot/`:
 
 ```sh
 python3 fix/merge.py        # writes 2025/2026/handwriting/lab-topics/academic-v2
+python3 fix/cloze_assembly.py  # tab-3 cloze/assembly overlay into academic-v2
 python3 fix/resolution.py   # writes resolution/coverage-after/ipa-sources
 node check.js
 ```
