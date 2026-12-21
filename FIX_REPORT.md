@@ -77,26 +77,23 @@ were **not** added — see `remaining-issues.md`.
 
 | Status | Count |
 |---|---:|
-| Fixed | 1,290 |
-| Pending | 328 |
+| Fixed | 1,352 |
+| Pending | 266 |
 | Rejected | 0 |
 
 Pending breakdown: 259 topic-pair/IPA findings whose IPA is
 `url-recorded` only (217 entries; relation/condition fixed, dictionary-page
-verification pending), 62 alternative-route semantic findings (systemic
-pass only, no editorial rewrite of that route combination), 7 missing-stance
-findings. P0: 15 Fixed, 5 Pending (all five are alternative-route
-attribution in 2026 de31/de35/de40/de50/de59 Body 1 `b1s1`, where the
-primary route was fixed but the alternative route still says
-“Supporters of this view…”). No finding was rejected; unresolved items are
+verification pending) and 7 missing-stance findings. The 62
+alternative-route semantic findings are Fixed (see below); P0 is now
+20 Fixed / 0 Pending. No finding was rejected; unresolved items are
 Pending rather than rejected. Mapping: topic-pair → `lab-topics.js` +
 academic-v2 tab 2; slot → patch/primary slot in base JSON + tab 3/tab 4;
 tab logic → `language-lab.js`; UI → `index.html`. Each row carries
 `status`, `resolution`, and `location`.
 
 `coverage-after.csv`: 16,060 rows (year/topic/stance/section/route/tab),
-11,449 `pass`, 4,611 `issue` (alternative routes: vocab/structure/linking
-are systemic-only). `ipa-sources.csv`: 270 entries from `ipa-full.csv` —
+11,629 `pass`, 4,431 `issue` (alternative routes outside the 60 reviewed
+units: vocab/structure/linking are systemic-only). `ipa-sources.csv`: 270 entries from `ipa-full.csv` —
 20 verified, 1 verified phrase-entry, 32 composed from verified parts,
 217 pending dictionary verification.
 
@@ -107,7 +104,7 @@ are systemic-only). `ipa-sources.csv`: 270 entries from `ipa-full.csv` —
 { year: 2026, topics: 155, profiles: 336, branches: 1368 }
 systemic: { ideaEqualsVi: 0, placeholderRecords: 0, emptyWords: 0, invalidCues: 0 }
 classifier: { records: 16024, unknownFn: 0, reviewFn: 637, titles: 94 }
-cue coverage: 2025 records 8087 cues 11586 invalid 0; 2026 records 7937 cues 13674 invalid 0
+cue coverage: 2025 records 8087 cues 11584 invalid 0; 2026 records 7937 cues 13673 invalid 0
 overlay: { source: 'academic-v2.json', topics: 270, stances: 621, records: 8177,
   coveragePct: 51.03, vocabRecords: 4440, relationRecords: 8177,
   clozeCount: 0, assemblyCount: 0, functionMismatch: 0, unmatchedRecords: 0 }
@@ -120,8 +117,10 @@ cues, `idea == vi`, and placeholder text are now failures, not warnings.
 ## Honest limits
 
 - Structural/systemic validation only in this merge; no independent
-  semantic sample of the merged primary routes was run here, and
-  alternative-route semantics remain Pending (above).
+  semantic sample of the merged primary routes was run here. The 62
+  named alternative-route findings were editorially reviewed and fixed
+  (below); alternative routes outside those 60 units remain
+  systemic-only.
 - Derived cues/gists/frames on systemic-only records are mechanical and
   attested/function-specific, but they are not editorial writing; they
   need spot-checking before learner-facing release.
@@ -134,3 +133,38 @@ cues, `idea == vi`, and placeholder text are now failures, not warnings.
   in this session); tab/state logic is covered by `check.js` unit tests
   and code inspection only.
 - Nothing was pushed or deployed. Merge/deploy needs separate Owner approval.
+
+## Alternative-route semantic fix (62 findings, Owner-confirmed)
+
+Script: `fix/alt_route_fix.py` (idempotent; keys in
+`fix/alt-route-editorial-keys.json`). Scope: the 60 alternative-route
+units named by the 62 Pending findings, 313 slots in `2025.json` /
+`2026.json`, IDs preserved. Every unit was read in full against its
+prompt, intro2, conclusion, the other body paragraph and the primary
+route before patching.
+
+- 27 stale shared s1/s2 slots synced to the editorial primary en/vi/title.
+  This removes all five P0 “Supporters of this view…” attributions
+  (2026 de31/de35/de40/de50/de59 `view_a_stronger` Body 1 `b1s1` now
+  “Supporters of the opposing view…”, Vietnamese corrected to
+  “quan điểm đối lập” in de50/de59 where the primary vi still said
+  “quan điểm này”), the same fault in de29/de31 integrated/view_b, and
+  stance-weakening topic sentences (de67, de68, de69, de73, de81, de87,
+  de90, de124, de130, de140, de144, de148, de34, de66).
+- Authored linking fixes: de82 branch (local services as a different
+  response), de108 branch/result (deterrence depends on detection),
+  de144 detail (progressive tax “rather than a rigid cap”).
+- Title/function corrections on de29/de35 illustrate/evaluate routes
+  and de108 branch.
+- Cue repair in 37 slots (verbatim, complete phrases; fragment cues such
+  as “view argue” dropped/extended), structure rewritten in all 313
+  slots by function + real linker + cue, idea re-gisted in 37 changed
+  slots. 2025 de61 keeps “Supporters of this view” (single-proposition
+  task, shared with primary, unambiguous from intro1).
+- `resolution.csv`: 62 findings Pending → Fixed (1,352 Fixed / 266
+  Pending; P0 20/0). `coverage-after.csv`: the 60 reviewed units pass
+  vocab/structure/linking (180 rows); 4,431 `issue` rows remain for
+  alternative routes outside this scope. `fix/resolution.py` regenerates
+  both files with these results.
+- `academic-v2.json` holds primary routes only and was not rebuilt.
+  `node check.js` exit 0 (output above). Nothing pushed/deployed/merged.

@@ -1,7 +1,7 @@
 # Remaining issues — Language Lab academic-v2
 
 Status after merge on `fix/language-lab-academic-v2`: `node check.js` OK,
-resolution 1,290 Fixed / 328 Pending / 0 Rejected. Nothing pushed/deployed.
+resolution 1,352 Fixed / 266 Pending / 0 Rejected (P0 20 Fixed / 0 Pending). Nothing pushed/deployed.
 Items below are the honest Pending set; do not present the bank as fully
 verified until they are cleared or explicitly accepted by the Owner.
 
@@ -18,20 +18,26 @@ Next step: fetch/check each `url-recorded` entry (unique word types, not
 `fix/resolution.py` + `node check.js`. Until then the UI hides unverified
 topic-pair IPA (`topic_pair_pending` prompts).
 
-## 2. Alternative-route semantics — Pending (62 findings; 4,611 coverage `issue` rows)
+## 2. Alternative-route semantics — 62 named findings Fixed; rest systemic-only
 
-Fragments editorially rewrote primary routes and patched named
-alternative slots (1,170 patch targets), but most alternative-route
-combinations were not editorially reviewed. They received only the
-systemic pass (verbatim-boundary/derived attested cue, idea gist,
-function-specific frame, no placeholder). Argument logic across
-body1×body2 route combinations, stance compatibility of shared
-sentences, and example/consequence fit on alternative routes still need
-editorial review. Known P0 subset: 2026 de31/de35/de40/de50/de59
-`view_a_stronger` Body 1 alternative `b1s1` still attributes the opposing
-view as “Supporters of this view…” (primary route fixed). Derived
-cues/gists/frames on systemic-only records (10,297 records) are mechanical
-and should be spot-checked in the same pass.
+The 62 Pending alternative-route findings (60 units / 313 slots) were
+editorially reviewed in full and patched by `fix/alt_route_fix.py`:
+stale shared s1/s2 synced to the editorial primary route (including the
+five P0 “Supporters of this view…” attributions in 2026
+de31/de35/de40/de50/de59, now “Supporters of the opposing view…”),
+authored linking fixes (de82, de108, de144), title/function corrections
+(de29/de35/de108), verbatim complete-phrase cues, function+linker
+structures, idea gists. Those units pass vocab/structure/linking in
+`coverage-after.csv` (180 rows).
+
+Alternative routes **outside** those 60 units were not editorially
+reviewed: they still carry only the systemic pass, and
+`coverage-after.csv` still shows 4,431 `issue` rows for them. Argument
+logic across body1×body2 combinations, stance compatibility and
+example/consequence fit on those routes still need editorial review
+before learner-facing release; derived cues/gists/frames there are
+mechanical. Do not present the whole bank's alternative routes as
+editorially verified on the strength of the 62-finding fix.
 
 ## 3. Missing stances — Pending (7 findings + 1 proposal)
 
@@ -71,6 +77,6 @@ render-time chunking.
 ## 6. Release gate
 
 Merge/deploy requires separate Owner approval. Recommended order:
-IPA verification → alternative-route semantic pass (starting with the
-five P0 attributions) → missing-stance decisions → cloze/assembly
+IPA verification → editorial pass over the remaining systemic-only
+alternative routes → missing-stance decisions → cloze/assembly
 authoring if wanted → UI QA + semantic sample → release.

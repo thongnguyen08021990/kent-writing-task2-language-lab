@@ -59986,12 +59986,11 @@
               "vi": "Những người ủng hộ quan điểm này cho rằng bất hạnh kéo dài tại nơi làm việc có thể gây tổn hại nghiêm trọng đến sức khỏe tinh thần và chất lượng cuộc sống tổng thể.",
               "idea": "Những người ủng hộ quan điểm này cho rằng bất hạnh kéo dài tại nơi làm việc",
               "words": [
-                "mental health",
-                "view argue"
+                "mental health"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: mental health."
+              "structure": "Supporters of this view argue that, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: mental health."
             },
             "b1s2": {
               "section": "body1",
@@ -60004,7 +60003,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: burnout."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: burnout."
             },
             "b1g7_n10_de61_largely_disagree_body1_unemployment_health_s3": {
               "section": "body1",
@@ -60016,7 +60015,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: persistent dissatisfaction."
+              "structure": "When, [Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: persistent dissatisfaction."
             },
             "b1g7_n10_de61_largely_disagree_body1_unemployment_health_s4": {
               "section": "body1",
@@ -60024,11 +60023,11 @@
               "vi": "Thời gian nghỉ có thể dành để tìm hỗ trợ, khôi phục nhịp sống phù hợp và xem xét điều kiện làm việc nào gây ra vấn đề.",
               "idea": "Thời gian nghỉ có thể dành để tìm hỗ trợ, khôi phục nhịp sống phù hợp và xem",
               "words": [
-                "which working conditions produced"
+                "which working conditions produced the problem"
               ],
               "mark": "S4",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: which working conditions produced."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: which working conditions produced the problem."
             },
             "b1g7_n10_de61_largely_disagree_body1_unemployment_health_s5": {
               "section": "body1",
@@ -60041,7 +60040,7 @@
               ],
               "mark": "S5",
               "title": "Minh họa có giới hạn",
-              "structure": "For instance, [trường hợp ngoại lệ] could [hành động]; this exceptional case does not make [mệnh đề] generally preferable."
+              "structure": "For instance, [Minh họa có giới hạn] trường hợp ngoại lệ + [giới hạn không khái quát] — cụm then chốt: resign after saving living expenses."
             }
           },
           "g7_n10_unemployment_reskill": {
@@ -60051,12 +60050,11 @@
               "vi": "Những người ủng hộ quan điểm này cho rằng bất hạnh kéo dài tại nơi làm việc có thể gây tổn hại nghiêm trọng đến sức khỏe tinh thần và chất lượng cuộc sống tổng thể.",
               "idea": "Những người ủng hộ quan điểm này cho rằng bất hạnh kéo dài tại nơi làm việc",
               "words": [
-                "mental health",
-                "view argue"
+                "mental health"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: mental health."
+              "structure": "Supporters of this view argue that, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: mental health."
             },
             "b1s2": {
               "section": "body1",
@@ -60069,7 +60067,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: burnout."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: burnout."
             },
             "b1g7_n10_de61_largely_disagree_body1_unemployment_reskill_s3": {
               "section": "body1",
@@ -60077,11 +60075,11 @@
               "vi": "Một thời gian không đi làm đã chuẩn bị tài chính có thể cho người lao động cơ hội hoàn thành khóa đào tạo chuyên sâu khó theo học khi làm toàn thời gian.",
               "idea": "Một thời gian không đi làm đã chuẩn bị tài",
               "words": [
-                "full-time schedule makes impractical"
+                "full-time schedule makes"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: full-time schedule makes impractical."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: full-time schedule makes."
             },
             "b1g7_n10_de61_largely_disagree_body1_unemployment_reskill_s4": {
               "section": "body1",
@@ -60089,11 +60087,11 @@
               "vi": "Nếu chứng chỉ mới mở ra lộ trình thực tế vào nghề phù hợp hơn, khoản thu nhập mất tạm thời trở thành đầu tư có mục đích xác định.",
               "idea": "Nếu chứng chỉ mới mở ra lộ trình thực tế vào nghề phù hợp hơn",
               "words": [
-                "new qualification opens"
+                "new qualification opens a realistic"
               ],
               "mark": "S4",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: new qualification opens."
+              "structure": "If, [Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: new qualification opens a realistic."
             },
             "b1g7_n10_de61_largely_disagree_body1_unemployment_reskill_s5": {
               "section": "body1",
@@ -60106,7 +60104,7 @@
               ],
               "mark": "S5",
               "title": "Minh họa có giới hạn",
-              "structure": "For example, [trường hợp] might [hành động]; even here, [giới hạn] rather than evidence that [mệnh đề]."
+              "structure": "For example, [Minh họa có giới hạn] trường hợp ngoại lệ + [giới hạn không khái quát] — cụm then chốt: retail worker."
             }
           }
         },

@@ -20188,7 +20188,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: traditionally belong to governments."
+              "structure": "Admittedly, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: traditionally belong to governments."
             },
             "b1s2": {
               "section": "body1",
@@ -20200,7 +20200,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: Even a large company."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: Even a large company."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -20213,7 +20213,7 @@
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[Lý do độc lập bổ sung] + [phạm vi áp dụng] — cụm then chốt: leave different neighbourhoods."
+              "structure": "[Lý do bổ sung] độc lập với lý do trực tiếp, cùng đỡ luận điểm đoạn — cụm then chốt: leave different neighbourhoods."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -20226,7 +20226,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: attract multiple projects."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: attract multiple projects."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -20238,7 +20238,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: direct resources."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: direct resources."
             }
           }
         },
@@ -20946,7 +20946,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: company's ability to attract."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: company's ability to attract."
             },
             "b2s2": {
               "section": "body2",
@@ -20958,7 +20958,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: visibly invest."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: visibly invest."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -20971,7 +20971,7 @@
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[Lý do độc lập bổ sung] + [phạm vi áp dụng] — cụm then chốt: fund a local facility."
+              "structure": "[Lý do bổ sung] độc lập với lý do trực tiếp, cùng đỡ luận điểm đoạn — cụm then chốt: fund a local facility."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -20984,7 +20984,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: attend standard evening sessions."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: attend standard evening sessions."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -20996,7 +20996,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: common shift times."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: common shift times."
             }
           }
         },
@@ -21257,7 +21257,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: a uniform requirement."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: a uniform requirement."
             },
             "b2s2": {
               "section": "body2",
@@ -21269,7 +21269,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: a new obligation."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: a new obligation."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -21277,11 +21277,11 @@
               "vi": "Chi phí vận hành cơ sở cộng đồng có thể vẫn còn ngay cả khi doanh nghiệp tài trợ về sau gặp nhu cầu suy giảm.",
               "idea": "Chi phí vận hành cơ sở cộng đồng có thể vẫn còn ngay",
               "words": [
-                "sponsoring business later faces"
+                "sponsoring business later faces weaker"
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[Lý do độc lập bổ sung] + [phạm vi áp dụng] — cụm then chốt: sponsoring business later faces."
+              "structure": "[Lý do bổ sung] độc lập với lý do trực tiếp, cùng đỡ luận điểm đoạn — cụm then chốt: sponsoring business later faces weaker."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -21293,7 +21293,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: pay for staffing."
+              "structure": "For example, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: pay for staffing."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -21306,7 +21306,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: leave residents without a service."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: leave residents without a service."
             }
           }
         },
@@ -22073,15 +22073,15 @@
           "illustrate": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of this view argue that sending messages could produce major scientific benefits if another civilisation responds.",
-              "vi": "Những người ủng hộ quan điểm này cho rằng việc gửi thông điệp có thể tạo ra lợi ích khoa học lớn nếu một nền văn minh khác phản hồi.",
-              "idea": "Những người ủng hộ quan điểm này cho rằng việc gửi thông điệp có thể tạo ra lợi",
+              "en": "Supporters of the first view argue that sending messages could produce major scientific benefits if another civilisation responds.",
+              "vi": "Những người ủng hộ quan điểm thứ nhất cho rằng gửi thông điệp có thể mang lại lợi ích khoa học lớn nếu một nền văn minh khác hồi đáp.",
+              "idea": "Những người ủng hộ quan điểm thứ nhất cho rằng gửi thông điệp",
               "words": [
                 "produce major scientific benefits"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: produce major scientific benefits."
+              "structure": "Supporters of the first view argue that, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: produce major scientific benefits."
             },
             "b1s2": {
               "section": "body1",
@@ -22089,36 +22089,36 @@
               "vi": "Liên lạc được xác nhận sẽ làm thay đổi hiểu biết về sự sống, trí tuệ và vị trí của loài người trong vũ trụ.",
               "idea": "Liên lạc được xác nhận sẽ làm thay đổi hiểu biết về sự sống",
               "words": [
-                "Confirmed contact would transform"
+                "Confirmed contact would transform knowledge"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: Confirmed contact would transform."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: Confirmed contact would transform knowledge."
             },
             "b1_six_i_branch": {
               "section": "body1",
               "en": "A reply could provide evidence unavailable from a signal whose source and purpose are unknown.",
               "vi": "Hồi đáp có thể cung cấp bằng chứng mà tín hiệu chưa rõ nguồn gốc và mục đích không có.",
-              "idea": "Hồi đáp có thể cung cấp bằng chứng mà tín hiệu chưa rõ nguồn gốc",
+              "idea": "Hồi đáp có thể cung cấp bằng chứng mà tín hiệu chưa rõ nguồn gốc và mục đích không",
               "words": [
                 "provide evidence",
                 "source and purpose"
               ],
               "mark": "S3",
-              "title": "Minh họa",
-              "structure": "For example, [trường hợp cụ thể] + [kết quả minh họa đúng logic] — cụm then chốt: provide evidence."
+              "title": "Cơ chế",
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: provide evidence."
             },
             "b1_six_i_detail": {
               "section": "body1",
               "en": "For instance, researchers might send a structured pattern and look for a response that follows a feature unlikely to have arisen by chance.",
               "vi": "Chẳng hạn, nhà nghiên cứu có thể gửi mẫu có cấu trúc rồi tìm phản hồi lặp lại một đặc điểm khó xuất hiện ngẫu nhiên.",
-              "idea": "Nhà nghiên cứu có thể gửi mẫu có cấu trúc rồi tìm phản hồi lặp lại một đặc điểm",
+              "idea": "Chẳng hạn, nhà nghiên cứu có thể gửi mẫu có cấu trúc",
               "words": [
                 "send a structured pattern"
               ],
               "mark": "S4",
-              "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: send a structured pattern."
+              "title": "Minh họa",
+              "structure": "For instance, [Minh họa] trường hợp cụ thể khớp luận điểm đoạn, không thêm luận điểm mới — cụm then chốt: send a structured pattern."
             },
             "b1_six_i_result": {
               "section": "body1",
@@ -22131,21 +22131,21 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: rule out human interference."
+              "structure": "If, [Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: rule out human interference."
             }
           },
           "illustrate_and_evaluate": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of this view argue that sending messages could produce major scientific benefits if another civilisation responds.",
-              "vi": "Những người ủng hộ quan điểm này cho rằng việc gửi thông điệp có thể tạo ra lợi ích khoa học lớn nếu một nền văn minh khác phản hồi.",
-              "idea": "Những người ủng hộ quan điểm này cho rằng việc gửi thông điệp có thể tạo ra lợi",
+              "en": "Supporters of the first view argue that sending messages could produce major scientific benefits if another civilisation responds.",
+              "vi": "Những người ủng hộ quan điểm thứ nhất cho rằng gửi thông điệp có thể mang lại lợi ích khoa học lớn nếu một nền văn minh khác hồi đáp.",
+              "idea": "Những người ủng hộ quan điểm thứ nhất cho rằng gửi thông điệp",
               "words": [
                 "produce major scientific benefits"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: produce major scientific benefits."
+              "structure": "Supporters of the first view argue that, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: produce major scientific benefits."
             },
             "b1s2": {
               "section": "body1",
@@ -22153,23 +22153,23 @@
               "vi": "Liên lạc được xác nhận sẽ làm thay đổi hiểu biết về sự sống, trí tuệ và vị trí của loài người trong vũ trụ.",
               "idea": "Liên lạc được xác nhận sẽ làm thay đổi hiểu biết về sự sống",
               "words": [
-                "Confirmed contact would transform"
+                "Confirmed contact would transform knowledge"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: Confirmed contact would transform."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: Confirmed contact would transform knowledge."
             },
             "b1_six_e_branch": {
               "section": "body1",
               "en": "The scientific importance of a confirmed reply would come partly from showing that intelligence had developed beyond Earth.",
               "vi": "Tầm quan trọng khoa học của hồi đáp được xác nhận một phần nằm ở việc cho thấy trí tuệ đã phát triển ngoài Trái Đất.",
-              "idea": "Tầm quan trọng khoa học của hồi đáp được xác nhận một phần nằm ở việc",
+              "idea": "Tầm quan trọng khoa học của hồi đáp được xác nhận một phần",
               "words": [
                 "scientific importance of a confirmed reply"
               ],
               "mark": "S3",
-              "title": "Nối về đề bài",
-              "structure": "Kết quả của đoạn → câu trả lời trực tiếp cho đề bài/lập trường"
+              "title": "Ý nghĩa rộng hơn",
+              "structure": "[Ý nghĩa rộng hơn] từ hệ quả gần → [ý nghĩa cho đề bài] — cụm then chốt: scientific importance of a confirmed reply."
             },
             "b1_six_e_detail": {
               "section": "body1",
@@ -22182,7 +22182,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: change the questions."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: change the questions."
             },
             "b1_six_e_result": {
               "section": "body1",
@@ -22195,7 +22195,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: wider conclusions."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: wider conclusions."
             },
             "b1partialfix_de29_integrated_body1_illustrate_and_evaluate_ill1": {
               "section": "body1",
@@ -22208,7 +22208,7 @@
               ],
               "mark": "S6",
               "title": "Minh họa",
-              "structure": "For example, [trường hợp cụ thể] + [kết quả minh họa đúng logic] — cụm then chốt: confirming intelligent life."
+              "structure": "For instance, [Minh họa] trường hợp cụ thể khớp luận điểm đoạn, không thêm luận điểm mới — cụm then chốt: confirming intelligent life."
             }
           }
         },
@@ -22304,7 +22304,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: capabilities of extraterrestrial life."
+              "structure": "Supporters of the second view argue that, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: capabilities of extraterrestrial life."
             },
             "b2s2": {
               "section": "body2",
@@ -22316,19 +22316,19 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: location without any guarantee."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: location without any guarantee."
             },
             "b2_six_i_branch": {
               "section": "body2",
               "en": "A team designing a message might include information intended to help a distant recipient identify where the signal came from.",
               "vi": "Nhóm thiết kế thông điệp có thể đưa vào thông tin nhằm giúp bên nhận ở xa xác định tín hiệu đến từ đâu.",
-              "idea": "Nhóm thiết kế thông điệp có thể đưa vào thông tin nhằm giúp bên nhận ở xa xác",
+              "idea": "Nhóm thiết kế thông điệp có thể đưa vào thông tin",
               "words": [
                 "include information"
               ],
               "mark": "S3",
-              "title": "Minh họa",
-              "structure": "For example, [trường hợp cụ thể] + [kết quả minh họa đúng logic] — cụm then chốt: include information."
+              "title": "Cơ chế",
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: include information."
             },
             "b2_six_i_detail": {
               "section": "body2",
@@ -22341,7 +22341,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: reveal more than is necessary."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: reveal more than is necessary."
             },
             "b2_six_i_result": {
               "section": "body2",
@@ -22353,7 +22353,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: assist identification."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: assist identification."
             }
           },
           "illustrate_and_evaluate": {
@@ -22367,7 +22367,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: capabilities of extraterrestrial life."
+              "structure": "Supporters of the second view argue that, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: capabilities of extraterrestrial life."
             },
             "b2s2": {
               "section": "body2",
@@ -22379,7 +22379,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: location without any guarantee."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: location without any guarantee."
             },
             "b2_six_e_branch": {
               "section": "body2",
@@ -22391,7 +22391,7 @@
               ],
               "mark": "S3",
               "title": "Cân trọng lượng",
-              "structure": "[Hai yếu tố] → [yếu tố nặng hơn] + [tiêu chí cân] — cụm then chốt: accept the risk."
+              "structure": "[Cân trọng lượng] hai yếu tố → [yếu tố nặng hơn + tiêu chí cân] — cụm then chốt: accept the risk."
             },
             "b2_six_e_detail": {
               "section": "body2",
@@ -22404,7 +22404,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: operate the transmitter."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: operate the transmitter."
             },
             "b2_six_e_result": {
               "section": "body2",
@@ -22417,7 +22417,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: opt out."
+              "structure": "Because, [Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: opt out."
             },
             "b2partialfix_de29_integrated_body2_illustrate_and_evaluate_ill1": {
               "section": "body2",
@@ -22430,7 +22430,7 @@
               ],
               "mark": "S6",
               "title": "Minh họa",
-              "structure": "For example, [trường hợp cụ thể] + [kết quả minh họa đúng logic] — cụm then chốt: switch on its transmitter."
+              "structure": "For instance, [Minh họa] trường hợp cụ thể khớp luận điểm đoạn, không thêm luận điểm mới — cụm then chốt: switch on its transmitter."
             }
           }
         },
@@ -23544,7 +23544,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: outside influences become increasingly."
+              "structure": "Admittedly, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: outside influences become increasingly."
             },
             "b1s2": {
               "section": "body1",
@@ -23556,7 +23556,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: teachers provide knowledge."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: teachers provide knowledge."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -23569,7 +23569,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: give a child access."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: give a child access."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -23581,7 +23581,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: compare two designs."
+              "structure": "For instance, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: compare two designs."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -23594,7 +23594,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: develop skills."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: develop skills."
             }
           }
         },
@@ -23677,7 +23677,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: home before external influences."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: home before external influences."
             },
             "b2s2": {
               "section": "body2",
@@ -23689,7 +23689,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: provide emotional security over."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: provide emotional security over."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -23702,7 +23702,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: shape development."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: shape development."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -23714,7 +23714,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: particular group of adults."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: particular group of adults."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -23726,7 +23726,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: influence the child."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: influence the child."
             }
           }
         },
@@ -24162,15 +24162,15 @@
           "editorial_2026_alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of this view argue that women should have equal access to police and military roles when they meet the same job-specific standards.",
-              "vi": "Những người ủng hộ quan điểm này cho rằng phụ nữ nên có quyền tiếp cận bình đẳng với các vị trí cảnh sát và quân đội khi đáp ứng cùng tiêu chuẩn chuyên môn của công việc.",
-              "idea": "Những người ủng hộ quan điểm này cho rằng phụ nữ",
+              "en": "Supporters of the first view argue that women should have equal access to police and military roles when they meet the same job-specific standards.",
+              "vi": "Những người ủng hộ quan điểm thứ nhất cho rằng phụ nữ nên có cơ hội bình đẳng vào các vai trò cảnh sát và quân đội khi họ đáp ứng cùng tiêu chuẩn của từng nhiệm vụ.",
+              "idea": "Những người ủng hộ quan điểm thứ nhất cho rằng phụ nữ",
               "words": [
                 "equal access to police"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: equal access to police."
+              "structure": "Supporters of the first view argue that, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: equal access to police."
             },
             "b1s2": {
               "section": "body1",
@@ -24182,7 +24182,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: duties depend on judgement."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: duties depend on judgement."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -24195,7 +24195,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: increase the number of qualified people."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: increase the number of qualified people."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -24207,7 +24207,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: judgement."
+              "structure": "If, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: judgement."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -24219,7 +24219,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: compare demonstrated ability."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: compare demonstrated ability."
             },
             "b1partialfix_de31_integrated_body1_editorial_2026_alternative_ill1": {
               "section": "body1",
@@ -24232,7 +24232,7 @@
               ],
               "mark": "S6",
               "title": "Minh họa",
-              "structure": "For example, [trường hợp cụ thể] + [kết quả minh họa đúng logic] — cụm then chốt: operate surveillance drones."
+              "structure": "For example, [Minh họa] trường hợp cụ thể khớp luận điểm đoạn, không thêm luận điểm mới — cụm then chốt: operate surveillance drones."
             }
           }
         },
@@ -24485,15 +24485,15 @@
           "editorial_2026_alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of this view argue that some roles impose extreme physical demands, and critics worry that average biological differences may affect operational performance.",
-              "vi": "Những người ủng hộ quan điểm này cho rằng một số vị trí có yêu cầu thể lực cực cao, và người phản đối lo rằng khác biệt sinh học trung bình có thể ảnh hưởng hiệu quả tác chiến.",
-              "idea": "Những người ủng hộ quan điểm này cho rằng một số vị trí có yêu cầu thể lực cực cao",
+              "en": "Supporters of the opposing view argue that some roles impose extreme physical demands, and opponents of equal access worry that average biological differences may affect operational performance.",
+              "vi": "Những người ủng hộ quan điểm đối lập cho rằng một số vai trò đặt ra yêu cầu thể chất cực đoan, và những người phản đối cơ hội bình đẳng lo ngại rằng khác biệt sinh học trung bình có thể ảnh hưởng đến hiệu quả tác chiến.",
+              "idea": "Những người ủng hộ quan điểm đối lập cho rằng một số vai trò đặt ra yêu cầu thể chất cực đoan",
               "words": [
-                "roles impose extreme physical"
+                "roles impose extreme physical demands"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: roles impose extreme physical."
+              "structure": "Supporters of the opposing view argue that, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: roles impose extreme physical demands."
             },
             "b1s2": {
               "section": "body1",
@@ -24505,7 +24505,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: units where carrying heavy."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: units where carrying heavy."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -24518,7 +24518,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: perform a demanding task."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: perform a demanding task."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -24531,7 +24531,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: manage the rest of the operation."
+              "structure": "If, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: manage the rest of the operation."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -24543,7 +24543,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: carry out the duties."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: carry out the duties."
             }
           }
         },
@@ -24626,7 +24626,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: equal access to police."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: equal access to police."
             },
             "b2s2": {
               "section": "body2",
@@ -24638,7 +24638,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: duties depend on judgement."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: duties depend on judgement."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -24651,7 +24651,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: increase the number of qualified people."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: increase the number of qualified people."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -24663,7 +24663,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: judgement."
+              "structure": "If, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: judgement."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -24675,7 +24675,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: compare demonstrated ability."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: compare demonstrated ability."
             },
             "b2partialfix_de31_view_a_stronger_body2_editorial_2026_alternative_ill1": {
               "section": "body2",
@@ -24688,7 +24688,7 @@
               ],
               "mark": "S6",
               "title": "Minh họa",
-              "structure": "For example, [trường hợp cụ thể] + [kết quả minh họa đúng logic] — cụm then chốt: operate surveillance drones."
+              "structure": "For example, [Minh họa] trường hợp cụ thể khớp luận điểm đoạn, không thêm luận điểm mới — cụm then chốt: operate surveillance drones."
             }
           }
         },
@@ -24808,15 +24808,15 @@
           "editorial_2026_alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of this view argue that women should have equal access to police and military roles when they meet the same job-specific standards.",
-              "vi": "Những người ủng hộ quan điểm này cho rằng phụ nữ nên có quyền tiếp cận bình đẳng với các vị trí cảnh sát và quân đội khi đáp ứng cùng tiêu chuẩn chuyên môn của công việc.",
-              "idea": "Những người ủng hộ quan điểm này cho rằng phụ nữ",
+              "en": "Supporters of the first view argue that women should have equal access to police and military roles when they meet the same job-specific standards.",
+              "vi": "Những người ủng hộ quan điểm thứ nhất cho rằng phụ nữ nên có cơ hội bình đẳng vào các vai trò cảnh sát và quân đội khi họ đáp ứng cùng tiêu chuẩn của từng nhiệm vụ.",
+              "idea": "Những người ủng hộ quan điểm thứ nhất cho rằng phụ nữ",
               "words": [
                 "equal access to police"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: equal access to police."
+              "structure": "Supporters of the first view argue that, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: equal access to police."
             },
             "b1s2": {
               "section": "body1",
@@ -24828,7 +24828,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: duties depend on judgement."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: duties depend on judgement."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -24841,7 +24841,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: increase the number of qualified people."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: increase the number of qualified people."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -24853,7 +24853,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: judgement."
+              "structure": "If, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: judgement."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -24865,7 +24865,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: compare demonstrated ability."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: compare demonstrated ability."
             },
             "b1partialfix_de31_view_b_stronger_body1_editorial_2026_alternative_ill1": {
               "section": "body1",
@@ -24878,7 +24878,7 @@
               ],
               "mark": "S6",
               "title": "Minh họa",
-              "structure": "For example, [trường hợp cụ thể] + [kết quả minh họa đúng logic] — cụm then chốt: operate surveillance drones."
+              "structure": "For example, [Minh họa] trường hợp cụ thể khớp luận điểm đoạn, không thêm luận điểm mới — cụm then chốt: operate surveillance drones."
             }
           }
         },
@@ -25145,7 +25145,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: Science subjects attract too."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: Science subjects attract too."
             },
             "b1s2": {
               "section": "body1",
@@ -25157,7 +25157,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: make school science feel."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: make school science feel."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -25170,7 +25170,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: avoid science."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: avoid science."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -25182,7 +25182,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: other technical roles."
+              "structure": "If, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: other technical roles."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -25194,7 +25194,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: clearer route into work."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: clearer route into work."
             },
             "b1partialfix_de32_default_body1_editorial_2026_alternative_ill1": {
               "section": "body1",
@@ -25207,7 +25207,7 @@
               ],
               "mark": "S6",
               "title": "Minh họa",
-              "structure": "For example, [trường hợp cụ thể] + [kết quả minh họa đúng logic] — cụm then chốt: a laboratory technician."
+              "structure": "For instance, [Minh họa] trường hợp cụ thể khớp luận điểm đoạn, không thêm luận điểm mới — cụm then chốt: a laboratory technician."
             }
           }
         },
@@ -26091,15 +26091,15 @@
           "editorial_2026_alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Admittedly, the main difficulty is that renewable power is variable and requires investment in grids, storage and backup capacity.",
-              "vi": "Phải thừa nhận rằng khó khăn chính là điện tái tạo biến đổi theo thời tiết và cần đầu tư vào lưới điện, lưu trữ cùng công suất dự phòng.",
-              "idea": "Phải thừa nhận rằng khó khăn chính là điện tái tạo biến đổi theo thời tiết",
+              "en": "Admittedly, solar and wind power are variable and require investment in grids, storage and backup capacity.",
+              "vi": "Phải thừa nhận rằng điện mặt trời và điện gió không ổn định và cần đầu tư vào lưới điện, lưu trữ và công suất dự phòng.",
+              "idea": "Phải thừa nhận rằng điện mặt trời và điện gió không ổn định và cần đầu tư vào lưới điện",
               "words": [
-                "requires investment in grids"
+                "solar and wind power"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: requires investment in grids."
+              "structure": "Admittedly, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: solar and wind power."
             },
             "b1s2": {
               "section": "body1",
@@ -26107,11 +26107,11 @@
               "vi": "Chuyển đổi quá nhanh khi hạ tầng chưa đủ có thể làm nguồn điện kém ổn định và khiến người tiêu dùng chịu thêm chi phí trong ngắn hạn.",
               "idea": "Chuyển đổi quá nhanh khi hạ tầng chưa đủ có thể tạo vấn đề độ tin cậy và chi phí ngắn hạn cho người tiêu dùng.",
               "words": [
-                "rapid transition without adequate"
+                "rapid transition without adequate infrastructure"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: rapid transition without adequate."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: rapid transition without adequate infrastructure."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -26123,7 +26123,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: need the electricity."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: need the electricity."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -26136,7 +26136,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: generate enough power."
+              "structure": "Even when, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: generate enough power."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -26148,7 +26148,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: meet demand."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: meet demand."
             },
             "b1partialfix_de34_positive_body1_editorial_2026_alternative_ill1": {
               "section": "body1",
@@ -26161,7 +26161,7 @@
               ],
               "mark": "S6",
               "title": "Minh họa",
-              "structure": "For example, [trường hợp cụ thể] + [kết quả minh họa đúng logic] — cụm then chốt: on a gusty night."
+              "structure": "For example, [Minh họa] trường hợp cụ thể khớp luận điểm đoạn, không thêm luận điểm mới — cụm then chốt: on a gusty night."
             }
           }
         },
@@ -26545,15 +26545,15 @@
           "editorial_2026_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "The main difficulty is that renewable power is variable and requires investment in grids, storage and backup capacity.",
-              "vi": "Khó khăn chính là điện tái tạo biến đổi theo thời tiết và cần đầu tư vào lưới điện, lưu trữ cùng công suất dự phòng.",
-              "idea": "Khó khăn chính là điện tái tạo biến đổi theo thời tiết và cần đầu tư vào lưới điện",
+              "en": "The main difficulty is that solar and wind output is variable and requires investment in grids, storage and backup capacity.",
+              "vi": "Khó khăn chính là sản lượng điện mặt trời và điện gió biến động và cần đầu tư vào lưới điện, lưu trữ và công suất dự phòng.",
+              "idea": "Khó khăn chính là sản lượng điện mặt trời và điện gió biến động và cần đầu tư vào lưới điện",
               "words": [
                 "requires investment in grids"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: requires investment in grids."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: requires investment in grids."
             },
             "b2s2": {
               "section": "body2",
@@ -26561,11 +26561,11 @@
               "vi": "Chuyển đổi quá nhanh khi hạ tầng chưa đủ có thể làm nguồn điện kém ổn định và khiến người tiêu dùng chịu thêm chi phí trong ngắn hạn.",
               "idea": "Chuyển đổi quá nhanh khi hạ tầng chưa đủ có thể tạo vấn đề độ tin cậy và chi phí ngắn hạn cho người tiêu dùng.",
               "words": [
-                "rapid transition without adequate"
+                "rapid transition without adequate infrastructure"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: rapid transition without adequate."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: rapid transition without adequate infrastructure."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -26577,7 +26577,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: need the electricity."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: need the electricity."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -26590,7 +26590,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: generate enough power."
+              "structure": "Even when, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: generate enough power."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -26602,7 +26602,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: meet demand."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: meet demand."
             },
             "b2partialfix_de34_negative_body2_editorial_2026_alternative_ill1": {
               "section": "body2",
@@ -26615,7 +26615,7 @@
               ],
               "mark": "S6",
               "title": "Minh họa",
-              "structure": "For example, [trường hợp cụ thể] + [kết quả minh họa đúng logic] — cụm then chốt: on a gusty night."
+              "structure": "For example, [Minh họa] trường hợp cụ thể khớp luận điểm đoạn, không thêm luận điểm mới — cụm then chốt: on a gusty night."
             }
           }
         },
@@ -27182,15 +27182,15 @@
           "illustrate": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of this view argue that career plans also need to be realistic because labour-market demand, aptitude and training costs impose real constraints.",
-              "vi": "Những người ủng hộ quan điểm này cho rằng kế hoạch nghề nghiệp cũng cần thực tế vì nhu cầu thị trường lao động, năng lực và chi phí đào tạo tạo ra những giới hạn thật.",
-              "idea": "Những người ủng hộ quan điểm này cho rằng kế hoạch nghề nghiệp cũng cần thực tế",
+              "en": "Supporters of the opposing view argue that career plans need to be realistic because labour-market demand, aptitude and training costs impose real constraints.",
+              "vi": "Những người ủng hộ quan điểm đối lập cho rằng kế hoạch nghề nghiệp cần thực tế vì nhu cầu thị trường lao động, năng khiếu và chi phí đào tạo đặt ra những ràng buộc thực sự.",
+              "idea": "Những người ủng hộ quan điểm đối lập cho rằng kế hoạch nghề",
               "words": [
-                "training costs impose real"
+                "training costs impose real constraints"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: training costs impose real."
+              "structure": "Supporters of the opposing view argue that, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: training costs impose real constraints."
             },
             "b1s2": {
               "section": "body1",
@@ -27202,32 +27202,32 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: replaced by enthusiasm alone."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: replaced by enthusiasm alone."
             },
             "b1_six_i_branch": {
               "section": "body1",
               "en": "A short trial can provide evidence about whether someone enjoys the daily work of an occupation.",
               "vi": "Một đợt thử ngắn có thể cho thấy người đó có thích công việc hằng ngày của nghề hay không.",
-              "idea": "Một đợt thử ngắn có thể cho thấy người đó có thích công việc hằng ngày của nghề",
+              "idea": "Một đợt thử ngắn có thể cho thấy người đó có thích công việc hằng ngày của nghề hay không",
               "words": [
                 "provide evidence",
                 "daily work of an occupation"
               ],
               "mark": "S3",
-              "title": "Minh họa",
-              "structure": "For example, [trường hợp cụ thể] + [kết quả minh họa đúng logic] — cụm then chốt: provide evidence."
+              "title": "Cơ chế",
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: provide evidence."
             },
             "b1_six_i_detail": {
               "section": "body1",
               "en": "For instance, a pupil attracted to catering might help prepare food on a busy shift and see how much of the work involves coordination and repetition.",
               "vi": "Chẳng hạn, học sinh thích ngành dịch vụ ăn uống có thể phụ chuẩn bị món trong ca đông khách và thấy công việc đòi hỏi phối hợp và lặp lại đến mức nào.",
-              "idea": "Học sinh thích ngành dịch vụ ăn uống có thể phụ chuẩn bị món trong ca đông khách",
+              "idea": "Chẳng hạn, học sinh thích ngành dịch vụ ăn uống có thể phụ",
               "words": [
                 "prepare food"
               ],
               "mark": "S4",
-              "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: prepare food."
+              "title": "Minh họa",
+              "structure": "For instance, [Minh họa] trường hợp cụ thể khớp luận điểm đoạn, không thêm luận điểm mới — cụm then chốt: prepare food."
             },
             "b1_six_i_result": {
               "section": "body1",
@@ -27240,21 +27240,21 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: full-time role."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: full-time role."
             }
           },
           "illustrate_and_evaluate": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of this view argue that career plans also need to be realistic because labour-market demand, aptitude and training costs impose real constraints.",
-              "vi": "Những người ủng hộ quan điểm này cho rằng kế hoạch nghề nghiệp cũng cần thực tế vì nhu cầu thị trường lao động, năng lực và chi phí đào tạo tạo ra những giới hạn thật.",
-              "idea": "Những người ủng hộ quan điểm này cho rằng kế hoạch nghề nghiệp cũng cần thực tế",
+              "en": "Supporters of the opposing view argue that career plans need to be realistic because labour-market demand, aptitude and training costs impose real constraints.",
+              "vi": "Những người ủng hộ quan điểm đối lập cho rằng kế hoạch nghề nghiệp cần thực tế vì nhu cầu thị trường lao động, năng khiếu và chi phí đào tạo đặt ra những ràng buộc thực sự.",
+              "idea": "Những người ủng hộ quan điểm đối lập cho rằng kế hoạch nghề",
               "words": [
-                "training costs impose real"
+                "training costs impose real constraints"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: training costs impose real."
+              "structure": "Supporters of the opposing view argue that, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: training costs impose real constraints."
             },
             "b1s2": {
               "section": "body1",
@@ -27266,7 +27266,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: replaced by enthusiasm alone."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: replaced by enthusiasm alone."
             },
             "b1_six_e_branch": {
               "section": "body1",
@@ -27278,8 +27278,8 @@
                 "young person"
               ],
               "mark": "S3",
-              "title": "Nối về đề bài",
-              "structure": "Kết quả của đoạn → câu trả lời trực tiếp cho đề bài/lập trường"
+              "title": "Giới hạn/điều kiện",
+              "structure": "[Giới hạn/điều kiện] điều kiện làm luận điểm chính xác hơn — cụm then chốt: facing few paid openings."
             },
             "b1_six_e_detail": {
               "section": "body1",
@@ -27292,7 +27292,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: expect several years of prior experience."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: expect several years of prior experience."
             },
             "b1_six_e_result": {
               "section": "body1",
@@ -27305,7 +27305,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: adjacent entry role."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: adjacent entry role."
             }
           }
         },
@@ -29964,7 +29964,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: common idea of modern."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: common idea of modern."
             },
             "b1s2": {
               "section": "body1",
@@ -29976,7 +29976,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: office life in ways."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: office life in ways."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -29989,7 +29989,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: make a style familiar."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: make a style familiar."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -30002,7 +30002,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: see particular clothes."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: see particular clothes."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -30011,11 +30011,11 @@
               "idea": "Khi nhà bán lẻ đưa ra món tương tự, khách",
               "words": [
                 "offer similar items",
-                "have a picture of"
+                "have a picture of when"
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: offer similar items."
+              "structure": "When, [Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: offer similar items."
             },
             "b1partialfix_de39_default_body1_editorial_2026_alternative_ill1": {
               "section": "body1",
@@ -30028,7 +30028,7 @@
               ],
               "mark": "S6",
               "title": "Minh họa",
-              "structure": "For example, [trường hợp cụ thể] + [kết quả minh họa đúng logic] — cụm then chốt: a simple blazer."
+              "structure": "For instance, [Minh họa] trường hợp cụ thể khớp luận điểm đoạn, không thêm luận điểm mới — cụm then chốt: a simple blazer."
             }
           }
         },
@@ -30596,15 +30596,15 @@
           "editorial_2026_alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of this view argue that individuals should also save for retirement because public pension systems face financial pressure as populations age.",
-              "vi": "Những người ủng hộ quan điểm này cho rằng cá nhân cũng nên tiết kiệm cho tuổi hưu vì hệ thống lương hưu công chịu áp lực tài chính khi dân số già hóa.",
-              "idea": "Những người ủng hộ quan điểm này cho rằng cá nhân cũng nên tiết kiệm",
+              "en": "Supporters of the opposing view argue that individuals should save for retirement because public pension systems face financial pressure as populations age.",
+              "vi": "Những người ủng hộ quan điểm đối lập cho rằng cá nhân nên tiết kiệm cho tuổi nghỉ hưu vì hệ thống lương hưu công chịu áp lực tài chính khi dân số già đi.",
+              "idea": "Những người ủng hộ quan điểm đối lập cho rằng cá nhân",
               "words": [
-                "public pension systems face"
+                "public pension systems face financial"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: public pension systems face."
+              "structure": "Supporters of the opposing view argue that, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: public pension systems face financial."
             },
             "b1s2": {
               "section": "body1",
@@ -30616,7 +30616,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: workers expect the state."
+              "structure": "If, [Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: workers expect the state."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -30629,7 +30629,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: voluntary payroll deduction."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: voluntary payroll deduction."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -30641,7 +30641,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: chosen amount."
+              "structure": "If, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: chosen amount."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -30654,7 +30654,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: set aside a large sum."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: set aside a large sum."
             }
           }
         },
@@ -31543,11 +31543,11 @@
               "vi": "Mọi người tìm hiểu lịch sử gia đình vì hồ sơ số và các dịch vụ gia phả trực tuyến giúp quá khứ dễ tiếp cận hơn.",
               "idea": "Mọi người tìm hiểu lịch sử gia đình vì hồ sơ số",
               "words": [
-                "online family-history services make"
+                "online family-history services make the past"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: online family-history services make."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: online family-history services make the past."
             },
             "b1s2": {
               "section": "body1",
@@ -31559,7 +31559,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: tracing a family line."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: tracing a family line."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -31572,7 +31572,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: follow a single clue."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: follow a single clue."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -31585,7 +31585,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: census record."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: census record."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -31598,7 +31598,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: fuller picture of a relative's life."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: fuller picture of a relative's life."
             }
           }
         },
@@ -36520,15 +36520,15 @@
           "editorial_2026_alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of this view argue that adults should normally be free to choose risky sports because informed people routinely accept risk in many areas of life.",
-              "vi": "Những người ủng hộ quan điểm này cho rằng người trưởng thành thông thường nên được tự do chọn thể thao mạo hiểm vì người có đầy đủ thông tin vẫn chấp nhận rủi ro trong nhiều lĩnh vực của cuộc sống.",
-              "idea": "Những người ủng hộ quan điểm này cho rằng người trưởng thành thông thường",
+              "en": "Supporters of the opposing view argue that adults should normally be free to choose risky sports because informed people routinely accept risk in many areas of life.",
+              "vi": "Những người ủng hộ quan điểm đối lập cho rằng người trưởng thành thông thường nên được tự do chọn thể thao mạo hiểm vì người có đầy đủ thông tin vẫn chấp nhận rủi ro trong nhiều lĩnh vực của cuộc sống.",
+              "idea": "Những người ủng hộ quan điểm đối lập cho rằng người trưởng thành thông thường",
               "words": [
                 "informed people routinely accept"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: informed people routinely accept."
+              "structure": "Supporters of the opposing view argue that, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: informed people routinely accept."
             },
             "b1s2": {
               "section": "body1",
@@ -36540,7 +36540,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: reduce danger without removing."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: reduce danger without removing."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -36552,7 +36552,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: attempt more demanding challenges."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: attempt more demanding challenges."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -36565,7 +36565,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: receive feedback."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: receive feedback."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -36577,7 +36577,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: next level."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: next level."
             }
           }
         },
@@ -38205,7 +38205,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: reliable childcare arrangements."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: reliable childcare arrangements."
             },
             "b2s2": {
               "section": "body2",
@@ -38217,7 +38217,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: caregiving capacity."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: caregiving capacity."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -38230,7 +38230,7 @@
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[Lý do độc lập bổ sung] + [phạm vi áp dụng] — cụm then chốt: arrange reliable time."
+              "structure": "[Lý do bổ sung] độc lập với lý do trực tiếp, cùng đỡ luận điểm đoạn — cụm then chốt: arrange reliable time."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -38242,7 +38242,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: predictable hours."
+              "structure": "For example, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: predictable hours."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -38254,7 +38254,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: make daily care more reliable."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: make daily care more reliable."
             }
           }
         },
@@ -39949,7 +39949,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: majority allocation for science."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: majority allocation for science."
             },
             "b1s2": {
               "section": "body1",
@@ -39962,7 +39962,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: creative skills."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: creative skills."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -39974,7 +39974,7 @@
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[Lý do độc lập bổ sung] + [phạm vi áp dụng] — cụm then chốt: rigid rule."
+              "structure": "[Lý do bổ sung] độc lập với lý do trực tiếp, cùng đỡ luận điểm đoạn — cụm then chốt: rigid rule."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -39987,7 +39987,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: resolve its main shortage."
+              "structure": "If, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: resolve its main shortage."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -40000,7 +40000,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: make a practical difference."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: make a practical difference."
             }
           }
         },
@@ -40570,7 +40570,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: largest share of teaching funds."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: largest share of teaching funds."
             },
             "b1s2": {
               "section": "body1",
@@ -40583,7 +40583,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: interpret evidence."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: interpret evidence."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -40596,7 +40596,7 @@
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[Lý do độc lập bổ sung] + [phạm vi áp dụng] — cụm then chốt: hold back industries."
+              "structure": "[Lý do bổ sung] độc lập với lý do trực tiếp, cùng đỡ luận điểm đoạn — cụm then chốt: hold back industries."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -40609,7 +40609,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: maintain specialist machines."
+              "structure": "For example, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: maintain specialist machines."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -40621,7 +40621,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: ordinary classroom places."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: ordinary classroom places."
             }
           }
         },
@@ -41196,7 +41196,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: still inspire young people."
+              "structure": "Admittedly, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: still inspire young people."
             },
             "b1s2": {
               "section": "body1",
@@ -41208,7 +41208,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: successful person work hard."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: successful person work hard."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -41221,7 +41221,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: attempt something unfamiliar."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: attempt something unfamiliar."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -41234,7 +41234,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: sought feedback."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: sought feedback."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -41247,7 +41247,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: enter a competition."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: enter a competition."
             }
           }
         },
@@ -42740,15 +42740,15 @@
           "editorial_2026_alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of this view argue that rapid robot adoption can harm society when machines replace jobs or make high-stakes decisions without adequate accountability.",
-              "vi": "Những người ủng hộ quan điểm này cho rằng việc áp dụng robot quá nhanh có thể gây hại khi máy móc thay thế việc làm hoặc đưa ra quyết định quan trọng mà thiếu trách nhiệm giải trình.",
-              "idea": "Những người ủng hộ quan điểm này cho rằng việc áp dụng robot quá nhanh có thể gây",
+              "en": "Supporters of the opposing view argue that rapid robot adoption can harm society when machines replace jobs or make high-stakes decisions without adequate accountability.",
+              "vi": "Những người ủng hộ quan điểm đối lập cho rằng việc áp dụng robot quá nhanh có thể gây hại khi máy móc thay thế việc làm hoặc đưa ra quyết định quan trọng mà thiếu trách nhiệm giải trình.",
+              "idea": "Những người ủng hộ quan điểm đối lập cho rằng việc áp dụng",
               "words": [
-                "make high-stakes decisions without"
+                "make high-stakes decisions without adequate accountability"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: make high-stakes decisions without."
+              "structure": "Supporters of the opposing view argue that, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: make high-stakes decisions without adequate accountability."
             },
             "b1s2": {
               "section": "body1",
@@ -42760,7 +42760,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: design errors at large."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: design errors at large."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -42773,7 +42773,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: design error."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: design error."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -42786,7 +42786,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: misclassifies an unusual component."
+              "structure": "If, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: misclassifies an unusual component."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -42799,7 +42799,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: automated decisions."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: automated decisions."
             }
           }
         },
@@ -47266,15 +47266,15 @@
           "editorial_2026_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "Supporters of the second view argue that studying history remains valuable because present institutions and conflicts are products of earlier decisions and relationships.",
-              "vi": "Những người ủng hộ quan điểm thứ hai cho rằng nghiên cứu lịch sử vẫn có giá trị vì các thể chế và xung đột hiện tại là sản phẩm của những quyết định và mối quan hệ trước đây.",
-              "idea": "Những người ủng hộ quan điểm thứ hai cho rằng nghiên cứu lịch sử vẫn có giá trị",
+              "en": "Supporters of studying the past argue that history remains valuable because present institutions and conflicts are products of earlier decisions and relationships.",
+              "vi": "Những người ủng hộ việc nghiên cứu quá khứ cho rằng lịch sử vẫn có giá trị vì thể chế và xung đột hiện nay là sản phẩm của những quyết định và mối quan hệ trước đây.",
+              "idea": "Những người ủng hộ việc nghiên cứu quá khứ cho rằng lịch sử",
               "words": [
-                "studying history remains valuable"
+                "Supporters of studying the past"
               ],
               "mark": "S1",
-              "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: studying history remains valuable."
+              "title": "Luận điểm chính (phía được nêu tên)",
+              "structure": "Supporters of studying the past argue that, [Chủ thể] + [động từ chính] + [bổ ngữ/phạm vi] — cụm then chốt: Supporters of studying the past."
             },
             "b2s2": {
               "section": "body2",
@@ -47286,7 +47286,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: social attitudes developed helps."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: social attitudes developed helps."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -47298,7 +47298,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: eligibility rules."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: eligibility rules."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -47310,7 +47310,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: proof of a fixed address."
+              "structure": "For example, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: proof of a fixed address."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -47323,7 +47323,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: policy makers."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: policy makers."
             }
           }
         },
@@ -48383,15 +48383,15 @@
           "editorial_2026_alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Admittedly, public libraries are not obsolete because they provide services that personal technology does not distribute equally.",
-              "vi": "Phải thừa nhận rằng thư viện công không lỗi thời vì cung cấp dịch vụ mà công nghệ cá nhân không được phân phối bình đẳng.",
-              "idea": "Phải thừa nhận rằng thư viện công không lỗi thời vì cung cấp dịch vụ",
+              "en": "Admittedly, libraries still provide study space, equipment and professional help that personal technology does not distribute equally to everyone.",
+              "vi": "Phải thừa nhận thư viện vẫn cung cấp không gian học, thiết bị và hỗ trợ chuyên môn mà công nghệ cá nhân không phân phối đồng đều cho mọi người.",
+              "idea": "Phải thừa nhận thư viện vẫn cung cấp không gian học",
               "words": [
                 "personal technology does not"
               ],
               "mark": "S1",
-              "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: personal technology does not."
+              "title": "Luận điểm chính (nhượng bộ)",
+              "structure": "Admittedly, [Chủ thể] + [động từ chính] + [bổ ngữ/phạm vi] — cụm then chốt: personal technology does not."
             },
             "b1s2": {
               "section": "body1",
@@ -48403,7 +48403,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: offer quiet study space."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: offer quiet study space."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -48415,7 +48415,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: undated article."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: undated article."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -48428,7 +48428,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: identify the publisher."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: identify the publisher."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -48441,7 +48441,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: verify a claim."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: verify a claim."
             }
           }
         },
@@ -48516,15 +48516,15 @@
           "editorial_2026_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "Digital technology has replaced some traditional library functions because vast collections can now be searched remotely at low marginal cost.",
-              "vi": "Công nghệ số đã thay thế một số chức năng truyền thống của thư viện vì kho tài liệu lớn hiện có thể tìm kiếm từ xa với chi phí biên thấp.",
-              "idea": "Công nghệ số đã thay thế một số chức năng truyền thống của thư viện",
+              "en": "Digital technology has replaced the core lending and reference functions of libraries, because vast collections can now be searched and borrowed remotely at low marginal cost.",
+              "vi": "Công nghệ số đã thay chức năng lõi mượn sách và tra cứu của thư viện, vì kho tài liệu lớn hiện có thể tìm kiếm và mượn từ xa với chi phí biên thấp.",
+              "idea": "Công nghệ số đã thay chức năng lõi mượn sách và tra cứu của thư viện",
               "words": [
-                "searched remotely at low"
+                "Digital technology has replaced"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: searched remotely at low."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: Digital technology has replaced."
             },
             "b2s2": {
               "section": "body2",
@@ -48536,7 +48536,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: online reference tools reduce."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: online reference tools reduce."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -48549,7 +48549,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: digital edition."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: digital edition."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -48562,7 +48562,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: simultaneous borrowing."
+              "structure": "If, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: simultaneous borrowing."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -48575,7 +48575,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: digital collection."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: digital collection."
             }
           }
         },
@@ -48834,15 +48834,15 @@
           "editorial_2026_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "Recycling improves when governments make separation simple and attach clear costs to avoidable waste.",
-              "vi": "Tái chế được cải thiện khi chính phủ làm việc phân loại đơn giản và gắn chi phí rõ ràng với lượng rác có thể tránh được.",
-              "idea": "Tái chế được cải thiện khi chính phủ làm việc phân loại đơn giản",
+              "en": "Recycling improves when governments make separation simple and reward people for returning materials.",
+              "vi": "Tái chế cải thiện khi chính phủ làm việc phân loại đơn giản và thưởng người dân trả lại vật liệu.",
+              "idea": "Tái chế cải thiện khi chính phủ làm việc phân loại đơn giản",
               "words": [
                 "governments make separation simple"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: governments make separation simple."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: governments make separation simple."
             },
             "b2s2": {
               "section": "body2",
@@ -48854,7 +48854,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: deposit-return schemes can combine."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: deposit-return schemes can combine."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -48867,7 +48867,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: deposit on a drinks container."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: deposit on a drinks container."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -48880,7 +48880,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: receive the refund."
+              "structure": "If, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: receive the refund."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -48893,7 +48893,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: giving up money."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: giving up money."
             }
           }
         },
@@ -49151,15 +49151,15 @@
           "editorial_2026_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "Higher pay for senior managers can be justified because their decisions may affect large budgets, many employees and the survival of an organisation.",
-              "vi": "Mức lương cao hơn cho quản lý cấp cao có thể được biện minh vì quyết định của họ có thể ảnh hưởng ngân sách lớn, nhiều nhân viên và sự tồn tại của tổ chức.",
-              "idea": "Mức lương cao hơn cho quản lý cấp cao có thể được biện minh",
+              "en": "Substantially higher pay for senior managers can be justified because their decisions may affect large budgets, many employees and the survival of an organisation.",
+              "vi": "Lương cao hơn đáng kể cho quản lý cấp cao có thể chính đáng vì quyết định của họ ảnh hưởng ngân sách lớn, nhiều nhân viên và sự tồn tại của tổ chức.",
+              "idea": "Lương cao hơn đáng kể cho quản lý cấp cao có thể chính đáng",
               "words": [
-                "Higher pay for senior"
+                "higher pay for senior"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: Higher pay for senior."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: higher pay for senior."
             },
             "b2s2": {
               "section": "body2",
@@ -49171,7 +49171,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: compensate for high responsibility."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: compensate for high responsibility."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -49184,7 +49184,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: recover from serious losses."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: recover from serious losses."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -49197,7 +49197,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: competitive salary."
+              "structure": "If, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: competitive salary."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -49210,7 +49210,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: identify which operations to preserve."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: identify which operations to preserve."
             }
           }
         },
@@ -51846,15 +51846,15 @@
           "alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of the opposing view argue that parents are the earliest and most influential teachers of environmental values.",
-              "vi": "Những người ủng hộ học tại nhà cho rằng cha mẹ là người thầy sớm nhất và có ảnh hưởng nhất về giá trị môi trường.",
-              "idea": "Những người ủng hộ học tại nhà cho rằng cha mẹ là người thầy sớm nhất",
+              "en": "Supporters of teaching at home argue that parents are the earliest and most influential teachers of environmental values.",
+              "vi": "Những người ủng hộ dạy tại nhà cho rằng cha mẹ là giáo viên sớm nhất và ảnh hưởng nhất về giá trị môi trường.",
+              "idea": "Những người ủng hộ dạy tại nhà cho rằng cha mẹ là giáo viên sớm nhất",
               "words": [
                 "influential teachers of environmental"
               ],
               "mark": "S1",
-              "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: influential teachers of environmental."
+              "title": "Luận điểm chính (phía được nêu tên)",
+              "structure": "Supporters of teaching at home argue that, [Chủ thể] + [động từ chính] + [bổ ngữ/phạm vi] — cụm then chốt: influential teachers of environmental."
             },
             "b1s2": {
               "section": "body1",
@@ -51866,7 +51866,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: reusing containers build lasting."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: reusing containers build lasting."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -51879,7 +51879,7 @@
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[Lý do độc lập bổ sung] + [phạm vi áp dụng] — cụm then chốt: compare two products."
+              "structure": "[Lý do bổ sung] độc lập với lý do trực tiếp, cùng đỡ luận điểm đoạn — cụm then chốt: compare two products."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -51891,7 +51891,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: lightly packaged option."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: lightly packaged option."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -51903,7 +51903,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: waste can be avoided."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: waste can be avoided."
             }
           }
         },
@@ -53100,7 +53100,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: costs and inconvenience."
+              "structure": "Admittedly, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: costs and inconvenience."
             },
             "b1s2": {
               "section": "body1",
@@ -53112,7 +53112,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: repeatedly testing competent drivers."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: repeatedly testing competent drivers."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -53124,7 +53124,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: obey every limit."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: obey every limit."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -53136,7 +53136,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: follow the rule."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: follow the rule."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -53148,7 +53148,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: source of danger."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: source of danger."
             }
           }
         },
@@ -56058,7 +56058,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: adapted to their needs."
+              "structure": "However, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: adapted to their needs."
             },
             "b2s2": {
               "section": "body2",
@@ -56070,7 +56070,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: communication goals."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: communication goals."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -56083,7 +56083,7 @@
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[Lý do độc lập bổ sung] + [phạm vi áp dụng] — cụm then chốt: ask for directions."
+              "structure": "[Lý do bổ sung] độc lập với lý do trực tiếp, cùng đỡ luận điểm đoạn — cụm then chốt: ask for directions."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -56096,7 +56096,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: basic course."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: basic course."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -56109,7 +56109,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: realistic goal."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: realistic goal."
             }
           }
         },
@@ -56689,7 +56689,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: workers' freedom to earn."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: workers' freedom to earn."
             },
             "b2s2": {
               "section": "body2",
@@ -56701,7 +56701,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: overtime pay."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: overtime pay."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -56714,7 +56714,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: sudden staff shortage."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: sudden staff shortage."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -56727,7 +56727,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: split the remaining shifts."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: split the remaining shifts."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -56739,7 +56739,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: raises costs."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: raises costs."
             }
           }
         },
@@ -58257,15 +58257,15 @@
           "editorial_2026_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "Money, appearance and social background can also strongly shape success because they affect access to opportunities before effort is rewarded.",
-              "vi": "Tiền bạc, ngoại hình và nền tảng xã hội cũng có thể định hình mạnh thành công vì chúng ảnh hưởng khả năng tiếp cận cơ hội trước khi nỗ lực được ghi nhận.",
-              "idea": "Tiền bạc, ngoại hình và nền tảng xã hội cũng có thể định hình mạnh thành công",
+              "en": "Money and appearance often matter more than effort alone because they decide who gets access to opportunities before hard work is rewarded.",
+              "vi": "Tiền bạc và ngoại hình thường quan trọng hơn nỗ lực đơn thuần vì chúng quyết định ai được tiếp cận cơ hội trước khi sự chăm chỉ được ghi nhận.",
+              "idea": "Tiền bạc và ngoại hình thường quan trọng hơn nỗ lực đơn thuần",
               "words": [
-                "affect access to opportunities"
+                "Money and appearance often"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: affect access to opportunities."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: Money and appearance often."
             },
             "b2s2": {
               "section": "body2",
@@ -58277,7 +58277,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: first impressions in industries."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: first impressions in industries."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -58290,7 +58290,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: demonstrate other abilities."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: demonstrate other abilities."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -58303,7 +58303,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: fits a client's brief."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: fits a client's brief."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -58316,7 +58316,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: first cut."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: first cut."
             }
           }
         },
@@ -58584,7 +58584,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: Simply moving more people."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: Simply moving more people."
             },
             "b2s2": {
               "section": "body2",
@@ -58596,20 +58596,20 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: demand on the same roads."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: demand on the same roads."
             },
             "b2_six_a_branch": {
               "section": "body2",
-              "en": "Residents of a small town may drive to a city for routine appointments because similar services are unavailable nearby.",
-              "vi": "Cư dân thị trấn nhỏ có thể lái xe đến thành phố cho các lịch hẹn thường lệ vì gần nhà không có dịch vụ tương tự.",
-              "idea": "Cư dân thị trấn nhỏ có thể lái xe đến thành phố cho các lịch hẹn thường lệ",
+              "en": "Reducing journeys where people already live is a different response: residents of a small town may drive to a city for routine appointments because similar services are unavailable nearby.",
+              "vi": "Giảm nhu cầu đi lại ngay tại nơi người dân đang sống là một cách ứng phó khác: cư dân thị trấn nhỏ có thể phải lái xe vào thành phố cho những cuộc hẹn thường lệ vì gần nhà không có dịch vụ tương tự.",
+              "idea": "Giảm nhu cầu đi lại ngay tại nơi người dân đang sống",
               "words": [
                 "routine appointments",
                 "similar services"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: routine appointments."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: routine appointments."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -58622,7 +58622,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: complete the same tasks."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: complete the same tasks."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -58635,7 +58635,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: leave their homes."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: leave their homes."
             }
           }
         },
@@ -60793,7 +60793,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: climate impacts become progressively."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: climate impacts become progressively."
             },
             "b2s2": {
               "section": "body2",
@@ -60805,7 +60805,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: conditions beyond human heat."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: conditions beyond human heat."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -60818,7 +60818,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: flood-damaged building."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: flood-damaged building."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -60831,7 +60831,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: recreate the population."
+              "structure": "If, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: recreate the population."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -60844,7 +60844,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: remove a role."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: remove a role."
             },
             "b2partialfix_de85_largely_disagree_body2_editorial_2026_alternative_ill1": {
               "section": "body2",
@@ -60857,7 +60857,7 @@
               ],
               "mark": "S6",
               "title": "Minh họa",
-              "structure": "For example, [trường hợp cụ thể] + [kết quả minh họa đúng logic] — cụm then chốt: rebuild its sea wall."
+              "structure": "For example, [Minh họa] trường hợp cụ thể khớp luận điểm đoạn, không thêm luận điểm mới — cụm then chốt: rebuild its sea wall."
             }
           }
         },
@@ -62241,15 +62241,15 @@
           "editorial_2026_alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Admittedly, some limits on crime reporting are justified because graphic operational details can harm victims or prejudice trials.",
-              "vi": "Phải thừa nhận rằng một số giới hạn với đưa tin tội phạm là hợp lý vì chi tiết tác nghiệp hoặc hình ảnh quá mức có thể gây hại nạn nhân hoặc ảnh hưởng xét xử.",
-              "idea": "Phải thừa nhận rằng một số giới hạn với đưa tin tội phạm là hợp lý",
+              "en": "Admittedly, graphic details about how a crime was committed can harm victims or prejudice trials, but that is a reason for editorial restraint under existing law, not for new legal limits on reporting.",
+              "vi": "Phải thừa nhận rằng chi tiết gây sốc hoặc chi tiết về cách thức thực hiện tội phạm có thể gây hại nạn nhân hoặc ảnh hưởng bất lợi tới xét xử, nhưng đó là lý do để kiềm chế biên tập theo luật hiện hành, không phải để ban hành giới hạn pháp lý mới đối với đưa tin.",
+              "idea": "Phải thừa nhận rằng chi tiết gây sốc hoặc chi tiết về cách",
               "words": [
-                "limits on crime reporting"
+                "graphic details about how"
               ],
               "mark": "S1",
-              "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: limits on crime reporting."
+              "title": "Luận điểm chính (nhượng bộ)",
+              "structure": "Admittedly, [Chủ thể] + [động từ chính] + [bổ ngữ/phạm vi] — cụm then chốt: graphic details about how."
             },
             "b1s2": {
               "section": "body1",
@@ -62261,7 +62261,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: unverified accusations before legal."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: unverified accusations before legal."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -62274,7 +62274,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: unverified claim in a headline."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: unverified claim in a headline."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -62287,7 +62287,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: remember the accusation."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: remember the accusation."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -62300,7 +62300,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: reach fewer people."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: reach fewer people."
             }
           }
         },
@@ -63032,7 +63032,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: remains bounded by cooperation."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: remains bounded by cooperation."
             },
             "b2s2": {
               "section": "body2",
@@ -63044,7 +63044,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: sole measure of self-worth."
+              "structure": "When, [Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: sole measure of self-worth."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -63057,7 +63057,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: keep useful leads."
+              "structure": "If, [Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: keep useful leads."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -63070,7 +63070,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: Helping another employee."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: Helping another employee."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -63083,7 +63083,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: handle customers."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: handle customers."
             }
           }
         },
@@ -63520,15 +63520,15 @@
           "editorial_2026_alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Admittedly, schools should teach standards of behaviour because learning occurs in a shared environment that requires cooperation and respect.",
-              "vi": "Phải thừa nhận rằng trường học nên dạy chuẩn mực hành vi vì việc học diễn ra trong môi trường chung đòi hỏi hợp tác và tôn trọng.",
-              "idea": "Phải thừa nhận rằng trường học nên dạy chuẩn mực hành vi",
+              "en": "Admittedly, schools must maintain classroom routines so that children can learn together, but teaching standards of behaviour is primarily the family role.",
+              "vi": "Phải thừa nhận rằng trường phải duy trì nếp sinh hoạt lớp để trẻ học cùng nhau, nhưng dạy chuẩn mực hành vi chủ yếu là vai trò của gia đình.",
+              "idea": "Phải thừa nhận rằng trường phải duy trì nếp sinh hoạt lớp để trẻ học cùng nhau",
               "words": [
-                "teach standards of behaviour"
+                "schools must maintain classroom"
               ],
               "mark": "S1",
-              "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: teach standards of behaviour."
+              "title": "Luận điểm chính (nhượng bộ)",
+              "structure": "Admittedly, [Chủ thể] + [động từ chính] + [bổ ngữ/phạm vi] — cụm then chốt: schools must maintain classroom."
             },
             "b1s2": {
               "section": "body1",
@@ -63540,7 +63540,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: Teachers need to establish."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: Teachers need to establish."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -63553,7 +63553,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: share equipment."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: share equipment."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -63566,7 +63566,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: raise a concern."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: raise a concern."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -63578,7 +63578,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: common result."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: common result."
             }
           }
         },
@@ -75300,11 +75300,11 @@
               "vi": "Phải thừa nhận rằng tù giam chắc chắn đóng vai trò thiết yếu trong việc bảo vệ xã hội khỏi tội phạm nguy hiểm và răn đe các tội nghiêm trọng.",
               "idea": "Phải thừa nhận rằng tù giam chắc chắn đóng vai trò thiết yếu trong việc bảo vệ xã",
               "words": [
-                "essential role in protecting"
+                "essential role in protecting society"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: essential role in protecting."
+              "structure": "Admittedly, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: essential role in protecting society."
             },
             "b1s2": {
               "section": "body1",
@@ -75316,20 +75316,20 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: society prevents further harm."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: society prevents further harm."
             },
             "b1_six_a_branch": {
               "section": "body1",
-              "en": "A person considering an offence may pay little attention to the length of a prison sentence if they assume they will never be identified.",
-              "vi": "Người cân nhắc phạm tội có thể ít quan tâm án tù dài bao lâu nếu cho rằng sẽ không bao giờ bị nhận diện.",
-              "idea": "Người cân nhắc phạm tội có thể ít quan tâm án tù dài bao lâu",
+              "en": "Deterrence, however, depends on detection: a person considering an offence may pay little attention to the length of a prison sentence if they assume they will never be identified.",
+              "vi": "Tuy nhiên, tác dụng răn đe phụ thuộc vào khả năng bị phát hiện: người đang cân nhắc phạm tội có thể ít để ý đến độ dài án tù nếu cho rằng mình sẽ không bao giờ bị nhận diện.",
+              "idea": "Tuy nhiên, tác dụng răn đe phụ thuộc vào khả năng bị phát",
               "words": [
                 "pay little attention",
                 "considering an offence"
               ],
               "mark": "S3",
-              "title": "Lý do bổ sung",
-              "structure": "[Lý do độc lập bổ sung] + [phạm vi áp dụng] — cụm then chốt: pay little attention."
+              "title": "Giới hạn/điều kiện",
+              "structure": "[Giới hạn/điều kiện] điều kiện làm luận điểm chính xác hơn — cụm then chốt: pay little attention."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -75342,20 +75342,19 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: makes the possible punishment."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: makes the possible punishment."
             },
             "b1_six_a_result": {
               "section": "body1",
-              "en": "The same prison sentence can therefore have a different deterrent effect in places where detection is more or less likely.",
-              "vi": "Cùng án tù có thể có tác dụng răn đe khác nhau ở nơi khả năng phát hiện cao hoặc thấp hơn.",
-              "idea": "Cùng án tù có thể có tác dụng răn đe khác nhau ở nơi khả năng phát hiện cao",
+              "en": "The same prison sentence can therefore deter in one place and fail to deter in another, depending on how likely detection is.",
+              "vi": "Vì vậy, cùng một án tù có thể răn đe ở nơi này nhưng không răn đe được ở nơi khác, tùy thuộc khả năng bị phát hiện cao hay thấp.",
+              "idea": "Vì vậy, cùng một án tù có thể răn đe ở nơi",
               "words": [
-                "deterrent effect",
                 "same prison sentence"
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: deterrent effect."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: same prison sentence."
             }
           }
         },
@@ -84190,11 +84189,11 @@
               "vi": "Phải thừa nhận rằng truyền thông số và nghe nhìn có thể cải thiện học tập khi minh họa quá trình, cung cấp mô phỏng và cho phép luyện tập tương tác.",
               "idea": "Phải thừa nhận rằng truyền thông số và nghe nhìn có thể cải thiện học tập",
               "words": [
-                "audiovisual media can improve"
+                "audiovisual media can improve learning"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: audiovisual media can improve."
+              "structure": "Admittedly, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: audiovisual media can improve learning."
             },
             "b1s2": {
               "section": "body1",
@@ -84202,11 +84201,11 @@
               "vi": "Hoạt hình, video minh họa và phần mềm giáo dục có thể làm nội dung trừu tượng cụ thể hơn và cung cấp phản hồi ngay.",
               "idea": "Hoạt hình, video minh họa và phần mềm giáo dục có thể làm nội dung trừu tượng",
               "words": [
-                "educational software can make"
+                "educational software can make abstract"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: educational software can make."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: educational software can make abstract."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -84219,7 +84218,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: test the prediction."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: test the prediction."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -84232,7 +84231,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: repeat the trial."
+              "structure": "If, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: repeat the trial."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -84245,7 +84244,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: revise the assumption."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: revise the assumption."
             }
           }
         },
@@ -84327,7 +84326,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: sustained reading develops comprehension."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: sustained reading develops comprehension."
             },
             "b2s2": {
               "section": "body2",
@@ -84335,11 +84334,11 @@
               "vi": "Sách cho phép người học kiểm soát tốc độ, ghi chú và xem lại nội dung chi tiết mà không bị phân tán hoặc lệ thuộc nhịp của truyền thông nghe nhìn.",
               "idea": "Sách cho phép người học kiểm soát tốc độ, ghi chú và xem lại nội dung chi",
               "words": [
-                "revisit detailed material without"
+                "revisit detailed material without the distraction"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: revisit detailed material without."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: revisit detailed material without the distraction."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -84352,7 +84351,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: a character's decision."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: a character's decision."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -84365,7 +84364,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: defend an answer in a class discussion."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: defend an answer in a class discussion."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -84378,7 +84377,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: an immediate purpose."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: an immediate purpose."
             }
           }
         },
@@ -85266,7 +85265,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: Economic development can raise."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: Economic development can raise."
             },
             "b2s2": {
               "section": "body2",
@@ -85278,7 +85277,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: larger productive economy gives."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: larger productive economy gives."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -85291,7 +85290,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: A growing local economy."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: A growing local economy."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -85304,7 +85303,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: reach schools or clinics."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: reach schools or clinics."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -85317,7 +85316,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: improved access."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: improved access."
             }
           }
         },
@@ -85879,15 +85878,15 @@
           "editorial_2026_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "Cycling use rises when cities create a connected network that makes short trips safe and convenient.",
+              "en": "Bicycle use rises when cities create a connected network that makes short trips safe and convenient.",
               "vi": "Việc sử dụng xe đạp tăng khi thành phố tạo một mạng lưới kết nối giúp các chuyến đi ngắn trở nên an toàn và tiện lợi.",
-              "idea": "Việc sử dụng xe đạp tăng khi thành phố tạo một mạng lưới kết nối giúp các chuyến",
+              "idea": "Việc sử dụng xe đạp tăng khi thành phố tạo một mạng lưới",
               "words": [
                 "makes short trips safe"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: makes short trips safe."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: makes short trips safe."
             },
             "b2s2": {
               "section": "body2",
@@ -85895,11 +85894,11 @@
               "vi": "Làn xe đạp được bảo vệ, chỗ đỗ an toàn và kết nối với giao thông công cộng làm giảm cả lo ngại an toàn lẫn giới hạn thực tế của việc đi xe đạp.",
               "idea": "Làn xe đạp được bảo vệ, chỗ đỗ an toàn và kết nối với giao thông công cộng",
               "words": [
-                "public transport reduce both"
+                "public transport reduce both safety"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: public transport reduce both."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: public transport reduce both safety."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -85912,7 +85911,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: Secure bicycle parking."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: Secure bicycle parking."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -85925,7 +85924,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: leave the bicycle near the platform."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: leave the bicycle near the platform."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -85938,7 +85937,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: beyond comfortable cycling distance."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: beyond comfortable cycling distance."
             }
           }
         },
@@ -88373,7 +88372,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: targets harder to attack."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: targets harder to attack."
             },
             "b2s2": {
               "section": "body2",
@@ -88381,11 +88380,11 @@
               "vi": "Camera, hồ sơ số, bảo mật sinh trắc và phân tích dữ liệu có thể cung cấp bằng chứng, nhận diện mô hình và răn đe vi phạm trong môi trường được giám sát.",
               "idea": "Camera, hồ sơ số, bảo mật sinh trắc và phân tích dữ liệu có thể cung cấp",
               "words": [
-                "deter offences in monitored"
+                "deter offences in monitored settings"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: deter offences in monitored."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: deter offences in monitored settings."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -88398,7 +88397,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: pause a transaction."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: pause a transaction."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -88411,7 +88410,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: authorise the payment."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: authorise the payment."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -88424,7 +88423,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: prevents a loss."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: prevents a loss."
             }
           }
         },
@@ -89477,27 +89476,27 @@
           "alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "The arts provide unique insights into human emotion and subjective experience that science and technology cannot replicate.",
-              "vi": "Nghệ thuật cung cấp hiểu biết độc đáo về cảm xúc con người và trải nghiệm chủ quan mà khoa học và công nghệ không thể tái tạo.",
-              "idea": "Nghệ thuật cung cấp hiểu biết độc đáo về cảm xúc con người",
+              "en": "The arts provide insights into human emotion and subjective experience that scientific measurement alone does not convey in the same way.",
+              "vi": "Nghệ thuật đem lại hiểu biết về cảm xúc con người và trải nghiệm chủ quan mà riêng phép đo khoa học không truyền tải theo cùng một cách.",
+              "idea": "Nghệ thuật đem lại hiểu biết về cảm xúc con người",
               "words": [
-                "arts provide unique insights"
+                "The arts provide insights"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: arts provide unique insights."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: The arts provide insights."
             },
             "b1s2": {
               "section": "body1",
-              "en": "While science can measure physical phenomena, it cannot fully express love, grief, joy, or the complexity of the human condition.",
-              "vi": "Trong khi khoa học có thể đo lường hiện tượng vật lý, nó không thể diễn đạt đầy đủ tình yêu, đau buồn, niềm vui hay sự phức tạp của thân phận con người.",
-              "idea": "Trong khi khoa học có thể đo lường hiện tượng vật lý, nó không thể diễn đạt",
+              "en": "While science can measure and report on emotion, it does not let audiences inhabit love, grief or joy from inside a particular life.",
+              "vi": "Trong khi khoa học có thể đo lường và báo cáo về cảm xúc, nó không cho khán giả sống trong tình yêu, đau buồn hay niềm vui từ bên trong một cuộc đời cụ thể.",
+              "idea": "Trong khi khoa học có thể đo lường và báo cáo về cảm xúc",
               "words": [
-                "cannot fully express love"
+                "While science can measure"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: cannot fully express love."
+              "structure": "While, [Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: While science can measure."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -89510,7 +89509,7 @@
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[Lý do độc lập bổ sung] + [phạm vi áp dụng] — cụm then chốt: a family disagreement."
+              "structure": "[Lý do bổ sung] độc lập với lý do trực tiếp, cùng đỡ luận điểm đoạn — cụm then chốt: a family disagreement."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -89523,7 +89522,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: acquire different meanings."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: acquire different meanings."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -89536,7 +89535,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: Holding both accounts in mind."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: Holding both accounts in mind."
             }
           }
         },
@@ -89932,7 +89931,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: disease burden."
+              "structure": "More importantly, [Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: disease burden."
             },
             "b2s2": {
               "section": "body2",
@@ -89944,7 +89943,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: smoking cessation."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: smoking cessation."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -89957,7 +89956,7 @@
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[Lý do độc lập bổ sung] + [phạm vi áp dụng] — cụm then chốt: trial a lifestyle programme."
+              "structure": "[Lý do bổ sung] độc lập với lý do trực tiếp, cùng đỡ luận điểm đoạn — cụm then chốt: trial a lifestyle programme."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -89970,7 +89969,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: a popular launch."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: a popular launch."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -89983,7 +89982,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: guide funding."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: guide funding."
             }
           }
         },
@@ -90549,7 +90548,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: improves overall population health."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: improves overall population health."
             },
             "b2s2": {
               "section": "body2",
@@ -90561,7 +90560,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: lifestyle-related diseases."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: lifestyle-related diseases."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -90574,7 +90573,7 @@
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[Lý do độc lập bổ sung] + [phạm vi áp dụng] — cụm then chốt: take several years to affect."
+              "structure": "[Lý do bổ sung] độc lập với lý do trực tiếp, cùng đỡ luận điểm đoạn — cụm then chốt: take several years to affect."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -90587,7 +90586,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: A gradual increase in prevention funding."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: A gradual increase in prevention funding."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -90600,7 +90599,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: observed improvements."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: observed improvements."
             },
             "b2partialfix_de131_completely_agree_body2_alternative_ill1": {
               "section": "body2",
@@ -90613,7 +90612,7 @@
               ],
               "mark": "S6",
               "title": "Minh họa",
-              "structure": "For example, [trường hợp cụ thể] + [kết quả minh họa đúng logic] — cụm then chốt: exercise classes."
+              "structure": "For example, [Minh họa] trường hợp cụ thể khớp luận điểm đoạn, không thêm luận điểm mới — cụm then chốt: exercise classes."
             }
           }
         },
@@ -97071,15 +97070,15 @@
           "editorial_2026_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "Education should also help individuals pursue personal ambitions because learners differ in strengths, interests and definitions of a worthwhile life.",
-              "vi": "Giáo dục cũng nên giúp cá nhân theo đuổi tham vọng riêng vì người học khác nhau về thế mạnh, sở thích và quan niệm về cuộc sống đáng giá.",
-              "idea": "Giáo dục cũng nên giúp cá nhân theo đuổi tham vọng",
+              "en": "Education should give priority to helping individuals pursue personal ambitions because learners differ in strengths, interests and definitions of a worthwhile life.",
+              "vi": "Giáo dục nên ưu tiên giúp cá nhân theo đuổi tham vọng riêng vì người học khác nhau về thế mạnh, sở thích và quan niệm về một cuộc sống đáng giá.",
+              "idea": "Giáo dục nên ưu tiên giúp cá nhân theo đuổi tham vọng riêng vì người học khác nhau về thế mạnh",
               "words": [
-                "help individuals pursue personal"
+                "Education should give priority"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: help individuals pursue personal."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: Education should give priority."
             },
             "b2s2": {
               "section": "body2",
@@ -97087,11 +97086,11 @@
               "vi": "Cho phép lựa chọn có thể tăng động lực và giúp con người phát triển tài năng chuyên biệt mà nhà hoạch định trung tâm không thể dự đoán.",
               "idea": "Cho phép lựa chọn có thể tăng động lực và giúp con người phát triển tài năng",
               "words": [
-                "enable people to develop"
+                "enable people to develop specialised"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: enable people to develop."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: enable people to develop specialised."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -97104,7 +97103,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: work in administration."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: work in administration."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -97117,7 +97116,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: committing to a career."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: committing to a career."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -97130,7 +97129,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: choose a direction."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: choose a direction."
             }
           }
         },
@@ -97394,11 +97393,11 @@
               "vi": "Ngày không xe có thể giảm ô nhiễm cục bộ, tiếng ồn và ùn tắc, đồng thời cho cư dân thấy đường phố có thể vận hành như thế nào khi ít giao thông hơn.",
               "idea": "Ngày không xe có thể giảm ô nhiễm cục bộ, tiếng ồn và ùn tắc",
               "words": [
-                "showing residents how streets"
+                "showing residents how streets can function"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: showing residents how streets."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: showing residents how streets can function."
             },
             "b2s2": {
               "section": "body2",
@@ -97410,7 +97409,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: Temporary restrictions give pedestrians."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: Temporary restrictions give pedestrians."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -97423,7 +97422,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: a temporary closure."
+              "structure": "[Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: a temporary closure."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -97435,7 +97434,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: improvements occurred in the centre."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: improvements occurred in the centre."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -97448,7 +97447,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: adjust the boundary."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: adjust the boundary."
             }
           }
         },
@@ -99596,15 +99595,15 @@
           "editorial_2026_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "Supporters of the second view argue that governments may wish to limit extreme pay because very large income gaps can weaken perceptions of fairness and social cohesion.",
-              "vi": "Những người ủng hộ quan điểm thứ hai cho rằng chính phủ có thể muốn hạn chế mức lương cực cao vì chênh lệch thu nhập quá lớn có thể làm suy yếu cảm nhận công bằng và gắn kết xã hội.",
-              "idea": "Những người ủng hộ quan điểm thứ hai cho rằng chính phủ có thể muốn hạn chế mức",
+              "en": "Supporters of the second view argue that governments should cap extreme salaries because very large income gaps can weaken perceptions of fairness and social cohesion.",
+              "vi": "Những người ủng hộ quan điểm thứ hai cho rằng chính phủ nên đặt trần cho lương cực cao vì chênh lệch thu nhập quá lớn có thể làm suy yếu cảm nhận công bằng và gắn kết xã hội.",
+              "idea": "Những người ủng hộ quan điểm thứ hai cho rằng chính phủ",
               "words": [
                 "weaken perceptions of fairness"
               ],
               "mark": "S1",
-              "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: weaken perceptions of fairness."
+              "title": "Luận điểm chính (view B)",
+              "structure": "Supporters of the second view argue that, [Chủ thể] + [động từ chính] + [bổ ngữ/phạm vi] — cụm then chốt: weaken perceptions of fairness."
             },
             "b2s2": {
               "section": "body2",
@@ -99612,11 +99611,11 @@
               "vi": "Thù lao lãnh đạo không phải lúc nào cũng gắn chặt với hiệu suất dài hạn, đặc biệt khi lãnh đạo cấp cao có ảnh hưởng tới hệ thống quyết định phần thưởng của chính họ.",
               "idea": "Thù lao lãnh đạo không phải lúc nào cũng gắn chặt với hiệu suất dài hạn",
               "words": [
-                "closely tied to long-term"
+                "closely tied to long-term performance"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: closely tied to long-term."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: closely tied to long-term performance."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -99629,20 +99628,20 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[Nguyên nhân/điều kiện] → [cơ chế vận hành] → [kết quả] — cụm then chốt: raise concerns."
+              "structure": "Even where, [Cơ chế] mở nhánh từ luận điểm đoạn: [điều kiện/hành động] → [kết quả trung gian] — cụm then chốt: raise concerns."
             },
             "b2_six_a_detail": {
               "section": "body2",
-              "en": "A progressive tax can take a higher share from the top portion of that income without preventing the employer from making the award.",
-              "vi": "Thuế lũy tiến có thể thu tỷ lệ cao hơn trên phần thu nhập ở mức cao nhất mà không cấm doanh nghiệp trả khoản thưởng đó.",
-              "idea": "Thuế lũy tiến có thể thu tỷ lệ cao hơn trên phần thu nhập ở mức cao nhất",
+              "en": "A progressive tax, rather than a rigid cap, can take a higher share from the top portion of that income without preventing the employer from making the award.",
+              "vi": "Thuế lũy tiến, thay vì một mức trần cứng, có thể lấy tỷ lệ cao hơn từ phần thu nhập trên cùng mà không ngăn người sử dụng lao động trao khoản thưởng đó.",
+              "idea": "Thuế lũy tiến, thay vì một mức trần cứng, có thể lấy tỷ",
               "words": [
                 "A progressive tax",
                 "a higher share"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: A progressive tax."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: A progressive tax."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -99655,7 +99654,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: reported accurately."
+              "structure": "If, [Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: reported accurately."
             },
             "b2partialfix_de144_integrated_body2_editorial_2026_alternative_ill1": {
               "section": "body2",
@@ -99668,7 +99667,7 @@
               ],
               "mark": "S6",
               "title": "Minh họa",
-              "structure": "For example, [trường hợp cụ thể] + [kết quả minh họa đúng logic] — cụm then chốt: a large annual bonus."
+              "structure": "For instance, [Minh họa] trường hợp cụ thể khớp luận điểm đoạn, không thêm luận điểm mới — cụm then chốt: a large annual bonus."
             }
           }
         },
@@ -101822,7 +101821,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: possible responses."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: possible responses."
             },
             "b2s2": {
               "section": "body2",
@@ -101834,7 +101833,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: nearby threat."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: nearby threat."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -101847,7 +101846,7 @@
               ],
               "mark": "S3",
               "title": "Giới hạn/điều kiện",
-              "structure": "[Luận điểm] + [giới hạn/điều kiện để luận điểm chính xác] — cụm then chốt: A serious disruption."
+              "structure": "[Giới hạn/điều kiện] điều kiện làm luận điểm chính xác hơn — cụm then chốt: A serious disruption."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -101860,7 +101859,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: receives fewer headlines."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: receives fewer headlines."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -101873,7 +101872,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: a fuller account."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: a fuller account."
             },
             "b2partialfix_de147_default_body2_alternative_ill1": {
               "section": "body2",
@@ -101886,7 +101885,7 @@
               ],
               "mark": "S6",
               "title": "Minh họa",
-              "structure": "For example, [trường hợp cụ thể] + [kết quả minh họa đúng logic] — cụm then chốt: publish several updates."
+              "structure": "For example, [Minh họa] trường hợp cụ thể khớp luận điểm đoạn, không thêm luận điểm mới — cụm then chốt: publish several updates."
             }
           }
         },
@@ -102638,15 +102637,15 @@
           "alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "A major purpose of commercial advertising is to create extra demand by making usable products seem inadequate or socially undesirable.",
-              "vi": "Một mục đích quan trọng của quảng cáo thương mại là tạo thêm nhu cầu bằng cách khiến những sản phẩm vẫn dùng tốt trở nên có vẻ không đủ tốt hoặc thiếu hấp dẫn về mặt xã hội.",
-              "idea": "Một mục đích quan trọng của quảng cáo thương mại là tạo thêm nhu cầu bằng cách",
+              "en": "The main purpose of commercial advertising is to create extra demand by making usable products seem inadequate or socially undesirable.",
+              "vi": "Mục đích chính của quảng cáo thương mại là tạo thêm nhu cầu bằng cách khiến sản phẩm vẫn dùng tốt có vẻ không đủ tốt hoặc không được xã hội ưa chuộng.",
+              "idea": "Mục đích chính của quảng cáo thương mại là tạo thêm nhu cầu",
               "words": [
                 "create extra demand"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: create extra demand."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: create extra demand."
             },
             "b1s2": {
               "section": "body1",
@@ -102658,7 +102657,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: social approval."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: social approval."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -102671,7 +102670,7 @@
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[Lý do độc lập bổ sung] + [phạm vi áp dụng] — cụm then chốt: admired people."
+              "structure": "[Lý do bổ sung] độc lập với lý do trực tiếp, cùng đỡ luận điểm đoạn — cụm then chốt: admired people."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -102684,7 +102683,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: serve the same purpose."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: serve the same purpose."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -102697,7 +102696,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: feel closer to the group."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: feel closer to the group."
             }
           }
         },
@@ -105173,7 +105172,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: transition from prison to ordinary life."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: transition from prison to ordinary life."
             },
             "b1s2": {
               "section": "body1",
@@ -105185,7 +105184,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: basic needs go unmet."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: basic needs go unmet."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -105198,7 +105197,7 @@
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[Lý do độc lập bổ sung] + [phạm vi áp dụng] — cụm then chốt: complete a course in prison."
+              "structure": "[Lý do bổ sung] độc lập với lý do trực tiếp, cùng đỡ luận điểm đoạn — cụm then chốt: complete a course in prison."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -105211,7 +105210,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: navigate unfamiliar services alone."
+              "structure": "If, [Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: navigate unfamiliar services alone."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -105224,7 +105223,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: Skills acquired in custody."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: Skills acquired in custody."
             }
           }
         },
@@ -105307,7 +105306,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[Luận điểm chính của đoạn] + [phạm vi/điều kiện] — cụm then chốt: dependable community support."
+              "structure": "[Luận điểm đoạn: phía/lập trường được nêu tên] + [lý do hoặc phạm vi] — cụm then chốt: dependable community support."
             },
             "b2s2": {
               "section": "body2",
@@ -105319,7 +105318,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[Chủ thể] + [động từ chính] + [lý do trực tiếp] — cụm then chốt: supervised employment support."
+              "structure": "[Lý do trực tiếp] giải thích luận điểm đoạn bằng [cơ chế/hệ quả gần] — cụm then chốt: supervised employment support."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -105331,7 +105330,7 @@
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[Lý do độc lập bổ sung] + [phạm vi áp dụng] — cụm then chốt: a relevant qualification."
+              "structure": "[Lý do bổ sung] độc lập với lý do trực tiếp, cùng đỡ luận điểm đoạn — cụm then chốt: a relevant qualification."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -105344,7 +105343,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "[Ý chung] + [thành phần/điều kiện cụ thể] — cụm then chốt: a supervised placement."
+              "structure": "[Cụ thể hóa] chi tiết của nhánh vừa mở, nối với [kết quả ở câu sau] — cụm then chốt: a supervised placement."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -105357,7 +105356,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[Chuỗi lập luận trước] → [hệ quả trực tiếp] — cụm then chốt: evidence of current ability."
+              "structure": "[Hệ quả] khép nhánh: [chi tiết/điều kiện trước] → [kết quả quay về luận điểm] — cụm then chốt: evidence of current ability."
             }
           }
         },

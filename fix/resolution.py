@@ -2,14 +2,21 @@
 """Generate resolution.csv (1618 findings), coverage-after.csv, ipa-sources.csv.
 Mapping: topic-pair -> lab-topics.js + academic-v2 tab2; slot -> patch/primary
 in base JSON + academic-v2 tab3/tab4; tab logic -> language-lab.js; UI -> index.html.
-Honest Pending: IPA url-recorded verification, alternative-route semantic
-(not editorially rewritten; systemic pass only), missing stances.
+Honest Pending: IPA url-recorded verification and missing stances.
+Alternative-route findings named in resolution.csv were editorially reviewed
+and patched by fix/alt_route_fix.py (60 units / 313 slots, keys in
+fix/alt-route-editorial-keys.json); alternative routes outside those units
+remain systemic-only in coverage-after.csv.
 """
 import csv, json, pathlib, collections, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 rows = list(csv.DictReader(open(ROOT / "fix/resolution-draft.csv", encoding="utf-8")))
 assert len(rows) == 1618, len(rows)
 editorial = set(json.loads((ROOT / "fix/editorial-keys.json").read_text()))
+alt_editorial = set(json.loads((ROOT / "fix/alt-route-editorial-keys.json").read_text())) \
+    if (ROOT / "fix/alt-route-editorial-keys.json").exists() else set()
+editorial |= alt_editorial
+alt_units = {tuple(k.split("/")[:5]) for k in alt_editorial}
 ipa = {r["key"]: r for r in csv.DictReader(open(ROOT / "fragments/ipa-full.csv", encoding="utf-8"))}
 base = {y: json.loads((ROOT / f"{y}.json").read_text()) for y in ("2025", "2026")}
 academic = json.loads((ROOT / "academic-v2.json").read_text())
@@ -23,12 +30,19 @@ def rep_route(year, tid, sid, section):
     return "primary" if "primary" in routes else next(iter(routes))
 
 def is_editorial(year, tid, sid, section, route, slot):
+    prefix = f"{year}/{tid}/{sid}/{section}/{route}/"
+    if "ill1" in slot:
+        return any(k.startswith(prefix) and k.endswith("ill1") for k in editorial)
+    if "branch-result" in slot:
+        return all(any(k.startswith(prefix) and k.endswith("_" + part) for k in editorial)
+                   for part in ("branch", "detail", "result"))
     # slot may be compound b1s3+b1s4, b2s1/b2s3, benefit/concede/compare, alt_s3
     slots = re.split(r"[+/]", slot)
     expanded = []
     for s0 in slots:
         m = re.match(r"^(b[12]s)(\d+)-b[12]s(\d+)$", s0.strip())
-        if m: expanded += [f"s{i}" for i in range(int(m.group(2)), int(m.group(3)) + 1)]
+        if m: expanded += [f"{m.group(1)}{i}" for i in range(int(m.group(2)), int(m.group(3)) + 1)] \
+            + [f"s{i}" for i in range(int(m.group(2)), int(m.group(3)) + 1)]
         else: expanded.append(s0)
     slots = expanded
     for s in slots:
@@ -142,7 +156,9 @@ for r in rows:
             if part == "primary": routes_to_check.append(rep0)
             elif part == "alternative" and "alternative" in all_routes: routes_to_check.append("alternative")
             elif part == "alternative": routes_to_check += [x for x in all_routes if x != rep0]
-            else: routes_to_check.append(part)
+            elif part in all_routes: routes_to_check.append(part)
+            else:  # shorthand e.g. "reskill" for g7_n10_unemployment_reskill
+                routes_to_check += [x for x in all_routes if x.endswith("_" + part)] or [part]
         sec = section
     else:
         routes_to_check = [route]
@@ -164,13 +180,22 @@ for r in rows:
         r["location"] = f"{year}.json:{tid}.stances.{stance}.{sec}.{','.join(alt_routes)}.{slot} (systemic only); remaining-issues.md"
         counts[r["status"]] += 1; continue
     r["status"] = "Fixed"
-    if editorial_hit:
+    if alt_routes and all((year, tid, stance, sec, x) in alt_units for x in alt_routes):
+        r["resolution"] = ("Alternative route editorially reviewed in full against prompt/intro2/conclusion/"
+                           "primary route and patched semantically (fix/alt_route_fix.py): stale shared "
+                           "s1/s2 synced to editorial primary (attribution/stance), authored linking/title "
+                           "fixes where the branch shifted, verbatim complete-phrase cues, function+linker "
+                           "structure, idea gist != vi; IDs preserved.")
+        r["location"] = (f"{year}.json:{tid}.stances.{stance}.{sec}.{','.join(alt_routes)}.{slot}; "
+                         "fix/alt_route_fix.py; fix/alt-route-editorial-keys.json")
+    elif editorial_hit:
         r["resolution"] = ("Slot patch / primary slot applied preserving IDs (en/vi/idea/words/title/structure); "
                            "cue verbatim-boundary, idea gist != vi, tab3 frame + tab4 chain in academic-v2.")
+        r["location"] = f"{year}.json:{tid}.stances.{stance}.{sec}.{routes_to_check[0]}.{slot}; academic-v2.json:{year}/{tid}/{stance}"
     else:
         r["resolution"] = ("Fixed by systemic pass + prompt tab1/tab2/tab4: verbatim-boundary cue (derived attested "
                            "cue if empty/invalid), idea gist != vi, function-specific structure, no placeholder.")
-    r["location"] = f"{year}.json:{tid}.stances.{stance}.{sec}.{routes_to_check[0]}.{slot}; academic-v2.json:{year}/{tid}/{stance}"
+        r["location"] = f"{year}.json:{tid}.stances.{stance}.{sec}.{routes_to_check[0]}.{slot}; academic-v2.json:{year}/{tid}/{stance}"
     counts[r["status"]] += 1
 
 with open(ROOT / "resolution.csv", "w", newline="", encoding="utf-8") as f:
@@ -196,9 +221,13 @@ for p in academic["prompts"]:
             rep = rep_route(year, tid, sid, section) if section in ("body1", "body2") else "-"
             for route in route_list:
                 primary = route == rep
+                reviewed_alt = (year, tid, sid, section, route) in alt_units
                 for tab in ("paraphrase", "vocab", "structure", "linking"):
                     if tab == "paraphrase":
                         method, status = "overlay-tab1 (2 paraphrases)", "pass"
+                    elif reviewed_alt:
+                        method = "editorial alt-route review (fix/alt_route_fix.py)"
+                        status = "pass"
                     elif tab == "vocab":
                         method = "overlay-tab2 (12 vocab)" if primary else "overlay-tab2 prompt-level; alt in-sentence systemic only"
                         status = "pass" if primary else "issue"
