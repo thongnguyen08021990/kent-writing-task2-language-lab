@@ -1,38 +1,189 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KENT · Task 2 Language Lab Audit</title>
-<style>body{margin:auto;padding:16px;max-width:980px;color:#142e47;font:16px Arial}nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}label{display:grid;gap:6px;max-width:100%}select{padding:8px;max-width:100%;min-width:0}#lab{border-radius:14px;overflow:hidden}</style>
-<h2>Language Lab · Audit</h2><nav></nav><div id="lab" class="gw-lab"></div>
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KENT · Task 2 Language Lab</title>
+<style>
+body{margin:auto;padding:16px;max-width:980px;color:#142e47;font:16px/1.5 Arial,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+label{display:grid;gap:6px;max-width:100%;font-weight:bold;font-size:14px}
+select{padding:9px 12px;max-width:100%;min-width:0;min-height:44px;border:1px solid #cedae6;border-radius:8px;background:white;color:#17344e;font:bold 14px Arial,sans-serif}
+select:focus-visible{outline:3px solid #e14530;outline-offset:2px}
+#lab{border-radius:14px;overflow:hidden}
+#notice{margin:0 0 12px;color:#8f2113;font-weight:bold}
+#notice:empty{display:none}
+</style>
+<h2>Language Lab</h2>
+<nav aria-label="Chọn năm, đề, lập trường và nhánh thân bài"></nav>
+<p id="notice" role="alert"></p>
+<div id="lab" class="gw-lab"></div>
 <script type="module">
-import {languageLab} from './language-lab.js'
-const names=['Năm','Đề','Lập trường','Body 1','Body 2']
-const banks=await Promise.all([2025,2026].map(y=>fetch(y+'.json').then(r=>r.json())))
-const samples=await fetch('handwriting.json').then(r=>r.json())
-for(const [name,rows] of Object.entries(samples)){
- const get=k=>Object.fromEntries(Object.entries(rows).filter(([,v])=>v.section===k))
- banks[1].de1.stances['guided-'+name]={intro:get('intro'),body1:{sample:get('body1')},body2:{sample:get('body2')},conclusion:get('conclusion')}
+import { languageLab } from './language-lab.js'
+
+const notice = document.querySelector('#notice')
+const lab = document.querySelector('#lab')
+const SECTION_LABELS = { intro: 'Introduction', body1: 'Body 1', body2: 'Body 2', conclusion: 'Conclusion' }
+const TAB_NAMES = ['paraphrase', 'vocab', 'structure', 'linking']
+const STANCE_LABELS = {
+  default: 'Mặc định', largely_agree: 'Đồng ý phần lớn', largely_disagree: 'Không đồng ý phần lớn',
+  agree: 'Đồng ý', disagree: 'Không đồng ý', partly_agree: 'Đồng ý một phần',
+  view_a_stronger: 'Quan điểm A mạnh hơn', view_b_stronger: 'Quan điểm B mạnh hơn',
+  integrated: 'Tích hợp hai phía', balanced: 'Cân bằng hai phía',
+  advantages_outweigh: 'Lợi ích lớn hơn', disadvantages_outweigh: 'Bất lợi lớn hơn',
+  positive: 'Tích cực', negative: 'Tiêu cực',
+  'guided-positive': 'Mẫu hướng dẫn — tích cực', 'guided-negative': 'Mẫu hướng dẫn — tiêu cực',
 }
-const menus=names.map((name,i)=>{
- const label=document.createElement('label'),menu=document.createElement('select')
- label.append(name,menu);document.querySelector('nav').append(label)
- menu.onchange=()=>show(i)
- return menu
-})
-function show(i,values=[]){
- function choose(j,keys){
-  const s=menus[j]
-  if(j>i&&!(i===3&&j===4)){
-   s.replaceChildren(...keys.map(k=>new Option(k,k)))
-   if(keys.includes(values[j]))s.value=values[j]
+const ROUTE_LABELS = {
+  primary: 'Chính', alternative: 'Thay thế', sample: 'Mẫu hướng dẫn',
+  editorial_2026_alternative: 'Thay thế (biên tập 2026)',
+}
+const stanceLabel = code => STANCE_LABELS[code] ? `${STANCE_LABELS[code]} (${code})` : code
+const routeLabel = code => ROUTE_LABELS[code] ? `${ROUTE_LABELS[code]} (${code})` : code
+
+async function fetchJson(url, required = true) {
+  try {
+    const res = await fetch(url)
+    if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`)
+    return await res.json()
+  } catch (error) {
+    if (required) throw error
+    return null // overlay academic-v2 là tuỳ chọn: chưa có thì suy giảm trung thực
   }
-  return s.value
- }
- const year=choose(0,['2025','2026']),bank=banks[year-2025]
- const id=choose(1,Object.keys(bank)),t=bank[id]
- const stance=choose(2,Object.keys(t.stances)),s=t.stances[stance]
- const a=choose(3,Object.keys(s.body1)),b=choose(4,Object.keys(s.body2))
- history.replaceState(null,'','#'+menus.map(m=>encodeURIComponent(m.value)).join('/'))
- const rows={...s.intro,...s.body1[a],...s.body2[b],...s.conclusion}
- languageLab(document.querySelector('#lab'),{...t,id},new Map(Object.entries(rows)),{intro:'Introduction',body1:'Body 1',body2:'Body 2',conclusion:'Conclusion'},i===4?'body2':'body1',year)
 }
-show(-1,location.hash.slice(1).split('/').map(decodeURIComponent))
-</script></html>
+
+let banks, overlay = null
+try {
+  banks = await Promise.all([2025, 2026].map(y => fetchJson(`${y}.json`)))
+  const samples = await fetchJson('handwriting.json')
+  if (banks[1]?.de1 && samples && typeof samples === 'object') {
+    for (const [name, rows] of Object.entries(samples)) {
+      if (!rows || typeof rows !== 'object') continue
+      const get = k => Object.fromEntries(
+        Object.entries(rows).filter(([, v]) => v && v.section === k))
+      banks[1].de1.stances[`guided-${name}`] = {
+        intro: get('intro'), body1: { sample: get('body1') },
+        body2: { sample: get('body2') }, conclusion: get('conclusion'),
+      }
+    }
+  }
+  overlay = await fetchJson('academic-v2.json', false)
+} catch (error) {
+  notice.textContent = 'Không tải được dữ liệu Language Lab. Hãy kiểm tra kết nối/máy chủ rồi tải lại trang.'
+  lab.replaceChildren()
+  throw error
+}
+
+// Trạng thái đầy đủ: năm/đề/lập trường/route1/route2/tab/đoạn.
+// Hash cũ 5 thành phần vẫn đọc được (tab/đoạn mặc định).
+const state = { year: '2025', id: null, stance: null, route1: null, route2: null, tab: 0, section: 'body1' }
+function parseHash() {
+  const parts = location.hash.slice(1).split('/').filter(Boolean).map(p => {
+    try { return decodeURIComponent(p) } catch { return p }
+  })
+  const warnings = []
+  if (parts.length && !['2025', '2026'].includes(parts[0])) warnings.push(`năm “${parts[0]}”`)
+  if (['2025', '2026'].includes(parts[0])) state.year = parts[0]
+  ;[state.id, state.stance, state.route1, state.route2] = [parts[1], parts[2], parts[3], parts[4]]
+  if (parts[5] !== undefined) {
+    const tab = TAB_NAMES.indexOf(parts[5])
+    if (tab >= 0) state.tab = tab
+    else if (/^[0-3]$/.test(parts[5])) state.tab = Number(parts[5])
+    else warnings.push(`tab “${parts[5]}”`)
+  }
+  if (parts[6] !== undefined) {
+    if (SECTION_LABELS[parts[6]]) state.section = parts[6]
+    else warnings.push(`đoạn “${parts[6]}”`)
+  }
+  return warnings
+}
+const hashWarnings = parseHash()
+
+const menus = ['Năm', 'Đề', 'Lập trường', 'Body 1', 'Body 2'].map(name => {
+  const label = document.createElement('label')
+  const menu = document.createElement('select')
+  menu.setAttribute('aria-label', name)
+  label.append(name, menu)
+  document.querySelector('nav').append(label)
+  return menu
+})
+function fillMenu(menu, entries, wanted) {
+  menu.replaceChildren(...entries.map(([value, label]) => new Option(label, value)))
+  const values = entries.map(([value]) => value)
+  menu.value = values.includes(wanted) ? wanted : values[0]
+  return { value: menu.value, kept: values.includes(wanted) }
+}
+function writeHash() {
+  const parts = [state.year, state.id, state.stance, state.route1, state.route2,
+    TAB_NAMES[state.tab], state.section]
+  history.replaceState(null, '', `#${parts.map(encodeURIComponent).join('/')}`)
+}
+
+function show() {
+  const warnings = [...hashWarnings]
+  hashWarnings.length = 0
+  const yearPick = fillMenu(menus[0], [['2025', '2025'], ['2026', '2026']], state.year)
+  state.year = yearPick.value
+  const bank = banks[Number(state.year) - 2025] || {}
+  const topicIds = Object.keys(bank)
+  if (!topicIds.length) {
+    notice.textContent = `Năm ${state.year} chưa có đề nào trong dữ liệu.`
+    lab.replaceChildren()
+    return
+  }
+  const idPick = fillMenu(menus[1],
+    topicIds.map(id => [id, `${id} — ${bank[id]?.title || id}`]), state.id)
+  if (state.id && !idPick.kept) warnings.push(`đề “${state.id}”`)
+  state.id = idPick.value
+  const topic = bank[state.id]
+  const stanceIds = Object.keys(topic?.stances || {})
+  if (!stanceIds.length) {
+    notice.textContent = `Đề ${state.id} chưa có lập trường nào trong dữ liệu.`
+    lab.replaceChildren()
+    return
+  }
+  const stancePick = fillMenu(menus[2], stanceIds.map(s => [s, stanceLabel(s)]), state.stance)
+  if (state.stance && !stancePick.kept) warnings.push(`lập trường “${state.stance}”`)
+  state.stance = stancePick.value
+  const stance = topic.stances[state.stance]
+  for (const [index, key, stateKey] of [[3, 'body1', 'route1'], [4, 'body2', 'route2']]) {
+    const routeIds = Object.keys(stance?.[key] || {})
+    const pick = fillMenu(menus[index], routeIds.map(r => [r, routeLabel(r)]), state[stateKey])
+    if (state[stateKey] && !pick.kept) {
+      warnings.push(`nhánh ${key === 'body1' ? 'Body 1' : 'Body 2'} “${state[stateKey]}” không còn ở lập trường này, đã chuyển về “${routeLabel(pick.value)}”`)
+    }
+    state[stateKey] = pick.value
+  }
+  notice.textContent = warnings.length
+    ? `Một số lựa chọn trong liên kết không hợp lệ (${warnings.join('; ')}); đã dùng lựa chọn hợp lệ gần nhất.`
+    : ''
+  writeHash()
+  const rows = {
+    ...(stance.intro || {}),
+    ...(stance.body1?.[state.route1] || {}),
+    ...(stance.body2?.[state.route2] || {}),
+    ...(stance.conclusion || {}),
+  }
+  // Đổi năm/đề/lập trường/nhánh giữ nguyên tab + đoạn đang học.
+  languageLab(lab, { ...topic, id: state.id }, new Map(Object.entries(rows)),
+    SECTION_LABELS, state.section, state.year, {
+      overlay,
+      stanceId: state.stance,
+      routeIds: { body1: state.route1, body2: state.route2 },
+      initialTab: state.tab,
+      onStateChange(tab, section) {
+        state.tab = tab
+        state.section = section
+        writeHash()
+      },
+    })
+}
+
+menus[0].onchange = () => { state.year = menus[0].value; show() }
+menus[1].onchange = () => { state.id = menus[1].value; show() }
+menus[2].onchange = () => { state.stance = menus[2].value; show() }
+menus[3].onchange = () => { state.route1 = menus[3].value; show() }
+menus[4].onchange = () => { state.route2 = menus[4].value; show() }
+window.addEventListener('hashchange', () => { hashWarnings.push(...parseHash()); show() })
+show()
+</script>
+</html>

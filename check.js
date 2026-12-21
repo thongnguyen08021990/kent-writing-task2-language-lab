@@ -1,27 +1,509 @@
-import {topics} from './lab-topics.js'
-import {readFileSync} from 'node:fs'
+// Validator Language Lab: đếm cấu trúc + classifier + cue coverage +
+// overlay academic-v2 (nếu có) + unit test logic thuần (spec §10).
+// Overlay chưa có không phải lỗi: in coverage 0 và vẫn kiểm phần còn lại.
+// Nếu academic-v2.json chưa merge, fragments/*.json (và academic-v2/*.json)
+// được merge tạm để validate sớm đúng schema sẽ render.
+import { topics } from './lab-topics.js'
+import {
+  FUNCTION_TABLE, LINKER_LEXICON, classifyRecord, clozeAccepts, detectLinker, functionForTitle,
+  findCueOccurrences, normalizeAnswer, normalizeOverlay, shuffleChunks,
+  checkAssemblyOrder, spanIsSafe,
+} from './language-lab.js'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
-const read=name=>JSON.parse(readFileSync(name+'.json','utf8'))
-assert.equal(Object.keys(topics).length,270)
-for(const [year,n,p,b] of [[2025,115,283,1407],[2026,155,336,1368]]){
- const data=read(year)
- assert.equal(Object.keys(data).length,n)
- let profiles=0,branches=0
- for(const [id,t] of Object.entries(data)){
-  const key=year+'-'+id, pair=topics[key]
-  assert(t.question&&pair.length===5&&pair.every(v=>v.trim())&&pair[0]!==pair[3],key)
-  for(const s of Object.values(t.stances)){
-   profiles++
-   for(const k of ['body1','body2']){
-    const routes=Object.values(s[k])
-    assert(routes.length,key)
-    branches+=routes.length
-    for(const rows of routes)assert(Object.keys(rows).length&&Object.values(rows).every(r=>r.en&&r.section===k),key)
-   }
-   assert(s.intro.intro1&&Object.keys(s.conclusion).length,key)
-  }
- }
- assert.equal(profiles,p);assert.equal(branches,b)
- console.log({year,n,profiles,branches})
+
+const readJson = path => JSON.parse(readFileSync(path, 'utf8'))
+const errors = []
+const warnings = []
+const fail = msg => errors.push(msg)
+const warn = msg => warnings.push(msg)
+
+/* ---------------- Đếm cấu trúc (giữ nguyên assert cũ) ---------------- */
+assert.equal(Object.keys(topics).length, 270)
+const banks = {}
+const canonical = new Map() // key -> {year,topicId,stanceId,section,routeId,slot,record,topic}
+const addCanonical = (year, topicId, stanceId, section, routeId, slot, record, topic) => {
+  const route = (section === 'body1' || section === 'body2') ? routeId : '-'
+  canonical.set(`${year}/${topicId}/${stanceId}/${section}/${route}/${slot}`,
+    { year, topicId, stanceId, section, routeId: route, slot, record, topic })
 }
-for(const k of ['positive','negative'])assert(read('handwriting')[k].intro2.en)
+for (const [year, n, p, b] of [[2025, 115, 283, 1407], [2026, 155, 336, 1368]]) {
+  const data = readJson(`${year}.json`)
+  banks[year] = data
+  assert.equal(Object.keys(data).length, n)
+  let profiles = 0, branches = 0
+  for (const [id, t] of Object.entries(data)) {
+    const key = `${year}-${id}`, pair = topics[key]
+    assert(t.question && pair?.length === 5 && pair.every(v => v.trim()) && pair[0] !== pair[3], key)
+    for (const [stanceId, s] of Object.entries(t.stances)) {
+      profiles++
+      for (const [slot, r] of Object.entries(s.intro || {})) addCanonical(year, id, stanceId, 'intro', '-', slot, r, t)
+      for (const [slot, r] of Object.entries(s.conclusion || {})) addCanonical(year, id, stanceId, 'conclusion', '-', slot, r, t)
+      for (const section of ['body1', 'body2']) {
+        const routes = Object.entries(s[section] || {})
+        assert(routes.length, key)
+        branches += routes.length
+        for (const [routeId, rows] of routes) {
+          assert(Object.keys(rows).length
+            && Object.values(rows).every(r => r.en && r.section === section), key)
+          for (const [slot, r] of Object.entries(rows)) {
+            addCanonical(year, id, stanceId, section, routeId, slot, r, t)
+          }
+        }
+      }
+      assert(s.intro?.intro1 && Object.keys(s.conclusion || {}).length, key)
+    }
+  }
+  assert.equal(profiles, p); assert.equal(branches, b)
+  console.log({ year, topics: n, profiles, branches })
+}
+const handwriting = readJson('handwriting.json')
+for (const name of ['positive', 'negative']) {
+  assert(handwriting[name]?.intro2?.en, `handwriting ${name}`)
+  for (const [slot, r] of Object.entries(handwriting[name])) {
+    addCanonical(2026, 'de1', `guided-${name}`, r.section, 'sample', slot, r, banks[2026].de1)
+  }
+}
+
+/* ---------------- Classifier coverage + cue coverage ---------------- */
+const titleCounts = new Map()
+let unknownFn = 0, reviewFn = 0
+const cueStats = {}
+for (const entry of canonical.values()) {
+  const { record, year } = entry
+  const pair = `${record.section}|${String(record.title || '').trim()}`
+  titleCounts.set(pair, (titleCounts.get(pair) || 0) + 1)
+  const c = classifyRecord(record, null)
+  if (c.fn === 'unknown') unknownFn++
+  if (c.needsReview) reviewFn++
+  cueStats[year] ||= { records: 0, emptyWords: 0, cues: 0, invalidCues: 0, multiCues: 0 }
+  const stats = cueStats[year]
+  stats.records++
+  if (!record.words?.length) stats.emptyWords++
+  for (const cue of record.words || []) {
+    stats.cues++
+    const hits = findCueOccurrences(record.en, cue)
+    if (!hits.length) stats.invalidCues++
+    else if (hits.length > 1) stats.multiCues++
+  }
+}
+for (const [pair, count] of titleCounts) {
+  const [section, title] = pair.split('|')
+  if (!functionForTitle(section, title)) {
+    fail(`(section,title) chưa phân loại được chức năng: ${pair} ×${count} — cập nhật bảng/tiền tố, không để fallback lặng lẽ`)
+  }
+}
+// Systemic pass (mọi route): cue nguyên văn biên từ, idea gist != vi,
+// không placeholder/undefined/null trong trường hiển thị.
+let ideaEqualsVi = 0, placeholderRecords = 0
+for (const entry of canonical.values()) {
+  const r = entry.record
+  if (String(r.idea || '').trim() === String(r.vi || '').trim()) ideaEqualsVi++
+  if (/\b(undefined|null|TODO|TBD|placeholder|lorem ipsum)\b/i.test(
+    [r.en, r.vi, r.idea, r.title, r.structure].join(' '))) placeholderRecords++
+}
+const cueTotals = Object.values(cueStats).reduce((a, x) => ({
+  emptyWords: a.emptyWords + x.emptyWords, invalidCues: a.invalidCues + x.invalidCues,
+}), { emptyWords: 0, invalidCues: 0 })
+if (cueTotals.emptyWords) fail(`words rỗng: ${cueTotals.emptyWords} record (systemic pass phải suy cue attested)`)
+if (cueTotals.invalidCues) fail(`cue không nguyên văn biên từ: ${cueTotals.invalidCues}`)
+if (ideaEqualsVi) fail(`idea trùng vi: ${ideaEqualsVi} record`)
+if (placeholderRecords) fail(`placeholder/undefined/null: ${placeholderRecords} record`)
+console.log('systemic:', { ideaEqualsVi, placeholderRecords, ...cueTotals })
+console.log('classifier:', { records: canonical.size, unknownFn, reviewFn, titles: titleCounts.size })
+console.log('cue coverage:', cueStats)
+
+/* ---------------- Nạp overlay (tuỳ chọn) ---------------- */
+let overlay = null, overlaySource = 'absent'
+if (existsSync('academic-v2.json')) {
+  overlay = normalizeOverlay(readJson('academic-v2.json'))
+  overlaySource = 'academic-v2.json'
+  if (!overlay) fail('academic-v2.json không đúng dạng overlay (thiếu topics/stances/records)')
+} else {
+  const fragmentFiles = ['fragments', 'academic-v2']
+    .filter(dir => existsSync(dir))
+    .flatMap(dir => readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => `${dir}/${f}`))
+  // Chỉ merge file đúng dạng overlay hoặc schema pilot {prompts:[...]};
+  // file fragment khác (IPA, ghi chú…) không thuộc validator này.
+  const overlayShaped = fragmentFiles
+    .map(path => ({ path, data: readJson(path) }))
+    .filter(({ data }) => data && (data.topics || data.stances || data.records
+      || Array.isArray(data.prompts) || Array.isArray(data.fragments)))
+  if (overlayShaped.length) {
+    overlay = normalizeOverlay(overlayShaped.map(({ data }) => data))
+    overlaySource = `fragments chưa merge: ${overlayShaped.map(({ path }) => path).join(', ')}`
+    if (!overlay) fail('fragments không đúng dạng overlay')
+  }
+}
+
+/* ---------------- Validate overlay ---------------- */
+const ENUMS = {
+  taskType: ['agree_disagree', 'discuss_both_views', 'advantages_disadvantages',
+    'causes_solutions', 'causes_effects', 'positive_negative', 'two_part_question', 'other'],
+  function: ['paraphrase', 'stance', 'topic_sentence', 'reason', 'additional_reason',
+    'mechanism', 'specification', 'example', 'evidence', 'consequence', 'comparison',
+    'concession', 'weighing', 'limitation', 'additional_aspect', 'wider_significance',
+    'clarification', 'link_back', 'synthesis', 'conclusion'],
+  modifiers: ['concession', 'comparison', 'condition', 'contrast', 'addition'],
+  relationToPrev: ['restatement', 'stance_forecast', 'reason', 'mechanism', 'specification',
+    'example', 'evidence', 'consequence', 'addition', 'contrast', 'concession',
+    'comparison', 'weighing', 'limitation', 'synthesis', 'conclusion', 'sequence'],
+  transform: ['lexical_substitution', 'voice_change', 'nominalisation', 'clause_restructure',
+    'word_class_change', 'quantifier_preserved', 'attribution_change', 'scope_preserved'],
+  nearSynonymRelation: ['substitutable_in_context', 'narrower', 'broader',
+    'related_not_substitutable', 'register_variant'],
+  clozeTarget: ['linker', 'verb_pattern', 'collocation_head', 'preposition'],
+  slotType: ['noun_phrase', 'clause', 'verb_ing', 'bare_infinitive', 'to_infinitive',
+    'adjective_phrase', 'adverbial', 'prepositional_phrase'],
+}
+const BANNED_IPA = ['ɐ', 'ɛ'] // ký tự hệ eSpeak cũ, không thuộc hệ BrE từ điển đã chốt
+// Overlay schema spec: strict. Overlay chuyển từ fragments pilot: các thiếu
+// sót schema (function/relation/frame slots/cue) là warning + coverage,
+// vì fragments đang biên tập dở; span/enum sai vẫn fail ở cả hai.
+const strictOverlay = !overlay?.convertedFrom
+let suppressedWarnings = 0
+const failOrWarn = msg => {
+  if (strictOverlay) return fail(msg)
+  // Thiếu sót schema đã biết của fragments pilot: đếm gộp, không in từng dòng.
+  if (/relationToPrev bắt buộc|function bắt buộc|slot trong pattern|cue fallback/.test(msg)) {
+    suppressedWarnings++; return
+  }
+  warn(msg)
+}
+const checkIpa = (ipa, where) => {
+  if (!ipa) return
+  for (const ch of BANNED_IPA) if (String(ipa).includes(ch)) failOrWarn(`${where}: IPA chứa ký tự cấm “${ch}”: ${ipa}`)
+}
+const checkNearSynonym = (ns, where) => {
+  if (ns === undefined || ns === null) return
+  if (!ns.term) fail(`${where}: nearSynonym thiếu term`)
+  if (!ENUMS.nearSynonymRelation.includes(ns.relation)) fail(`${where}: relation không hợp lệ: ${ns.relation}`)
+  if (ns.relation === 'substitutable_in_context' && !ns.substitutionTest) {
+    fail(`${where}: substitutable_in_context bắt buộc có substitutionTest`)
+  }
+  if (ns.relation !== 'substitutable_in_context' && !ns.constraintVi) {
+    fail(`${where}: nearSynonym bắt buộc có constraintVi`)
+  }
+  checkIpa(ns.ipa, where)
+}
+const checkSpan = (text, span, where) => {
+  if (!spanIsSafe(text, span)) {
+    fail(`${where}: span không an toàn/không khớp nguyên văn: ${JSON.stringify(span)} trong “${text}”`)
+    return false
+  }
+  return true
+}
+const effectiveRecord = (entry, ov) => {
+  const out = { ...entry.record }
+  for (const field of ['en', 'vi', 'idea', 'words']) {
+    if (ov?.corrected?.[field] !== undefined) out[field] = ov.corrected[field]
+  }
+  return out
+}
+const permutations = arr => arr.length <= 1 ? [arr]
+  : arr.flatMap((x, i) => permutations([...arr.slice(0, i), ...arr.slice(i + 1)]).map(rest => [x, ...rest]))
+const normalizeSentence = s => String(s).toLowerCase().replace(/\s+/g, ' ')
+  .replace(/\s+([,.;!?])/g, '$1').trim().replace(/\.+$/, '')
+
+function checkAssembly(assembly, en, where) {
+  const chunks = assembly?.chunks || []
+  if (chunks.length < 3 || chunks.length > 6) fail(`${where}: assembly phải có 3–6 chunk, hiện ${chunks.length}`)
+  const ids = chunks.map(c => c.id)
+  if (new Set(ids).size !== ids.length) fail(`${where}: chunk id trùng`)
+  for (const chunk of chunks) if (!chunk.text || !chunk.role) fail(`${where}: chunk ${chunk.id} thiếu text/role`)
+  for (const pair of assembly.precedence || []) {
+    if (!Array.isArray(pair) || !ids.includes(pair[0]) || !ids.includes(pair[1])) {
+      fail(`${where}: precedence tham chiếu id không tồn tại: ${JSON.stringify(pair)}`)
+    }
+  }
+  for (const group of [...(assembly.movable || []), ...(assembly.equivalent || [])]) {
+    const groupIds = Array.isArray(group) ? group : group?.ids || Object.keys(group?.variants || group?.forms || {})
+    for (const id of groupIds) if (!ids.includes(id)) fail(`${where}: movable/equivalent tham chiếu id lạ: ${id}`)
+  }
+  // Không chu trình + tồn tại trật tự hợp lệ tái tạo được câu gốc.
+  const variantTexts = (chunk, position, total) => {
+    const texts = [chunk.text]
+    for (const group of assembly.movable || []) {
+      const form = (group?.variants || group?.forms)?.[chunk.id]
+      if (!form) continue
+      if (position === 0 && (form.initial || form.start)) texts.push(form.initial || form.start)
+      if (position === total - 1 && (form.final || form.end)) texts.push(form.final || form.end)
+    }
+    return texts
+  }
+  let reconstructs = false, anyValid = false
+  for (const order of permutations(chunks)) {
+    if (!checkAssemblyOrder(assembly, order.map(c => c.id)).ok) continue
+    anyValid = true
+    const options = order.map((chunk, i) => variantTexts(chunk, i, order.length))
+    const combos = options.reduce((acc, opts) => acc.flatMap(prefix => opts.map(o => [...prefix, o])), [[]])
+    if (combos.some(parts => normalizeSentence(parts.join(' ')) === normalizeSentence(en))) {
+      reconstructs = true; break
+    }
+  }
+  if (!anyValid) fail(`${where}: precedence không có trật tự hợp lệ (chu trình?)`)
+  else if (!reconstructs) fail(`${where}: không trật tự hợp lệ nào tái tạo được câu gốc`)
+}
+
+let overlayRecords = 0, unmatchedRecords = 0, vocabRecords = 0, relationRecords = 0, clozeCount = 0, assemblyCount = 0
+let functionMismatch = 0
+if (overlay) {
+  for (const [key, topicOv] of Object.entries(overlay.topics)) {
+    const [year, id] = key.split('/')
+    if (!banks[year]?.[id]) { fail(`overlay.topics khoá thừa: ${key}`); continue }
+    if (topicOv.taskType && !ENUMS.taskType.includes(topicOv.taskType)) {
+      fail(`${key}: taskType không hợp lệ: ${topicOv.taskType}`)
+    }
+    if (topicOv.taskType === 'other' && !topicOv.taskNoteVi) fail(`${key}: taskType other cần taskNoteVi`)
+    const tv = topicOv.topicVocab
+    if (tv) {
+      if (!tv.term || !tv.vi) fail(`${key}: topicVocab thiếu term/vi`)
+      checkIpa(tv.ipa, key)
+      checkNearSynonym(tv.nearSynonym, key)
+    }
+  }
+  for (const [key, stanceOv] of Object.entries(overlay.stances)) {
+    const [year, id, stanceId] = key.split('/')
+    const topic = banks[year]?.[id]
+    const stanceKnown = topic?.stances?.[stanceId]
+      || (year === '2026' && id === 'de1' && ['guided-positive', 'guided-negative'].includes(stanceId))
+    if (!stanceKnown) { fail(`overlay.stances khoá thừa: ${key}`); continue }
+    const para = stanceOv.paraphrase
+    if (!para) continue
+    const intro1Key = `${year}/${id}/${stanceId}/intro/-/intro1`
+    const intro1Entry = canonical.get(intro1Key)
+    const intro1Ov = overlay.records[intro1Key]
+    const intro1En = intro1Entry ? effectiveRecord(intro1Entry, intro1Ov).en : ''
+    for (const [i, t] of (para.transforms || []).entries()) {
+      const where = `${key} transforms[${i}]`
+      if (!ENUMS.transform.includes(t.type)) fail(`${where}: type không hợp lệ: ${t.type}`)
+      if (t.from) checkSpan(topic.question, t.from, `${where}.from`)
+      if (t.to && intro1En) checkSpan(intro1En, t.to, `${where}.to`)
+      if (!t.noteVi) warn(`${where}: thiếu noteVi`)
+    }
+    if (para.preserved) {
+      for (const field of ['subject', 'quantifier', 'certainty', 'scope', 'bothSides', 'taskDemand']) {
+        if (typeof para.preserved[field] !== 'boolean') fail(`${key}: preserved.${field} phải là boolean`)
+      }
+    }
+    if ((para.alternatives || []).length > 2) {
+      warn(`${key}: alternatives có ${para.alternatives.length} mục, UI chỉ hiện 2 đầu và ghi rõ phần còn lại`)
+    }
+  }
+  const resolveEntry = key => {
+    if (canonical.has(key)) return canonical.get(key)
+    const parts = key.split('/')
+    if (parts[4] === '*') {
+      for (const route of ['primary', 'sample']) {
+        const candidate = [...parts.slice(0, 4), route, parts[5]].join('/')
+        if (canonical.has(candidate)) return canonical.get(candidate)
+      }
+      const prefix = `${parts.slice(0, 4).join('/')}/`
+      for (const [candidateKey, entry] of canonical) {
+        if (candidateKey.startsWith(prefix) && candidateKey.endsWith(`/${parts[5]}`)) return entry
+      }
+    }
+    return null
+  }
+  for (const [key, ov] of Object.entries(overlay.records)) {
+    const entry = resolveEntry(key)
+    if (!entry) { failOrWarn(`overlay.records khoá chưa khớp dữ liệu gốc: ${key}`); unmatchedRecords++; continue }
+    overlayRecords++
+    const record = effectiveRecord(entry, ov)
+    if (!ENUMS.function.includes(ov.function)) failOrWarn(`${key}: function bắt buộc và phải hợp lệ: ${ov.function}`)
+    const tableFn = functionForTitle(record.section, record.title || '')
+    if (tableFn && ov.function && tableFn !== ov.function) functionMismatch++
+    for (const m of ov.modifiers || []) {
+      if (!ENUMS.modifiers.includes(m)) fail(`${key}: modifier không hợp lệ: ${m}`)
+    }
+    if (ov.relationToPrev !== undefined && ov.relationToPrev !== null) {
+      if (!ENUMS.relationToPrev.includes(ov.relationToPrev)) fail(`${key}: relationToPrev không hợp lệ: ${ov.relationToPrev}`)
+      else relationRecords++
+    } else if (!(entry.section === 'intro' && entry.slot === 'intro1')) {
+      failOrWarn(`${key}: relationToPrev bắt buộc (chỉ intro1 được null)`)
+    }
+    if ('linker' in ov && ov.linker !== null) {
+      if (!ov.linker.span) fail(`${key}: linker thiếu span (không có từ nối thì ghi linker: null)`)
+      else checkSpan(record.en, ov.linker.span, `${key}.linker`)
+    }
+    for (const [i, ref] of (ov.reference || []).entries()) {
+      if (ref.span) checkSpan(record.en, ref.span, `${key}.reference[${i}]`)
+    }
+    if (Array.isArray(ov.vocab)) {
+      if (ov.vocab.length) vocabRecords++
+      for (const [i, item] of ov.vocab.entries()) {
+        const where = `${key}.vocab[${i}]`
+        if (!item.span) fail(`${where}: vocab bắt buộc có span attested trong câu`)
+        else checkSpan(record.en, item.span, where)
+        if (!item.lemma || !item.pos || !item.vi) failOrWarn(`${where}: thiếu lemma/pos/vi`)
+        if (LINKER_LEXICON.includes(String(item.lemma || '').trim().toLowerCase())) {
+          fail(`${where}: từ nối “${item.lemma}” thuộc tab Liên kết, không phải thẻ từ vựng`)
+        }
+        checkIpa(item.ipa, where)
+        checkNearSynonym(item.nearSynonym, where)
+      }
+    } else {
+      // Record đã có overlay mà vẫn dựa vào cue fallback: cue phải nguyên văn.
+      for (const cue of record.words || []) {
+        if (!findCueOccurrences(record.en, cue).length) {
+          failOrWarn(`${key}: cue fallback không nguyên văn trong câu: “${cue}”`)
+        }
+      }
+    }
+    if (ov.frame) {
+      if (!ov.frame.pattern) fail(`${key}: frame thiếu pattern`)
+      const markers = (String(ov.frame.pattern || '').match(/\[[^\]]+\]/g) || []).length
+      if (markers && markers !== (ov.frame.slots || []).length) {
+        failOrWarn(`${key}: frame có ${markers} slot trong pattern nhưng khai ${(ov.frame.slots || []).length} slots`)
+      }
+      for (const slot of ov.frame.slots || []) {
+        if (!ENUMS.slotType.includes(slot.type)) fail(`${key}: slot type không hợp lệ: ${slot.type}`)
+        if (!slot.labelVi) fail(`${key}: slot thiếu labelVi`)
+      }
+    }
+    if (ov.cloze) {
+      clozeCount++
+      const cloze = ov.cloze
+      if (!ENUMS.clozeTarget.includes(cloze.target)) fail(`${key}: cloze target không hợp lệ: ${cloze.target}`)
+      if (cloze.span) {
+        checkSpan(record.en, cloze.span, `${key}.cloze`)
+        if (/[.!?]$/.test(cloze.span.text)) fail(`${key}: cloze span chứa dấu câu cuối câu`)
+        for (const item of ov.vocab || []) {
+          const overlaps = item.span && cloze.span.start < item.span.end && item.span.start < cloze.span.end
+          const sameSpan = item.span && cloze.span.start === item.span.start && cloze.span.end === item.span.end
+          if (overlaps && !sameSpan) fail(`${key}: cloze span chồng lấn vocab span (cắt giữa cụm cố định)`)
+        }
+      } else fail(`${key}: cloze thiếu span (không có span an toàn thì ghi cloze: null)`)
+      const answers = (cloze.answers || []).map(normalizeAnswer)
+      if (!answers.includes(normalizeAnswer(cloze.span?.text))) {
+        fail(`${key}: cloze answers phải chứa đáp án gốc “${cloze.span?.text}”`)
+      }
+      if (new Set(answers).size !== answers.length) fail(`${key}: cloze answers trùng sau chuẩn hoá`)
+    }
+    if (ov.assembly) {
+      const assemblies = Array.isArray(ov.assembly) ? ov.assembly : [ov.assembly]
+      const sentenceCount = (record.en.match(/[.!?](\s|$)/g) || []).length
+      if (sentenceCount > 1 && !Array.isArray(ov.assembly)) {
+        fail(`${key}: record hai câu phải tách assembly thành mảng theo từng câu hoặc ghi assembly: null`)
+      }
+      assemblies.forEach((assembly, i) => {
+        assemblyCount++
+        checkAssembly(assembly, record.en, `${key}.assembly${assemblies.length > 1 ? `[${i}]` : ''}`)
+      })
+    }
+  }
+}
+console.log('overlay:', {
+  source: overlaySource,
+  topics: overlay ? Object.keys(overlay.topics).length : 0,
+  stances: overlay ? Object.keys(overlay.stances).length : 0,
+  records: overlayRecords,
+  coveragePct: canonical.size ? +(100 * overlayRecords / canonical.size).toFixed(2) : 0,
+  vocabRecords, relationRecords, clozeCount, assemblyCount, functionMismatch, unmatchedRecords,
+})
+
+/* ---------------- Khẳng định âm: logic cũ đã bị xoá ---------------- */
+const labSource = readFileSync('language-lab.js', 'utf8')
+for (const banned of ['One key point is that', 'has attracted attention', 'public transit',
+  'const equivalents', 'const phrases', 'const patterns']) {
+  assert(!labSource.includes(banned), `language-lab.js còn chứa logic cũ: ${banned}`)
+}
+
+/* ---------------- Unit test logic thuần ---------------- */
+// Classifier: mọi dòng bảng, xung đột Admittedly, title lạ, mark không đổi function.
+for (const [pair, fn] of Object.entries(FUNCTION_TABLE)) {
+  const [section, title] = pair.split('|')
+  assert.equal(classifyRecord({ section, title, en: 'A sentence.', mark: 'S3' }, null).fn, fn, pair)
+}
+{
+  const c = classifyRecord(
+    { section: 'body2', title: 'Luận điểm chính', mark: 'S1', en: 'Admittedly, typing is faster.' }, null)
+  assert.equal(c.fn, 'topic_sentence')
+  assert.deepEqual(c.modifiers, ['concession'])
+  assert.equal(c.needsReview, true)
+  assert.equal(classifyRecord({ section: 'body1', title: 'Tiêu đề lạ', en: 'X.' }, null).fn, 'unknown')
+  assert.equal(classifyRecord({ section: 'intro', title: 'Luận điểm chính', en: 'X.' }, null).fn, 'unknown',
+    'không suy diễn chéo section')
+  assert.equal(classifyRecord({ section: 'body1', title: 'Cơ chế', mark: 'S3', en: 'X.' }, null).fn, 'mechanism')
+  assert.equal(classifyRecord({ section: 'body1', title: 'Minh họa', mark: 'S3', en: 'X.' }, null).fn, 'example')
+  assert.equal(classifyRecord(
+    { section: 'body1', title: 'Cơ chế', en: 'X.' }, { function: 'consequence' }).source, 'overlay')
+}
+// Linker detection: cụm dài nhất, sau dấu chấm, không bắt giữa mệnh đề.
+assert.equal(detectLinker('On the other hand, costs rise.').text, 'On the other hand')
+assert.equal(detectLinker('Costs rise. However, quality falls.').text, 'However')
+assert.equal(detectLinker('This, however, is different.'), null)
+// Biên từ: bốn ca audit §6.1 phải bị loại.
+assert.equal(findCueOccurrences('unaffordable housing is common', 'affordable housing').length, 0)
+assert.equal(findCueOccurrences('pedestrian zones expand', 'pedestrian zone').length, 0)
+assert.equal(findCueOccurrences('he routinely speeds', 'routinely speed').length, 0)
+assert.equal(findCueOccurrences('environmental footprints grow', 'environmental footprint').length, 0)
+assert.equal(findCueOccurrences('Affordable housing matters; affordable housing helps.', 'affordable housing').length, 2)
+assert.equal(spanIsSafe('unaffordable housing', { start: 2, end: 20, text: 'affordable housing' }), false)
+// Cloze: đáp án thay thế, chuẩn hoá, ngoài danh sách bị từ chối.
+{
+  const cloze = { span: { start: 0, end: 5, text: 'argue' }, answers: ['argue', 'contend'] }
+  assert(clozeAccepts(cloze, ' Contend '))
+  assert(clozeAccepts(cloze, 'argue.'))
+  assert(!clozeAccepts(cloze, 'claim'))
+  assert(!clozeAccepts(cloze, ''))
+}
+// Assembly: partial order nhận trật tự thay thế, từ chối vi phạm, equivalent, shuffle seed.
+{
+  const assembly = {
+    chunks: [
+      { id: 'link', role: 'linker', text: 'However,' },
+      { id: 'subj', role: 'subject_np', text: 'teams' },
+      { id: 'verb', role: 'verb_phrase', text: 'benefit' },
+      { id: 'pp', role: 'prepositional_phrase', text: 'from speed' },
+    ],
+    precedence: [['subj', 'verb'], ['verb', 'pp']],
+    movable: [{ ids: ['link'], variants: { link: { initial: 'However,', final: 'however' } } }],
+    equivalent: [],
+  }
+  assert(checkAssemblyOrder(assembly, ['link', 'subj', 'verb', 'pp']).ok)
+  assert(checkAssemblyOrder(assembly, ['subj', 'verb', 'pp', 'link']).ok, 'linker cuối câu phải được nhận')
+  const bad = checkAssemblyOrder(assembly, ['verb', 'subj', 'pp', 'link'])
+  assert(!bad.ok && bad.violated.join() === 'subj,verb')
+  for (const order of permutations(['link', 'subj', 'verb', 'pp'])) {
+    const expected = order.indexOf('subj') < order.indexOf('verb') && order.indexOf('verb') < order.indexOf('pp')
+    assert.equal(checkAssemblyOrder(assembly, order).ok, expected, order.join(','))
+  }
+  const equivalent = {
+    chunks: [
+      { id: 'a1', role: 'subject_np', text: 'the' },
+      { id: 'v', role: 'verb_phrase', text: 'works' },
+      { id: 'a2', role: 'object_np', text: 'the' },
+    ],
+    precedence: [['a1', 'v']],
+    equivalent: [['a1', 'a2']],
+  }
+  assert(checkAssemblyOrder(equivalent, ['a2', 'v', 'a1']).ok, 'chunk tương đương hoán đổi không tính sai')
+  const shuffled = shuffleChunks(assembly, '2026/de1/guided-positive/body2/sample/compare')
+  assert(!checkAssemblyOrder(assembly, shuffled.map(c => c.id)).ok, 'xáo trộn không được ra trật tự hợp lệ')
+  assert.deepEqual(shuffled.map(c => c.id),
+    shuffleChunks(assembly, '2026/de1/guided-positive/body2/sample/compare').map(c => c.id),
+    'cùng seed phải tái hiện được')
+  assert.notDeepEqual(shuffled.map(c => c.id), ['subj', 'verb', 'pp', 'link'], 'không phải rotation cố định')
+}
+// Overlay fragments merge.
+{
+  const merged = normalizeOverlay([
+    { records: { a: { function: 'reason' } } },
+    { fragments: [{ records: { b: { function: 'example' } }, topics: { '2025/de1': {} } }] },
+  ])
+  assert.deepEqual(Object.keys(merged.records).sort(), ['a', 'b'])
+  assert.equal(normalizeOverlay(null), null)
+  assert.equal(normalizeOverlay({ version: 'academic-v2' }), null)
+}
+
+for (const message of warnings.slice(0, 20)) console.log('warning:', message)
+if (warnings.length > 20) console.log(`warning: … và ${warnings.length - 20} warning nữa (tổng ${warnings.length})`)
+if (suppressedWarnings) console.log(`warning: ${suppressedWarnings} thiếu sót schema fragments pilot (function/relation/frame slots/cue) đã đếm gộp`)
+if (errors.length) {
+  console.error(`\n${errors.length} lỗi validate:`)
+  for (const message of errors.slice(0, 80)) console.error('-', message)
+  if (errors.length > 80) console.error(`… và ${errors.length - 80} lỗi nữa`)
+  process.exit(1)
+}
+console.log('check.js: OK')
