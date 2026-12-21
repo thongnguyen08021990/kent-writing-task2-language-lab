@@ -313,6 +313,328 @@
             "structure": "Overall, [tổng hợp hai thân bài] + [lập trường giữ nguyên mức độ] — cụm then chốt: process information actively."
           }
         }
+      },
+      "positive": {
+        "body1": {
+          "primary": {
+            "b1s1": {
+              "section": "body1",
+              "en": "Handwriting has declined mainly because digital devices are faster for communication, study and routine paperwork.",
+              "vi": "Viết tay suy giảm chủ yếu vì thiết bị số nhanh hơn cho giao tiếp, học tập và các thủ tục hằng ngày.",
+              "idea": "Nguyên nhân: thiết bị số nhanh hơn",
+              "words": [
+                "digital devices are faster",
+                "routine paperwork"
+              ],
+              "mark": "S1",
+              "title": "Luận điểm chính",
+              "structure": "[Viết tay] has declined mainly because [thiết bị số] are faster for [giao tiếp/học/thủ tục]."
+            },
+            "b1s2": {
+              "section": "body1",
+              "en": "Messages, forms and documents can now be typed, edited, copied and shared instantly, whereas handwriting is slower and harder to search or store.",
+              "vi": "Tin nhắn, biểu mẫu và tài liệu nay có thể gõ, chỉnh sửa, sao chép và chia sẻ ngay, trong khi viết tay chậm hơn và khó tìm hay lưu hơn.",
+              "idea": "Gõ/chia sẻ ngay, viết tay chậm khó lưu",
+              "words": [
+                "shared instantly",
+                "harder to search or store"
+              ],
+              "mark": "S2",
+              "title": "Lý do trực tiếp",
+              "structure": "[Tài liệu số] can be [gõ/chia sẻ] instantly, whereas [viết tay] is slower and harder to [lưu]."
+            },
+            "b1_six_p_branch": {
+              "section": "body1",
+              "en": "A school that replaces paper permission slips with an online portal shows how a routine use of handwriting can disappear.",
+              "vi": "Trường thay phiếu phép giấy bằng cổng trực tuyến cho thấy một công dụng viết tay thường ngày có thể biến mất thế nào.",
+              "idea": "Ví dụ cổng trực tuyến thay phiếu phép giấy",
+              "words": [
+                "online portal",
+                "paper permission slips"
+              ],
+              "mark": "S3",
+              "title": "Minh họa",
+              "structure": "[Trường] replaces [phiếu giấy] with [cổng trực tuyến], showing [viết tay] can disappear."
+            },
+            "b1_six_p_detail": {
+              "section": "body1",
+              "en": "Parents can sign as soon as they receive the form, and staff can identify missing replies without sorting through stacks of paper.",
+              "vi": "Phụ huynh ký ngay khi nhận biểu mẫu, và nhân viên xác định phản hồi thiếu mà không lục chồng giấy.",
+              "idea": "Ký ngay, nhân viên tìm phản hồi thiếu không lục giấy",
+              "words": [
+                "sign as soon as",
+                "stacks of paper"
+              ],
+              "mark": "S4",
+              "title": "Cụ thể hóa",
+              "structure": "[Phụ huynh] can sign as soon as [nhận mẫu], and staff can identify [thiếu] without [chồng giấy]."
+            },
+            "b1_six_p_result": {
+              "section": "body1",
+              "en": "Once the school stores its records in the portal, it can send the next round of forms through the same system with little additional work.",
+              "vi": "Khi trường lưu hồ sơ trong cổng, trường gửi đợt biểu mẫu sau qua cùng hệ thống với ít việc bổ sung.",
+              "idea": "Lưu cổng rồi gửi đợt sau ít việc thêm",
+              "words": [
+                "stores its records",
+                "same system"
+              ],
+              "mark": "S5",
+              "title": "Hệ quả",
+              "structure": "Once [trường] stores [hồ sơ] in [cổng], it can send [đợt sau] through same system."
+            }
+          },
+          "editorial_2026_alternative": {
+            "b1s1": {
+              "section": "body1",
+              "en": "Handwriting has declined mainly because digital devices are faster for communication, study and routine paperwork.",
+              "vi": "Viết tay suy giảm chủ yếu vì thiết bị số nhanh hơn cho giao tiếp, học tập và các thủ tục hằng ngày.",
+              "idea": "Nguyên nhân: thiết bị số nhanh hơn",
+              "words": [
+                "digital devices are faster",
+                "routine paperwork"
+              ],
+              "mark": "S1",
+              "title": "Luận điểm chính",
+              "structure": "[Viết tay] has declined mainly because [thiết bị số] are faster for [giao tiếp/học/thủ tục]."
+            },
+            "b1s2": {
+              "section": "body1",
+              "en": "Messages, forms and documents can now be typed, edited, copied and shared instantly, whereas handwriting is slower and harder to search or store.",
+              "vi": "Tin nhắn, biểu mẫu và tài liệu nay có thể gõ, chỉnh sửa, sao chép và chia sẻ ngay, trong khi viết tay chậm hơn và khó tìm hay lưu hơn.",
+              "idea": "Gõ/chia sẻ ngay, viết tay chậm khó lưu",
+              "words": [
+                "shared instantly",
+                "harder to search or store"
+              ],
+              "mark": "S2",
+              "title": "Lý do trực tiếp",
+              "structure": "[Tài liệu số] can be [gõ/chia sẻ] instantly, whereas [viết tay] is slower and harder to [lưu]."
+            },
+            "b1_six_a_branch": {
+              "section": "body1",
+              "en": "Shared digital documents make typing especially practical when several people need to develop the same piece of work.",
+              "vi": "Tài liệu số dùng chung giúp việc đánh máy đặc biệt thuận tiện khi nhiều người cần cùng làm một công việc.",
+              "idea": "Tài liệu chung tiện khi nhiều người cùng làm",
+              "words": [
+                "Shared digital documents",
+                "same piece of work"
+              ],
+              "mark": "S3",
+              "title": "Lý do bổ sung",
+              "structure": "Shared [tài liệu] make typing practical when [nhiều người] develop same work."
+            },
+            "b1_six_a_detail": {
+              "section": "body1",
+              "en": "For instance, colleagues in different places can enter comments in one file and respond to each other without transcribing separate handwritten notes.",
+              "vi": "Chẳng hạn, đồng nghiệp ở nơi khác nhau nhập nhận xét trong một tệp và đáp nhau mà không chép lại ghi chú viết tay riêng.",
+              "idea": "Ví dụ đồng nghiệp xa nhận xét chung một tệp",
+              "words": [
+                "colleagues in different places",
+                "one file"
+              ],
+              "mark": "S4",
+              "title": "Cụ thể hóa",
+              "structure": "Colleagues in different places can enter [nhận xét] in one file without [chép tay]."
+            },
+            "b1_six_a_result": {
+              "section": "body1",
+              "en": "Because each person works from the current version, the team has a reason to begin typing well before the final document is ready.",
+              "vi": "Vì mỗi người làm từ phiên bản hiện tại, nhóm có lý do bắt đầu gõ từ lâu trước khi tài liệu cuối sẵn sàng.",
+              "idea": "Cùng phiên bản hiện tại, gõ từ sớm",
+              "words": [
+                "current version",
+                "final document"
+              ],
+              "mark": "S5",
+              "title": "Hệ quả",
+              "structure": "Because each person works from [phiên bản hiện tại], [nhóm] begins typing before [bản cuối]."
+            }
+          }
+        },
+        "body2": {
+          "primary": {
+            "b2s1": {
+              "section": "body2",
+              "en": "This is mainly a positive development because digital writing saves time and widens access to education, administration and public services.",
+              "vi": "Đây chủ yếu là xu hướng tích cực vì viết số tiết kiệm thời gian và mở rộng tiếp cận giáo dục, hành chính và dịch vụ công.",
+              "idea": "Mainly positive: tiết kiệm thời gian, mở tiếp cận",
+              "words": [
+                "mainly a positive development",
+                "widens access",
+                "public services"
+              ],
+              "mark": "S1",
+              "title": "Luận điểm chính",
+              "structure": "This is mainly a positive development because [lợi ích] and widens access to [lĩnh vực]."
+            },
+            "b2s2": {
+              "section": "body2",
+              "en": "Editable text lets learners correct drafts, lets officials process forms without retyping them, and lets people with some disabilities communicate through assistive technology.",
+              "vi": "Văn bản chỉnh sửa được giúp người học sửa bản thảo, giúp cán bộ xử lý biểu mẫu mà không gõ lại, và giúp một số người khuyết tật giao tiếp qua công nghệ hỗ trợ.",
+              "idea": "Chỉnh sửa, xử lý biểu mẫu, công nghệ hỗ trợ",
+              "words": [
+                "Editable text",
+                "assistive technology"
+              ],
+              "mark": "S2",
+              "title": "Lý do trực tiếp",
+              "structure": "[Văn bản số] lets [người học] [sửa], lets [cán bộ] [xử lý], and lets [người khuyết tật] [giao tiếp]."
+            },
+            "b2_six_p_branch": {
+              "section": "body2",
+              "en": "For instance, a parent can complete a school form on a phone instead of travelling to an office to fill it in by hand.",
+              "vi": "Chẳng hạn, phụ huynh có thể điền biểu mẫu trường học trên điện thoại thay vì đến văn phòng điền tay.",
+              "idea": "Ví dụ điền biểu mẫu trường trên điện thoại",
+              "words": [
+                "complete a school form",
+                "on a phone"
+              ],
+              "mark": "S3",
+              "title": "Minh họa",
+              "structure": "For instance, [phụ huynh] can complete [biểu mẫu] on a phone instead of [đi văn phòng]."
+            },
+            "b2_six_p_detail": {
+              "section": "body2",
+              "en": "Admittedly, children still need handwriting practice for fine motor skills and for organising ideas on paper.",
+              "vi": "Phải thừa nhận rằng trẻ vẫn cần luyện viết tay cho kỹ năng vận động tinh và sắp xếp ý trên giấy.",
+              "idea": "Nhượng bộ: trẻ vẫn cần luyện viết tay",
+              "words": [
+                "handwriting practice",
+                "fine motor skills"
+              ],
+              "mark": "S4",
+              "title": "Nhượng bộ",
+              "structure": "Admittedly, [trẻ] still need [luyện viết tay] for [vận động tinh/sắp xếp ý]."
+            },
+            "b2_six_p_result": {
+              "section": "body2",
+              "en": "Keeping handwriting as a taught skill, rather than the default for every task, therefore preserves its benefits without losing the speed and access that typing provides.",
+              "vi": "Vì vậy giữ viết tay như kỹ năng được dạy, thay vì mặc định cho mọi việc, bảo toàn lợi ích của nó mà không mất tốc độ và khả năng tiếp cận của gõ phím.",
+              "idea": "Giữ viết tay là kỹ năng dạy, không mặc định mọi việc",
+              "words": [
+                "taught skill",
+                "speed and access"
+              ],
+              "mark": "S5",
+              "title": "Hệ quả",
+              "structure": "Keeping [viết tay] as a taught skill preserves [lợi] without losing [tốc độ/tiếp cận]."
+            }
+          },
+          "editorial_2026_alternative": {
+            "b2s1": {
+              "section": "body2",
+              "en": "This is mainly a positive development because digital writing saves time and widens access to education, administration and public services.",
+              "vi": "Đây chủ yếu là xu hướng tích cực vì viết số tiết kiệm thời gian và mở rộng tiếp cận giáo dục, hành chính và dịch vụ công.",
+              "idea": "Mainly positive: tiết kiệm thời gian, mở tiếp cận",
+              "words": [
+                "mainly a positive development",
+                "widens access",
+                "public services"
+              ],
+              "mark": "S1",
+              "title": "Luận điểm chính",
+              "structure": "This is mainly a positive development because [lợi ích] and widens access to [lĩnh vực]."
+            },
+            "b2s2": {
+              "section": "body2",
+              "en": "Editable text lets learners correct drafts, lets officials process forms without retyping them, and lets people with some disabilities communicate through assistive technology.",
+              "vi": "Văn bản chỉnh sửa được giúp người học sửa bản thảo, giúp cán bộ xử lý biểu mẫu mà không gõ lại, và giúp một số người khuyết tật giao tiếp qua công nghệ hỗ trợ.",
+              "idea": "Chỉnh sửa, xử lý biểu mẫu, công nghệ hỗ trợ",
+              "words": [
+                "Editable text",
+                "assistive technology"
+              ],
+              "mark": "S2",
+              "title": "Lý do trực tiếp",
+              "structure": "[Văn bản số] lets [người học] [sửa], lets [cán bộ] [xử lý], and lets [người khuyết tật] [giao tiếp]."
+            },
+            "b2_six_a_branch": {
+              "section": "body2",
+              "en": "Digital text can also be enlarged, read aloud or converted into other formats, so the same document serves readers with different needs.",
+              "vi": "Văn bản số cũng phóng to, đọc thành tiếng hay chuyển định dạng được, nên cùng tài liệu phục vụ độc giả nhu cầu khác nhau.",
+              "idea": "Văn bản số phóng to/đọc/chuyển định dạng cho nhiều nhu cầu",
+              "words": [
+                "read aloud",
+                "converted into other formats"
+              ],
+              "mark": "S3",
+              "title": "Cơ chế",
+              "structure": "Digital text can be [phóng to/đọc/chuyển], so same document serves [nhu cầu khác]."
+            },
+            "b2_six_a_detail": {
+              "section": "body2",
+              "en": "A student with low vision, for example, can increase the font size of a worksheet instead of struggling with small handwriting on paper.",
+              "vi": "Ví dụ, học sinh thị lực kém tăng cỡ chữ phiếu bài tập thay vì vật lộn với chữ viết tay nhỏ trên giấy.",
+              "idea": "Ví dụ thị lực kém tăng cỡ chữ phiếu bài",
+              "words": [
+                "low vision",
+                "font size"
+              ],
+              "mark": "S4",
+              "title": "Cụ thể hóa",
+              "structure": "[Học sinh thị lực kém] can increase [cỡ chữ] instead of struggling with [chữ nhỏ]."
+            },
+            "b2_six_a_result": {
+              "section": "body2",
+              "en": "That wider access is a concrete gain for inclusion, provided handwriting remains a taught skill rather than the default for every task.",
+              "vi": "Tiếp cận rộng hơn ấy là lợi ích cụ thể cho hòa nhập, miễn là viết tay vẫn là kỹ năng được dạy thay vì mặc định cho mọi việc.",
+              "idea": "Tiếp cận rộng là lợi hòa nhập, vẫn dạy viết tay",
+              "words": [
+                "wider access",
+                "inclusion",
+                "taught skill"
+              ],
+              "mark": "S5",
+              "title": "Hệ quả",
+              "structure": "That wider access is a gain for [hòa nhập], provided [viết tay] remains a taught skill."
+            }
+          }
+        },
+        "intro": {
+          "intro1": {
+            "section": "intro",
+            "en": "In everyday life, writing by hand with a pen, pencil or brush is becoming less and less common.",
+            "vi": "Viết tay bằng bút, bút chì hay bút lông/cọ đang ngày càng ít phổ biến trong đời sống hằng ngày.",
+            "idea": "Viết tay ngày càng ít phổ biến",
+            "words": [
+              "writing by hand",
+              "everyday life"
+            ],
+            "mark": "S1",
+            "title": "Diễn đạt lại đề",
+            "structure": "[Bối cảnh] + [hoạt động viết tay bằng bút/bút chì/bút lông] + is becoming less and less common."
+          },
+          "intro2": {
+            "section": "intro",
+            "en": "This decline is mainly positive because digital writing is faster, easier to share and more accessible, although handwriting practice should not disappear entirely.",
+            "vi": "Sự suy giảm này chủ yếu tích cực vì viết số nhanh hơn, dễ chia sẻ hơn và dễ tiếp cận hơn, dù luyện viết tay không nên biến mất hoàn toàn.",
+            "idea": "Mainly positive: nhanh, dễ chia sẻ, dễ tiếp cận",
+            "words": [
+              "mainly positive",
+              "easier to share",
+              "more accessible"
+            ],
+            "mark": "S2",
+            "title": "Lập trường của bài",
+            "structure": "This decline is mainly positive because [lợi 1], [2] and [3], although [giới hạn]."
+          }
+        },
+        "conclusion": {
+          "conclusion": {
+            "section": "conclusion",
+            "en": "Digital communication has reduced the need to write by hand, and the decline is mainly positive where handwriting is still taught but no longer slows down everyday communication.",
+            "vi": "Giao tiếp số đã giảm nhu cầu viết tay, và sự suy giảm chủ yếu tích cực khi viết tay vẫn được dạy nhưng không còn làm chậm giao tiếp hằng ngày.",
+            "idea": "Kết mainly positive, vẫn dạy viết tay",
+            "words": [
+              "mainly positive",
+              "still taught",
+              "everyday communication"
+            ],
+            "mark": "S1",
+            "title": "Khép lập luận",
+            "structure": "[Giao tiếp số] has reduced the need to [viết tay], and the decline is mainly positive where [giới hạn]."
+          }
+        }
       }
     }
   },
@@ -66291,6 +66613,335 @@
     "title": "Advertising Ban",
     "question": "Society would benefit from a ban on all forms of advertising because it serves no useful purpose and can be damaging. To what extent do you agree or disagree?",
     "stances": {
+      "largely_agree": {
+        "body1": {
+          "primary": {
+            "b1s1": {
+              "section": "body1",
+              "en": "Admittedly, advertising performs some useful functions by informing consumers about products and funding media and online services.",
+              "vi": "Phải thừa nhận quảng cáo thực hiện một số chức năng hữu ích bằng cách thông tin cho người tiêu dùng về sản phẩm và tài trợ truyền thông cùng dịch vụ trực tuyến.",
+              "idea": "Nhượng bộ: quảng cáo thông tin và tài trợ truyền thông",
+              "words": [
+                "useful functions",
+                "informing consumers",
+                "funding media"
+              ],
+              "mark": "S1",
+              "title": "Luận điểm chính (nhượng bộ)",
+              "structure": "Admittedly, [quảng cáo] performs [chức năng hữu ích] by [thông tin/tài trợ]."
+            },
+            "b1s2": {
+              "section": "body1",
+              "en": "Small businesses need affordable ways to reach potential customers, and comparative information can increase competition when claims are truthful.",
+              "vi": "Doanh nghiệp nhỏ cần cách phải chăng để tiếp cận khách hàng tiềm năng, và thông tin so sánh có thể tăng cạnh tranh khi khẳng định trung thực.",
+              "idea": "Doanh nghiệp nhỏ cần tiếp cận, so sánh tăng cạnh tranh",
+              "words": [
+                "Small businesses",
+                "potential customers",
+                "comparative information"
+              ],
+              "mark": "S2",
+              "title": "Lý do trực tiếp",
+              "structure": "[Doanh nghiệp nhỏ] need [tiếp cận], and [so sánh] can increase [cạnh tranh]."
+            },
+            "b1_six_p_branch": {
+              "section": "body1",
+              "en": "A new repair shop may advertise that it fixes appliances for which customers previously had to travel to another town.",
+              "vi": "Tiệm sửa chữa mới có thể quảng cáo rằng nó sửa thiết bị mà trước đây khách phải đi thị trấn khác.",
+              "idea": "Ví dụ tiệm sửa chữa mới quảng cáo dịch vụ gần",
+              "words": [
+                "new repair shop",
+                "fixes appliances"
+              ],
+              "mark": "S3",
+              "title": "Minh họa",
+              "structure": "[Tiệm mới] may advertise that it [sửa thiết bị] customers travelled for."
+            },
+            "b1_six_p_detail": {
+              "section": "body1",
+              "en": "The advertisement can tell residents which models the shop accepts and where to compare its prices with existing options.",
+              "vi": "Quảng cáo có thể cho cư dân biết tiệm nhận mẫu nào và so giá của nó với lựa chọn hiện có ở đâu.",
+              "idea": "Quảng cáo nêu mẫu nhận sửa và giá so sánh",
+              "words": [
+                "which models",
+                "compare its prices"
+              ],
+              "mark": "S4",
+              "title": "Cụ thể hóa",
+              "structure": "The advertisement can tell [cư dân] which [mẫu] and where to compare [giá]."
+            },
+            "b1_six_p_result": {
+              "section": "body1",
+              "en": "That information is genuinely useful, but a public directory or review platform could provide it without persuading anyone to buy.",
+              "vi": "Thông tin đó thực sự hữu ích, nhưng danh bạ công cộng hay nền tảng đánh giá có thể cung cấp nó mà không thuyết phục ai mua.",
+              "idea": "Thông tin hữu ích nhưng danh bạ/đánh giá thay được",
+              "words": [
+                "genuinely useful",
+                "public directory",
+                "without persuading"
+              ],
+              "mark": "S5",
+              "title": "Hệ quả",
+              "structure": "That information is useful, but [danh bạ/đánh giá] could provide it without [thuyết phục]."
+            }
+          },
+          "editorial_2026_alternative": {
+            "b1s1": {
+              "section": "body1",
+              "en": "Admittedly, advertising performs some useful functions by informing consumers about products and funding media and online services.",
+              "vi": "Phải thừa nhận quảng cáo thực hiện một số chức năng hữu ích bằng cách thông tin cho người tiêu dùng về sản phẩm và tài trợ truyền thông cùng dịch vụ trực tuyến.",
+              "idea": "Nhượng bộ: quảng cáo thông tin và tài trợ truyền thông",
+              "words": [
+                "useful functions",
+                "informing consumers",
+                "funding media"
+              ],
+              "mark": "S1",
+              "title": "Luận điểm chính (nhượng bộ)",
+              "structure": "Admittedly, [quảng cáo] performs [chức năng hữu ích] by [thông tin/tài trợ]."
+            },
+            "b1s2": {
+              "section": "body1",
+              "en": "Small businesses need affordable ways to reach potential customers, and comparative information can increase competition when claims are truthful.",
+              "vi": "Doanh nghiệp nhỏ cần cách phải chăng để tiếp cận khách hàng tiềm năng, và thông tin so sánh có thể tăng cạnh tranh khi khẳng định trung thực.",
+              "idea": "Doanh nghiệp nhỏ cần tiếp cận, so sánh tăng cạnh tranh",
+              "words": [
+                "Small businesses",
+                "potential customers",
+                "comparative information"
+              ],
+              "mark": "S2",
+              "title": "Lý do trực tiếp",
+              "structure": "[Doanh nghiệp nhỏ] need [tiếp cận], and [so sánh] can increase [cạnh tranh]."
+            },
+            "b1_six_a_branch": {
+              "section": "body1",
+              "en": "A local news website may sell clearly marked advertisements to pay part of the cost of reporting and editing.",
+              "vi": "Trang tin địa phương có thể bán quảng cáo ghi rõ để trả một phần chi phí đưa tin và biên tập.",
+              "idea": "Tin địa phương bán quảng cáo trả chi phí biên tập",
+              "words": [
+                "local news website",
+                "cost of reporting"
+              ],
+              "mark": "S3",
+              "title": "Cơ chế",
+              "structure": "[Trang tin] may sell [quảng cáo] to pay [chi phí đưa tin]."
+            },
+            "b1_six_a_detail": {
+              "section": "body1",
+              "en": "With that income, it may be able to keep basic coverage available to readers who cannot afford another subscription.",
+              "vi": "Với thu nhập đó, nó có thể giữ nội dung cơ bản cho độc giả không đủ khả năng trả thêm thuê bao.",
+              "idea": "Thu quảng cáo giữ tin cơ bản cho độc giả nghèo",
+              "words": [
+                "basic coverage",
+                "another subscription"
+              ],
+              "mark": "S4",
+              "title": "Cụ thể hóa",
+              "structure": "With that income, it may keep [nội dung] available to [độc giả]."
+            },
+            "b1_six_a_result": {
+              "section": "body1",
+              "en": "Funding reporting is valuable, yet subscriptions, public funding and donations can support it without selling readers' attention to advertisers.",
+              "vi": "Tài trợ đưa tin là quý giá, nhưng thuê bao, tài trợ công và quyên góp có thể hỗ trợ nó mà không bán sự chú ý của độc giả cho nhà quảng cáo.",
+              "idea": "Thuê bao/tài trợ công/quyên góp thay bán chú ý",
+              "words": [
+                "public funding",
+                "readers' attention"
+              ],
+              "mark": "S5",
+              "title": "Hệ quả",
+              "structure": "[Tài trợ đưa tin] is valuable, yet [thuê bao/công/quyên góp] can support it without [bán chú ý]."
+            }
+          }
+        },
+        "body2": {
+          "primary": {
+            "b2s1": {
+              "section": "body2",
+              "en": "More importantly, advertising's main purpose is persuasion, and that persuasion manipulates vulnerable consumers and saturates public space with commercial pressure.",
+              "vi": "Quan trọng hơn, mục đích chính của quảng cáo là thuyết phục, và sự thuyết phục ấy thao túng người tiêu dùng dễ tổn thương, bão hòa không gian công cộng bằng áp lực thương mại.",
+              "idea": "Mục đích thuyết phục thao túng, bão hòa áp lực thương mại",
+              "words": [
+                "main purpose is persuasion",
+                "vulnerable consumers",
+                "commercial pressure"
+              ],
+              "mark": "S1",
+              "title": "Luận điểm chính",
+              "structure": "More importantly, [quảng cáo] manipulates [người dễ tổn thương] and saturates [không gian]."
+            },
+            "b2s2": {
+              "section": "body2",
+              "en": "Children and people with limited information may be especially susceptible to exaggerated claims or status-based appeals.",
+              "vi": "Trẻ em và người ít thông tin có thể đặc biệt dễ bị ảnh hưởng bởi khẳng định phóng đại hay kêu gọi dựa trên địa vị.",
+              "idea": "Trẻ em/người ít tin dễ bị phóng đại/địa vị",
+              "words": [
+                "limited information",
+                "exaggerated claims",
+                "status-based appeals"
+              ],
+              "mark": "S2",
+              "title": "Lý do trực tiếp",
+              "structure": "[Trẻ em/người ít tin] may be susceptible to [phóng đại/địa vị]."
+            },
+            "b2_six_p_branch": {
+              "section": "body2",
+              "en": "An advertisement may display a low price for a service while omitting a mandatory charge until the final step of booking.",
+              "vi": "Quảng cáo có thể hiển thị giá thấp cho dịch vụ trong khi bỏ qua khoản phí bắt buộc đến bước đặt cuối cùng.",
+              "idea": "Ví dụ giá thấp giấu phí bắt buộc đến cuối",
+              "words": [
+                "low price",
+                "mandatory charge"
+              ],
+              "mark": "S3",
+              "title": "Minh họa",
+              "structure": "[Quảng cáo] may display [giá thấp] while omitting [phí bắt buộc]."
+            },
+            "b2_six_p_detail": {
+              "section": "body2",
+              "en": "A customer comparing headline prices may choose that provider and spend time entering details before seeing the true cost.",
+              "vi": "Khách so giá tiêu đề có thể chọn nhà cung cấp đó và tốn thời gian nhập chi tiết trước khi thấy chi phí thật.",
+              "idea": "Khách chọn theo giá tiêu đề, thấy chi phí thật muộn",
+              "words": [
+                "headline prices",
+                "true cost"
+              ],
+              "mark": "S4",
+              "title": "Cụ thể hóa",
+              "structure": "[Khách] comparing [giá tiêu đề] may choose [nhà cung cấp] before seeing [chi phí thật]."
+            },
+            "b2_six_p_result": {
+              "section": "body2",
+              "en": "A ban would remove such manipulation at its source instead of relying on consumers to detect it case by case.",
+              "vi": "Lệnh cấm sẽ loại bỏ thao túng như thế từ nguồn thay vì dựa vào người tiêu dùng phát hiện từng trường hợp.",
+              "idea": "Cấm loại thao túng từ nguồn",
+              "words": [
+                "remove such manipulation",
+                "at its source"
+              ],
+              "mark": "S5",
+              "title": "Hệ quả",
+              "structure": "A ban would remove [thao túng] at its source instead of [phát hiện từng ca]."
+            }
+          },
+          "editorial_2026_alternative": {
+            "b2s1": {
+              "section": "body2",
+              "en": "More importantly, advertising's main purpose is persuasion, and that persuasion manipulates vulnerable consumers and saturates public space with commercial pressure.",
+              "vi": "Quan trọng hơn, mục đích chính của quảng cáo là thuyết phục, và sự thuyết phục ấy thao túng người tiêu dùng dễ tổn thương, bão hòa không gian công cộng bằng áp lực thương mại.",
+              "idea": "Mục đích thuyết phục thao túng, bão hòa áp lực thương mại",
+              "words": [
+                "main purpose is persuasion",
+                "vulnerable consumers",
+                "commercial pressure"
+              ],
+              "mark": "S1",
+              "title": "Luận điểm chính",
+              "structure": "More importantly, [quảng cáo] manipulates [người dễ tổn thương] and saturates [không gian]."
+            },
+            "b2s2": {
+              "section": "body2",
+              "en": "Children and people with limited information may be especially susceptible to exaggerated claims or status-based appeals.",
+              "vi": "Trẻ em và người ít thông tin có thể đặc biệt dễ bị ảnh hưởng bởi khẳng định phóng đại hay kêu gọi dựa trên địa vị.",
+              "idea": "Trẻ em/người ít tin dễ bị phóng đại/địa vị",
+              "words": [
+                "limited information",
+                "exaggerated claims",
+                "status-based appeals"
+              ],
+              "mark": "S2",
+              "title": "Lý do trực tiếp",
+              "structure": "[Trẻ em/người ít tin] may be susceptible to [phóng đại/địa vị]."
+            },
+            "b2_six_a_branch": {
+              "section": "body2",
+              "en": "A repeatedly shown advertisement might present a branded toy as something that every popular child owns.",
+              "vi": "Quảng cáo chiếu lặp lại có thể trình bày đồ chơi thương hiệu như thứ mọi đứa trẻ được yêu thích đều có.",
+              "idea": "Quảng cáo lặp gắn đồ chơi với trẻ được yêu thích",
+              "words": [
+                "repeatedly shown advertisement",
+                "branded toy",
+                "popular child"
+              ],
+              "mark": "S3",
+              "title": "Cơ chế",
+              "structure": "[Quảng cáo lặp] might present [đồ chơi] as something [trẻ phổ biến] owns."
+            },
+            "b2_six_a_detail": {
+              "section": "body2",
+              "en": "Young viewers can absorb the association with belonging without recognising that it was designed to encourage a purchase.",
+              "vi": "Khán giả nhỏ tuổi có thể hấp thụ liên tưởng thuộc về mà không nhận ra nó được thiết kế để khuyến khích mua hàng.",
+              "idea": "Trẻ hấp thụ thuộc về, không nhận ra thiết kế bán hàng",
+              "words": [
+                "association with belonging",
+                "encourage a purchase"
+              ],
+              "mark": "S4",
+              "title": "Cụ thể hóa",
+              "structure": "[Trẻ] can absorb [thuộc về] without recognising [thiết kế mua]."
+            },
+            "b2_six_a_result": {
+              "section": "body2",
+              "en": "Removing advertising would therefore protect children from pressure that serves sellers rather than any need of their own.",
+              "vi": "Vì vậy loại bỏ quảng cáo bảo vệ trẻ em khỏi áp lực phục vụ người bán chứ không phục vụ nhu cầu của chính các em.",
+              "idea": "Bỏ quảng cáo bảo vệ trẻ khỏi áp lực người bán",
+              "words": [
+                "protect children",
+                "serves sellers"
+              ],
+              "mark": "S5",
+              "title": "Hệ quả",
+              "structure": "Removing [quảng cáo] would protect [trẻ] from pressure that serves [người bán]."
+            }
+          }
+        },
+        "intro": {
+          "intro1": {
+            "section": "intro",
+            "en": "Banning all forms of advertising would benefit society because advertising serves no useful purpose and can be damaging.",
+            "vi": "Cấm mọi hình thức quảng cáo sẽ có lợi cho xã hội vì quảng cáo không phục vụ mục đích hữu ích nào và có thể gây hại.",
+            "idea": "Cấm mọi quảng cáo lợi xã hội vì vô ích, gây hại",
+            "words": [
+              "all forms of advertising",
+              "serves no useful purpose"
+            ],
+            "mark": "S1",
+            "title": "Diễn đạt lại đề",
+            "structure": "Banning all forms of advertising would benefit society because it serves no useful purpose and can be damaging."
+          },
+          "intro2": {
+            "section": "intro",
+            "en": "Although advertising can inform consumers and fund media services, I largely agree that society would benefit from a ban on all forms of advertising, because its useful information can be provided without commercial persuasion while its manipulation and pressure cause lasting damage.",
+            "vi": "Dù quảng cáo có thể thông tin cho người tiêu dùng và tài trợ dịch vụ truyền thông, tôi phần lớn đồng ý rằng xã hội sẽ hưởng lợi từ lệnh cấm mọi hình thức quảng cáo, vì thông tin hữu ích của nó cung cấp được không cần thuyết phục thương mại trong khi thao túng và áp lực của nó gây thiệt hại lâu dài.",
+            "idea": "Phần lớn đồng ý cấm: thông tin thay được, thao túng gây hại",
+            "words": [
+              "largely agree",
+              "ban on all forms of advertising",
+              "commercial persuasion"
+            ],
+            "mark": "S2",
+            "title": "Lập trường của bài",
+            "structure": "Although [nhượng bộ], I largely agree that [lệnh cấm], because [thân chính]."
+          }
+        },
+        "conclusion": {
+          "conclusion": {
+            "section": "conclusion",
+            "en": "I largely support banning advertising in every form: consumers can still obtain factual information from non-commercial sources, while society would be spared manipulation, pressure on children and wasteful consumption.",
+            "vi": "Tôi phần lớn ủng hộ cấm quảng cáo mọi hình thức: người tiêu dùng vẫn lấy được thông tin thực tế từ nguồn phi thương mại, trong khi xã hội tránh được thao túng, áp lực lên trẻ em và tiêu dùng lãng phí.",
+            "idea": "Kết phần lớn cấm: thông tin phi thương mại, tránh thao túng",
+            "words": [
+              "largely support",
+              "non-commercial sources",
+              "wasteful consumption"
+            ],
+            "mark": "S1",
+            "title": "Khép lập luận",
+            "structure": "I largely support [lệnh cấm]: [nhượng bộ đã giải quyết], while [lợi ích chính]."
+          }
+        }
+      },
       "largely_disagree": {
         "body1": {
           "primary": {
@@ -71440,6 +72091,329 @@
     "title": "Sports Competition Stress Ban",
     "question": "Sports competitions cause emotional stress for young people, so youth should be banned from participating in them. To what extent do you agree or disagree?",
     "stances": {
+      "largely_agree": {
+        "body1": {
+          "primary": {
+            "b1s1": {
+              "section": "body1",
+              "en": "Admittedly, well-managed competition can teach young people constructive responses to challenging situations.",
+              "vi": "Phải thừa nhận thi đấu được quản lý tốt có thể dạy người trẻ cách ứng phó mang tính xây dựng trước tình huống thách thức.",
+              "idea": "Nhượng bộ: thi đấu tốt dạy ứng phó xây dựng",
+              "words": [
+                "well-managed competition",
+                "constructive responses"
+              ],
+              "mark": "S1",
+              "title": "Luận điểm chính (nhượng bộ)",
+              "structure": "Admittedly, [thi đấu tốt] can teach [ứng phó xây dựng]."
+            },
+            "b1s2": {
+              "section": "body1",
+              "en": "With guidance, a match can teach a player to respond to a defeat with a practical goal or to support teammates when the group needs cooperation.",
+              "vi": "Với hướng dẫn, trận đấu có thể dạy cầu thủ đáp lại thất bại bằng mục tiêu thực tế hay hỗ trợ đồng đội khi nhóm cần hợp tác.",
+              "idea": "Trận đấu dạy mục tiêu sau thua, hỗ trợ đồng đội",
+              "words": [
+                "respond to a defeat",
+                "support teammates"
+              ],
+              "mark": "S2",
+              "title": "Lý do trực tiếp",
+              "structure": "With guidance, [trận đấu] can teach [mục tiêu sau thua] or [hỗ trợ đồng đội]."
+            },
+            "b1_six_p_branch": {
+              "section": "body1",
+              "en": "After a loss, a coach can ask young players to identify one decision they would make differently in the next match.",
+              "vi": "Sau trận thua, huấn luyện viên có thể yêu cầu cầu thủ trẻ xác định một quyết định các em sẽ làm khác ở trận sau.",
+              "idea": "Ví dụ sau thua, chọn quyết định làm khác",
+              "words": [
+                "After a loss",
+                "one decision"
+              ],
+              "mark": "S3",
+              "title": "Minh họa",
+              "structure": "After [thua], [huấn luyện viên] can ask [cầu thủ] to identify [quyết định khác]."
+            },
+            "b1_six_p_detail": {
+              "section": "body1",
+              "en": "Working on that decision in training gives the players something concrete to do with their disappointment.",
+              "vi": "Luyện quyết định đó trong tập luyện cho cầu thủ việc cụ thể để làm với nỗi thất vọng.",
+              "idea": "Luyện quyết định biến thất vọng thành việc cụ thể",
+              "words": [
+                "Working on that decision",
+                "disappointment"
+              ],
+              "mark": "S4",
+              "title": "Cụ thể hóa",
+              "structure": "Working on [quyết định] gives [cầu thủ] something concrete to do with [thất vọng]."
+            },
+            "b1_six_p_result": {
+              "section": "body1",
+              "en": "Those lessons are real, but cooperative training and non-competitive games can teach the same responses without ranking children against each other.",
+              "vi": "Bài học ấy là thật, nhưng tập luyện hợp tác và trò chơi không thi đấu dạy cùng cách ứng phó mà không xếp hạng trẻ với nhau.",
+              "idea": "Bài học thật nhưng tập hợp tác thay được, không xếp hạng",
+              "words": [
+                "cooperative training",
+                "without ranking children"
+              ],
+              "mark": "S5",
+              "title": "Hệ quả",
+              "structure": "Those lessons are real, but [tập hợp tác] can teach [ứng phó] without [xếp hạng]."
+            }
+          },
+          "editorial_2026_alternative": {
+            "b1s1": {
+              "section": "body1",
+              "en": "Admittedly, well-managed competition can teach young people constructive responses to challenging situations.",
+              "vi": "Phải thừa nhận thi đấu được quản lý tốt có thể dạy người trẻ cách ứng phó mang tính xây dựng trước tình huống thách thức.",
+              "idea": "Nhượng bộ: thi đấu tốt dạy ứng phó xây dựng",
+              "words": [
+                "well-managed competition",
+                "constructive responses"
+              ],
+              "mark": "S1",
+              "title": "Luận điểm chính (nhượng bộ)",
+              "structure": "Admittedly, [thi đấu tốt] can teach [ứng phó xây dựng]."
+            },
+            "b1s2": {
+              "section": "body1",
+              "en": "With guidance, a match can teach a player to respond to a defeat with a practical goal or to support teammates when the group needs cooperation.",
+              "vi": "Với hướng dẫn, trận đấu có thể dạy cầu thủ đáp lại thất bại bằng mục tiêu thực tế hay hỗ trợ đồng đội khi nhóm cần hợp tác.",
+              "idea": "Trận đấu dạy mục tiêu sau thua, hỗ trợ đồng đội",
+              "words": [
+                "respond to a defeat",
+                "support teammates"
+              ],
+              "mark": "S2",
+              "title": "Lý do trực tiếp",
+              "structure": "With guidance, [trận đấu] can teach [mục tiêu sau thua] or [hỗ trợ đồng đội]."
+            },
+            "b1_six_a_branch": {
+              "section": "body1",
+              "en": "A young player in a team sport may need to cover a teammate's position even when doing so offers no chance to score.",
+              "vi": "Cầu thủ trẻ trong môn đồng đội có thể cần bọc lót vị trí của bạn dù việc đó không tạo cơ hội ghi điểm cho mình.",
+              "idea": "Bọc lót đồng đội dù không ghi điểm",
+              "words": [
+                "cover a teammate's position",
+                "no chance to score"
+              ],
+              "mark": "S3",
+              "title": "Cơ chế",
+              "structure": "[Cầu thủ] may need to cover [vị trí bạn] even when [không ghi điểm]."
+            },
+            "b1_six_a_detail": {
+              "section": "body1",
+              "en": "The match shows why the teammate depends on that support and what happens if everybody follows only the ball.",
+              "vi": "Trận đấu cho thấy vì sao đồng đội cần hỗ trợ đó và điều gì xảy ra nếu ai cũng chỉ đuổi theo bóng.",
+              "idea": "Trận đấu cho thấy đồng đội cần bọc lót",
+              "words": [
+                "depends on that support",
+                "follows only the ball"
+              ],
+              "mark": "S4",
+              "title": "Cụ thể hóa",
+              "structure": "The match shows why [đồng đội] depends on [hỗ trợ]."
+            },
+            "b1_six_a_result": {
+              "section": "body1",
+              "en": "Practising shared responsibilities in training teaches the same teamwork, so formal competition is not required to learn it.",
+              "vi": "Luyện trách nhiệm chung trong tập luyện dạy cùng tinh thần đồng đội, nên thi đấu chính thức không cần để học nó.",
+              "idea": "Luyện trách nhiệm chung dạy đồng đội, không cần thi đấu",
+              "words": [
+                "shared responsibilities",
+                "formal competition is not required"
+              ],
+              "mark": "S5",
+              "title": "Hệ quả",
+              "structure": "Practising [trách nhiệm chung] teaches [đồng đội], so [thi đấu] is not required."
+            }
+          }
+        },
+        "body2": {
+          "primary": {
+            "b2s1": {
+              "section": "body2",
+              "en": "More importantly, sports competitions cause emotional stress for young people because their worth is publicly measured by winning and losing.",
+              "vi": "Quan trọng hơn, thi đấu thể thao gây căng thẳng cảm xúc cho người trẻ vì giá trị của các em bị đo công khai bằng thắng thua.",
+              "idea": "Thi đấu gây stress, giá trị đo bằng thắng thua công khai",
+              "words": [
+                "emotional stress",
+                "publicly measured",
+                "winning and losing"
+              ],
+              "mark": "S1",
+              "title": "Luận điểm chính",
+              "structure": "More importantly, [thi đấu] cause [stress] because [giá trị] is measured by [thắng thua]."
+            },
+            "b2s2": {
+              "section": "body2",
+              "en": "Intense schedules and hostile coaching can make children anxious, afraid of failure or unwilling to continue physical activity.",
+              "vi": "Lịch trình dày đặc và huấn luyện thù địch có thể khiến trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
+              "idea": "Lịch dày/huấn luyện thù địch gây lo âu, sợ thất bại",
+              "words": [
+                "Intense schedules",
+                "hostile coaching",
+                "afraid of failure"
+              ],
+              "mark": "S2",
+              "title": "Lý do trực tiếp",
+              "structure": "[Lịch dày/huấn luyện thù địch] can make children [lo âu/sợ thất bại]."
+            },
+            "b2_six_p_branch": {
+              "section": "body2",
+              "en": "A young player may become afraid to try a new skill if one poor result could cost them a place on the team.",
+              "vi": "Cầu thủ trẻ có thể sợ thử kỹ năng mới nếu một kết quả kém khiến em mất vị trí trong đội.",
+              "idea": "Ví dụ sợ thử kỹ năng mới vì mất vị trí",
+              "words": [
+                "afraid to try a new skill",
+                "place on the team"
+              ],
+              "mark": "S3",
+              "title": "Minh họa",
+              "structure": "[Cầu thủ] may become afraid to [thử kỹ năng] if [kết quả kém] could cost [vị trí]."
+            },
+            "b2_six_p_detail": {
+              "section": "body2",
+              "en": "During a match, the player may focus on avoiding mistakes rather than making decisions that could help the team.",
+              "vi": "Trong trận đấu, cầu thủ có thể tập trung tránh sai lầm thay vì quyết định giúp đội.",
+              "idea": "Trong trận chỉ tránh sai, không quyết định giúp đội",
+              "words": [
+                "avoiding mistakes",
+                "help the team"
+              ],
+              "mark": "S4",
+              "title": "Cụ thể hóa",
+              "structure": "During [trận], [cầu thủ] may focus on [tránh sai] rather than [giúp đội]."
+            },
+            "b2_six_p_result": {
+              "section": "body2",
+              "en": "Banning competitions removes that public judgement while leaving young people free to play, train and stay active.",
+              "vi": "Cấm thi đấu loại bỏ phán xét công khai ấy trong khi người trẻ vẫn tự do chơi, tập luyện và vận động.",
+              "idea": "Cấm bỏ phán xét công khai, vẫn chơi/tập được",
+              "words": [
+                "public judgement",
+                "free to play"
+              ],
+              "mark": "S5",
+              "title": "Hệ quả",
+              "structure": "Banning [thi đấu] removes [phán xét] while leaving [người trẻ] free to [chơi/tập]."
+            }
+          },
+          "editorial_2026_alternative": {
+            "b2s1": {
+              "section": "body2",
+              "en": "More importantly, sports competitions cause emotional stress for young people because their worth is publicly measured by winning and losing.",
+              "vi": "Quan trọng hơn, thi đấu thể thao gây căng thẳng cảm xúc cho người trẻ vì giá trị của các em bị đo công khai bằng thắng thua.",
+              "idea": "Thi đấu gây stress, giá trị đo bằng thắng thua công khai",
+              "words": [
+                "emotional stress",
+                "publicly measured",
+                "winning and losing"
+              ],
+              "mark": "S1",
+              "title": "Luận điểm chính",
+              "structure": "More importantly, [thi đấu] cause [stress] because [giá trị] is measured by [thắng thua]."
+            },
+            "b2s2": {
+              "section": "body2",
+              "en": "Intense schedules and hostile coaching can make children anxious, afraid of failure or unwilling to continue physical activity.",
+              "vi": "Lịch trình dày đặc và huấn luyện thù địch có thể khiến trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
+              "idea": "Lịch dày/huấn luyện thù địch gây lo âu, sợ thất bại",
+              "words": [
+                "Intense schedules",
+                "hostile coaching",
+                "afraid of failure"
+              ],
+              "mark": "S2",
+              "title": "Lý do trực tiếp",
+              "structure": "[Lịch dày/huấn luyện thù địch] can make children [lo âu/sợ thất bại]."
+            },
+            "b2_six_a_branch": {
+              "section": "body2",
+              "en": "A child who has training on several evenings and another match early at the weekend may have little time to recover from a difficult performance.",
+              "vi": "Trẻ tập nhiều buổi tối và thêm trận sáng cuối tuần có thể ít thời gian hồi phục sau màn trình diễn khó khăn.",
+              "idea": "Lịch tập/trận dày, ít hồi phục",
+              "words": [
+                "several evenings",
+                "little time to recover"
+              ],
+              "mark": "S3",
+              "title": "Cơ chế",
+              "structure": "[Trẻ] with [lịch dày] may have little time to recover from [trình diễn khó]."
+            },
+            "b2_six_a_detail": {
+              "section": "body2",
+              "en": "Criticism from a coach can carry into the next session before the child has had a chance to rest or discuss what happened.",
+              "vi": "Phê bình của huấn luyện viên có thể kéo sang buổi sau trước khi trẻ kịp nghỉ hay bàn điều đã xảy ra.",
+              "idea": "Phê bình kéo sang buổi sau, chưa kịp nghỉ/bàn",
+              "words": [
+                "Criticism from a coach",
+                "next session"
+              ],
+              "mark": "S4",
+              "title": "Cụ thể hóa",
+              "structure": "[Phê bình] can carry into [buổi sau] before [trẻ] can rest or discuss."
+            },
+            "b2_six_a_result": {
+              "section": "body2",
+              "en": "Over time, the child may begin to associate the entire sport with exhaustion and tension, which a ban on competing would prevent.",
+              "vi": "Theo thời gian, trẻ có thể gắn toàn bộ môn thể thao với kiệt sức và căng thẳng, điều lệnh cấm thi đấu sẽ ngăn.",
+              "idea": "Gắn thể thao với kiệt sức/căng thẳng, cấm ngăn được",
+              "words": [
+                "exhaustion and tension",
+                "ban on competing"
+              ],
+              "mark": "S5",
+              "title": "Hệ quả",
+              "structure": "Over time, [trẻ] may associate [thể thao] with [kiệt sức], which [lệnh cấm] would prevent."
+            }
+          }
+        },
+        "intro": {
+          "intro1": {
+            "section": "intro",
+            "en": "Sports competitions cause emotional stress for young people, so it is suggested that they should be banned from taking part in them.",
+            "vi": "Các cuộc thi thể thao gây căng thẳng tinh thần cho người trẻ, nên có ý kiến cho rằng họ nên bị cấm tham gia.",
+            "idea": "Mệnh đề: stress nên cấm tham gia thi đấu",
+            "words": [
+              "emotional stress",
+              "banned from taking part"
+            ],
+            "mark": "S1",
+            "title": "Diễn đạt lại đề",
+            "structure": "[Hiện tượng] cause [tác hại], so it is suggested that [nhóm] should be banned from taking part in them."
+          },
+          "intro2": {
+            "section": "intro",
+            "en": "Although well-managed competition can teach young people constructive responses, I largely agree that youth should be banned from sports competitions, because the emotional stress of public winning and losing is inherent in competing and its benefits are available through non-competitive sport.",
+            "vi": "Dù thi đấu được quản lý tốt có thể dạy người trẻ cách ứng phó mang tính xây dựng, tôi phần lớn đồng ý rằng thanh thiếu niên nên bị cấm tham gia thi đấu thể thao, vì căng thẳng cảm xúc của thắng thua công khai vốn có trong thi đấu và lợi ích của nó có được qua thể thao không thi đấu.",
+            "idea": "Phần lớn đồng ý cấm thi đấu: stress vốn có, lợi ích thay được",
+            "words": [
+              "largely agree",
+              "banned from sports competitions",
+              "emotional stress"
+            ],
+            "mark": "S2",
+            "title": "Lập trường của bài",
+            "structure": "Although [nhượng bộ], I largely agree that [lệnh cấm], because [stress vốn có] and [lợi ích thay được]."
+          }
+        },
+        "conclusion": {
+          "conclusion": {
+            "section": "conclusion",
+            "en": "I largely support banning young people from sports competitions: they can still gain fitness, teamwork and resilience through non-competitive sport, without the emotional stress that ranking and public defeat impose.",
+            "vi": "Tôi phần lớn ủng hộ cấm người trẻ tham gia thi đấu thể thao: các em vẫn đạt thể lực, tinh thần đồng đội và khả năng hồi phục qua thể thao không thi đấu, mà không chịu căng thẳng cảm xúc do xếp hạng và thất bại công khai áp đặt.",
+            "idea": "Kết phần lớn cấm: lợi ích qua thể thao không thi đấu",
+            "words": [
+              "largely support",
+              "non-competitive sport",
+              "emotional stress"
+            ],
+            "mark": "S1",
+            "title": "Khép lập luận",
+            "structure": "I largely support [lệnh cấm]: [lợi ích thay thế], without [stress]."
+          }
+        }
+      },
       "largely_disagree": {
         "body1": {
           "primary": {

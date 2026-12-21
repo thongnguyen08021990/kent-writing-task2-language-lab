@@ -1999,6 +1999,38 @@ year,topic,stance,section,route,tab,method,status
 2025,de33,largely_disagree,conclusion,-,vocab,overlay-tab2 (12 vocab),pass
 2025,de33,largely_disagree,conclusion,-,structure,overlay-tab3 primary slots,pass
 2025,de33,largely_disagree,conclusion,-,linking,overlay-tab4 chain primary,pass
+2025,de33,completely_agree,intro,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de33,completely_agree,intro,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,intro,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,intro,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body1,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de33,completely_agree,body1,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body1,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body1,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body1,g7_n16_outdated_career,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de33,completely_agree,body1,g7_n16_outdated_career,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body1,g7_n16_outdated_career,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body1,g7_n16_outdated_career,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body1,g7_n16_outdated_gender,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de33,completely_agree,body1,g7_n16_outdated_gender,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body1,g7_n16_outdated_gender,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body1,g7_n16_outdated_gender,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body2,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de33,completely_agree,body2,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body2,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body2,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body2,g7_n16_deference_digital,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de33,completely_agree,body2,g7_n16_deference_digital,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body2,g7_n16_deference_digital,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body2,g7_n16_deference_digital,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body2,g7_n16_rigid_behaviour,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de33,completely_agree,body2,g7_n16_rigid_behaviour,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body2,g7_n16_rigid_behaviour,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,body2,g7_n16_rigid_behaviour,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,conclusion,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de33,completely_agree,conclusion,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,conclusion,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de33,completely_agree,conclusion,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
 2025,de33,completely_disagree,intro,-,paraphrase,overlay-tab1 (2 paraphrases),pass
 2025,de33,completely_disagree,intro,-,vocab,overlay-tab2 (12 vocab),pass
 2025,de33,completely_disagree,intro,-,structure,overlay-tab3 primary slots,pass
@@ -2211,6 +2243,38 @@ year,topic,stance,section,route,tab,method,status
 2025,de35,largely_disagree,conclusion,-,vocab,overlay-tab2 (12 vocab),pass
 2025,de35,largely_disagree,conclusion,-,structure,overlay-tab3 primary slots,pass
 2025,de35,largely_disagree,conclusion,-,linking,overlay-tab4 chain primary,pass
+2025,de35,completely_agree,intro,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de35,completely_agree,intro,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,intro,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,intro,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body1,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de35,completely_agree,body1,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body1,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body1,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body1,g7_n17_tour_limits_1,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de35,completely_agree,body1,g7_n17_tour_limits_1,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body1,g7_n17_tour_limits_1,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body1,g7_n17_tour_limits_1,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body1,g7_n17_tour_limits_2,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de35,completely_agree,body1,g7_n17_tour_limits_2,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body1,g7_n17_tour_limits_2,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body1,g7_n17_tour_limits_2,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body2,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de35,completely_agree,body2,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body2,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body2,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body2,g7_n17_tour_culture_market,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de35,completely_agree,body2,g7_n17_tour_culture_market,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body2,g7_n17_tour_culture_market,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body2,g7_n17_tour_culture_market,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body2,g7_n17_tour_supply_chain,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de35,completely_agree,body2,g7_n17_tour_supply_chain,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body2,g7_n17_tour_supply_chain,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,body2,g7_n17_tour_supply_chain,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,conclusion,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de35,completely_agree,conclusion,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,conclusion,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de35,completely_agree,conclusion,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
 2025,de35,completely_disagree,intro,-,paraphrase,overlay-tab1 (2 paraphrases),pass
 2025,de35,completely_disagree,intro,-,vocab,overlay-tab2 (12 vocab),pass
 2025,de35,completely_disagree,intro,-,structure,overlay-tab3 primary slots,pass
@@ -3691,6 +3755,70 @@ year,topic,stance,section,route,tab,method,status
 2025,de53,largely_disagree,conclusion,-,vocab,overlay-tab2 (12 vocab),pass
 2025,de53,largely_disagree,conclusion,-,structure,overlay-tab3 primary slots,pass
 2025,de53,largely_disagree,conclusion,-,linking,overlay-tab4 chain primary,pass
+2025,de53,completely_agree,intro,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de53,completely_agree,intro,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,intro,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,intro,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body1,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de53,completely_agree,body1,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body1,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body1,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body1,g7_13_main,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de53,completely_agree,body1,g7_13_main,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body1,g7_13_main,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body1,g7_13_main,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body1,g7_13_alt,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de53,completely_agree,body1,g7_13_alt,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body1,g7_13_alt,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body1,g7_13_alt,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body2,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de53,completely_agree,body2,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body2,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body2,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body2,g7_13_redistribution,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de53,completely_agree,body2,g7_13_redistribution,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body2,g7_13_redistribution,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body2,g7_13_redistribution,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body2,g7_13_services_work,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de53,completely_agree,body2,g7_13_services_work,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body2,g7_13_services_work,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,body2,g7_13_services_work,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,conclusion,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de53,completely_agree,conclusion,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,conclusion,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_agree,conclusion,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,intro,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de53,completely_disagree,intro,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,intro,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,intro,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body1,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de53,completely_disagree,body1,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body1,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body1,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body1,g7_13_main,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de53,completely_disagree,body1,g7_13_main,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body1,g7_13_main,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body1,g7_13_main,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body1,g7_13_alt,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de53,completely_disagree,body1,g7_13_alt,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body1,g7_13_alt,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body1,g7_13_alt,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body2,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de53,completely_disagree,body2,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body2,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body2,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body2,g7_13_clean_technology,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de53,completely_disagree,body2,g7_13_clean_technology,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body2,g7_13_clean_technology,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body2,g7_13_clean_technology,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body2,g7_13_regulation,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de53,completely_disagree,body2,g7_13_regulation,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body2,g7_13_regulation,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,body2,g7_13_regulation,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,conclusion,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de53,completely_disagree,conclusion,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,conclusion,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de53,completely_disagree,conclusion,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
 2025,de54,view_a_stronger,intro,-,paraphrase,overlay-tab1 (2 paraphrases),pass
 2025,de54,view_a_stronger,intro,-,vocab,overlay-tab2 (12 vocab),pass
 2025,de54,view_a_stronger,intro,-,structure,overlay-tab3 primary slots,pass
@@ -6863,6 +6991,34 @@ year,topic,stance,section,route,tab,method,status
 2025,de95,largely_disagree,conclusion,-,vocab,overlay-tab2 (12 vocab),pass
 2025,de95,largely_disagree,conclusion,-,structure,overlay-tab3 primary slots,pass
 2025,de95,largely_disagree,conclusion,-,linking,overlay-tab4 chain primary,pass
+2025,de95,completely_agree,intro,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de95,completely_agree,intro,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,intro,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,intro,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,body1,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de95,completely_agree,body1,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,body1,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,body1,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,body1,g7_n28_de95_completely_agree_body1_primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de95,completely_agree,body1,g7_n28_de95_completely_agree_body1_primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,body1,g7_n28_de95_completely_agree_body1_primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,body1,g7_n28_de95_completely_agree_body1_primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,body1,g7_n28_de95_completely_agree_body1_alternative,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de95,completely_agree,body1,g7_n28_de95_completely_agree_body1_alternative,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,body1,g7_n28_de95_completely_agree_body1_alternative,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,body1,g7_n28_de95_completely_agree_body1_alternative,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,body2,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de95,completely_agree,body2,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,body2,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,body2,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,body2,g7_n28_de95_completely_agree_body2_alternative,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de95,completely_agree,body2,g7_n28_de95_completely_agree_body2_alternative,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,body2,g7_n28_de95_completely_agree_body2_alternative,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,body2,g7_n28_de95_completely_agree_body2_alternative,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,conclusion,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de95,completely_agree,conclusion,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,conclusion,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de95,completely_agree,conclusion,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
 2025,de95,completely_disagree,intro,-,paraphrase,overlay-tab1 (2 paraphrases),pass
 2025,de95,completely_disagree,intro,-,vocab,overlay-tab2 (12 vocab),pass
 2025,de95,completely_disagree,intro,-,structure,overlay-tab3 primary slots,pass
@@ -7547,6 +7703,30 @@ year,topic,stance,section,route,tab,method,status
 2025,de108,completely_agree,conclusion,-,vocab,overlay-tab2 (12 vocab),pass
 2025,de108,completely_agree,conclusion,-,structure,overlay-tab3 primary slots,pass
 2025,de108,completely_agree,conclusion,-,linking,overlay-tab4 chain primary,pass
+2025,de108,completely_disagree,intro,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de108,completely_disagree,intro,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de108,completely_disagree,intro,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de108,completely_disagree,intro,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de108,completely_disagree,body1,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de108,completely_disagree,body1,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de108,completely_disagree,body1,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de108,completely_disagree,body1,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de108,completely_disagree,body1,g7_n28_de108_completely_disagree_body1_alternative,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de108,completely_disagree,body1,g7_n28_de108_completely_disagree_body1_alternative,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de108,completely_disagree,body1,g7_n28_de108_completely_disagree_body1_alternative,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de108,completely_disagree,body1,g7_n28_de108_completely_disagree_body1_alternative,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de108,completely_disagree,body2,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de108,completely_disagree,body2,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de108,completely_disagree,body2,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de108,completely_disagree,body2,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de108,completely_disagree,body2,g7_n28_de108_completely_disagree_body2_alternative,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de108,completely_disagree,body2,g7_n28_de108_completely_disagree_body2_alternative,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de108,completely_disagree,body2,g7_n28_de108_completely_disagree_body2_alternative,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de108,completely_disagree,body2,g7_n28_de108_completely_disagree_body2_alternative,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de108,completely_disagree,conclusion,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de108,completely_disagree,conclusion,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de108,completely_disagree,conclusion,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2025,de108,completely_disagree,conclusion,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
 2025,de109,default,intro,-,paraphrase,overlay-tab1 (2 paraphrases),pass
 2025,de109,default,intro,-,vocab,overlay-tab2 (12 vocab),pass
 2025,de109,default,intro,-,structure,overlay-tab3 primary slots,pass
@@ -7915,6 +8095,30 @@ year,topic,stance,section,route,tab,method,status
 2026,de1,default,conclusion,-,vocab,overlay-tab2 (12 vocab),pass
 2026,de1,default,conclusion,-,structure,overlay-tab3 primary slots,pass
 2026,de1,default,conclusion,-,linking,overlay-tab4 chain primary,pass
+2026,de1,positive,intro,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de1,positive,intro,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de1,positive,intro,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de1,positive,intro,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de1,positive,body1,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de1,positive,body1,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de1,positive,body1,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de1,positive,body1,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de1,positive,body1,editorial_2026_alternative,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de1,positive,body1,editorial_2026_alternative,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de1,positive,body1,editorial_2026_alternative,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de1,positive,body1,editorial_2026_alternative,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de1,positive,body2,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de1,positive,body2,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de1,positive,body2,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de1,positive,body2,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de1,positive,body2,editorial_2026_alternative,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de1,positive,body2,editorial_2026_alternative,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de1,positive,body2,editorial_2026_alternative,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de1,positive,body2,editorial_2026_alternative,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de1,positive,conclusion,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de1,positive,conclusion,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de1,positive,conclusion,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de1,positive,conclusion,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
 2026,de1,guided-positive,all,sample,paraphrase,editorial-guided+overlay,pass
 2026,de1,guided-positive,all,sample,vocab,editorial-guided+overlay,pass
 2026,de1,guided-positive,all,sample,structure,editorial-guided+overlay,pass
@@ -12915,6 +13119,30 @@ year,topic,stance,section,route,tab,method,status
 2026,de94,integrated,conclusion,-,vocab,overlay-tab2 (12 vocab),pass
 2026,de94,integrated,conclusion,-,structure,overlay-tab3 primary slots,pass
 2026,de94,integrated,conclusion,-,linking,overlay-tab4 chain primary,pass
+2026,de95,largely_agree,intro,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de95,largely_agree,intro,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de95,largely_agree,intro,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de95,largely_agree,intro,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de95,largely_agree,body1,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de95,largely_agree,body1,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de95,largely_agree,body1,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de95,largely_agree,body1,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de95,largely_agree,body1,editorial_2026_alternative,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de95,largely_agree,body1,editorial_2026_alternative,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de95,largely_agree,body1,editorial_2026_alternative,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de95,largely_agree,body1,editorial_2026_alternative,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de95,largely_agree,body2,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de95,largely_agree,body2,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de95,largely_agree,body2,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de95,largely_agree,body2,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de95,largely_agree,body2,editorial_2026_alternative,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de95,largely_agree,body2,editorial_2026_alternative,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de95,largely_agree,body2,editorial_2026_alternative,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de95,largely_agree,body2,editorial_2026_alternative,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de95,largely_agree,conclusion,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de95,largely_agree,conclusion,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de95,largely_agree,conclusion,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de95,largely_agree,conclusion,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
 2026,de95,largely_disagree,intro,-,paraphrase,overlay-tab1 (2 paraphrases),pass
 2026,de95,largely_disagree,intro,-,vocab,overlay-tab2 (12 vocab),pass
 2026,de95,largely_disagree,intro,-,structure,overlay-tab3 primary slots,pass
@@ -13299,6 +13527,30 @@ year,topic,stance,section,route,tab,method,status
 2026,de101,default,conclusion,-,vocab,overlay-tab2 (12 vocab),pass
 2026,de101,default,conclusion,-,structure,overlay-tab3 primary slots,pass
 2026,de101,default,conclusion,-,linking,overlay-tab4 chain primary,pass
+2026,de102,largely_agree,intro,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de102,largely_agree,intro,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de102,largely_agree,intro,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de102,largely_agree,intro,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de102,largely_agree,body1,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de102,largely_agree,body1,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de102,largely_agree,body1,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de102,largely_agree,body1,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de102,largely_agree,body1,editorial_2026_alternative,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de102,largely_agree,body1,editorial_2026_alternative,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de102,largely_agree,body1,editorial_2026_alternative,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de102,largely_agree,body1,editorial_2026_alternative,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de102,largely_agree,body2,primary,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de102,largely_agree,body2,primary,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de102,largely_agree,body2,primary,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de102,largely_agree,body2,primary,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de102,largely_agree,body2,editorial_2026_alternative,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de102,largely_agree,body2,editorial_2026_alternative,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de102,largely_agree,body2,editorial_2026_alternative,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de102,largely_agree,body2,editorial_2026_alternative,linking,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de102,largely_agree,conclusion,-,paraphrase,overlay-tab1 (2 paraphrases),pass
+2026,de102,largely_agree,conclusion,-,vocab,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de102,largely_agree,conclusion,-,structure,editorial alt-route review (fix/alt_route_fix.py),pass
+2026,de102,largely_agree,conclusion,-,linking,editorial alt-route review (fix/alt_route_fix.py),pass
 2026,de102,largely_disagree,intro,-,paraphrase,overlay-tab1 (2 paraphrases),pass
 2026,de102,largely_disagree,intro,-,vocab,overlay-tab2 (12 vocab),pass
 2026,de102,largely_disagree,intro,-,structure,overlay-tab3 primary slots,pass

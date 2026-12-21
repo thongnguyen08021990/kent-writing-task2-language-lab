@@ -168,3 +168,69 @@ route before patching.
   both files with these results.
 - `academic-v2.json` holds primary routes only and was not rebuilt.
   `node check.js` exit 0 (output above). Nothing pushed/deployed/merged.
+
+## Missing-stance fix (7 findings + 2026 de1 positive, Owner-confirmed 2026-12-21)
+
+Script: `fix/add_missing_stances.py` (idempotent; keys in
+`fix/new-stance-editorial-keys.json`). Owner explicitly confirmed
+proceeding after the execution-risk warning. Nothing pushed/deployed/merged.
+
+Decisions:
+
+- Findings 291/296/641 (2025 de33/de35/de95): add `completely_agree`;
+  642 (2025 de108): add `completely_disagree`. Each completes the
+  largely/completely × agree/disagree set and has **no concession body**
+  (both bodies argue the extreme; de95 "not essential" is argued as
+  not-indispensable/probabilistic, de35 "responsible" as preserving both
+  culture and environment, de108 rejects the more-important-than-ever
+  comparison rather than the value of relations).
+- Finding 361 (2025 de53) covers both missing extremes, so **two**
+  stances were added, each answering both propositions:
+  `completely_agree` stops growth and rejects the only-way claim;
+  `completely_disagree` keeps growth as the only way and rejects
+  stopping. Total new stances from the 7 findings: 8.
+- Findings 1046/1047 (2026 de95/de102, previously `largely_disagree`
+  only): add `largely_agree`, the symmetric opposite with a concession
+  body, matching the dominant 2026 largely/largely pattern rather than
+  an extreme ban stance.
+- 2026 de1 `positive` was required to expose the positive verdict in the
+  base bank (previously only `default` = mainly negative plus guided
+  samples): added from the batch-I draft with full routes; `default`
+  key preserved and relabelled "Chủ yếu tiêu cực (default)" in
+  academic-v2/UI; guided-positive/negative unchanged.
+- Full routes: route counts mirror the sibling stance of each prompt
+  (primary + alternatives, shared s1/s2, distinct s3–s5), intro1 copied
+  verbatim from the sibling stance, intro2 forecasts both bodies so any
+  body1×body2 combination stays coherent. Existing topic/stance/route/
+  slot IDs preserved; new alt slot IDs are stance-scoped. UI stance
+  labels for `completely_agree`/`completely_disagree` added (previously
+  fell back to the raw code).
+- Counts: 2025 profiles 283 → 289, branches 1,407 → 1,440; 2026
+  profiles 336 → 339, branches 1,368 → 1,380; academic-v2 stances
+  621 → 630, primary records 8,177 → 8,294. `check.js` asserts and
+  README table updated. `resolution.csv`: 7 findings Pending → Fixed
+  (1,359 Fixed / 259 Pending, all Pending now IPA url-recorded).
+  `coverage-after.csv`: +252 rows, all pass (new-stance routes are
+  editorially authored); 4,431 systemic-only alt-route issue rows remain.
+
+Check output (`node check.js`, exit 0):
+
+```
+{ year: 2025, topics: 115, profiles: 289, branches: 1440 }
+{ year: 2026, topics: 155, profiles: 339, branches: 1380 }
+systemic: { ideaEqualsVi: 0, placeholderRecords: 0, emptyWords: 0, invalidCues: 0 }
+classifier: { records: 16276, unknownFn: 0, reviewFn: 641, titles: 95 }
+cue coverage: 2025 records 8270 cues 11991 invalid 0; 2026 records 8006 cues 13834 invalid 0
+overlay: { source: 'academic-v2.json', topics: 270, stances: 630, records: 8294,
+  coveragePct: 50.96, vocabRecords: 4497, relationRecords: 8294,
+  clozeCount: 0, assemblyCount: 0, functionMismatch: 0, unmatchedRecords: 0 }
+check.js: OK
+```
+
+Honest limits: new stances were read in full as primary-route essays and
+alt-route combinations checked against intro2/conclusion by the author;
+no independent semantic sample, no live-browser UI QA of the new stance
+selections, and other prompts' absent stance levels (not named by a
+finding) remain a product decision. Re-running `fix/merge.py` would keep
+the new stances in the base bank but regenerate academic-v2 tab4 chains
+generically — re-run `fix/add_missing_stances.py` after any merge.

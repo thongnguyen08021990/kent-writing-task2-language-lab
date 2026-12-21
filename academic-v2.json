@@ -27946,6 +27946,297 @@
       "b2s5→conclusion: khép lập luận — \"Overall, I largely disagree that traditional ideas are not useful for modern life, because many traditional values remain essential even though some ideas may seem outdated.\" tóm tắt cả hai thân bài và giữ nguyên mức độ của intro2, không thêm điều kiện/luận điểm mới"
      ]
     },
+    "completely_agree": {
+     "label": "Đồng ý hoàn toàn",
+     "position": "Hoàn toàn đồng ý: chỉ dẫn truyền thống về nghề/vai trò thuộc điều kiện đã qua, và thói quen phục tùng chúng dạy cản trở phán đoán độc lập mà đời sống hiện đại đòi hỏi.",
+     "slots": [
+      {
+       "slot": "intro1",
+       "section": "intro",
+       "route": "-",
+       "mark": "S1",
+       "title": "Diễn đạt lại đề",
+       "en": "Some people believe that the traditional ideas older generations hold about the right way to live, think and behave are not useful in preparing younger generations for modern life.",
+       "vi": "Một số người cho rằng những quan niệm truyền thống mà thế hệ lớn tuổi giữ về cách sống, cách nghĩ và cách ứng xử đúng đắn không hữu ích trong việc chuẩn bị cho thế hệ trẻ bước vào đời sống hiện đại.",
+       "idea": "Quan điểm được nêu giữ đủ phạm vi đề",
+       "words": [
+        "traditional ideas",
+        "live, think and behave",
+        "younger generations"
+       ],
+       "structure": "Some people believe that [quan niệm] are not useful in preparing [đối tượng] for [đời sống hiện đại]."
+      },
+      {
+       "slot": "intro2",
+       "section": "intro",
+       "route": "-",
+       "mark": "S2",
+       "title": "Lập trường của bài",
+       "en": "I completely agree that traditional ideas about the right way to live, think and behave are not useful in preparing younger generations for modern life: their prescriptions for work and social roles belong to conditions that have passed, and the habits of deference they teach obstruct the independent judgement modern life demands.",
+       "vi": "Tôi hoàn toàn đồng ý rằng những quan niệm truyền thống về cách sống, cách nghĩ và cách ứng xử đúng đắn không hữu ích trong việc chuẩn bị cho thế hệ trẻ bước vào đời sống hiện đại: các chỉ dẫn của chúng về công việc và vai trò xã hội thuộc về những điều kiện đã qua, và thói quen phục tùng mà chúng dạy cản trở khả năng phán đoán độc lập mà đời sống hiện đại đòi hỏi.",
+       "idea": "Hoàn toàn đồng ý: chỉ dẫn đã lỗi thời, phục tùng cản phán đoán độc lập",
+       "words": [
+        "completely agree",
+        "habits of deference",
+        "independent judgement"
+       ],
+       "structure": "I completely agree that [mệnh đề đề bài]: [lý do thân 1], and [lý do thân 2]."
+      },
+      {
+       "slot": "b1s1",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính",
+       "en": "Traditional prescriptions for work and social roles were answers to conditions that no longer exist.",
+       "vi": "Các chỉ dẫn truyền thống về công việc và vai trò xã hội là đáp án cho những điều kiện không còn tồn tại.",
+       "idea": "Chỉ dẫn nghề/vai trò thuộc điều kiện đã qua",
+       "words": [
+        "Traditional prescriptions",
+        "no longer exist"
+       ],
+       "structure": "[Chỉ dẫn truyền thống] were answers to [điều kiện cũ] that no longer exist."
+      },
+      {
+       "slot": "b1s2",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "Rigid beliefs about gender roles, career paths, and social hierarchy may limit young people's freedom and adaptability.",
+       "vi": "Niềm tin cứng nhắc về vai trò giới, con đường sự nghiệp và thứ bậc xã hội có thể hạn chế tự do và khả năng thích nghi của người trẻ.",
+       "idea": "Niềm tin cứng nhắc hạn chế tự do, thích nghi",
+       "words": [
+        "Rigid beliefs",
+        "gender roles",
+        "social hierarchy"
+       ],
+       "structure": "Rigid beliefs about [lĩnh vực] may limit [tự do/thích nghi]."
+      },
+      {
+       "slot": "b1s3",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Cụ thể hóa",
+       "en": "Advice formed when one occupation lasted a lifetime and families followed a single pattern cannot guide choices among changing technologies, global careers, or diverse lifestyles.",
+       "vi": "Lời khuyên hình thành khi một nghề kéo dài cả đời và các gia đình theo một khuôn mẫu duy nhất không thể định hướng lựa chọn giữa công nghệ thay đổi, sự nghiệp toàn cầu hay lối sống đa dạng.",
+       "idea": "Lời khuyên thời một nghề cả đời không hợp lựa chọn nay",
+       "words": [
+        "one occupation lasted a lifetime",
+        "diverse lifestyles"
+       ],
+       "structure": "Advice formed when [điều kiện cũ] cannot guide [lựa chọn hiện đại]."
+      },
+      {
+       "slot": "b1s4",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Hệ quả",
+       "en": "Young people who follow such prescriptions therefore prepare for a labour market and a social order that they will never actually enter.",
+       "vi": "Vì vậy người trẻ làm theo các chỉ dẫn ấy đang chuẩn bị cho một thị trường lao động và một trật tự xã hội mà họ sẽ không bao giờ thực sự bước vào.",
+       "idea": "Chuẩn bị cho thị trường/trật tự không còn tồn tại",
+       "words": [
+        "labour market",
+        "social order"
+       ],
+       "structure": "[Người trẻ] therefore prepare for [thế giới không còn tồn tại]."
+      },
+      {
+       "slot": "b1s5",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Minh họa",
+       "en": "For example, a family accepting only a narrow set of prestigious careers may stop a young person exploring design or emerging technologies better suited to their abilities.",
+       "vi": "Ví dụ, gia đình chỉ chấp nhận một nhóm nghề danh tiếng có thể ngăn người trẻ khám phá lĩnh vực thiết kế hoặc công nghệ mới phù hợp hơn với năng lực.",
+       "idea": "Ví dụ gia đình chỉ nhận nghề danh tiếng, chặn khám phá",
+       "words": [
+        "prestigious careers",
+        "emerging technologies"
+       ],
+       "structure": "For example, [gia đình] may stop [người trẻ] exploring [lĩnh vực mới]."
+      },
+      {
+       "slot": "b2s1",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính",
+       "en": "Traditional ideas about thinking and behaving are equally unhelpful, because they train deference rather than judgement.",
+       "vi": "Quan niệm truyền thống về cách nghĩ và cách ứng xử cũng không hữu ích, vì chúng rèn sự phục tùng thay vì khả năng phán đoán.",
+       "idea": "Rèn phục tùng thay vì phán đoán",
+       "words": [
+        "train deference",
+        "rather than judgement"
+       ],
+       "structure": "[Quan niệm] are unhelpful, because they train [phục tùng] rather than [phán đoán]."
+      },
+      {
+       "slot": "b2s2",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "A rule inherited from elders asks to be obeyed because of its source, not tested against evidence or present circumstances.",
+       "vi": "Một quy tắc thừa hưởng từ người lớn tuổi đòi được tuân theo vì nguồn gốc của nó, chứ không được kiểm chứng bằng bằng chứng hay hoàn cảnh hiện tại.",
+       "idea": "Quy tắc thừa hưởng đòi tuân theo, không kiểm chứng",
+       "words": [
+        "inherited from elders",
+        "tested against evidence"
+       ],
+       "structure": "A rule inherited from [nguồn] asks to be obeyed, not tested against [bằng chứng]."
+      },
+      {
+       "slot": "b2s3",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Cơ chế",
+       "en": "Modern work and civic life repeatedly present situations with no inherited answer, from new technologies to unfamiliar cultures and conflicting information.",
+       "vi": "Công việc và đời sống công dân hiện đại liên tục đặt ra những tình huống không có đáp án thừa hưởng, từ công nghệ mới đến văn hóa xa lạ và thông tin trái chiều.",
+       "idea": "Tình huống hiện đại không có đáp án thừa hưởng",
+       "words": [
+        "no inherited answer",
+        "conflicting information"
+       ],
+       "structure": "[Đời sống hiện đại] presents situations with no inherited answer, from [ví dụ] to [ví dụ]."
+      },
+      {
+       "slot": "b2s4",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Hệ quả",
+       "en": "Young people trained to wait for an elder's verdict are therefore left without a method for deciding when that verdict is absent or wrong.",
+       "vi": "Vì vậy người trẻ được rèn để chờ phán quyết của người lớn tuổi sẽ không có phương pháp quyết định khi phán quyết ấy vắng mặt hoặc sai.",
+       "idea": "Chờ phán quyết người lớn, thiếu phương pháp tự quyết",
+       "words": [
+        "elder's verdict",
+        "method for deciding"
+       ],
+       "structure": "[Người trẻ] are left without a method for deciding when [phán quyết] is absent or wrong."
+      },
+      {
+       "slot": "b2s5",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Minh họa",
+       "en": "For instance, a student who has only learned to repeat approved opinions may be unable to judge whether an automated writing tool has produced reliable work.",
+       "vi": "Chẳng hạn, học sinh chỉ học lặp lại ý kiến được phê duyệt có thể không đánh giá được công cụ viết tự động có tạo ra sản phẩm đáng tin hay không.",
+       "idea": "Ví dụ chỉ lặp ý kiến duyệt sẵn, không xét được công cụ số",
+       "words": [
+        "repeat approved opinions",
+        "automated writing tool"
+       ],
+       "structure": "For instance, [học sinh] may be unable to judge whether [công cụ] has produced [sản phẩm đáng tin]."
+      },
+      {
+       "slot": "conclusion",
+       "section": "conclusion",
+       "route": "-",
+       "mark": "S1",
+       "title": "Khép lập luận",
+       "en": "In conclusion, I completely agree that traditional ideas do not prepare younger generations for modern life, because their fixed prescriptions for work and social roles no longer fit present conditions and the deference they require weakens independent judgement.",
+       "vi": "Tóm lại, tôi hoàn toàn đồng ý rằng quan niệm truyền thống không chuẩn bị cho thế hệ trẻ bước vào đời sống hiện đại, vì các chỉ dẫn cố định của chúng về công việc và vai trò xã hội không còn phù hợp với điều kiện hiện nay và sự phục tùng mà chúng đòi hỏi làm yếu khả năng phán đoán độc lập.",
+       "idea": "Kết hoàn toàn đồng ý: chỉ dẫn cố định lỗi thời, phục tùng làm yếu phán đoán",
+       "words": [
+        "completely agree",
+        "fixed prescriptions",
+        "independent judgement"
+       ],
+       "structure": "In conclusion, I completely agree that [mệnh đề], because [thân 1] and [thân 2]."
+      }
+     ],
+     "tab3_sentence_structure": [
+      {
+       "slot": "intro1",
+       "function": "Diễn đạt lại đề",
+       "formula": "Some people believe that [quan niệm] are not useful in preparing [đối tượng] for [đời sống hiện đại].",
+       "example_en": "Some people believe that the traditional ideas older generations hold about the right way to live, think and behave are not useful in preparing younger generations for modern life."
+      },
+      {
+       "slot": "intro2",
+       "function": "Lập trường của bài",
+       "formula": "I completely agree that [mệnh đề đề bài]: [lý do thân 1], and [lý do thân 2].",
+       "example_en": "I completely agree that traditional ideas about the right way to live, think and behave are not useful in preparing younger generations for modern life: their prescriptions for work and social roles belong to conditions that have passed, and the habits of deference they teach obstruct the independent judgement modern life demands."
+      },
+      {
+       "slot": "b1s1",
+       "function": "Luận điểm chính",
+       "formula": "[Chỉ dẫn truyền thống] were answers to [điều kiện cũ] that no longer exist.",
+       "example_en": "Traditional prescriptions for work and social roles were answers to conditions that no longer exist."
+      },
+      {
+       "slot": "b1s2",
+       "function": "Lý do trực tiếp",
+       "formula": "Rigid beliefs about [lĩnh vực] may limit [tự do/thích nghi].",
+       "example_en": "Rigid beliefs about gender roles, career paths, and social hierarchy may limit young people's freedom and adaptability."
+      },
+      {
+       "slot": "b1s3",
+       "function": "Cụ thể hóa",
+       "formula": "Advice formed when [điều kiện cũ] cannot guide [lựa chọn hiện đại].",
+       "example_en": "Advice formed when one occupation lasted a lifetime and families followed a single pattern cannot guide choices among changing technologies, global careers, or diverse lifestyles."
+      },
+      {
+       "slot": "b1s4",
+       "function": "Hệ quả",
+       "formula": "[Người trẻ] therefore prepare for [thế giới không còn tồn tại].",
+       "example_en": "Young people who follow such prescriptions therefore prepare for a labour market and a social order that they will never actually enter."
+      },
+      {
+       "slot": "b1s5",
+       "function": "Minh họa",
+       "formula": "For example, [gia đình] may stop [người trẻ] exploring [lĩnh vực mới].",
+       "example_en": "For example, a family accepting only a narrow set of prestigious careers may stop a young person exploring design or emerging technologies better suited to their abilities."
+      },
+      {
+       "slot": "b2s1",
+       "function": "Luận điểm chính",
+       "formula": "[Quan niệm] are unhelpful, because they train [phục tùng] rather than [phán đoán].",
+       "example_en": "Traditional ideas about thinking and behaving are equally unhelpful, because they train deference rather than judgement."
+      },
+      {
+       "slot": "b2s2",
+       "function": "Lý do trực tiếp",
+       "formula": "A rule inherited from [nguồn] asks to be obeyed, not tested against [bằng chứng].",
+       "example_en": "A rule inherited from elders asks to be obeyed because of its source, not tested against evidence or present circumstances."
+      },
+      {
+       "slot": "b2s3",
+       "function": "Cơ chế",
+       "formula": "[Đời sống hiện đại] presents situations with no inherited answer, from [ví dụ] to [ví dụ].",
+       "example_en": "Modern work and civic life repeatedly present situations with no inherited answer, from new technologies to unfamiliar cultures and conflicting information."
+      },
+      {
+       "slot": "b2s4",
+       "function": "Hệ quả",
+       "formula": "[Người trẻ] are left without a method for deciding when [phán quyết] is absent or wrong.",
+       "example_en": "Young people trained to wait for an elder's verdict are therefore left without a method for deciding when that verdict is absent or wrong."
+      },
+      {
+       "slot": "b2s5",
+       "function": "Minh họa",
+       "formula": "For instance, [học sinh] may be unable to judge whether [công cụ] has produced [sản phẩm đáng tin].",
+       "example_en": "For instance, a student who has only learned to repeat approved opinions may be unable to judge whether an automated writing tool has produced reliable work."
+      },
+      {
+       "slot": "conclusion",
+       "function": "Khép lập luận",
+       "formula": "In conclusion, I completely agree that [mệnh đề], because [thân 1] and [thân 2].",
+       "example_en": "In conclusion, I completely agree that traditional ideas do not prepare younger generations for modern life, because their fixed prescriptions for work and social roles no longer fit present conditions and the deference they require weakens independent judgement."
+      }
+     ],
+     "tab4_argument_chain": [
+      "intro2→body1: hoàn toàn đồng ý, báo trước chỉ dẫn nghề/vai trò thuộc điều kiện đã qua.",
+      "body1: luận điểm → niềm tin cứng nhắc hạn chế thích nghi → cụ thể hóa/cơ chế theo route → hệ quả/minh họa.",
+      "body2: rèn phục tùng thay vì phán đoán → quy tắc thừa hưởng không kiểm chứng → tình huống mới không đáp án sẵn → hệ quả.",
+      "conclusion: khép hoàn toàn đồng ý, không nhượng bộ giá trị truyền thống vẫn hữu ích."
+     ]
+    },
     "completely_disagree": {
      "label": "Không đồng ý hoàn toàn",
      "position": "Tôi hoàn toàn không đồng ý rằng quan niệm truyền thống không còn hữu ích",
@@ -30328,6 +30619,297 @@
       "b1s5→b2s1: chuyển thân bài — Body 2 (primary) \"However, I largely disagree with this view because responsible tourism is both achievable and increasingly supported by global initiatives.\" cân trọng lượng/tương phản với Body 1 theo stance largely_disagree",
       "Body 2 (primary): b2s1 [Luận điểm chính] → b2s2 [Lý do trực tiếp] → b2s3 [Cơ chế] → b2s4 [Hệ quả] → b2s5 [Minh họa] — chuỗi lý do → cơ chế → hệ quả → minh họa, không đổi tiêu chí giữa đoạn",
       "b2s5→conclusion: khép lập luận — \"Overall, I largely disagree that responsible tourism is impossible: travellers who reduce harm and respect local communities can be responsible tourists, even though they cannot eliminate every impact.\" tóm tắt cả hai thân bài và giữ nguyên mức độ của intro2, không thêm điều kiện/luận điểm mới"
+     ]
+    },
+    "completely_agree": {
+     "label": "Đồng ý hoàn toàn",
+     "position": "Hoàn toàn đồng ý không thể là khách du lịch có trách nhiệm: di chuyển/hạ tầng gây hại không tránh được, và du khách không kiểm soát/kiểm chứng được chuỗi dịch vụ hay tác động văn hóa của chính sự hiện diện.",
+     "slots": [
+      {
+       "slot": "intro1",
+       "section": "intro",
+       "route": "-",
+       "mark": "S1",
+       "title": "Diễn đạt lại đề",
+       "en": "In recent years, responsible tourists have paid attention to preserving both the culture and the environment of the places they visit, but some people say it is impossible to be a responsible tourist.",
+       "vi": "Những năm gần đây, du khách có trách nhiệm đã chú ý bảo tồn cả văn hóa lẫn môi trường của nơi họ đến, nhưng một số người nói không thể trở thành du khách có trách nhiệm.",
+       "idea": "Giữ recent years, both culture/environment, impossible",
+       "words": [
+        "In recent years",
+        "both the culture and the environment",
+        "impossible to be a responsible tourist"
+       ],
+       "structure": "[Bối cảnh xu hướng], but some people say it is impossible to [mệnh đề]."
+      },
+      {
+       "slot": "intro2",
+       "section": "intro",
+       "route": "-",
+       "mark": "S2",
+       "title": "Lập trường của bài",
+       "en": "I completely agree that it is impossible to be a responsible tourist: travelling itself damages the environment of the places visited, and no visitor can control or verify the full cultural and environmental effects of the services they buy.",
+       "vi": "Tôi hoàn toàn đồng ý rằng không thể là một khách du lịch có trách nhiệm: chính việc di chuyển gây hại cho môi trường của nơi đến, và không du khách nào kiểm soát hay kiểm chứng được toàn bộ tác động văn hóa và môi trường của các dịch vụ họ mua.",
+       "idea": "Hoàn toàn đồng ý: di chuyển gây hại, không kiểm soát/kiểm chứng được",
+       "words": [
+        "completely agree",
+        "impossible to be a responsible tourist",
+        "control or verify"
+       ],
+       "structure": "I completely agree that it is impossible to [mệnh đề]: [thân 1], and [thân 2]."
+      },
+      {
+       "slot": "b1s1",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính",
+       "en": "The journey itself makes responsible tourism impossible, because reaching and serving visitors consumes resources and damages the destination.",
+       "vi": "Chính hành trình khiến du lịch có trách nhiệm là không thể, vì việc đến nơi và phục vụ du khách tiêu thụ tài nguyên và gây hại cho điểm đến.",
+       "idea": "Hành trình tự nó tiêu thụ tài nguyên, gây hại điểm đến",
+       "words": [
+        "journey itself",
+        "consumes resources"
+       ],
+       "structure": "The journey itself makes [mệnh đề] impossible, because [cơ chế hại]."
+      },
+      {
+       "slot": "b1s2",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "Air travel alone produces enormous carbon emissions, and tourism infrastructure often damages fragile ecosystems and local communities.",
+       "vi": "Riêng hàng không đã tạo lượng phát thải carbon khổng lồ, và hạ tầng du lịch thường gây hại cho hệ sinh thái mong manh và cộng đồng địa phương.",
+       "idea": "Hàng không phát thải lớn, hạ tầng hại hệ sinh thái",
+       "words": [
+        "Air travel",
+        "carbon emissions",
+        "fragile ecosystems"
+       ],
+       "structure": "[Hàng không] produces [phát thải], and [hạ tầng] damages [hệ sinh thái]."
+      },
+      {
+       "slot": "b1s3",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Cơ chế",
+       "en": "Preserving a place means leaving its culture and environment intact, yet every visitor needs transport, water, food and waste disposal that the place must supply.",
+       "vi": "Bảo tồn một nơi nghĩa là giữ nguyên vẹn văn hóa và môi trường của nó, nhưng mọi du khách đều cần phương tiện, nước, thực phẩm và xử lý rác mà nơi đó phải cung cấp.",
+       "idea": "Bảo tồn là giữ nguyên vẹn, du khách tất yếu tiêu thụ",
+       "words": [
+        "leaving its culture and environment intact",
+        "waste disposal"
+       ],
+       "structure": "Preserving [nơi] means [giữ nguyên vẹn], yet every visitor needs [tiêu thụ]."
+      },
+      {
+       "slot": "b1s4",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Hệ quả",
+       "en": "Reducing that consumption does not remove it, so the visitor still fails the standard of preserving both culture and environment.",
+       "vi": "Giảm mức tiêu thụ ấy không loại bỏ nó, nên du khách vẫn không đạt chuẩn bảo tồn cả văn hóa lẫn môi trường.",
+       "idea": "Giảm tiêu thụ không bằng bảo tồn",
+       "words": [
+        "Reducing that consumption",
+        "preserving both culture and environment"
+       ],
+       "structure": "Reducing [tiêu thụ] does not remove it, so [du khách] still fails [chuẩn bảo tồn]."
+      },
+      {
+       "slot": "b1s5",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Minh họa",
+       "en": "For example, a famous historic centre may become so crowded at peak times that residents cannot use its streets and services normally.",
+       "vi": "Ví dụ, một trung tâm lịch sử nổi tiếng có thể đông đến mức vào giờ cao điểm cư dân không dùng được đường phố và dịch vụ của chính mình như bình thường.",
+       "idea": "Ví dụ trung tâm lịch sử quá đông, cư dân mất không gian",
+       "words": [
+        "historic centre",
+        "peak times"
+       ],
+       "structure": "For example, [điểm đến] may become so crowded that [cư dân] cannot [sinh hoạt]."
+      },
+      {
+       "slot": "b2s1",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính",
+       "en": "Visitors also cannot preserve a culture by consuming it, because their presence changes what residents produce, perform and prioritise.",
+       "vi": "Du khách cũng không thể bảo tồn một nền văn hóa bằng cách tiêu thụ nó, vì sự hiện diện của họ thay đổi những gì cư dân sản xuất, trình diễn và ưu tiên.",
+       "idea": "Hiện diện du khách thay đổi sản xuất/trình diễn/ưu tiên",
+       "words": [
+        "cannot preserve",
+        "presence changes"
+       ],
+       "structure": "Visitors cannot preserve [văn hóa] by consuming it, because their presence changes [cư dân]."
+      },
+      {
+       "slot": "b2s2",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "Businesses competing for visitors adapt menus, performances and opening hours to outsiders rather than to the community's own rhythms.",
+       "vi": "Doanh nghiệp cạnh tranh giành du khách điều chỉnh thực đơn, chương trình trình diễn và giờ mở cửa theo người ngoài thay vì nhịp sống của chính cộng đồng.",
+       "idea": "Doanh nghiệp chỉnh theo du khách, không theo cộng đồng",
+       "words": [
+        "competing for visitors",
+        "community's own rhythms"
+       ],
+       "structure": "Businesses adapt [dịch vụ] to outsiders rather than to [nhịp cộng đồng]."
+      },
+      {
+       "slot": "b2s3",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Cơ chế",
+       "en": "Once income depends on that adaptation, residents are rewarded for presenting a simplified version of their traditions that visitors can buy quickly.",
+       "vi": "Khi thu nhập phụ thuộc vào sự điều chỉnh ấy, cư dân được thưởng vì trình bày phiên bản giản lược của truyền thống mà du khách mua nhanh được.",
+       "idea": "Thu nhập thưởng cho truyền thống giản lược dễ bán",
+       "words": [
+        "income depends",
+        "simplified version"
+       ],
+       "structure": "Once income depends on [điều chỉnh], residents are rewarded for [truyền thống giản lược]."
+      },
+      {
+       "slot": "b2s4",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Hệ quả",
+       "en": "The culture that survives is therefore selected by the market for visitors, not preserved on the community's own terms.",
+       "vi": "Vì vậy nền văn hóa còn lại được chọn bởi thị trường du khách, chứ không được bảo tồn theo điều kiện của chính cộng đồng.",
+       "idea": "Văn hóa còn lại do thị trường chọn",
+       "words": [
+        "selected by the market",
+        "community's own terms"
+       ],
+       "structure": "The culture that survives is selected by [thị trường], not preserved on [điều kiện cộng đồng]."
+      },
+      {
+       "slot": "b2s5",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Minh họa",
+       "en": "For instance, a ceremony shortened and repeated daily for tour groups no longer follows the calendar or meaning it had for residents.",
+       "vi": "Chẳng hạn, một nghi lễ rút ngắn và lặp lại hằng ngày cho đoàn khách không còn theo lịch hay ý nghĩa nó từng có với cư dân.",
+       "idea": "Ví dụ nghi lễ rút ngắn lặp hằng ngày cho đoàn khách",
+       "words": [
+        "ceremony shortened",
+        "tour groups"
+       ],
+       "structure": "For instance, [nghi lễ] repeated daily for [đoàn khách] no longer follows [ý nghĩa gốc]."
+      },
+      {
+       "slot": "conclusion",
+       "section": "conclusion",
+       "route": "-",
+       "mark": "S1",
+       "title": "Khép lập luận",
+       "en": "Overall, I completely agree that being a responsible tourist is impossible, because the journey and its infrastructure inevitably harm the destination while visitors can neither control nor verify the wider effects of what they purchase.",
+       "vi": "Nhìn chung, tôi hoàn toàn đồng ý rằng làm khách du lịch có trách nhiệm là không thể, vì hành trình và hạ tầng của nó tất yếu gây hại cho điểm đến trong khi du khách không kiểm soát cũng không kiểm chứng được các tác động rộng hơn của những gì họ mua.",
+       "idea": "Kết hoàn toàn đồng ý: hại tất yếu, không kiểm soát/kiểm chứng",
+       "words": [
+        "completely agree",
+        "inevitably harm",
+        "neither control nor verify"
+       ],
+       "structure": "Overall, I completely agree that [mệnh đề], because [thân 1] while [thân 2]."
+      }
+     ],
+     "tab3_sentence_structure": [
+      {
+       "slot": "intro1",
+       "function": "Diễn đạt lại đề",
+       "formula": "[Bối cảnh xu hướng], but some people say it is impossible to [mệnh đề].",
+       "example_en": "In recent years, responsible tourists have paid attention to preserving both the culture and the environment of the places they visit, but some people say it is impossible to be a responsible tourist."
+      },
+      {
+       "slot": "intro2",
+       "function": "Lập trường của bài",
+       "formula": "I completely agree that it is impossible to [mệnh đề]: [thân 1], and [thân 2].",
+       "example_en": "I completely agree that it is impossible to be a responsible tourist: travelling itself damages the environment of the places visited, and no visitor can control or verify the full cultural and environmental effects of the services they buy."
+      },
+      {
+       "slot": "b1s1",
+       "function": "Luận điểm chính",
+       "formula": "The journey itself makes [mệnh đề] impossible, because [cơ chế hại].",
+       "example_en": "The journey itself makes responsible tourism impossible, because reaching and serving visitors consumes resources and damages the destination."
+      },
+      {
+       "slot": "b1s2",
+       "function": "Lý do trực tiếp",
+       "formula": "[Hàng không] produces [phát thải], and [hạ tầng] damages [hệ sinh thái].",
+       "example_en": "Air travel alone produces enormous carbon emissions, and tourism infrastructure often damages fragile ecosystems and local communities."
+      },
+      {
+       "slot": "b1s3",
+       "function": "Cơ chế",
+       "formula": "Preserving [nơi] means [giữ nguyên vẹn], yet every visitor needs [tiêu thụ].",
+       "example_en": "Preserving a place means leaving its culture and environment intact, yet every visitor needs transport, water, food and waste disposal that the place must supply."
+      },
+      {
+       "slot": "b1s4",
+       "function": "Hệ quả",
+       "formula": "Reducing [tiêu thụ] does not remove it, so [du khách] still fails [chuẩn bảo tồn].",
+       "example_en": "Reducing that consumption does not remove it, so the visitor still fails the standard of preserving both culture and environment."
+      },
+      {
+       "slot": "b1s5",
+       "function": "Minh họa",
+       "formula": "For example, [điểm đến] may become so crowded that [cư dân] cannot [sinh hoạt].",
+       "example_en": "For example, a famous historic centre may become so crowded at peak times that residents cannot use its streets and services normally."
+      },
+      {
+       "slot": "b2s1",
+       "function": "Luận điểm chính",
+       "formula": "Visitors cannot preserve [văn hóa] by consuming it, because their presence changes [cư dân].",
+       "example_en": "Visitors also cannot preserve a culture by consuming it, because their presence changes what residents produce, perform and prioritise."
+      },
+      {
+       "slot": "b2s2",
+       "function": "Lý do trực tiếp",
+       "formula": "Businesses adapt [dịch vụ] to outsiders rather than to [nhịp cộng đồng].",
+       "example_en": "Businesses competing for visitors adapt menus, performances and opening hours to outsiders rather than to the community's own rhythms."
+      },
+      {
+       "slot": "b2s3",
+       "function": "Cơ chế",
+       "formula": "Once income depends on [điều chỉnh], residents are rewarded for [truyền thống giản lược].",
+       "example_en": "Once income depends on that adaptation, residents are rewarded for presenting a simplified version of their traditions that visitors can buy quickly."
+      },
+      {
+       "slot": "b2s4",
+       "function": "Hệ quả",
+       "formula": "The culture that survives is selected by [thị trường], not preserved on [điều kiện cộng đồng].",
+       "example_en": "The culture that survives is therefore selected by the market for visitors, not preserved on the community's own terms."
+      },
+      {
+       "slot": "b2s5",
+       "function": "Minh họa",
+       "formula": "For instance, [nghi lễ] repeated daily for [đoàn khách] no longer follows [ý nghĩa gốc].",
+       "example_en": "For instance, a ceremony shortened and repeated daily for tour groups no longer follows the calendar or meaning it had for residents."
+      },
+      {
+       "slot": "conclusion",
+       "function": "Khép lập luận",
+       "formula": "Overall, I completely agree that [mệnh đề], because [thân 1] while [thân 2].",
+       "example_en": "Overall, I completely agree that being a responsible tourist is impossible, because the journey and its infrastructure inevitably harm the destination while visitors can neither control nor verify the wider effects of what they purchase."
+      }
+     ],
+     "tab4_argument_chain": [
+      "intro2→body1: hoàn toàn đồng ý không thể; hành trình/hạ tầng gây hại tất yếu.",
+      "body1: luận điểm → phát thải/hạ tầng → cơ chế tiêu thụ/kiểm chứng theo route → giảm hại không bằng bảo tồn.",
+      "body2: hiện diện thay đổi văn hóa → doanh nghiệp chỉnh theo du khách → thị trường chọn văn hóa còn lại/chuỗi ẩn.",
+      "conclusion: khép hoàn toàn đồng ý, không nhượng bộ lựa chọn ý thức là đủ."
      ]
     },
     "completely_disagree": {
@@ -49270,6 +49852,591 @@
       "b2s1: However phản biện trực tiếp should be stopped, kèm điều kiện phân phối/dịch vụ (bác bỏ only)",
       "b2s2→b2s3→b2s4→b2s5: lý do → cơ chế sạch hơn → hệ quả → minh họa coastal town",
       "conclusion giữ cả hai vế như intro2"
+     ]
+    },
+    "completely_agree": {
+     "label": "Đồng ý hoàn toàn",
+     "position": "Hoàn toàn đồng ý tăng trưởng phải dừng và bác bỏ 'con đường duy nhất': tăng trưởng phá tài nguyên người nghèo dựa vào, còn nghèo đói chấm dứt được bằng phân bổ lại, dịch vụ công và việc làm trong giới hạn sinh thái.",
+     "slots": [
+      {
+       "slot": "intro1",
+       "section": "intro",
+       "route": "-",
+       "mark": "S1",
+       "title": "Diễn đạt lại đề",
+       "en": "It is claimed that economic growth is the only way to end world poverty, although others argue that it causes environmental damage and should therefore be stopped.",
+       "vi": "Có ý kiến cho rằng tăng trưởng kinh tế là cách duy nhất để chấm dứt nghèo đói trên thế giới, dù những người khác lập luận rằng nó gây hại môi trường và vì vậy nên bị dừng lại.",
+       "idea": "Hai mệnh đề: only way + should be stopped",
+       "words": [
+        "the only way to end world poverty",
+        "should therefore be stopped"
+       ],
+       "structure": "It is claimed that [mệnh đề 1], although others argue that [mệnh đề 2]."
+      },
+      {
+       "slot": "intro2",
+       "section": "intro",
+       "route": "-",
+       "mark": "S2",
+       "title": "Lập trường của bài",
+       "en": "I completely agree that economic growth should be stopped, and I reject the claim that it is the only way to end world poverty: growth destroys the resources poor communities depend on, while poverty can be ended by redistributing existing wealth and providing essential services within ecological limits.",
+       "vi": "Tôi hoàn toàn đồng ý rằng tăng trưởng kinh tế phải dừng, và tôi bác bỏ khẳng định nó là con đường duy nhất để chấm dứt nghèo đói thế giới: tăng trưởng phá hủy tài nguyên mà cộng đồng nghèo dựa vào, trong khi nghèo đói có thể chấm dứt bằng phân bổ lại của cải hiện có và cung cấp dịch vụ thiết yếu trong giới hạn sinh thái.",
+       "idea": "Hoàn toàn đồng ý dừng tăng trưởng, bác bỏ con đường duy nhất",
+       "words": [
+        "completely agree",
+        "only way to end world poverty",
+        "redistributing existing wealth"
+       ],
+       "structure": "I completely agree that [mệnh đề 2], and I reject [mệnh đề 1]: [thân 1], while [thân 2]."
+      },
+      {
+       "slot": "b1s1",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính",
+       "en": "Economic growth must be stopped because expansion based on deforestation and pollution destroys the resources on which poor communities depend for their livelihoods.",
+       "vi": "Tăng trưởng kinh tế phải dừng vì mở rộng dựa trên phá rừng và ô nhiễm phá hủy tài nguyên mà cộng đồng nghèo dựa vào để sinh sống.",
+       "idea": "Tăng trưởng phá tài nguyên sinh kế người nghèo",
+       "words": [
+        "must be stopped",
+        "deforestation and pollution",
+        "livelihoods"
+       ],
+       "structure": "[Tăng trưởng] must be stopped because [mở rộng] destroys [tài nguyên sinh kế]."
+      },
+      {
+       "slot": "b1s2",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "Industrial expansion, deforestation, and fossil fuel consumption have led to climate change, biodiversity loss, and widespread pollution.",
+       "vi": "Mở rộng công nghiệp, phá rừng và tiêu thụ nhiên liệu hóa thạch đã dẫn đến biến đổi khí hậu, mất đa dạng sinh học và ô nhiễm lan rộng.",
+       "idea": "Mở rộng công nghiệp gây khí hậu, mất đa dạng, ô nhiễm",
+       "words": [
+        "Industrial expansion",
+        "fossil fuel consumption",
+        "biodiversity loss"
+       ],
+       "structure": "[Mở rộng] have led to [khí hậu], [đa dạng sinh học] and [ô nhiễm]."
+      },
+      {
+       "slot": "b1s3",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Cơ chế",
+       "en": "Continuous growth requires ever more land, energy and raw materials, so each increase in output claims resources that ecosystems and poor households already use.",
+       "vi": "Tăng trưởng liên tục đòi hỏi ngày càng nhiều đất, năng lượng và nguyên liệu, nên mỗi mức tăng sản lượng chiếm tài nguyên mà hệ sinh thái và hộ nghèo đang dùng.",
+       "idea": "Tăng trưởng liên tục chiếm đất/năng lượng/nguyên liệu",
+       "words": [
+        "Continuous growth",
+        "raw materials"
+       ],
+       "structure": "Continuous growth requires [đất/năng lượng/nguyên liệu], so [tăng sản lượng] claims [tài nguyên]."
+      },
+      {
+       "slot": "b1s4",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Hệ quả",
+       "en": "The families least able to buy substitutes therefore lose clean water, fertile soil and stable weather first.",
+       "vi": "Vì vậy các gia đình ít khả năng mua thứ thay thế nhất mất nước sạch, đất màu mỡ và thời tiết ổn định đầu tiên.",
+       "idea": "Người nghèo mất nước/đất/thời tiết ổn định trước",
+       "words": [
+        "least able to buy substitutes",
+        "clean water",
+        "fertile soil"
+       ],
+       "structure": "[Gia đình nghèo] therefore lose [nước/đất/thời tiết] first."
+      },
+      {
+       "slot": "b1s5",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Minh họa",
+       "en": "For example, an industrial area expanding without emissions controls can increase output while exposing nearby residents to more polluted air.",
+       "vi": "Ví dụ, khu công nghiệp mở rộng không kiểm soát phát thải có thể tăng sản lượng trong khi khiến cư dân gần đó hít không khí ô nhiễm hơn.",
+       "idea": "Ví dụ khu công nghiệp tăng sản lượng, dân hít khí bẩn",
+       "words": [
+        "industrial area",
+        "emissions controls",
+        "polluted air"
+       ],
+       "structure": "For example, [khu công nghiệp] can increase output while exposing [cư dân] to [ô nhiễm]."
+      },
+      {
+       "slot": "b2s1",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính",
+       "en": "Stopping growth would not trap people in poverty, because poverty is a problem of distribution and access, not of total output.",
+       "vi": "Dừng tăng trưởng không giam người dân trong nghèo đói, vì nghèo đói là vấn đề phân bổ và tiếp cận, chứ không phải tổng sản lượng.",
+       "idea": "Nghèo là phân bổ/tiếp cận, không phải tổng sản lượng",
+       "words": [
+        "distribution and access",
+        "total output"
+       ],
+       "structure": "Stopping [tăng trưởng] would not trap people in [nghèo], because poverty is [phân bổ], not [tổng sản lượng]."
+      },
+      {
+       "slot": "b2s2",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "Existing wealth, land and public revenue can be redirected through taxation, land reform and universal services to those who lack food, housing and healthcare.",
+       "vi": "Của cải, đất đai và nguồn thu công hiện có có thể chuyển hướng qua thuế, cải cách đất đai và dịch vụ phổ cập tới người thiếu thực phẩm, nhà ở và chăm sóc sức khỏe.",
+       "idea": "Chuyển hướng của cải/đất/thu công qua thuế, cải cách, dịch vụ",
+       "words": [
+        "Existing wealth",
+        "land reform",
+        "universal services"
+       ],
+       "structure": "[Của cải hiện có] can be redirected through [thuế/cải cách/dịch vụ] to [người thiếu]."
+      },
+      {
+       "slot": "b2s3",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Cơ chế",
+       "en": "When essential services are provided directly, a household no longer needs rising cash income to buy schooling, treatment or clean water in the market.",
+       "vi": "Khi dịch vụ thiết yếu được cung cấp trực tiếp, hộ gia đình không còn cần thu nhập tiền mặt tăng để mua giáo dục, điều trị hay nước sạch trên thị trường.",
+       "idea": "Dịch vụ trực tiếp bỏ nhu cầu thu nhập tăng để mua",
+       "words": [
+        "provided directly",
+        "rising cash income"
+       ],
+       "structure": "When [dịch vụ] are provided directly, [hộ] no longer needs [thu nhập tăng] to buy [thiết yếu]."
+      },
+      {
+       "slot": "b2s4",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Hệ quả",
+       "en": "Poverty can therefore fall while total production stays within ecological limits, which disproves the claim that growth is the only way.",
+       "vi": "Vì vậy nghèo đói có thể giảm trong khi tổng sản xuất ở trong giới hạn sinh thái, điều bác bỏ khẳng định tăng trưởng là con đường duy nhất.",
+       "idea": "Nghèo giảm trong giới hạn sinh thái, bác bỏ duy nhất",
+       "words": [
+        "ecological limits",
+        "only way"
+       ],
+       "structure": "Poverty can fall while [sản xuất] stays within [giới hạn], which disproves [duy nhất]."
+      },
+      {
+       "slot": "b2s5",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Minh họa",
+       "en": "For example, a government that taxes luxury property to fund free clinics and school meals improves poor households' lives without expanding industrial output.",
+       "vi": "Ví dụ, chính phủ đánh thuế bất động sản xa xỉ để tài trợ phòng khám miễn phí và bữa ăn học đường cải thiện đời sống hộ nghèo mà không mở rộng sản lượng công nghiệp.",
+       "idea": "Ví dụ thuế xa xỉ tài trợ khám/bữa ăn, không mở sản lượng",
+       "words": [
+        "taxes luxury property",
+        "free clinics",
+        "school meals"
+       ],
+       "structure": "For example, [chính phủ] taxes [xa xỉ] to fund [dịch vụ] without expanding [sản lượng]."
+      },
+      {
+       "slot": "conclusion",
+       "section": "conclusion",
+       "route": "-",
+       "mark": "S1",
+       "title": "Khép lập luận",
+       "en": "In conclusion, economic growth should be stopped completely: it undermines the livelihoods of the poor, and ending poverty requires fairer distribution and essential services, not a larger economy.",
+       "vi": "Tóm lại, tăng trưởng kinh tế phải dừng hoàn toàn: nó làm suy yếu sinh kế của người nghèo, và chấm dứt nghèo đói đòi hỏi phân bổ công bằng hơn cùng dịch vụ thiết yếu, chứ không phải một nền kinh tế lớn hơn.",
+       "idea": "Kết dừng hoàn toàn: phân bổ/dịch vụ, không cần kinh tế lớn hơn",
+       "words": [
+        "stopped completely",
+        "fairer distribution",
+        "essential services"
+       ],
+       "structure": "In conclusion, [tăng trưởng] should be stopped completely: [thân 1], and [thân 2]."
+      }
+     ],
+     "tab3_sentence_structure": [
+      {
+       "slot": "intro1",
+       "function": "Diễn đạt lại đề",
+       "formula": "It is claimed that [mệnh đề 1], although others argue that [mệnh đề 2].",
+       "example_en": "It is claimed that economic growth is the only way to end world poverty, although others argue that it causes environmental damage and should therefore be stopped."
+      },
+      {
+       "slot": "intro2",
+       "function": "Lập trường của bài",
+       "formula": "I completely agree that [mệnh đề 2], and I reject [mệnh đề 1]: [thân 1], while [thân 2].",
+       "example_en": "I completely agree that economic growth should be stopped, and I reject the claim that it is the only way to end world poverty: growth destroys the resources poor communities depend on, while poverty can be ended by redistributing existing wealth and providing essential services within ecological limits."
+      },
+      {
+       "slot": "b1s1",
+       "function": "Luận điểm chính",
+       "formula": "[Tăng trưởng] must be stopped because [mở rộng] destroys [tài nguyên sinh kế].",
+       "example_en": "Economic growth must be stopped because expansion based on deforestation and pollution destroys the resources on which poor communities depend for their livelihoods."
+      },
+      {
+       "slot": "b1s2",
+       "function": "Lý do trực tiếp",
+       "formula": "[Mở rộng] have led to [khí hậu], [đa dạng sinh học] and [ô nhiễm].",
+       "example_en": "Industrial expansion, deforestation, and fossil fuel consumption have led to climate change, biodiversity loss, and widespread pollution."
+      },
+      {
+       "slot": "b1s3",
+       "function": "Cơ chế",
+       "formula": "Continuous growth requires [đất/năng lượng/nguyên liệu], so [tăng sản lượng] claims [tài nguyên].",
+       "example_en": "Continuous growth requires ever more land, energy and raw materials, so each increase in output claims resources that ecosystems and poor households already use."
+      },
+      {
+       "slot": "b1s4",
+       "function": "Hệ quả",
+       "formula": "[Gia đình nghèo] therefore lose [nước/đất/thời tiết] first.",
+       "example_en": "The families least able to buy substitutes therefore lose clean water, fertile soil and stable weather first."
+      },
+      {
+       "slot": "b1s5",
+       "function": "Minh họa",
+       "formula": "For example, [khu công nghiệp] can increase output while exposing [cư dân] to [ô nhiễm].",
+       "example_en": "For example, an industrial area expanding without emissions controls can increase output while exposing nearby residents to more polluted air."
+      },
+      {
+       "slot": "b2s1",
+       "function": "Luận điểm chính",
+       "formula": "Stopping [tăng trưởng] would not trap people in [nghèo], because poverty is [phân bổ], not [tổng sản lượng].",
+       "example_en": "Stopping growth would not trap people in poverty, because poverty is a problem of distribution and access, not of total output."
+      },
+      {
+       "slot": "b2s2",
+       "function": "Lý do trực tiếp",
+       "formula": "[Của cải hiện có] can be redirected through [thuế/cải cách/dịch vụ] to [người thiếu].",
+       "example_en": "Existing wealth, land and public revenue can be redirected through taxation, land reform and universal services to those who lack food, housing and healthcare."
+      },
+      {
+       "slot": "b2s3",
+       "function": "Cơ chế",
+       "formula": "When [dịch vụ] are provided directly, [hộ] no longer needs [thu nhập tăng] to buy [thiết yếu].",
+       "example_en": "When essential services are provided directly, a household no longer needs rising cash income to buy schooling, treatment or clean water in the market."
+      },
+      {
+       "slot": "b2s4",
+       "function": "Hệ quả",
+       "formula": "Poverty can fall while [sản xuất] stays within [giới hạn], which disproves [duy nhất].",
+       "example_en": "Poverty can therefore fall while total production stays within ecological limits, which disproves the claim that growth is the only way."
+      },
+      {
+       "slot": "b2s5",
+       "function": "Minh họa",
+       "formula": "For example, [chính phủ] taxes [xa xỉ] to fund [dịch vụ] without expanding [sản lượng].",
+       "example_en": "For example, a government that taxes luxury property to fund free clinics and school meals improves poor households' lives without expanding industrial output."
+      },
+      {
+       "slot": "conclusion",
+       "function": "Khép lập luận",
+       "formula": "In conclusion, [tăng trưởng] should be stopped completely: [thân 1], and [thân 2].",
+       "example_en": "In conclusion, economic growth should be stopped completely: it undermines the livelihoods of the poor, and ending poverty requires fairer distribution and essential services, not a larger economy."
+      }
+     ],
+     "tab4_argument_chain": [
+      "intro2→body1: hoàn toàn đồng ý dừng tăng trưởng + bác bỏ con đường duy nhất.",
+      "body1: tăng trưởng phá tài nguyên sinh kế → cơ chế chiếm tài nguyên/đẩy chi phí theo route → người nghèo chịu trước.",
+      "body2: nghèo là phân bổ/tiếp cận → chuyển hướng của cải/dịch vụ/việc làm → nghèo giảm không cần kinh tế lớn hơn.",
+      "conclusion: dừng hoàn toàn, không nhượng bộ tăng trưởng cần cho giảm nghèo."
+     ]
+    },
+    "completely_disagree": {
+     "label": "Không đồng ý hoàn toàn",
+     "position": "Hoàn toàn không đồng ý dừng tăng trưởng và giữ 'con đường duy nhất': chỉ tăng trưởng tạo việc làm/nguồn thu bền vững cho dịch vụ, còn thiệt hại môi trường là lỗi cách sản xuất, sửa bằng công nghệ sạch/quy định chứ không dừng.",
+     "slots": [
+      {
+       "slot": "intro1",
+       "section": "intro",
+       "route": "-",
+       "mark": "S1",
+       "title": "Diễn đạt lại đề",
+       "en": "It is claimed that economic growth is the only way to end world poverty, although others argue that it causes environmental damage and should therefore be stopped.",
+       "vi": "Có ý kiến cho rằng tăng trưởng kinh tế là cách duy nhất để chấm dứt nghèo đói trên thế giới, dù những người khác lập luận rằng nó gây hại môi trường và vì vậy nên bị dừng lại.",
+       "idea": "Hai mệnh đề: only way + should be stopped",
+       "words": [
+        "the only way to end world poverty",
+        "should therefore be stopped"
+       ],
+       "structure": "It is claimed that [mệnh đề 1], although others argue that [mệnh đề 2]."
+      },
+      {
+       "slot": "intro2",
+       "section": "intro",
+       "route": "-",
+       "mark": "S2",
+       "title": "Lập trường của bài",
+       "en": "I completely disagree that economic growth should be stopped: growth is the only way to end world poverty, because only expanding production creates the jobs and public revenue that fund lasting services, while environmental damage comes from how we produce, not from growth itself.",
+       "vi": "Tôi hoàn toàn không đồng ý rằng tăng trưởng kinh tế phải dừng: tăng trưởng là con đường duy nhất để chấm dứt nghèo đói thế giới, vì chỉ mở rộng sản xuất mới tạo việc làm và nguồn thu công tài trợ dịch vụ bền vững, trong khi thiệt hại môi trường đến từ cách sản xuất chứ không phải chính tăng trưởng.",
+       "idea": "Hoàn toàn không đồng ý dừng, tăng trưởng là duy nhất",
+       "words": [
+        "completely disagree",
+        "only way to end world poverty",
+        "how we produce"
+       ],
+       "structure": "I completely disagree that [mệnh đề 2]: [mệnh đề 1], because [thân 1], while [thân 2]."
+      },
+      {
+       "slot": "b1s1",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính",
+       "en": "Economic growth is the only way to end world poverty because it alone creates jobs and public revenue on the scale poverty requires.",
+       "vi": "Tăng trưởng kinh tế là con đường duy nhất để chấm dứt nghèo đói thế giới vì chỉ nó tạo việc làm và nguồn thu công ở quy mô nghèo đói đòi hỏi.",
+       "idea": "Chỉ tăng trưởng tạo việc/thu ở quy mô cần",
+       "words": [
+        "only way to end world poverty",
+        "jobs and public revenue"
+       ],
+       "structure": "[Tăng trưởng] is the only way to [chấm dứt nghèo] because it alone creates [việc/thu]."
+      },
+      {
+       "slot": "b1s2",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "Economic growth creates jobs, raises incomes, and funds public services such as education and healthcare, which are essential for development.",
+       "vi": "Tăng trưởng kinh tế tạo việc làm, nâng thu nhập và tài trợ dịch vụ công như giáo dục, chăm sóc sức khỏe, những thứ thiết yếu cho phát triển.",
+       "idea": "Tăng trưởng tạo việc, nâng thu nhập, tài trợ dịch vụ",
+       "words": [
+        "creates jobs",
+        "raises incomes",
+        "public services"
+       ],
+       "structure": "Economic growth creates [việc], raises [thu nhập], and funds [dịch vụ]."
+      },
+      {
+       "slot": "b1s3",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Cơ chế",
+       "en": "Redistribution without growth merely reshuffles a fixed total, so every gain for one poor household must be taken from another part of the same limited economy.",
+       "vi": "Phân bổ lại không có tăng trưởng chỉ xáo trộn một tổng cố định, nên mỗi phần người nghèo này được phải lấy từ phần khác của cùng nền kinh tế hạn chế.",
+       "idea": "Phân bổ không tăng trưởng chỉ xáo tổng cố định",
+       "words": [
+        "Redistribution without growth",
+        "fixed total"
+       ],
+       "structure": "Redistribution without growth reshuffles a [tổng cố định], so [được] must be taken from [phần khác]."
+      },
+      {
+       "slot": "b1s4",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Hệ quả",
+       "en": "Services funded from a stagnant economy therefore shrink as needs grow, whereas growth continually enlarges the resources available to meet them.",
+       "vi": "Vì vậy dịch vụ tài trợ từ nền kinh tế trì trệ co lại khi nhu cầu tăng, trong khi tăng trưởng liên tục mở rộng tài nguyên sẵn có để đáp ứng chúng.",
+       "idea": "Kinh tế trì trệ dịch vụ co, tăng trưởng mở tài nguyên",
+       "words": [
+        "stagnant economy",
+        "enlarges the resources"
+       ],
+       "structure": "Services funded from a [trì trệ] shrink, whereas growth enlarges [tài nguyên]."
+      },
+      {
+       "slot": "b1s5",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Minh họa",
+       "en": "For example, a coastal town that combines clean-energy investment with training for local workers can create new jobs in turbine maintenance without increasing its demand for fossil fuels.",
+       "vi": "Ví dụ, thị trấn ven biển kết hợp đầu tư năng lượng sạch với đào tạo lao động địa phương có thể tạo việc mới bảo trì tuabin mà không tăng nhu cầu nhiên liệu hóa thạch.",
+       "idea": "Ví dụ đầu tư sạch tạo việc bảo trì tuabin",
+       "words": [
+        "clean-energy investment",
+        "turbine maintenance"
+       ],
+       "structure": "For example, [thị trấn] combines [đầu tư sạch] with [đào tạo] to create [việc mới]."
+      },
+      {
+       "slot": "b2s1",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính",
+       "en": "Environmental damage is not a reason to stop growth, because it results from polluting methods of production that cleaner technology and regulation can replace.",
+       "vi": "Thiệt hại môi trường không phải lý do dừng tăng trưởng, vì nó đến từ phương pháp sản xuất gây ô nhiễm mà công nghệ sạch hơn và quy định có thể thay thế.",
+       "idea": "Hại do cách sản xuất bẩn, công nghệ/quy định thay được",
+       "words": [
+        "not a reason to stop growth",
+        "cleaner technology and regulation"
+       ],
+       "structure": "[Thiệt hại] is not a reason to stop [tăng trưởng], because it results from [cách bẩn] that [sạch/quy định] can replace."
+      },
+      {
+       "slot": "b2s2",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "Lower-emission technologies and environmental rules can reduce damage from economic activity while output, employment and revenue continue to rise.",
+       "vi": "Công nghệ phát thải thấp hơn và quy định môi trường có thể giảm thiệt hại từ hoạt động kinh tế trong khi sản lượng, việc làm và nguồn thu tiếp tục tăng.",
+       "idea": "Công nghệ/quy định giảm hại, sản lượng/việc/thu vẫn tăng",
+       "words": [
+        "Lower-emission technologies",
+        "environmental rules"
+       ],
+       "structure": "[Công nghệ/quy định] can reduce [thiệt hại] while [sản lượng/việc/thu] continue to rise."
+      },
+      {
+       "slot": "b2s3",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Cơ chế",
+       "en": "When firms must pay for emissions and waste, they gain a direct incentive to redesign processes rather than abandon production altogether.",
+       "vi": "Khi doanh nghiệp phải trả cho phát thải và rác thải, họ có động cơ trực tiếp thiết kế lại quy trình thay vì bỏ sản xuất hoàn toàn.",
+       "idea": "Trả giá phát thải thúc thiết kế lại quy trình",
+       "words": [
+        "pay for emissions",
+        "redesign processes"
+       ],
+       "structure": "When firms must pay for [phát thải], they gain incentive to [thiết kế lại] rather than [bỏ sản xuất]."
+      },
+      {
+       "slot": "b2s4",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Hệ quả",
+       "en": "Sustainable economic growth can therefore reduce poverty while simultaneously protecting natural resources for future generations.",
+       "vi": "Vì vậy tăng trưởng kinh tế bền vững có thể giảm nghèo đồng thời bảo vệ tài nguyên thiên nhiên cho thế hệ tương lai.",
+       "idea": "Tăng trưởng bền vững giảm nghèo, bảo vệ tài nguyên",
+       "words": [
+        "Sustainable economic growth",
+        "natural resources"
+       ],
+       "structure": "Sustainable growth can reduce [nghèo] while protecting [tài nguyên]."
+      },
+      {
+       "slot": "b2s5",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Minh họa",
+       "en": "For instance, a factory required to treat its wastewater can keep employing local workers without contaminating the river they depend on.",
+       "vi": "Chẳng hạn, nhà máy bị yêu cầu xử lý nước thải có thể tiếp tục thuê lao động địa phương mà không làm ô nhiễm dòng sông họ dựa vào.",
+       "idea": "Ví dụ nhà máy xử lý thải, giữ việc, sông sạch",
+       "words": [
+        "treat its wastewater",
+        "employing local workers"
+       ],
+       "structure": "[Nhà máy] required to [xử lý thải] can keep [thuê lao động] without contaminating [sông]."
+      },
+      {
+       "slot": "conclusion",
+       "section": "conclusion",
+       "route": "-",
+       "mark": "S1",
+       "title": "Khép lập luận",
+       "en": "In conclusion, I completely disagree that economic growth should be stopped, because only growth generates the employment and revenue needed to end poverty, and its environmental damage can be prevented by cleaner production rather than by halting development.",
+       "vi": "Tóm lại, tôi hoàn toàn không đồng ý rằng tăng trưởng kinh tế phải dừng, vì chỉ tăng trưởng tạo việc làm và nguồn thu cần để chấm dứt nghèo đói, và thiệt hại môi trường của nó ngăn được bằng sản xuất sạch hơn chứ không bằng dừng phát triển.",
+       "idea": "Kết không dừng: chỉ tăng trưởng tạo việc/thu, sản xuất sạch ngăn hại",
+       "words": [
+        "completely disagree",
+        "only growth generates",
+        "cleaner production"
+       ],
+       "structure": "In conclusion, I completely disagree that [mệnh đề], because [thân 1], and [thân 2]."
+      }
+     ],
+     "tab3_sentence_structure": [
+      {
+       "slot": "intro1",
+       "function": "Diễn đạt lại đề",
+       "formula": "It is claimed that [mệnh đề 1], although others argue that [mệnh đề 2].",
+       "example_en": "It is claimed that economic growth is the only way to end world poverty, although others argue that it causes environmental damage and should therefore be stopped."
+      },
+      {
+       "slot": "intro2",
+       "function": "Lập trường của bài",
+       "formula": "I completely disagree that [mệnh đề 2]: [mệnh đề 1], because [thân 1], while [thân 2].",
+       "example_en": "I completely disagree that economic growth should be stopped: growth is the only way to end world poverty, because only expanding production creates the jobs and public revenue that fund lasting services, while environmental damage comes from how we produce, not from growth itself."
+      },
+      {
+       "slot": "b1s1",
+       "function": "Luận điểm chính",
+       "formula": "[Tăng trưởng] is the only way to [chấm dứt nghèo] because it alone creates [việc/thu].",
+       "example_en": "Economic growth is the only way to end world poverty because it alone creates jobs and public revenue on the scale poverty requires."
+      },
+      {
+       "slot": "b1s2",
+       "function": "Lý do trực tiếp",
+       "formula": "Economic growth creates [việc], raises [thu nhập], and funds [dịch vụ].",
+       "example_en": "Economic growth creates jobs, raises incomes, and funds public services such as education and healthcare, which are essential for development."
+      },
+      {
+       "slot": "b1s3",
+       "function": "Cơ chế",
+       "formula": "Redistribution without growth reshuffles a [tổng cố định], so [được] must be taken from [phần khác].",
+       "example_en": "Redistribution without growth merely reshuffles a fixed total, so every gain for one poor household must be taken from another part of the same limited economy."
+      },
+      {
+       "slot": "b1s4",
+       "function": "Hệ quả",
+       "formula": "Services funded from a [trì trệ] shrink, whereas growth enlarges [tài nguyên].",
+       "example_en": "Services funded from a stagnant economy therefore shrink as needs grow, whereas growth continually enlarges the resources available to meet them."
+      },
+      {
+       "slot": "b1s5",
+       "function": "Minh họa",
+       "formula": "For example, [thị trấn] combines [đầu tư sạch] with [đào tạo] to create [việc mới].",
+       "example_en": "For example, a coastal town that combines clean-energy investment with training for local workers can create new jobs in turbine maintenance without increasing its demand for fossil fuels."
+      },
+      {
+       "slot": "b2s1",
+       "function": "Luận điểm chính",
+       "formula": "[Thiệt hại] is not a reason to stop [tăng trưởng], because it results from [cách bẩn] that [sạch/quy định] can replace.",
+       "example_en": "Environmental damage is not a reason to stop growth, because it results from polluting methods of production that cleaner technology and regulation can replace."
+      },
+      {
+       "slot": "b2s2",
+       "function": "Lý do trực tiếp",
+       "formula": "[Công nghệ/quy định] can reduce [thiệt hại] while [sản lượng/việc/thu] continue to rise.",
+       "example_en": "Lower-emission technologies and environmental rules can reduce damage from economic activity while output, employment and revenue continue to rise."
+      },
+      {
+       "slot": "b2s3",
+       "function": "Cơ chế",
+       "formula": "When firms must pay for [phát thải], they gain incentive to [thiết kế lại] rather than [bỏ sản xuất].",
+       "example_en": "When firms must pay for emissions and waste, they gain a direct incentive to redesign processes rather than abandon production altogether."
+      },
+      {
+       "slot": "b2s4",
+       "function": "Hệ quả",
+       "formula": "Sustainable growth can reduce [nghèo] while protecting [tài nguyên].",
+       "example_en": "Sustainable economic growth can therefore reduce poverty while simultaneously protecting natural resources for future generations."
+      },
+      {
+       "slot": "b2s5",
+       "function": "Minh họa",
+       "formula": "[Nhà máy] required to [xử lý thải] can keep [thuê lao động] without contaminating [sông].",
+       "example_en": "For instance, a factory required to treat its wastewater can keep employing local workers without contaminating the river they depend on."
+      },
+      {
+       "slot": "conclusion",
+       "function": "Khép lập luận",
+       "formula": "In conclusion, I completely disagree that [mệnh đề], because [thân 1], and [thân 2].",
+       "example_en": "In conclusion, I completely disagree that economic growth should be stopped, because only growth generates the employment and revenue needed to end poverty, and its environmental damage can be prevented by cleaner production rather than by halting development."
+      }
+     ],
+     "tab4_argument_chain": [
+      "intro2→body1: hoàn toàn không đồng ý dừng + tăng trưởng là con đường duy nhất.",
+      "body1: chỉ tăng trưởng tạo việc/thu quy mô lớn → phân bổ không tăng trưởng xáo tổng cố định → dịch vụ bền vững.",
+      "body2: hại do cách sản xuất bẩn → công nghệ sạch/quy định thay thế → giảm nghèo đồng thời bảo vệ tài nguyên.",
+      "conclusion: khép không dừng, không nhượng bộ phân bổ thay được tăng trưởng."
      ]
     }
    }
@@ -90254,6 +91421,295 @@
       "conclusion: khép khớp intro2 — medical care; không thêm lý do mới, không đổi mức độ lập trường"
      ]
     },
+    "completely_agree": {
+     "label": "Đồng ý hoàn toàn",
+     "position": "Hoàn toàn đồng ý ăn lành mạnh/tập luyện không thiết yếu: tuổi thọ do di truyền, hoàn cảnh, y tế quyết định nhiều, và lợi ích của thói quen chỉ là xác suất, có thể thay/bù bằng chăm sóc y tế.",
+     "slots": [
+      {
+       "slot": "intro1",
+       "section": "intro",
+       "route": "-",
+       "mark": "S1",
+       "title": "Diễn đạt lại đề",
+       "en": "Some people believe that eating healthily and exercising regularly are not essential if a person is to live a long and healthy life.",
+       "vi": "Một số người tin rằng ăn uống lành mạnh và vận động thường xuyên không thiết yếu để một người sống lâu và khỏe mạnh.",
+       "idea": "Một số người tin rằng ăn uống lành mạnh và vận động thường xuyên không thiết yếu",
+       "words": [
+        "healthy life",
+        "essential"
+       ],
+       "structure": "[Mệnh đề đề bài giữ nguyên phạm vi/mức độ: healthy life] — không thêm quan điểm người viết."
+      },
+      {
+       "slot": "intro2",
+       "section": "intro",
+       "route": "-",
+       "mark": "S2",
+       "title": "Lập trường của bài",
+       "en": "I completely agree that a healthy diet and regular exercise are not essential for living a long and healthy life: lifespan is governed largely by genetics, circumstances and medical care, and the benefits of healthy habits are probabilistic rather than indispensable.",
+       "vi": "Tôi hoàn toàn đồng ý rằng chế độ ăn lành mạnh và tập luyện thường xuyên không thiết yếu để sống lâu và khỏe mạnh: tuổi thọ phần lớn do di truyền, hoàn cảnh và chăm sóc y tế chi phối, và lợi ích của thói quen lành mạnh mang tính xác suất chứ không thể thiếu.",
+       "idea": "Hoàn toàn đồng ý không thiết yếu: di truyền/y tế, lợi ích xác suất",
+       "words": [
+        "completely agree",
+        "not essential",
+        "probabilistic"
+       ],
+       "structure": "I completely agree that [thói quen] are not essential for [tuổi thọ]: [thân 1], and [thân 2]."
+      },
+      {
+       "slot": "b1s1",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính",
+       "en": "Lifespan depends principally on genetics, living conditions and access to medical care, so diet and exercise cannot be essential to it.",
+       "vi": "Tuổi thọ chủ yếu phụ thuộc di truyền, điều kiện sống và tiếp cận chăm sóc y tế, nên chế độ ăn và tập luyện không thể thiết yếu đối với nó.",
+       "idea": "Tuổi thọ do di truyền/hoàn cảnh/y tế",
+       "words": [
+        "genetics, living conditions",
+        "access to medical care"
+       ],
+       "structure": "Lifespan depends on [di truyền/hoàn cảnh/y tế], so [thói quen] cannot be essential."
+      },
+      {
+       "slot": "b1s2",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "People with similar habits can still experience different health outcomes because disease risks and living circumstances differ.",
+       "vi": "Người có thói quen tương tự vẫn có thể có kết quả sức khỏe khác nhau vì rủi ro bệnh tật và hoàn cảnh sống khác nhau.",
+       "idea": "Thói quen giống, kết quả khác do rủi ro/hoàn cảnh",
+       "words": [
+        "similar habits",
+        "different health outcomes"
+       ],
+       "structure": "People with similar [thói quen] can experience different [kết quả] because [rủi ro/hoàn cảnh] differ."
+      },
+      {
+       "slot": "b1s3",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Cơ chế",
+       "en": "An inherited condition can raise the risk of illness regardless of diet, while limited access to medical care can delay treatment that might otherwise extend life.",
+       "vi": "Bệnh di truyền có thể tăng rủi ro ốm đau bất kể chế độ ăn, trong khi tiếp cận chăm sóc y tế hạn chế có thể trì hoãn điều trị lẽ ra kéo dài cuộc sống.",
+       "idea": "Bệnh di truyền/y tế hạn chế vượt trên chế độ ăn",
+       "words": [
+        "inherited condition",
+        "delay treatment"
+       ],
+       "structure": "An inherited condition can raise [rủi ro] regardless of [ăn], while [y tế hạn chế] can delay [điều trị]."
+      },
+      {
+       "slot": "b1s4",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Hệ quả",
+       "en": "Two people who eat and exercise in the same way can therefore still end up with very different lifespans, depending on the genes they inherited and the care they can reach.",
+       "vi": "Vì vậy hai người ăn và tập luyện giống nhau vẫn có thể có tuổi thọ rất khác, tùy gen họ thừa hưởng và chăm sóc họ tiếp cận được.",
+       "idea": "Ăn/tập giống, tuổi thọ khác do gen/chăm sóc",
+       "words": [
+        "very different lifespans",
+        "genes they inherited"
+       ],
+       "structure": "Two people with same [thói quen] can end up with different [tuổi thọ], depending on [gen/chăm sóc]."
+      },
+      {
+       "slot": "b1s5",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Minh họa",
+       "en": "For example, two active people may have different outcomes because of an inherited condition; this illustrates the limits of one factor rather than disproving the benefits of activity.",
+       "vi": "Ví dụ, hai người năng động có thể có kết quả khác nhau vì bệnh di truyền; điều này minh họa giới hạn của một yếu tố chứ không bác bỏ lợi ích vận động.",
+       "idea": "Ví dụ hai người năng động, kết quả khác do di truyền",
+       "words": [
+        "two active people",
+        "inherited condition"
+       ],
+       "structure": "For example, [hai người] may have different outcomes because of [di truyền]."
+      },
+      {
+       "slot": "b2s1",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính",
+       "en": "Healthy habits are also not essential because they only alter probabilities, and medicine can compensate for the risks involved.",
+       "vi": "Thói quen lành mạnh cũng không thiết yếu vì chúng chỉ thay đổi xác suất, và y học có thể bù đắp các rủi ro liên quan.",
+       "idea": "Thói quen đổi xác suất, y học bù rủi ro",
+       "words": [
+        "only alter probabilities",
+        "medicine can compensate"
+       ],
+       "structure": "[Thói quen] are not essential because they only alter [xác suất], and [y học] can compensate."
+      },
+      {
+       "slot": "b2s2",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "Something essential is indispensable, yet many people live long lives without a carefully healthy diet or regular exercise.",
+       "vi": "Thứ thiết yếu là không thể thiếu, nhưng nhiều người sống lâu mà không có chế độ ăn lành mạnh cẩn thận hay tập luyện thường xuyên.",
+       "idea": "Thiết yếu là không thể thiếu, nhiều người sống lâu không có",
+       "words": [
+        "indispensable",
+        "live long lives without"
+       ],
+       "structure": "Something essential is [không thể thiếu], yet many people [sống lâu] without [thói quen]."
+      },
+      {
+       "slot": "b2s3",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Cơ chế",
+       "en": "Screening, medication and surgery can detect and treat conditions such as high blood pressure or diabetes before they shorten life.",
+       "vi": "Tầm soát, thuốc và phẫu thuật có thể phát hiện và điều trị bệnh như huyết áp cao hay tiểu đường trước khi chúng rút ngắn cuộc sống.",
+       "idea": "Tầm soát/thuốc/phẫu thuật điều trị trước khi rút tuổi",
+       "words": [
+        "Screening, medication and surgery",
+        "high blood pressure"
+       ],
+       "structure": "[Tầm soát/thuốc/phẫu thuật] can treat [bệnh] before they shorten life."
+      },
+      {
+       "slot": "b2s4",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Hệ quả",
+       "en": "A person who neglects diet and exercise can therefore still reach old age in good health through inherited robustness and effective treatment.",
+       "vi": "Vì vậy người bỏ bê chế độ ăn và tập luyện vẫn có thể đến tuổi già khỏe mạnh nhờ thể trạng thừa hưởng và điều trị hiệu quả.",
+       "idea": "Bỏ bê thói quen vẫn già khỏe nhờ thể trạng/điều trị",
+       "words": [
+        "reach old age",
+        "effective treatment"
+       ],
+       "structure": "[Người bỏ bê] can still reach [tuổi già] through [thể trạng/điều trị]."
+      },
+      {
+       "slot": "b2s5",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Minh họa",
+       "en": "For instance, a sedentary older adult whose blood pressure is controlled by medication may remain active and independent for decades.",
+       "vi": "Chẳng hạn, người cao tuổi ít vận động mà huyết áp được kiểm soát bằng thuốc có thể vẫn năng động và độc lập nhiều thập kỷ.",
+       "idea": "Ví dụ ít vận động, thuốc kiểm soát huyết áp, độc lập lâu",
+       "words": [
+        "sedentary older adult",
+        "controlled by medication"
+       ],
+       "structure": "[Người cao tuổi] whose [huyết áp] is controlled by [thuốc] may remain [độc lập]."
+      },
+      {
+       "slot": "conclusion",
+       "section": "conclusion",
+       "route": "-",
+       "mark": "S1",
+       "title": "Khép lập luận",
+       "en": "In conclusion, I completely agree that healthy eating and regular exercise are not essential for a long and healthy life, because other factors govern lifespan and medical care can compensate for the risks that habits merely alter.",
+       "vi": "Tóm lại, tôi hoàn toàn đồng ý rằng ăn lành mạnh và tập luyện thường xuyên không thiết yếu cho cuộc sống lâu và khỏe mạnh, vì các yếu tố khác chi phối tuổi thọ và chăm sóc y tế có thể bù đắp những rủi ro mà thói quen chỉ làm thay đổi.",
+       "idea": "Kết không thiết yếu: yếu tố khác chi phối, y tế bù đắp",
+       "words": [
+        "completely agree",
+        "not essential",
+        "medical care can compensate"
+       ],
+       "structure": "In conclusion, I completely agree that [thói quen] are not essential, because [thân 1] and [thân 2]."
+      }
+     ],
+     "tab3_sentence_structure": [
+      {
+       "slot": "intro1",
+       "function": "Diễn đạt lại đề",
+       "formula": "[Mệnh đề đề bài giữ nguyên phạm vi/mức độ: healthy life] — không thêm quan điểm người viết.",
+       "example_en": "Some people believe that eating healthily and exercising regularly are not essential if a person is to live a long and healthy life."
+      },
+      {
+       "slot": "intro2",
+       "function": "Lập trường của bài",
+       "formula": "I completely agree that [thói quen] are not essential for [tuổi thọ]: [thân 1], and [thân 2].",
+       "example_en": "I completely agree that a healthy diet and regular exercise are not essential for living a long and healthy life: lifespan is governed largely by genetics, circumstances and medical care, and the benefits of healthy habits are probabilistic rather than indispensable."
+      },
+      {
+       "slot": "b1s1",
+       "function": "Luận điểm chính",
+       "formula": "Lifespan depends on [di truyền/hoàn cảnh/y tế], so [thói quen] cannot be essential.",
+       "example_en": "Lifespan depends principally on genetics, living conditions and access to medical care, so diet and exercise cannot be essential to it."
+      },
+      {
+       "slot": "b1s2",
+       "function": "Lý do trực tiếp",
+       "formula": "People with similar [thói quen] can experience different [kết quả] because [rủi ro/hoàn cảnh] differ.",
+       "example_en": "People with similar habits can still experience different health outcomes because disease risks and living circumstances differ."
+      },
+      {
+       "slot": "b1s3",
+       "function": "Cơ chế",
+       "formula": "An inherited condition can raise [rủi ro] regardless of [ăn], while [y tế hạn chế] can delay [điều trị].",
+       "example_en": "An inherited condition can raise the risk of illness regardless of diet, while limited access to medical care can delay treatment that might otherwise extend life."
+      },
+      {
+       "slot": "b1s4",
+       "function": "Hệ quả",
+       "formula": "Two people with same [thói quen] can end up with different [tuổi thọ], depending on [gen/chăm sóc].",
+       "example_en": "Two people who eat and exercise in the same way can therefore still end up with very different lifespans, depending on the genes they inherited and the care they can reach."
+      },
+      {
+       "slot": "b1s5",
+       "function": "Minh họa",
+       "formula": "For example, [hai người] may have different outcomes because of [di truyền].",
+       "example_en": "For example, two active people may have different outcomes because of an inherited condition; this illustrates the limits of one factor rather than disproving the benefits of activity."
+      },
+      {
+       "slot": "b2s1",
+       "function": "Luận điểm chính",
+       "formula": "[Thói quen] are not essential because they only alter [xác suất], and [y học] can compensate.",
+       "example_en": "Healthy habits are also not essential because they only alter probabilities, and medicine can compensate for the risks involved."
+      },
+      {
+       "slot": "b2s2",
+       "function": "Lý do trực tiếp",
+       "formula": "Something essential is [không thể thiếu], yet many people [sống lâu] without [thói quen].",
+       "example_en": "Something essential is indispensable, yet many people live long lives without a carefully healthy diet or regular exercise."
+      },
+      {
+       "slot": "b2s3",
+       "function": "Cơ chế",
+       "formula": "[Tầm soát/thuốc/phẫu thuật] can treat [bệnh] before they shorten life.",
+       "example_en": "Screening, medication and surgery can detect and treat conditions such as high blood pressure or diabetes before they shorten life."
+      },
+      {
+       "slot": "b2s4",
+       "function": "Hệ quả",
+       "formula": "[Người bỏ bê] can still reach [tuổi già] through [thể trạng/điều trị].",
+       "example_en": "A person who neglects diet and exercise can therefore still reach old age in good health through inherited robustness and effective treatment."
+      },
+      {
+       "slot": "b2s5",
+       "function": "Minh họa",
+       "formula": "[Người cao tuổi] whose [huyết áp] is controlled by [thuốc] may remain [độc lập].",
+       "example_en": "For instance, a sedentary older adult whose blood pressure is controlled by medication may remain active and independent for decades."
+      },
+      {
+       "slot": "conclusion",
+       "function": "Khép lập luận",
+       "formula": "In conclusion, I completely agree that [thói quen] are not essential, because [thân 1] and [thân 2].",
+       "example_en": "In conclusion, I completely agree that healthy eating and regular exercise are not essential for a long and healthy life, because other factors govern lifespan and medical care can compensate for the risks that habits merely alter."
+      }
+     ],
+     "tab4_argument_chain": [
+      "intro2→body1: hoàn toàn đồng ý không thiết yếu; tuổi thọ do di truyền/hoàn cảnh/y tế.",
+      "body1: luận điểm → thói quen giống kết quả khác → cơ chế di truyền/y tế theo route → lối sống không quyết định.",
+      "body2: thói quen chỉ đổi xác suất → không thể thiếu bị phản ví dụ → y học bù đắp/không ngưỡng quyết định.",
+      "conclusion: khép không thiết yếu, không nhượng bộ thói quen là điều kiện cần."
+     ]
+    },
     "completely_disagree": {
      "label": "Hoàn toàn không đồng ý",
      "position": "Tôi hoàn toàn không đồng ý rằng ăn uống lành mạnh và vận động là không cần thiết",
@@ -100195,6 +101651,298 @@
       "b2s3 xử lý national interests mà không nhượng bộ mức độ completely",
       "conclusion khớp completely + faster shared risks"
      ]
+    },
+    "completely_disagree": {
+     "label": "Không đồng ý hoàn toàn",
+     "position": "Hoàn toàn không đồng ý quan hệ tốt quan trọng hơn bao giờ hết: quan hệ giữa các nước luôn mang hệ trọng sống còn, và hợp tác do lợi ích/thể chế/quyền lực quyết định chứ không phải thiện chí.",
+     "slots": [
+      {
+       "slot": "intro1",
+       "section": "intro",
+       "route": "-",
+       "mark": "S1",
+       "title": "Diễn đạt lại đề",
+       "en": "As problems affecting the whole planet increase, good relationships between countries are becoming more important than ever.",
+       "vi": "Khi các vấn đề ảnh hưởng toàn hành tinh tăng lên, quan hệ tốt giữa các quốc gia đang trở nên quan trọng hơn bao giờ hết.",
+       "idea": "Vấn đề toàn cầu tăng, quan hệ tốt quan trọng hơn",
+       "words": [
+        "good relationships between countries",
+        "more important than ever"
+       ],
+       "structure": "As [xu hướng] increase, [chủ thể] are becoming more important than ever."
+      },
+      {
+       "slot": "intro2",
+       "section": "intro",
+       "route": "-",
+       "mark": "S2",
+       "title": "Lập trường của bài",
+       "en": "I completely disagree that good relationships between countries are more important than ever: relations between states have always carried the highest stakes, and cooperation is decided by interests, institutions and power rather than by goodwill.",
+       "vi": "Tôi hoàn toàn không đồng ý rằng quan hệ tốt giữa các nước quan trọng hơn bao giờ hết: quan hệ giữa các quốc gia luôn mang mức stakes cao nhất, và hợp tác được quyết định bởi lợi ích, thể chế và quyền lực chứ không phải thiện chí.",
+       "idea": "Hoàn toàn không đồng ý: luôn hệ trọng cao, lợi ích/thể chế quyết định",
+       "words": [
+        "completely disagree",
+        "more important than ever",
+        "interests, institutions and power"
+       ],
+       "structure": "I completely disagree that [mệnh đề so sánh]: [thân 1], and [thân 2]."
+      },
+      {
+       "slot": "b1s1",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính",
+       "en": "Relationships between countries cannot be more important than ever, because their breakdown has always risked war, invasion and the collapse of trade.",
+       "vi": "Quan hệ giữa các nước không thể quan trọng hơn bao giờ hết, vì sự đổ vỡ của chúng luôn đe dọa chiến tranh, xâm lược và sụp đổ thương mại.",
+       "idea": "Đổ vỡ quan hệ luôn đe dọa chiến tranh/xâm lược/thương mại",
+       "words": [
+        "more important than ever",
+        "breakdown",
+        "collapse of trade"
+       ],
+       "structure": "Relationships cannot be [hơn bao giờ], because their breakdown has always risked [chiến tranh]."
+      },
+      {
+       "slot": "b1s2",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "In earlier periods, a breakdown in relations could lead directly to war, which was at least as serious as many of today's disputes.",
+       "vi": "Ở thời kỳ trước, đổ vỡ quan hệ có thể dẫn trực tiếp tới chiến tranh, điều ít nhất nghiêm trọng như nhiều tranh chấp ngày nay.",
+       "idea": "Trước đây đổ vỡ dẫn chiến tranh, nghiêm trọng như nay",
+       "words": [
+        "breakdown in relations",
+        "lead directly to war"
+       ],
+       "structure": "In earlier periods, [đổ vỡ] could lead directly to [chiến tranh]."
+      },
+      {
+       "slot": "b1s3",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Cơ chế",
+       "en": "Today's problems are larger in scale, but scale alone does not raise the importance of goodwill above the survival questions diplomacy has always decided.",
+       "vi": "Vấn đề ngày nay lớn hơn về quy mô, nhưng quy mô đơn thuần không nâng tầm quan trọng của thiện chí lên trên các câu hỏi sinh tồn ngoại giao luôn quyết định.",
+       "idea": "Quy mô lớn không vượt câu hỏi sinh tồn ngoại giao",
+       "words": [
+        "larger in scale",
+        "survival questions"
+       ],
+       "structure": "Today's problems are larger in scale, but scale does not raise [thiện chí] above [sinh tồn]."
+      },
+      {
+       "slot": "b1s4",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Hệ quả",
+       "en": "Calling relations more important now therefore mistakes a change in the problems for a change in what was at stake.",
+       "vi": "Vì vậy gọi quan hệ nay quan trọng hơn là nhầm thay đổi của vấn đề với thay đổi của điều bị đe dọa.",
+       "idea": "Nhầm vấn đề mới với hệ trọng mới",
+       "words": [
+        "mistakes a change",
+        "what was at stake"
+       ],
+       "structure": "Calling relations [quan trọng hơn] mistakes [vấn đề mới] for [stakes mới]."
+      },
+      {
+       "slot": "b1s5",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Minh họa",
+       "en": "Negotiations after a major war, for example, have determined borders, reparations and whether former enemies would fight again.",
+       "vi": "Ví dụ, đàm phán sau chiến tranh lớn đã quyết định biên giới, bồi thường và việc cựu thù có đánh nhau nữa hay không.",
+       "idea": "Ví dụ đàm phán sau chiến tranh quyết biên giới/bồi thường",
+       "words": [
+        "Negotiations after a major war",
+        "borders, reparations"
+       ],
+       "structure": "Negotiations after [chiến tranh] have determined [biên giới/bồi thường/hòa bình]."
+      },
+      {
+       "slot": "b2s1",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính",
+       "en": "Good relationships are also not the decisive factor in cooperation, because governments act on interests and comply through institutions and power.",
+       "vi": "Quan hệ tốt cũng không phải yếu tố quyết định hợp tác, vì chính phủ hành động theo lợi ích và tuân thủ qua thể chế cùng quyền lực.",
+       "idea": "Lợi ích/thể chế/quyền lực quyết định, không phải quan hệ tốt",
+       "words": [
+        "not the decisive factor",
+        "interests",
+        "institutions and power"
+       ],
+       "structure": "Good relationships are not the decisive factor, because governments act on [lợi ích] and comply through [thể chế/quyền lực]."
+      },
+      {
+       "slot": "b2s2",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "Rules, inspections and penalties give member states reasons to comply that do not depend on friendship.",
+       "vi": "Quy tắc, thanh tra và hình phạt cho quốc gia thành viên lý do tuân thủ không phụ thuộc tình hữu nghị.",
+       "idea": "Quy tắc/thanh tra/phạt tạo tuân thủ không cần hữu nghị",
+       "words": [
+        "Rules, inspections and penalties",
+        "depend on friendship"
+       ],
+       "structure": "[Quy tắc/thanh tra/phạt] give reasons to comply that do not depend on [hữu nghị]."
+      },
+      {
+       "slot": "b2s3",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Cơ chế",
+       "en": "States with cool relations therefore cooperate when a treaty serves them, while friendly states still refuse commitments that cost them too much.",
+       "vi": "Vì vậy quốc gia quan hệ lạnh vẫn hợp tác khi hiệp ước phục vụ họ, trong khi quốc gia hữu nghị vẫn từ chối cam kết tốn kém quá mức.",
+       "idea": "Quan hệ lạnh vẫn hợp tác, hữu nghị vẫn từ chối tốn kém",
+       "words": [
+        "cool relations",
+        "friendly states"
+       ],
+       "structure": "States with [quan hệ lạnh] cooperate when [hiệp ước] serves them, while [hữu nghị] refuse [tốn kém]."
+      },
+      {
+       "slot": "b2s4",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Hệ quả",
+       "en": "Goodwill is thus neither necessary nor sufficient for the coordinated action global problems require.",
+       "vi": "Thiện chí vì thế không cần thiết cũng không đủ cho hành động phối hợp mà vấn đề toàn cầu đòi hỏi.",
+       "idea": "Thiện chí không cần, không đủ cho phối hợp",
+       "words": [
+        "neither necessary nor sufficient",
+        "coordinated action"
+       ],
+       "structure": "Goodwill is neither necessary nor sufficient for [phối hợp]."
+      },
+      {
+       "slot": "b2s5",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Minh họa",
+       "en": "Climate talks, for instance, often stall over money and national interests even between countries with friendly relations.",
+       "vi": "Chẳng hạn, đàm phán khí hậu thường bế tắc về tiền và lợi ích quốc gia ngay cả giữa các nước quan hệ hữu nghị.",
+       "idea": "Ví dụ đàm phán khí hậu bế tắc tiền/lợi ích dù hữu nghị",
+       "words": [
+        "Climate talks",
+        "national interests",
+        "friendly relations"
+       ],
+       "structure": "[Đàm phán khí hậu] stall over [tiền/lợi ích] even between [hữu nghị]."
+      },
+      {
+       "slot": "conclusion",
+       "section": "conclusion",
+       "route": "-",
+       "mark": "S1",
+       "title": "Khép lập luận",
+       "en": "In conclusion, I completely disagree that good relationships between countries are more important than ever, because they have always determined war and peace while interests, institutions and power still decide whether cooperation happens.",
+       "vi": "Tóm lại, tôi hoàn toàn không đồng ý rằng quan hệ tốt giữa các nước quan trọng hơn bao giờ hết, vì chúng luôn quyết định chiến tranh và hòa bình trong khi lợi ích, thể chế và quyền lực vẫn quyết định hợp tác có xảy ra hay không.",
+       "idea": "Kết không hơn bao giờ: luôn quyết chiến/hòa, lợi ích quyết hợp tác",
+       "words": [
+        "completely disagree",
+        "more important than ever",
+        "war and peace"
+       ],
+       "structure": "In conclusion, I completely disagree that [mệnh đề], because [thân 1] while [thân 2]."
+      }
+     ],
+     "tab3_sentence_structure": [
+      {
+       "slot": "intro1",
+       "function": "Diễn đạt lại đề",
+       "formula": "As [xu hướng] increase, [chủ thể] are becoming more important than ever.",
+       "example_en": "As problems affecting the whole planet increase, good relationships between countries are becoming more important than ever."
+      },
+      {
+       "slot": "intro2",
+       "function": "Lập trường của bài",
+       "formula": "I completely disagree that [mệnh đề so sánh]: [thân 1], and [thân 2].",
+       "example_en": "I completely disagree that good relationships between countries are more important than ever: relations between states have always carried the highest stakes, and cooperation is decided by interests, institutions and power rather than by goodwill."
+      },
+      {
+       "slot": "b1s1",
+       "function": "Luận điểm chính",
+       "formula": "Relationships cannot be [hơn bao giờ], because their breakdown has always risked [chiến tranh].",
+       "example_en": "Relationships between countries cannot be more important than ever, because their breakdown has always risked war, invasion and the collapse of trade."
+      },
+      {
+       "slot": "b1s2",
+       "function": "Lý do trực tiếp",
+       "formula": "In earlier periods, [đổ vỡ] could lead directly to [chiến tranh].",
+       "example_en": "In earlier periods, a breakdown in relations could lead directly to war, which was at least as serious as many of today's disputes."
+      },
+      {
+       "slot": "b1s3",
+       "function": "Cơ chế",
+       "formula": "Today's problems are larger in scale, but scale does not raise [thiện chí] above [sinh tồn].",
+       "example_en": "Today's problems are larger in scale, but scale alone does not raise the importance of goodwill above the survival questions diplomacy has always decided."
+      },
+      {
+       "slot": "b1s4",
+       "function": "Hệ quả",
+       "formula": "Calling relations [quan trọng hơn] mistakes [vấn đề mới] for [stakes mới].",
+       "example_en": "Calling relations more important now therefore mistakes a change in the problems for a change in what was at stake."
+      },
+      {
+       "slot": "b1s5",
+       "function": "Minh họa",
+       "formula": "Negotiations after [chiến tranh] have determined [biên giới/bồi thường/hòa bình].",
+       "example_en": "Negotiations after a major war, for example, have determined borders, reparations and whether former enemies would fight again."
+      },
+      {
+       "slot": "b2s1",
+       "function": "Luận điểm chính",
+       "formula": "Good relationships are not the decisive factor, because governments act on [lợi ích] and comply through [thể chế/quyền lực].",
+       "example_en": "Good relationships are also not the decisive factor in cooperation, because governments act on interests and comply through institutions and power."
+      },
+      {
+       "slot": "b2s2",
+       "function": "Lý do trực tiếp",
+       "formula": "[Quy tắc/thanh tra/phạt] give reasons to comply that do not depend on [hữu nghị].",
+       "example_en": "Rules, inspections and penalties give member states reasons to comply that do not depend on friendship."
+      },
+      {
+       "slot": "b2s3",
+       "function": "Cơ chế",
+       "formula": "States with [quan hệ lạnh] cooperate when [hiệp ước] serves them, while [hữu nghị] refuse [tốn kém].",
+       "example_en": "States with cool relations therefore cooperate when a treaty serves them, while friendly states still refuse commitments that cost them too much."
+      },
+      {
+       "slot": "b2s4",
+       "function": "Hệ quả",
+       "formula": "Goodwill is neither necessary nor sufficient for [phối hợp].",
+       "example_en": "Goodwill is thus neither necessary nor sufficient for the coordinated action global problems require."
+      },
+      {
+       "slot": "b2s5",
+       "function": "Minh họa",
+       "formula": "[Đàm phán khí hậu] stall over [tiền/lợi ích] even between [hữu nghị].",
+       "example_en": "Climate talks, for instance, often stall over money and national interests even between countries with friendly relations."
+      },
+      {
+       "slot": "conclusion",
+       "function": "Khép lập luận",
+       "formula": "In conclusion, I completely disagree that [mệnh đề], because [thân 1] while [thân 2].",
+       "example_en": "In conclusion, I completely disagree that good relationships between countries are more important than ever, because they have always determined war and peace while interests, institutions and power still decide whether cooperation happens."
+      }
+     ],
+     "tab4_argument_chain": [
+      "intro2→body1: hoàn toàn không đồng ý hơn bao giờ hết; quan hệ luôn stakes cao nhất.",
+      "body1: đổ vỡ luôn đe dọa chiến tranh → quy mô mới không nâng hệ trọng → đàm phán sinh tồn minh họa.",
+      "body2: lợi ích/thể chế/quyền lực quyết định → thiện chí không cần không đủ → bế tắc dù hữu nghị.",
+      "conclusion: khép không hơn bao giờ hết, không nhượng bộ thiện chí quyết định."
+     ]
     }
    }
   },
@@ -105776,7 +107524,7 @@
    },
    "stances": {
     "default": {
-     "label": "Mặc định",
+     "label": "Chủ yếu tiêu cực (default)",
      "position": "Công nghệ số khiến chữ viết tay ít cần thiết hơn trong đời sống hằng ngày",
      "slots": [
       {
@@ -106057,6 +107805,296 @@
       "intro2→body1/primary/b1s1: báo trước/nhượng bộ → thân 1 — Handwriting has declined mainly because digital devices are faster for communication, study and routine paperwork.",
       "body1→body2/primary/b2s1: chuyển thân (tương phản/cân trọng lượng theo stance) — This is mainly a negative development because handwriting still supports fine motor skills and some forms of learning.",
       "body2→conclusion: thân chính → khép lập luận, giữ mức stance — Digital communication has reduced the practical need to write by hand, but the decline is mainly negative when it removes useful opportunities to practise writing and process information actively."
+     ]
+    },
+    "positive": {
+     "label": "Chủ yếu tích cực",
+     "position": "Nguyên nhân: thiết bị số nhanh, dễ chia sẻ; phán quyết mainly positive vì tiết kiệm thời gian, mở rộng tiếp cận giáo dục/hành chính/dịch vụ công, dù vẫn dạy viết tay.",
+     "slots": [
+      {
+       "slot": "intro1",
+       "section": "intro",
+       "route": "-",
+       "mark": "S1",
+       "title": "Diễn đạt lại đề",
+       "en": "In everyday life, writing by hand with a pen, pencil or brush is becoming less and less common.",
+       "vi": "Viết tay bằng bút, bút chì hay bút lông/cọ đang ngày càng ít phổ biến trong đời sống hằng ngày.",
+       "idea": "Viết tay ngày càng ít phổ biến",
+       "words": [
+        "writing by hand",
+        "everyday life"
+       ],
+       "structure": "[Bối cảnh] + [hoạt động viết tay bằng bút/bút chì/bút lông] + is becoming less and less common."
+      },
+      {
+       "slot": "intro2",
+       "section": "intro",
+       "route": "-",
+       "mark": "S2",
+       "title": "Lập trường của bài",
+       "en": "This decline is mainly positive because digital writing is faster, easier to share and more accessible, although handwriting practice should not disappear entirely.",
+       "vi": "Sự suy giảm này chủ yếu tích cực vì viết số nhanh hơn, dễ chia sẻ hơn và dễ tiếp cận hơn, dù luyện viết tay không nên biến mất hoàn toàn.",
+       "idea": "Mainly positive: nhanh, dễ chia sẻ, dễ tiếp cận",
+       "words": [
+        "mainly positive",
+        "easier to share",
+        "more accessible"
+       ],
+       "structure": "This decline is mainly positive because [lợi 1], [2] and [3], although [giới hạn]."
+      },
+      {
+       "slot": "b1s1",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính",
+       "en": "Handwriting has declined mainly because digital devices are faster for communication, study and routine paperwork.",
+       "vi": "Viết tay suy giảm chủ yếu vì thiết bị số nhanh hơn cho giao tiếp, học tập và các thủ tục hằng ngày.",
+       "idea": "Nguyên nhân: thiết bị số nhanh hơn",
+       "words": [
+        "digital devices are faster",
+        "routine paperwork"
+       ],
+       "structure": "[Viết tay] has declined mainly because [thiết bị số] are faster for [giao tiếp/học/thủ tục]."
+      },
+      {
+       "slot": "b1s2",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "Messages, forms and documents can now be typed, edited, copied and shared instantly, whereas handwriting is slower and harder to search or store.",
+       "vi": "Tin nhắn, biểu mẫu và tài liệu nay có thể gõ, chỉnh sửa, sao chép và chia sẻ ngay, trong khi viết tay chậm hơn và khó tìm hay lưu hơn.",
+       "idea": "Gõ/chia sẻ ngay, viết tay chậm khó lưu",
+       "words": [
+        "shared instantly",
+        "harder to search or store"
+       ],
+       "structure": "[Tài liệu số] can be [gõ/chia sẻ] instantly, whereas [viết tay] is slower and harder to [lưu]."
+      },
+      {
+       "slot": "b1_six_p_branch",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Minh họa",
+       "en": "A school that replaces paper permission slips with an online portal shows how a routine use of handwriting can disappear.",
+       "vi": "Trường thay phiếu phép giấy bằng cổng trực tuyến cho thấy một công dụng viết tay thường ngày có thể biến mất thế nào.",
+       "idea": "Ví dụ cổng trực tuyến thay phiếu phép giấy",
+       "words": [
+        "online portal",
+        "paper permission slips"
+       ],
+       "structure": "[Trường] replaces [phiếu giấy] with [cổng trực tuyến], showing [viết tay] can disappear."
+      },
+      {
+       "slot": "b1_six_p_detail",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Cụ thể hóa",
+       "en": "Parents can sign as soon as they receive the form, and staff can identify missing replies without sorting through stacks of paper.",
+       "vi": "Phụ huynh ký ngay khi nhận biểu mẫu, và nhân viên xác định phản hồi thiếu mà không lục chồng giấy.",
+       "idea": "Ký ngay, nhân viên tìm phản hồi thiếu không lục giấy",
+       "words": [
+        "sign as soon as",
+        "stacks of paper"
+       ],
+       "structure": "[Phụ huynh] can sign as soon as [nhận mẫu], and staff can identify [thiếu] without [chồng giấy]."
+      },
+      {
+       "slot": "b1_six_p_result",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Hệ quả",
+       "en": "Once the school stores its records in the portal, it can send the next round of forms through the same system with little additional work.",
+       "vi": "Khi trường lưu hồ sơ trong cổng, trường gửi đợt biểu mẫu sau qua cùng hệ thống với ít việc bổ sung.",
+       "idea": "Lưu cổng rồi gửi đợt sau ít việc thêm",
+       "words": [
+        "stores its records",
+        "same system"
+       ],
+       "structure": "Once [trường] stores [hồ sơ] in [cổng], it can send [đợt sau] through same system."
+      },
+      {
+       "slot": "b2s1",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính",
+       "en": "This is mainly a positive development because digital writing saves time and widens access to education, administration and public services.",
+       "vi": "Đây chủ yếu là xu hướng tích cực vì viết số tiết kiệm thời gian và mở rộng tiếp cận giáo dục, hành chính và dịch vụ công.",
+       "idea": "Mainly positive: tiết kiệm thời gian, mở tiếp cận",
+       "words": [
+        "mainly a positive development",
+        "widens access",
+        "public services"
+       ],
+       "structure": "This is mainly a positive development because [lợi ích] and widens access to [lĩnh vực]."
+      },
+      {
+       "slot": "b2s2",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "Editable text lets learners correct drafts, lets officials process forms without retyping them, and lets people with some disabilities communicate through assistive technology.",
+       "vi": "Văn bản chỉnh sửa được giúp người học sửa bản thảo, giúp cán bộ xử lý biểu mẫu mà không gõ lại, và giúp một số người khuyết tật giao tiếp qua công nghệ hỗ trợ.",
+       "idea": "Chỉnh sửa, xử lý biểu mẫu, công nghệ hỗ trợ",
+       "words": [
+        "Editable text",
+        "assistive technology"
+       ],
+       "structure": "[Văn bản số] lets [người học] [sửa], lets [cán bộ] [xử lý], and lets [người khuyết tật] [giao tiếp]."
+      },
+      {
+       "slot": "b2_six_p_branch",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Minh họa",
+       "en": "For instance, a parent can complete a school form on a phone instead of travelling to an office to fill it in by hand.",
+       "vi": "Chẳng hạn, phụ huynh có thể điền biểu mẫu trường học trên điện thoại thay vì đến văn phòng điền tay.",
+       "idea": "Ví dụ điền biểu mẫu trường trên điện thoại",
+       "words": [
+        "complete a school form",
+        "on a phone"
+       ],
+       "structure": "For instance, [phụ huynh] can complete [biểu mẫu] on a phone instead of [đi văn phòng]."
+      },
+      {
+       "slot": "b2_six_p_detail",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Nhượng bộ",
+       "en": "Admittedly, children still need handwriting practice for fine motor skills and for organising ideas on paper.",
+       "vi": "Phải thừa nhận rằng trẻ vẫn cần luyện viết tay cho kỹ năng vận động tinh và sắp xếp ý trên giấy.",
+       "idea": "Nhượng bộ: trẻ vẫn cần luyện viết tay",
+       "words": [
+        "handwriting practice",
+        "fine motor skills"
+       ],
+       "structure": "Admittedly, [trẻ] still need [luyện viết tay] for [vận động tinh/sắp xếp ý]."
+      },
+      {
+       "slot": "b2_six_p_result",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Hệ quả",
+       "en": "Keeping handwriting as a taught skill, rather than the default for every task, therefore preserves its benefits without losing the speed and access that typing provides.",
+       "vi": "Vì vậy giữ viết tay như kỹ năng được dạy, thay vì mặc định cho mọi việc, bảo toàn lợi ích của nó mà không mất tốc độ và khả năng tiếp cận của gõ phím.",
+       "idea": "Giữ viết tay là kỹ năng dạy, không mặc định mọi việc",
+       "words": [
+        "taught skill",
+        "speed and access"
+       ],
+       "structure": "Keeping [viết tay] as a taught skill preserves [lợi] without losing [tốc độ/tiếp cận]."
+      },
+      {
+       "slot": "conclusion",
+       "section": "conclusion",
+       "route": "-",
+       "mark": "S1",
+       "title": "Khép lập luận",
+       "en": "Digital communication has reduced the need to write by hand, and the decline is mainly positive where handwriting is still taught but no longer slows down everyday communication.",
+       "vi": "Giao tiếp số đã giảm nhu cầu viết tay, và sự suy giảm chủ yếu tích cực khi viết tay vẫn được dạy nhưng không còn làm chậm giao tiếp hằng ngày.",
+       "idea": "Kết mainly positive, vẫn dạy viết tay",
+       "words": [
+        "mainly positive",
+        "still taught",
+        "everyday communication"
+       ],
+       "structure": "[Giao tiếp số] has reduced the need to [viết tay], and the decline is mainly positive where [giới hạn]."
+      }
+     ],
+     "tab3_sentence_structure": [
+      {
+       "slot": "intro1",
+       "function": "Diễn đạt lại đề",
+       "formula": "[Bối cảnh] + [hoạt động viết tay bằng bút/bút chì/bút lông] + is becoming less and less common.",
+       "example_en": "In everyday life, writing by hand with a pen, pencil or brush is becoming less and less common."
+      },
+      {
+       "slot": "intro2",
+       "function": "Lập trường của bài",
+       "formula": "This decline is mainly positive because [lợi 1], [2] and [3], although [giới hạn].",
+       "example_en": "This decline is mainly positive because digital writing is faster, easier to share and more accessible, although handwriting practice should not disappear entirely."
+      },
+      {
+       "slot": "b1s1",
+       "function": "Luận điểm chính",
+       "formula": "[Viết tay] has declined mainly because [thiết bị số] are faster for [giao tiếp/học/thủ tục].",
+       "example_en": "Handwriting has declined mainly because digital devices are faster for communication, study and routine paperwork."
+      },
+      {
+       "slot": "b1s2",
+       "function": "Lý do trực tiếp",
+       "formula": "[Tài liệu số] can be [gõ/chia sẻ] instantly, whereas [viết tay] is slower and harder to [lưu].",
+       "example_en": "Messages, forms and documents can now be typed, edited, copied and shared instantly, whereas handwriting is slower and harder to search or store."
+      },
+      {
+       "slot": "b1_six_p_branch",
+       "function": "Minh họa",
+       "formula": "[Trường] replaces [phiếu giấy] with [cổng trực tuyến], showing [viết tay] can disappear.",
+       "example_en": "A school that replaces paper permission slips with an online portal shows how a routine use of handwriting can disappear."
+      },
+      {
+       "slot": "b1_six_p_detail",
+       "function": "Cụ thể hóa",
+       "formula": "[Phụ huynh] can sign as soon as [nhận mẫu], and staff can identify [thiếu] without [chồng giấy].",
+       "example_en": "Parents can sign as soon as they receive the form, and staff can identify missing replies without sorting through stacks of paper."
+      },
+      {
+       "slot": "b1_six_p_result",
+       "function": "Hệ quả",
+       "formula": "Once [trường] stores [hồ sơ] in [cổng], it can send [đợt sau] through same system.",
+       "example_en": "Once the school stores its records in the portal, it can send the next round of forms through the same system with little additional work."
+      },
+      {
+       "slot": "b2s1",
+       "function": "Luận điểm chính",
+       "formula": "This is mainly a positive development because [lợi ích] and widens access to [lĩnh vực].",
+       "example_en": "This is mainly a positive development because digital writing saves time and widens access to education, administration and public services."
+      },
+      {
+       "slot": "b2s2",
+       "function": "Lý do trực tiếp",
+       "formula": "[Văn bản số] lets [người học] [sửa], lets [cán bộ] [xử lý], and lets [người khuyết tật] [giao tiếp].",
+       "example_en": "Editable text lets learners correct drafts, lets officials process forms without retyping them, and lets people with some disabilities communicate through assistive technology."
+      },
+      {
+       "slot": "b2_six_p_branch",
+       "function": "Minh họa",
+       "formula": "For instance, [phụ huynh] can complete [biểu mẫu] on a phone instead of [đi văn phòng].",
+       "example_en": "For instance, a parent can complete a school form on a phone instead of travelling to an office to fill it in by hand."
+      },
+      {
+       "slot": "b2_six_p_detail",
+       "function": "Nhượng bộ",
+       "formula": "Admittedly, [trẻ] still need [luyện viết tay] for [vận động tinh/sắp xếp ý].",
+       "example_en": "Admittedly, children still need handwriting practice for fine motor skills and for organising ideas on paper."
+      },
+      {
+       "slot": "b2_six_p_result",
+       "function": "Hệ quả",
+       "formula": "Keeping [viết tay] as a taught skill preserves [lợi] without losing [tốc độ/tiếp cận].",
+       "example_en": "Keeping handwriting as a taught skill, rather than the default for every task, therefore preserves its benefits without losing the speed and access that typing provides."
+      },
+      {
+       "slot": "conclusion",
+       "function": "Khép lập luận",
+       "formula": "[Giao tiếp số] has reduced the need to [viết tay], and the decline is mainly positive where [giới hạn].",
+       "example_en": "Digital communication has reduced the need to write by hand, and the decline is mainly positive where handwriting is still taught but no longer slows down everyday communication."
+      }
+     ],
+     "tab4_argument_chain": [
+      "intro2→body1: mainly positive; nguyên nhân thiết bị số nhanh, dễ chia sẻ.",
+      "body1: nguyên nhân số → gõ/chia sẻ ngay → cổng trực tuyến/tài liệu chung theo route.",
+      "body2: tiết kiệm thời gian, mở tiếp cận → chỉnh sửa/biểu mẫu/công nghệ hỗ trợ → nhượng bộ luyện viết tay → giữ kỹ năng dạy.",
+      "conclusion: khép mainly positive, viết tay vẫn dạy nhưng không làm chậm giao tiếp."
      ]
     },
     "guided-positive": {
@@ -184263,6 +186301,300 @@
     "ipa_verification": "url-recorded — IPA in lab-topics.js, dictionary verification pending"
    },
    "stances": {
+    "largely_agree": {
+     "label": "Đồng ý phần lớn: cấm mọi hình thức quảng cáo",
+     "position": "Phần lớn đồng ý cấm mọi quảng cáo: thừa nhận quảng cáo thông tin/tài trợ truyền thông, nhưng thông tin thay được bằng nguồn phi thương mại còn thao túng, áp lực trẻ em và tiêu dùng lãng phí gây hại lớn hơn.",
+     "slots": [
+      {
+       "slot": "intro1",
+       "section": "intro",
+       "route": "-",
+       "mark": "S1",
+       "title": "Diễn đạt lại đề",
+       "en": "Banning all forms of advertising would benefit society because advertising serves no useful purpose and can be damaging.",
+       "vi": "Cấm mọi hình thức quảng cáo sẽ có lợi cho xã hội vì quảng cáo không phục vụ mục đích hữu ích nào và có thể gây hại.",
+       "idea": "Cấm mọi quảng cáo lợi xã hội vì vô ích, gây hại",
+       "words": [
+        "all forms of advertising",
+        "serves no useful purpose"
+       ],
+       "structure": "Banning all forms of advertising would benefit society because it serves no useful purpose and can be damaging."
+      },
+      {
+       "slot": "intro2",
+       "section": "intro",
+       "route": "-",
+       "mark": "S2",
+       "title": "Lập trường của bài",
+       "en": "Although advertising can inform consumers and fund media services, I largely agree that society would benefit from a ban on all forms of advertising, because its useful information can be provided without commercial persuasion while its manipulation and pressure cause lasting damage.",
+       "vi": "Dù quảng cáo có thể thông tin cho người tiêu dùng và tài trợ dịch vụ truyền thông, tôi phần lớn đồng ý rằng xã hội sẽ hưởng lợi từ lệnh cấm mọi hình thức quảng cáo, vì thông tin hữu ích của nó cung cấp được không cần thuyết phục thương mại trong khi thao túng và áp lực của nó gây thiệt hại lâu dài.",
+       "idea": "Phần lớn đồng ý cấm: thông tin thay được, thao túng gây hại",
+       "words": [
+        "largely agree",
+        "ban on all forms of advertising",
+        "commercial persuasion"
+       ],
+       "structure": "Although [nhượng bộ], I largely agree that [lệnh cấm], because [thân chính]."
+      },
+      {
+       "slot": "b1s1",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính (nhượng bộ)",
+       "en": "Admittedly, advertising performs some useful functions by informing consumers about products and funding media and online services.",
+       "vi": "Phải thừa nhận quảng cáo thực hiện một số chức năng hữu ích bằng cách thông tin cho người tiêu dùng về sản phẩm và tài trợ truyền thông cùng dịch vụ trực tuyến.",
+       "idea": "Nhượng bộ: quảng cáo thông tin và tài trợ truyền thông",
+       "words": [
+        "useful functions",
+        "informing consumers",
+        "funding media"
+       ],
+       "structure": "Admittedly, [quảng cáo] performs [chức năng hữu ích] by [thông tin/tài trợ]."
+      },
+      {
+       "slot": "b1s2",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "Small businesses need affordable ways to reach potential customers, and comparative information can increase competition when claims are truthful.",
+       "vi": "Doanh nghiệp nhỏ cần cách phải chăng để tiếp cận khách hàng tiềm năng, và thông tin so sánh có thể tăng cạnh tranh khi khẳng định trung thực.",
+       "idea": "Doanh nghiệp nhỏ cần tiếp cận, so sánh tăng cạnh tranh",
+       "words": [
+        "Small businesses",
+        "potential customers",
+        "comparative information"
+       ],
+       "structure": "[Doanh nghiệp nhỏ] need [tiếp cận], and [so sánh] can increase [cạnh tranh]."
+      },
+      {
+       "slot": "b1_six_p_branch",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Minh họa",
+       "en": "A new repair shop may advertise that it fixes appliances for which customers previously had to travel to another town.",
+       "vi": "Tiệm sửa chữa mới có thể quảng cáo rằng nó sửa thiết bị mà trước đây khách phải đi thị trấn khác.",
+       "idea": "Ví dụ tiệm sửa chữa mới quảng cáo dịch vụ gần",
+       "words": [
+        "new repair shop",
+        "fixes appliances"
+       ],
+       "structure": "[Tiệm mới] may advertise that it [sửa thiết bị] customers travelled for."
+      },
+      {
+       "slot": "b1_six_p_detail",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Cụ thể hóa",
+       "en": "The advertisement can tell residents which models the shop accepts and where to compare its prices with existing options.",
+       "vi": "Quảng cáo có thể cho cư dân biết tiệm nhận mẫu nào và so giá của nó với lựa chọn hiện có ở đâu.",
+       "idea": "Quảng cáo nêu mẫu nhận sửa và giá so sánh",
+       "words": [
+        "which models",
+        "compare its prices"
+       ],
+       "structure": "The advertisement can tell [cư dân] which [mẫu] and where to compare [giá]."
+      },
+      {
+       "slot": "b1_six_p_result",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Hệ quả",
+       "en": "That information is genuinely useful, but a public directory or review platform could provide it without persuading anyone to buy.",
+       "vi": "Thông tin đó thực sự hữu ích, nhưng danh bạ công cộng hay nền tảng đánh giá có thể cung cấp nó mà không thuyết phục ai mua.",
+       "idea": "Thông tin hữu ích nhưng danh bạ/đánh giá thay được",
+       "words": [
+        "genuinely useful",
+        "public directory",
+        "without persuading"
+       ],
+       "structure": "That information is useful, but [danh bạ/đánh giá] could provide it without [thuyết phục]."
+      },
+      {
+       "slot": "b2s1",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính",
+       "en": "More importantly, advertising's main purpose is persuasion, and that persuasion manipulates vulnerable consumers and saturates public space with commercial pressure.",
+       "vi": "Quan trọng hơn, mục đích chính của quảng cáo là thuyết phục, và sự thuyết phục ấy thao túng người tiêu dùng dễ tổn thương, bão hòa không gian công cộng bằng áp lực thương mại.",
+       "idea": "Mục đích thuyết phục thao túng, bão hòa áp lực thương mại",
+       "words": [
+        "main purpose is persuasion",
+        "vulnerable consumers",
+        "commercial pressure"
+       ],
+       "structure": "More importantly, [quảng cáo] manipulates [người dễ tổn thương] and saturates [không gian]."
+      },
+      {
+       "slot": "b2s2",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "Children and people with limited information may be especially susceptible to exaggerated claims or status-based appeals.",
+       "vi": "Trẻ em và người ít thông tin có thể đặc biệt dễ bị ảnh hưởng bởi khẳng định phóng đại hay kêu gọi dựa trên địa vị.",
+       "idea": "Trẻ em/người ít tin dễ bị phóng đại/địa vị",
+       "words": [
+        "limited information",
+        "exaggerated claims",
+        "status-based appeals"
+       ],
+       "structure": "[Trẻ em/người ít tin] may be susceptible to [phóng đại/địa vị]."
+      },
+      {
+       "slot": "b2_six_p_branch",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Minh họa",
+       "en": "An advertisement may display a low price for a service while omitting a mandatory charge until the final step of booking.",
+       "vi": "Quảng cáo có thể hiển thị giá thấp cho dịch vụ trong khi bỏ qua khoản phí bắt buộc đến bước đặt cuối cùng.",
+       "idea": "Ví dụ giá thấp giấu phí bắt buộc đến cuối",
+       "words": [
+        "low price",
+        "mandatory charge"
+       ],
+       "structure": "[Quảng cáo] may display [giá thấp] while omitting [phí bắt buộc]."
+      },
+      {
+       "slot": "b2_six_p_detail",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Cụ thể hóa",
+       "en": "A customer comparing headline prices may choose that provider and spend time entering details before seeing the true cost.",
+       "vi": "Khách so giá tiêu đề có thể chọn nhà cung cấp đó và tốn thời gian nhập chi tiết trước khi thấy chi phí thật.",
+       "idea": "Khách chọn theo giá tiêu đề, thấy chi phí thật muộn",
+       "words": [
+        "headline prices",
+        "true cost"
+       ],
+       "structure": "[Khách] comparing [giá tiêu đề] may choose [nhà cung cấp] before seeing [chi phí thật]."
+      },
+      {
+       "slot": "b2_six_p_result",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Hệ quả",
+       "en": "A ban would remove such manipulation at its source instead of relying on consumers to detect it case by case.",
+       "vi": "Lệnh cấm sẽ loại bỏ thao túng như thế từ nguồn thay vì dựa vào người tiêu dùng phát hiện từng trường hợp.",
+       "idea": "Cấm loại thao túng từ nguồn",
+       "words": [
+        "remove such manipulation",
+        "at its source"
+       ],
+       "structure": "A ban would remove [thao túng] at its source instead of [phát hiện từng ca]."
+      },
+      {
+       "slot": "conclusion",
+       "section": "conclusion",
+       "route": "-",
+       "mark": "S1",
+       "title": "Khép lập luận",
+       "en": "I largely support banning advertising in every form: consumers can still obtain factual information from non-commercial sources, while society would be spared manipulation, pressure on children and wasteful consumption.",
+       "vi": "Tôi phần lớn ủng hộ cấm quảng cáo mọi hình thức: người tiêu dùng vẫn lấy được thông tin thực tế từ nguồn phi thương mại, trong khi xã hội tránh được thao túng, áp lực lên trẻ em và tiêu dùng lãng phí.",
+       "idea": "Kết phần lớn cấm: thông tin phi thương mại, tránh thao túng",
+       "words": [
+        "largely support",
+        "non-commercial sources",
+        "wasteful consumption"
+       ],
+       "structure": "I largely support [lệnh cấm]: [nhượng bộ đã giải quyết], while [lợi ích chính]."
+      }
+     ],
+     "tab3_sentence_structure": [
+      {
+       "slot": "intro1",
+       "function": "Diễn đạt lại đề",
+       "formula": "Banning all forms of advertising would benefit society because it serves no useful purpose and can be damaging.",
+       "example_en": "Banning all forms of advertising would benefit society because advertising serves no useful purpose and can be damaging."
+      },
+      {
+       "slot": "intro2",
+       "function": "Lập trường của bài",
+       "formula": "Although [nhượng bộ], I largely agree that [lệnh cấm], because [thân chính].",
+       "example_en": "Although advertising can inform consumers and fund media services, I largely agree that society would benefit from a ban on all forms of advertising, because its useful information can be provided without commercial persuasion while its manipulation and pressure cause lasting damage."
+      },
+      {
+       "slot": "b1s1",
+       "function": "Luận điểm chính (nhượng bộ)",
+       "formula": "Admittedly, [quảng cáo] performs [chức năng hữu ích] by [thông tin/tài trợ].",
+       "example_en": "Admittedly, advertising performs some useful functions by informing consumers about products and funding media and online services."
+      },
+      {
+       "slot": "b1s2",
+       "function": "Lý do trực tiếp",
+       "formula": "[Doanh nghiệp nhỏ] need [tiếp cận], and [so sánh] can increase [cạnh tranh].",
+       "example_en": "Small businesses need affordable ways to reach potential customers, and comparative information can increase competition when claims are truthful."
+      },
+      {
+       "slot": "b1_six_p_branch",
+       "function": "Minh họa",
+       "formula": "[Tiệm mới] may advertise that it [sửa thiết bị] customers travelled for.",
+       "example_en": "A new repair shop may advertise that it fixes appliances for which customers previously had to travel to another town."
+      },
+      {
+       "slot": "b1_six_p_detail",
+       "function": "Cụ thể hóa",
+       "formula": "The advertisement can tell [cư dân] which [mẫu] and where to compare [giá].",
+       "example_en": "The advertisement can tell residents which models the shop accepts and where to compare its prices with existing options."
+      },
+      {
+       "slot": "b1_six_p_result",
+       "function": "Hệ quả",
+       "formula": "That information is useful, but [danh bạ/đánh giá] could provide it without [thuyết phục].",
+       "example_en": "That information is genuinely useful, but a public directory or review platform could provide it without persuading anyone to buy."
+      },
+      {
+       "slot": "b2s1",
+       "function": "Luận điểm chính",
+       "formula": "More importantly, [quảng cáo] manipulates [người dễ tổn thương] and saturates [không gian].",
+       "example_en": "More importantly, advertising's main purpose is persuasion, and that persuasion manipulates vulnerable consumers and saturates public space with commercial pressure."
+      },
+      {
+       "slot": "b2s2",
+       "function": "Lý do trực tiếp",
+       "formula": "[Trẻ em/người ít tin] may be susceptible to [phóng đại/địa vị].",
+       "example_en": "Children and people with limited information may be especially susceptible to exaggerated claims or status-based appeals."
+      },
+      {
+       "slot": "b2_six_p_branch",
+       "function": "Minh họa",
+       "formula": "[Quảng cáo] may display [giá thấp] while omitting [phí bắt buộc].",
+       "example_en": "An advertisement may display a low price for a service while omitting a mandatory charge until the final step of booking."
+      },
+      {
+       "slot": "b2_six_p_detail",
+       "function": "Cụ thể hóa",
+       "formula": "[Khách] comparing [giá tiêu đề] may choose [nhà cung cấp] before seeing [chi phí thật].",
+       "example_en": "A customer comparing headline prices may choose that provider and spend time entering details before seeing the true cost."
+      },
+      {
+       "slot": "b2_six_p_result",
+       "function": "Hệ quả",
+       "formula": "A ban would remove [thao túng] at its source instead of [phát hiện từng ca].",
+       "example_en": "A ban would remove such manipulation at its source instead of relying on consumers to detect it case by case."
+      },
+      {
+       "slot": "conclusion",
+       "function": "Khép lập luận",
+       "formula": "I largely support [lệnh cấm]: [nhượng bộ đã giải quyết], while [lợi ích chính].",
+       "example_en": "I largely support banning advertising in every form: consumers can still obtain factual information from non-commercial sources, while society would be spared manipulation, pressure on children and wasteful consumption."
+      }
+     ],
+     "tab4_argument_chain": [
+      "intro2→body1: phần lớn đồng ý cấm; nhượng bộ thông tin/tài trợ truyền thông.",
+      "body1: chức năng hữu ích → ví dụ tiệm sửa/tin địa phương → nguồn phi thương mại thay thế được.",
+      "body2: thuyết phục thao túng người dễ tổn thương → giấu giá/áp lực trẻ em → cấm loại từ nguồn.",
+      "conclusion: khép phần lớn cấm mọi hình thức, giữ thông tin phi thương mại."
+     ]
+    },
     "largely_disagree": {
      "label": "Phần lớn không đồng ý: không cấm toàn bộ, giới hạn chọn lọc",
      "position": "Body 1 nhượng bộ hại thao túng, giá gây hiểu lầm; Body 2 chức năng thông tin, cạnh tranh, tài trợ; kết bài targeted restrictions giữ lợi ích.",
@@ -190267,6 +192599,297 @@
     "ipa_verification": "url-recorded — IPA in lab-topics.js, dictionary verification pending"
    },
    "stances": {
+    "largely_agree": {
+     "label": "Đồng ý phần lớn: cấm trẻ em thi đấu thể thao",
+     "position": "Phần lớn đồng ý cấm thi đấu: thừa nhận thi đấu dạy ứng phó/thuộc về, nhưng các bài học ấy học được qua thể thao không xếp hạng, còn áp lực thắng thua gây căng thẳng cảm xúc cho trẻ.",
+     "slots": [
+      {
+       "slot": "intro1",
+       "section": "intro",
+       "route": "-",
+       "mark": "S1",
+       "title": "Diễn đạt lại đề",
+       "en": "Sports competitions cause emotional stress for young people, so it is suggested that they should be banned from taking part in them.",
+       "vi": "Các cuộc thi thể thao gây căng thẳng tinh thần cho người trẻ, nên có ý kiến cho rằng họ nên bị cấm tham gia.",
+       "idea": "Mệnh đề: stress nên cấm tham gia thi đấu",
+       "words": [
+        "emotional stress",
+        "banned from taking part"
+       ],
+       "structure": "[Hiện tượng] cause [tác hại], so it is suggested that [nhóm] should be banned from taking part in them."
+      },
+      {
+       "slot": "intro2",
+       "section": "intro",
+       "route": "-",
+       "mark": "S2",
+       "title": "Lập trường của bài",
+       "en": "Although well-managed competition can teach young people constructive responses, I largely agree that youth should be banned from sports competitions, because the emotional stress of public winning and losing is inherent in competing and its benefits are available through non-competitive sport.",
+       "vi": "Dù thi đấu được quản lý tốt có thể dạy người trẻ cách ứng phó mang tính xây dựng, tôi phần lớn đồng ý rằng thanh thiếu niên nên bị cấm tham gia thi đấu thể thao, vì căng thẳng cảm xúc của thắng thua công khai vốn có trong thi đấu và lợi ích của nó có được qua thể thao không thi đấu.",
+       "idea": "Phần lớn đồng ý cấm thi đấu: stress vốn có, lợi ích thay được",
+       "words": [
+        "largely agree",
+        "banned from sports competitions",
+        "emotional stress"
+       ],
+       "structure": "Although [nhượng bộ], I largely agree that [lệnh cấm], because [stress vốn có] and [lợi ích thay được]."
+      },
+      {
+       "slot": "b1s1",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính (nhượng bộ)",
+       "en": "Admittedly, well-managed competition can teach young people constructive responses to challenging situations.",
+       "vi": "Phải thừa nhận thi đấu được quản lý tốt có thể dạy người trẻ cách ứng phó mang tính xây dựng trước tình huống thách thức.",
+       "idea": "Nhượng bộ: thi đấu tốt dạy ứng phó xây dựng",
+       "words": [
+        "well-managed competition",
+        "constructive responses"
+       ],
+       "structure": "Admittedly, [thi đấu tốt] can teach [ứng phó xây dựng]."
+      },
+      {
+       "slot": "b1s2",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "With guidance, a match can teach a player to respond to a defeat with a practical goal or to support teammates when the group needs cooperation.",
+       "vi": "Với hướng dẫn, trận đấu có thể dạy cầu thủ đáp lại thất bại bằng mục tiêu thực tế hay hỗ trợ đồng đội khi nhóm cần hợp tác.",
+       "idea": "Trận đấu dạy mục tiêu sau thua, hỗ trợ đồng đội",
+       "words": [
+        "respond to a defeat",
+        "support teammates"
+       ],
+       "structure": "With guidance, [trận đấu] can teach [mục tiêu sau thua] or [hỗ trợ đồng đội]."
+      },
+      {
+       "slot": "b1_six_p_branch",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Minh họa",
+       "en": "After a loss, a coach can ask young players to identify one decision they would make differently in the next match.",
+       "vi": "Sau trận thua, huấn luyện viên có thể yêu cầu cầu thủ trẻ xác định một quyết định các em sẽ làm khác ở trận sau.",
+       "idea": "Ví dụ sau thua, chọn quyết định làm khác",
+       "words": [
+        "After a loss",
+        "one decision"
+       ],
+       "structure": "After [thua], [huấn luyện viên] can ask [cầu thủ] to identify [quyết định khác]."
+      },
+      {
+       "slot": "b1_six_p_detail",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Cụ thể hóa",
+       "en": "Working on that decision in training gives the players something concrete to do with their disappointment.",
+       "vi": "Luyện quyết định đó trong tập luyện cho cầu thủ việc cụ thể để làm với nỗi thất vọng.",
+       "idea": "Luyện quyết định biến thất vọng thành việc cụ thể",
+       "words": [
+        "Working on that decision",
+        "disappointment"
+       ],
+       "structure": "Working on [quyết định] gives [cầu thủ] something concrete to do with [thất vọng]."
+      },
+      {
+       "slot": "b1_six_p_result",
+       "section": "body1",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Hệ quả",
+       "en": "Those lessons are real, but cooperative training and non-competitive games can teach the same responses without ranking children against each other.",
+       "vi": "Bài học ấy là thật, nhưng tập luyện hợp tác và trò chơi không thi đấu dạy cùng cách ứng phó mà không xếp hạng trẻ với nhau.",
+       "idea": "Bài học thật nhưng tập hợp tác thay được, không xếp hạng",
+       "words": [
+        "cooperative training",
+        "without ranking children"
+       ],
+       "structure": "Those lessons are real, but [tập hợp tác] can teach [ứng phó] without [xếp hạng]."
+      },
+      {
+       "slot": "b2s1",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S1",
+       "title": "Luận điểm chính",
+       "en": "More importantly, sports competitions cause emotional stress for young people because their worth is publicly measured by winning and losing.",
+       "vi": "Quan trọng hơn, thi đấu thể thao gây căng thẳng cảm xúc cho người trẻ vì giá trị của các em bị đo công khai bằng thắng thua.",
+       "idea": "Thi đấu gây stress, giá trị đo bằng thắng thua công khai",
+       "words": [
+        "emotional stress",
+        "publicly measured",
+        "winning and losing"
+       ],
+       "structure": "More importantly, [thi đấu] cause [stress] because [giá trị] is measured by [thắng thua]."
+      },
+      {
+       "slot": "b2s2",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S2",
+       "title": "Lý do trực tiếp",
+       "en": "Intense schedules and hostile coaching can make children anxious, afraid of failure or unwilling to continue physical activity.",
+       "vi": "Lịch trình dày đặc và huấn luyện thù địch có thể khiến trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
+       "idea": "Lịch dày/huấn luyện thù địch gây lo âu, sợ thất bại",
+       "words": [
+        "Intense schedules",
+        "hostile coaching",
+        "afraid of failure"
+       ],
+       "structure": "[Lịch dày/huấn luyện thù địch] can make children [lo âu/sợ thất bại]."
+      },
+      {
+       "slot": "b2_six_p_branch",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S3",
+       "title": "Minh họa",
+       "en": "A young player may become afraid to try a new skill if one poor result could cost them a place on the team.",
+       "vi": "Cầu thủ trẻ có thể sợ thử kỹ năng mới nếu một kết quả kém khiến em mất vị trí trong đội.",
+       "idea": "Ví dụ sợ thử kỹ năng mới vì mất vị trí",
+       "words": [
+        "afraid to try a new skill",
+        "place on the team"
+       ],
+       "structure": "[Cầu thủ] may become afraid to [thử kỹ năng] if [kết quả kém] could cost [vị trí]."
+      },
+      {
+       "slot": "b2_six_p_detail",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S4",
+       "title": "Cụ thể hóa",
+       "en": "During a match, the player may focus on avoiding mistakes rather than making decisions that could help the team.",
+       "vi": "Trong trận đấu, cầu thủ có thể tập trung tránh sai lầm thay vì quyết định giúp đội.",
+       "idea": "Trong trận chỉ tránh sai, không quyết định giúp đội",
+       "words": [
+        "avoiding mistakes",
+        "help the team"
+       ],
+       "structure": "During [trận], [cầu thủ] may focus on [tránh sai] rather than [giúp đội]."
+      },
+      {
+       "slot": "b2_six_p_result",
+       "section": "body2",
+       "route": "primary",
+       "mark": "S5",
+       "title": "Hệ quả",
+       "en": "Banning competitions removes that public judgement while leaving young people free to play, train and stay active.",
+       "vi": "Cấm thi đấu loại bỏ phán xét công khai ấy trong khi người trẻ vẫn tự do chơi, tập luyện và vận động.",
+       "idea": "Cấm bỏ phán xét công khai, vẫn chơi/tập được",
+       "words": [
+        "public judgement",
+        "free to play"
+       ],
+       "structure": "Banning [thi đấu] removes [phán xét] while leaving [người trẻ] free to [chơi/tập]."
+      },
+      {
+       "slot": "conclusion",
+       "section": "conclusion",
+       "route": "-",
+       "mark": "S1",
+       "title": "Khép lập luận",
+       "en": "I largely support banning young people from sports competitions: they can still gain fitness, teamwork and resilience through non-competitive sport, without the emotional stress that ranking and public defeat impose.",
+       "vi": "Tôi phần lớn ủng hộ cấm người trẻ tham gia thi đấu thể thao: các em vẫn đạt thể lực, tinh thần đồng đội và khả năng hồi phục qua thể thao không thi đấu, mà không chịu căng thẳng cảm xúc do xếp hạng và thất bại công khai áp đặt.",
+       "idea": "Kết phần lớn cấm: lợi ích qua thể thao không thi đấu",
+       "words": [
+        "largely support",
+        "non-competitive sport",
+        "emotional stress"
+       ],
+       "structure": "I largely support [lệnh cấm]: [lợi ích thay thế], without [stress]."
+      }
+     ],
+     "tab3_sentence_structure": [
+      {
+       "slot": "intro1",
+       "function": "Diễn đạt lại đề",
+       "formula": "[Hiện tượng] cause [tác hại], so it is suggested that [nhóm] should be banned from taking part in them.",
+       "example_en": "Sports competitions cause emotional stress for young people, so it is suggested that they should be banned from taking part in them."
+      },
+      {
+       "slot": "intro2",
+       "function": "Lập trường của bài",
+       "formula": "Although [nhượng bộ], I largely agree that [lệnh cấm], because [stress vốn có] and [lợi ích thay được].",
+       "example_en": "Although well-managed competition can teach young people constructive responses, I largely agree that youth should be banned from sports competitions, because the emotional stress of public winning and losing is inherent in competing and its benefits are available through non-competitive sport."
+      },
+      {
+       "slot": "b1s1",
+       "function": "Luận điểm chính (nhượng bộ)",
+       "formula": "Admittedly, [thi đấu tốt] can teach [ứng phó xây dựng].",
+       "example_en": "Admittedly, well-managed competition can teach young people constructive responses to challenging situations."
+      },
+      {
+       "slot": "b1s2",
+       "function": "Lý do trực tiếp",
+       "formula": "With guidance, [trận đấu] can teach [mục tiêu sau thua] or [hỗ trợ đồng đội].",
+       "example_en": "With guidance, a match can teach a player to respond to a defeat with a practical goal or to support teammates when the group needs cooperation."
+      },
+      {
+       "slot": "b1_six_p_branch",
+       "function": "Minh họa",
+       "formula": "After [thua], [huấn luyện viên] can ask [cầu thủ] to identify [quyết định khác].",
+       "example_en": "After a loss, a coach can ask young players to identify one decision they would make differently in the next match."
+      },
+      {
+       "slot": "b1_six_p_detail",
+       "function": "Cụ thể hóa",
+       "formula": "Working on [quyết định] gives [cầu thủ] something concrete to do with [thất vọng].",
+       "example_en": "Working on that decision in training gives the players something concrete to do with their disappointment."
+      },
+      {
+       "slot": "b1_six_p_result",
+       "function": "Hệ quả",
+       "formula": "Those lessons are real, but [tập hợp tác] can teach [ứng phó] without [xếp hạng].",
+       "example_en": "Those lessons are real, but cooperative training and non-competitive games can teach the same responses without ranking children against each other."
+      },
+      {
+       "slot": "b2s1",
+       "function": "Luận điểm chính",
+       "formula": "More importantly, [thi đấu] cause [stress] because [giá trị] is measured by [thắng thua].",
+       "example_en": "More importantly, sports competitions cause emotional stress for young people because their worth is publicly measured by winning and losing."
+      },
+      {
+       "slot": "b2s2",
+       "function": "Lý do trực tiếp",
+       "formula": "[Lịch dày/huấn luyện thù địch] can make children [lo âu/sợ thất bại].",
+       "example_en": "Intense schedules and hostile coaching can make children anxious, afraid of failure or unwilling to continue physical activity."
+      },
+      {
+       "slot": "b2_six_p_branch",
+       "function": "Minh họa",
+       "formula": "[Cầu thủ] may become afraid to [thử kỹ năng] if [kết quả kém] could cost [vị trí].",
+       "example_en": "A young player may become afraid to try a new skill if one poor result could cost them a place on the team."
+      },
+      {
+       "slot": "b2_six_p_detail",
+       "function": "Cụ thể hóa",
+       "formula": "During [trận], [cầu thủ] may focus on [tránh sai] rather than [giúp đội].",
+       "example_en": "During a match, the player may focus on avoiding mistakes rather than making decisions that could help the team."
+      },
+      {
+       "slot": "b2_six_p_result",
+       "function": "Hệ quả",
+       "formula": "Banning [thi đấu] removes [phán xét] while leaving [người trẻ] free to [chơi/tập].",
+       "example_en": "Banning competitions removes that public judgement while leaving young people free to play, train and stay active."
+      },
+      {
+       "slot": "conclusion",
+       "function": "Khép lập luận",
+       "formula": "I largely support [lệnh cấm]: [lợi ích thay thế], without [stress].",
+       "example_en": "I largely support banning young people from sports competitions: they can still gain fitness, teamwork and resilience through non-competitive sport, without the emotional stress that ranking and public defeat impose."
+      }
+     ],
+     "tab4_argument_chain": [
+      "intro2→body1: phần lớn đồng ý cấm thi đấu; nhượng bộ bài học ứng phó/đồng đội.",
+      "body1: thi đấu dạy ứng phó → ví dụ sau thua/bọc lót → tập hợp tác không xếp hạng thay thế được.",
+      "body2: thắng thua công khai gây stress → lịch/huấn luyện/sợ sai → cấm bỏ phán xét, vẫn chơi/tập.",
+      "conclusion: khép phần lớn cấm thi đấu, giữ thể thao không thi đấu."
+     ]
+    },
     "largely_disagree": {
      "label": "Phần lớn không đồng ý cấm hẳn thi đấu",
      "position": "Thừa nhận áp lực không lành mạnh khi người lớn gắn giá trị bản thân với thắng thua, nhưng bác bỏ lệnh cấm vì thi đấu được quản lý tốt dạy phản ứng xây dựng; xử lý nguyên nhân bằng huấn luyện hỗ trợ.",

@@ -2,7 +2,9 @@
 """Generate resolution.csv (1618 findings), coverage-after.csv, ipa-sources.csv.
 Mapping: topic-pair -> lab-topics.js + academic-v2 tab2; slot -> patch/primary
 in base JSON + academic-v2 tab3/tab4; tab logic -> language-lab.js; UI -> index.html.
-Honest Pending: IPA url-recorded verification and missing stances.
+Honest Pending: IPA url-recorded verification. Missing stances (findings
+291, 296, 361, 641, 642, 1046, 1047) added by fix/add_missing_stances.py
+(Owner confirmed 2026-12-21), plus 2026 de1 positive.
 Alternative-route findings named in resolution.csv were editorially reviewed
 and patched by fix/alt_route_fix.py (60 units / 313 slots, keys in
 fix/alt-route-editorial-keys.json); alternative routes outside those units
@@ -15,6 +17,9 @@ assert len(rows) == 1618, len(rows)
 editorial = set(json.loads((ROOT / "fix/editorial-keys.json").read_text()))
 alt_editorial = set(json.loads((ROOT / "fix/alt-route-editorial-keys.json").read_text())) \
     if (ROOT / "fix/alt-route-editorial-keys.json").exists() else set()
+new_stance_editorial = set(json.loads((ROOT / "fix/new-stance-editorial-keys.json").read_text())) \
+    if (ROOT / "fix/new-stance-editorial-keys.json").exists() else set()
+alt_editorial |= new_stance_editorial
 editorial |= alt_editorial
 alt_units = {tuple(k.split("/")[:5]) for k in alt_editorial}
 ipa = {r["key"]: r for r in csv.DictReader(open(ROOT / "fragments/ipa-full.csv", encoding="utf-8"))}
@@ -54,7 +59,36 @@ def is_editorial(year, tid, sid, section, route, slot):
             return True
     return False
 
-MISSING_STANCE_IDS = {"291", "296", "361", "641", "642", "1046", "1047"}
+MISSING_STANCE_FIXES = {
+    "291": ("2025 de33 completely_agree added (full routes: body1 primary+"
+            "outdated_career/outdated_gender, body2 primary+deference_digital/"
+            "rigid_behaviour); no concession body, intro2/conclusion completely agree.",
+            "2025.json:de33.stances.completely_agree; academic-v2.json:2025/de33/completely_agree"),
+    "296": ("2025 de35 completely_agree added (full routes: body1 primary+"
+            "tour_limits_1/2, body2 primary+tour_culture_market/tour_supply_chain); "
+            "responsible = preserving both culture and environment, no concession body.",
+            "2025.json:de35.stances.completely_agree; academic-v2.json:2025/de35/completely_agree"),
+    "361": ("2025 de53 completely_agree AND completely_disagree added (full routes "
+            "each), each answering both propositions: CA stops growth and rejects "
+            "only-way; CD keeps growth as the only way and rejects stopping.",
+            "2025.json:de53.stances.completely_agree+completely_disagree; academic-v2.json:2025/de53"),
+    "641": ("2025 de95 completely_agree added (body1 primary+2 alternatives, body2 "
+            "primary+alternative); not essential = not indispensable, benefits "
+            "probabilistic, medicine compensates; no concession body.",
+            "2025.json:de95.stances.completely_agree; academic-v2.json:2025/de95/completely_agree"),
+    "642": ("2025 de108 completely_disagree added (primary+alternative each body); "
+            "rejects the more-important-than-ever comparison, interests/institutions/"
+            "power decide cooperation; no concession body.",
+            "2025.json:de108.stances.completely_disagree; academic-v2.json:2025/de108/completely_disagree"),
+    "1046": ("2026 de95 largely_agree added (primary+alternative each body), the "
+             "symmetric opposite of the existing largely_disagree: concession on "
+             "information/media funding, main body supports banning all advertising.",
+             "2026.json:de95.stances.largely_agree; academic-v2.json:2026/de95/largely_agree"),
+    "1047": ("2026 de102 largely_agree added (primary+alternative each body), the "
+             "symmetric opposite of the existing largely_disagree: concession on "
+             "competition benefits, main body supports banning youth competitions.",
+             "2026.json:de102.stances.largely_agree; academic-v2.json:2026/de102/largely_agree"),
+}
 counts = collections.Counter()
 for r in rows:
     fid, year, topic, stance, section, route, slot, tab, fp = (
@@ -65,11 +99,10 @@ for r in rows:
     if guided:
         tid = "de1"
     # --- missing stances ---
-    if fid in MISSING_STANCE_IDS:
-        r["status"] = "Pending"
-        r["resolution"] = ("Missing stance not added: stance counts/IDs preserved; "
-                           "adding a stance is a product decision for Owner/dev.")
-        r["location"] = f"{year}.json:{tid}.stances (no new stance); remaining-issues.md"
+    if fid in MISSING_STANCE_FIXES:
+        r["status"] = "Fixed"
+        r["resolution"], r["location"] = MISSING_STANCE_FIXES[fid]
+        r["resolution"] += (" Existing IDs preserved; new alt slot IDs are stance-scoped; academic-v2 tab3/tab4 added; fix/add_missing_stances.py.")
         counts[r["status"]] += 1; continue
     # --- topic-pair / vocab card ---
     topic_pair = slot in ("topic-pair", "topic-card", "topic pair", "near-synonym", "ipa",

@@ -1,7 +1,9 @@
 # Remaining issues — Language Lab academic-v2
 
-Status after merge on `fix/language-lab-academic-v2`: `node check.js` OK,
-resolution 1,352 Fixed / 266 Pending / 0 Rejected (P0 20 Fixed / 0 Pending). Nothing pushed/deployed.
+Status after missing-stance fix (Owner confirmed 2026-12-21) on
+`tmp-stance`: `node check.js` OK, resolution 1,359 Fixed / 259 Pending /
+0 Rejected (P0 20 Fixed / 0 Pending; all Pending are IPA url-recorded).
+Nothing pushed/deployed.
 Items below are the honest Pending set; do not present the bank as fully
 verified until they are cleared or explicitly accepted by the Owner.
 
@@ -39,19 +41,27 @@ before learner-facing release; derived cues/gists/frames there are
 mechanical. Do not present the whole bank's alternative routes as
 editorially verified on the strength of the 62-finding fix.
 
-## 3. Missing stances — Pending (7 findings + 1 proposal)
+## 3. Missing stances — Fixed (7 findings + de1 positive)
 
-Not added, because stance counts/IDs were preserved and adding stances is
-a product decision:
+Owner confirmed 2026-12-21; implemented by `fix/add_missing_stances.py`
+(full routes, existing IDs preserved, academic-v2 tab3/tab4 added):
 
-- 2025 de33, de35 (no `completely_agree`), de53 (no completely
-  agree/disagree), de95, de108 (no `completely_disagree`);
-  2026 de95, de102 — findings 291, 296, 361, 641, 642, 1046, 1047.
-- 2026 de1: batch I drafted a full `positive` stance (13 slots,
-  `new_stance_positive` in `fragments/batch-I.json`) and batch H asked to
-  expose it; the base bank still has only `default` (negative) plus the
-  guided samples. Adding it changes 2026 stance count 336 → 337 and the
-  `check.js` asserts; needs Owner/dev decision.
+- 2025 de33/de35/de95 `completely_agree`, de108 `completely_disagree`
+  (findings 291/296/641/642) — completes the largely/completely set,
+  no concession body in the completely stances.
+- 2025 de53 (finding 361 covers both): `completely_agree` (stop growth,
+  reject only-way) and `completely_disagree` (growth is the only way,
+  reject stopping) — each answers both propositions.
+- 2026 de95/de102 (1046/1047): `largely_agree`, the symmetric opposite
+  of the existing `largely_disagree` (concession + main body).
+- 2026 de1 `positive` (mainly positive, from the batch-I draft) beside
+  `default` (mainly negative, key preserved, relabelled); guided
+  samples unchanged.
+- Counts: 2025 stances 283 → 289, branches 1,407 → 1,440; 2026 stances
+  336 → 339, branches 1,368 → 1,380; academic-v2 stances 621 → 630.
+- Other prompts still lack some stance levels by design of the base
+  bank (e.g. largely-only or default-only prompts not named by a
+  finding); adding those remains a product decision.
 
 ## 4. Exercises: no cloze/assembly overlay data yet
 
@@ -69,7 +79,7 @@ render-time chunking.
   tests only.
 - No independent semantic sample of merged primary routes; batch-level
   validators and `check.js` are structural/systemic, not meaning checks.
-- Classifier flags 637 records `needsReview` (e.g. topic sentences opening
+- Classifier flags 641 records `needsReview` (e.g. topic sentences opening
   with concession/contrast linkers, `evaluation` title); functions are
   assigned, but an editor should confirm the flagged subset.
 - Audio/pronunciation listening check: none (no audio in this repo).
@@ -78,5 +88,5 @@ render-time chunking.
 
 Merge/deploy requires separate Owner approval. Recommended order:
 IPA verification → editorial pass over the remaining systemic-only
-alternative routes → missing-stance decisions → cloze/assembly
+alternative routes → cloze/assembly
 authoring if wanted → UI QA + semantic sample → release.

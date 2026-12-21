@@ -34,6 +34,7 @@ const SECTION_LABELS = { intro: 'Introduction', body1: 'Body 1', body2: 'Body 2'
 const TAB_NAMES = ['paraphrase', 'vocab', 'structure', 'linking']
 const STANCE_LABELS = {
   default: 'Mặc định', largely_agree: 'Đồng ý phần lớn', largely_disagree: 'Không đồng ý phần lớn',
+  completely_agree: 'Đồng ý hoàn toàn', completely_disagree: 'Không đồng ý hoàn toàn',
   agree: 'Đồng ý', disagree: 'Không đồng ý', partly_agree: 'Đồng ý một phần',
   view_a_stronger: 'Quan điểm A mạnh hơn', view_b_stronger: 'Quan điểm B mạnh hơn',
   integrated: 'Tích hợp hai phía', balanced: 'Cân bằng hai phía',
@@ -45,7 +46,9 @@ const ROUTE_LABELS = {
   primary: 'Chính', alternative: 'Thay thế', sample: 'Mẫu hướng dẫn',
   editorial_2026_alternative: 'Thay thế (biên tập 2026)',
 }
-const stanceLabel = code => STANCE_LABELS[code] ? `${STANCE_LABELS[code]} (${code})` : code
+const stanceLabel = (code, topicId, year) => year === '2026' && topicId === 'de1' && code === 'default'
+  ? 'Chủ yếu tiêu cực (default)'
+  : STANCE_LABELS[code] ? `${STANCE_LABELS[code]} (${code})` : code
 const routeLabel = code => ROUTE_LABELS[code] ? `${ROUTE_LABELS[code]} (${code})` : code
 
 async function fetchJson(url, required = true) {
@@ -149,7 +152,7 @@ function show() {
     lab.replaceChildren()
     return
   }
-  const stancePick = fillMenu(menus[2], stanceIds.map(s => [s, stanceLabel(s)]), state.stance)
+  const stancePick = fillMenu(menus[2], stanceIds.map(s => [s, stanceLabel(s, state.id, state.year)]), state.stance)
   if (state.stance && !stancePick.kept) warnings.push(`lập trường “${state.stance}”`)
   state.stance = stancePick.value
   const stance = topic.stances[state.stance]

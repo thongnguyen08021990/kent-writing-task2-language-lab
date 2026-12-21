@@ -27,7 +27,7 @@ const addCanonical = (year, topicId, stanceId, section, routeId, slot, record, t
   canonical.set(`${year}/${topicId}/${stanceId}/${section}/${route}/${slot}`,
     { year, topicId, stanceId, section, routeId: route, slot, record, topic })
 }
-for (const [year, n, p, b] of [[2025, 115, 283, 1407], [2026, 155, 336, 1368]]) {
+for (const [year, n, p, b] of [[2025, 115, 289, 1440], [2026, 155, 339, 1380]]) {
   const data = readJson(`${year}.json`)
   banks[year] = data
   assert.equal(Object.keys(data).length, n)
