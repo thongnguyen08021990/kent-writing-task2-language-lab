@@ -10,14 +10,17 @@ sentence ("Although [mệnh đề nhượng bộ], I largely disagree with
 [cụm V-ing], because [lý do]").
 
 Used by:
-- this script's main: patches the 569 [NP] records in academic-v2.json
-  (slot structure + tab3 formula) and the same 569 primary records in
-  2026.json (2026 de61-de80);
+- this script's main: regenerates verbatim formula rows (formula ==
+  the model sentence, 858 in academic-v2) and derived frames
+  (de68/de70 misparse class) from function + sentence pattern, and
+  truncated-prefix idea gists as complete phrases, in academic-v2,
+  2025.json, 2026.json and handwriting.json; also fixes
+  subject+verb cues ("opposing view argue");
 - fix/merge.py: a structure containing "[NP]" is treated as invalid
   and re-derived, so re-running the merge cannot reintroduce it.
 
-Deterministic, stdlib-only, idempotent (records without "[NP]" are
-left untouched by main).
+Deterministic, stdlib-only, idempotent: editorial frames/gists that
+are neither verbatim nor truncated prefixes are left untouched.
 """
 import json
 import re
@@ -90,23 +93,10 @@ STOP_TAIL = {"and", "or", "the", "a", "an", "to", "of", "in", "on", "for",
 
 
 def shorten(text, cues, max_words=5):
-    """Key cue inside text if one is attested, else its first words."""
-    low = text.lower()
-    best = None  # (start_word, -len, cue): earliest attested cue wins
-    for cue in cues or []:
-        cue = str(cue).strip()
-        if cue and cue.lower() in low and len(cue.split()) >= 2:
-            i = low.index(cue.lower())
-            start_word = len(words_of(text[:i]))
-            if start_word <= 3:
-                cand = (start_word, -len(cue), cue)
-                if best is None or cand < best:
-                    best = cand
-    if best:
-        cue = best[2]
-        i = low.index(cue.lower())
-        return text[i:i + len(cue)] + ("…" if len(text) > i + len(cue) + 8
-                                       else "")
+    """First words of text, ellipsis if truncated. Start-anchored:
+    picking a cue from the middle dropped the subject/auxiliary and
+    misparsed the frame ("believe [encourage students...]" for
+    "believe universities should also encourage students...")."""
     words = words_of(text)
     head = words[:max_words]
     while head and head[-1].lower() in STOP_TAIL:
@@ -167,6 +157,14 @@ def main_clause_frame(text, cues, title):
     """[chủ thể] + động từ thật + [bổ ngữ] for one main-clause segment,
     splitting off trailing subordinate/coordinate boundaries."""
     text = text.strip().rstrip(".!?").strip()
+    whether = re.match(
+        r"^(Whether .+?) (remains|is|are|was|were) "
+        r"(a subject of debate.*)$", text, re.I)
+    if whether and len(words_of(whether.group(1))) >= 5:
+        subject, verb, rest = whether.groups()
+        return (f"[mệnh đề Whether làm chủ thể: "
+                f"{shorten(subject, cues, 6)}] + {verb} "
+                f"+ [bổ ngữ: {shorten(rest, cues)}]")
     # trailing boundaries (earliest valid cut wins, at most two)
     tail = []
     for _ in range(2):
@@ -174,7 +172,11 @@ def main_clause_frame(text, cues, title):
         for pattern, label in BOUNDARY_LABELS:
             for m in re.finditer(pattern, text, re.I):
                 before, after = text[:m.start()], text[m.start():]
-                if len(words_of(before)) < 3 or len(words_of(after)) < 3:
+                min_before = 2 if m.group(1).lower() in (
+                    "when", "whenever", "because", "since", "if",
+                    "unless", "although") else 3
+                if len(words_of(before)) < min_before \
+                        or len(words_of(after)) < 3:
                     continue
                 # "suggest which assumptions..." is an interrogative
                 # complement, not a relative clause
@@ -232,6 +234,17 @@ def main_clause_frame(text, cues, title):
                  f"{aux} been {participle}")
         if rest:
             frame += " + " + complement_label(rest, cues, title, participle)
+        if tail:
+            frame += ", " + ", ".join(tail)
+        return frame
+    whether = re.match(
+        r"^(Whether .+?) (remains|is|are|was|were) "
+        r"(a subject of debate.*|an? .{0,40})$", text, re.I)
+    if whether and len(words_of(whether.group(1))) >= 5:
+        subject, verb, rest = whether.groups()
+        frame = (f"[mệnh đề Whether làm chủ thể: "
+                 f"{shorten(subject, cues, 6)}] + {verb} "
+                 f"+ [bổ ngữ: {shorten(rest, cues)}]")
         if tail:
             frame += ", " + ", ".join(tail)
         return frame
@@ -295,7 +308,22 @@ def sentence_frame(sentence, cues, title):
 
 def derive_structure(en, title, cues):
     """Real structure frame for one record; never contains [NP]."""
-    frames = [sentence_frame(s, cues, title) for s in split_sentences(en)]
+    parts = []
+    for sentence in split_sentences(en):
+        # frame both clauses: dropping the clause after ";" / ", so"
+        # lost the solution half of de68 intro2/conclusion frames
+        pieces = re.split(r";\s+|,\s+(so|but)\s+", sentence)
+        rebuilt = [pieces[0]]
+        for i in range(1, len(pieces), 2):
+            conjunction, rest = pieces[i], pieces[i + 1]
+            if len(words_of(rest)) >= 4:
+                rebuilt.append(f"{conjunction} {rest}" if conjunction
+                               else rest)
+            else:
+                rebuilt[-1] += (f", {conjunction} {rest}" if conjunction
+                                else f"; {rest}")
+        parts.extend(rebuilt)
+    frames = [sentence_frame(s, cues, title) for s in parts]
     frame = ". ".join(frames) + "."
     gloss = FUNCTION_GLOSS.get((title or "").strip())
     if gloss:
@@ -310,31 +338,121 @@ def _is_derived(structure):
         for gloss in FUNCTION_GLOSS.values())
 
 
+def _norm_text(text):
+    return re.sub(r"\s+", " ", str(text or "").strip().lower()).rstrip(".")
+
+
+def complete_gist(vi, title):
+    """Complete-phrase gist, never a truncated prefix of the
+    translation. The full proposition is kept (discourse opener /
+    attribution stripped where that does not lose the stance);
+    hand-written editorial gists that are not prefixes are preserved
+    by patch_record(), only truncated prefixes are regenerated."""
+    core = re.sub(r"\s+", " ", str(vi or "")).strip().rstrip(".")
+    original = core
+    core = re.sub(
+        r"^(Ví dụ|Chẳng hạn|Tuy nhiên|Nhìn chung|Xét tổng thể|Do đó|"
+        r"Vì vậy|Hơn nữa|Ngược lại|Trên thực tế|Cụ thể|Đặc biệt|"
+        r"Trong khi đó|Thật vậy|Tóm lại),\s*", "", core)
+    m = re.match(
+        r"^Những người ủng hộ quan điểm "
+        r"(ngược lại|thứ nhất|thứ hai|đối lập|này) cho rằng\s+(.*)$",
+        core)
+    if m:
+        core = f"Quan điểm {m.group(1)}: {m.group(2)}"
+    else:
+        m = re.match(r"^(Một số người|Nhiều người) cho rằng\s+(.*)$", core)
+        if m:
+            core = f"{m.group(1)}: {m.group(2)}"
+        else:
+            core = re.sub(
+                r"^Tôi (cho rằng|tin chắc rằng|tin rằng)\s+", "", core)
+    if core and core[0].islower():
+        core = core[0].upper() + core[1:]
+    if _norm_text(core) == _norm_text(original):
+        label = re.split(r"\s*\(", str(title or "Ý chính"))[0].strip()
+        core = f"{label}: {core}"
+    return core
+
+
+def fix_cue(cue, en):
+    """Cues must not cut across subject+verb ("opposing view argue",
+    "free education argue"): keep the noun phrase or the verb
+    pattern, both attested in the sentence."""
+    low = str(cue).strip().lower()
+    if low in ("view argue", "opposing view argue"):
+        m = re.search(
+            r"\b(opposing|first|second|this|negative|positive|"
+            r"social-purpose|personal-ambition) view\b", en, re.I)
+        if m:
+            return en[m.start():m.end()]
+        return "argue that" if "argue that" in en.lower() else cue
+    if re.search(r"\bargue$", low) and low not in (
+            "supporters argue", "critics argue",
+            "supporters further argue") and "argue that" in en.lower():
+        return "argue that"
+    return cue
+
+
+def patch_record(rec):
+    """Regenerate verbatim/derived frames, truncated-prefix gists
+    and subject+verb cues in one record. Returns change counts."""
+    from collections import Counter
+    counts = Counter()
+    en, vi = rec.get("en", ""), rec.get("vi", "")
+    words = rec.get("words") or []
+    fixed_words = []
+    for cue in words:
+        fixed = fix_cue(cue, en)
+        if fixed != cue:
+            counts["cues_fixed"] += 1
+            if rec.get("structure"):
+                rec["structure"] = rec["structure"].replace(
+                    f"cụm then chốt: {cue}", f"cụm then chốt: {fixed}")
+        if fixed.lower() not in [w.lower() for w in fixed_words]:
+            fixed_words.append(fixed)
+    rec["words"] = fixed_words
+    idea = str(rec.get("idea") or "").strip()
+    idea_tokens = re.findall(r"[\w']+", idea.lower())
+    vi_tokens = re.findall(r"[\w']+", vi.lower())
+    token_prefix = bool(idea_tokens and len(idea_tokens) < len(vi_tokens)
+                        and vi_tokens[:len(idea_tokens)] == idea_tokens)
+    if not idea or _norm_text(idea) == _norm_text(vi) or token_prefix or (
+            _norm_text(vi).startswith(_norm_text(idea))
+            and _norm_text(idea) != _norm_text(vi)):
+        new_idea = complete_gist(vi, rec.get("title"))
+        if new_idea != idea:
+            rec["idea"] = new_idea
+            counts["ideas_regenerated"] += 1
+    structure = str(rec.get("structure") or "").strip()
+    if structure == en.strip() or _is_derived(structure) or not structure:
+        new_structure = derive_structure(en, rec.get("title"),
+                                         rec.get("words"))
+        if new_structure != structure:
+            rec["structure"] = new_structure
+            counts["frames_regenerated"] += 1
+    return counts
+
+
 def patch_academic(data):
-    n = 0
+    from collections import Counter
+    total = Counter()
     for prompt in data["prompts"]:
-        if not (prompt["year"] == 2026
-                and 61 <= int(prompt["id"][2:]) <= 80):
-            continue
         for stance in prompt["stances"].values():
             slots = {s["slot"]: s for s in stance["slots"]}
             for slot in stance["slots"]:
-                if _is_derived(slot.get("structure")):
-                    slot["structure"] = derive_structure(
-                        slot["en"], slot.get("title"), slot.get("words"))
-                    n += 1
+                total.update(patch_record(slot))
             for entry in stance.get("tab3_sentence_structure", []):
-                if _is_derived(entry.get("formula")):
-                    slot = slots[entry["slot"]]
-                    entry["formula"] = slot["structure"]
-    return n
+                slot = slots[entry["slot"]]
+                entry["formula"] = slot["structure"]
+                entry["example_en"] = slot["en"]
+    return total
 
 
 def patch_source(data):
-    n = 0
-    for topic_id, topic in data.items():
-        if not (61 <= int(topic_id[2:]) <= 80):
-            continue
+    from collections import Counter
+    total = Counter()
+    for topic in data.values():
         for stance in topic["stances"].values():
             records = []
             for section in ("intro", "conclusion"):
@@ -343,28 +461,36 @@ def patch_source(data):
                 for rows in stance.get(section, {}).values():
                     records += rows.values()
             for rec in records:
-                if _is_derived(rec.get("structure")):
-                    rec["structure"] = derive_structure(
-                        rec["en"], rec.get("title"), rec.get("words"))
-                    n += 1
-    return n
+                total.update(patch_record(rec))
+    return total
 
 
 def main():
     academic_path = ROOT / "academic-v2.json"
     academic = json.loads(academic_path.read_text(encoding="utf-8"))
-    n_academic = patch_academic(academic)
+    counts = {"academic": dict(patch_academic(academic))}
     academic_path.write_text(
         json.dumps(academic, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8")
-    source_path = ROOT / "2026.json"
-    source = json.loads(source_path.read_text(encoding="utf-8"))
-    n_source = patch_source(source)
-    source_path.write_text(
-        json.dumps(source, ensure_ascii=False, indent=2) + "\n",
+    for name in ("2025.json", "2026.json"):
+        path = ROOT / name
+        source = json.loads(path.read_text(encoding="utf-8"))
+        counts[name] = dict(patch_source(source))
+        path.write_text(
+            json.dumps(source, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8")
+    hand_path = ROOT / "handwriting.json"
+    hand = json.loads(hand_path.read_text(encoding="utf-8"))
+    from collections import Counter
+    hand_counts = Counter()
+    for rows in hand.values():
+        for rec in rows.values():
+            hand_counts.update(patch_record(rec))
+    counts["handwriting.json"] = dict(hand_counts)
+    hand_path.write_text(
+        json.dumps(hand, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
-    print(f"structure frames derived: academic {n_academic}, "
-          f"2026.json {n_source}")
+    print(json.dumps(counts, ensure_ascii=False, indent=1))
     return 0
 
 

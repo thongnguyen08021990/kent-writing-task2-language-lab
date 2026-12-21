@@ -83,19 +83,24 @@ tab-3 exercises from each primary-route example sentence into
 renderer converts them into overlay records. Current `node check.js`
 counts over 8,177 overlay records:
 
-- Cloze: 5,388 records (linker 1,131 / verb pattern 935 / collocation head
-  2,439 / dependent preposition 883); 2,108 accept a checked safe variant
+- Cloze: 5,402 records (linker 1,131 / verb pattern 935 / collocation head
+  2,453 / dependent preposition 883); 2,052 accept a context-whitelisted
+  safe variant (instead of/rather than, growing/increasing and
+  prevent/avoid are context-gated; see FIX_REPORT re-sample round)
   (e.g. argue/contend/maintain, for example/for instance,
   however/nevertheless/nonetheless). UI frames cloze as exact recall of
-  the model sentence, not free paraphrase. 2,906 records are explicit
+  the model sentence, not free paraphrase. 2,892 records are explicit
   `cloze: null` + Vietnamese reason (no safe structural span without
   cutting a fixed phrase).
-- Assembly: 7,982 records / 8,224 sentence parts, 3–6 semantic/syntactic
-  chunks each; 2,646 generated records (2,655 overlay) declare a movable
+- Assembly: 7,981 records / 8,223 sentence parts, 3–6 semantic/syntactic
+  chunks each; 2,544 generated records (2,552 overlay) declare a movable
   frontable subordinate/adverbial chunk and accept alternative orders
   under partial-order precedence. Coordinate but/and/or clauses and
-  when-clauses never move; final while-contrast clauses do not front.
-  312 records are explicit `assembly: null` + reason.
+  when-clauses never move; final while-contrast clauses do not front;
+  non-final linkers (more importantly/in conclusion/as a result/…)
+  never trail, and final subordinate clauses never front across a
+  semicolon or coordinate clause. 313 records are explicit
+  `assembly: null` + reason.
 - Answers stay hidden until the first attempt: frame/idea/note text is
   masked for accepted cloze answers, and "Xem đáp án" / "Xem câu minh họa"
   are disabled until a Kiểm tra attempt; feedback is aria-live.
@@ -104,8 +109,10 @@ counts over 8,177 overlay records:
   non-leakage, null reasons, reconstruction (per sentence for two-sentence
   records), and movable variants.
 
-Generated chunking, structure frames (incl. the 569 derived de61–de80
-frames replacing `[NP]` placeholders) and cloze hints are rule-based, not
+Generated chunking, structure frames (858 verbatim formula rows and
+the derived-frame class regenerated from function + sentence pattern;
+complete-proposition idea gists for 4,631 truncated prefixes) and
+cloze hints/POS parsing are rule-based heuristics, not
 hand-edited per record: stratified samples were read and the heuristics
 fixed (noun homographs such as "opposing view argue", list commas inside
 fronted segments, modal verb phrases, POS-mislabelled hints), but a fresh

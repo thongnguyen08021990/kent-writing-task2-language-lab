@@ -289,3 +289,71 @@ Honest limits: structure frames and cloze/assembly remain rule-derived;
 samples were read and heuristics fixed, but a fresh independent semantic
 sample is still the release gate. Alternative routes outside the 62 named
 findings remain systemic-only (see `remaining-issues.md` §2).
+
+## Re-sample blocker round 2026-12-21 (corpus-wide)
+
+- Cloze variants context-whitelisted in `fix/cloze_assembly.py`:
+  `instead of` only substitutes for `rather than` before an NP or
+  V-ing (incl. simply/merely + V-ing), never before a bare verb, past
+  form or because-clause; `growing/increasing` only before whitelisted
+  head nouns (reliance/population/agency/trend/use/number…, not
+  old/seasons/suburbs); `prevent/avoid` no longer interchangeable
+  before `suffering`. Corpus scan: 0 invalid in each class. Cloze
+  5,402 (variants 2,052, null 2,892).
+- POS hints rewritten as neighbour-based parser heuristics
+  (`blank_type`): noun subjects (disadvantages/needs/funding),
+  noun modifiers (waste/reference/train/training facilities),
+  adjective vs verb separate, verb work hard/long shifts vs noun
+  modifier work experience, noun practice, past verb appeared,
+  predicative crucial for, gerund subjects/objects vs participle
+  postmodifiers. Collocation-head hints 2,453; known wrong-scale
+  patterns scan 0 (guarded in `check.js`). Parser remains heuristic.
+- Assembly movable: non-final linkers (more importantly 55, in
+  conclusion 34, as a result 10, by contrast 2, moreover 1, plus
+  above all/furthermore/in addition/in contrast/for this reason/
+  to conclude/in summary/to sum up) never trail at the end; final
+  subordinate clauses never front across a semicolon or coordinate
+  clause (22 stated cases). Scan 0/0. Movable overlay records 2,552.
+- Learner meta: Tab 4 machine codes purged (additional_lý do 22,
+  B2g7/B1partialfix/B2_synthesis class 25, illustration_extension,
+  synthesis/integrated/limitation/primary/default words) — chains
+  3,310, underscore 0; Mặc định/English stance labels relabelled in
+  learner Vietnamese (2026 de110 default → “Chủ yếu tích cực”,
+  negative → “Chủ yếu tiêu cực”; content “mặc định” in 2026
+  de106/de151 kept); UI menus show Vietnamese labels only (no
+  largely_agree/primary/default codes, topic “Đề N — title”); Tab 2
+  “Đã loại…” bookkeeping removed. Stance keys stay internal IDs.
+- Verbatim formula rows 858 → 0 (academic) and base structure==en
+  0/0: frames regenerated from function + sentence pattern
+  (academic frames changed 1,200 incl. 594 derived-frame class;
+  2025 base 51, 2026 base 1,160). Truncated idea gists: academic
+  4,631 regenerated as complete phrases (task count 4,610 by its
+  counting method; prefix scan now 0), base 2025 5,677 / 2026 5,587;
+  editorial non-prefix gists preserved. Regenerated gists are
+  complete-proposition gists, not hand-shortened.
+- Frame misparse class (de68/de70): start-anchored shortening (no
+  dropped subject/auxiliary), Whether-clause subject (main verb
+  remains), noun-homograph subject heads (rates/labels/leave/waste),
+  participle modifiers in subject NP (trained technician, arrangements
+  agreed with employers), modal+be+entitled, both clauses framed
+  across “;”/“, so”/“, but”. de68/de70 frames read in full.
+- 2025 de95 disagree intro/conclusion strawman fixed: rejects
+  “not essential” (the prompt claim), not “unnecessary”, in
+  academic + 2025 base (EN/VI/idea). 2025 de1 vocab example fixed
+  (“embed major international events within existing subjects”);
+  subject+verb cues purged (view argue academic 75 + base 179,
+  other subject+argue 8+8 → noun phrase or “argue that”).
+- `fix/merge.py` systemic pass updated to not reintroduce these
+  classes (complete gist, verbatim-frame derivation, cue fix,
+  default label, learner chain labels); merge itself not re-run.
+- Generators idempotent (hash-stable re-run). `node check.js` OK
+  with new guards for every class above (re-sample guards all 0).
+  UI QA `node qa/ui-qa.mjs` exit 0 at 390/1440: no overflow,
+  console clean, menus Vietnamese-only, de1 vocab example correct.
+
+Honest limits: POS/frame parsing is heuristic and sampled, not a
+full POS tagger or hand edit; complete-proposition gists are longer
+than editorial gists; movable removal is conservative (some
+list-comma even-though cases lose movable status). Fresh independent
+semantic sample remains the release gate. Nothing pushed/merged/
+deployed.

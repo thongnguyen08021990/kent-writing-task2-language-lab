@@ -33,7 +33,7 @@ const lab = document.querySelector('#lab')
 const SECTION_LABELS = { intro: 'Introduction', body1: 'Body 1', body2: 'Body 2', conclusion: 'Conclusion' }
 const TAB_NAMES = ['paraphrase', 'vocab', 'structure', 'linking']
 const STANCE_LABELS = {
-  default: 'Mặc định', largely_agree: 'Đồng ý phần lớn', largely_disagree: 'Không đồng ý phần lớn',
+  default: 'Lập trường bài mẫu', largely_agree: 'Đồng ý phần lớn', largely_disagree: 'Không đồng ý phần lớn',
   completely_agree: 'Đồng ý hoàn toàn', completely_disagree: 'Không đồng ý hoàn toàn',
   agree: 'Đồng ý', disagree: 'Không đồng ý', partly_agree: 'Đồng ý một phần',
   view_a_stronger: 'Quan điểm A mạnh hơn', view_b_stronger: 'Quan điểm B mạnh hơn',
@@ -46,10 +46,18 @@ const ROUTE_LABELS = {
   primary: 'Chính', alternative: 'Thay thế', sample: 'Mẫu hướng dẫn',
   editorial_2026_alternative: 'Thay thế (biên tập 2026)',
 }
-const stanceLabel = (code, topicId, year) => year === '2026' && topicId === 'de1' && code === 'default'
-  ? 'Chủ yếu tiêu cực (default)'
-  : STANCE_LABELS[code] ? `${STANCE_LABELS[code]} (${code})` : code
-const routeLabel = code => ROUTE_LABELS[code] ? `${ROUTE_LABELS[code]} (${code})` : code
+// Learner menus show Vietnamese labels only — never raw stance/route
+// codes (largely_agree, primary, default). The overlay stance label
+// wins; internal codes stay in the hash/data only.
+const humanizeCode = code => String(code).replace(/[_-]+/g, ' ')
+const stanceLabel = (code, topicId, year) => {
+  const prompt = overlay?.prompts?.find(
+    p => String(p.year) === String(year) && p.id === topicId)
+  const label = prompt?.stances?.[code]?.label
+  if (label && !/^Mặc định\b/.test(label)) return label
+  return STANCE_LABELS[code] || humanizeCode(code)
+}
+const routeLabel = code => ROUTE_LABELS[code] || humanizeCode(code)
 
 async function fetchJson(url, required = true) {
   try {
@@ -142,7 +150,7 @@ function show() {
     return
   }
   const idPick = fillMenu(menus[1],
-    topicIds.map(id => [id, `${id} — ${bank[id]?.title || id}`]), state.id)
+    topicIds.map(id => [id, `Đề ${id.replace(/^de/, '')} — ${bank[id]?.title || id}`]), state.id)
   if (state.id && !idPick.kept) warnings.push(`đề “${state.id}”`)
   state.id = idPick.value
   const topic = bank[state.id]

@@ -1,10 +1,10 @@
 {
-  "base": "http://127.0.0.1:42533/index.html",
+  "base": "http://127.0.0.1:39107/index.html",
   "shots": {
     "390-tab1-paraphrase.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 3204,
+      "scrollHeight": 3274,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/paraphrase/body1",
@@ -30,7 +30,7 @@
     "390-tab2-vocab.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 10076,
+      "scrollHeight": 10216,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/vocab/body1",
@@ -56,7 +56,7 @@
     "390-tab3-structure.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 6030,
+      "scrollHeight": 6146,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -82,7 +82,7 @@
     "390-tab4-linking.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 7701,
+      "scrollHeight": 8003,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/linking/body1",
@@ -108,7 +108,7 @@
     "390-tab3-exercise.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 6138,
+      "scrollHeight": 6254,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -134,7 +134,7 @@
     "390-stance-route-switch.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 10886,
+      "scrollHeight": 11142,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_b_stronger/alternative/alternative/vocab/body1",
@@ -161,7 +161,7 @@
     "1440-tab1-paraphrase.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 1818,
+      "scrollHeight": 1841,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/paraphrase/body1",
@@ -187,7 +187,7 @@
     "1440-tab2-vocab.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 5456,
+      "scrollHeight": 5479,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/vocab/body1",
@@ -213,7 +213,7 @@
     "1440-tab3-structure.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 4015,
+      "scrollHeight": 4062,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -239,7 +239,7 @@
     "1440-tab4-linking.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 5093,
+      "scrollHeight": 5186,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/linking/body1",
@@ -265,7 +265,7 @@
     "1440-tab3-exercise.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 4074,
+      "scrollHeight": 4121,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -291,7 +291,7 @@
     "1440-stance-route-switch.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 5597,
+      "scrollHeight": 5644,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_b_stronger/alternative/alternative/vocab/body1",
@@ -318,7 +318,7 @@
     "390-stress-de57-vocab.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 11186,
+      "scrollHeight": 11488,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de57/agree/primary/g7_n10_intl_monitoring/vocab/body1",

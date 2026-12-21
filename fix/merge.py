@@ -219,41 +219,11 @@ def derive_cue(en, vocab_terms):
     return tokens[0][0] if tokens else en.split()[0]
 
 INCOMPLETE_END = set("của và để trong một các những là có được cho với khi nếu vì nên nhưng mà ở trên dưới về theo bằng từ đến thể bị đã sẽ còn cũng như hay hoặc rồi thì thay gần khỏi qua tới vào ra lên xuống giữa quanh dọc nhờ bởi tại ngoài trước sau thêm nữa đang rất quá khá hơi vẫn chỉ mới đều cả mỗi mọi từng chính riêng".split())
-def gist(vi):
-    text = re.sub(r"\s+", " ", vi).strip().rstrip(".")
-    text = re.sub(r"^(Ví dụ|Chẳng hạn|Tuy nhiên|Do đó|Vì vậy|Nhìn chung|Tóm lại|Thật vậy|Ngược lại|Hơn nữa|Ngoài ra|Trong thực tế),\s*", "", text)
-    clauses = re.split(r"\s*[,;:]\s*|\s+—\s+", text)
-    out = clauses[0]
-    for c in clauses[1:]:
-        if len(out) >= 55: break
-        if len(out) + 2 + len(c) <= 85: out = f"{out}, {c}"
-        else:
-            # add words from next clause up to limit so short first clauses
-            # (lists, fronted phrases) do not become the whole gist
-            room = 78 - len(out) - 2
-            if room > 12:
-                part = c[:room].rsplit(" ", 1)[0]
-                out = f"{out}, {part}"
-            break
-    if len(out) > 82:
-        cut = out[:82]
-        # cut at last conjunction/comma boundary if reasonably late
-        m = list(re.finditer(r"\s+(vì|nên|nhưng|trong khi|đồng thời|thay vì|mà|khi|qua|đến|cho|với|và)\s+", cut))
-        if m and m[-1].start() > 40:
-            out = cut[:m[-1].start()]
-        else:
-            out = cut.rsplit(" ", 1)[0]
-    words = out.split()
-    while len(words) > 4 and words[-1].strip(",").lower() in INCOMPLETE_END:
-        words.pop()
-    out = " ".join(words).strip(" ,;:")
-    if out and out[0].islower(): out = out[0].upper() + out[1:]
-    if out == vi.strip().rstrip(".") or out == vi.strip():
-        out = " ".join(out.split()[:10]).strip(" ,;:")
-        words = out.split()
-        while len(words) > 4 and words[-1].lower() in INCOMPLETE_END: words.pop()
-        out = " ".join(words)
-    return out
+def gist(vi, title=None):
+    """Complete-phrase gist (never a truncated prefix of vi)."""
+    sys.path.insert(0, str(ROOT / "fix"))
+    from structure_frames import complete_gist
+    return complete_gist(vi, title)
 
 GENERIC_STRUCTURES = {
     "Một luận điểm rõ ràng mà toàn đoạn sẽ bảo vệ",
@@ -345,7 +315,10 @@ for year, tid, sid, section, route, slot, rec in all_records():
         rec["mark"] = "S1"; stats["marks_filled"] += 1
     # words cues: verbatim boundary, exact casing, dedupe, drop contained
     kept = []
+    sys.path.insert(0, str(ROOT / "fix"))
+    from structure_frames import fix_cue
     for cue in rec.get("words") or []:
+        cue = fix_cue(cue, rec["en"])  # no subject+verb cues
         hits = cue_hits(rec["en"], cue)
         if not hits:
             stats["cues_dropped_nonverbatim"] += 1; continue
@@ -363,16 +336,24 @@ for year, tid, sid, section, route, slot, rec in all_records():
     rec["words"] = kept
     # idea gist
     idea, vi = (rec.get("idea") or "").strip(), (rec.get("vi") or "").strip()
-    truncated_prefix = bool(idea and vi.startswith(idea) and len(idea) < len(vi)
-                            and vi[len(idea):len(idea)+1] not in (" ", ",", ".", ";", ":"))
-    editorial_truncated = key in editorial and idea and idea in vi and len(idea) >= 55
-    if not idea or idea == vi or truncated_prefix or editorial_truncated:
-        rec["idea"] = gist(vi); stats["ideas_registed"] += 1
+    norm = lambda t: re.sub(r"\s+", " ", t.strip().lower()).rstrip(".")
+    idea_tokens = re.findall(r"[\w']+", idea.lower())
+    vi_tokens = re.findall(r"[\w']+", vi.lower())
+    truncated_prefix = bool(
+        idea and norm(idea) != norm(vi) and (
+            norm(vi).startswith(norm(idea))
+            or (idea_tokens and len(idea_tokens) < len(vi_tokens)
+                and vi_tokens[:len(idea_tokens)] == idea_tokens)))
+    if not idea or idea == vi or truncated_prefix:
+        rec["idea"] = gist(vi, rec.get("title"))
+        stats["ideas_registed"] += 1
     # structure function-specific; "[NP]" placeholder frames (batch L
     # blanked verbs/adverbs as [NP] too) are invalid: derive a real
     # frame from the sentence + function instead.
     structure = (rec.get("structure") or "").strip()
-    if "[NP]" in structure:
+    if "[NP]" in structure or structure == rec["en"].strip():
+        # placeholder frames and verbatim formula rows are invalid:
+        # derive a real frame from function + sentence pattern
         sys.path.insert(0, str(ROOT / "fix"))
         from structure_frames import derive_structure
         rec["structure"] = derive_structure(rec["en"], rec.get("title"),
@@ -386,7 +367,7 @@ for year, tid, sid, section, route, slot, rec in all_records():
         stats["structures_derived"] += 1
 
 # ---------- academic-v2.json ----------
-STANCE_LABELS = {"default": "Mặc định", "largely_agree": "Đồng ý phần lớn",
+STANCE_LABELS = {"default": "Lập trường bài mẫu", "largely_agree": "Đồng ý phần lớn",
     "largely_disagree": "Không đồng ý phần lớn", "completely_agree": "Đồng ý hoàn toàn",
     "completely_disagree": "Không đồng ý hoàn toàn", "agree": "Đồng ý", "disagree": "Không đồng ý",
     "partly_agree": "Đồng ý một phần", "view_a_stronger": "Quan điểm A mạnh hơn",
@@ -408,16 +389,34 @@ def tab4_chain(year, tid, sid, prompt, primary_slots):
     out = []
     if steps:
         slot_title = {s["slot"]: s["title"] for s in primary_slots}
+        sys.path.insert(0, str(ROOT / "fix"))
+        from learner_meta_cleanup import clean_chain
         for stp in steps:
             frm, to = stp.get("from", ""), stp.get("to", "")
             to_slot = to.split("/")[-1]
             linker = stp.get("linker_or_reference")
-            out.append(f"{frm} → {to}: {stp.get('relation','')} — {slot_title.get(to_slot,'')}"
-                       + (f"; từ nối/tham chiếu: {linker}" if linker else "; không có từ nối tường minh"))
+            relation = stp.get("relation", "").replace(
+                "additional_lý do", "lý do bổ sung")
+            out.append(clean_chain(
+                f"{frm} → {to}: {relation} — {slot_title.get(to_slot,'')}"
+                + (f"; từ nối/tham chiếu: {linker}" if linker
+                   else "; không có từ nối tường minh")))
         return out
-    seq = " → ".join(f"{s['slot']} [{s['title']}]" for s in primary_slots)
-    return [f"Chuỗi primary: {seq}",
-            "intro2 báo trước lập trường/mức độ; Body 1 và Body 2 triển khai đúng báo trước; conclusion tổng hợp hai thân bài, giữ nguyên mức độ, không thêm luận điểm mới."]
+
+    def slot_label(slot):
+        if slot == "intro1": return "Mở bài, câu 1"
+        if slot == "intro2": return "Mở bài, câu lập trường"
+        if slot == "conclusion": return "Kết bài"
+        m = re.match(r"b([12])s(\d+)$", slot)
+        return f"Thân bài {m.group(1)}, câu {m.group(2)}" if m else slot
+
+    seq = " → ".join(f"{slot_label(s['slot'])} [{s['title']}]"
+                      for s in primary_slots)
+    return [f"Chuỗi lập luận: {seq}",
+            "Câu lập trường ở mở bài báo trước lập trường/mức độ; "
+            "thân bài 1 và thân bài 2 triển khai đúng báo trước; kết "
+            "bài tổng hợp hai thân bài, giữ nguyên mức độ, không thêm "
+            "luận điểm mới."]
 
 prompts_out = []
 for year in ("2025", "2026"):

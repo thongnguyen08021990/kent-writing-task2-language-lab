@@ -152,7 +152,9 @@ ADJ_GROUPS = [
     ["effective"],
     ["valuable"],
     ["limited", "restricted"],
-    ["growing", "increasing"],
+    # growing/increasing are NOT a free adjective group: "increasing
+    # old" and "increasing seasons" are invalid. They are handled by a
+    # context whitelist in collocation_variants().
     ["demanding", "challenging"],
 ]
 
@@ -211,8 +213,10 @@ COLLOCATION_SYNONYMS = [
     ("encourage", ["promote"],
      r"participation|study|learning|development|cooperation|"
      r"independence|responsibility"),
+    # prevent != avoid with an experiencer object: charities prevent
+    # mass suffering (stop others suffering), they do not "avoid" it.
     ("prevent", ["avoid"],
-     r"damage|harm|suffering|waste|pollution|conflict|delays?|loss"),
+     r"damage|harm|waste|pollution|conflict|delays?|loss"),
     ("achieve", ["reach"],
      r"goals?|standards?|competence|success|balance|independence"),
     ("face", ["encounter"],
@@ -302,6 +306,7 @@ attract turn deteriorate sustain overlook coordinate replace ask borrow lend ren
 force correct slow speed widen narrow deepen broaden strengthen weaken sharpen soften harden
 disadvantage cut set put hit let read run come go see know show say get take make give bring teach think buy sell pay spend keep feel leave meet lose win grow become begin choose drive ride write speak break build send find hold stand understand lead mean deal catch seek fight draw wear fall rise
 retire marry divorce graduate enrol enroll register vote elect appoint resign protest strike
+collect ignore coincide entitle absorb strain outweigh guarantee safeguard overlook underestimate overestimate exist appear remain occur happen arise emerge differ matter belong consist depend seem
 """
 IRREGULAR = {
     "make": "made", "take": "took", "give": "gave", "bring": "brought",
@@ -395,6 +400,15 @@ FINAL_SUB = [
     ("unless", "condition_clause"), ("if", "condition_clause"),
 ]
 FRONTABLE_FINAL_STARTERS = tuple(starter for starter, _ in FINAL_SUB)
+# Sentence-initial discourse linkers that cannot trail at the end:
+# "..., more importantly" / "..., in conclusion" / "..., as a
+# result" are not natural final positions, so they are never movable.
+NON_FINAL_LINKERS = {
+    "more importantly", "above all", "in conclusion", "to conclude",
+    "in summary", "to sum up", "as a result", "moreover",
+    "furthermore", "in addition", "by contrast", "in contrast",
+    "for this reason",
+}
 NEVER_MOVABLE_STARTERS = ("but", "and", "or", "yet", "so", "when",
                           "whenever")
 LINKER_WORDS = {p for group, _ in LINKER_GROUPS for p in group}
@@ -439,6 +453,15 @@ def overlaps(a, b):
 
 
 # --- cloze hint: name the blank's actual type in context, not a guess ---
+# Re-sample blockers fixed here: noun homographs hinted as verbs
+# (disadvantages/waste/separate/work/practice/needs after a determiner
+# or before a finite verb), gerund subjects/objects hinted as
+# adjectives (building more roads is..., from seeking help), "work
+# hard/long shifts" hinted as a noun modifier, past-tense "appeared"
+# hinted as a participle, and predicative "crucial for" hinted as
+# attributive. The parser below decides from the actual neighbours:
+# determiner/quantifier before, finite verb after, preposition before
+# a V-ing, subject NP before a V-ing postmodifier, and so on.
 ADJ_SPANS = {
     "limited", "repeated", "shared", "supervised", "guided", "trained",
     "growing", "increasing", "rising", "demanding", "direct", "lower",
@@ -455,29 +478,110 @@ ADJ_SPANS = {
     "weak", "high", "low", "large", "small", "long", "short", "complete",
     "open", "close", "clear", "safe", "healthy", "active", "independent",
     "competitive", "relevant", "sustainable", "affordable", "accessible",
-    "vital", "crucial", "substantial", "considerable", "valuable",
+    "vital", "crucial", "substantial", "considerable", "separate",
+    "narrow", "own", "restricted", "challenging", "continuing",
+    "remaining", "differing", "striking", "changing", "developing", "existing",
 }
 NOUN_MODIFIER_SPANS = {
     "learning", "teaching", "training", "working", "reading", "writing",
     "speaking", "listening", "housing", "transport", "research",
     "funding", "education", "health", "language", "family", "school",
     "student", "teacher", "parent", "child", "job", "work", "life",
+    "waste", "reference", "train", "repair", "recycling",
 }
 NOUN_SPANS = NOUN_MODIFIER_SPANS | {
     "support", "use", "change", "increase", "decrease", "rise", "fall",
-    "demand", "need", "lack", "access", "impact", "effect", "influence",
-    "benefit", "result", "cost", "price", "rate", "level", "amount",
-    "number", "part", "point", "case", "form", "type", "kind", "way",
-    "means", "practice", "study", "process", "approach", "attempt",
-    "effort", "view", "limit", "limits",
+    "demand", "need", "needs", "lack", "access", "impact", "effect",
+    "influence", "influences", "benefit", "benefits", "result",
+    "results", "cost", "costs", "price", "rate", "rates", "level",
+    "amount", "number", "part", "point", "case", "form", "type",
+    "kind", "way", "means", "practice", "study", "process",
+    "approach", "attempt", "effort", "view", "limit", "limits",
+    "disadvantages", "advantages", "cycle", "accounts", "sense",
+    "state", "aim", "campaign", "place", "report", "labels",
+    "leave", "suffering", "separate",
+}
+# Nouns that can head the NP after an attributive adjective / noun
+# modifier; used to tell "separate reason" (adjective) and "waste
+# habits" (noun modifier) from a verb + object.
+HEAD_NOUNS = {
+    "habits", "material", "materials", "reduction", "reason", "reasons",
+    "journey", "meal", "visit", "experience", "difficulties", "medium",
+    "environment", "fluency", "facilities", "provider", "preference",
+    "culture", "system", "point", "range", "service", "services",
+    "alternative", "alternatives", "neglect", "purpose", "spending",
+    "base", "reliance", "populations", "population", "agency", "trend",
+    "contact", "use", "number", "cost", "costs", "situations",
+    "threat", "choices", "needs", "sculpture", "jobs", "job", "task",
+    "passage", "requirements", "seasons", "suburbs", "time", "skills",
+    "support", "access", "quality", "standards", "level", "levels",
+    "rate", "rates", "people", "students", "children", "workers",
+    "technician", "workers", "collections", "roads", "tuition",
+    "behaviour", "behavior", "help", "circumstances", "advice",
+    "work", "control", "promotion", "products", "story", "products",
 }
 DETERMINERS = {"the", "a", "an", "this", "that", "these", "those", "their",
                "its", "his", "her", "our", "your", "my", "each", "every",
                "any", "some", "no", "other", "another", "more", "most",
-               "many", "much", "few", "several", "all", "both", "such"}
+               "many", "much", "few", "several", "all", "both", "such",
+               "one", "two", "little", "less", "enough"}
 PREPOSITIONS = {"in", "on", "at", "for", "with", "from", "by", "of", "to",
                 "into", "through", "during", "against", "between", "among",
-                "under", "over", "without", "within", "about", "as", "than"}
+                "under", "over", "without", "within", "about", "as", "than",
+                "towards", "toward", "upon", "despite", "across", "after",
+                "before", "behind", "beyond", "near", "off", "onto",
+                "throughout", "via", "per"}
+GERUND_VERBS = {
+    "stop", "stops", "start", "starts", "begin", "begins", "keep",
+    "keeps", "avoid", "avoids", "enjoy", "enjoys", "support", "supports",
+    "favour", "favours", "favor", "favors", "justify", "justifies",
+    "fear", "fears", "consider", "considers", "involve", "involves",
+    "include", "includes", "mean", "means", "finish", "finishes",
+    "practise", "practises", "risk", "risks", "suggest", "suggests",
+    "recommend", "recommends", "propose", "proposes", "admit", "admits",
+    "deny", "denies", "imagine", "imagines", "miss", "misses",
+    "resist", "resists", "tolerate", "tolerates", "spend", "spends",
+    "spent", "difficulty", "busy", "worth", "believe", "believes",
+    "think", "thinks", "argue", "argues", "claim", "claims",
+}
+ATTRIBUTIVE_ING = {
+    "growing", "increasing", "rising", "changing", "demanding",
+    "continuing", "remaining", "differing", "striking", "developing",
+    "existing",
+}
+INTRANSITIVE_ED = {
+    "appeared", "remained", "existed", "occurred", "happened", "arose",
+    "emerged", "differed", "mattered", "belonged", "consisted",
+    "depended", "resulted", "seemed", "became", "grew", "fell", "rose",
+    "led", "went", "came", "stood", "sat", "lay", "died", "lived",
+}
+PARTICIPLE_ED = {
+    "trained", "based", "linked", "associated", "exposed", "committed",
+    "opposed", "related", "focused", "combined", "detailed", "fixed",
+    "mixed", "advanced", "qualified", "skilled", "educated", "employed",
+    "married", "supervised", "guided", "protected", "connected",
+    "affected", "divided", "selected", "provided", "delivered",
+    "treated", "designed", "replaced", "excluded", "justified",
+    "shaped", "regarded", "applied", "limited", "released", "donated",
+    "added", "caused", "agreed", "entitled", "repeated", "shared",
+    "recognised", "recognized", "enforced", "assessed", "saved",
+    "demonstrated", "moved", "delayed", "distracted", "disadvantaged",
+    "developed", "offered", "promised", "organised", "organized",
+    "worked", "missed", "failed", "reduced", "continued", "corrected",
+    "isolated", "finished", "needed", "sustained", "restricted",
+}
+ADVERBS = {
+    "also", "often", "usually", "always", "largely", "firmly", "clearly",
+    "still", "then", "therefore", "thus", "hence", "consequently",
+    "nevertheless", "however", "moreover", "furthermore", "indeed",
+    "naturally", "directly", "mainly", "primarily", "particularly",
+    "especially", "frequently", "rarely", "sometimes", "gradually",
+    "rapidly", "quickly", "slowly", "easily", "effectively", "fully",
+    "partly", "completely", "strongly", "deeply", "widely", "very",
+    "quite", "rather", "increasingly", "generally", "typically",
+    "actually", "simply", "merely", "together", "alone", "hard",
+    "well", "better", "more", "most", "less", "least", "far", "much",
+}
 
 
 def _context(en, span):
@@ -493,133 +597,317 @@ def _context(en, span):
     return prev, nxt, " ".join(phrase_words), after
 
 
+def _is_finite(word):
+    w = word.lower()
+    return w in AUX or w in MODALS or (
+        w in VERB_FORMS and not w.endswith("ing")
+        and w not in NOUN_SPANS and w not in HEAD_NOUNS)
+
+
+def _is_finite_clause(word, prev_word=""):
+    """Finite verb of a clause, not a noun homograph after a
+    determiner/preposition ("aim of a visit", "work experience")."""
+    w = word.lower()
+    if prev_word.lower() in DETERMINERS or prev_word.lower() in PREPOSITIONS:
+        return False
+    return w in AUX or w in MODALS or (
+        w in VERB_FORMS and (w.endswith("s") or w.endswith("ed"))
+        and w not in NOUN_SPANS and w not in HEAD_NOUNS)
+
+
 def blank_type(en, span):
     """Actual grammatical type of the blanked head in this sentence."""
     first = span["text"].lower()
-    prev, nxt, _, after = _context(en, span)
     before = words_of(en[:span["start"]])
+    after_all = words_of(en[span["end"]:])
+    prev = before[-1].lower() if before else ""
     prev2 = before[-2].lower() if len(before) >= 2 else ""
-    # modal (+ adverb) + base verb, incl. bases ending in -ed (need)
+    nxt = after_all[0].lower() if after_all else ""
+    nxt2 = after_all[1].lower() if len(after_all) > 1 else ""
+    after_low = [w.lower() for w in after_all]
+    later_finite = any(_is_finite(w) for w in after_low[:8])
+    clause_start = (not before or prev in ("so", "and", "but", "yet")
+                    or en[:span["start"]].rstrip().endswith((";", ":")))
+    if first == "needs" and prev in PREPOSITIONS:
+        return "noun"  # respond to needs that many communities share
+
+    if first.endswith("ed") and clause_start and nxt in HEAD_NOUNS \
+            and later_finite:
+        return "adjective"  # Focused study gives learners...
+    # ---- V-ing heads -------------------------------------------------
+    if first.endswith("ing") and first not in ("bring", "string"):
+        if first == "suffering" and nxt in ("that", "which", "from", ""):
+            return "noun"  # answers suffering that exists now
+        # noun-compound modifier / noun head: learning difficulties,
+        # training facilities, postgraduate training together
+        if first in NOUN_MODIFIER_SPANS and _is_finite(nxt):
+            return "noun"  # University funding remains necessary
+        if first in NOUN_MODIFIER_SPANS and nxt in HEAD_NOUNS \
+                and prev not in GERUND_VERBS:
+            return "noun_modifier"  # invest in training facilities
+        if first in NOUN_MODIFIER_SPANS and prev in (
+                "postgraduate", "practical", "supervised", "guided",
+                "general", "elite", "local", "focused", "immersive",
+                "everyday") and nxt in ("together", "before", "after",
+                                       "for", "in", "on", "at", ""):
+            return "noun"
+        # attributive adjective: the growing trend, rapidly growing
+        # suburbs, between growing seasons, across changing situations
+        if first in ATTRIBUTIVE_ING and nxt in HEAD_NOUNS and (
+                prev in DETERMINERS or prev in ADVERBS
+                or prev in ("with", "across", "between", "in", "under",
+                            "over", "the", "a", "an")
+                or prev2 in DETERMINERS):
+            # ...but "aimed at changing behaviour" is a gerund object
+            if not (prev == "at" and prev2 in ("aimed", "aim", "aims")):
+                return "adjective"
+        # gerund after a preposition: from seeking help, at changing
+        # behaviour, towards completing the work, without reducing
+        if prev in PREPOSITIONS or (prev in ADVERBS
+                                    and prev2 in PREPOSITIONS):
+            return "gerund"
+        if prev in ("while", "when") or (prev in ADVERBS
+                                         and prev2 in ("while", "when")):
+            return "participle"  # while still holding offenders...
+        # gerund subject/object: building more roads is..., whether
+        # growing old is..., maintaining collections may..., support
+        # paying tuition, favour spending more, justify arranging...
+        if prev in GERUND_VERBS or prev in ("whether", "that", "time"):
+            return "gerund"
+        if clause_start and later_finite:
+            return "gerund"
+        if prev in ("is", "are", "was", "were", "am", "be", "been",
+                    "being", "get", "gets", "got"):
+            return "gerund"
+        # participle postmodifier/adjunct: firms operating close...,
+        # a child watching television, visitors arriving late,
+        # comma adjuncts (..., creating stress)
+        if en[:span["start"]].rstrip().endswith(","):
+            return "participle"
+        if prev and prev not in DETERMINERS and prev not in ADVERBS \
+                and prev not in AUX and prev not in MODALS \
+                and prev not in ("i", "we", "they", "he", "she", "it",
+                                 "you") and later_finite:
+            return "participle"
+        if first in ATTRIBUTIVE_ING and nxt in HEAD_NOUNS:
+            return "adjective"
+        return "gerund"
+
+    # ---- -ed heads ---------------------------------------------------
+    if first.endswith("ed") or first in INTRANSITIVE_ED:
+        if prev in ("is", "are", "was", "were", "am", "be", "been",
+                    "being", "get", "gets", "got", "has", "have", "had"):
+            return "participle"
+        if prev in ("simply", "merely"):
+            return "verb"  # rather than simply reduced crime
+        if first in INTRANSITIVE_ED and prev in (
+                "that", "which", "who") or (
+                first in INTRANSITIVE_ED and prev
+                and prev not in DETERMINERS and prev not in ADVERBS):
+            return "verb"  # qualification that appeared in the original
+        if (prev in DETERMINERS or prev in ADVERBS
+                or prev in ADJ_SPANS) and nxt in HEAD_NOUNS:
+            return "adjective"  # one trained technician, limited land
+        if first in PARTICIPLE_ED and nxt in PREPOSITIONS:
+            return "participle"  # arrangements agreed with employers
+        if prev and prev not in DETERMINERS and nxt not in HEAD_NOUNS:
+            return "verb"
+        if first in ADJ_SPANS and nxt in HEAD_NOUNS:
+            return "adjective"
+        return "participle" if first in PARTICIPLE_ED else "verb"
+
+    if (prev in MODALS or prev == "to") and first in VERB_FORMS \
+            and first not in ("crucial", "essential", "vital",
+                              "necessary", "important", "available",
+                              "possible", "responsible", "capable",
+                              "aware", "similar", "different"):
+        return "verb"  # may separate breeding sites, to direct...
+
+    # ---- adjective heads: attributive vs predicative -----------------
+    if first in ADJ_SPANS:
+        if nxt in HEAD_NOUNS or (nxt and nxt not in PREPOSITIONS
+                                 and nxt not in AUX
+                                 and not nxt.endswith("ly")
+                                 and prev in DETERMINERS):
+            return "adjective"  # a separate reason, a narrow range
+        if prev in ("is", "are", "was", "were", "am", "be", "been",
+                    "being", "also", "very", "more", "most", "remain",
+                    "remains", "become", "becomes", "seem", "seems",
+                    "quite", "rather", "so", "too") or prev2 in (
+                    "is", "are", "was", "were", "be", "remain", "remains",
+                    "become", "becomes"):
+            return "adjective_predicative"  # is also crucial for...
+        if nxt in PREPOSITIONS or not nxt:
+            return "adjective_predicative"
+        return "adjective"
+
+    # ---- noun/verb homographs ----------------------------------------
+    if first in NOUN_SPANS or first.endswith(("tion", "sion", "ness",
+                                              "ment", "ity", "ance",
+                                              "ence")):
+        # verb contexts first: who work long shifts, students work at
+        # their own pace, a leader needs to have, household needs
+        # extra income, may separate breeding sites, to separate...
+        if prev in MODALS or prev2 in MODALS and prev in ADVERBS:
+            return "verb"
+        if prev == "to" and not first.endswith("s"):
+            return "verb"
+        if prev in ("who", "which", "i", "we", "they", "he", "she",
+                    "you") or (prev == "that" and first not in (
+                        "needs", "disadvantages", "results", "accounts")):
+            return "verb"
+        if first == "work" and nxt in ("hard", "at", "comfortably",
+                                       "long", "together", "full-time"):
+            return "verb"  # work hard / work long shifts
+        if first == "needs" and prev not in PREPOSITIONS \
+                and prev not in DETERMINERS and nxt != "that":
+            return "verb"  # leader/household/pupil needs...
+        if first == "separate" and prev not in DETERMINERS:
+            return "verb"
+        # noun contexts: determiner/quantifier/adjective before, or a
+        # finite verb after (disadvantages outweigh, study also
+        # prepares, rates often reflect, labels and schemes can...)
+        if prev in DETERMINERS or prev in (
+                "everyday", "little", "too", "such", "common", "general",
+                "broader", "low", "standardised", "standardized",
+                "guaranteed", "flexible", "postgraduate"):
+            if first in NOUN_MODIFIER_SPANS and nxt in HEAD_NOUNS:
+                return "noun_modifier"  # waste habits, work experience
+            return "noun"
+        if prev in PREPOSITIONS:
+            return "noun"  # respond to needs that..., the practice...
+        if _is_finite(nxt) or (nxt in ADVERBS and nxt2
+                               and _is_finite(nxt2)) or (
+                nxt == "and" and any(_is_finite(w)
+                                     for w in after_low[1:7])):
+            return "noun"
+        if nxt in HEAD_NOUNS and first in NOUN_MODIFIER_SPANS:
+            return "noun_modifier"
+        if nxt in PREPOSITIONS and prev:
+            return "noun"  # gives the class practice in balancing...
+        if first in ("practice", "suffering") and prev:
+            return "noun"
+
     if prev in MODALS or prev == "to" or prev2 in MODALS:
         return "verb"
-    if prev in ("is", "are", "was", "were", "am", "be", "been", "being",
-                "get", "gets", "got") and first.endswith("ing"):
-        return "gerund"
-    if prev in ("is", "are", "was", "were", "am", "be", "been", "being",
-                "get", "gets", "got") and first.endswith("ed"):
-        return "participle"
-    if first.endswith("ing") and en[:span["start"]].rstrip().endswith((",", ";")):
-        return "gerund"
-    if first in ("succeed", "exceed", "proceed", "need", "feed", "breed",
-                 "speed") and prev not in DETERMINERS:
-        return "verb"
-    if first in ADJ_SPANS and prev in ("is", "are", "was", "were", "also",
-                                       "very", "more", "most", "remain",
-                                       "remains", "become", "becomes"):
-        return "adjective"
-    if first.endswith("ing") and (not prev or prev in (
-            "stop", "stops", "start", "starts", "begin", "begins",
-            "keep", "keeps", "avoid", "avoids", "enjoy", "enjoys")):
-        return "gerund"
-    if first.endswith("ing") and prev in (
-            "by", "without", "through", "for", "of", "in", "after",
-            "before", "and", "or", "than", "while", "when"):
-        return "gerund"
-    if first.endswith("ed") and nxt in PREPOSITIONS:
-        return "participle"  # people trained in science
-    if first.endswith("ed") and nxt.endswith("ly"):
-        return "participle"  # typed, edited and shared instantly
-    if prev not in MODALS and prev != "to":
-        if first in NOUN_MODIFIER_SPANS and nxt in VERB_FORMS \
-                and nxt.endswith("s"):
-            return "noun"
-        if first in ("funding", "learning", "teaching", "working") \
-                and prev in VERB_FORMS and len(after) > 1 \
-                and after[1].lower() not in AUX \
-                and after[1].lower() not in PREPOSITIONS \
-                and after[1].lower() not in ("and", "or", "but", "which"):
-            return "gerund"
-        if first in NOUN_MODIFIER_SPANS and nxt and nxt not in AUX \
-                and nxt not in PREPOSITIONS and nxt not in (
-                    "how", "why", "what", "when", "where", "across",
-                    "around", "together", "remains", "allows", "is",
-                    "are", "was", "were") \
-                and not (len(after) > 1
-                         and after[1].lower() in AUX):
-            # funding remains / research allows: noun head, not modifier;
-            # teaching time is / training provider arranges: modifier
-            if len(after) > 1 and (after[1].lower() in AUX
-                                   or after[1].lower() in VERB_FORMS):
-                return "noun_modifier"
-            if first in ("teaching", "training", "learning", "working",
-                         "reading", "writing", "speaking", "listening",
-                         "housing", "transport", "research", "funding",
-                         "education", "health", "language", "family",
-                         "school", "student", "teacher", "parent",
-                         "child", "job", "work", "life"):
-                return "noun_modifier"
-        if first in ADJ_SPANS and nxt and nxt not in AUX \
-                and nxt not in PREPOSITIONS and not nxt.endswith("ly"):
-            return "adjective"
-        if first.endswith(("ed", "ing")) and nxt and nxt not in AUX \
-                and nxt not in PREPOSITIONS and not nxt.endswith("ly") \
-                and prev not in ("i", "we", "they", "he", "she", "it", "you"):
-            return "adjective"
-        if first in NOUN_SPANS and (prev in DETERMINERS
-                                    or prev in PREPOSITIONS
-                                    or nxt in AUX
-                                    or (not prev and nxt in PREPOSITIONS)):
-            return "noun"
-    if prev in MODALS or prev in ("to", "do", "does", "did", "i", "we",
-                                  "they", "he", "she", "it", "you") \
-            or first.endswith("s"):
+    if prev in ("do", "does", "did", "i", "we", "they", "he", "she",
+                "it", "you", "who", "which", "that"):
         return "verb"
     if first in VERB_FORMS and first not in AUX:
         return "verb"
+    if first.endswith("s"):
+        return "noun"
     return "collocation"
 
 
-def collocation_hint(en, span, answers):
-    prev, nxt, phrase, _ = _context(en, span)
-    # never let the context phrase leak an accepted variant
+def _hint_phrase(en, span, kind, answers):
+    """Short context phrase that stops at the clause boundary, so a
+    hint never quotes the next clause as if it were the complement
+    ("work long shifts can attend", "material is recycled")."""
+    after = words_of(en[span["end"]:])
+    stop = {"because", "while", "when", "which", "that", "although",
+            "unless", "if", "but", "so", "yet"}
+    out = []
+    for i, word in enumerate(after):
+        w = word.lower()
+        if i and (w in stop or w in AUX or w in MODALS):
+            if out == ["to"] and w in VERB_FORMS:
+                out.append(word)  # needs to have
+            break
+        if i and kind in ("adjective", "noun_modifier") and (
+                w in PREPOSITIONS or _is_finite(w)):
+            break
+        if i >= 1 and kind == "noun" and _is_finite_clause(
+                w, after[i - 1]):
+            break
+        if i and w in ("and", "or") and kind != "verb":
+            break
+        if i and w == "and" and any(_is_finite(x.lower())
+                                    for x in after[i + 1:i + 5]):
+            break
+        out.append(word)
+        if len(out) >= (1 if kind in ("adjective", "noun_modifier")
+                        and out[0].lower() in HEAD_NOUNS else 3):
+            break
+    while out and out[-1].lower() in (
+            "and", "or", "the", "a", "an", "to", "of", "in", "on",
+            "for", "with", "that", "than", "as", "by", "from"):
+        out.pop()
+    phrase = " ".join(out)
     for a in answers:
         if a.lower() in phrase.lower().split():
             phrase = phrase.lower().split(a.lower())[0].strip(" ,")
+    return phrase
+
+
+def collocation_hint(en, span, answers):
     kind = blank_type(en, span)
+    phrase = _hint_phrase(en, span, kind, answers)
     ctx = f"“{phrase}”" if phrase else "phần còn lại của cụm"
     if kind == "adjective":
         return f"Tính từ đứng trước {ctx} trong cụm danh từ của câu mẫu."
+    if kind == "adjective_predicative":
+        return (f"Tính từ vị ngữ sau động từ nối, đi với {ctx} "
+                f"trong câu mẫu.")
     if kind == "noun_modifier":
         return f"Danh từ bổ nghĩa đứng trước {ctx} trong cụm danh từ của câu mẫu."
     if kind == "noun":
+        after = words_of(en[span["end"]:])
+        if after and after[0].lower() == "together":
+            return "Danh từ then chốt trong cụm danh từ của câu mẫu."
+        if after and (after[0].lower() in ("and", "or")
+                      or _is_finite_clause(after[0])
+                      or (after[0].lower() in ADVERBS and len(after) > 1
+                          and _is_finite_clause(after[1], after[0]))):
+            return ("Danh từ làm chủ thể, đứng trước động từ chính "
+                    "phía sau trong câu mẫu.")
         return f"Danh từ then chốt đi với {ctx} trong câu mẫu."
     if kind == "gerund":
         return f"Động từ dạng V-ing đi với {ctx} trong câu mẫu."
     if kind == "participle":
-        return f"Phân từ đi với {ctx} trong câu mẫu."
+        return f"Phân từ bổ nghĩa đi với {ctx} trong câu mẫu."
     if kind == "verb":
         return f"Động từ kết hợp với {ctx} trong câu mẫu."
     return f"Từ then chốt trong cụm kết hợp với {ctx} trong câu mẫu."
+
+
+# growing/increasing substitute for each other only before these
+# abstract/quantitative head nouns (growing reliance, increasing
+# number/use/contact). Never before old/seasons/suburbs, where the
+# other word changes the meaning or is ungrammatical.
+GROWING_INCREASING_HEADS = {
+    "reliance", "population", "populations", "agency", "trend",
+    "contact", "use", "number", "demand", "pressure", "interest",
+    "awareness", "concern", "competition", "popularity", "importance",
+    "inequality", "emissions", "costs", "prices", "rates", "levels",
+    "dependence", "influence", "income", "tax", "risk",
+}
 
 
 def collocation_variants(en, span):
     """Safe exact-recall variants for a collocation head, by object."""
     first = span["text"].lower()
     kind = blank_type(en, span)
-    _, _, _, after = _context(en, span)
+    _, nxt, _, after = _context(en, span)
     following = " ".join(after[:8]).lower()
     variants = []
+    if first in ("growing", "increasing") and kind == "adjective" \
+            and nxt in GROWING_INCREASING_HEADS:
+        variants.append("increasing" if first == "growing" else "growing")
     for group in ADJ_GROUPS:
-        if first in group and kind == "adjective":
+        if first in group and kind in ("adjective",
+                                       "adjective_predicative"):
             variants += [g for g in group if g != first]
     for head, group, objects in COLLOCATION_SYNONYMS:
         if first != head:
             continue
         if head == "direct" and kind != "adjective":
             continue
-        if head != "direct" and kind not in ("verb", "gerund"):
+        if head != "direct" and kind not in ("verb", "gerund",
+                                             "participle"):
             continue
-        if head == "prevent" and re.search(r"\bfrom\b", following):
+        if head == "prevent" and (re.search(r"\bfrom\b", following)
+                                  or "suffering" in following):
             continue
         if re.search(r"\b(?:" + objects + r")\b", following):
             variants += group
@@ -633,6 +921,23 @@ def collocation_variants(en, span):
 
 
 # ------------------------------------------------------------------- cloze
+def _instead_of_ok(en, span):
+    """instead of substitutes for rather than ONLY before a noun
+    phrase or V-ing (incl. simply/merely + V-ing). Before a bare verb
+    ("rather than simply read labels"), a past form ("rather than
+    simply reduced crime") or a because-clause ("rather than merely
+    because they are old") it is ungrammatical, so no variant."""
+    after = [w.lower() for w in words_of(en[span["end"]:])]
+    if not after:
+        return False
+    if after[0].endswith("ing"):
+        return True
+    if after[0] in ("simply", "merely"):
+        return len(after) > 1 and after[1].endswith("ing")
+    return after[0] in DETERMINERS or after[0] in (
+        "it", "them", "this", "that", "these", "those", "one")
+
+
 def cloze_candidates(en, cues):
     """Yield (priority, cloze dict). Lower priority number wins."""
     low = en.lower()
@@ -686,10 +991,11 @@ def cloze_candidates(en, cues):
                     "is", "are", "was", "were", "be", "been"):
                 # "is due to X" does not take "is because of X"
                 answers = [a for a in answers if a.lower() != "because of"]
-            if phrase == "rather than" and (
-                    nxt.endswith("ing") or nxt in DETERMINERS
-                    or nxt in ("simply", "merely")):
+            if phrase == "rather than" and _instead_of_ok(en, span):
                 answers.append("instead of")
+            if phrase == "instead of" and not _instead_of_ok(en, span):
+                answers = [a for a in answers
+                           if a.lower() != "rather than"]
             if phrase == "as well as" and (
                     nxt.endswith("ing") or nxt in DETERMINERS):
                 answers.append("in addition to")
@@ -851,6 +1157,9 @@ def verb_phrase_at(tokens, i):
                 break
             j += 1
         if j < len(tokens) and tokens[j].lower().strip(",;:") in VERB_FORMS:
+            if tokens[j].lower().strip(",;:") == "be" and j + 1 < len(tokens) \
+                    and tokens[j + 1].lower().strip(",;:").endswith("ed"):
+                return j - i + 2  # should be entitled/agreed...
             return j - i + 1
         return 1
     if w in ("is", "are", "was", "were", "am", "be", "been", "being",
@@ -902,18 +1211,42 @@ def split_main(text):
                     "major", "minor", "single", "whole", "full", "certain",
                     "less", "fewer", "much", "many", "more", "most", "little",
                     "spare", "scarce", "limited", "repeated", "shared",
-                    "growing", "increasing", "rising", "demanding"):
+                    "growing", "increasing", "rising", "demanding",
+                    "one", "two", "broader", "low", "standardised",
+                    "standardized", "guaranteed", "flexible",
+                    "postgraduate", "everyday", "narrow", "separate",
+                    "trained", "supervised", "guided", "advanced"):
             continue
         nxt = tokens[i + 1].lower().strip(",;:") if i + 1 < len(tokens) else ""
-        if w not in AUX and (nxt in AUX or (nxt in VERB_FORMS and w in (
-                "view", "limit", "limits", "practice", "work", "study",
-                "research", "change", "increase", "decrease", "rise",
-                "fall", "support", "use", "need", "demand", "access",
-                "benefit", "result", "effect", "impact", "process",
-                "approach", "attempt", "effort", "cost", "price", "rate",
-                "level", "amount", "number", "part", "point", "case",
-                "form", "type", "kind", "way", "means", "end", "start"))):
-            continue  # noun homograph before the real verb: 'opposing view argue'
+        noun_homographs = (
+            "view", "limit", "limits", "practice", "work", "study",
+            "research", "change", "changes", "increase", "increases",
+            "decrease", "rise", "fall", "support", "supports", "use",
+            "uses", "need", "needs", "demand", "demands", "access",
+            "benefit", "benefits", "result", "results", "effect",
+            "effects", "impact", "impacts", "process", "approach",
+            "attempt", "effort", "cost", "costs", "price", "rate",
+            "rates", "level", "amount", "number", "part", "point",
+            "case", "form", "type", "kind", "way", "means", "end",
+            "start", "labels", "leave", "accounts", "influences",
+            "disadvantages", "advantages", "experience", "studies",
+            "practices", "works", "waste")
+        noun_homograph = w in noun_homographs
+        later_words = [t.lower().strip(",;:") for t in tokens[i + 1:i + 9]]
+        if w not in AUX and noun_homograph and (
+                nxt in AUX or nxt in MODALS
+                or (nxt in VERB_FORMS and nxt not in noun_homographs)
+                or ((nxt.endswith("ly") or nxt in (
+                        "often", "usually", "always", "also", "still",
+                        "then", "therefore", "thus", "hence"))
+                    and len(later_words) > 1
+                    and later_words[1] in VERB_FORMS)
+                or (nxt in ("and", "or") and any(
+                    t in AUX or t in MODALS for t in later_words))):
+            continue  # noun homograph before the real verb:
+            # 'opposing view argue', 'recycling rates often reflect',
+            # 'standardised labels and schemes can combine',
+            # 'Guaranteed leave makes...', 'Broader study also prepares'
         if w in VERB_FORMS and w not in AUX:
             later = [t.lower().strip(",;:") for t in tokens[i + 1:i + 9]]
             # "Legal limits on the hours ... have been introduced":
@@ -924,11 +1257,14 @@ def split_main(text):
                 continue
             # "a widely shared international language reduces ...":
             # participle modifier, real verb follows the subject NP.
-            if w.endswith("ed") and prev.endswith("ly") and any(
+            if w.endswith("ed") and any(
                     t in AUX or t in MODALS
                     or (t in VERB_FORMS and t.endswith("s"))
-                    for t in later):
-                continue
+                    for t in later) and (
+                    prev.endswith("ly") or nxt in (
+                        "with", "by", "for", "in", "on", "at", "from")
+                    or prev in ("one", "two")):
+                continue  # arrangements agreed with employers can help
         if w in AUX or (w in VERB_FORMS and not w.endswith("ing")):
             # gerund subject: 'Teaching X is ...' -> aux is the verb
             verb_i, verb_len = i, verb_phrase_at(tokens, i)
@@ -1172,7 +1508,15 @@ def chunk_sentence(sentence):
             preceding, re.I))
         embedded = bool(re.search(r"\bthat\b", preceding, re.I)) \
             and not preceding.endswith((",", ";"))
-        if starter and not dangling and not embedded:
+        # Fronting across a semicolon or a coordinate clause
+        # reattaches the subordinate to the wrong clause ("Science
+        # explains..., but the arts remain important because...").
+        across_boundary = ";" in preceding or bool(re.search(
+            r",\s+(but|and|yet|so)\s+", preceding)) or bool(re.search(
+            r"\b(but|and)\s+(I|we|they|he|she|it|this|these|those)\b",
+            preceding))
+        if starter and not dangling and not embedded \
+                and not across_boundary:
             chunks[-1] = (last_text, last_role, "final_sub")
     # reconstruction must match the sentence (normalised)
     joined = norm(" ".join(t for t, _, _ in chunks))
@@ -1196,13 +1540,22 @@ def make_assembly(en):
             return None
         ids = [f"c{i + 1}" for i in range(len(chunks))]
         precedence = []
+
+        def effective_movable(c):
+            if c["movable"] == "linker" and c["text"].rstrip(",").lower() \
+                    in NON_FINAL_LINKERS:
+                return None
+            return c["movable"]
+
         fixed = [ids[i] for i, c in enumerate(chunks)
-                 if c["movable"] not in ("linker", "fronted", "final_sub")]
+                 if effective_movable(c) not in ("linker", "fronted",
+                                                 "final_sub")]
         for a, b in zip(fixed, fixed[1:]):
             precedence.append([a, b])
         movable = []
         for i, c in enumerate(chunks):
-            if c["movable"] not in ("linker", "fronted", "final_sub"):
+            if effective_movable(c) not in ("linker", "fronted",
+                                            "final_sub"):
                 continue
             # belt and braces: coordinate/when chunks are never movable
             if re.match(r"(but|and|or|yet|so|when|whenever)\b",

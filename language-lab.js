@@ -961,9 +961,9 @@ export function languageLab(root, topic, records, sections, current, year, optio
       }
       sheet.append(box('chain-head', 'Từ vựng theo chủ đề'), extraGrid)
     }
-    if (rejectedCues || markerCues) {
+    if (markerCues) {
       sheet.append(box('coverage',
-        `Đã loại ${rejectedCues} cụm không có nguyên văn trong câu và ${markerCues} từ nối (từ nối học ở phần Liên kết lập luận).`))
+        'Từ nối được học ở phần Liên kết lập luận.'))
     }
     for (const entry of rows) {
       const suggestion = entry.overlay?.rewriteSuggestion

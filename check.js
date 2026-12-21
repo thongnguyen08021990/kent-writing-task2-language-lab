@@ -456,6 +456,202 @@ if (overlay) {
     }
   }
 }
+
+/* ------------- Guards: re-sample blocker classes (corpus-wide) ------------- */
+{
+  const normText = t => String(t || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/\.$/, '')
+  let verbatimFrames = 0, truncatedIdeas = 0, viewArgueCues = 0
+  for (const entry of canonical.values()) {
+    const r = entry.record
+    if (String(r.structure || '').trim() === String(r.en || '').trim()) verbatimFrames++
+    const ideaTokens = String(r.idea || '').toLowerCase().match(/[\w']+/g) || []
+    const viTokens = String(r.vi || '').toLowerCase().match(/[\w']+/g) || []
+    if (normText(r.vi).startsWith(normText(r.idea))
+        || (ideaTokens.length && ideaTokens.length < viTokens.length
+            && ideaTokens.every((t, i) => t === viTokens[i]))) truncatedIdeas++
+    for (const cue of r.words || []) {
+      if (/\bview argue$/i.test(String(cue).trim())) viewArgueCues++
+    }
+  }
+  if (verbatimFrames) fail(`formula/structure nguyên văn câu mẫu: ${verbatimFrames} record`)
+  if (truncatedIdeas) fail(`idea là tiền tố cắt cụt của vi: ${truncatedIdeas} record`)
+  if (viewArgueCues) fail(`cue cắt chủ ngữ+động từ “view argue”: ${viewArgueCues}`)
+
+  if (existsSync('academic-v2.json')) {
+    const academic = readJson('academic-v2.json')
+    const NON_FINAL_LINKERS = new Set(['more importantly', 'above all',
+      'in conclusion', 'to conclude', 'in summary', 'to sum up',
+      'as a result', 'moreover', 'furthermore', 'in addition',
+      'by contrast', 'in contrast', 'for this reason'])
+    const GROWING_HEADS = new Set(['reliance', 'population', 'populations',
+      'agency', 'trend', 'contact', 'use', 'number', 'demand', 'pressure',
+      'interest', 'awareness', 'concern', 'competition', 'popularity',
+      'importance', 'inequality', 'emissions', 'costs', 'prices', 'rates',
+      'levels', 'dependence', 'influence', 'income', 'tax', 'risk'])
+    const DETERMINERS = new Set(['the', 'a', 'an', 'this', 'that', 'these',
+      'those', 'their', 'its', 'his', 'her', 'our', 'your', 'my', 'each',
+      'every', 'any', 'some', 'no', 'other', 'another', 'one', 'two',
+      'more', 'most', 'much', 'many', 'several', 'all', 'both', 'such'])
+    const insteadOfOk = (en, span) => {
+      const after = (en.slice(span.end).match(/[A-Za-z']+/g) || [])
+        .map(w => w.toLowerCase())
+      if (!after.length) return false
+      if (after[0].endsWith('ing')) return true
+      if (['simply', 'merely'].includes(after[0])) {
+        return Boolean(after[1]?.endsWith('ing'))
+      }
+      return DETERMINERS.has(after[0])
+        || ['it', 'them', 'this', 'that', 'these', 'those', 'one']
+          .includes(after[0])
+    }
+    const counts = { badInstead: 0, badGrowing: 0, badPrevent: 0,
+      badHints: 0, badMovableLinker: 0, badMovableSub: 0, metaChains: 0,
+      metaLabels: 0 }
+    for (const prompt of academic.prompts || []) {
+      const where = `${prompt.year}/${prompt.id}`
+      if (/key default|additional_lý do|B2g7|B1partialfix|B2_synthesis/
+          .test(prompt.task_type || '')) counts.metaLabels++
+      for (const vocab of prompt.tab2_vocabulary || []) {
+        if ((vocab.example_en || '').includes(
+            'embed within existing subjects major')) {
+          fail(`${where}: ví dụ từ vựng de1 sai trật tự từ: ${vocab.example_en}`)
+        }
+      }
+      for (const [stanceId, stance] of Object.entries(prompt.stances || {})) {
+        const label = stance.label || ''
+        if (/^Mặc định\b|^Lập trường mặc định/.test(label)
+            || /key default/.test(label)
+            || /^(Largely|Completely|Mainly|Positive|Negative)\b/.test(label)) {
+          counts.metaLabels++
+        }
+        if (prompt.year === 2026 && prompt.id === 'de110'
+            && stanceId === 'default' && label !== 'Chủ yếu tích cực') {
+          fail(`2026/de110: nhãn lập trường chính phải là “Chủ yếu tích cực”, hiện “${label}”`)
+        }
+        for (const chain of stance.tab4_argument_chain || []) {
+          if (chain.includes('_')
+              || /\b(synthesis|integrated|primary|default)\b/i.test(chain)
+              || /additional_lý do|B2g7|B1partialfix|B2_synthesis/.test(chain)) {
+            counts.metaChains++
+          }
+        }
+        const slots = Object.fromEntries(
+          (stance.slots || []).map(s => [s.slot, s]))
+        for (const slot of stance.slots || []) {
+          if (prompt.year === 2025 && prompt.id === 'de95'
+              && /disagree/.test(stanceId)
+              && ['intro2', 'conclusion'].includes(slot.slot)) {
+            if (/\bunnecessary\b/.test(slot.en)) {
+              fail(`2025/de95 ${stanceId}/${slot.slot}: strawman “unnecessary” thay cho “not essential” của đề`)
+            }
+            if (!slot.en.includes('not essential')
+                && !(stanceId === 'completely_disagree'
+                     && slot.slot === 'conclusion'
+                     && slot.en.includes('important ways')
+                     && slot.en.includes('do not guarantee'))) {
+              fail(`2025/de95 ${stanceId}/${slot.slot}: phải bác bỏ đúng “not essential”`)
+            }
+          }
+        }
+        for (const entry of stance.tab3_sentence_structure || []) {
+          const slot = slots[entry.slot]
+          if (!slot) continue
+          if (entry.formula !== slot.structure || entry.example_en !== slot.en) {
+            fail(`${where}/${stanceId}/${entry.slot}: tab3 formula/example_en không khớp slot`)
+          }
+          const cloze = entry.cloze
+          if (cloze?.span) {
+            const answers = (cloze.answers || []).map(a => a.toLowerCase())
+            const original = cloze.span.text.toLowerCase()
+            if ((answers.includes('instead of') && original === 'rather than'
+                  && !insteadOfOk(slot.en, cloze.span))
+                || (answers.includes('rather than') && original === 'instead of'
+                  && !insteadOfOk(slot.en, cloze.span))) counts.badInstead++
+            if (['growing', 'increasing'].includes(original)
+                && answers.some(a => ['growing', 'increasing'].includes(a)
+                    && a !== original)) {
+              const head = (slot.en.slice(cloze.span.end)
+                .match(/[A-Za-z']+/) || [''])[0].toLowerCase()
+              if (!GROWING_HEADS.has(head)) counts.badGrowing++
+            }
+            if (['prevent', 'avoid'].includes(original)
+                && answers.some(a => ['prevent', 'avoid'].includes(a)
+                    && a !== original)
+                && /suffering/i.test(slot.en.slice(cloze.span.end,
+                    cloze.span.end + 30))) counts.badPrevent++
+            const hint = cloze.hintVi || ''
+            const en = slot.en
+            const wrongHint =
+              (['disadvantages', 'advantages'].includes(original)
+                && hint.startsWith('Động từ'))
+              || (/\bwaste (habits|material|reduction)\b/i.test(en)
+                && original === 'waste' && hint.startsWith('Động từ'))
+              || (/\ba separate (reason|journey|meal|visit)\b/i.test(en)
+                && original === 'separate' && hint.startsWith('Động từ'))
+              || (/\bwork (hard|long shifts)\b/i.test(en)
+                && original === 'work' && hint.includes('Danh từ bổ nghĩa'))
+              || (/\bwork experience\b/i.test(en) && original === 'work'
+                && hint.startsWith('Động từ'))
+              || (/\bpractice (in|through)\b/i.test(en)
+                && original === 'practice' && hint.startsWith('Động từ'))
+              || (/\brespond to needs that\b/i.test(en)
+                && original === 'needs' && hint.startsWith('Động từ'))
+              || (/\bthat appeared in\b/i.test(en) && original === 'appeared'
+                && hint.includes('Phân từ'))
+              || (/\bis also crucial for\b/i.test(en)
+                && original === 'crucial'
+                && !hint.includes('Tính từ vị ngữ'))
+              || (original.endsWith('ing') && hint.startsWith('Tính từ')
+                && /\b(whether|support|favour|justify|fears|from|aimed at)\s+\w*ing\b/i
+                  .test(en))
+            if (wrongHint) counts.badHints++
+          }
+          const assemblies = Array.isArray(entry.assembly)
+            ? entry.assembly : entry.assembly ? [entry.assembly] : []
+          for (const assembly of assemblies) {
+            const chunks = Object.fromEntries(
+              (assembly.chunks || []).map(c => [c.id, c]))
+            for (const movable of assembly.movable || []) {
+              for (const id of movable.ids || []) {
+                const text = String(chunks[id]?.text || '').trim().toLowerCase()
+                if (NON_FINAL_LINKERS.has(text.replace(/,$/, ''))) {
+                  counts.badMovableLinker++
+                }
+                if (/^(because|since|unless|although|even though|even if|whereas|if)\b/
+                    .test(text)) {
+                  const idx = slot.en.toLowerCase().indexOf(text.slice(0, 20))
+                  const preceding = idx > 0 ? slot.en.slice(0, idx) : ''
+                  if (preceding.includes(';')
+                      || /,\s+(but|and|yet|so)\s+/.test(preceding)
+                      || /\b(but|and)\s+(I|we|they|he|she|it|this|these|those)\b/
+                        .test(preceding)) counts.badMovableSub++
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    if (counts.badInstead) fail(`cloze instead of/rather than sai ngữ cảnh: ${counts.badInstead}`)
+    if (counts.badGrowing) fail(`cloze growing/increasing ngoài whitelist: ${counts.badGrowing}`)
+    if (counts.badPrevent) fail(`cloze prevent/avoid + suffering: ${counts.badPrevent}`)
+    if (counts.badHints) fail(`gợi ý loại từ sai thang (disadvantages/waste/separate/work/practice/needs/appeared/crucial/gerund): ${counts.badHints}`)
+    if (counts.badMovableLinker) fail(`linker không đứng cuối câu bị movable: ${counts.badMovableLinker}`)
+    if (counts.badMovableSub) fail(`mệnh đề phụ movable qua dấu chấm phẩy/đẳng lập: ${counts.badMovableSub}`)
+    if (counts.metaChains) fail(`chuỗi lập luận còn mã máy/meta: ${counts.metaChains}`)
+    if (counts.metaLabels) fail(`nhãn lập trường còn Mặc định/mã máy/tiếng Anh: ${counts.metaLabels}`)
+    console.log('re-sample guards:', counts)
+  }
+
+  const indexSource = readFileSync('index.html', 'utf8')
+  if (indexSource.includes('(${code})') || indexSource.includes("default: 'Mặc định'")) {
+    fail('index.html: menu còn hiển thị mã stance/route thô hoặc nhãn Mặc định')
+  }
+  if (readFileSync('language-lab.js', 'utf8').includes('Đã loại')) {
+    fail('language-lab.js: Tab 2 còn bookkeeping “Đã loại...”')
+  }
+}
+
 console.log('overlay:', {
   source: overlaySource,
   topics: overlay ? Object.keys(overlay.topics).length : 0,
