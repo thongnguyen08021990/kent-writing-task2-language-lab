@@ -1,0 +1,136 @@
+# Language Lab academic-v2 — fix report
+
+Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
+No push, no deploy, no merge to main. Local commits only.
+
+## What was merged
+
+Inputs: `fragments/batch-A..P.json`, `pilot/pilot-data.json`,
+`fragments/ipa-full.csv`, `fragments/lab-topics-fixed.js`, plus the already
+rewritten tab logic in `language-lab.js` / `index.html` / `check.js`.
+Merge script: `fix/merge.py`; resolution/coverage/IPA generator:
+`fix/resolution.py`. Both are committed so the merge is reproducible.
+
+Order of application: pilot primary slots first (2025 de21/de53/de69,
+2026 de120/de151, guided de1), then batches A–P (primary slots and/or
+`slot_patches` in each batch's schema variant, including batch C
+`applies_to`, batch E field-level patches + 2 inserts, batch G
+alternative-route patches, batch H extra patches), then a systemic pass
+over **all** routes, then `academic-v2.json` is built from the merged data.
+
+### Counts (from `fix/merge-stats.json`)
+
+| Item | Count |
+|---|---:|
+| Prompts in academic-v2 | 270 (115 + 155) |
+| Tab 1 paraphrases | 540 (2/prompt) |
+| Tab 2 vocabulary items | 3,240 (12/prompt) |
+| Stances in academic-v2 | 621 (619 base + guided-positive/negative) |
+| Primary/guided slots in academic-v2 (tab 3) | 8,177 |
+| Tab 4 argument chains | 621 stances |
+| Primary slots applied from fragments | 4,615 |
+| Slot-patch targets applied | 1,170 (+2 inserted synthesis slots) |
+| Records total after merge | 16,024 |
+| Records touched editorially | 5,727 |
+| Records systemic-only (mostly alternative routes) | 10,297 |
+| Cues dropped as non-verbatim | 540 |
+| Attested cues derived (empty/invalid/linker-only) | 2,980 |
+| Ideas re-gisted (`idea != vi`, incl. truncated editorial gists) | 12,007 |
+| Function-specific structures derived | 10,335 |
+| Routes reordered to fragment slot order | 7 |
+
+### Systemic pass (all routes, incl. alternative)
+
+- `words`: only cues occurring verbatim with word boundaries in `en` are
+  kept (exact casing from the sentence, de-duplicated, contained cues
+  dropped); empty/invalid/linker-only cue sets get a derived attested cue
+  (tab-2 vocab term attested in the sentence first, otherwise the best
+  content-word window). Result: 0 empty `words`, 0 invalid cues.
+- `idea`: gist different from `vi` everywhere (0 `idea == vi`), including
+  re-gisting truncated editorial ideas that ended mid-phrase.
+- `structure`: generic fallback descriptions replaced with a
+  function-specific frame (by canonical title function) naming the slot's
+  key cue. Detailed titles (e.g. `Luận điểm chính (nhượng bộ)`,
+  `Báo trước hai phần`) classify via title-prefix rules in
+  `language-lab.js`, with concession/contrast modifiers.
+- No `undefined`/`null`/TODO/placeholder text in displayed fields (0 records).
+- `lab-topics.js` replaced verbatim with `fragments/lab-topics-fixed.js`
+  (270 entries; 471/540 IPA strings changed from the eSpeak original).
+
+### ID preservation and exceptions
+
+Topic/stance/route/slot IDs are preserved, including mapping fragment
+shorthand/generic slot names onto long base IDs (batch H `b2s3–b2s5`,
+`alt_s3`). Two documented exceptions, both from the fragments themselves:
+
+1. Guided-positive (`handwriting.json`): old Body 2 slots
+   `benefit/concede/compare` + conclusion `overall` are replaced by the
+   rewritten five-sentence Body 2 `b2s1–b2s5` + `conclusion` (pilot/batch H).
+2. 2025 de67 integrated: `b2_synthesis_c` inserted after `b2s5` in both
+   Body 2 routes (batch E insert patches).
+
+Stance counts are unchanged (2025: 283, 2026: 336; branches 1,407/1,368).
+The proposed new `positive` stance for 2026 de1 and other missing stances
+were **not** added — see `remaining-issues.md`.
+
+## Findings resolution (`resolution.csv`, 1,618 rows)
+
+| Status | Count |
+|---|---:|
+| Fixed | 1,290 |
+| Pending | 328 |
+| Rejected | 0 |
+
+Pending breakdown: 259 topic-pair/IPA findings whose IPA is
+`url-recorded` only (217 entries; relation/condition fixed, dictionary-page
+verification pending), 62 alternative-route semantic findings (systemic
+pass only, no editorial rewrite of that route combination), 7 missing-stance
+findings. P0: 15 Fixed, 5 Pending (all five are alternative-route
+attribution in 2026 de31/de35/de40/de50/de59 Body 1 `b1s1`, where the
+primary route was fixed but the alternative route still says
+“Supporters of this view…”). No finding was rejected; unresolved items are
+Pending rather than rejected. Mapping: topic-pair → `lab-topics.js` +
+academic-v2 tab 2; slot → patch/primary slot in base JSON + tab 3/tab 4;
+tab logic → `language-lab.js`; UI → `index.html`. Each row carries
+`status`, `resolution`, and `location`.
+
+`coverage-after.csv`: 16,060 rows (year/topic/stance/section/route/tab),
+11,449 `pass`, 4,611 `issue` (alternative routes: vocab/structure/linking
+are systemic-only). `ipa-sources.csv`: 270 entries from `ipa-full.csv` —
+20 verified, 1 verified phrase-entry, 32 composed from verified parts,
+217 pending dictionary verification.
+
+## Check output (`node check.js`, exit 0)
+
+```
+{ year: 2025, topics: 115, profiles: 283, branches: 1407 }
+{ year: 2026, topics: 155, profiles: 336, branches: 1368 }
+systemic: { ideaEqualsVi: 0, placeholderRecords: 0, emptyWords: 0, invalidCues: 0 }
+classifier: { records: 16024, unknownFn: 0, reviewFn: 637, titles: 94 }
+cue coverage: 2025 records 8087 cues 11586 invalid 0; 2026 records 7937 cues 13674 invalid 0
+overlay: { source: 'academic-v2.json', topics: 270, stances: 621, records: 8177,
+  coveragePct: 51.03, vocabRecords: 4440, relationRecords: 8177,
+  clozeCount: 0, assemblyCount: 0, functionMismatch: 0, unmatchedRecords: 0 }
+check.js: OK
+```
+
+`check.js` was strengthened: unknown sentence function, empty/invalid
+cues, `idea == vi`, and placeholder text are now failures, not warnings.
+
+## Honest limits
+
+- Structural/systemic validation only in this merge; no independent
+  semantic sample of the merged primary routes was run here, and
+  alternative-route semantics remain Pending (above).
+- Derived cues/gists/frames on systemic-only records are mechanical and
+  attested/function-specific, but they are not editorial writing; they
+  need spot-checking before learner-facing release.
+- Tab-2 IPA source URLs are recorded per item; dictionary pages were not
+  fetched per item in this merge (hence the `url-recorded` Pending set).
+- No cloze/assembly overlay data exists yet (`clozeCount: 0`,
+  `assemblyCount: 0`); the UI shows frames/examples and does not invent
+  exercises or grade alternative word orders wrong.
+- UI was not visually QA'd at 390/1440 px in this merge (no live browser
+  in this session); tab/state logic is covered by `check.js` unit tests
+  and code inspection only.
+- Nothing was pushed or deployed. Merge/deploy needs separate Owner approval.
