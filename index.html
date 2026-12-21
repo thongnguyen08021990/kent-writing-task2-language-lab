@@ -1,0 +1,38 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KENT · Task 2 Language Lab Audit</title>
+<style>body{margin:auto;padding:16px;max-width:980px;color:#142e47;font:16px Arial}nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}label{display:grid;gap:6px;max-width:100%}select{padding:8px;max-width:100%;min-width:0}#lab{border-radius:14px;overflow:hidden}</style>
+<h2>Language Lab · Audit</h2><nav></nav><div id="lab" class="gw-lab"></div>
+<script type="module">
+import {languageLab} from './language-lab.js'
+const names=['Năm','Đề','Lập trường','Body 1','Body 2']
+const banks=await Promise.all([2025,2026].map(y=>fetch(y+'.json').then(r=>r.json())))
+const samples=await fetch('handwriting.json').then(r=>r.json())
+for(const [name,rows] of Object.entries(samples)){
+ const get=k=>Object.fromEntries(Object.entries(rows).filter(([,v])=>v.section===k))
+ banks[1].de1.stances['guided-'+name]={intro:get('intro'),body1:{sample:get('body1')},body2:{sample:get('body2')},conclusion:get('conclusion')}
+}
+const menus=names.map((name,i)=>{
+ const label=document.createElement('label'),menu=document.createElement('select')
+ label.append(name,menu);document.querySelector('nav').append(label)
+ menu.onchange=()=>show(i)
+ return menu
+})
+function show(i,values=[]){
+ function choose(j,keys){
+  const s=menus[j]
+  if(j>i&&!(i===3&&j===4)){
+   s.replaceChildren(...keys.map(k=>new Option(k,k)))
+   if(keys.includes(values[j]))s.value=values[j]
+  }
+  return s.value
+ }
+ const year=choose(0,['2025','2026']),bank=banks[year-2025]
+ const id=choose(1,Object.keys(bank)),t=bank[id]
+ const stance=choose(2,Object.keys(t.stances)),s=t.stances[stance]
+ const a=choose(3,Object.keys(s.body1)),b=choose(4,Object.keys(s.body2))
+ history.replaceState(null,'','#'+menus.map(m=>encodeURIComponent(m.value)).join('/'))
+ const rows={...s.intro,...s.body1[a],...s.body2[b],...s.conclusion}
+ languageLab(document.querySelector('#lab'),{...t,id},new Map(Object.entries(rows)),{intro:'Introduction',body1:'Body 1',body2:'Body 2',conclusion:'Conclusion'},i===4?'body2':'body1',year)
+}
+show(-1,location.hash.slice(1).split('/').map(decodeURIComponent))
+</script></html>
