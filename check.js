@@ -305,7 +305,7 @@ function checkAssembly(assembly, en, where) {
       && chunks[positions[1] + 1]?.role === 'main_clause'
     const reopenMedial44 = positions.length
       && positions.every((pos, i) => pos === positions[0] + i)
-      && /^(because|although|even though|since|if|it is (argued|claimed|believed|suggested|said))\b/i
+      && /^(because|although|even though|even when|even if|whereas|when|while|since|unless|so that|before|after|rather than|if|it is (argued|claimed|believed|suggested|said))\b/i
         .test(String(chunks[positions[0]]?.text || '').trim())
       && gids.every(id => {
         const form = (group?.variants || group?.forms)?.[id]
@@ -344,7 +344,7 @@ function checkAssembly(assembly, en, where) {
     // when bị cắt mảnh (#20 and supervised practice, #25 and
     // targeted feedback;) movable theo khối thì hợp lệ.
     const adjunctSplitGroup37 = gids.length >= 2
-      && /^(even though|when|while)\b/i.test(
+      && /^(even though|even when|even if|whereas|when|while|because|since|although|unless|so that|before|after|if)\b/i.test(
         chunks.find(c => c.id === gids[0])?.text || '')
     for (const id of gids) {
       const chunk = chunks.find(c => c.id === id)
@@ -5012,7 +5012,7 @@ if (overlay) {
   if (multiRecords24 !== 289 || multiParts24 !== 587
       || renderParts24 !== 8592 || movableGroups24 !== 2375
       || mainAdjunctMovable24 !== 416
-      || altOrdersChecked24 !== 2302 // REOPEN C26: checker nhận thêm trật tự tự nhiên cho nhóm movable thô
+      || altOrdersChecked24 !== 2294 // REOPEN2 C25 checker rejects 8 scope-wrong alt orders // REOPEN C26: checker nhận thêm trật tự tự nhiên cho nhóm movable thô
       || ratherThanTotal24 !== 184 || conclusions24 !== 308
       || attIn24 !== 2534 || attExp24 !== 706
       || exampleTotal24 !== 3240
@@ -5362,7 +5362,13 @@ if (overlay) {
                 || [])[1]?.toLowerCase())
             const tail = heads.slice(-2)
             if (tail.includes('although')
-                && tail.some(h => h === 'while')) {
+                && tail.some(h => h === 'while')
+                // REOPEN2: while cố định trong bổ ngữ + although
+                // cuối câu nhượng bộ cho cả lập trường là tự nhiên
+                // (de92/de102 intro2); chỉ tính xấu khi while là
+                // nhóm movable xếp chồng với although.
+                && part.movable.some(g => (g.ids || [])
+                    .includes(order[order.length - 2]))) {
               counts32.whileAlthoughFinalAccepted++
             }
             for (let i = 1; i < heads.length - 1; i++) {
@@ -5829,7 +5835,14 @@ if (overlay) {
             // Round 37 (D): main > concession > because stack
             // cuối bị từ chối, không còn ngoại lệ medial.
             for (let i = 0; i + 1 < tailHeads.length; i++) {
-              if (badFinalPair34(tailHeads[i], tailHeads[i + 1])) {
+              const ifSince34 = tailHeads[i] === 'if'
+                && tailHeads[i + 1] === 'since'
+                && ids.indexOf(order.find(id =>
+                    /^since\b/i.test(byId34(id)?.text || '')))
+                  < ids.indexOf(order.find(id =>
+                    /^if\b/i.test(byId34(id)?.text || '')))
+              if (!ifSince34
+                  && badFinalPair34(tailHeads[i], tailHeads[i + 1])) {
                 counts34.finalStackBadAccepted++
               }
             }
@@ -5954,6 +5967,8 @@ if (overlay) {
           }
           if (/^[a-z]+(tion|sion|ness|ment|ity|ance|ence|ism|ship|hood)$/i
                 .test(text)
+              // REOPEN2: freelance là tính từ thật dù đuôi -ance.
+              && text.toLowerCase() !== 'freelance'
               && slot.labelVi === 'tính từ bổ nghĩa') {
             counts34.chipNounSuffixAdj++
           }
@@ -7148,13 +7163,16 @@ if (overlay) {
     ['c4', 'adverbial',
       'rather than a meaningful contribution to progress.']], []),
     ['c4', 'c1', 'c2', 'c3'], '#16 rather than + NP sau viewed as')
-  reject35(asm35([
+  // REOPEN2 C26: rather-than + NP tương phản sau mệnh đề chính
+  // duy nhất đưa lên đầu được (confirm-D de2 specialised
+  // devices); guard round-35 cũ kỳ vọng ngược lại.
+  accept35(asm35([
     ['c1', 'subject_np', 'Facilities'],
     ['c2', 'verb_phrase', 'can be located'],
     ['c3', 'complement', 'according to residents’ needs'],
     ['c4', 'adverbial', 'rather than the availability of sponsors.']],
     []), ['c4', 'c1', 'c2', 'c3'],
-    'rather than + NP ngoài mẫu viewed as không suy movable')
+    'REOPEN2 rather than + NP tương phản đưa lên đầu')
   accept35(asm35([
     ['c1', 'subject_np', 'Any selective admission'],
     ['c2', 'verb_phrase', 'should be reviewed'],
@@ -9271,8 +9289,11 @@ assert.equal(deriveRelation({
     ['c6', 'main_clause',
       'simply placing fewer pupils in an unchanged lecture format may offer little advantage.']],
     [])
-  accept37(whenSplit37, ['c4', 'c5', 'c1', 'c2', 'c3', 'c6'],
-    '#25 when + and NP đưa lên đầu')
+  // REOPEN2 integrator correction: fronting when + and NP
+  // drops the semicolon and run-ons the second independent
+  // clause onto the main clause (de75), so C25-rejected.
+  reject37(whenSplit37, ['c4', 'c5', 'c1', 'c2', 'c3', 'c6'],
+    '#25 when + and NP đưa lên đầu làm mất chấm phẩy, dính mệnh đề độc lập thứ hai')
   accept37(whenSplit37, ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'],
     '#25 trật tự gốc')
   reject37(whenSplit37, ['c1', 'c2', 'c3', 'c6', 'c4', 'c5'],
@@ -9486,7 +9507,12 @@ assert.equal(deriveRelation({
                 // REOPEN C18: who misses a [deadline] can… là tân
                 // ngữ của động từ quan hệ, không phải chủ ngữ.
                 && !/\bwho\s+(?:only\s+|often\s+)?[a-z]+s\s+(?:a|an|the)$/i
-                  .test(before38)) {
+                  .test(before38)
+                // REOPEN2: resist that [pressure] may… là tân ngữ
+                // của resist, không phải chủ ngữ mệnh đề quan hệ.
+                && !['resist', 'monitor', 'impersonate', 'label',
+                    'prompt', 'absorb', 'acquire', 'retrieve',
+                    'answer'].includes(beforeDet38)) {
               if (sl.labelVi === 'danh từ đầu cụm tân ngữ') {
                 counts38.personObjectBad++
               }
@@ -10819,6 +10845,9 @@ assert.equal(deriveRelation({
     'personHeadModifierBad', 'openerSubjectBad',
     'proneAdjectiveBad',
     'whileFrontedFromColonAccepted', 'ifInsideSinceAccepted',
+    // REOPEN2 integrator: even though before because's
+    // and-verb severs coordination (de79), now bad not good.
+    'evenThoughBeforeAndAccepted',
     'evenThoughBeforeAndNpAccepted', 'variantMedialMissingBad',
     'variantPluralBad',
     'correctedWordsBad']
@@ -10829,8 +10858,7 @@ assert.equal(deriveRelation({
     'personHeadGood', 'openerSubjectGood',
     'proneAdjectiveGood', 'forExampleAdjunctAccepted',
     'forExampleVerbObjectAccepted',
-    'whileAfterColonAccepted', 'ifBeforeSinceAccepted',
-    'evenThoughBeforeAndAccepted']
+    'whileAfterColonAccepted', 'ifBeforeSinceAccepted']
   if (bad40.some(k => counts40[k] !== 0)
       || good40.some(k => counts40[k] === 0)
       // Round-41 recount on synced data (frozen-base counts
@@ -10838,12 +10866,12 @@ assert.equal(deriveRelation({
       // REOPEN C32/C26: pin exact sau derivation (precedence
       // thực base 21310, pin cũ 21308 làm mutation -1 lọt;
       // derivation C26 lọc cặp chạm nhóm movable mới).
-      || counts40.movableGroups40 < 4386
-      || counts40.precedencePairs40 < 20961
+      || counts40.movableGroups40 !== 4687
+      || counts40.precedencePairs40 !== 20500
       || counts40.recordVocab40 < 7376
-      || counts40.finalForms41 < 4520
-      || counts40.initialForms42 < 4581
-      || counts40.medialForms42 < 2078
+      || counts40.finalForms41 !== 4945
+      || counts40.initialForms42 !== 5006
+      || counts40.medialForms42 !== 2475
       || counts40.substitutionTests42 < 108
       || counts40.guidedStances42 !== 2
       || counts40.severedCoord41 !== 0
@@ -10861,9 +10889,10 @@ assert.equal(deriveRelation({
       + 'might still apply to several universities.',
     'For example, a school leaver interested in technical '
       + 'repair might still apply to several universities.'),
-    // Class-closure C18: mạo từ a nằm ngoài slot nên nhãn là
-    // đầu cụm chủ ngữ, không phải cả cụm danh từ.
-    { labelVi: 'danh từ đầu cụm chủ ngữ', type: 'content' },
+    // REOPEN2 C18: school leaver là bổ nghĩa + đầu cụm trong
+    // slot nên nhãn cả cụm chủ ngữ; mạo từ a ngoài slot chặn
+    // chip cụm danh từ (guard determinerOutsideNpChipBad).
+    { labelVi: 'cụm danh từ chủ ngữ', type: 'noun_phrase' },
     'round40 chip school leaver subject head')
   assert.deepEqual(chip40(
     'an engineering student who studies public [nội dung] '
@@ -10924,7 +10953,8 @@ assert.equal(deriveRelation({
   assert.deepEqual(chip40(
     'a child might play a [nội dung] outdoors.',
     'a child might play a short game outdoors.'),
-    { labelVi: 'danh từ đầu cụm tân ngữ', type: 'content' },
+    // REOPEN2 C18: short game bổ nghĩa + đầu cụm trong slot.
+    { labelVi: 'cụm danh từ tân ngữ', type: 'noun_phrase' },
     'round40 chip short game object head (C18)')
   assert.deepEqual(chip40(
     'athletes can still inspire young [nội dung] through '
@@ -11044,7 +11074,8 @@ assert.equal(deriveRelation({
   assert.equal(label42(
     'something that every [nội dung] owns.',
     'something that every popular child owns.'),
-    'danh từ đầu cụm chủ ngữ',
+    // REOPEN2 C18: popular child bổ nghĩa + đầu cụm trong slot.
+    'cụm danh từ chủ ngữ',
     'round42 popular child đầu cụm chủ ngữ (C18)')
   assert.equal(label42(
     'predict how [tính từ bổ nghĩa] retirement savings will have to last.',
@@ -11165,8 +11196,12 @@ assert.equal(deriveRelation({
       'even though they protect employees.']],
     ['c6'], [['c1', 'c2'], ['c2', 'c3'], ['c3', 'c4'],
       ['c4', 'c5']])
-  accept40(evenThough40, ['c1', 'c2', 'c3', 'c4', 'c6', 'c5'],
-    'even though trước and + động từ')
+  // REOPEN2 integrator correction: even though inserted
+  // between because and its and-verb severs the coordination
+  // ("...mainly negative because they restrict..., even
+  // though..., and make it harder", de79), so C25-rejected.
+  reject40(evenThough40, ['c1', 'c2', 'c3', 'c4', 'c6', 'c5'],
+    'even though trước and + động từ cắt phối hợp because')
   reject40(evenThough40, ['c1', 'c2', 'c6', 'c3', 'c4', 'c5'],
     'negative: even though giữa chủ ngữ và bổ ngữ')
   // Variant medial render khớp nội dung chunk gốc.
@@ -11359,8 +11394,8 @@ assert.equal(deriveRelation({
   const programme43 = slot43(
     'A [cụm danh từ chủ ngữ] combining work and study can help.',
     'A community programme combining work and study can help.')
-  assert.equal(programme43.labelVi, 'danh từ đầu cụm chủ ngữ',
-    'C18 mạo từ ngoài slot hạ nhãn cả cụm xuống đầu cụm')
+  assert.equal(programme43.labelVi, 'cụm danh từ chủ ngữ',
+    'REOPEN2 C18 community programme là bổ nghĩa + đầu cụm trong slot')
   assert(!programme43.chip,
     'C20 mạo từ ngoài slot không chip cụm danh từ')
   assert.equal(slot43(
@@ -11672,6 +11707,265 @@ assert.equal(deriveRelation({
     fail(`reopen guards ${JSON.stringify(reopen44)}`)
   }
   console.log('reopen corpus guards:', reopen44)
+
+  // REOPEN2 C18/C19 ca đặt tên (confirm-D): nhãn constituent.
+  assert.equal(slot43(
+    'Social media and [cụm danh từ bổ nghĩa] often amplify trends.',
+    'Social media and fan culture often amplify trends.').labelVi,
+    'cụm danh từ chủ ngữ', 'REOPEN2 fan culture là vế chủ ngữ phối hợp')
+  assert.equal(slot43(
+    'Students find a [danh từ đầu cụm tân ngữ] boring.',
+    'Students find a textbook chapter boring.').labelVi,
+    'cụm danh từ tân ngữ', 'REOPEN2 textbook chapter bổ nghĩa + đầu cụm')
+  assert.equal(slot43(
+    'They set aside funds to monitor the [danh từ đầu cụm sau giới từ].',
+    'They set aside funds to monitor the water.').labelVi,
+    'danh từ đầu cụm tân ngữ', 'REOPEN2 water là tân ngữ của monitor')
+  assert.equal(slot43(
+    'A pupil able to resist that [danh từ đầu cụm sau giới từ] may avoid harm.',
+    'A pupil able to resist that pressure may avoid harm.').labelVi,
+    'danh từ đầu cụm tân ngữ', 'REOPEN2 pressure là tân ngữ sau that hạn định')
+  assert.equal(slot43(
+    'Museums make a [danh từ bổ nghĩa] range of people visit.',
+    'Museums make a wide range of people visit.').labelVi,
+    'tính từ bổ nghĩa', 'REOPEN2 wide là tính từ')
+  assert.equal(slot43(
+    'Noticing that [từ chỉ số lượng bổ nghĩa] emphasises crop losses.',
+    'Noticing that one emphasises crop losses.').labelVi,
+    'đại từ làm chủ ngữ', 'REOPEN2 one là đại từ chủ ngữ')
+  assert.equal(slot43(
+    '[danh từ bổ nghĩa] employers often recruit graduates.',
+    'Big employers often recruit graduates.').labelVi,
+    'tính từ bổ nghĩa', 'REOPEN2 Big là tính từ')
+  assert.equal(slot43(
+    'Training can offer young [cụm danh từ bổ nghĩa] alternatives.',
+    'Training can offer young people legitimate alternatives.').labelVi,
+    'đầu cụm tân ngữ gián tiếp + tính từ bổ nghĩa',
+    'REOPEN2 people legitimate bị cắt khỏi hai cụm khác nhau')
+
+  // REOPEN2 C26/C25 ca đặt tên + C27 Or thường.
+  accept43(asm43([
+    ['c1', 'subject_np', 'Teachers'], ['c2', 'verb_phrase', 'may therefore see'],
+    ['c3', 'complement', 'more impatience'],
+    ['c4', 'subordinate_clause',
+      'even when the programme itself contained nothing aggressive.']]),
+    ['c4', 'c1', 'c2', 'c3'], 'REOPEN2 C26 even-when đưa lên đầu')
+  accept43(asm43([
+    ['c1', 'subject_np', 'Simple games'],
+    ['c2', 'verb_phrase', 'can often be played'],
+    ['c3', 'prepositional_phrase', 'with common objects or open space'],
+    ['c4', 'adverbial', 'rather than specialised devices.']]),
+    ['c4', 'c1', 'c2', 'c3'], 'REOPEN2 C26 rather-than NP đưa lên đầu')
+  const whenSemi45 = asm43([
+    ['c1', 'subject_np', 'Hosting an international sporting event'],
+    ['c2', 'verb_phrase', 'can be'], ['c3', 'complement', 'beneficial'],
+    ['c4', 'subordinate_clause',
+      'when existing infrastructure, realistic budgets and long-term use plans limit the financial risk;'],
+    ['c5', 'main_clause',
+      'without those conditions, prestige alone does not justify the cost.']])
+  // Integrator correction: fronting that when-clause drops the
+  // semicolon and run-ons the second independent clause onto
+  // the main clause (de75 hand-sample), so it is C25-rejected,
+  // not a C26 natural order.
+  reject43(whenSemi45, ['c4', 'c1', 'c2', 'c3', 'c5'],
+    'REOPEN2 C25 when trước mệnh đề chấm phẩy đưa lên đầu làm mất chấm phẩy, dính mệnh đề độc lập thứ hai')
+  reject43(whenSemi45, ['c1', 'c2', 'c3', 'c5', 'c4'],
+    'REOPEN2 C25 when xuống cuối sau mệnh đề chấm phẩy dính sai mệnh đề')
+  // REOPEN2 integrator C25 named (hand-sample blocking):
+  // fragment after coordinated main, severed and-coordination.
+  reject43(asm43([
+    ['c1', 'subject_np', 'Major cities'], ['c2', 'verb_phrase', 'become'],
+    ['c3', 'complement', 'overcrowded'],
+    ['c4', 'subordinate_clause',
+      'when they concentrate jobs and education'],
+    ['c5', 'verb_phrase',
+      'but cannot expand housing and services fast enough.']]),
+    ['c1', 'c2', 'c3', 'c5', 'c4'],
+    'REOPEN2 C25 when xuống cuối sau vế but đã kết thúc câu là fragment')
+  reject43(asm43([
+    ['c1', 'subject_np', 'I'], ['c2', 'verb_phrase', 'regard'],
+    ['c3', 'complement', 'the trend as a negative development'],
+    ['c4', 'subordinate_clause',
+      'because fame makes poor behaviour seem acceptable to some young fans'],
+    ['c5', 'verb_phrase',
+      'and makes provocation look like a route to recognition,'],
+    ['c6', 'concession_clause',
+      "even though a star's talent or persistence can still inspire ambition."]]),
+    ['c6', 'c4', 'c1', 'c2', 'c3', 'c5'],
+    'REOPEN2 C25 because đưa lên đầu cắt phối hợp and makes khỏi mệnh đề because')
+  assert.equal(assembleChunkText([
+    'Because neither side has appointed the staff',
+    'Or set aside the funds to monitor the water,',
+    'two neighbouring countries might sign an agreement'],
+    'x or y'),
+    'Because neither side has appointed the staff or set aside the funds to monitor the water, two neighbouring countries might sign an agreement',
+    'REOPEN2 C27 Or giữa câu hạ thường')
+
+  // REOPEN2 guard corpus nhãn: sáu mẫu confirm-D phải bằng 0.
+  const reopen45 = { subjectConjunctModifier: 0, modifierHeadHeadOnly: 0,
+    determinerObjectAfterPrep: 0, adjectiveNounModifier: 0,
+    pronounSubjectQuantifier: 0, severedModifierNp: 0,
+    capitalOrAndMedial: 0, frames: 0, parts: 0 }
+  const clearAdj45 = new Set(['big', 'wide', 'modest', 'freelance',
+    'explicit', 'vague', 'outward', 'tactile', 'concrete', 'adverse',
+    'upward', 'abstract', 'highest', 'proper', 'worldwide',
+    'quickest', 'ill', 'faint', 'tougher', 'brisk', 'upfront'])
+  for (const rec of Object.values(overlay.records)) {
+    const frame = rec.frame
+    const en45 = rec.corrected?.en || rec.en || ''
+    if (frame?.pattern && frame.slots) {
+      reopen45.frames++
+      const lits45 = frame.pattern.split(/\[[^\]]*\]/)
+      const actuals45 = alignedSlotTexts(frame.pattern, en45) || []
+      frame.slots.forEach((slot, si) => {
+        const actual = String(actuals45[si] || '').trim()
+        const words = actual.toLowerCase().match(/[a-z][a-z'-]*/g) || []
+        const before = (lits45[si] || '').trim().toLowerCase()
+        const after = (lits45[si + 1] || '').trim().toLowerCase()
+        const prec = (before.match(/[a-z][a-z'-]*$/) || [])[0] || ''
+        const beforePrec = (before.replace(/\s*[a-z][a-z'-]*$/, '')
+          .match(/[a-z][a-z'-]*$/) || [])[0] || ''
+        const follow = (after.match(/^[a-z][a-z'-]*/) || [])[0] || ''
+        if (slot.labelVi === 'cụm danh từ bổ nghĩa'
+            && ['and', 'or'].includes(prec)
+            && /^(often|always|usually|can|could|should|will|would|may|might|must|is|are|was|were|has|have)\b/
+              .test(after)) reopen45.subjectConjunctModifier++
+        if (/^danh từ đầu cụm/.test(slot.labelVi)
+            && words.length >= 2) reopen45.modifierHeadHeadOnly++
+        if (slot.labelVi === 'danh từ đầu cụm sau giới từ'
+            && ['a', 'an', 'the', 'that', 'this', 'these', 'those']
+              .includes(prec)
+            && ['resist', 'monitor', 'impersonate', 'label',
+              'prompt', 'absorb', 'acquire', 'retrieve', 'answer']
+              .includes(beforePrec)) {
+          reopen45.determinerObjectAfterPrep++
+        }
+        if (slot.labelVi === 'danh từ bổ nghĩa'
+            && clearAdj45.has(words[0])) {
+          reopen45.adjectiveNounModifier++
+        }
+        if (/từ chỉ số lượng bổ nghĩa/.test(slot.labelVi)
+            && ['one', 'others'].includes(words[0])
+            && /^(emphasises|emphasizes|shows|argues|claims|believes|thinks|is|are|was|were|can|could|should|will|would|may|might|must|has|have)\b/
+              .test(after)) reopen45.pronounSubjectQuantifier++
+        if (slot.labelVi === 'cụm danh từ bổ nghĩa'
+            && words.length >= 2
+            && ['legitimate', 'unsure', 'far'].includes(words[words.length - 1])) {
+          reopen45.severedModifierNp++
+        }
+      })
+    }
+    const parts45 = Array.isArray(rec.assembly)
+      ? rec.assembly : [rec.assembly]
+    for (const part of parts45) {
+      if (!part?.chunks) continue
+      reopen45.parts++
+      for (const group of part.movable || []) {
+        (group.ids || []).forEach((id, gi) => {
+          if (gi === 0) return
+          const form = (group.variants || group.forms)?.[id]
+          const initial = String(form?.initial || '')
+          if (/^(Or|And)\b/.test(initial)) {
+            const rendered = assembleChunkText(
+              ['Because neither side has appointed the staff', initial],
+              'x or y and z')
+            if (/\s(Or|And)\b/.test(rendered)) {
+              reopen45.capitalOrAndMedial++
+            }
+          }
+        })
+      }
+    }
+  }
+  if (Object.entries(reopen45).some(([k, v]) =>
+      !['frames', 'parts'].includes(k) && v !== 0)
+      || reopen45.frames === 0 || reopen45.parts === 0) {
+    fail(`reopen2 guards ${JSON.stringify(reopen45)}`)
+  }
+  console.log('reopen2 corpus guards:', reopen45)
+
+  // REOPEN2 C32: bảy mutation che giấu (-1 + trùng/giả) phải bị
+  // isUsableOverlay từ chối; overlay gốc vẫn dùng được.
+  {
+    const mutate45 = fn => {
+      const ov = structuredClone(overlay)
+      return fn(ov) ? isUsableOverlay(ov) : null
+    }
+    const inAssembly45 = (ov, fn) => {
+      for (const r of Object.values(ov.records)) {
+        const parts = Array.isArray(r.assembly)
+          ? r.assembly : [r.assembly]
+        for (const a of parts) if (a && fn(a)) return true
+      }
+      return false
+    }
+    const c32 = [
+      mutate45(ov => inAssembly45(ov, a => {
+        if ((a.precedence || []).length < 2) return false
+        a.precedence.splice(0, 1)
+        a.precedence.push([...a.precedence[0]]); return true })),
+      mutate45(ov => inAssembly45(ov, a => {
+        if ((a.movable || []).length < 2) return false
+        a.movable.splice(0, 1)
+        a.movable.push(structuredClone(a.movable[0])); return true })),
+      mutate45(ov => inAssembly45(ov, a => {
+        for (const g of a.movable || []) {
+          const v = g.variants || g.forms
+          for (const id of g.ids || []) {
+            if (v?.[id]?.final) {
+              delete v[id].final; v.__fake45__ = { final: 'fake' }
+              return true
+            }
+          }
+        }
+        return false })),
+      mutate45(ov => {
+        for (const r of Object.values(ov.records)) {
+          const c = r.corrected?.words
+          if (Array.isArray(c) && c.length >= 2) {
+            c.splice(0, 1); c.push(structuredClone(c[0])); return true
+          }
+        }
+        return false }),
+      mutate45(ov => {
+        for (const s of Object.values(ov.stances || {})) {
+          const a = s.paraphrase?.analysisVi
+          if (Array.isArray(a) && a.length >= 2) {
+            a.splice(0, 1); a.push(structuredClone(a[0])); return true
+          }
+        }
+        for (const r of Object.values(ov.records)) {
+          if (Array.isArray(r.analysis) && r.analysis.length >= 2) {
+            r.analysis.splice(0, 1)
+            r.analysis.push(structuredClone(r.analysis[0])); return true
+          }
+        }
+        return false }),
+      mutate45(ov => {
+        for (const r of Object.values(ov.records)) {
+          for (const c of (Array.isArray(r.cloze) ? r.cloze : r.cloze ? [r.cloze] : [])) {
+            const a = c.answers || c.acceptedAnswers
+            if (Array.isArray(a) && a.length >= 2) {
+              a.splice(0, 1); a.push(a[0]); return true
+            }
+          }
+        }
+        return false }),
+      mutate45(ov => {
+        for (const r of Object.values(ov.records)) {
+          const v = r.vocab || r.recordVocab || r.vocabulary
+          if (Array.isArray(v) && v.length >= 2) {
+            v.splice(0, 1); v.push(structuredClone(v[0])); return true
+          }
+        }
+        return false }),
+    ]
+    if (!isUsableOverlay(overlay) || c32.some(v => v !== false)) {
+      fail(`reopen2 C32 masking mutations: ${JSON.stringify(c32)}`)
+    }
+    console.log('reopen2 C32 masking mutations rejected:',
+      c32.filter(v => v === false).length, '/', c32.length)
+  }
 }
 
 
@@ -11693,6 +11987,13 @@ for (const [script, args] of [
   // severed signatures (reopen_ovb --check).
   ['fix/reopen_sync.py', ['--check']],
   ['fix/reopen_ovb.py', ['--check', 'academic-v2.json']],
+  // REOPEN2 guards: C03/C11 task_type + C31 de113 pairing
+  // (reopen2_source --check), C21/C22 signatures
+  // (reopen2_ovb --check), source<->overlay formula mirror +
+  // de113 guidance parity (reopen2_sync --check).
+  ['fix/reopen2_source.py', ['--check']],
+  ['fix/reopen2_ovb.py', ['--check', 'academic-v2.json']],
+  ['fix/reopen2_sync.py', ['--check']],
 ]) {
   try {
     const out = execFileSync('python3', [script, ...args],

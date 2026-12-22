@@ -355,6 +355,52 @@ de108.completelyAgreeAnyPairing.ok =
 report.de108Pairing = de108
 const de108Bad = Object.entries(de108).filter(([, v]) => !v.ok).map(([n]) => n)
 
+// de113 route_guidance pairing locks (reopen2 C31): alt Body 1 +
+// primary Body 2 argues the same side twice in both largely_*
+// stances; hash entry auto-corrected to alt Body 2 with notice,
+// primary Body 2 disabled while alt Body 1 chosen, valid alt+alt
+// kept with guidance visible.
+const de113 = {}
+const de113Go = async (name, hash, waitExpr) => {
+  await page('Page.navigate', { url: `${base}#${hash}` })
+  await waitFor(waitExpr, `de113 ${name}`)
+  await waitFor(`!document.body.textContent.includes('Đang tải phân tích')`, `de113 ${name} analysis`)
+  await sleep(150)
+  de113[name] = await evaluate(DE108_STATE)
+  console.log(`de113 ${name}`, JSON.stringify(de113[name]))
+}
+await de113Go('largelyAgreeForbidden',
+  '2025/de113/largely_agree/g7_9_alt/primary/paraphrase/body1',
+  `document.querySelectorAll('nav select')[4].value === 'g7_9_alt'`)
+de113.largelyAgreeForbidden.ok =
+  de113.largelyAgreeForbidden.selects[3] === 'g7_9_alt'
+  && de113.largelyAgreeForbidden.selects[4] === 'g7_9_alt'
+  && de113.largelyAgreeForbidden.notice.includes('chăm sóc và điều trị người đang bệnh')
+  && de113.largelyAgreeForbidden.guidance.includes('Cách ghép hai thân bài')
+  && de113.largelyAgreeForbidden.guidanceHidden === false
+  && de113.largelyAgreeForbidden.body2Disabled.includes('primary')
+await de113Go('largelyDisagreeForbidden',
+  '2025/de113/largely_disagree/g7_9_alt/primary/paraphrase/body1',
+  `document.querySelectorAll('nav select')[4].value === 'g7_9_alt'`)
+de113.largelyDisagreeForbidden.ok =
+  de113.largelyDisagreeForbidden.selects[3] === 'g7_9_alt'
+  && de113.largelyDisagreeForbidden.selects[4] === 'g7_9_alt'
+  && de113.largelyDisagreeForbidden.notice.includes('khuyến khích lối sống lành mạnh')
+  && de113.largelyDisagreeForbidden.guidanceHidden === false
+  && de113.largelyDisagreeForbidden.body2Disabled.includes('primary')
+await de113Go('largelyAgreeValidAltAlt',
+  '2025/de113/largely_agree/g7_9_alt/g7_9_alt/paraphrase/body1',
+  `document.querySelectorAll('nav select')[4].value === 'g7_9_alt'`)
+de113.largelyAgreeValidAltAlt.ok =
+  de113.largelyAgreeValidAltAlt.selects[3] === 'g7_9_alt'
+  && de113.largelyAgreeValidAltAlt.selects[4] === 'g7_9_alt'
+  && de113.largelyAgreeValidAltAlt.notice === ''
+  && de113.largelyAgreeValidAltAlt.guidanceHidden === false
+report.shots['390-de113-pairing-guidance.png'] =
+  await shot('390-de113-pairing-guidance.png')
+report.de113Pairing = de113
+const de113Bad = Object.entries(de113).filter(([, v]) => !v.ok).map(([n]) => n)
+
 // Guided de1 (2026, round 41): guided-positive/negative render
 // the guided Tab1 paraphrase set and guided Tab2 vocab (12
 // items incl. permission slip / online portal), not the topic
@@ -442,7 +488,8 @@ const exerciseBad = Object.entries(report.exercise).filter(([, e]) => !e.ok).map
 console.log(bad.length ? `LAYOUT ISSUES in: ${bad.map(([n]) => n).join(', ')}` : 'no horizontal overflow / notice in any shot')
 console.log(exerciseBad.length ? `EXERCISE ISSUES at widths: ${exerciseBad.join(', ')}` : 'tab3 exercise hide-until-attempt + feedback OK at 390/1440')
 console.log(de108Bad.length ? `DE108 PAIRING ISSUES in: ${de108Bad.join(', ')}` : 'de108 pairing locks + guidance OK (cross corrected, valid kept, menu pick moves Body 1, largely_disagree alt blocked, completely any-pairing)')
+console.log(de113Bad.length ? `DE113 PAIRING ISSUES in: ${de113Bad.join(', ')}` : 'de113 pairing locks + guidance OK (largely_agree/disagree alt+primary corrected, primary Body 2 disabled, alt+alt kept)')
 console.log(guidedBad.length ? `GUIDED DE1 ISSUES in: ${guidedBad.join(', ')}` : 'guided de1 Tab1 paraphrase + Tab2 vocab (permission slip/online portal) OK at 390/1440, overflow 0')
 chrome.kill(); server.close()
 await rm(scratch, { recursive: true, force: true }).catch(() => {})
-process.exit(bad.length || exerciseBad.length || de108Bad.length || guidedBad.length || badHashBad.length || consoleErrors.length ? 1 : 0) // wrapper child keeps pipes open; force exit
+process.exit(bad.length || exerciseBad.length || de108Bad.length || de113Bad.length || guidedBad.length || badHashBad.length || consoleErrors.length ? 1 : 0) // wrapper child keeps pipes open; force exit

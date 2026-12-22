@@ -32896,7 +32896,7 @@
        "words": [
         "new practical need"
        ],
-       "structure": "That [nội dung] may bring a discretionary [nội dung], increasing sales without demonstrating a new practical need."
+       "structure": "That [nội dung] may bring a discretionary [nội dung] forward, increasing sales without demonstrating a new practical need."
       },
       {
        "slot": "b2g7_n24_de12_completely_agree_body2_primary_s5",
@@ -33436,7 +33436,7 @@
       {
        "slot": "b2s4",
        "function": "Hệ quả",
-       "formula": "That [nội dung] may bring a discretionary [nội dung], increasing sales without demonstrating a new practical need.",
+       "formula": "That [nội dung] may bring a discretionary [nội dung] forward, increasing sales without demonstrating a new practical need.",
        "example_en": "That urgency may bring a discretionary purchase forward, increasing sales without demonstrating a new practical need.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -33849,7 +33849,7 @@
         "largely agree",
         "share of spending"
        ],
-       "structure": "While I acknowledge that essential services and [nội dung] deserve [nội dung] when budgets are limited, I largely agree that governments should still fund public [nội dung], within a capped share of spending, because it contributes to the aesthetic appeal and cultural [nội dung] of towns and cities."
+       "structure": "While I acknowledge that essential services and [nội dung] deserve [nội dung] when budgets are limited, I largely agree that governments should still fund public [nội dung] now, within a capped share of spending, because it contributes to the aesthetic appeal and cultural [nội dung] of towns and cities."
       },
       {
        "slot": "b1s1",
@@ -34074,7 +34074,7 @@
       {
        "slot": "intro2",
        "function": "Lập trường của bài",
-       "formula": "While I acknowledge that essential services and [nội dung] deserve [nội dung] when budgets are limited, I largely agree that governments should still fund public [nội dung], within a capped share of spending, because it contributes to the aesthetic appeal and cultural [nội dung] of towns and cities.",
+       "formula": "While I acknowledge that essential services and [nội dung] deserve [nội dung] when budgets are limited, I largely agree that governments should still fund public [nội dung] now, within a capped share of spending, because it contributes to the aesthetic appeal and cultural [nội dung] of towns and cities.",
        "example_en": "While I acknowledge that essential services and infrastructure deserve priority when budgets are limited, I largely agree that governments should still fund public art now, within a capped share of spending, because it contributes to the aesthetic appeal and cultural identity of towns and cities.",
        "cloze": {
         "span": {
@@ -93771,7 +93771,7 @@
        "words": [
         "improving driver training"
        ],
-       "structure": "By enforcing stricter traffic laws, improving [nội dung] training, and investing in better [nội dung], governments can save more lives than by raising the [nội dung]."
+       "structure": "By enforcing stricter traffic laws, improving [nội dung] training, and investing in better [nội dung], governments can save more lives than by raising the [nội dung] alone."
       },
       {
        "slot": "b2s4",
@@ -94345,7 +94345,7 @@
       {
        "slot": "b2s3",
        "function": "Cơ chế",
-       "formula": "By enforcing stricter traffic laws, improving [nội dung] training, and investing in better [nội dung], governments can save more lives than by raising the [nội dung].",
+       "formula": "By enforcing stricter traffic laws, improving [nội dung] training, and investing in better [nội dung], governments can save more lives than by raising the [nội dung] alone.",
        "example_en": "By enforcing stricter traffic laws, improving driver training, and investing in better road infrastructure, governments can save more lives than by raising the age alone.",
        "cloze": {
         "span": {
@@ -95762,7 +95762,7 @@
        "words": [
         "improving driver training"
        ],
-       "structure": "By enforcing stricter traffic laws, improving [nội dung] training, and investing in better [nội dung], governments can save more lives than by raising the [nội dung]."
+       "structure": "By enforcing stricter traffic laws, improving [nội dung] training, and investing in better [nội dung], governments can save more lives than by raising the [nội dung] alone."
       },
       {
        "slot": "b1s4",
@@ -96059,7 +96059,7 @@
       {
        "slot": "b1s3",
        "function": "Cơ chế",
-       "formula": "By enforcing stricter traffic laws, improving [nội dung] training, and investing in better [nội dung], governments can save more lives than by raising the [nội dung].",
+       "formula": "By enforcing stricter traffic laws, improving [nội dung] training, and investing in better [nội dung], governments can save more lives than by raising the [nội dung] alone.",
        "example_en": "By enforcing stricter traffic laws, improving driver training, and investing in better road infrastructure, governments can save more lives than by raising the age alone.",
        "cloze": {
         "span": {
@@ -140331,7 +140331,7 @@
         "a difficult problem",
         "reread several lines of code"
        ],
-       "structure": "For instance, a [nội dung] interrupted by a [nội dung] through a difficult [nội dung] may need to reread several lines of [nội dung] before the logic comes back."
+       "structure": "For instance, a [nội dung] interrupted by a [nội dung] halfway through a difficult [nội dung] may need to reread several lines of [nội dung] before the logic comes back."
       },
       {
        "slot": "conclusion",
@@ -141110,7 +141110,7 @@
       {
        "slot": "b2p2_de52_completely_agree_body2_primary_ill1",
        "function": "Minh họa",
-       "formula": "For instance, a [nội dung] interrupted by a [nội dung] through a difficult [nội dung] may need to reread several lines of [nội dung] before the logic comes back.",
+       "formula": "For instance, a [nội dung] interrupted by a [nội dung] halfway through a difficult [nội dung] may need to reread several lines of [nội dung] before the logic comes back.",
        "example_en": "For instance, a programmer interrupted by a message halfway through a difficult problem may need to reread several lines of code before the logic comes back.",
        "cloze": {
         "span": {
@@ -145712,7 +145712,7 @@
         "pay for emissions",
         "redesign processes"
        ],
-       "structure": "When firms must pay for emissions and waste, they gain a direct incentive to redesign processes rather than abandon [nội dung]."
+       "structure": "When firms must pay for emissions and waste, they gain a direct incentive to redesign processes rather than abandon [nội dung] altogether."
       },
       {
        "slot": "b2s4",
@@ -146263,7 +146263,7 @@
       {
        "slot": "b2s3",
        "function": "Cơ chế",
-       "formula": "When firms must pay for emissions and waste, they gain a direct incentive to redesign processes rather than abandon [nội dung].",
+       "formula": "When firms must pay for emissions and waste, they gain a direct incentive to redesign processes rather than abandon [nội dung] altogether.",
        "example_en": "When firms must pay for emissions and waste, they gain a direct incentive to redesign processes rather than abandon production altogether.",
        "cloze": {
         "span": {
@@ -241675,7 +241675,7 @@
        "words": [
         "informal opportunities to exchange ideas"
        ],
-       "structure": "Employees who spend most of the [nội dung] may feel disconnected from their [nội dung] and have fewer informal opportunities to exchange ideas."
+       "structure": "Employees who spend most of the [nội dung] alone may feel disconnected from their [nội dung] and have fewer informal opportunities to exchange ideas."
       },
       {
        "slot": "b1s3",
@@ -242003,7 +242003,7 @@
       {
        "slot": "b1s2",
        "function": "Lý do trực tiếp",
-       "formula": "Employees who spend most of the [nội dung] may feel disconnected from their [nội dung] and have fewer informal opportunities to exchange ideas.",
+       "formula": "Employees who spend most of the [nội dung] alone may feel disconnected from their [nội dung] and have fewer informal opportunities to exchange ideas.",
        "example_en": "Employees who spend most of the week alone may feel disconnected from their team and have fewer informal opportunities to exchange ideas.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -256796,7 +256796,7 @@
         "largely disagree",
         "do more good elsewhere"
        ],
-       "structure": "However, I largely disagree that developing [nội dung] is unjustified or that the same [nội dung] would generally do more [nội dung], as it drives scientific [nội dung] with far-reaching benefits."
+       "structure": "However, I largely disagree that developing [nội dung] is unjustified or that the same [nội dung] would generally do more [nội dung] elsewhere, as it drives scientific [nội dung] with far-reaching benefits."
       },
       {
        "slot": "b2s2",
@@ -257370,7 +257370,7 @@
       {
        "slot": "b2s1",
        "function": "Luận điểm chính",
-       "formula": "However, I largely disagree that developing [nội dung] is unjustified or that the same [nội dung] would generally do more [nội dung], as it drives scientific [nội dung] with far-reaching benefits.",
+       "formula": "However, I largely disagree that developing [nội dung] is unjustified or that the same [nội dung] would generally do more [nội dung] elsewhere, as it drives scientific [nội dung] with far-reaching benefits.",
        "example_en": "However, I largely disagree that developing space-exploration technology is unjustified or that the same money would generally do more good elsewhere, as it drives scientific innovation with far-reaching benefits.",
        "cloze": {
         "span": {
@@ -269213,7 +269213,7 @@
         "leaving education altogether",
         "complete a qualification"
        ],
-       "structure": "Students who stay engaged in this [nội dung] are more likely to complete a [nội dung] instead of leaving [nội dung]."
+       "structure": "Students who stay engaged in this [nội dung] are more likely to complete a [nội dung] instead of leaving [nội dung] altogether."
       },
       {
        "slot": "b1p2_de97_largely_agree_body1_primary_cons1",
@@ -269228,7 +269228,7 @@
         "complete their training",
         "gain a qualification"
        ],
-       "structure": "When teenagers can learn through work they enjoy, they are more likely to complete their training and gain a [nội dung], rather than drifting out of [nội dung]."
+       "structure": "When teenagers can learn through work they enjoy, they are more likely to complete their training and gain a [nội dung], rather than drifting out of [nội dung] altogether."
       },
       {
        "slot": "b1s5",
@@ -269662,7 +269662,7 @@
       {
        "slot": "b1s4",
        "function": "Hệ quả",
-       "formula": "Students who stay engaged in this [nội dung] are more likely to complete a [nội dung] instead of leaving [nội dung].",
+       "formula": "Students who stay engaged in this [nội dung] are more likely to complete a [nội dung] instead of leaving [nội dung] altogether.",
        "example_en": "Students who stay engaged in this way are more likely to complete a qualification instead of leaving education altogether.",
        "cloze": {
         "span": {
@@ -269721,7 +269721,7 @@
       {
        "slot": "b1p2_de97_largely_agree_body1_primary_cons1",
        "function": "Hệ quả",
-       "formula": "When teenagers can learn through work they enjoy, they are more likely to complete their training and gain a [nội dung], rather than drifting out of [nội dung].",
+       "formula": "When teenagers can learn through work they enjoy, they are more likely to complete their training and gain a [nội dung], rather than drifting out of [nội dung] altogether.",
        "example_en": "When teenagers can learn through work they enjoy, they are more likely to complete their training and gain a qualification, rather than drifting out of education altogether.",
        "cloze": {
         "span": {
@@ -270415,7 +270415,7 @@
         "leaving education altogether",
         "complete a qualification"
        ],
-       "structure": "Students who stay engaged in this [nội dung] are more likely to complete a [nội dung] instead of leaving [nội dung]."
+       "structure": "Students who stay engaged in this [nội dung] are more likely to complete a [nội dung] instead of leaving [nội dung] altogether."
       },
       {
        "slot": "b2p2_de97_largely_disagree_body2_primary_cons1",
@@ -271039,7 +271039,7 @@
       {
        "slot": "b2s4",
        "function": "Hệ quả",
-       "formula": "Students who stay engaged in this [nội dung] are more likely to complete a [nội dung] instead of leaving [nội dung].",
+       "formula": "Students who stay engaged in this [nội dung] are more likely to complete a [nội dung] instead of leaving [nội dung] altogether.",
        "example_en": "Students who stay engaged in this way are more likely to complete a qualification instead of leaving education altogether.",
        "cloze": {
         "span": {
@@ -302797,7 +302797,8 @@
       "Thân bài 1: Nâng cao sức khoẻ quan trọng nhất vì nó ngăn bệnh trước khi bệnh gây đau đớn, tàn tật và mất thu nhập → Chương trình dựa trên bằng chứng về vận động, ăn uống và hút thuốc có thể phòng nhiều bệnh mạn tính → Khuyến khích lối sống lành mạnh cũng tới được cả cộng đồng, trong khi điều trị giúp từng bệnh nhân một → Gọi khuyến khích lối sống lành mạnh quan trọng hơn không nghĩa nó phải nhận nhiều tiền hơn bệnh viện → Ví dụ, chương trình vận động trường học rẻ tiền có thể quan trọng hơn cho sức khoẻ tương lai so với ca phẫu thuật đắt tiền, dù ca phẫu thuật tốn kém hơn nhiều.",
       "Thân bài 2: Tuy nhiên, điều trị không thể bị bỏ bê, vì người đã bệnh cần trợ giúp ngay bây giờ → Danh sách chờ dài gây đau khổ và có thể biến tình trạng điều trị được thành cấp cứu → Vì vậy, tiền công nên bảo vệ điều trị đồng thời coi nâng cao sức khoẻ là mục tiêu dài hạn quan trọng hơn → Thứ tự đó coi trọng những năm sống khoẻ đạt được, không chỉ bệnh tật được sửa chữa → Ví dụ, chiến dịch chống hút thuốc bên cạnh điều trị ung thư phòng bệnh nhân tương lai đồng thời giúp bệnh nhân hiện tại.",
       "Kết bài: Kết lại, tôi phần lớn đồng ý rằng chi tiền công để khuyến khích lối sống lành mạnh nhằm phòng bệnh quan trọng hơn chi tiền đó để điều trị người đã bệnh, mặc dù người đã bệnh vẫn phải nhận chăm sóc tử tế."
-     ]
+     ],
+     "route_guidance": "Cách ghép hai thân bài: dùng hướng Chính ở cả hai thân bài, hoặc mở đầu bằng hướng Thay thế nhượng bộ ở thân bài 1 (chăm sóc người đang bệnh là nghĩa vụ đạo đức và xã hội) rồi dùng hướng Thay thế ở thân bài 2 (chương trình dinh dưỡng và vận động giảm gánh nặng bệnh tật). Tránh ghép hướng Thay thế ở thân bài 1 với hướng Chính ở thân bài 2, vì cả hai đều nói về điều trị người đang bệnh và bài sẽ thiếu lập luận vì sao khuyến khích lối sống lành mạnh quan trọng hơn."
     },
     "largely_disagree": {
      "label": "Không đồng ý phần lớn: phần lớn ưu tiên điều trị nhu cầu hiện tại",
@@ -302979,7 +302980,7 @@
        "words": [
         "healthy-lifestyle campaign"
        ],
-       "structure": "Treating [nội dung], for instance, is more important than a general [nội dung] campaign because it protects lives that are at [nội dung]."
+       "structure": "Treating [nội dung], for instance, is more important than a general [nội dung] campaign because it protects lives that are at [nội dung] now."
       },
       {
        "slot": "conclusion",
@@ -303519,7 +303520,7 @@
       {
        "slot": "b2s5",
        "function": "Minh họa",
-       "formula": "Treating [nội dung], for instance, is more important than a general [nội dung] campaign because it protects lives that are at [nội dung].",
+       "formula": "Treating [nội dung], for instance, is more important than a general [nội dung] campaign because it protects lives that are at [nội dung] now.",
        "example_en": "Treating cancer now, for instance, is more important than a general healthy-lifestyle campaign because it protects lives that are at risk now.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -303639,7 +303640,8 @@
       "Thân bài 1: Người đã bệnh có nhu cầu hiện tại không thể trì hoãn tới khi lối sống thay đổi → Không có điều trị, tình trạng điều trị được xấu đi và danh sách chờ biến đau khổ thành cấp cứu → Ngược lại, nâng cao sức khoẻ tác động chậm và kết quả không chắc chắn cho từng cá nhân → Vì vậy, điều trị là cách dùng tiền công quan trọng hơn khi nhu cầu hiện tại đang bị đe dọa → Ví dụ, bệnh nhân cần phẫu thuật tim tháng này không thể được giúp bởi chiến dịch ăn uống hướng tới thập kỷ tới.",
       "Thân bài 2: Khuyến khích lối sống lành mạnh vẫn quan trọng, đặc biệt qua chương trình dựa trên bằng chứng chống hút thuốc và ít vận động → Các chương trình như vậy có thể giảm bệnh mạn tính tương lai và nên nhận đầu tư ổn định → Tuy nhiên, tầm quan trọng của chúng không vượt nghĩa vụ điều trị người bệnh hôm nay → Hệ thống y tế vận động về tập luyện trong khi bệnh nhân chờ trong đau đớn đã nhầm lẫn nhu cầu nào quan trọng hơn → Ví dụ, điều trị ung thư ngay bây giờ quan trọng hơn chiến dịch lối sống lành mạnh chung vì nó bảo vệ sinh mạng đang nguy hiểm ngay bây giờ.",
       "Kết bài: Kết lại, tôi phần lớn không đồng ý rằng chi tiền công để khuyến khích lối sống lành mạnh nhằm phòng bệnh quan trọng hơn chi tiền đó để điều trị người đã bệnh, mặc dù chương trình khuyến khích lối sống lành mạnh cũng xứng đáng được đầu tư."
-     ]
+     ],
+     "route_guidance": "Cách ghép hai thân bài: dùng hướng Chính ở cả hai thân bài, hoặc mở đầu bằng hướng Thay thế nhượng bộ ở thân bài 1 (đầu tư vào lối sống lành mạnh có thể giảm gánh nặng bệnh) rồi dùng hướng Thay thế ở thân bài 2 (phần lớn phản đối việc coi khuyến khích lối sống quan trọng hơn điều trị). Tránh ghép hướng Thay thế ở thân bài 1 với hướng Chính ở thân bài 2, vì cả hai đều nói về khuyến khích lối sống lành mạnh và bài sẽ thiếu lập luận vì sao điều trị người đang bệnh quan trọng hơn."
     },
     "completely_agree": {
      "label": "Đồng ý hoàn toàn: dự phòng quan trọng hơn hẳn",
@@ -303792,7 +303794,7 @@
         "Public money",
         "health promotion first in importance"
        ],
-       "structure": "Public [nội dung] should therefore put [nội dung] first in [nội dung] and design services around keeping [nội dung]."
+       "structure": "Public [nội dung] should therefore put [nội dung] first in [nội dung] and design services around keeping [nội dung] well."
       },
       {
        "slot": "b2g7_n18_de113_completely_agree_b2_113_habit1_s4",
@@ -304280,7 +304282,7 @@
       {
        "slot": "b2g7_n18_de113_completely_agree_b2_113_habit1_s3",
        "function": "Hệ quả",
-       "formula": "Public [nội dung] should therefore put [nội dung] first in [nội dung] and design services around keeping [nội dung].",
+       "formula": "Public [nội dung] should therefore put [nội dung] first in [nội dung] and design services around keeping [nội dung] well.",
        "example_en": "Public money should therefore put health promotion first in importance and design services around keeping people well.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -308156,7 +308158,7 @@
         "explain the event",
         "limited time"
        ],
-       "structure": "To use that limited [nội dung], the [nội dung] must decide which details help explain the event before writing them down."
+       "structure": "To use that limited [nội dung] well, the [nội dung] must decide which details help explain the event before writing them down."
       },
       {
        "slot": "b2_six_p_result",
@@ -308693,7 +308695,7 @@
       {
        "slot": "b2_six_p_detail",
        "function": "Cụ thể hóa",
-       "formula": "To use that limited [nội dung], the [nội dung] must decide which details help explain the event before writing them down.",
+       "formula": "To use that limited [nội dung] well, the [nội dung] must decide which details help explain the event before writing them down.",
        "example_en": "To use that limited time well, the pupil must decide which details help explain the event before writing them down.",
        "cloze": {
         "span": {
@@ -317690,7 +317692,7 @@
         "Cleaner air",
         "worldwide health risk"
        ],
-       "structure": "Cleaner [nội dung] in that [nội dung] reduces a [nội dung] locally, even before other countries adopt the same measures."
+       "structure": "Cleaner [nội dung] in that [nội dung] then reduces a [nội dung] locally, even before other countries adopt the same measures."
       },
       {
        "slot": "b2s1",
@@ -318161,7 +318163,7 @@
       {
        "slot": "b1_six_p_result",
        "function": "Hệ quả",
-       "formula": "Cleaner [nội dung] in that [nội dung] reduces a [nội dung] locally, even before other countries adopt the same measures.",
+       "formula": "Cleaner [nội dung] in that [nội dung] then reduces a [nội dung] locally, even before other countries adopt the same measures.",
        "example_en": "Cleaner air in that city then reduces a worldwide health risk locally, even before other countries adopt the same measures.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -318757,7 +318759,7 @@
         "Cleaner air",
         "worldwide health risk"
        ],
-       "structure": "Cleaner [nội dung] in that [nội dung] reduces a [nội dung] locally, even before other countries adopt the same measures."
+       "structure": "Cleaner [nội dung] in that [nội dung] then reduces a [nội dung] locally, even before other countries adopt the same measures."
       },
       {
        "slot": "conclusion",
@@ -319418,7 +319420,7 @@
       {
        "slot": "b2_six_p_result",
        "function": "Hệ quả",
-       "formula": "Cleaner [nội dung] in that [nội dung] reduces a [nội dung] locally, even before other countries adopt the same measures.",
+       "formula": "Cleaner [nội dung] in that [nội dung] then reduces a [nội dung] locally, even before other countries adopt the same measures.",
        "example_en": "Cleaner air in that city then reduces a worldwide health risk locally, even before other countries adopt the same measures.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -329010,7 +329012,7 @@
         "basic medical treatment",
         "Reliable clean water"
        ],
-       "structure": "Reliable [nội dung] and basic medical treatment can make an ordinary [nội dung] easier for a [nội dung] to manage."
+       "structure": "Reliable [nội dung] and basic medical treatment can make an ordinary [nội dung] far easier for a [nội dung] to manage."
       },
       {
        "slot": "b2_six_p_detail",
@@ -329552,7 +329554,7 @@
       {
        "slot": "b2_six_p_branch",
        "function": "Minh họa",
-       "formula": "Reliable [nội dung] and basic medical treatment can make an ordinary [nội dung] easier for a [nội dung] to manage.",
+       "formula": "Reliable [nội dung] and basic medical treatment can make an ordinary [nội dung] far easier for a [nội dung] to manage.",
        "example_en": "Reliable clean water and basic medical treatment can make an ordinary health risk far easier for a household to manage.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -329890,7 +329892,7 @@
         "basic medical treatment",
         "Reliable clean water"
        ],
-       "structure": "Reliable [nội dung] and basic medical treatment can make an ordinary [nội dung] easier for a [nội dung] to manage."
+       "structure": "Reliable [nội dung] and basic medical treatment can make an ordinary [nội dung] far easier for a [nội dung] to manage."
       },
       {
        "slot": "b1_six_p_detail",
@@ -330270,7 +330272,7 @@
       {
        "slot": "b1_six_p_branch",
        "function": "Minh họa",
-       "formula": "Reliable [nội dung] and basic medical treatment can make an ordinary [nội dung] easier for a [nội dung] to manage.",
+       "formula": "Reliable [nội dung] and basic medical treatment can make an ordinary [nội dung] far easier for a [nội dung] to manage.",
        "example_en": "Reliable clean water and basic medical treatment can make an ordinary health risk far easier for a household to manage.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -331092,7 +331094,7 @@
        "words": [
         "Family influence remains fundamental"
        ],
-       "structure": "Family influence remains fundamental because parents shape values, language, emotional [nội dung] and [nội dung] before and outside [nội dung] hours."
+       "structure": "Family influence remains fundamental because parents shape values, language, emotional [nội dung] and [nội dung] long before and outside [nội dung] hours."
       },
       {
        "slot": "b2s2",
@@ -331617,7 +331619,7 @@
       {
        "slot": "b2s1",
        "function": "Luận điểm chính",
-       "formula": "Family influence remains fundamental because parents shape values, language, emotional [nội dung] and [nội dung] before and outside [nội dung] hours.",
+       "formula": "Family influence remains fundamental because parents shape values, language, emotional [nội dung] and [nội dung] long before and outside [nội dung] hours.",
        "example_en": "Family influence remains fundamental because parents shape values, language, emotional security and behaviour long before and outside school hours.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -332046,7 +332048,7 @@
        "words": [
         "family influence remains fundamental"
        ],
-       "structure": "Admittedly, family influence remains fundamental because parents shape values, language, emotional [nội dung] and [nội dung] before and outside [nội dung] hours."
+       "structure": "Admittedly, family influence remains fundamental because parents shape values, language, emotional [nội dung] and [nội dung] long before and outside [nội dung] hours."
       },
       {
        "slot": "b1s2",
@@ -332332,7 +332334,7 @@
       {
        "slot": "b1s1",
        "function": "Luận điểm chính",
-       "formula": "Admittedly, family influence remains fundamental because parents shape values, language, emotional [nội dung] and [nội dung] before and outside [nội dung] hours.",
+       "formula": "Admittedly, family influence remains fundamental because parents shape values, language, emotional [nội dung] and [nội dung] long before and outside [nội dung] hours.",
        "example_en": "Admittedly, family influence remains fundamental because parents shape values, language, emotional security and behaviour long before and outside school hours.",
        "cloze": {
         "span": {
@@ -333342,7 +333344,7 @@
        "words": [
         "show immediately whether the answer is correct"
        ],
-       "structure": "Interactive exercises can show immediately whether the answer is correct and let the [nội dung] try a similar [nội dung]."
+       "structure": "Interactive exercises can show immediately whether the answer is correct and let the [nội dung] try a similar [nội dung] straight away."
       },
       {
        "slot": "b2_six_p_result",
@@ -333968,7 +333970,7 @@
       {
        "slot": "b2_six_p_detail",
        "function": "Cụ thể hóa",
-       "formula": "Interactive exercises can show immediately whether the answer is correct and let the [nội dung] try a similar [nội dung].",
+       "formula": "Interactive exercises can show immediately whether the answer is correct and let the [nội dung] try a similar [nội dung] straight away.",
        "example_en": "Interactive exercises can show immediately whether the answer is correct and let the child try a similar problem straight away.",
        "cloze": null,
        "assembly": {
@@ -336300,7 +336302,7 @@
         "funding work on technology for exploring space",
         "could do more good elsewhere"
        ],
-       "structure": "[nội dung] contend that funding work on [nội dung] for exploring [nội dung] cannot be defended while the same resources could do more [nội dung]."
+       "structure": "[nội dung] contend that funding work on [nội dung] for exploring [nội dung] cannot be defended while the same resources could do more [nội dung] elsewhere."
       },
       {
        "slot": "intro2",
@@ -336496,7 +336498,7 @@
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "[nội dung] contend that funding work on [nội dung] for exploring [nội dung] cannot be defended while the same resources could do more [nội dung].",
+       "formula": "[nội dung] contend that funding work on [nội dung] for exploring [nội dung] cannot be defended while the same resources could do more [nội dung] elsewhere.",
        "example_en": "Critics contend that funding work on technology for exploring space cannot be defended while the same resources could do more good elsewhere.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -337444,7 +337446,7 @@
         "funding work on technology for exploring space",
         "could do more good elsewhere"
        ],
-       "structure": "[nội dung] contend that funding work on [nội dung] for exploring [nội dung] cannot be defended while the same resources could do more [nội dung]."
+       "structure": "[nội dung] contend that funding work on [nội dung] for exploring [nội dung] cannot be defended while the same resources could do more [nội dung] elsewhere."
       },
       {
        "slot": "intro2",
@@ -337638,7 +337640,7 @@
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "[nội dung] contend that funding work on [nội dung] for exploring [nội dung] cannot be defended while the same resources could do more [nội dung].",
+       "formula": "[nội dung] contend that funding work on [nội dung] for exploring [nội dung] cannot be defended while the same resources could do more [nội dung] elsewhere.",
        "example_en": "Critics contend that funding work on technology for exploring space cannot be defended while the same resources could do more good elsewhere.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -338589,7 +338591,7 @@
         "funding work on technology for exploring space",
         "could do more good elsewhere"
        ],
-       "structure": "[nội dung] contend that funding work on [nội dung] for exploring [nội dung] cannot be defended while the same resources could do more [nội dung]."
+       "structure": "[nội dung] contend that funding work on [nội dung] for exploring [nội dung] cannot be defended while the same resources could do more [nội dung] elsewhere."
       },
       {
        "slot": "intro2",
@@ -338785,7 +338787,7 @@
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "[nội dung] contend that funding work on [nội dung] for exploring [nội dung] cannot be defended while the same resources could do more [nội dung].",
+       "formula": "[nội dung] contend that funding work on [nội dung] for exploring [nội dung] cannot be defended while the same resources could do more [nội dung] elsewhere.",
        "example_en": "Critics contend that funding work on technology for exploring space cannot be defended while the same resources could do more good elsewhere.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -339642,7 +339644,7 @@
         "funding work on technology for exploring space",
         "could do more good elsewhere"
        ],
-       "structure": "[nội dung] contend that funding work on [nội dung] for exploring [nội dung] cannot be defended while the same resources could do more [nội dung]."
+       "structure": "[nội dung] contend that funding work on [nội dung] for exploring [nội dung] cannot be defended while the same resources could do more [nội dung] elsewhere."
       },
       {
        "slot": "intro2",
@@ -339839,7 +339841,7 @@
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "[nội dung] contend that funding work on [nội dung] for exploring [nội dung] cannot be defended while the same resources could do more [nội dung].",
+       "formula": "[nội dung] contend that funding work on [nội dung] for exploring [nội dung] cannot be defended while the same resources could do more [nội dung] elsewhere.",
        "example_en": "Critics contend that funding work on technology for exploring space cannot be defended while the same resources could do more good elsewhere.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -353000,7 +353002,7 @@
         "Avoiding such escalation",
         "maintain contact"
        ],
-       "structure": "Avoiding such [nội dung] was a vital [nội dung] to maintain [nội dung] before many of [nội dung] shared problems emerged."
+       "structure": "Avoiding such [nội dung] was a vital [nội dung] to maintain [nội dung] long before many of [nội dung] shared problems emerged."
       },
       {
        "slot": "conclusion",
@@ -353752,7 +353754,7 @@
       {
        "slot": "b2_six_p_result",
        "function": "Hệ quả",
-       "formula": "Avoiding such [nội dung] was a vital [nội dung] to maintain [nội dung] before many of [nội dung] shared problems emerged.",
+       "formula": "Avoiding such [nội dung] was a vital [nội dung] to maintain [nội dung] long before many of [nội dung] shared problems emerged.",
        "example_en": "Avoiding such escalation was a vital reason to maintain contact long before many of today's shared problems emerged.",
        "cloze": {
         "span": {
@@ -355209,7 +355211,7 @@
         "otherwise postpone revision",
         "contribute to the discussion"
        ],
-       "structure": "[nội dung] who might otherwise postpone [nội dung] has a [nội dung] to start early [nội dung] to contribute to the [nội dung]."
+       "structure": "[nội dung] who might otherwise postpone [nội dung] now has a [nội dung] to start early [nội dung] to contribute to the [nội dung]."
       },
       {
        "slot": "b2s1",
@@ -355710,7 +355712,7 @@
       {
        "slot": "b1_six_p_result",
        "function": "Hệ quả",
-       "formula": "[nội dung] who might otherwise postpone [nội dung] has a [nội dung] to start early [nội dung] to contribute to the [nội dung].",
+       "formula": "[nội dung] who might otherwise postpone [nội dung] now has a [nội dung] to start early [nội dung] to contribute to the [nội dung].",
        "example_en": "Someone who might otherwise postpone revision now has a reason to start early enough to contribute to the discussion.",
        "cloze": {
         "span": {
@@ -356294,7 +356296,7 @@
         "otherwise postpone revision",
         "contribute to the discussion"
        ],
-       "structure": "[nội dung] who might otherwise postpone [nội dung] has a [nội dung] to start early [nội dung] to contribute to the [nội dung]."
+       "structure": "[nội dung] who might otherwise postpone [nội dung] now has a [nội dung] to start early [nội dung] to contribute to the [nội dung]."
       },
       {
        "slot": "conclusion",
@@ -356993,7 +356995,7 @@
       {
        "slot": "b2_six_p_result",
        "function": "Hệ quả",
-       "formula": "[nội dung] who might otherwise postpone [nội dung] has a [nội dung] to start early [nội dung] to contribute to the [nội dung].",
+       "formula": "[nội dung] who might otherwise postpone [nội dung] now has a [nội dung] to start early [nội dung] to contribute to the [nội dung].",
        "example_en": "Someone who might otherwise postpone revision now has a reason to start early enough to contribute to the discussion.",
        "cloze": {
         "span": {
@@ -357465,7 +357467,7 @@
         "fewer opportunities to show newcomers",
         "outside a demonstration"
        ],
-       "structure": "The [nội dung] who still know the [nội dung] have fewer opportunities to show newcomers how to use it outside a [nội dung]."
+       "structure": "The [nội dung] who still know the [nội dung] then have fewer opportunities to show newcomers how to use it outside a [nội dung]."
       },
       {
        "slot": "b2s1",
@@ -357879,7 +357881,7 @@
       {
        "slot": "b1_six_p_result",
        "function": "Hệ quả",
-       "formula": "The [nội dung] who still know the [nội dung] have fewer opportunities to show newcomers how to use it outside a [nội dung].",
+       "formula": "The [nội dung] who still know the [nội dung] then have fewer opportunities to show newcomers how to use it outside a [nội dung].",
        "example_en": "The people who still know the custom then have fewer opportunities to show newcomers how to use it outside a demonstration.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -358421,7 +358423,7 @@
         "fewer opportunities to show newcomers",
         "outside a demonstration"
        ],
-       "structure": "The [nội dung] who still know the [nội dung] have fewer opportunities to show newcomers how to use it outside a [nội dung]."
+       "structure": "The [nội dung] who still know the [nội dung] then have fewer opportunities to show newcomers how to use it outside a [nội dung]."
       },
       {
        "slot": "conclusion",
@@ -359033,7 +359035,7 @@
       {
        "slot": "b2_six_p_result",
        "function": "Hệ quả",
-       "formula": "The [nội dung] who still know the [nội dung] have fewer opportunities to show newcomers how to use it outside a [nội dung].",
+       "formula": "The [nội dung] who still know the [nội dung] then have fewer opportunities to show newcomers how to use it outside a [nội dung].",
        "example_en": "The people who still know the custom then have fewer opportunities to show newcomers how to use it outside a demonstration.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -359312,7 +359314,7 @@
         "fewer opportunities to show newcomers",
         "outside a demonstration"
        ],
-       "structure": "The [nội dung] who still know the [nội dung] have fewer opportunities to show newcomers how to use it outside a [nội dung]."
+       "structure": "The [nội dung] who still know the [nội dung] then have fewer opportunities to show newcomers how to use it outside a [nội dung]."
       },
       {
        "slot": "conclusion",
@@ -359901,7 +359903,7 @@
       {
        "slot": "b2_six_p_result",
        "function": "Hệ quả",
-       "formula": "The [nội dung] who still know the [nội dung] have fewer opportunities to show newcomers how to use it outside a [nội dung].",
+       "formula": "The [nội dung] who still know the [nội dung] then have fewer opportunities to show newcomers how to use it outside a [nội dung].",
        "example_en": "The people who still know the custom then have fewer opportunities to show newcomers how to use it outside a demonstration.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -390866,7 +390868,7 @@
         "unsuitable for an equal role in these forces",
         "fully deployable"
        ],
-       "structure": "[nội dung] are unsuitable for an equal [nội dung] in these forces because the [nội dung] cannot be divided in [nội dung] into [nội dung] duties and [nội dung] ones: a [nội dung] or [nội dung] who is fully deployable may have to carry [nội dung] equipment, [nội dung] a violent suspect or [nội dung] a [nội dung] without warning, and average biological differences in [nội dung] and [nội dung] affect the whole [nội dung], not only the individual."
+       "structure": "[nội dung] are unsuitable for an equal [nội dung] in these forces because the [nội dung] cannot be divided in [nội dung] into [nội dung] duties and [nội dung] ones: a [nội dung] or [nội dung] who is fully deployable may have to carry [nội dung] equipment, [nội dung] a violent suspect or [nội dung] a [nội dung] without warning, and average biological differences in [nội dung] and [nội dung] then affect the whole [nội dung], not only the individual."
       },
       {
        "slot": "b2s2",
@@ -391346,7 +391348,7 @@
       {
        "slot": "b2s1",
        "function": "Luận điểm chính",
-       "formula": "[nội dung] are unsuitable for an equal [nội dung] in these forces because the [nội dung] cannot be divided in [nội dung] into [nội dung] duties and [nội dung] ones: a [nội dung] or [nội dung] who is fully deployable may have to carry [nội dung] equipment, [nội dung] a violent suspect or [nội dung] a [nội dung] without warning, and average biological differences in [nội dung] and [nội dung] affect the whole [nội dung], not only the individual.",
+       "formula": "[nội dung] are unsuitable for an equal [nội dung] in these forces because the [nội dung] cannot be divided in [nội dung] into [nội dung] duties and [nội dung] ones: a [nội dung] or [nội dung] who is fully deployable may have to carry [nội dung] equipment, [nội dung] a violent suspect or [nội dung] a [nội dung] without warning, and average biological differences in [nội dung] and [nội dung] then affect the whole [nội dung], not only the individual.",
        "example_en": "Women are unsuitable for an equal role in these forces because the role cannot be divided in advance into safe duties and extreme ones: a police officer or soldier who is fully deployable may have to carry heavy equipment, restrain a violent suspect or rescue a colleague without warning, and average biological differences in strength and endurance then affect the whole unit, not only the individual.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -404782,7 +404784,7 @@
         "fixed waiting period",
         "short game"
        ],
-       "structure": "A [nội dung] can make a fixed waiting [nội dung] more enjoyable without taking [nội dung] from another [nội dung]."
+       "structure": "A [nội dung] can make a fixed waiting [nội dung] more enjoyable without taking [nội dung] away from another [nội dung]."
       },
       {
        "slot": "b1_six_p_detail",
@@ -404812,7 +404814,7 @@
         "natural end",
         "put the device away"
        ],
-       "structure": "When the train arrives, the waiting [nội dung] has a natural end and the [nội dung] can put the [nội dung]."
+       "structure": "When the train arrives, the waiting [nội dung] has a natural end and the [nội dung] can put the [nội dung] away."
       },
       {
        "slot": "b2s1",
@@ -405156,7 +405158,7 @@
       {
        "slot": "b1_six_p_branch",
        "function": "Minh họa",
-       "formula": "A [nội dung] can make a fixed waiting [nội dung] more enjoyable without taking [nội dung] from another [nội dung].",
+       "formula": "A [nội dung] can make a fixed waiting [nội dung] more enjoyable without taking [nội dung] away from another [nội dung].",
        "example_en": "A short game can make a fixed waiting period more enjoyable without taking time away from another activity.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -405272,7 +405274,7 @@
       {
        "slot": "b1_six_p_result",
        "function": "Hệ quả",
-       "formula": "When the train arrives, the waiting [nội dung] has a natural end and the [nội dung] can put the [nội dung].",
+       "formula": "When the train arrives, the waiting [nội dung] has a natural end and the [nội dung] can put the [nội dung] away.",
        "example_en": "When the train arrives, the waiting period has a natural end and the player can put the device away.",
        "cloze": {
         "span": {
@@ -405873,7 +405875,7 @@
         "fixed waiting period",
         "short game"
        ],
-       "structure": "A [nội dung] can make a fixed waiting [nội dung] more enjoyable without taking [nội dung] from another [nội dung]."
+       "structure": "A [nội dung] can make a fixed waiting [nội dung] more enjoyable without taking [nội dung] away from another [nội dung]."
       },
       {
        "slot": "b2_six_p_detail",
@@ -405903,7 +405905,7 @@
         "natural end",
         "put the device away"
        ],
-       "structure": "When the train arrives, the waiting [nội dung] has a natural end and the [nội dung] can put the [nội dung]."
+       "structure": "When the train arrives, the waiting [nội dung] has a natural end and the [nội dung] can put the [nội dung] away."
       },
       {
        "slot": "conclusion",
@@ -406467,7 +406469,7 @@
       {
        "slot": "b2_six_p_branch",
        "function": "Minh họa",
-       "formula": "A [nội dung] can make a fixed waiting [nội dung] more enjoyable without taking [nội dung] from another [nội dung].",
+       "formula": "A [nội dung] can make a fixed waiting [nội dung] more enjoyable without taking [nội dung] away from another [nội dung].",
        "example_en": "A short game can make a fixed waiting period more enjoyable without taking time away from another activity.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -406583,7 +406585,7 @@
       {
        "slot": "b2_six_p_result",
        "function": "Hệ quả",
-       "formula": "When the train arrives, the waiting [nội dung] has a natural end and the [nội dung] can put the [nội dung].",
+       "formula": "When the train arrives, the waiting [nội dung] has a natural end and the [nội dung] can put the [nội dung] away.",
        "example_en": "When the train arrives, the waiting period has a natural end and the player can put the device away.",
        "cloze": {
         "span": {
@@ -413593,7 +413595,7 @@
         "read an updated procedure",
         "performs a task"
        ],
-       "structure": "[nội dung] who performs a [nội dung] after a [nội dung] may still struggle to read an updated [nội dung] or record a [nội dung] clearly."
+       "structure": "[nội dung] who performs a [nội dung] well after a [nội dung] may still struggle to read an updated [nội dung] or record a [nội dung] clearly."
       },
       {
        "slot": "b1_six_p_result",
@@ -413955,7 +413957,7 @@
       {
        "slot": "b1_six_p_detail",
        "function": "Cụ thể hóa",
-       "formula": "[nội dung] who performs a [nội dung] after a [nội dung] may still struggle to read an updated [nội dung] or record a [nội dung] clearly.",
+       "formula": "[nội dung] who performs a [nội dung] well after a [nội dung] may still struggle to read an updated [nội dung] or record a [nội dung] clearly.",
        "example_en": "Someone who performs a task well after a demonstration may still struggle to read an updated procedure or record a problem clearly.",
        "cloze": {
         "span": {
@@ -420793,7 +420795,7 @@
         "cover rent",
         "makes an offer"
        ],
-       "structure": "[nội dung] who leaves without savings may have to cover rent and [nội dung] before a new [nội dung] makes an offer."
+       "structure": "[nội dung] who leaves without savings may have to cover rent and [nội dung] long before a new [nội dung] makes an offer."
       },
       {
        "slot": "b1_six_p_result",
@@ -420851,7 +420853,7 @@
         "follow a worker home",
         "Temporary boredom"
        ],
-       "structure": "Temporary [nội dung] may pass after a change in tasks, but persistent [nội dung] can follow a [nội dung] every [nội dung]."
+       "structure": "Temporary [nội dung] may pass after a change in tasks, but persistent [nội dung] can follow a [nội dung] home every [nội dung]."
       },
       {
        "slot": "b2_six_p_detail",
@@ -421210,7 +421212,7 @@
       {
        "slot": "b1_six_p_detail",
        "function": "Cụ thể hóa",
-       "formula": "[nội dung] who leaves without savings may have to cover rent and [nội dung] before a new [nội dung] makes an offer.",
+       "formula": "[nội dung] who leaves without savings may have to cover rent and [nội dung] long before a new [nội dung] makes an offer.",
        "example_en": "Someone who leaves without savings may have to cover rent and food long before a new employer makes an offer.",
        "cloze": {
         "span": {
@@ -421434,7 +421436,7 @@
       {
        "slot": "b2_six_p_branch",
        "function": "Hệ quả",
-       "formula": "Temporary [nội dung] may pass after a change in tasks, but persistent [nội dung] can follow a [nội dung] every [nội dung].",
+       "formula": "Temporary [nội dung] may pass after a change in tasks, but persistent [nội dung] can follow a [nội dung] home every [nội dung].",
        "example_en": "Temporary boredom may pass after a change in tasks, but persistent distress can follow a worker home every day.",
        "cloze": {
         "span": {
@@ -421765,7 +421767,7 @@
         "follow a worker home",
         "Temporary boredom"
        ],
-       "structure": "Temporary [nội dung] may pass after a change in tasks, but persistent [nội dung] can follow a [nội dung] every [nội dung]."
+       "structure": "Temporary [nội dung] may pass after a change in tasks, but persistent [nội dung] can follow a [nội dung] home every [nội dung]."
       },
       {
        "slot": "b1_six_p_detail",
@@ -421854,7 +421856,7 @@
         "cover rent",
         "makes an offer"
        ],
-       "structure": "[nội dung] who leaves without savings may have to cover rent and [nội dung] before a new [nội dung] makes an offer."
+       "structure": "[nội dung] who leaves without savings may have to cover rent and [nội dung] long before a new [nội dung] makes an offer."
       },
       {
        "slot": "b2_six_p_result",
@@ -422112,7 +422114,7 @@
       {
        "slot": "b1_six_p_branch",
        "function": "Hệ quả",
-       "formula": "Temporary [nội dung] may pass after a change in tasks, but persistent [nội dung] can follow a [nội dung] every [nội dung].",
+       "formula": "Temporary [nội dung] may pass after a change in tasks, but persistent [nội dung] can follow a [nội dung] home every [nội dung].",
        "example_en": "Temporary boredom may pass after a change in tasks, but persistent distress can follow a worker home every day.",
        "cloze": {
         "span": {
@@ -422487,7 +422489,7 @@
       {
        "slot": "b2_six_p_detail",
        "function": "Cụ thể hóa",
-       "formula": "[nội dung] who leaves without savings may have to cover rent and [nội dung] before a new [nội dung] makes an offer.",
+       "formula": "[nội dung] who leaves without savings may have to cover rent and [nội dung] long before a new [nội dung] makes an offer.",
        "example_en": "Someone who leaves without savings may have to cover rent and food long before a new employer makes an offer.",
        "cloze": {
         "span": {
@@ -422755,7 +422757,7 @@
         "cover rent",
         "makes an offer"
        ],
-       "structure": "[nội dung] who leaves without savings may have to cover rent and [nội dung] before a new [nội dung] makes an offer."
+       "structure": "[nội dung] who leaves without savings may have to cover rent and [nội dung] long before a new [nội dung] makes an offer."
       },
       {
        "slot": "b1_six_p_result",
@@ -423125,7 +423127,7 @@
       {
        "slot": "b1_six_p_detail",
        "function": "Cụ thể hóa",
-       "formula": "[nội dung] who leaves without savings may have to cover rent and [nội dung] before a new [nội dung] makes an offer.",
+       "formula": "[nội dung] who leaves without savings may have to cover rent and [nội dung] long before a new [nội dung] makes an offer.",
        "example_en": "Someone who leaves without savings may have to cover rent and food long before a new employer makes an offer.",
        "cloze": {
         "span": {
@@ -456490,7 +456492,7 @@
         "fund schooling and university alike",
         "meet their own tuition costs"
        ],
-       "structure": "[nội dung] divides over whether the state should fund schooling and [nội dung] for [nội dung], or whether undergraduates [nội dung] to meet their own [nội dung] costs."
+       "structure": "[nội dung] divides over whether the state should fund schooling and [nội dung] alike for [nội dung], or whether undergraduates [nội dung] to meet their own [nội dung] costs."
       },
       {
        "slot": "intro2",
@@ -456677,7 +456679,7 @@
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "[nội dung] divides over whether the state should fund schooling and [nội dung] for [nội dung], or whether undergraduates [nội dung] to meet their own [nội dung] costs.",
+       "formula": "[nội dung] divides over whether the state should fund schooling and [nội dung] alike for [nội dung], or whether undergraduates [nội dung] to meet their own [nội dung] costs.",
        "example_en": "Opinion divides over whether the state should fund schooling and university alike for everyone, or whether undergraduates ought to meet their own tuition costs.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -457372,7 +457374,7 @@
         "fund schooling and university alike",
         "meet their own tuition costs"
        ],
-       "structure": "[nội dung] divides over whether the state should fund schooling and [nội dung] for [nội dung], or whether undergraduates [nội dung] to meet their own [nội dung] costs."
+       "structure": "[nội dung] divides over whether the state should fund schooling and [nội dung] alike for [nội dung], or whether undergraduates [nội dung] to meet their own [nội dung] costs."
       },
       {
        "slot": "intro2",
@@ -457559,7 +457561,7 @@
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "[nội dung] divides over whether the state should fund schooling and [nội dung] for [nội dung], or whether undergraduates [nội dung] to meet their own [nội dung] costs.",
+       "formula": "[nội dung] divides over whether the state should fund schooling and [nội dung] alike for [nội dung], or whether undergraduates [nội dung] to meet their own [nội dung] costs.",
        "example_en": "Opinion divides over whether the state should fund schooling and university alike for everyone, or whether undergraduates ought to meet their own tuition costs.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -458341,7 +458343,7 @@
         "fund schooling and university alike",
         "meet their own tuition costs"
        ],
-       "structure": "[nội dung] divides over whether the state should fund schooling and [nội dung] for [nội dung], or whether undergraduates [nội dung] to meet their own [nội dung] costs."
+       "structure": "[nội dung] divides over whether the state should fund schooling and [nội dung] alike for [nội dung], or whether undergraduates [nội dung] to meet their own [nội dung] costs."
       },
       {
        "slot": "intro2",
@@ -458528,7 +458530,7 @@
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "[nội dung] divides over whether the state should fund schooling and [nội dung] for [nội dung], or whether undergraduates [nội dung] to meet their own [nội dung] costs.",
+       "formula": "[nội dung] divides over whether the state should fund schooling and [nội dung] alike for [nội dung], or whether undergraduates [nội dung] to meet their own [nội dung] costs.",
        "example_en": "Opinion divides over whether the state should fund schooling and university alike for everyone, or whether undergraduates ought to meet their own tuition costs.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -461656,7 +461658,7 @@
         "steer their children away from long hours of schoolwork",
         "more exercise and active play"
        ],
-       "structure": "Whether mothers and fathers [nội dung] to steer their [nội dung] from [nội dung] hours of [nội dung] towards more exercise and active play is disputed."
+       "structure": "Whether mothers and fathers [nội dung] to steer their [nội dung] away from [nội dung] hours of [nội dung] towards more exercise and active play is disputed."
       },
       {
        "slot": "intro2",
@@ -461842,7 +461844,7 @@
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "Whether mothers and fathers [nội dung] to steer their [nội dung] from [nội dung] hours of [nội dung] towards more exercise and active play is disputed.",
+       "formula": "Whether mothers and fathers [nội dung] to steer their [nội dung] away from [nội dung] hours of [nội dung] towards more exercise and active play is disputed.",
        "example_en": "Whether mothers and fathers ought to steer their children away from long hours of schoolwork towards more exercise and active play is disputed.",
        "cloze": null,
        "assembly": {
@@ -462654,7 +462656,7 @@
         "steer their children away from long hours of schoolwork",
         "more exercise and active play"
        ],
-       "structure": "Whether mothers and fathers [nội dung] to steer their [nội dung] from [nội dung] hours of [nội dung] towards more exercise and active play is disputed."
+       "structure": "Whether mothers and fathers [nội dung] to steer their [nội dung] away from [nội dung] hours of [nội dung] towards more exercise and active play is disputed."
       },
       {
        "slot": "intro2",
@@ -462840,7 +462842,7 @@
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "Whether mothers and fathers [nội dung] to steer their [nội dung] from [nội dung] hours of [nội dung] towards more exercise and active play is disputed.",
+       "formula": "Whether mothers and fathers [nội dung] to steer their [nội dung] away from [nội dung] hours of [nội dung] towards more exercise and active play is disputed.",
        "example_en": "Whether mothers and fathers ought to steer their children away from long hours of schoolwork towards more exercise and active play is disputed.",
        "cloze": null,
        "assembly": {
@@ -466144,7 +466146,7 @@
         "higher car ownership",
         "extra road space"
        ],
-       "structure": "With higher [nội dung], [nội dung] might attract trips previously made at another [nội dung] or by another means."
+       "structure": "With higher [nội dung] today, [nội dung] might attract trips previously made at another [nội dung] or by another means."
       },
       {
        "slot": "b1_six_p_result",
@@ -466513,7 +466515,7 @@
       {
        "slot": "b1_six_p_detail",
        "function": "Cụ thể hóa",
-       "formula": "With higher [nội dung], [nội dung] might attract trips previously made at another [nội dung] or by another means.",
+       "formula": "With higher [nội dung] today, [nội dung] might attract trips previously made at another [nội dung] or by another means.",
        "example_en": "With higher car ownership today, extra road space might attract trips previously made at another time or by another means.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -467091,7 +467093,7 @@
         "higher car ownership",
         "extra road space"
        ],
-       "structure": "With higher [nội dung], [nội dung] might attract trips previously made at another [nội dung] or by another means."
+       "structure": "With higher [nội dung] today, [nội dung] might attract trips previously made at another [nội dung] or by another means."
       },
       {
        "slot": "b2_six_p_result",
@@ -467674,7 +467676,7 @@
       {
        "slot": "b2_six_p_detail",
        "function": "Cụ thể hóa",
-       "formula": "With higher [nội dung], [nội dung] might attract trips previously made at another [nội dung] or by another means.",
+       "formula": "With higher [nội dung] today, [nội dung] might attract trips previously made at another [nội dung] or by another means.",
        "example_en": "With higher car ownership today, extra road space might attract trips previously made at another time or by another means.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -467967,7 +467969,7 @@
         "higher car ownership",
         "extra road space"
        ],
-       "structure": "With higher [nội dung], [nội dung] might attract trips previously made at another [nội dung] or by another means."
+       "structure": "With higher [nội dung] today, [nội dung] might attract trips previously made at another [nội dung] or by another means."
       },
       {
        "slot": "b1_six_p_result",
@@ -468362,7 +468364,7 @@
       {
        "slot": "b1_six_p_detail",
        "function": "Cụ thể hóa",
-       "formula": "With higher [nội dung], [nội dung] might attract trips previously made at another [nội dung] or by another means.",
+       "formula": "With higher [nội dung] today, [nội dung] might attract trips previously made at another [nội dung] or by another means.",
        "example_en": "With higher car ownership today, extra road space might attract trips previously made at another time or by another means.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -475709,7 +475711,7 @@
         "period after birth creates intensive care needs",
         "fall entirely on mothers"
        ],
-       "structure": "Admittedly, the [nội dung] after [nội dung] creates intensive [nội dung] needs that should not fall entirely on mothers, and many fathers want to be at [nội dung]."
+       "structure": "Admittedly, the [nội dung] after [nội dung] creates intensive [nội dung] needs that should not fall entirely on mothers, and many fathers want to be at [nội dung] then."
       },
       {
        "slot": "b1s2",
@@ -476013,7 +476015,7 @@
       {
        "slot": "b1s1",
        "function": "Luận điểm chính (nhượng bộ)",
-       "formula": "Admittedly, the [nội dung] after [nội dung] creates intensive [nội dung] needs that should not fall entirely on mothers, and many fathers want to be at [nội dung].",
+       "formula": "Admittedly, the [nội dung] after [nội dung] creates intensive [nội dung] needs that should not fall entirely on mothers, and many fathers want to be at [nội dung] then.",
        "example_en": "Admittedly, the period after birth creates intensive care needs that should not fall entirely on mothers, and many fathers want to be at home then.",
        "cloze": {
         "span": {
@@ -477091,7 +477093,7 @@
         "pay packet",
         "current expenses"
        ],
-       "structure": "[nội dung] of the [nội dung] pay [nội dung] goes towards [nội dung] or old purchases, leaving less [nội dung] for current expenses."
+       "structure": "[nội dung] of the [nội dung] pay [nội dung] then goes towards [nội dung] or old purchases, leaving less [nội dung] for current expenses."
       },
       {
        "slot": "b2_six_p_result",
@@ -477105,7 +477107,7 @@
        "words": [
         "fill that gap and carry an even larger balance"
        ],
-       "structure": "The [nội dung] may use the [nội dung] to fill that [nội dung] and carry an even larger balance into the following [nội dung]."
+       "structure": "The [nội dung] may use the [nội dung] again to fill that [nội dung] and carry an even larger balance into the following [nội dung]."
       },
       {
        "slot": "conclusion",
@@ -477729,7 +477731,7 @@
       {
        "slot": "b2_six_p_detail",
        "function": "Cụ thể hóa",
-       "formula": "[nội dung] of the [nội dung] pay [nội dung] goes towards [nội dung] or old purchases, leaving less [nội dung] for current expenses.",
+       "formula": "[nội dung] of the [nội dung] pay [nội dung] then goes towards [nội dung] or old purchases, leaving less [nội dung] for current expenses.",
        "example_en": "Part of the next pay packet then goes towards interest or old purchases, leaving less cash for current expenses.",
        "cloze": {
         "span": {
@@ -477778,7 +477780,7 @@
       {
        "slot": "b2_six_p_result",
        "function": "Hệ quả",
-       "formula": "The [nội dung] may use the [nội dung] to fill that [nội dung] and carry an even larger balance into the following [nội dung].",
+       "formula": "The [nội dung] may use the [nội dung] again to fill that [nội dung] and carry an even larger balance into the following [nội dung].",
        "example_en": "The borrower may use the card again to fill that gap and carry an even larger balance into the following month.",
        "cloze": {
         "span": {
@@ -478051,7 +478053,7 @@
         "pay packet",
         "current expenses"
        ],
-       "structure": "[nội dung] of the [nội dung] pay [nội dung] goes towards [nội dung] or old purchases, leaving less [nội dung] for current expenses."
+       "structure": "[nội dung] of the [nội dung] pay [nội dung] then goes towards [nội dung] or old purchases, leaving less [nội dung] for current expenses."
       },
       {
        "slot": "b1_six_p_result",
@@ -478065,7 +478067,7 @@
        "words": [
         "fill that gap and carry an even larger balance"
        ],
-       "structure": "The [nội dung] may use the [nội dung] to fill that [nội dung] and carry an even larger balance into the following [nội dung]."
+       "structure": "The [nội dung] may use the [nội dung] again to fill that [nội dung] and carry an even larger balance into the following [nội dung]."
       },
       {
        "slot": "b2s1",
@@ -478502,7 +478504,7 @@
       {
        "slot": "b1_six_p_detail",
        "function": "Cụ thể hóa",
-       "formula": "[nội dung] of the [nội dung] pay [nội dung] goes towards [nội dung] or old purchases, leaving less [nội dung] for current expenses.",
+       "formula": "[nội dung] of the [nội dung] pay [nội dung] then goes towards [nội dung] or old purchases, leaving less [nội dung] for current expenses.",
        "example_en": "Part of the next pay packet then goes towards interest or old purchases, leaving less cash for current expenses.",
        "cloze": {
         "span": {
@@ -478551,7 +478553,7 @@
       {
        "slot": "b1_six_p_result",
        "function": "Hệ quả",
-       "formula": "The [nội dung] may use the [nội dung] to fill that [nội dung] and carry an even larger balance into the following [nội dung].",
+       "formula": "The [nội dung] may use the [nội dung] again to fill that [nội dung] and carry an even larger balance into the following [nội dung].",
        "example_en": "The borrower may use the card again to fill that gap and carry an even larger balance into the following month.",
        "cloze": {
         "span": {
@@ -482362,7 +482364,7 @@
         "sorting task",
         "misconceptions still need to be addressed"
        ],
-       "structure": "A second sorting [nội dung] shows the [nội dung] which misconceptions still need to be addressed."
+       "structure": "A second sorting [nội dung] then shows the [nội dung] which misconceptions still need to be addressed."
       },
       {
        "slot": "conclusion",
@@ -482924,7 +482926,7 @@
       {
        "slot": "b2_six_p_result",
        "function": "Hệ quả",
-       "formula": "A second sorting [nội dung] shows the [nội dung] which misconceptions still need to be addressed.",
+       "formula": "A second sorting [nội dung] then shows the [nội dung] which misconceptions still need to be addressed.",
        "example_en": "A second sorting task then shows the teacher which misconceptions still need to be addressed.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -483152,7 +483154,7 @@
         "sorting task",
         "misconceptions still need to be addressed"
        ],
-       "structure": "A second sorting [nội dung] shows the [nội dung] which misconceptions still need to be addressed."
+       "structure": "A second sorting [nội dung] then shows the [nội dung] which misconceptions still need to be addressed."
       },
       {
        "slot": "b2s1",
@@ -483559,7 +483561,7 @@
       {
        "slot": "b1_six_p_result",
        "function": "Hệ quả",
-       "formula": "A second sorting [nội dung] shows the [nội dung] which misconceptions still need to be addressed.",
+       "formula": "A second sorting [nội dung] then shows the [nội dung] which misconceptions still need to be addressed.",
        "example_en": "A second sorting task then shows the teacher which misconceptions still need to be addressed.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -484056,7 +484058,7 @@
         "sorting task",
         "misconceptions still need to be addressed"
        ],
-       "structure": "A second sorting [nội dung] shows the [nội dung] which misconceptions still need to be addressed."
+       "structure": "A second sorting [nội dung] then shows the [nội dung] which misconceptions still need to be addressed."
       },
       {
        "slot": "b2s1",
@@ -484432,7 +484434,7 @@
       {
        "slot": "b1_six_p_result",
        "function": "Hệ quả",
-       "formula": "A second sorting [nội dung] shows the [nội dung] which misconceptions still need to be addressed.",
+       "formula": "A second sorting [nội dung] then shows the [nội dung] which misconceptions still need to be addressed.",
        "example_en": "A second sorting task then shows the teacher which misconceptions still need to be addressed.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -513005,7 +513007,7 @@
    "id": "de86",
    "title": "Climate Change as a Business Risk or Opportunity",
    "question": "Some people think climate change negatively affects business, while others think it creates more business opportunities. Discuss both views and give your opinion.",
-   "task_type": "discuss both views + opinion; quan điểm A = tác động tiêu cực tới kinh doanh, quan điểm B = tạo NHIỀU cơ hội hơn (so sánh với mặt hại)",
+   "task_type": "discuss both views + opinion; quan điểm A = tác động tiêu cực tới kinh doanh, quan điểm B = tạo thêm cơ hội kinh doanh",
    "tab1_paraphrase": {
     "paraphrases": [
      {
@@ -519842,7 +519844,7 @@
         "later race",
         "improved performance"
        ],
-       "structure": "A later [nội dung] offers a [nội dung] to check whether that specific change improved [nội dung]."
+       "structure": "A later [nội dung] then offers a [nội dung] to check whether that specific change improved [nội dung]."
       },
       {
        "slot": "b2s1",
@@ -520297,7 +520299,7 @@
       {
        "slot": "b1_six_p_result",
        "function": "Hệ quả",
-       "formula": "A later [nội dung] offers a [nội dung] to check whether that specific change improved [nội dung].",
+       "formula": "A later [nội dung] then offers a [nội dung] to check whether that specific change improved [nội dung].",
        "example_en": "A later race then offers a way to check whether that specific change improved performance.",
        "cloze": {
         "span": {
@@ -520971,7 +520973,7 @@
         "replace parental responsibility",
         "core values"
        ],
-       "structure": "Admittedly, schools should not replace parental [nội dung] because families establish [nội dung] values and [nội dung] before formal schooling."
+       "structure": "Admittedly, schools should not replace parental [nội dung] because families establish [nội dung] values and [nội dung] long before formal schooling."
       },
       {
        "slot": "b1s2",
@@ -521234,7 +521236,7 @@
       {
        "slot": "b1s1",
        "function": "Luận điểm chính (nhượng bộ)",
-       "formula": "Admittedly, schools should not replace parental [nội dung] because families establish [nội dung] values and [nội dung] before formal schooling.",
+       "formula": "Admittedly, schools should not replace parental [nội dung] because families establish [nội dung] values and [nội dung] long before formal schooling.",
        "example_en": "Admittedly, schools should not replace parental responsibility because families establish core values and behaviour long before formal schooling.",
        "cloze": {
         "span": {
@@ -521930,7 +521932,7 @@
         "as well as providing formal education",
         "main responsibility for good behaviour generally"
        ],
-       "structure": "I largely disagree that schools are responsible for teaching [nội dung] as well as providing formal [nội dung]. Schools do teach and maintain the conduct needed in a shared [nội dung], but families, who establish [nội dung] values and [nội dung] before formal schooling, carry the main [nội dung] for [nội dung] generally."
+       "structure": "I largely disagree that schools are responsible for teaching [nội dung] as well as providing formal [nội dung]. Schools do teach and maintain the conduct needed in a shared [nội dung], but families, who establish [nội dung] values and [nội dung] long before formal schooling, carry the main [nội dung] for [nội dung] generally."
       },
       {
        "slot": "b1s1",
@@ -522020,7 +522022,7 @@
         "replace parental responsibility",
         "long before formal schooling"
        ],
-       "structure": "Schools should not replace parental [nội dung] because families establish [nội dung] values and [nội dung] before formal schooling."
+       "structure": "Schools should not replace parental [nội dung] because families establish [nội dung] values and [nội dung] long before formal schooling."
       },
       {
        "slot": "b2s2",
@@ -522140,7 +522142,7 @@
       {
        "slot": "intro2",
        "function": "Lập trường của bài",
-       "formula": "I largely disagree that schools are responsible for teaching [nội dung] as well as providing formal [nội dung]. Schools do teach and maintain the conduct needed in a shared [nội dung], but families, who establish [nội dung] values and [nội dung] before formal schooling, carry the main [nội dung] for [nội dung] generally.",
+       "formula": "I largely disagree that schools are responsible for teaching [nội dung] as well as providing formal [nội dung]. Schools do teach and maintain the conduct needed in a shared [nội dung], but families, who establish [nội dung] values and [nội dung] long before formal schooling, carry the main [nội dung] for [nội dung] generally.",
        "example_en": "I largely disagree that schools are responsible for teaching children good behaviour as well as providing formal education. Schools do teach and maintain the conduct needed in a shared classroom, but families, who establish core values and behaviour long before formal schooling, carry the main responsibility for good behaviour generally.",
        "cloze": {
         "span": {
@@ -522521,7 +522523,7 @@
       {
        "slot": "b2s1",
        "function": "Luận điểm chính",
-       "formula": "Schools should not replace parental [nội dung] because families establish [nội dung] values and [nội dung] before formal schooling.",
+       "formula": "Schools should not replace parental [nội dung] because families establish [nội dung] values and [nội dung] long before formal schooling.",
        "example_en": "Schools should not replace parental responsibility because families establish core values and behaviour long before formal schooling.",
        "cloze": {
         "span": {
@@ -524001,12 +524003,7 @@
           {
            "id": "c4",
            "role": "subordinate_clause",
-           "text": "when concentrated opportunities attract residents faster than housing and services"
-          },
-          {
-           "id": "c5",
-           "role": "verb_phrase",
-           "text": "can expand."
+           "text": "when concentrated opportunities attract residents faster than housing and services can expand."
           }
          ],
          "precedence": [
@@ -524021,10 +524018,6 @@
           [
            "c3",
            "c4"
-          ],
-          [
-           "c4",
-           "c5"
           ]
          ],
          "movable": [],
@@ -526630,7 +526623,7 @@
         "named in the records",
         "deal with misuse"
        ],
-       "structure": "[nội dung] named in the records may have to deal with [nội dung] after the original [nội dung] has been closed."
+       "structure": "[nội dung] named in the records may have to deal with [nội dung] long after the original [nội dung] has been closed."
       },
       {
        "slot": "conclusion",
@@ -527221,7 +527214,7 @@
       {
        "slot": "b2_six_p_result",
        "function": "Hệ quả",
-       "formula": "[nội dung] named in the records may have to deal with [nội dung] after the original [nội dung] has been closed.",
+       "formula": "[nội dung] named in the records may have to deal with [nội dung] long after the original [nội dung] has been closed.",
        "example_en": "People named in the records may have to deal with misuse long after the original access has been closed.",
        "cloze": {
         "span": {
@@ -527493,7 +527486,7 @@
         "named in the records",
         "deal with misuse"
        ],
-       "structure": "[nội dung] named in the records may have to deal with [nội dung] after the original [nội dung] has been closed."
+       "structure": "[nội dung] named in the records may have to deal with [nội dung] long after the original [nội dung] has been closed."
       },
       {
        "slot": "b2s1",
@@ -527982,7 +527975,7 @@
       {
        "slot": "b1_six_p_result",
        "function": "Hệ quả",
-       "formula": "[nội dung] named in the records may have to deal with [nội dung] after the original [nội dung] has been closed.",
+       "formula": "[nội dung] named in the records may have to deal with [nội dung] long after the original [nội dung] has been closed.",
        "example_en": "People named in the records may have to deal with misuse long after the original access has been closed.",
        "cloze": {
         "span": {
@@ -528728,7 +528721,7 @@
         "evidence to weigh",
         "single account of what happened"
        ],
-       "structure": "The [nội dung] has evidence to weigh instead of relying on a single account of what happened."
+       "structure": "The [nội dung] then has evidence to weigh instead of relying on a single account of what happened."
       },
       {
        "slot": "b2s1",
@@ -529146,7 +529139,7 @@
       {
        "slot": "b1_six_p_result",
        "function": "Hệ quả",
-       "formula": "The [nội dung] has evidence to weigh instead of relying on a single account of what happened.",
+       "formula": "The [nội dung] then has evidence to weigh instead of relying on a single account of what happened.",
        "example_en": "The visitor then has evidence to weigh instead of relying on a single account of what happened.",
        "cloze": {
         "span": {
@@ -529721,7 +529714,7 @@
         "evidence to weigh",
         "single account of what happened"
        ],
-       "structure": "The [nội dung] has evidence to weigh instead of relying on a single account of what happened."
+       "structure": "The [nội dung] then has evidence to weigh instead of relying on a single account of what happened."
       },
       {
        "slot": "conclusion",
@@ -530288,7 +530281,7 @@
       {
        "slot": "b2_six_p_result",
        "function": "Hệ quả",
-       "formula": "The [nội dung] has evidence to weigh instead of relying on a single account of what happened.",
+       "formula": "The [nội dung] then has evidence to weigh instead of relying on a single account of what happened.",
        "example_en": "The visitor then has evidence to weigh instead of relying on a single account of what happened.",
        "cloze": {
         "span": {
@@ -530582,7 +530575,7 @@
         "evidence to weigh",
         "single account of what happened"
        ],
-       "structure": "The [nội dung] has evidence to weigh instead of relying on a single account of what happened."
+       "structure": "The [nội dung] then has evidence to weigh instead of relying on a single account of what happened."
       },
       {
        "slot": "conclusion",
@@ -531131,7 +531124,7 @@
       {
        "slot": "b2_six_p_result",
        "function": "Hệ quả",
-       "formula": "The [nội dung] has evidence to weigh instead of relying on a single account of what happened.",
+       "formula": "The [nội dung] then has evidence to weigh instead of relying on a single account of what happened.",
        "example_en": "The visitor then has evidence to weigh instead of relying on a single account of what happened.",
        "cloze": {
         "span": {
@@ -533850,7 +533843,7 @@
         "Neither side wins outright",
         "cannot be reversed"
        ],
-       "structure": "Neither [nội dung] wins outright: broader pressures must be tackled because they threaten many species at once, while a species facing imminent [nội dung] needs direct [nội dung], since that [nội dung] cannot be reversed; [nội dung] follows irreversibility and the [nội dung] left to act."
+       "structure": "Neither [nội dung] wins outright: broader pressures must be tackled because they threaten many species at once, while a species facing imminent [nội dung] needs direct [nội dung] now, since that [nội dung] cannot be reversed; [nội dung] follows irreversibility and the [nội dung] left to act."
       }
      ],
      "tab3_sentence_structure": [
@@ -534470,7 +534463,7 @@
       {
        "slot": "conclusion",
        "function": "Khép lập luận",
-       "formula": "Neither [nội dung] wins outright: broader pressures must be tackled because they threaten many species at once, while a species facing imminent [nội dung] needs direct [nội dung], since that [nội dung] cannot be reversed; [nội dung] follows irreversibility and the [nội dung] left to act.",
+       "formula": "Neither [nội dung] wins outright: broader pressures must be tackled because they threaten many species at once, while a species facing imminent [nội dung] needs direct [nội dung] now, since that [nội dung] cannot be reversed; [nội dung] follows irreversibility and the [nội dung] left to act.",
        "example_en": "Neither side wins outright: broader pressures must be tackled because they threaten many species at once, while a species facing imminent extinction needs direct protection now, since that loss cannot be reversed; priority follows irreversibility and the time left to act.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -589392,17 +589385,17 @@
          {
           "id": "c2",
           "role": "subject_np",
-          "text": "growth at this scale often overwhelms housing, transport and environmental systems faster than authorities"
+          "text": "growth at this scale"
          },
          {
           "id": "c3",
           "role": "verb_phrase",
-          "text": "can expand"
+          "text": "often overwhelms"
          },
          {
           "id": "c4",
           "role": "complement",
-          "text": "them."
+          "text": "housing, transport and environmental systems faster than authorities can expand them."
          }
         ],
         "precedence": [
@@ -590378,7 +590371,7 @@
         "provide needed services",
         "full fee upfront"
        ],
-       "structure": "[nội dung] benefits society when graduates provide needed services, and charging the full [nội dung] can also exclude capable applicants before they have any graduate [nội dung]."
+       "structure": "[nội dung] benefits society when graduates provide needed services, and charging the full [nội dung] upfront can also exclude capable applicants before they have any graduate [nội dung]."
       },
       {
        "slot": "b2_six_p_branch",
@@ -590438,7 +590431,7 @@
         "largely disagree",
         "shared funding model"
        ],
-       "structure": "I largely disagree that students should pay the full cost of [nội dung]. A shared funding [nội dung] recognises that higher [nội dung] can benefit others and protects access for capable applicants who cannot afford the full [nội dung]."
+       "structure": "I largely disagree that students should pay the full cost of [nội dung]. A shared funding [nội dung] recognises that higher [nội dung] can benefit others and protects access for capable applicants who cannot afford the full [nội dung] upfront."
       }
      ],
      "tab3_sentence_structure": [
@@ -590946,7 +590939,7 @@
       {
        "slot": "b2s2",
        "function": "Lý do trực tiếp",
-       "formula": "[nội dung] benefits society when graduates provide needed services, and charging the full [nội dung] can also exclude capable applicants before they have any graduate [nội dung].",
+       "formula": "[nội dung] benefits society when graduates provide needed services, and charging the full [nội dung] upfront can also exclude capable applicants before they have any graduate [nội dung].",
        "example_en": "University education benefits society when graduates provide needed services, and charging the full fee upfront can also exclude capable applicants before they have any graduate income.",
        "cloze": {
         "span": {
@@ -591162,7 +591155,7 @@
       {
        "slot": "conclusion",
        "function": "Khép lập luận",
-       "formula": "I largely disagree that students should pay the full cost of [nội dung]. A shared funding [nội dung] recognises that higher [nội dung] can benefit others and protects access for capable applicants who cannot afford the full [nội dung].",
+       "formula": "I largely disagree that students should pay the full cost of [nội dung]. A shared funding [nội dung] recognises that higher [nội dung] can benefit others and protects access for capable applicants who cannot afford the full [nội dung] upfront.",
        "example_en": "I largely disagree that students should pay the full cost of university. A shared funding model recognises that higher education can benefit others and protects access for capable applicants who cannot afford the full fee upfront.",
        "cloze": {
         "span": {
@@ -591406,7 +591399,7 @@
         "repay the full amount",
         "income-linked repayment means nobody"
        ],
-       "structure": "Requiring graduates to repay the full amount prevents that cost from falling on taxpayers who may not attend [nội dung], while income-linked repayment means nobody has to find the full [nội dung]."
+       "structure": "Requiring graduates to repay the full amount prevents that cost from falling on taxpayers who may not attend [nội dung], while income-linked repayment means nobody has to find the full [nội dung] upfront."
       },
       {
        "slot": "b2_six_p_branch",
@@ -591996,7 +591989,7 @@
       {
        "slot": "b2s2",
        "function": "Lý do trực tiếp",
-       "formula": "Requiring graduates to repay the full amount prevents that cost from falling on taxpayers who may not attend [nội dung], while income-linked repayment means nobody has to find the full [nội dung].",
+       "formula": "Requiring graduates to repay the full amount prevents that cost from falling on taxpayers who may not attend [nội dung], while income-linked repayment means nobody has to find the full [nội dung] upfront.",
        "example_en": "Requiring graduates to repay the full amount prevents that cost from falling on taxpayers who may not attend university, while income-linked repayment means nobody has to find the full fee upfront.",
        "cloze": {
         "span": {
@@ -596072,7 +596065,7 @@
         "improve daily life",
         "immediate satisfaction"
        ],
-       "structure": "These choices can improve daily [nội dung] beyond the [nội dung] of buying something new."
+       "structure": "These choices can improve daily [nội dung] well beyond the [nội dung] of buying something new."
       },
       {
        "slot": "conclusion",
@@ -596678,7 +596671,7 @@
       {
        "slot": "b2_six_p_result",
        "function": "Hệ quả",
-       "formula": "These choices can improve daily [nội dung] beyond the [nội dung] of buying something new.",
+       "formula": "These choices can improve daily [nội dung] well beyond the [nội dung] of buying something new.",
        "example_en": "These choices can improve daily life well beyond the immediate satisfaction of buying something new.",
        "cloze": {
         "span": {
@@ -596938,7 +596931,7 @@
         "improve daily life",
         "immediate satisfaction"
        ],
-       "structure": "These choices can improve daily [nội dung] beyond the [nội dung] of buying something new."
+       "structure": "These choices can improve daily [nội dung] well beyond the [nội dung] of buying something new."
       },
       {
        "slot": "b2s1",
@@ -597368,7 +597361,7 @@
       {
        "slot": "b1_six_p_result",
        "function": "Hệ quả",
-       "formula": "These choices can improve daily [nội dung] beyond the [nội dung] of buying something new.",
+       "formula": "These choices can improve daily [nội dung] well beyond the [nội dung] of buying something new.",
        "example_en": "These choices can improve daily life well beyond the immediate satisfaction of buying something new.",
        "cloze": {
         "span": {
@@ -599110,7 +599103,7 @@
         "a better life",
         "growing old"
        ],
-       "structure": "People have different views about whether growing old is entirely [nội dung] or whether older people enjoy a better [nội dung] than in the past."
+       "structure": "People have different views about whether growing old is entirely [nội dung] or whether older people enjoy a better [nội dung] today than in the past."
       },
       {
        "slot": "intro2",
@@ -599293,7 +599286,7 @@
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "People have different views about whether growing old is entirely [nội dung] or whether older people enjoy a better [nội dung] than in the past.",
+       "formula": "People have different views about whether growing old is entirely [nội dung] or whether older people enjoy a better [nội dung] today than in the past.",
        "example_en": "People have different views about whether growing old is entirely bad or whether older people enjoy a better life today than in the past.",
        "cloze": {
         "span": {
@@ -599971,7 +599964,7 @@
         "a better life",
         "growing old"
        ],
-       "structure": "People have different views about whether growing old is entirely [nội dung] or whether older people enjoy a better [nội dung] than in the past."
+       "structure": "People have different views about whether growing old is entirely [nội dung] or whether older people enjoy a better [nội dung] today than in the past."
       },
       {
        "slot": "intro2",
@@ -600154,7 +600147,7 @@
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "People have different views about whether growing old is entirely [nội dung] or whether older people enjoy a better [nội dung] than in the past.",
+       "formula": "People have different views about whether growing old is entirely [nội dung] or whether older people enjoy a better [nội dung] today than in the past.",
        "example_en": "People have different views about whether growing old is entirely bad or whether older people enjoy a better life today than in the past.",
        "cloze": {
         "span": {
@@ -625161,7 +625154,7 @@
        "words": [
         "today and influences people"
        ],
-       "structure": "News plays a crucial [nội dung] and influences people more than it did in the past."
+       "structure": "News plays a crucial [nội dung] today and influences people more than it did in the past."
       },
       {
        "slot": "intro2",
@@ -625344,7 +625337,7 @@
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "News plays a crucial [nội dung] and influences people more than it did in the past.",
+       "formula": "News plays a crucial [nội dung] today and influences people more than it did in the past.",
        "example_en": "News plays a crucial role today and influences people more than it did in the past.",
        "cloze": {
         "span": {
@@ -643836,7 +643829,7 @@
         "Scarce expertise",
         "strong performance"
        ],
-       "structure": "[nội dung], [nội dung] for [tính từ bổ nghĩa] organisations and [nội dung] can make a [nội dung] more than an average [nội dung] to an [nội dung]."
+       "structure": "[nội dung], [nội dung] for [tính từ bổ nghĩa] organisations and [nội dung] can make a [nội dung] worth far more than an average [nội dung] to an [nội dung]."
       },
       {
        "slot": "b1_six_p_branch",
@@ -644164,7 +644157,7 @@
       {
        "slot": "b1s2",
        "function": "Lý do trực tiếp",
-       "formula": "[nội dung], [nội dung] for [tính từ bổ nghĩa] organisations and [nội dung] can make a [nội dung] more than an average [nội dung] to an [nội dung].",
+       "formula": "[nội dung], [nội dung] for [tính từ bổ nghĩa] organisations and [nội dung] can make a [nội dung] worth far more than an average [nội dung] to an [nội dung].",
        "example_en": "Scarce expertise, responsibility for large organisations and strong performance can make a top employee worth far more than an average worker to an employer.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -644799,7 +644792,7 @@
         "Scarce expertise",
         "strong performance"
        ],
-       "structure": "[nội dung], [nội dung] for [tính từ bổ nghĩa] organisations and [nội dung] can make a [nội dung] more than an average [nội dung] to an [nội dung]."
+       "structure": "[nội dung], [nội dung] for [tính từ bổ nghĩa] organisations and [nội dung] can make a [nội dung] worth far more than an average [nội dung] to an [nội dung]."
       },
       {
        "slot": "b2_six_p_branch",
@@ -645282,7 +645275,7 @@
       {
        "slot": "b2s2",
        "function": "Lý do trực tiếp",
-       "formula": "[nội dung], [nội dung] for [tính từ bổ nghĩa] organisations and [nội dung] can make a [nội dung] more than an average [nội dung] to an [nội dung].",
+       "formula": "[nội dung], [nội dung] for [tính từ bổ nghĩa] organisations and [nội dung] can make a [nội dung] worth far more than an average [nội dung] to an [nội dung].",
        "example_en": "Scarce expertise, responsibility for large organisations and strong performance can make a top employee worth far more than an average worker to an employer.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -645591,7 +645584,7 @@
         "Scarce expertise",
         "strong performance"
        ],
-       "structure": "[nội dung], [nội dung] for [tính từ bổ nghĩa] organisations and [nội dung] can make a [nội dung] more than an average [nội dung] to an [nội dung]."
+       "structure": "[nội dung], [nội dung] for [tính từ bổ nghĩa] organisations and [nội dung] can make a [nội dung] worth far more than an average [nội dung] to an [nội dung]."
       },
       {
        "slot": "b1_six_p_branch",
@@ -645916,7 +645909,7 @@
       {
        "slot": "b1s2",
        "function": "Lý do trực tiếp",
-       "formula": "[nội dung], [nội dung] for [tính từ bổ nghĩa] organisations and [nội dung] can make a [nội dung] more than an average [nội dung] to an [nội dung].",
+       "formula": "[nội dung], [nội dung] for [tính từ bổ nghĩa] organisations and [nội dung] can make a [nội dung] worth far more than an average [nội dung] to an [nội dung].",
        "example_en": "Scarce expertise, responsibility for large organisations and strong performance can make a top employee worth far more than an average worker to an employer.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -652045,7 +652038,7 @@
         "seems desirable",
         "practical benefit is limited"
        ],
-       "structure": "Replacing the [nội dung] seems desirable even though the practical benefit is limited."
+       "structure": "Replacing the [nội dung] then seems desirable even though the practical benefit is limited."
       },
       {
        "slot": "conclusion",
@@ -652704,7 +652697,7 @@
       {
        "slot": "b2_six_p_result",
        "function": "Hệ quả",
-       "formula": "Replacing the [nội dung] seems desirable even though the practical benefit is limited.",
+       "formula": "Replacing the [nội dung] then seems desirable even though the practical benefit is limited.",
        "example_en": "Replacing the device then seems desirable even though the practical benefit is limited.",
        "cloze": {
         "span": {
@@ -652932,7 +652925,7 @@
         "seems desirable",
         "practical benefit is limited"
        ],
-       "structure": "Replacing the [nội dung] seems desirable even though the practical benefit is limited."
+       "structure": "Replacing the [nội dung] then seems desirable even though the practical benefit is limited."
       },
       {
        "slot": "b2s1",
@@ -653424,7 +653417,7 @@
       {
        "slot": "b1_six_p_result",
        "function": "Hệ quả",
-       "formula": "Replacing the [nội dung] seems desirable even though the practical benefit is limited.",
+       "formula": "Replacing the [nội dung] then seems desirable even though the practical benefit is limited.",
        "example_en": "Replacing the device then seems desirable even though the practical benefit is limited.",
        "cloze": {
         "span": {
@@ -653949,7 +653942,7 @@
         "seems desirable",
         "practical benefit is limited"
        ],
-       "structure": "Replacing the [nội dung] seems desirable even though the practical benefit is limited."
+       "structure": "Replacing the [nội dung] then seems desirable even though the practical benefit is limited."
       },
       {
        "slot": "b2s1",
@@ -654009,7 +654002,7 @@
         "lower price per pack",
         "draw attention away from whether the household will use all three"
        ],
-       "structure": "The lower [nội dung] per [nội dung] can draw [nội dung] from whether the [nội dung] will use all [nội dung]."
+       "structure": "The lower [nội dung] per [nội dung] can draw [nội dung] away from whether the [nội dung] will use all [nội dung]."
       },
       {
        "slot": "b2_six_p_result",
@@ -654399,7 +654392,7 @@
       {
        "slot": "b1_six_p_result",
        "function": "Hệ quả",
-       "formula": "Replacing the [nội dung] seems desirable even though the practical benefit is limited.",
+       "formula": "Replacing the [nội dung] then seems desirable even though the practical benefit is limited.",
        "example_en": "Replacing the device then seems desirable even though the practical benefit is limited.",
        "cloze": {
         "span": {
@@ -654629,7 +654622,7 @@
       {
        "slot": "b2_six_p_detail",
        "function": "Cụ thể hóa",
-       "formula": "The lower [nội dung] per [nội dung] can draw [nội dung] from whether the [nội dung] will use all [nội dung].",
+       "formula": "The lower [nội dung] per [nội dung] can draw [nội dung] away from whether the [nội dung] will use all [nội dung].",
        "example_en": "The lower price per pack can draw attention away from whether the household will use all three.",
        "cloze": {
         "span": {
@@ -666117,7 +666110,7 @@
         "perishable groceries",
         "far from a food shop"
        ],
-       "structure": "A [nội dung] from a [nội dung] shop can store several days of perishable groceries if it has a [nội dung]."
+       "structure": "A [nội dung] far from a [nội dung] shop can store several days of perishable groceries if it has a [nội dung]."
       },
       {
        "slot": "b1_six_p_detail",
@@ -666508,7 +666501,7 @@
       {
        "slot": "b1_six_p_branch",
        "function": "Minh họa",
-       "formula": "A [nội dung] from a [nội dung] shop can store several days of perishable groceries if it has a [nội dung].",
+       "formula": "A [nội dung] far from a [nội dung] shop can store several days of perishable groceries if it has a [nội dung].",
        "example_en": "A household far from a food shop can store several days of perishable groceries if it has a refrigerator.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
@@ -667176,7 +667169,7 @@
         "perishable groceries",
         "far from a food shop"
        ],
-       "structure": "A [nội dung] from a [nội dung] shop can store several days of perishable groceries if it has a [nội dung]."
+       "structure": "A [nội dung] far from a [nội dung] shop can store several days of perishable groceries if it has a [nội dung]."
       },
       {
        "slot": "b2_six_p_detail",
@@ -667733,7 +667726,7 @@
       {
        "slot": "b2_six_p_branch",
        "function": "Minh họa",
-       "formula": "A [nội dung] from a [nội dung] shop can store several days of perishable groceries if it has a [nội dung].",
+       "formula": "A [nội dung] far from a [nội dung] shop can store several days of perishable groceries if it has a [nội dung].",
        "example_en": "A household far from a food shop can store several days of perishable groceries if it has a refrigerator.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",

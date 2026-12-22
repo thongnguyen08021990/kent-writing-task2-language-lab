@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:39807/index.html",
+  "base": "http://127.0.0.1:44427/index.html",
   "shots": {
     "390-tab1-paraphrase.png": {
       "innerWidth": 390,
@@ -366,6 +366,32 @@
       "tiles": 7,
       "firstEn": "It is argued that, as more problems affect the entire planet, good relationships between countries are becoming more imp",
       "barHeight": 143
+    },
+    "390-de113-pairing-guidance.png": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 4275,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2025/de113/largely_agree/g7_9_alt/g7_9_alt/paraphrase/body1",
+      "notice": "",
+      "selects": [
+        "2025",
+        "de113",
+        "largely_agree",
+        "g7_9_alt",
+        "g7_9_alt"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 0,
+      "tiles": 7,
+      "firstEn": "It is sometimes argued that public money should be spent mainly on promoting a healthy lifestyle to prevent illness rath",
+      "barHeight": 143
     }
   },
   "exercise": {
@@ -495,6 +521,59 @@
       "guidanceHidden": false,
       "body2Disabled": [],
       "hash": "#2025/de108/completely_agree/g7_n28_de108_completely_agree_body1_alternative/g7_n28_de108_completely_agree_body2_alternative/paraphrase/body1",
+      "ok": true
+    }
+  },
+  "de113Pairing": {
+    "largelyAgreeForbidden": {
+      "selects": [
+        "2025",
+        "de113",
+        "largely_agree",
+        "g7_9_alt",
+        "g7_9_alt"
+      ],
+      "notice": "Không ghép “Thay thế — chăm sóc người đang mắc bệnh là nghĩa vụ đạo đức và xã hội cơ bản” ở Body 1 với “Chính — điều trị không thể bị bỏ bê, vì người đã bệnh cần trợ giúp ngay bây giờ” ở Body 2 vì cả hai đều nói về chăm sóc và điều trị người đang bệnh, bài sẽ thiếu lập luận vì sao khuyến khích lối sống lành mạnh quan trọng hơn. Đã chuyển Body 2 sang “Thay thế — chương trình dinh dưỡng và vận động có bằng chứng tốt có thể giảm một phần gánh nặng bệnh tật và những đợt điều trị có thể tránh được”.",
+      "guidance": "Cách ghép hai thân bài: dùng hướng Chính ở cả hai thân bài, hoặc mở đầu bằng hướng Thay thế nhượng bộ ở thân bài 1 (chăm sóc người đang bệnh là nghĩa vụ đạo đức và xã hội) rồi dùng hướng Thay thế ở thân bài 2 (chương trình dinh dưỡng và vận động giảm gánh nặng bệnh tật). Tránh ghép hướng Thay thế ở thân bài 1 với hướng Chính ở thân bài 2, vì cả hai đều nói về điều trị người đang bệnh và bài sẽ thiếu lập luận vì sao khuyến khích lối sống lành mạnh quan trọng hơn.",
+      "guidanceHidden": false,
+      "body2Disabled": [
+        "primary"
+      ],
+      "hash": "#2025/de113/largely_agree/g7_9_alt/g7_9_alt/paraphrase/body1",
+      "ok": true
+    },
+    "largelyDisagreeForbidden": {
+      "selects": [
+        "2025",
+        "de113",
+        "largely_disagree",
+        "g7_9_alt",
+        "g7_9_alt"
+      ],
+      "notice": "Không ghép “Thay thế — người ủng hộ đầu tư vào lối sống lành mạnh cho rằng đầu tư cho lối sống lành mạnh có thể giảm một phần gánh nặng bệnh và nhu cầu điều trị tránh được” ở Body 1 với “Chính — dự phòng có giá trị nhưng không nên nhận phần chi lớn hơn điều trị người đang bệnh” ở Body 2 vì cả hai đều nói về khuyến khích lối sống lành mạnh, bài sẽ thiếu lập luận vì sao điều trị người đang bệnh quan trọng hơn. Đã chuyển Body 2 sang “Thay thế — tôi phần lớn phản đối mặc định chi nhiều hơn cho khuyến khích lối sống thay vì điều trị”.",
+      "guidance": "Cách ghép hai thân bài: dùng hướng Chính ở cả hai thân bài, hoặc mở đầu bằng hướng Thay thế nhượng bộ ở thân bài 1 (đầu tư vào lối sống lành mạnh có thể giảm gánh nặng bệnh) rồi dùng hướng Thay thế ở thân bài 2 (phần lớn phản đối việc coi khuyến khích lối sống quan trọng hơn điều trị). Tránh ghép hướng Thay thế ở thân bài 1 với hướng Chính ở thân bài 2, vì cả hai đều nói về khuyến khích lối sống lành mạnh và bài sẽ thiếu lập luận vì sao điều trị người đang bệnh quan trọng hơn.",
+      "guidanceHidden": false,
+      "body2Disabled": [
+        "primary"
+      ],
+      "hash": "#2025/de113/largely_disagree/g7_9_alt/g7_9_alt/paraphrase/body1",
+      "ok": true
+    },
+    "largelyAgreeValidAltAlt": {
+      "selects": [
+        "2025",
+        "de113",
+        "largely_agree",
+        "g7_9_alt",
+        "g7_9_alt"
+      ],
+      "notice": "",
+      "guidance": "Cách ghép hai thân bài: dùng hướng Chính ở cả hai thân bài, hoặc mở đầu bằng hướng Thay thế nhượng bộ ở thân bài 1 (chăm sóc người đang bệnh là nghĩa vụ đạo đức và xã hội) rồi dùng hướng Thay thế ở thân bài 2 (chương trình dinh dưỡng và vận động giảm gánh nặng bệnh tật). Tránh ghép hướng Thay thế ở thân bài 1 với hướng Chính ở thân bài 2, vì cả hai đều nói về điều trị người đang bệnh và bài sẽ thiếu lập luận vì sao khuyến khích lối sống lành mạnh quan trọng hơn.",
+      "guidanceHidden": false,
+      "body2Disabled": [
+        "primary"
+      ],
+      "hash": "#2025/de113/largely_agree/g7_9_alt/g7_9_alt/paraphrase/body1",
       "ok": true
     }
   },

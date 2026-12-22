@@ -1,7 +1,60 @@
 # Language Lab academic-v2 — fix report
 
 Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
-Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+
+## Reopen2 integration (2026-12-23, base `00b4d0c`)
+
+Confirmation samples on `00b4d0c` reopened C03/C11 (de86-2026
+task_type), C18/C19 (slot labels), C21 (generic-slot masking),
+C22 (severed chunk), C25/C26 (assembly acceptance), C27
+(capital Or), C31 (de113-2025 pairing), C32 (uniqueness/
+fake-entry masking) and C33 (docs pipeline arg). Owner
+confirmation verbatim: "Xác nhận, cứ xử lý repo Language Lab
+tiếp đi" — authorised. Blocking only per the 39 frozen
+classes; minor residuals in `remaining-issues.md` §0.2.
+Slices: source `fix/reopen2_source.py` (de86 task_type,
+de113 pairing locks + route_guidance), OV-B
+`fix/reopen2_ovb.py` (C21 85 records, C22 2 rechunks), JS
+patch (labels 124 slots on base data / 122 on synced,
+clause-fronting movable +293 groups, C27, C32 uniqueness,
+C33 arg fix), integrator `fix/reopen2_sync.py` (C21 formula
+mirror to 98 source structure strings, de113 guidance
+overlay parity), pins recounted exact on synced data
+(movable 4,687 / precedence 20,500 / forms
+4,945+5,006+2,475; JS-slice base pins 4,686/20,502/
+4,944+5,005+2,474 shifted by the C22 rechunk derivation).
+Pipeline `reopen2_source -> reopen2_ovb academic-v2.json
+academic-v2.json -> reopen2_sync` from the `00b4d0c` archive
+reproduces 2025/2026/academic-v2/index.html byte-exact;
+re-run zero-hash. Integrator hand-sample on synced data
+(seed 4501/4502): 25 changed labels of 122, 25/25 correct;
+first 25 newly accepted orders of 565 had 5 blocking
+(severed and-coordination de57/de79, semicolon run-on
+de75/de64/de65) plus a 21-order fragment class
+("...fast enough. when...") — all three classes closed
+corpus-wide in the checker scope guard (fragment 85,
+semicolon-lost 38, severed-and; newly accepted 565 -> 466,
+removed 283 -> 351; the JS slice's when-before-semicolon
+fronting named accept corrected to reject), fresh sample
+25/25 natural. Not complete/merge-ready: a confirmation
+sample of the reopened classes gates merge/deploy. No
+merge/deploy/main.
+
+### Per-class reopen2 table
+
+| Class | Candidates hand-read (corpus scan) | Fixed (hand-edited) | Guard | Residual |
+|---|---|---|---|---|
+| C03/C11 task_type | 270 task_types: 111 trigger-word + 159 rest + 50 Tab1 negation notes | de86-2026 task_type comparative removed (1) | reopen2_source `--check` in check.js (exact de86, classification 270) | de81/de84-2026 view labels omit comparative Tab1 keeps (minor) |
+| C18/C19 slot labels | 23,643 slots; subject-conjunct 2, modifier+head 10, determiner+prep 775, noun-modifier 1,549, quantifier 74, multiword modifier 163 | 124 slots / 89 unique on base data (122 synced); named fan culture/textbook chapter/water/pressure/wide/one/Big/people legitimate | reopen2 corpus guards 6 counters 0 + named units in check.js | heuristic labels outside candidate classes (minor) |
+| C21 generic masking | 8,294 formulas aligned, 23,280 generic fillers; 169 NP+adverb/worth instances / 116 signatures hand-read | 52 signatures / 85 records: adverb tail exposed in formula + slot structure; integrator mirror 98 source structures | reopen2_ovb `--check` + reopen2_sync `--check` (old 0, source 98 / overlay 170) in check.js | NP+alone/abroad/ahead etc. complete constituents kept generic (declared) |
+| C22 severed chunk | than+modal 8 instances hand-read (+20 broader) | 2 rechunks (de91 housing and services, de119 authorities), join byte-exact | reopen2_ovb `--check` signatures 0 in check.js | — |
+| C25 accepted-wrong | trailing-adjunct scope, semicolon, because-verdict, In-conclusion scans; integrator sample classes fragment 85 / semicolon-lost 38 / severed-and | scope guards: trailing adjunct fronts with clause or rejected (9 residual front-alone rejected), when-final after semicolon rejected, fragment/semicolon-lost/severed-and rejected corpus-wide | named units (de84/de2/de47 fronting kept; de91/de57/when-semicolon rejected) in check.js | so-that fronting scope-soft (minor) |
+| C26 rejected-natural | clause-fronting classes even when/if/though, whereas, when, while, although, because, since, if, unless, so that, before, after + rather-than NP, scope-guarded | movable +293 groups (when 82, because 72, while 56, rather than 26, even when 21, although 16, before 6, if 5, so that 4, after 2, whereas 2, since 1); newly accepted 466 after integrator C25 guards, removed 351 | fronted-order check 283/293 front accepted (10 medial/final only), trailing-adjunct front-alone accepted 0 | embedded/reporting/time-noun-relative/reduced/focus only-even/but-so/semicolon-colon fronting still rejected by design |
+| C27 capital Or | variant scan capital And x29, Or x7 | COMMON_STARTERS + or/nor; de17 renders "...staff or set aside..." | capitalOrAndMedial 0 + named assembleChunkText in check.js | — |
+| C31 pairing | 628 stances / 2,822 routes, 3 scans; 11 role-swap + 8 marker + 9 broad candidates hand-read | de113-2025 largely_agree + largely_disagree FORBIDDEN_COMBOS locks (alt B1 x primary B2) + route_guidance source + overlay parity | reopen2_source `--check` candidate set = hand-read set, locks+guidance present; UI de113 lock render | main+main cross pairing (primary B1 + alt B2) selectable by existing lock design (minor) |
+| C32 uniqueness/fake-entry | masking mutations -1+duplicate/fake per field class | isUsableOverlay rejects duplicate precedence/movable/groups/variant keys/form keys/cue words/analysis/pitfall lines/cloze answers/record-vocab; pins exact synced (above) | mutations 7/7 reject in check.js | equivalent stripped-all hole: corpus equivalent legitimately 0 groups, >0 pin would be wrong (declared) |
+| C33 docs | pipeline arg scan | integration-guide `fix/reopen_ovb.py academic-v2.json academic-v2.json` (apply needs INPUT OUTPUT) | grep: no one-arg form remains | — |
 
 ## Reopen-classes integration (2026-12-22, base `3eb747f`)
 

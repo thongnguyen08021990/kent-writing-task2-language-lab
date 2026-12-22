@@ -1,5 +1,7 @@
 # Remaining issues — Language Lab academic-v2
 
+Status at reopen2 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `00b4d0c` (reopen-classes); confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen2 table"), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen2 corpus guards 0, C32 mutations 7/7, reopen2 python guards 0; pins exact on synced data: movable 4,687 / precedence 20,500 / record vocab 7,376 / forms 4,945+5,006+2,475 / frame slots 23,643); pipeline `reopen2_source -> reopen2_ovb -> reopen2_sync` from the `00b4d0c` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0 (15 shots). Minor residuals §0.2 below; a confirmation sample of the reopened classes gates merge/deploy.
+
 Status at reopen-classes integration (2026-12-22) on `fix/language-lab-academic-v2`: base `3eb747f` (class closure); final samples A–F reopened C03/C07, C18–C20, C22, C25, C26, C28–C30, C32 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen table"), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen corpus guards 0; pins exact on synced data: movable 4,386 / precedence 20,961 / record vocab 7,376 / forms 4,520+4,581+2,078 / frame slots 23,643); pipeline `reopen_source -> reopen_ovb -> reopen_sync` from the `3eb747f` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash exit 0. Minor residuals §0.1 below; a confirmation sample of the reopened classes gates merge/deploy.
 
 Status at class closure (2026-12-22) on `fix/language-lab-academic-v2`: round 42 pushed as `a1362dc` (class-closure base); class closure committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. Owner decision: only blocking per the 39 frozen classes C01–C39 — corpus-wide candidate scan per class, hand-edit every confirmed candidate, guard per class (wired into `node check.js`), one final independent confirmation sample after integration; minor residuals are recorded here, not chased. Per-class candidates/fixed/guard/residual table: `FIX_REPORT.md` "Per-class closure table". `node check.js` exit 0: classifier 16,286 records, unknownFn 0, reviewFn 0 (C37 closed, was 649), titles 97; cues 12,085 + 13,855 = 25,940; overlay 270/630/8,294, vocabRecords 4,399; cloze 5,125 (variants 2,180, null 3,169 honest reasons); assembly 8,592 parts (movable 3,611, alt orders 3,564; raw movable 2,375, alt checked 2,251; multi 289/587); attestation 2,534/706; contract pins recounted (movable 4,130 / precedence 21,308 / record vocab 7,371 / forms 4,293+1,790+4,167 / frame slots 23,646 / cloze answers 9,424 / analysis 1,854 / pitfalls 1,943 / cue words 14,607 / substitutionTest 108 / guided 2); severed A–E 0/0. Pipeline `closure_s25 -> closure_s26 -> closure_ova -> closure_ovb -> closure_sync` from the `a1362dc` archive reproduces the data byte-exact, each script re-run zero-hash. UI QA exit 0 at 390/1440 incl. guided + bad-hash. Resolution **1,618 Fixed / 0 Pending** (recounted); coverage-after 16,320 rows (11,883 pass / 4,437 issue, recounted).
@@ -15,6 +17,35 @@ Status at class closure (2026-12-22) on `fix/language-lab-academic-v2`: round 42
 - **C24 cloze nulls**: 120/3,169 null records demonstrably contain a safe element; stored reason is now the honest rendered constant, no cloze added (5,125 pin kept).
 - **C25/C27 assembly**: final comma before by/when/if remains stylistic/scope-soft in some accepted orders; fronted without/by abstract-agent cases heuristic.
 - **C01/C06/C07/C08 kept pools**: nearest stance pair jac 0.33 distinct on hand-read; can→được implicit VI; 30 factual-premise intro1; de127 short conclusion restatement.
+
+## 0.2 Reopen2 minor residuals (record, do not chase)
+
+- **C03/C11**: de81/de84-2026 task_type view labels omit the
+  comparative Tab1 keeps explicitly; shorthand asserts nothing
+  opposite.
+- **C18/C19**: slot-label derivation remains heuristic outside
+  the hand-read candidate classes; generic nội dung NP and
+  POS ambiguities remain (§0).
+- **C21**: NP+alone/itself/abroad/upstream/ahead/apart/nearby
+  postmodifiers, degree/task ahead, way home, trip abroad,
+  long/well enough, drift apart etc. hand-read as complete
+  constituents and kept generic; other masking shapes may
+  remain below the confirmed-signature guard.
+- **C25/C26**: so-that fronting scope-soft in some accepted
+  orders; embedded/reporting/time-noun-relative/reduced/
+  focus only-even/but-so/semicolon-colon fronting rejected
+  by design (natural orders there stay unavailable, minor);
+  14 if-medial-before-and orders kept natural.
+- **C31**: main+main cross pairing (primary B1 + alt B2)
+  remains selectable in de112/de113 by design of the existing
+  lock; alt routes still have no overlay (§2).
+- **C32**: equivalent stripped-all masking hole not fixed —
+  corpus equivalent is legitimately 0 groups, a >0 pin would
+  be wrong; integrator decision needed if equivalent data
+  ever lands.
+- **Integrator sample**: labels 25/122 and accepted orders
+  25/466 hand-read clean after C25 guard closure; not a
+  completeness claim.
 
 ## 0.1 Reopen-classes minor residuals (final samples A–F + reopen slices; record, do not chase)
 
@@ -261,8 +292,8 @@ Merge/deploy requires separate Owner approval. IPA verification,
 missing stances and all 1,618 findings are done (0 Pending). Class
 closure of the 39 frozen classes is integrated (per-class table in
 `FIX_REPORT.md`; minor/declared residuals in §0 above). Remaining
-before learner-facing release: a confirmation sample of the reopened classes
-(C03/C07, C18–C20, C22, C25, C26, C28–C30, C32) after
+before learner-facing release: a confirmation sample of the reopen2 classes
+(C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) after
 this integration, editorial pass over (or explicit Owner acceptance
 of) the systemic-only alternative routes in §2 / C31, and the C21
 generic-slot + C39 stance-level product decisions → release. No

@@ -72,9 +72,10 @@ const stanceLabel = (code, topicId, year) => {
 // biên tập (editorial_2026_alternative), và bảo đảm primary/*_main không
 // trùng nhãn trong cùng menu. Mã thô không bao giờ hiện cho học viên.
 const routeEntries = routeMenuEntries
-// route_guidance pairing locks (corpus scan: only de108/de112 2025
-// carry route_guidance; de108/de112 completely_* guidance allows
-// every pairing, so only the largely_* stances below are locked).
+// route_guidance pairing locks (corpus scan: only de108/de112/
+// de113 2025 carry route_guidance; de108/de112 completely_*
+// guidance allows every pairing, so only the largely_* stances
+// below are locked).
 // de112: pairing the concession/opposing Body 1 route with the
 // primary Body 2 route argues the same side twice, leaving the
 // stance's core claim unsupported. de108 largely_agree: only
@@ -99,6 +100,14 @@ const FORBIDDEN_COMBOS = {
   '2025/de112/largely_disagree': [{
     body1: ['g7_n15_science_1', 'g7_n15_science_2'], body2: ['primary'],
     reason: 'cả hai đều nghiêng về phía khoa học, bài sẽ thiếu lập luận cho chương trình cân bằng',
+  }],
+  '2025/de113/largely_agree': [{
+    body1: ['g7_9_alt'], body2: ['primary'],
+    reason: 'cả hai đều nói về chăm sóc và điều trị người đang bệnh, bài sẽ thiếu lập luận vì sao khuyến khích lối sống lành mạnh quan trọng hơn',
+  }],
+  '2025/de113/largely_disagree': [{
+    body1: ['g7_9_alt'], body2: ['primary'],
+    reason: 'cả hai đều nói về khuyến khích lối sống lành mạnh, bài sẽ thiếu lập luận vì sao điều trị người đang bệnh quan trọng hơn',
   }],
   '2025/de108/largely_agree': [
     {

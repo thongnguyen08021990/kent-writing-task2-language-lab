@@ -2,7 +2,7 @@
 
 Chạy lại: `node qa/ui-qa.mjs` (exit 1 nếu có tràn ngang / notice / console error).
 Kết quả máy đọc: `ui-qa-report.json`. Ảnh full-page trong thư mục này:
-4 tab × {390, 1440}px + tab 3 exercise sau khi thử × {390, 1440}px + đổi stance/route × {390, 1440}px + stress de57 (tiêu đề dài nhất 2025) ở 390px + alt-route pairing guidance 2025 de108 ở 390px (`390-de108-pairing-guidance.png`) = 14 ảnh.
+4 tab × {390, 1440}px + tab 3 exercise sau khi thử × {390, 1440}px + đổi stance/route × {390, 1440}px + stress de57 (tiêu đề dài nhất 2025) ở 390px + alt-route pairing guidance 2025 de108 ở 390px (`390-de108-pairing-guidance.png`) + de113 ở 390px (`390-de113-pairing-guidance.png`) = 15 ảnh.
 
 ## Cách chạy / giới hạn môi trường
 
@@ -44,6 +44,7 @@ Kết quả máy đọc: `ui-qa-report.json`. Ảnh full-page trong thư mục n
 - Tab chọn đúng `aria-selected`; focus outline cam khi click là hành vi a11y dự kiến.
 
 - Chạy lại 2026-12-22 trên dữ liệu/code class-closure (39 lớp C01–C39): `node qa/ui-qa.mjs` exit 0, 14 ảnh ở 390/1440px (4 ảnh tab3 chụp lại do nhãn slot C18–C20 mới, còn lại byte-identical), không tràn ngang, console sạch (`consoleErrors: []`), tab3 exercise OK, de108 pairing OK, guided de1 (2026) positive/negative OK cả 2 bề rộng, bad-hash mới (C38: token dài 240 ký tự / malformed percent / extra parts ở 390px, notice cắt token, overflow 0). Số class-closure (`node check.js` exit 0): classifier 16,286 records, unknownFn 0, reviewFn 0; cues 12,085 + 13,855; overlay 8,294 records, vocabRecords 4,399; cloze 5,125 (variants 2,180, null 3,169); assembly 8,592 parts (movable 3,611, alt orders 3,564; raw movable 2,375, alt checked 2,251); attestation 2,534/706; contract pins movable 4,130 / precedence 21,308 / record vocab 7,371 / forms 4,293+1,790+4,167 / frame slots 23,646 / cloze answers 9,424; severed A–E 0/0, class-closure guards đều pass.
+- Chạy lại 2026-12-23 trên dữ liệu/code reopen2 (C03/C11, C18/C19, C21, C22, C25–C27, C31–C33): `node qa/ui-qa.mjs` exit 0, 15 ảnh ở 390/1440px (thêm `390-de113-pairing-guidance.png`), không tràn ngang, console sạch (`consoleErrors: []`), tab3 exercise OK, de108 + de113 pairing locks/guidance OK (alt B1 + primary B2 bị sửa sang alt B2 kèm notice, primary Body 2 disabled, alt+alt giữ nguyên), guided de1 positive/negative OK cả 2 bề rộng, bad-hash token dài/malformed percent/extra parts ở 390 overflow 0. Số reopen2 (`node check.js` exit 0): classifier 16,286, unknownFn 0, reviewFn 0; overlay 8,294 records; cloze 5,125; assembly 8,592 parts (movable 4,002); pins movable 4,687 / precedence 20,500 / forms 4,945+5,006+2,475; reopen2 guards 0, C32 mutations 7/7.
 
 ## Lỗi đã sửa
 
