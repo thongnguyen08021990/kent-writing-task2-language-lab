@@ -115,7 +115,9 @@ const evaluate = async expression => {
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 async function waitFor(expr, label) {
-  for (let i = 0; i < 100; i++) { if (await evaluate(expr)) return; await sleep(150) }
+  // 400 x 150ms = 60s budget: overlay parse under load
+  // exceeded the old 15s budget in round 41.
+  for (let i = 0; i < 400; i++) { if (await evaluate(expr)) return; await sleep(150) }
   throw new Error(`timeout waiting for ${label}`)
 }
 
@@ -353,6 +355,58 @@ de108.completelyAgreeAnyPairing.ok =
 report.de108Pairing = de108
 const de108Bad = Object.entries(de108).filter(([, v]) => !v.ok).map(([n]) => n)
 
+// Guided de1 (2026, round 41): guided-positive/negative render
+// the guided Tab1 paraphrase set and guided Tab2 vocab (12
+// items incl. permission slip / online portal), not the topic
+// paraphrase/vocab, at both widths with no overflow.
+const guided = {}
+for (const width of [390, 1440]) {
+  await page('Emulation.setDeviceMetricsOverride', {
+    width, height: width === 390 ? 844 : 1000,
+    deviceScaleFactor: 1, mobile: width === 390,
+  })
+  for (const stance of ['guided-positive', 'guided-negative']) {
+    await page('Page.navigate', {
+      url: `${base}#2026/de1/${stance}/sample/sample/paraphrase/body1` })
+    await waitFor(
+      `document.body.textContent.includes('In everyday life, writing by hand')`,
+      `guided ${stance} tab1 paraphrase ${width}`)
+    await waitFor(
+      `!document.body.textContent.includes('Đang tải phân tích')`,
+      `guided ${stance} analysis ${width}`)
+    const tab1 = await evaluate(METRICS)
+    await evaluate(
+      `document.querySelectorAll('.t2lab .tabs button')[1].click()`)
+    await waitFor(
+      `document.body.textContent.includes('permission slip')`
+      + ` && document.body.textContent.includes('online portal')`,
+      `guided ${stance} tab2 vocab ${width}`)
+    await sleep(150)
+    const tab2 = await evaluate(METRICS)
+    const text = await evaluate(`document.body.textContent`)
+    guided[`${width}-${stance}`] = {
+      tab1Overflow: tab1.hOverflow || tab1.overflowEls.length > 0,
+      tab2Overflow: tab2.hOverflow || tab2.overflowEls.length > 0,
+      notice: tab1.notice || tab2.notice,
+      hasPermissionSlip: text.includes('permission slip'),
+      hasOnlinePortal: text.includes('online portal'),
+      hasDigitalDevices: text.includes('digital devices'),
+    }
+    guided[`${width}-${stance}`].ok =
+      !guided[`${width}-${stance}`].tab1Overflow
+      && !guided[`${width}-${stance}`].tab2Overflow
+      && !guided[`${width}-${stance}`].notice
+      && guided[`${width}-${stance}`].hasPermissionSlip
+      && guided[`${width}-${stance}`].hasOnlinePortal
+      && guided[`${width}-${stance}`].hasDigitalDevices
+    console.log(`guided ${width} ${stance}`,
+      JSON.stringify(guided[`${width}-${stance}`]))
+  }
+}
+report.guidedDe1 = guided
+const guidedBad = Object.entries(guided)
+  .filter(([, v]) => !v.ok).map(([n]) => n)
+
 report.consoleErrors = consoleErrors
 await writeFile(join(OUT, 'ui-qa-report.json'), JSON.stringify(report, null, 2))
 console.log('consoleErrors:', JSON.stringify(consoleErrors))
@@ -361,6 +415,7 @@ const exerciseBad = Object.entries(report.exercise).filter(([, e]) => !e.ok).map
 console.log(bad.length ? `LAYOUT ISSUES in: ${bad.map(([n]) => n).join(', ')}` : 'no horizontal overflow / notice in any shot')
 console.log(exerciseBad.length ? `EXERCISE ISSUES at widths: ${exerciseBad.join(', ')}` : 'tab3 exercise hide-until-attempt + feedback OK at 390/1440')
 console.log(de108Bad.length ? `DE108 PAIRING ISSUES in: ${de108Bad.join(', ')}` : 'de108 pairing locks + guidance OK (cross corrected, valid kept, menu pick moves Body 1, largely_disagree alt blocked, completely any-pairing)')
+console.log(guidedBad.length ? `GUIDED DE1 ISSUES in: ${guidedBad.join(', ')}` : 'guided de1 Tab1 paraphrase + Tab2 vocab (permission slip/online portal) OK at 390/1440, overflow 0')
 chrome.kill(); server.close()
 await rm(scratch, { recursive: true, force: true }).catch(() => {})
-process.exit(bad.length || exerciseBad.length || de108Bad.length || consoleErrors.length ? 1 : 0) // wrapper child keeps pipes open; force exit
+process.exit(bad.length || exerciseBad.length || de108Bad.length || guidedBad.length || consoleErrors.length ? 1 : 0) // wrapper child keeps pipes open; force exit

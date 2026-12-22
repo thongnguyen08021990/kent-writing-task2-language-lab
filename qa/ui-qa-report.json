@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:46577/index.html",
+  "base": "http://127.0.0.1:45559/index.html",
   "shots": {
     "390-tab1-paraphrase.png": {
       "innerWidth": 390,
@@ -495,6 +495,44 @@
       "guidanceHidden": false,
       "body2Disabled": [],
       "hash": "#2025/de108/completely_agree/g7_n28_de108_completely_agree_body1_alternative/g7_n28_de108_completely_agree_body2_alternative/paraphrase/body1",
+      "ok": true
+    }
+  },
+  "guidedDe1": {
+    "390-guided-positive": {
+      "tab1Overflow": false,
+      "tab2Overflow": false,
+      "notice": "",
+      "hasPermissionSlip": true,
+      "hasOnlinePortal": true,
+      "hasDigitalDevices": true,
+      "ok": true
+    },
+    "390-guided-negative": {
+      "tab1Overflow": false,
+      "tab2Overflow": false,
+      "notice": "",
+      "hasPermissionSlip": true,
+      "hasOnlinePortal": true,
+      "hasDigitalDevices": true,
+      "ok": true
+    },
+    "1440-guided-positive": {
+      "tab1Overflow": false,
+      "tab2Overflow": false,
+      "notice": "",
+      "hasPermissionSlip": true,
+      "hasOnlinePortal": true,
+      "hasDigitalDevices": true,
+      "ok": true
+    },
+    "1440-guided-negative": {
+      "tab1Overflow": false,
+      "tab2Overflow": false,
+      "notice": "",
+      "hasPermissionSlip": true,
+      "hasOnlinePortal": true,
+      "hasDigitalDevices": true,
       "ok": true
     }
   }

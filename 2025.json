@@ -19067,7 +19067,7 @@
               "vi": "Giải quyết rào cản ấy giúp thay đổi khả thi hơn và giảm khả năng nhân viên xem quyết định là tùy tiện.",
               "idea": "Hệ quả: Giải quyết rào cản ấy giúp thay đổi khả thi hơn và giảm khả năng nhân viên xem quyết định là tùy tiện (ý chính)",
               "words": [
-                "will interpret a decision"
+                "interpret a decision as arbitrary"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -19694,7 +19694,7 @@
               "vi": "Giải quyết rào cản ấy giúp thay đổi khả thi hơn và giảm khả năng nhân viên xem quyết định là tùy tiện.",
               "idea": "Hệ quả: Giải quyết rào cản ấy giúp thay đổi khả thi hơn và giảm khả năng nhân viên xem quyết định là tùy tiện (ý chính)",
               "words": [
-                "will interpret a decision"
+                "interpret a decision as arbitrary"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -20373,7 +20373,7 @@
               "vi": "Giải quyết rào cản ấy giúp thay đổi khả thi hơn và giảm khả năng nhân viên xem quyết định là tùy tiện.",
               "idea": "Hệ quả: Giải quyết rào cản ấy giúp thay đổi khả thi hơn và giảm khả năng nhân viên xem quyết định là tùy tiện (ý chính)",
               "words": [
-                "will interpret a decision"
+                "interpret a decision as arbitrary"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -29238,16 +29238,16 @@
           "primary": {
             "b1s1": {
               "section": "body1",
-              "en": "Better education is a more effective long-term solution because it addresses some root causes of offending.",
-              "vi": "Giáo dục tốt hơn là giải pháp dài hạn hiệu quả hơn vì nó xử lý một số nguyên nhân gốc rễ của hành vi phạm tội.",
-              "idea": "Luận điểm chính: Giáo dục tốt hơn là giải pháp dài hạn hiệu quả hơn vì nó xử lý một số nguyên nhân gốc rễ của hành vi phạm tội (ý chính)",
+              "en": "Better education is a more effective way to reduce crime than imprisonment because it tackles the causes of offending before offences happen.",
+              "vi": "Giáo dục tốt hơn là cách giảm tội phạm hiệu quả hơn phạt tù vì nó xử lý các nguyên nhân dẫn đến phạm pháp trước khi hành vi phạm tội xảy ra.",
+              "idea": "Luận điểm chính: giáo dục tốt hơn giảm tội phạm hiệu quả hơn phạt tù vì xử lý nguyên nhân trước khi phạm pháp xảy ra",
               "words": [
-                "more effective long-term solution",
-                "root causes of offending"
+                "more effective way to reduce crime than imprisonment",
+                "tackles the causes of offending"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Better [nội dung] is a more effective [nội dung] because it addresses some [nội dung] causes of offending."
+              "structure": "Better [nội dung] is a more effective [nội dung] to reduce [nội dung] than imprisonment because it tackles the causes of offending before offences happen."
             },
             "b1s2": {
               "section": "body1",
@@ -29301,16 +29301,16 @@
           "g7_n16_education_pathways": {
             "b1s1": {
               "section": "body1",
-              "en": "Better education is a more effective long-term solution because it addresses some root causes of offending.",
-              "vi": "Giáo dục tốt hơn là giải pháp dài hạn hiệu quả hơn vì nó xử lý một số nguyên nhân gốc rễ của hành vi phạm tội.",
-              "idea": "Luận điểm chính: Giáo dục tốt hơn là giải pháp dài hạn hiệu quả hơn vì nó xử lý một số nguyên nhân gốc rễ của hành vi phạm tội (ý chính)",
+              "en": "Better education is a more effective way to reduce crime than imprisonment because it tackles the causes of offending before offences happen.",
+              "vi": "Giáo dục tốt hơn là cách giảm tội phạm hiệu quả hơn phạt tù vì nó xử lý các nguyên nhân dẫn đến phạm pháp trước khi hành vi phạm tội xảy ra.",
+              "idea": "Luận điểm chính: giáo dục tốt hơn giảm tội phạm hiệu quả hơn phạt tù vì xử lý nguyên nhân trước khi phạm pháp xảy ra",
               "words": [
-                "more effective long-term solution",
-                "root causes of offending"
+                "more effective way to reduce crime than imprisonment",
+                "tackles the causes of offending"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Better [nội dung] is a more effective [nội dung] because it addresses some [nội dung] causes of offending."
+              "structure": "Better [nội dung] is a more effective [nội dung] to reduce [nội dung] than imprisonment because it tackles the causes of offending before offences happen."
             },
             "b1s2": {
               "section": "body1",
@@ -29365,16 +29365,16 @@
           "g7_n16_education_conflict": {
             "b1s1": {
               "section": "body1",
-              "en": "Better education is a more effective long-term solution because it addresses some root causes of offending.",
-              "vi": "Giáo dục tốt hơn là giải pháp dài hạn hiệu quả hơn vì nó xử lý một số nguyên nhân gốc rễ của hành vi phạm tội.",
-              "idea": "Luận điểm chính: Giáo dục tốt hơn là giải pháp dài hạn hiệu quả hơn vì nó xử lý một số nguyên nhân gốc rễ của hành vi phạm tội (ý chính)",
+              "en": "Better education is a more effective way to reduce crime than imprisonment because it tackles the causes of offending before offences happen.",
+              "vi": "Giáo dục tốt hơn là cách giảm tội phạm hiệu quả hơn phạt tù vì nó xử lý các nguyên nhân dẫn đến phạm pháp trước khi hành vi phạm tội xảy ra.",
+              "idea": "Luận điểm chính: giáo dục tốt hơn giảm tội phạm hiệu quả hơn phạt tù vì xử lý nguyên nhân trước khi phạm pháp xảy ra",
               "words": [
-                "more effective long-term solution",
-                "root causes of offending"
+                "more effective way to reduce crime than imprisonment",
+                "tackles the causes of offending"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Better [nội dung] is a more effective [nội dung] because it addresses some [nội dung] causes of offending."
+              "structure": "Better [nội dung] is a more effective [nội dung] to reduce [nội dung] than imprisonment because it tackles the causes of offending before offences happen."
             },
             "b1s2": {
               "section": "body1",
@@ -38463,16 +38463,15 @@
             },
             "b1s2": {
               "section": "body1",
-              "en": "Interactive exhibits, multimedia displays, and hands-on activities can make learning more enjoyable and memorable for visitors of all ages.",
-              "vi": "Triển lãm tương tác, màn hình đa phương tiện và hoạt động thực hành có thể làm cho việc học thú vị và đáng nhớ hơn cho du khách ở mọi lứa tuổi.",
-              "idea": "Lý do trực tiếp: Màn hình đa phương tiện và hoạt động thực hành có thể làm cho việc học thú vị và đáng nhớ hơn cho du khách ở mọi lứa tuổi",
+              "en": "Interactive exhibits, multimedia displays, and hands-on activities give visitors pleasure in their own right, quite apart from anything they happen to learn.",
+              "vi": "Triển lãm tương tác, màn hình đa phương tiện và hoạt động thực hành mang lại niềm vui tự thân cho khách tham quan, tách biệt với bất cứ điều gì họ tình cờ học được.",
+              "idea": "Lý do trực tiếp: trải nghiệm tương tác mang lại niềm vui tự thân, không chỉ phục vụ việc học",
               "words": [
-                "Interactive exhibits",
-                "make learning more enjoyable"
+                "pleasure in their own right"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Interactive exhibits, multimedia displays, and [nội dung] activities can make learning more enjoyable and memorable for visitors of all ages."
+              "structure": "Interactive exhibits, multimedia displays, and hands-on activities give [nội dung] pleasure in their own right, quite apart from anything they happen to learn."
             },
             "b1s3": {
               "section": "body1",
@@ -38527,16 +38526,15 @@
             },
             "b1s2": {
               "section": "body1",
-              "en": "Interactive exhibits, multimedia displays, and hands-on activities can make learning more enjoyable and memorable for visitors of all ages.",
-              "vi": "Triển lãm tương tác, màn hình đa phương tiện và hoạt động thực hành có thể làm cho việc học thú vị và đáng nhớ hơn cho du khách ở mọi lứa tuổi.",
-              "idea": "Lý do trực tiếp: Màn hình đa phương tiện và hoạt động thực hành có thể làm cho việc học thú vị và đáng nhớ hơn cho du khách ở mọi lứa tuổi",
+              "en": "Interactive exhibits, multimedia displays, and hands-on activities give visitors pleasure in their own right, quite apart from anything they happen to learn.",
+              "vi": "Triển lãm tương tác, màn hình đa phương tiện và hoạt động thực hành mang lại niềm vui tự thân cho khách tham quan, tách biệt với bất cứ điều gì họ tình cờ học được.",
+              "idea": "Lý do trực tiếp: trải nghiệm tương tác mang lại niềm vui tự thân, không chỉ phục vụ việc học",
               "words": [
-                "Interactive exhibits",
-                "make learning more enjoyable"
+                "pleasure in their own right"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Interactive exhibits, multimedia displays, and [nội dung] activities can make learning more enjoyable and memorable for visitors of all ages."
+              "structure": "Interactive exhibits, multimedia displays, and hands-on activities give [nội dung] pleasure in their own right, quite apart from anything they happen to learn."
             },
             "b1g7_n30_de41_integrated_body1_alternative_s3": {
               "section": "body1",
@@ -38620,15 +38618,15 @@
             },
             "b2s3": {
               "section": "body2",
-              "en": "By providing structured educational programmes, exhibitions, and curated narratives, museums help visitors develop critical understanding rather than mere amusement.",
-              "vi": "Bằng cách cung cấp chương trình giáo dục có cấu trúc, triển lãm và câu chuyện được tuyển chọn, bảo tàng giúp du khách phát triển hiểu biết phê phán hơn là chỉ giải trí đơn thuần.",
-              "idea": "Cơ chế: Bằng cách cung cấp chương trình giáo dục có cấu trúc, triển lãm và câu chuyện được tuyển chọn, bảo tàng giúp du khách phát triển hiểu biết phê phán hơn là chỉ giải trí đơn thuần",
+              "en": "By providing structured educational programmes, exhibitions, and curated narratives, museums develop critical understanding as a good in itself, alongside the pleasure other galleries provide.",
+              "vi": "Bằng cách cung cấp chương trình giáo dục có cấu trúc, triển lãm và câu chuyện được tuyển chọn, bảo tàng phát triển hiểu biết phê phán như một giá trị tự thân, bên cạnh niềm vui mà các phòng trưng bày khác mang lại.",
+              "idea": "Cơ chế: hiểu biết phê phán là giá trị tự thân, bên cạnh niềm vui ở phòng khác",
               "words": [
-                "structured educational programmes"
+                "critical understanding as a good in itself"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "By providing structured educational programmes, exhibitions, and curated narratives, museums help visitors develop critical understanding rather than [nội dung] amusement."
+              "structure": "By providing structured educational [nội dung], exhibitions, and curated narratives, museums develop critical understanding as a good in itself, alongside the [nội dung] other galleries provide."
             },
             "b2s4": {
               "section": "body2",
@@ -38656,15 +38654,16 @@
             },
             "b2_synthesis_c": {
               "section": "body2",
-              "en": "Interactive displays are most valuable when they help visitors examine artefacts and understand their historical significance, rather than replacing evidence with entertainment for its own sake.",
-              "vi": "Trưng bày tương tác có giá trị nhất khi giúp khách tham quan quan sát hiện vật và hiểu ý nghĩa lịch sử của chúng, thay vì thay thế bằng chứng bằng hoạt động giải trí thuần túy.",
-              "idea": "Tổng hợp hai phía: Trưng bày tương tác có giá trị nhất khi giúp khách tham quan quan sát hiện vật và hiểu ý nghĩa lịch sử của chúng, thay vì thay thế bằng chứng bằng hoạt động giải trí thuần túy",
+              "en": "The two purposes therefore divide the building rather than rank within it: a children's discovery gallery can be judged on delight and curiosity, a research gallery on accuracy and depth, and neither standard should be used to dismiss the other.",
+              "vi": "Hai mục đích vì vậy phân chia không gian bảo tàng thay vì xếp hạng trong đó: phòng khám phá cho trẻ em có thể được đánh giá theo niềm vui và sự tò mò, phòng nghiên cứu theo độ chính xác và chiều sâu, và không tiêu chuẩn nào nên dùng để phủ nhận tiêu chuẩn còn lại.",
+              "idea": "Tổng hợp: hai mục đích phân chia không gian, mỗi không gian một tiêu chuẩn, không xếp hạng",
               "words": [
-                "historical significance"
+                "divide the building rather than rank within it",
+                "neither standard should be used to dismiss the other"
               ],
               "mark": "S6",
               "title": "Tổng hợp hai phía",
-              "structure": "Interactive displays are most valuable when they help visitors examine artefacts and understand their historical [nội dung], rather than replacing [nội dung] with entertainment for its own [nội dung]."
+              "structure": "The two [nội dung] therefore divide the building rather than rank within it: a children's discovery gallery can be judged on delight and curiosity, a research gallery on accuracy and depth, and neither [nội dung] should be used to dismiss the other."
             }
           },
           "g7_n30_de41_integrated_body2_alternative": {
@@ -38746,15 +38745,16 @@
             },
             "b2_synthesis_c": {
               "section": "body2",
-              "en": "Interactive displays are most valuable when they help visitors examine artefacts and understand their historical significance, rather than replacing evidence with entertainment for its own sake.",
-              "vi": "Trưng bày tương tác có giá trị nhất khi giúp khách tham quan quan sát hiện vật và hiểu ý nghĩa lịch sử của chúng, thay vì thay thế bằng chứng bằng hoạt động giải trí thuần túy.",
-              "idea": "Tổng hợp hai phía: Trưng bày tương tác có giá trị nhất khi giúp khách tham quan quan sát hiện vật và hiểu ý nghĩa lịch sử của chúng, thay vì thay thế bằng chứng bằng hoạt động giải trí thuần túy",
+              "en": "The two purposes therefore divide the building rather than rank within it: a children's discovery gallery can be judged on delight and curiosity, a research gallery on accuracy and depth, and neither standard should be used to dismiss the other.",
+              "vi": "Hai mục đích vì vậy phân chia không gian bảo tàng thay vì xếp hạng trong đó: phòng khám phá cho trẻ em có thể được đánh giá theo niềm vui và sự tò mò, phòng nghiên cứu theo độ chính xác và chiều sâu, và không tiêu chuẩn nào nên dùng để phủ nhận tiêu chuẩn còn lại.",
+              "idea": "Tổng hợp: hai mục đích phân chia không gian, mỗi không gian một tiêu chuẩn, không xếp hạng",
               "words": [
-                "historical significance"
+                "divide the building rather than rank within it",
+                "neither standard should be used to dismiss the other"
               ],
               "mark": "S7",
               "title": "Tổng hợp hai phía",
-              "structure": "Interactive displays are most valuable when they help visitors examine artefacts and understand their historical [nội dung], rather than replacing [nội dung] with entertainment for its own [nội dung]."
+              "structure": "The two [nội dung] therefore divide the building rather than rank within it: a children's discovery gallery can be judged on delight and curiosity, a research gallery on accuracy and depth, and neither [nội dung] should be used to dismiss the other."
             }
           }
         },
@@ -38773,30 +38773,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Museums should retain education as their core purpose while using engaging displays, storytelling and interactive experiences to make that learning accessible and memorable.",
-            "vi": "Bảo tàng nên giữ giáo dục là mục tiêu cốt lõi, đồng thời dùng cách trưng bày hấp dẫn, kể chuyện và trải nghiệm tương tác để việc học dễ tiếp cận và đáng nhớ hơn.",
-            "idea": "Lập trường của bài: Bảo tàng nên giữ giáo dục là mục tiêu cốt lõi, đồng thời dùng cách trưng bày hấp dẫn, kể chuyện và trải nghiệm tương tác để việc học dễ tiếp cận và đáng nhớ hơn",
+            "en": "Museums should treat enjoyment and education as co-equal purposes: some galleries should be led by play, storytelling and hands-on entertainment, others by scholarship and heritage, and a visit succeeds when visitors both enjoy themselves and leave understanding more.",
+            "vi": "Bảo tàng nên coi giải trí và giáo dục là hai mục đích ngang hàng: một số phòng trưng bày nên do vui chơi, kể chuyện và trải nghiệm tương tác dẫn dắt, số khác do học thuật và di sản dẫn dắt, và một chuyến tham quan thành công khi khách vừa thích thú vừa ra về với hiểu biết sâu hơn.",
+            "idea": "Lập trường của bài: giải trí và giáo dục ngang hàng trong bảo tàng; thành công là vừa thích thú vừa hiểu biết hơn",
             "words": [
-              "engaging displays, storytelling and interactive experiences"
+              "co-equal purposes",
+              "both enjoy themselves and leave understanding more"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Museums should retain [nội dung] as their [nội dung] while using engaging displays, storytelling and interactive experiences to make that learning accessible and memorable."
+            "structure": "Museums should treat [nội dung] and [nội dung] as co-equal purposes: some galleries should be led by play, storytelling and hands-on entertainment, others by scholarship and heritage, and a visit succeeds when visitors both enjoy themselves and leave understanding more."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Museums serve the public best when education remains central and engaging presentation helps visitors understand and remember what they learn.",
-            "vi": "Bảo tàng phục vụ công chúng tốt nhất khi giáo dục vẫn là mục tiêu trung tâm và cách trưng bày hấp dẫn giúp khách tham quan hiểu và ghi nhớ kiến thức.",
-            "idea": "Khép lập luận: Bảo tàng phục vụ công chúng tốt nhất khi giáo dục vẫn là mục tiêu trung tâm và cách trưng bày hấp dẫn giúp khách tham quan hiểu và ghi nhớ kiến thức (ý chính)",
+            "en": "Museums serve the public best when neither purpose is merely the other's servant: entertainment-led and education-led spaces sit side by side, and the institution is judged on enjoyment and learning alike.",
+            "vi": "Bảo tàng phục vụ công chúng tốt nhất khi không mục đích nào chỉ là công cụ của mục đích còn lại: không gian thiên về giải trí và không gian thiên về giáo dục đứng cạnh nhau, và bảo tàng được đánh giá theo cả mức thích thú lẫn mức học hỏi.",
+            "idea": "Khép lập luận: giải trí và giáo dục ngang hàng, không mục đích nào là công cụ của mục đích kia",
             "words": [
-              "serve the public best",
-              "engaging presentation"
+              "neither purpose is merely the other's servant",
+              "judged on enjoyment and learning alike"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Museums serve the public best when [nội dung] remains central and engaging [nội dung] helps visitors understand and remember what they learn."
+            "structure": "Museums serve the public best when neither [nội dung] is merely the other's servant: entertainment-led and education-led spaces sit side by side, and the institution is judged on [nội dung] and learning alike."
           }
         },
         "route_labels": {
@@ -54191,7 +54192,7 @@
           "intro2": {
             "section": "intro",
             "en": "While some argue that increasing global contact threatens unique cultural traditions and accelerates the loss of national identity, I firmly believe that increased business and cultural contact is largely positive because it enriches societies and creates new opportunities.",
-            "vi": "Dù một số người cho rằng tiếp xúc toàn cầu tăng lên đe dọa truyền thống riêng và đẩy nhanh sự mai một bản sắc quốc gia, tôi tin giao lưu thương mại và văn hóa nhìn chung tích cực vì làm phong phú xã hội và tạo cơ hội mới.",
+            "vi": "Dù một số người cho rằng tiếp xúc toàn cầu tăng lên đe dọa truyền thống riêng và đẩy nhanh sự mai một bản sắc quốc gia, tôi tin chắc giao lưu thương mại và văn hóa nhìn chung tích cực vì làm phong phú xã hội và tạo cơ hội mới.",
             "idea": "Lập trường của bài: Dù một số người cho rằng tiếp xúc toàn cầu tăng lên đe dọa truyền thống riêng và đẩy nhanh sự mai một bản sắc quốc gia, tôi tin giao lưu thương mại và văn hóa nhìn chung tích cực vì làm phong phú xã hội và tạo cơ hội mới",
             "words": [
               "cultural traditions"
@@ -57026,16 +57027,16 @@
           "primary": {
             "b1s1": {
               "section": "body1",
-              "en": "When government research funding is genuinely scarce, support should be provided only for scientific research because it produces direct and measurable benefits in urgent areas such as disease treatment and energy.",
-              "vi": "Khi ngân sách nghiên cứu của chính phủ thực sự khan hiếm, hỗ trợ chỉ nên dành cho nghiên cứu khoa học vì nó tạo lợi ích trực tiếp và đo lường được trong những lĩnh vực cấp bách như điều trị bệnh và năng lượng.",
-              "idea": "Luận điểm chính: Khi ngân sách nghiên cứu của chính phủ thực sự khan hiếm, hỗ trợ chỉ nên dành cho nghiên cứu khoa học vì nó tạo lợi ích trực tiếp và đo lường được trong những lĩnh vực cấp bách như điều trị bệnh và năng lượng (ý chính)",
+              "en": "Government support should be provided only for scientific research because it produces direct and measurable benefits in urgent areas such as disease treatment and energy.",
+              "vi": "Hỗ trợ của chính phủ chỉ nên dành cho nghiên cứu khoa học vì nó tạo lợi ích trực tiếp và đo lường được trong những lĩnh vực cấp bách như điều trị bệnh và năng lượng.",
+              "idea": "Luận điểm chính: hỗ trợ nhà nước chỉ cho khoa học vì lợi ích trực tiếp, đo lường được",
               "words": [
-                "provided only for scientific research",
+                "only for scientific research",
                 "direct and measurable benefits"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "When government research funding is genuinely scarce, support should be provided only for scientific [nội dung] because it produces direct and measurable [nội dung] in urgent areas such as disease treatment and energy."
+              "structure": "Government support should be provided only for scientific [nội dung] because it produces direct and measurable [nội dung] in urgent areas such as disease treatment and energy."
             },
             "b1s2": {
               "section": "body1",
@@ -57093,16 +57094,16 @@
           "g7_full_development": {
             "b1s1": {
               "section": "body1",
-              "en": "When government research funding is genuinely scarce, support should be provided only for scientific research because it produces direct and measurable benefits in urgent areas such as disease treatment and energy.",
-              "vi": "Khi ngân sách nghiên cứu của chính phủ thực sự khan hiếm, hỗ trợ chỉ nên dành cho nghiên cứu khoa học vì nó tạo lợi ích trực tiếp và đo lường được trong những lĩnh vực cấp bách như điều trị bệnh và năng lượng.",
-              "idea": "Luận điểm chính: Khi ngân sách nghiên cứu của chính phủ thực sự khan hiếm, hỗ trợ chỉ nên dành cho nghiên cứu khoa học vì nó tạo lợi ích trực tiếp và đo lường được trong những lĩnh vực cấp bách như điều trị bệnh và năng lượng (ý chính)",
+              "en": "Government support should be provided only for scientific research because it produces direct and measurable benefits in urgent areas such as disease treatment and energy.",
+              "vi": "Hỗ trợ của chính phủ chỉ nên dành cho nghiên cứu khoa học vì nó tạo lợi ích trực tiếp và đo lường được trong những lĩnh vực cấp bách như điều trị bệnh và năng lượng.",
+              "idea": "Luận điểm chính: hỗ trợ nhà nước chỉ cho khoa học vì lợi ích trực tiếp, đo lường được",
               "words": [
-                "provided only for scientific research",
+                "only for scientific research",
                 "direct and measurable benefits"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "When government research funding is genuinely scarce, support should be provided only for scientific [nội dung] because it produces direct and measurable [nội dung] in urgent areas such as disease treatment and energy."
+              "structure": "Government support should be provided only for scientific [nội dung] because it produces direct and measurable [nội dung] in urgent areas such as disease treatment and energy."
             },
             "b1s2": {
               "section": "body1",
@@ -57157,16 +57158,16 @@
           "g7_full_scalable_public_use": {
             "b1s1": {
               "section": "body1",
-              "en": "When government research funding is genuinely scarce, support should be provided only for scientific research because it produces direct and measurable benefits in urgent areas such as disease treatment and energy.",
-              "vi": "Khi ngân sách nghiên cứu của chính phủ thực sự khan hiếm, hỗ trợ chỉ nên dành cho nghiên cứu khoa học vì nó tạo lợi ích trực tiếp và đo lường được trong những lĩnh vực cấp bách như điều trị bệnh và năng lượng.",
-              "idea": "Luận điểm chính: Khi ngân sách nghiên cứu của chính phủ thực sự khan hiếm, hỗ trợ chỉ nên dành cho nghiên cứu khoa học vì nó tạo lợi ích trực tiếp và đo lường được trong những lĩnh vực cấp bách như điều trị bệnh và năng lượng (ý chính)",
+              "en": "Government support should be provided only for scientific research because it produces direct and measurable benefits in urgent areas such as disease treatment and energy.",
+              "vi": "Hỗ trợ của chính phủ chỉ nên dành cho nghiên cứu khoa học vì nó tạo lợi ích trực tiếp và đo lường được trong những lĩnh vực cấp bách như điều trị bệnh và năng lượng.",
+              "idea": "Luận điểm chính: hỗ trợ nhà nước chỉ cho khoa học vì lợi ích trực tiếp, đo lường được",
               "words": [
-                "provided only for scientific research",
+                "only for scientific research",
                 "direct and measurable benefits"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "When government research funding is genuinely scarce, support should be provided only for scientific [nội dung] because it produces direct and measurable [nội dung] in urgent areas such as disease treatment and energy."
+              "structure": "Government support should be provided only for scientific [nội dung] because it produces direct and measurable [nội dung] in urgent areas such as disease treatment and energy."
             },
             "b1s2": {
               "section": "body1",
@@ -57221,16 +57222,16 @@
           "g7_b8_clinical_trials": {
             "b1s1": {
               "section": "body1",
-              "en": "When government research funding is genuinely scarce, support should be provided only for scientific research because it produces direct and measurable benefits in urgent areas such as disease treatment and energy.",
-              "vi": "Khi ngân sách nghiên cứu của chính phủ thực sự khan hiếm, hỗ trợ chỉ nên dành cho nghiên cứu khoa học vì nó tạo lợi ích trực tiếp và đo lường được trong những lĩnh vực cấp bách như điều trị bệnh và năng lượng.",
-              "idea": "Luận điểm chính: Khi ngân sách nghiên cứu của chính phủ thực sự khan hiếm, hỗ trợ chỉ nên dành cho nghiên cứu khoa học vì nó tạo lợi ích trực tiếp và đo lường được trong những lĩnh vực cấp bách như điều trị bệnh và năng lượng (ý chính)",
+              "en": "Government support should be provided only for scientific research because it produces direct and measurable benefits in urgent areas such as disease treatment and energy.",
+              "vi": "Hỗ trợ của chính phủ chỉ nên dành cho nghiên cứu khoa học vì nó tạo lợi ích trực tiếp và đo lường được trong những lĩnh vực cấp bách như điều trị bệnh và năng lượng.",
+              "idea": "Luận điểm chính: hỗ trợ nhà nước chỉ cho khoa học vì lợi ích trực tiếp, đo lường được",
               "words": [
-                "provided only for scientific research",
+                "only for scientific research",
                 "direct and measurable benefits"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "When government research funding is genuinely scarce, support should be provided only for scientific [nội dung] because it produces direct and measurable [nội dung] in urgent areas such as disease treatment and energy."
+              "structure": "Government support should be provided only for scientific [nội dung] because it produces direct and measurable [nội dung] in urgent areas such as disease treatment and energy."
             },
             "b1s2": {
               "section": "body1",
@@ -57285,16 +57286,16 @@
           "g7_b8_energy_resilience": {
             "b1s1": {
               "section": "body1",
-              "en": "When government research funding is genuinely scarce, support should be provided only for scientific research because it produces direct and measurable benefits in urgent areas such as disease treatment and energy.",
-              "vi": "Khi ngân sách nghiên cứu của chính phủ thực sự khan hiếm, hỗ trợ chỉ nên dành cho nghiên cứu khoa học vì nó tạo lợi ích trực tiếp và đo lường được trong những lĩnh vực cấp bách như điều trị bệnh và năng lượng.",
-              "idea": "Luận điểm chính: Khi ngân sách nghiên cứu của chính phủ thực sự khan hiếm, hỗ trợ chỉ nên dành cho nghiên cứu khoa học vì nó tạo lợi ích trực tiếp và đo lường được trong những lĩnh vực cấp bách như điều trị bệnh và năng lượng (ý chính)",
+              "en": "Government support should be provided only for scientific research because it produces direct and measurable benefits in urgent areas such as disease treatment and energy.",
+              "vi": "Hỗ trợ của chính phủ chỉ nên dành cho nghiên cứu khoa học vì nó tạo lợi ích trực tiếp và đo lường được trong những lĩnh vực cấp bách như điều trị bệnh và năng lượng.",
+              "idea": "Luận điểm chính: hỗ trợ nhà nước chỉ cho khoa học vì lợi ích trực tiếp, đo lường được",
               "words": [
-                "provided only for scientific research",
+                "only for scientific research",
                 "direct and measurable benefits"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "When government research funding is genuinely scarce, support should be provided only for scientific [nội dung] because it produces direct and measurable [nội dung] in urgent areas such as disease treatment and energy."
+              "structure": "Government support should be provided only for scientific [nội dung] because it produces direct and measurable [nội dung] in urgent areas such as disease treatment and energy."
             },
             "b1s2": {
               "section": "body1",
@@ -57376,29 +57377,28 @@
             },
             "b2s3": {
               "section": "body2",
-              "en": "Other disciplines remain valuable, but many can also receive support from universities, charities, cultural institutions or private foundations when state budgets are extremely constrained.",
-              "vi": "Các ngành khác vẫn có giá trị, nhưng nhiều ngành cũng có thể nhận hỗ trợ từ đại học, tổ chức từ thiện, thiết chế văn hóa hoặc quỹ tư nhân khi ngân sách nhà nước cực kỳ hạn chế.",
-              "idea": "So sánh: Các ngành khác vẫn có giá trị, nhưng nhiều ngành cũng có thể nhận hỗ trợ từ đại học, tổ chức từ thiện, thiết chế văn hóa hoặc quỹ tư nhân khi ngân sách nhà nước cực kỳ hạn chế",
+              "en": "Other disciplines remain valuable, but they should receive their support from universities, charities, cultural institutions or private foundations, not from government.",
+              "vi": "Các ngành khác vẫn có giá trị, nhưng chúng nên nhận hỗ trợ từ đại học, tổ chức từ thiện, thiết chế văn hóa hoặc quỹ tư nhân, không phải từ chính phủ.",
+              "idea": "Cơ chế: ngành khác nhận hỗ trợ ngoài nhà nước, không phải từ chính phủ",
               "words": [
-                "receive support",
-                "cultural institutions"
+                "not from government"
               ],
               "mark": "S3",
               "title": "Giới hạn/điều kiện",
-              "structure": "Other disciplines remain valuable, but many can also receive support from [nội dung], charities, cultural institutions or private foundations when state budgets are extremely constrained."
+              "structure": "Other [nội dung] remain valuable, but they should receive their support from universities, charities, cultural institutions or private foundations, not from government."
             },
             "b2s4": {
               "section": "body2",
-              "en": "Under a strict scarcity condition, directing government funds to scientific research can therefore produce the greatest immediate public return from limited resources.",
-              "vi": "Trong điều kiện khan hiếm nghiêm ngặt, hướng ngân sách nhà nước vào nghiên cứu khoa học vì vậy có thể tạo lợi ích công trực tiếp lớn nhất từ nguồn lực hạn chế.",
-              "idea": "Cân trọng lượng: Trong điều kiện khan hiếm nghiêm ngặt, hướng ngân sách nhà nước vào nghiên cứu khoa học vì vậy có thể tạo lợi ích công trực tiếp lớn nhất từ nguồn lực hạn chế",
+              "en": "Directing every government research grant to scientific research therefore produces the greatest public return from limited resources, with no exceptions for less useful subjects.",
+              "vi": "Hướng mọi khoản tài trợ nghiên cứu của chính phủ vào nghiên cứu khoa học vì vậy tạo lợi ích công lớn nhất từ nguồn lực hạn chế, không có ngoại lệ cho các ngành ít hữu ích hơn.",
+              "idea": "Hệ quả: mọi tài trợ nhà nước cho khoa học, không ngoại lệ",
               "words": [
-                "scientific research",
-                "limited resources"
+                "every government research grant",
+                "no exceptions"
               ],
               "mark": "S4",
               "title": "Cân trọng lượng",
-              "structure": "Under a [nội dung], directing government funds to scientific research can therefore produce the greatest [nội dung] public return from limited resources."
+              "structure": "Directing every government research grant to scientific [nội dung] therefore produces the greatest public [nội dung] from limited resources, with no exceptions for less useful subjects."
             },
             "b2_g7_release_detail_primary": {
               "section": "body2",
@@ -57770,32 +57770,32 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "I completely agree that, when government research funding is genuinely scarce, it should be reserved for scientific research because science produces large public benefits and addresses urgent problems that private markets may underfund.",
-            "vi": "Tôi hoàn toàn đồng ý rằng khi ngân sách nghiên cứu của nhà nước thực sự khan hiếm, nên dành nó cho nghiên cứu khoa học vì lợi ích công lớn và những vấn đề cấp bách mà thị trường tư nhân có thể không đầu tư đủ.",
-            "idea": "Hoàn toàn đồng ý chỉ khi kinh phí thật sự khan hiếm",
+            "en": "I completely agree that government financial support for postgraduate research should be provided only for scientific research, because science produces large public benefits and addresses urgent problems that private markets may underfund.",
+            "vi": "Tôi hoàn toàn đồng ý rằng hỗ trợ tài chính của chính phủ cho nghiên cứu sau đại học chỉ nên dành cho nghiên cứu khoa học, vì khoa học tạo lợi ích công lớn và giải quyết những vấn đề cấp bách mà thị trường tư nhân có thể không đầu tư đủ.",
+            "idea": "Lập trường của bài: hoàn toàn đồng ý hỗ trợ nhà nước chỉ dành cho nghiên cứu khoa học",
             "words": [
               "completely agree",
-              "genuinely scarce",
-              "scientific research"
+              "only for scientific research"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "I completely agree that, when government research funding is genuinely [nội dung], it should be reserved for scientific research because [nội dung] produces large public benefits and addresses urgent problems that private markets may underfund."
+            "structure": "I completely agree that government financial support for postgraduate [nội dung] should be provided only for scientific [nội dung], because science produces large public benefits and addresses urgent problems that private markets may underfund."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "When public research funds are genuinely scarce, I would reserve them for science because of its large public benefits and expensive work that private markets may underfund. I completely agree that when government research funding is genuinely scarce, it should be reserved for scientific research.",
-            "vi": "Khi ngân sách nghiên cứu công thực sự khan hiếm, tôi sẽ dành ngân sách đó cho khoa học vì lợi ích công lớn và những công trình tốn kém mà thị trường tư nhân có thể không đầu tư đủ. Tôi hoàn toàn đồng ý rằng khi ngân sách nghiên cứu của nhà nước thực sự khan hiếm, nên dành nó cho nghiên cứu khoa học.",
-            "idea": "Khép lập luận: Khi ngân sách nghiên cứu công thực sự khan hiếm, tôi sẽ dành ngân sách đó cho khoa học vì lợi ích công lớn và những công trình tốn kém mà thị trường tư nhân có thể không đầu tư đủ. Tôi hoàn toàn đồng ý rằng khi ngân sách nghiên cứu của nhà nước thực sự khan hiếm, nên dành nó cho nghiên cứu khoa học",
+            "en": "I completely agree that government support should be provided only for scientific research, because of its large public benefits and expensive work that private markets may underfund; other subjects must find their funding elsewhere.",
+            "vi": "Tôi hoàn toàn đồng ý rằng hỗ trợ của chính phủ chỉ nên dành cho nghiên cứu khoa học, vì lợi ích công lớn của nó và những công trình tốn kém mà thị trường tư nhân có thể không đầu tư đủ; các ngành khác phải tìm nguồn tài trợ ở nơi khác.",
+            "idea": "Khép lập luận: hoàn toàn đồng ý hỗ trợ nhà nước chỉ cho khoa học; ngành khác tìm nguồn khác",
             "words": [
-              "public research",
-              "completely agree"
+              "completely agree",
+              "only for scientific research",
+              "find their funding elsewhere"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "When public research funds are genuinely [nội dung], I would reserve them for [nội dung] because of its [tính từ bổ nghĩa] public benefits and expensive work that private markets may underfund. I completely agree that when government research funding is genuinely [nội dung], it should be reserved for scientific research."
+            "structure": "I completely agree that government [nội dung] should be provided only for scientific [nội dung], because of its large public benefits and expensive work that private markets may underfund; other subjects must find their funding elsewhere."
           }
         },
         "route_labels": {
@@ -57807,7 +57807,7 @@
             "g7_b8_energy_resilience": "Thay thế 4 — nghiên cứu lưu trữ năng lượng và lưới điện hiệu quả có thể giải quyết những vấn đề có hệ quả vượt xa từng người tiêu dùng"
           },
           "body2": {
-            "primary": "Chính — các ngành khác vẫn có giá trị, nhưng nhiều ngành cũng có thể nhận hỗ trợ từ đại học, tổ chức từ thiện, thiết chế văn hóa hoặc quỹ tư nhân khi ngân sách nhà nước cực kỳ hạn chế",
+            "primary": "Chính — các ngành khác vẫn có giá trị nhưng nhận hỗ trợ ngoài nhà nước; mọi tài trợ chính phủ cho khoa học, không ngoại lệ",
             "alternative": "Thay thế 1 — chính phủ phải so sánh các lĩnh vực theo quy mô và tính cấp thiết của lợi ích công mà chúng có thể tạo ra",
             "g7_full_development": "Thay thế 2 — nhà đầu tư tư nhân có thể ít động lực chi trả toàn bộ chi phí nghiên cứu",
             "g7_full_long_horizon_funding": "Thay thế 3 — nghiên cứu về rủi ro cộng đồng diễn tiến chậm có thể cần nhiều năm quan sát trước khi giá trị của nó đủ rõ để thu hút đầu tư thương mại",
@@ -65881,15 +65881,16 @@
           "primary": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of aid wherever need is greatest argue that charity organisations should extend aid wherever it is most urgently needed, as humanitarian crises cannot be limited by national borders.",
-              "vi": "Người ủng hộ viện trợ nơi nhu cầu lớn nhất cho rằng các tổ chức từ thiện nên mở rộng viện trợ ở bất cứ nơi nào cần cấp bách nhất, vì khủng hoảng nhân đạo không thể bị giới hạn bởi biên giới quốc gia.",
-              "idea": "Luận điểm chính: Người ủng hộ viện trợ nơi nhu cầu lớn nhất cho rằng các tổ chức từ thiện nên mở rộng viện trợ ở bất cứ nơi nào cần cấp bách nhất, vì khủng hoảng nhân đạo không thể bị giới hạn bởi biên giới quốc gia",
+              "en": "Supporters of aid based on need argue that charitable organisations should provide aid to anyone in great need, regardless of where they live.",
+              "vi": "Người ủng hộ viện trợ theo nhu cầu cho rằng tổ chức từ thiện nên viện trợ cho bất kỳ ai thực sự cần, bất kể họ sống ở đâu.",
+              "idea": "Luận điểm chính: viện trợ cho bất kỳ ai thực sự cần, bất kể sống ở đâu",
               "words": [
-                "Supporters of aid"
+                "anyone in great need",
+                "regardless of where they live"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Supporters of aid wherever need is greatest argue that [nội dung] organisations should extend aid wherever it is most urgently needed, as humanitarian crises cannot be limited by national borders."
+              "structure": "Supporters of aid based on need argue that charitable organisations should provide [nội dung] to anyone in great need, regardless of where they live."
             },
             "b1s2": {
               "section": "body1",
@@ -65946,15 +65947,16 @@
           "g7_n26_de64_view_a_stronger_body1_alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of aid wherever need is greatest argue that charity organisations should extend aid wherever it is most urgently needed, as humanitarian crises cannot be limited by national borders.",
-              "vi": "Người ủng hộ viện trợ nơi nhu cầu lớn nhất cho rằng các tổ chức từ thiện nên mở rộng viện trợ ở bất cứ nơi nào cần cấp bách nhất, vì khủng hoảng nhân đạo không thể bị giới hạn bởi biên giới quốc gia.",
-              "idea": "Luận điểm chính: Người ủng hộ viện trợ nơi nhu cầu lớn nhất cho rằng các tổ chức từ thiện nên mở rộng viện trợ ở bất cứ nơi nào cần cấp bách nhất, vì khủng hoảng nhân đạo không thể bị giới hạn bởi biên giới quốc gia",
+              "en": "Supporters of aid based on need argue that charitable organisations should provide aid to anyone in great need, regardless of where they live.",
+              "vi": "Người ủng hộ viện trợ theo nhu cầu cho rằng tổ chức từ thiện nên viện trợ cho bất kỳ ai thực sự cần, bất kể họ sống ở đâu.",
+              "idea": "Luận điểm chính: viện trợ cho bất kỳ ai thực sự cần, bất kể sống ở đâu",
               "words": [
-                "Supporters of aid"
+                "anyone in great need",
+                "regardless of where they live"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Supporters of aid wherever need is greatest argue that [nội dung] organisations should extend aid wherever it is most urgently needed, as humanitarian crises cannot be limited by national borders."
+              "structure": "Supporters of aid based on need argue that charitable organisations should provide [nội dung] to anyone in great need, regardless of where they live."
             },
             "b1s2": {
               "section": "body1",
@@ -66152,16 +66154,16 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While some argue that charities should help wherever need is most urgent regardless of borders, I believe charitable organisations should help only people in their own country, because local knowledge and accountability make that responsibility clearer and support more effective.",
-            "vi": "Dù một số người cho rằng tổ chức từ thiện nên giúp bất cứ nơi nào nhu cầu cấp bách nhất bất kể biên giới, tôi tin tổ chức từ thiện chỉ nên giúp người trong nước mình, vì hiểu biết địa phương và trách nhiệm giải trình làm trách nhiệm đó rõ hơn và hỗ trợ hiệu quả hơn.",
-            "idea": "Lập trường của bài: chỉ giúp trong nước",
+            "en": "While some argue that charities should aid anyone in great need regardless of where they live, I believe charitable organisations should help only people in their own country, because local knowledge and accountability make that responsibility clearer and support more effective.",
+            "vi": "Dù một số người cho rằng tổ chức từ thiện nên giúp bất kỳ ai thực sự cần bất kể họ sống ở đâu, tôi tin tổ chức từ thiện chỉ nên giúp người trong nước mình, vì hiểu biết địa phương và trách nhiệm giải trình làm trách nhiệm đó rõ hơn và hỗ trợ hiệu quả hơn.",
+            "idea": "Lập trường của bài: chỉ giúp người trong nước, dù phía kia nói giúp bất kỳ ai thực sự cần",
             "words": [
-              "should help only people",
-              "local knowledge and accountability"
+              "anyone in great need regardless of where they live",
+              "help only people in their own country"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While some argue that charities should help wherever need is most urgent regardless of borders, I believe charitable organisations should help only [nội dung] in their own [nội dung], because local [nội dung] and [nội dung] make that [nội dung] clearer and support more effective."
+            "structure": "While some argue that charities should aid [nội dung] in great need regardless of where they live, I believe charitable organisations should help only people in their own country, because local knowledge and accountability make that responsibility clearer and support more effective."
           }
         },
         "conclusion": {
@@ -66322,29 +66324,29 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe that charity organisations should extend aid wherever it is most urgently needed, as humanitarian crises cannot be limited by national borders.",
-              "vi": "Tôi tin các tổ chức từ thiện nên mở rộng viện trợ ở bất cứ nơi nào cần cấp bách nhất, vì khủng hoảng nhân đạo không thể bị giới hạn bởi biên giới quốc gia.",
-              "idea": "Luận điểm chính: Tôi tin các tổ chức từ thiện nên mở rộng viện trợ ở bất cứ nơi nào cần cấp bách nhất, vì khủng hoảng nhân đạo không thể bị giới hạn bởi biên giới quốc gia",
+              "en": "I believe charitable organisations should provide aid to anyone in great need, regardless of where they live.",
+              "vi": "Tôi tin tổ chức từ thiện nên viện trợ cho bất kỳ ai thực sự cần, bất kể họ sống ở đâu.",
+              "idea": "Luận điểm chính: viện trợ cho bất kỳ ai thực sự cần, bất kể sống ở đâu",
               "words": [
-                "national borders",
-                "humanitarian crises"
+                "anyone in great need",
+                "regardless of where they live"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe that [nội dung] organisations should extend aid wherever it is most urgently needed, as humanitarian crises cannot be limited by national borders."
+              "structure": "I believe charitable organisations should provide [nội dung] to anyone in great need, regardless of where they live."
             },
             "b2s2": {
               "section": "body2",
-              "en": "People in war zones, famine-stricken regions, and disaster areas often face far more severe suffering than those in developed countries.",
-              "vi": "Người dân ở vùng chiến tranh, khu vực bị nạn đói và vùng thiên tai thường đối mặt với đau khổ nghiêm trọng hơn nhiều so với người ở các nước phát triển.",
-              "idea": "Lý do trực tiếp: Người dân ở vùng chiến tranh, khu vực bị nạn đói và vùng thiên tai thường đối mặt với đau khổ nghiêm trọng hơn nhiều so với người ở các nước phát triển",
+              "en": "Great need takes many forms - war and famine, but also chronic poverty, untreated disease and homelessness - and none of them stops mattering because it occurs abroad.",
+              "vi": "Nhu cầu lớn có nhiều dạng - chiến tranh và nạn đói, nhưng cũng cả nghèo đói kéo dài, bệnh không được điều trị và vô gia cư - và không dạng nào mất ý nghĩa chỉ vì xảy ra ở nước ngoài.",
+              "idea": "Lý do trực tiếp: nhu cầu lớn nhiều dạng, kể cả nghèo đói và bệnh tật kéo dài, ở đâu cũng quan trọng",
               "words": [
-                "war zones",
-                "developed countries"
+                "Great need takes many forms",
+                "none of them stops mattering because it occurs abroad"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[nội dung] in [nội dung] zones, famine-stricken regions, and [nội dung] areas often face [nội dung] more [nội dung] suffering than those in developed countries."
+              "structure": "Great need takes many [nội dung] - war and famine, but also chronic poverty, untreated disease and homelessness - and none of them stops mattering because it occurs abroad."
             },
             "b2s3": {
               "section": "body2",
@@ -66360,16 +66362,16 @@
             },
             "b2s4": {
               "section": "body2",
-              "en": "Global charities can address the most urgent crises, prevent mass suffering, and promote long-term international stability.",
-              "vi": "Các tổ chức từ thiện toàn cầu có thể giải quyết khủng hoảng cấp bách nhất, ngăn chặn đau khổ hàng loạt và thúc đẩy ổn định quốc tế lâu dài.",
-              "idea": "Hệ quả: Các tổ chức từ thiện toàn cầu có thể giải quyết khủng hoảng cấp bách nhất, ngăn chặn đau khổ hàng loạt và thúc đẩy ổn định quốc tế lâu dài",
+              "en": "Charities that follow need across borders can relieve severe suffering wherever it is found and treat a stranger's hunger or illness as seriously as a neighbour's.",
+              "vi": "Tổ chức từ thiện đi theo nhu cầu qua biên giới có thể giảm đau khổ nghiêm trọng ở bất cứ nơi nào nó xuất hiện và coi cơn đói hay bệnh tật của người lạ nghiêm túc như của người hàng xóm.",
+              "idea": "Hệ quả: đi theo nhu cầu qua biên giới, coi người lạ như hàng xóm",
               "words": [
-                "prevent mass suffering",
-                "long-term international stability"
+                "follow need across borders",
+                "as seriously as a neighbour's"
               ],
               "mark": "S4",
               "title": "Hệ quả",
-              "structure": "Global charities can address the most urgent crises, prevent [nội dung] suffering, and promote [nội dung] international [nội dung]."
+              "structure": "Charities that follow need across [nội dung] can relieve severe suffering wherever it is found and treat a stranger's hunger or illness as seriously as a neighbour's."
             },
             "b2s5": {
               "section": "body2",
@@ -66388,29 +66390,29 @@
           "g7_n26_de64_view_b_stronger_body2_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe that charity organisations should extend aid wherever it is most urgently needed, as humanitarian crises cannot be limited by national borders.",
-              "vi": "Tôi tin các tổ chức từ thiện nên mở rộng viện trợ ở bất cứ nơi nào cần cấp bách nhất, vì khủng hoảng nhân đạo không thể bị giới hạn bởi biên giới quốc gia.",
-              "idea": "Luận điểm chính: Tôi tin các tổ chức từ thiện nên mở rộng viện trợ ở bất cứ nơi nào cần cấp bách nhất, vì khủng hoảng nhân đạo không thể bị giới hạn bởi biên giới quốc gia",
+              "en": "I believe charitable organisations should provide aid to anyone in great need, regardless of where they live.",
+              "vi": "Tôi tin tổ chức từ thiện nên viện trợ cho bất kỳ ai thực sự cần, bất kể họ sống ở đâu.",
+              "idea": "Luận điểm chính: viện trợ cho bất kỳ ai thực sự cần, bất kể sống ở đâu",
               "words": [
-                "national borders",
-                "humanitarian crises"
+                "anyone in great need",
+                "regardless of where they live"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe that [nội dung] organisations should extend aid wherever it is most urgently needed, as humanitarian crises cannot be limited by national borders."
+              "structure": "I believe charitable organisations should provide [nội dung] to anyone in great need, regardless of where they live."
             },
             "b2s2": {
               "section": "body2",
-              "en": "People in war zones, famine-stricken regions, and disaster areas often face far more severe suffering than those in developed countries.",
-              "vi": "Người dân ở vùng chiến tranh, khu vực bị nạn đói và vùng thiên tai thường đối mặt với đau khổ nghiêm trọng hơn nhiều so với người ở các nước phát triển.",
-              "idea": "Lý do trực tiếp: Người dân ở vùng chiến tranh, khu vực bị nạn đói và vùng thiên tai thường đối mặt với đau khổ nghiêm trọng hơn nhiều so với người ở các nước phát triển",
+              "en": "Great need takes many forms - war and famine, but also chronic poverty, untreated disease and homelessness - and none of them stops mattering because it occurs abroad.",
+              "vi": "Nhu cầu lớn có nhiều dạng - chiến tranh và nạn đói, nhưng cũng cả nghèo đói kéo dài, bệnh không được điều trị và vô gia cư - và không dạng nào mất ý nghĩa chỉ vì xảy ra ở nước ngoài.",
+              "idea": "Lý do trực tiếp: nhu cầu lớn nhiều dạng, kể cả nghèo đói và bệnh tật kéo dài, ở đâu cũng quan trọng",
               "words": [
-                "war zones",
-                "developed countries"
+                "Great need takes many forms",
+                "none of them stops mattering because it occurs abroad"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[nội dung] in [nội dung] zones, famine-stricken regions, and [nội dung] areas often face [nội dung] more [nội dung] suffering than those in developed countries."
+              "structure": "Great need takes many [nội dung] - war and famine, but also chronic poverty, untreated disease and homelessness - and none of them stops mattering because it occurs abroad."
             },
             "b2g7_n26_de64_view_b_stronger_body2_alt_s3": {
               "section": "body2",
@@ -66466,31 +66468,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While some argue that charities should help only people in their own country, addressing the pressing needs of their own community rather than sending aid abroad, I firmly believe that charity organisations should extend aid wherever it is most urgently needed, as humanitarian crises cannot be limited by national borders.",
-            "vi": "Dù một số người cho rằng tổ chức từ thiện chỉ nên giúp người trong nước mình, giải quyết nhu cầu cấp thiết của cộng đồng đó thay vì gửi viện trợ ra nước ngoài, tôi tin chắc các tổ chức từ thiện nên mở rộng viện trợ tới bất cứ nơi nào cần cấp bách nhất, vì khủng hoảng nhân đạo không thể bị giới hạn bởi biên giới quốc gia.",
-            "idea": "Lập trường của bài: Dù một số người cho rằng tổ chức từ thiện chỉ nên giúp người trong nước mình, giải quyết nhu cầu cấp thiết của cộng đồng đó thay vì gửi viện trợ ra nước ngoài, tôi tin chắc các tổ chức từ thiện nên mở rộng viện trợ tới bất cứ nơi nào cần cấp bách nhất, vì khủng hoảng nhân đạo không thể bị giới hạn bởi biên giới quốc gia",
+            "en": "While some argue that charities should help only people in their own country, I firmly believe they should provide aid to anyone in great need, regardless of where that person lives, because severe need does not lose its claim at a border.",
+            "vi": "Dù một số người cho rằng tổ chức từ thiện chỉ nên giúp người trong nước mình, tôi tin chắc họ nên viện trợ cho bất kỳ ai thực sự cần, bất kể người đó sống ở đâu, vì nhu cầu nghiêm trọng không mất quyền được giúp khi qua biên giới.",
+            "idea": "Lập trường của bài: tin chắc viện trợ cho bất kỳ ai thực sự cần, bất kể sống ở đâu",
             "words": [
-              "help only people",
-              "pressing needs of their own community"
+              "anyone in great need",
+              "regardless of where that person lives"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While some argue that charities should help only [nội dung] in their own [nội dung], addressing the pressing needs of their own [nội dung] rather than sending aid [nội dung], I firmly believe that [nội dung] organisations should extend aid wherever it is most urgently needed, as humanitarian crises cannot be limited by national borders."
+            "structure": "While some argue that charities should help only people in their own country, I firmly believe they should provide [nội dung] to anyone in great need, regardless of where that person lives, because severe need does not lose its claim at a border."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, charities should extend aid wherever human suffering is most severe, as humanitarian values transcend national borders, even though domestic charity is understandable.",
-            "vi": "Xét tổng thể, từ thiện nên giúp ở nơi con người chịu khổ nghiêm trọng nhất vì giá trị nhân đạo vượt biên giới quốc gia, dù việc muốn giúp trong nước là dễ hiểu.",
-            "idea": "Từ thiện nên giúp ở nơi con người chịu khổ nghiêm trọng nhất vì giá trị nhân đạo vượt biên giới quốc gia, dù việc muốn giúp trong nước là dễ hiểu",
+            "en": "On balance, charities should aid anyone in great need, at home or abroad, because the strength of a person's need, not their address, is what gives them a claim on help.",
+            "vi": "Xét tổng thể, tổ chức từ thiện nên giúp bất kỳ ai thực sự cần, trong nước hay ở nước ngoài, vì mức độ nhu cầu của một người, chứ không phải địa chỉ của họ, mới tạo quyền được giúp đỡ.",
+            "idea": "Khép lập luận: giúp bất kỳ ai thực sự cần; nhu cầu, không phải địa chỉ, tạo quyền được giúp",
             "words": [
-              "national borders",
-              "On balance"
+              "anyone in great need",
+              "not their address"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, charities should extend aid wherever [nội dung] suffering is most severe, as humanitarian values transcend national borders, even though domestic [nội dung] is understandable."
+            "structure": "On balance, charities should aid [nội dung] in great need, at home or abroad, because the strength of a person's need, not their address, is what gives them a claim on help."
           }
         },
         "route_labels": {
@@ -66638,16 +66640,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "Supporters of aid wherever need is greatest argue that charity organisations should extend aid wherever it is most urgently needed, as humanitarian crises cannot be limited by national borders.",
-              "vi": "Người ủng hộ viện trợ nơi nhu cầu lớn nhất cho rằng các tổ chức từ thiện nên mở rộng viện trợ ở bất cứ nơi nào cần cấp bách nhất, vì khủng hoảng nhân đạo không thể bị giới hạn bởi biên giới quốc gia.",
-              "idea": "Luận điểm chính: Người ủng hộ viện trợ nơi nhu cầu lớn nhất cho rằng các tổ chức từ thiện nên mở rộng viện trợ ở bất cứ nơi nào cần cấp bách nhất, vì khủng hoảng nhân đạo không thể bị giới hạn bởi biên giới quốc gia",
+              "en": "Supporters of aid based on need argue that charitable organisations should provide aid to anyone in great need, regardless of where they live.",
+              "vi": "Người ủng hộ viện trợ theo nhu cầu cho rằng tổ chức từ thiện nên viện trợ cho bất kỳ ai thực sự cần, bất kể họ sống ở đâu.",
+              "idea": "Luận điểm chính: viện trợ cho bất kỳ ai thực sự cần, bất kể sống ở đâu",
               "words": [
-                "Supporters of aid",
-                "national borders"
+                "anyone in great need",
+                "regardless of where they live"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Supporters of aid wherever need is greatest argue that [nội dung] organisations should extend aid wherever it is most urgently needed, as humanitarian crises cannot be limited by national borders."
+              "structure": "Supporters of aid based on need argue that charitable organisations should provide [nội dung] to anyone in great need, regardless of where they live."
             },
             "b2s2": {
               "section": "body2",
@@ -66717,16 +66719,16 @@
           "g7_n30_de64_integrated_body2_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "Supporters of aid wherever need is greatest argue that charity organisations should extend aid wherever it is most urgently needed, as humanitarian crises cannot be limited by national borders.",
-              "vi": "Người ủng hộ viện trợ nơi nhu cầu lớn nhất cho rằng các tổ chức từ thiện nên mở rộng viện trợ ở bất cứ nơi nào cần cấp bách nhất, vì khủng hoảng nhân đạo không thể bị giới hạn bởi biên giới quốc gia.",
-              "idea": "Luận điểm chính: Người ủng hộ viện trợ nơi nhu cầu lớn nhất cho rằng các tổ chức từ thiện nên mở rộng viện trợ ở bất cứ nơi nào cần cấp bách nhất, vì khủng hoảng nhân đạo không thể bị giới hạn bởi biên giới quốc gia",
+              "en": "Supporters of aid based on need argue that charitable organisations should provide aid to anyone in great need, regardless of where they live.",
+              "vi": "Người ủng hộ viện trợ theo nhu cầu cho rằng tổ chức từ thiện nên viện trợ cho bất kỳ ai thực sự cần, bất kể họ sống ở đâu.",
+              "idea": "Luận điểm chính: viện trợ cho bất kỳ ai thực sự cần, bất kể sống ở đâu",
               "words": [
-                "Supporters of aid",
-                "national borders"
+                "anyone in great need",
+                "regardless of where they live"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Supporters of aid wherever need is greatest argue that [nội dung] organisations should extend aid wherever it is most urgently needed, as humanitarian crises cannot be limited by national borders."
+              "structure": "Supporters of aid based on need argue that charitable organisations should provide [nội dung] to anyone in great need, regardless of where they live."
             },
             "b2s2": {
               "section": "body2",
@@ -78658,91 +78660,92 @@
           "primary": {
             "b1s1": {
               "section": "body1",
-              "en": "Admittedly, private investment can make a substantial contribution to new housing supply.",
-              "vi": "Phải thừa nhận rằng đầu tư tư nhân có thể đóng góp đáng kể vào nguồn cung nhà mới.",
-              "idea": "Luận điểm chính: Phải thừa nhận rằng đầu tư tư nhân có thể đóng góp đáng kể vào nguồn cung nhà mới (ý chính)",
+              "en": "Admittedly, private firms have the construction capacity to build homes quickly when government commissions them to do so.",
+              "vi": "Phải thừa nhận rằng doanh nghiệp tư nhân có năng lực thi công để xây nhà nhanh khi chính phủ đặt hàng họ làm việc đó.",
+              "idea": "Luận điểm chính: doanh nghiệp có năng lực thi công khi chính phủ đặt hàng",
               "words": [
-                "contribution to new housing supply"
+                "when government commissions them"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Admittedly, private investment can make a substantial [nội dung] to new housing supply."
+              "structure": "Admittedly, private firms have the construction [nội dung] to build homes quickly when government commissions them to do so."
             },
             "b1s2": {
               "section": "body1",
-              "en": "Private developers can make substantial supply contributions through finance and delivery capacity, complementing limited public construction budgets.",
-              "vi": "Chủ đầu tư tư nhân có thể đóng góp đáng kể vào nguồn cung thông qua vốn và năng lực triển khai, bổ sung cho ngân sách xây dựng công hữu hạn.",
-              "idea": "Lý do trực tiếp: Chủ đầu tư tư nhân có thể đóng góp đáng kể vào nguồn cung thông qua vốn và năng lực triển khai, bổ sung cho ngân sách xây dựng công hữu hạn",
+              "en": "That capacity, however, is only a delivery tool: left to the market, developers build what is profitable, not the affordable homes a shortage city needs.",
+              "vi": "Năng lực ấy, tuy nhiên, chỉ là công cụ thực hiện: để thị trường tự quyết, nhà phát triển xây thứ có lãi, không phải nhà giá phải chăng mà thành phố thiếu nhà cần.",
+              "idea": "Lý do trực tiếp: năng lực tư nhân chỉ là công cụ; thị trường xây thứ có lãi, không phải nhà cần thiết",
               "words": [
-                "finance and delivery capacity"
+                "only a delivery tool",
+                "build what is profitable"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Private developers can make substantial supply contributions through finance and [nội dung], complementing limited public [nội dung] budgets."
+              "structure": "That capacity, however, is only a delivery [nội dung]: left to the market, developers build what is profitable, not the affordable homes a shortage city needs."
             },
             "b1s3": {
               "section": "body1",
-              "en": "When tax breaks and streamlined regulations lower development costs, private developers can bring forward projects that public budgets alone would not finance.",
-              "vi": "Khi ưu đãi thuế và quy định đơn giản hoá hạ chi phí phát triển, chủ đầu tư tư nhân có thể triển khai dự án mà ngân sách công một mình không tài trợ nổi.",
-              "idea": "Ưu đãi hạ chi phí → tư nhân triển khai thêm dự án",
+              "en": "Incentives alone therefore change little, because a subsidised developer still chooses the site, the price and the buyer.",
+              "vi": "Ưu đãi đơn thuần vì vậy thay đổi rất ít, vì nhà phát triển được trợ cấp vẫn tự chọn địa điểm, giá bán và người mua.",
+              "idea": "Cơ chế: ưu đãi không đổi được quyền chọn địa điểm, giá và người mua của nhà phát triển",
               "words": [
-                "lower development costs",
-                "private developers"
+                "Incentives alone therefore change little"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "When tax breaks and streamlined regulations lower development costs, private developers can bring forward projects that public budgets [nội dung] would not finance."
+              "structure": "Incentives alone therefore change little, because a subsidised developer still chooses the [nội dung], the price and the buyer."
             },
             "b1s4": {
               "section": "body1",
-              "en": "Private developers can then add housing supply faster than public construction alone, while government incentives can steer new projects towards affordability.",
-              "vi": "Các nhà phát triển tư nhân khi đó có thể bổ sung nguồn cung nhà ở nhanh hơn so với chỉ xây dựng công, còn các ưu đãi của chính phủ có thể hướng dự án mới tới khả năng chi trả.",
-              "idea": "Hệ quả: Các nhà phát triển tư nhân khi đó có thể bổ sung nguồn cung nhà ở nhanh hơn so với chỉ xây dựng công, còn các ưu đãi của chính phủ có thể hướng dự án mới tới khả năng chi trả",
+              "en": "Only when government specifies the number, price and allocation of homes in a binding commission does private building capacity serve the shortage at all.",
+              "vi": "Chỉ khi chính phủ quy định số lượng, giá và phân bổ nhà ở trong một hợp đồng đặt hàng ràng buộc thì năng lực xây dựng tư nhân mới phục vụ việc giải quyết thiếu nhà.",
+              "idea": "Hệ quả: chỉ hợp đồng đặt hàng ràng buộc của chính phủ mới hướng năng lực tư nhân vào thiếu nhà",
               "words": [
-                "add housing supply faster than public construction alone"
+                "binding commission"
               ],
               "mark": "S4",
               "title": "Hệ quả",
-              "structure": "Private developers can then add housing supply faster than public [nội dung], while government incentives can steer new projects towards [nội dung]."
+              "structure": "Only when government specifies the number, price and allocation of homes in a binding [nội dung] does private building capacity serve the shortage at all."
             },
             "b1s5": {
               "section": "body1",
-              "en": "For example, a city council could provide land for a new housing estate while a private developer builds the homes, with a share of them reserved as affordable housing.",
-              "vi": "Ví dụ, hội đồng thành phố có thể cung cấp đất cho một khu dân cư mới trong khi doanh nghiệp tư nhân xây nhà, với một phần trong số đó được dành làm nhà ở giá phải chăng.",
-              "idea": "Minh họa: Ví dụ, hội đồng thành phố có thể cung cấp đất cho một khu dân cư mới trong khi doanh nghiệp tư nhân xây nhà, với một phần trong số đó được dành làm nhà ở giá phải chăng",
+              "en": "For example, a council that commissions a fixed number of affordable homes on its own land, at set rents for households on its waiting list, is solving the shortage; the contractor pouring the concrete is not.",
+              "vi": "Ví dụ, hội đồng đặt hàng một số lượng cố định nhà giá phải chăng trên đất của mình, với tiền thuê ấn định cho các hộ trong danh sách chờ, là đang giải quyết thiếu nhà; nhà thầu đổ bê tông thì không.",
+              "idea": "Minh họa: hội đồng đặt hàng nhà giá phải chăng mới là bên giải quyết, không phải nhà thầu",
               "words": [
-                "a private developer",
-                "affordable housing"
+                "commissions a fixed number of affordable homes",
+                "the contractor pouring the concrete is not"
               ],
               "mark": "S5",
               "title": "Minh họa",
-              "structure": "For example, a [nội dung] could provide [nội dung] for a new housing [nội dung] while a private [nội dung] builds the homes, with a share of them reserved as affordable housing."
+              "structure": "For example, a council that commissions a fixed number of affordable homes on its own land, at set rents for households on its waiting list, is solving the [nội dung]; the contractor pouring the concrete is not."
             }
           },
           "g7_n19_77_private_finance": {
             "b1s1": {
               "section": "body1",
-              "en": "Admittedly, private investment can make a substantial contribution to new housing supply.",
-              "vi": "Phải thừa nhận rằng đầu tư tư nhân có thể đóng góp đáng kể vào nguồn cung nhà mới.",
-              "idea": "Luận điểm chính: Phải thừa nhận rằng đầu tư tư nhân có thể đóng góp đáng kể vào nguồn cung nhà mới (ý chính)",
+              "en": "Admittedly, private firms have the construction capacity to build homes quickly when government commissions them to do so.",
+              "vi": "Phải thừa nhận rằng doanh nghiệp tư nhân có năng lực thi công để xây nhà nhanh khi chính phủ đặt hàng họ làm việc đó.",
+              "idea": "Luận điểm chính: doanh nghiệp có năng lực thi công khi chính phủ đặt hàng",
               "words": [
-                "contribution to new housing supply"
+                "when government commissions them"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Admittedly, private investment can make a substantial [nội dung] to new housing supply."
+              "structure": "Admittedly, private firms have the construction [nội dung] to build homes quickly when government commissions them to do so."
             },
             "b1s2": {
               "section": "body1",
-              "en": "Private developers can make substantial supply contributions through finance and delivery capacity, complementing limited public construction budgets.",
-              "vi": "Chủ đầu tư tư nhân có thể đóng góp đáng kể vào nguồn cung thông qua vốn và năng lực triển khai, bổ sung cho ngân sách xây dựng công hữu hạn.",
-              "idea": "Lý do trực tiếp: Chủ đầu tư tư nhân có thể đóng góp đáng kể vào nguồn cung thông qua vốn và năng lực triển khai, bổ sung cho ngân sách xây dựng công hữu hạn",
+              "en": "That capacity, however, is only a delivery tool: left to the market, developers build what is profitable, not the affordable homes a shortage city needs.",
+              "vi": "Năng lực ấy, tuy nhiên, chỉ là công cụ thực hiện: để thị trường tự quyết, nhà phát triển xây thứ có lãi, không phải nhà giá phải chăng mà thành phố thiếu nhà cần.",
+              "idea": "Lý do trực tiếp: năng lực tư nhân chỉ là công cụ; thị trường xây thứ có lãi, không phải nhà cần thiết",
               "words": [
-                "finance and delivery capacity"
+                "only a delivery tool",
+                "build what is profitable"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Private developers can make substantial supply contributions through finance and [nội dung], complementing limited public [nội dung] budgets."
+              "structure": "That capacity, however, is only a delivery [nội dung]: left to the market, developers build what is profitable, not the affordable homes a shortage city needs."
             },
             "b1g7_n19_de77_largely_agree_b1_77_private_finance_s3": {
               "section": "body1",
@@ -78770,53 +78773,54 @@
             },
             "b1g7_n19_de77_largely_agree_b1_77_private_finance_s5": {
               "section": "body1",
-              "en": "Once occupied, the additional units can relieve some pressure on the local market without requiring the government to construct them.",
-              "vi": "Khi có người ở, các căn hộ bổ sung có thể giảm phần nào áp lực thị trường địa phương mà chính quyền không phải tự xây.",
-              "idea": "Hệ quả: Các căn hộ bổ sung có thể giảm phần nào áp lực thị trường địa phương mà chính quyền không phải tự xây",
+              "en": "Such units relieve the shortage only insofar as a government commission has already fixed their number, price and occupants.",
+              "vi": "Những căn nhà ấy chỉ giảm thiếu nhà trong chừng mực hợp đồng đặt hàng của chính phủ đã ấn định số lượng, giá và người ở.",
+              "idea": "Hệ quả: nhà tư nhân chỉ giảm thiếu nhà khi chính phủ đã ấn định số lượng, giá, người ở",
               "words": [
-                "local market"
+                "government commission has already fixed"
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "Once occupied, the additional units can relieve some [nội dung] on the local market without requiring the government to construct them."
+              "structure": "Such units relieve the [nội dung] only insofar as a government commission has already fixed their number, price and occupants."
             }
           },
           "g7_n19_77_conversion": {
             "b1s1": {
               "section": "body1",
-              "en": "Admittedly, private investment can make a substantial contribution to new housing supply.",
-              "vi": "Phải thừa nhận rằng đầu tư tư nhân có thể đóng góp đáng kể vào nguồn cung nhà mới.",
-              "idea": "Luận điểm chính: Phải thừa nhận rằng đầu tư tư nhân có thể đóng góp đáng kể vào nguồn cung nhà mới (ý chính)",
+              "en": "Admittedly, private firms have the construction capacity to build homes quickly when government commissions them to do so.",
+              "vi": "Phải thừa nhận rằng doanh nghiệp tư nhân có năng lực thi công để xây nhà nhanh khi chính phủ đặt hàng họ làm việc đó.",
+              "idea": "Luận điểm chính: doanh nghiệp có năng lực thi công khi chính phủ đặt hàng",
               "words": [
-                "contribution to new housing supply"
+                "when government commissions them"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Admittedly, private investment can make a substantial [nội dung] to new housing supply."
+              "structure": "Admittedly, private firms have the construction [nội dung] to build homes quickly when government commissions them to do so."
             },
             "b1s2": {
               "section": "body1",
-              "en": "Private developers can make substantial supply contributions through finance and delivery capacity, complementing limited public construction budgets.",
-              "vi": "Chủ đầu tư tư nhân có thể đóng góp đáng kể vào nguồn cung thông qua vốn và năng lực triển khai, bổ sung cho ngân sách xây dựng công hữu hạn.",
-              "idea": "Lý do trực tiếp: Chủ đầu tư tư nhân có thể đóng góp đáng kể vào nguồn cung thông qua vốn và năng lực triển khai, bổ sung cho ngân sách xây dựng công hữu hạn",
+              "en": "That capacity, however, is only a delivery tool: left to the market, developers build what is profitable, not the affordable homes a shortage city needs.",
+              "vi": "Năng lực ấy, tuy nhiên, chỉ là công cụ thực hiện: để thị trường tự quyết, nhà phát triển xây thứ có lãi, không phải nhà giá phải chăng mà thành phố thiếu nhà cần.",
+              "idea": "Lý do trực tiếp: năng lực tư nhân chỉ là công cụ; thị trường xây thứ có lãi, không phải nhà cần thiết",
               "words": [
-                "finance and delivery capacity"
+                "only a delivery tool",
+                "build what is profitable"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Private developers can make substantial supply contributions through finance and [nội dung], complementing limited public [nội dung] budgets."
+              "structure": "That capacity, however, is only a delivery [nội dung]: left to the market, developers build what is profitable, not the affordable homes a shortage city needs."
             },
             "b1g7_n19_de77_largely_agree_b1_77_conversion_s3": {
               "section": "body1",
-              "en": "Private owners can adapt underused property to residential use when renovation is financially feasible and legally permitted.",
-              "vi": "Chủ sở hữu tư nhân có thể chuyển công trình ít sử dụng thành nhà ở khi cải tạo khả thi về tài chính và được pháp luật cho phép.",
-              "idea": "Cơ chế: Chủ sở hữu tư nhân có thể chuyển công trình ít sử dụng thành nhà ở khi cải tạo khả thi về tài chính và được pháp luật cho phép (ý chính)",
+              "en": "Private owners can adapt underused property to residential use, but they will do so for the shortage only under a government conversion programme that sets rents and eligibility.",
+              "vi": "Chủ sở hữu tư nhân có thể chuyển công trình ít sử dụng thành nhà ở, nhưng họ chỉ làm vậy cho mục tiêu giảm thiếu nhà trong một chương trình chuyển đổi của chính phủ ấn định tiền thuê và điều kiện được ở.",
+              "idea": "Cơ chế: chuyển đổi tư nhân chỉ phục vụ thiếu nhà trong chương trình của chính phủ",
               "words": [
-                "adapt underused property to residential use"
+                "only under a government conversion programme"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "Private owners can adapt underused [nội dung] to residential use when [nội dung] is financially feasible and legally permitted."
+              "structure": "Private owners can adapt underused property to residential use, but they will do so for the shortage only under a government conversion [nội dung] that sets rents and eligibility."
             },
             "b1g7_n19_de77_largely_agree_b1_77_conversion_s4": {
               "section": "body1",
@@ -78848,15 +78852,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "More importantly, governments can change land-use rules, invest in infrastructure and fund affordability measures that individual firms cannot establish across an entire city.",
-              "vi": "Quan trọng hơn, chính phủ có quyền thay đổi quy định sử dụng đất, đầu tư hạ tầng và tài trợ khả năng chi trả mà từng doanh nghiệp không thể tự tạo ở quy mô toàn thành phố.",
-              "idea": "Luận điểm chính: Quan trọng hơn, chính phủ có quyền thay đổi quy định sử dụng đất, đầu tư hạ tầng và tài trợ khả năng chi trả mà từng doanh nghiệp không thể tự tạo ở quy mô toàn thành phố",
+              "en": "More importantly, only government can solve the shortage because only government can assemble land, fund infrastructure, set prices and allocate homes across a whole city, then commission builders to deliver them.",
+              "vi": "Quan trọng hơn, chỉ chính phủ mới giải quyết được thiếu nhà vì chỉ chính phủ mới có thể gom đất, tài trợ hạ tầng, ấn định giá và phân bổ nhà trên toàn thành phố, rồi đặt hàng nhà thầu thực hiện.",
+              "idea": "Luận điểm chính: chỉ chính phủ gom đất, tài trợ, ấn định giá, phân bổ và đặt hàng xây dựng",
               "words": [
-                "land-use rules"
+                "only government can solve the shortage",
+                "commission builders to deliver them"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "More importantly, governments can change [nội dung] rules, invest in [nội dung] and fund [nội dung] measures that individual firms cannot establish across an entire [nội dung]."
+              "structure": "More importantly, only government can solve the [nội dung] because only government can assemble land, fund infrastructure, set prices and allocate homes across a whole city, then commission builders to deliver them."
             },
             "b2s2": {
               "section": "body2",
@@ -78911,15 +78916,16 @@
           "g7_n19_77_zoning": {
             "b2s1": {
               "section": "body2",
-              "en": "More importantly, governments can change land-use rules, invest in infrastructure and fund affordability measures that individual firms cannot establish across an entire city.",
-              "vi": "Quan trọng hơn, chính phủ có quyền thay đổi quy định sử dụng đất, đầu tư hạ tầng và tài trợ khả năng chi trả mà từng doanh nghiệp không thể tự tạo ở quy mô toàn thành phố.",
-              "idea": "Luận điểm chính: Quan trọng hơn, chính phủ có quyền thay đổi quy định sử dụng đất, đầu tư hạ tầng và tài trợ khả năng chi trả mà từng doanh nghiệp không thể tự tạo ở quy mô toàn thành phố",
+              "en": "More importantly, only government can solve the shortage because only government can assemble land, fund infrastructure, set prices and allocate homes across a whole city, then commission builders to deliver them.",
+              "vi": "Quan trọng hơn, chỉ chính phủ mới giải quyết được thiếu nhà vì chỉ chính phủ mới có thể gom đất, tài trợ hạ tầng, ấn định giá và phân bổ nhà trên toàn thành phố, rồi đặt hàng nhà thầu thực hiện.",
+              "idea": "Luận điểm chính: chỉ chính phủ gom đất, tài trợ, ấn định giá, phân bổ và đặt hàng xây dựng",
               "words": [
-                "land-use rules"
+                "only government can solve the shortage",
+                "commission builders to deliver them"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "More importantly, governments can change [nội dung] rules, invest in [nội dung] and fund [nội dung] measures that individual firms cannot establish across an entire [nội dung]."
+              "structure": "More importantly, only government can solve the [nội dung] because only government can assemble land, fund infrastructure, set prices and allocate homes across a whole city, then commission builders to deliver them."
             },
             "b2s2": {
               "section": "body2",
@@ -78973,15 +78979,16 @@
           "g7_n19_77_infrastructure": {
             "b2s1": {
               "section": "body2",
-              "en": "More importantly, governments can change land-use rules, invest in infrastructure and fund affordability measures that individual firms cannot establish across an entire city.",
-              "vi": "Quan trọng hơn, chính phủ có quyền thay đổi quy định sử dụng đất, đầu tư hạ tầng và tài trợ khả năng chi trả mà từng doanh nghiệp không thể tự tạo ở quy mô toàn thành phố.",
-              "idea": "Luận điểm chính: Quan trọng hơn, chính phủ có quyền thay đổi quy định sử dụng đất, đầu tư hạ tầng và tài trợ khả năng chi trả mà từng doanh nghiệp không thể tự tạo ở quy mô toàn thành phố",
+              "en": "More importantly, only government can solve the shortage because only government can assemble land, fund infrastructure, set prices and allocate homes across a whole city, then commission builders to deliver them.",
+              "vi": "Quan trọng hơn, chỉ chính phủ mới giải quyết được thiếu nhà vì chỉ chính phủ mới có thể gom đất, tài trợ hạ tầng, ấn định giá và phân bổ nhà trên toàn thành phố, rồi đặt hàng nhà thầu thực hiện.",
+              "idea": "Luận điểm chính: chỉ chính phủ gom đất, tài trợ, ấn định giá, phân bổ và đặt hàng xây dựng",
               "words": [
-                "land-use rules"
+                "only government can solve the shortage",
+                "commission builders to deliver them"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "More importantly, governments can change [nội dung] rules, invest in [nội dung] and fund [nội dung] measures that individual firms cannot establish across an entire [nội dung]."
+              "structure": "More importantly, only government can solve the [nội dung] because only government can assemble land, fund infrastructure, set prices and allocate homes across a whole city, then commission builders to deliver them."
             },
             "b2s2": {
               "section": "body2",
@@ -79049,36 +79056,36 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While private firms can build many of the homes, I largely agree that only government action can solve the housing shortage, because only government can set land-use rules, fund infrastructure and require affordable housing across a whole city.",
-            "vi": "Dù doanh nghiệp tư nhân có thể xây nhiều căn nhà, tôi phần lớn đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu nhà, vì chỉ chính phủ mới có thể đặt quy định sử dụng đất, tài trợ hạ tầng và yêu cầu nhà giá phải chăng trên toàn thành phố.",
-            "idea": "Lập trường của bài: Dù doanh nghiệp tư nhân có thể xây nhiều căn nhà, tôi phần lớn đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu nhà, vì chỉ chính phủ mới có thể đặt quy định sử dụng đất, tài trợ hạ tầng và yêu cầu nhà giá phải chăng trên toàn thành phố",
+            "en": "While private firms may physically construct buildings, I largely agree that only government action can solve the housing shortage: government must decide how many homes are built, where, at what price and for whom, and commission firms merely to deliver that programme.",
+            "vi": "Dù doanh nghiệp tư nhân có thể trực tiếp xây dựng công trình, tôi phần lớn đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu nhà: chính phủ phải quyết định xây bao nhiêu nhà, ở đâu, giá bao nhiêu và cho ai, rồi đặt hàng doanh nghiệp chỉ để thực hiện chương trình đó.",
+            "idea": "Lập trường của bài: phần lớn đồng ý chỉ chính phủ giải quyết được; doanh nghiệp chỉ là bên được đặt hàng thực hiện",
             "words": [
-              "solve the housing shortage",
-              "affordable housing"
+              "only government action can solve",
+              "commission firms merely to deliver that programme"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While private firms can build many of the homes, I largely agree that only government [nội dung] can solve the housing [nội dung], because only government can set [nội dung] rules, fund [nội dung] and require affordable housing across a whole [nội dung]."
+            "structure": "While private firms may physically construct buildings, I largely agree that only government action can solve the housing [nội dung]: government must decide how many homes are built, where, at what price and for whom, and commission firms merely to deliver that programme."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I largely agree that only government action can solve city housing shortages: private firms may build homes, but without government land, infrastructure and affordability rules their building alone will not solve the shortage.",
-            "vi": "Tôi phần lớn đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu nhà đô thị: doanh nghiệp tư nhân có thể xây nhà, nhưng thiếu đất, hạ tầng và quy định giá phải chăng của chính phủ thì việc xây dựng của họ tự nó sẽ không giải quyết được thiếu nhà.",
-            "idea": "Khép lập luận: Tôi phần lớn đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu nhà đô thị: doanh nghiệp tư nhân có thể xây nhà, nhưng thiếu đất, hạ tầng và quy định giá phải chăng của chính phủ thì việc xây dựng của họ tự nó sẽ không giải quyết được thiếu nhà",
+            "en": "I largely agree that only government action can solve city housing shortages: firms can be hired to build, but the decision, funding, land and allocation that turn building into a solution are government's alone, and uncommissioned market building leaves the shortage untouched.",
+            "vi": "Tôi phần lớn đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu nhà đô thị: doanh nghiệp có thể được thuê để xây, nhưng quyết định, nguồn vốn, đất đai và phân bổ biến việc xây dựng thành giải pháp là của riêng chính phủ, còn xây dựng thị trường không được đặt hàng thì không chạm được vào tình trạng thiếu nhà.",
+            "idea": "Khép lập luận: doanh nghiệp được thuê xây; quyết định, vốn, đất, phân bổ là của riêng chính phủ",
             "words": [
-              "solve city housing shortages",
-              "affordability rules their building"
+              "only government action can solve",
+              "uncommissioned market building leaves the shortage untouched"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I largely agree that only government [nội dung] can solve [nội dung] housing shortages: private firms may build homes, but without government [nội dung], [nội dung] and [nội dung] rules their building [nội dung] will not solve the [nội dung]."
+            "structure": "I largely agree that only government action can solve city housing [nội dung]: firms can be hired to build, but the decision, funding, land and allocation that turn building into a solution are government's alone, and uncommissioned market building leaves the shortage untouched."
           }
         },
         "route_labels": {
           "body1": {
-            "primary": "Chính — ưu đãi hạ chi phí giúp nhà phát triển tư nhân triển khai thêm nhà ở mới",
+            "primary": "Chính — ưu đãi đơn thuần không giải quyết thiếu nhà; chỉ đặt hàng ràng buộc của chính phủ mới hướng năng lực tư nhân vào nhà giá phải chăng",
             "g7_n19_77_private_finance": "Thay thế 1 — doanh nghiệp tư nhân có thể biến những khu đất được duyệt thành nhà hoàn thiện bằng cách phối hợp nhà thầu, vật tư và tiến độ thi công",
             "g7_n19_77_conversion": "Thay thế 2 — chủ sở hữu tư nhân có thể chuyển công trình ít sử dụng thành nhà ở khi cải tạo khả thi về tài chính và được pháp luật cho phép"
           },
@@ -82621,7 +82628,7 @@
           "intro2": {
             "section": "intro",
             "en": "While some argue that taxing unhealthy food is a more effective and financially sustainable approach to improving public health, I firmly believe that making fruits and vegetables cheaper is the most direct way to encourage healthier eating.",
-            "vi": "Dù một số người cho rằng đánh thuế sản phẩm không lành mạnh hiệu quả và bền vững tài chính hơn, tôi tin giảm giá rau quả là cách trực tiếp nhất để giúp người tiêu dùng lựa chọn thực phẩm lành mạnh hơn.",
+            "vi": "Dù một số người cho rằng đánh thuế sản phẩm không lành mạnh hiệu quả và bền vững tài chính hơn, tôi tin chắc giảm giá rau quả là cách trực tiếp nhất để giúp người tiêu dùng lựa chọn thực phẩm lành mạnh hơn.",
             "idea": "Lập trường của bài: Dù một số người cho rằng đánh thuế sản phẩm không lành mạnh hiệu quả và bền vững tài chính hơn, tôi tin giảm giá rau quả là cách trực tiếp nhất để giúp người tiêu dùng lựa chọn thực phẩm lành mạnh hơn",
             "words": [
               "sustainable approach to improving public health"
@@ -82940,7 +82947,7 @@
           "intro2": {
             "section": "intro",
             "en": "While some argue that making fruits and vegetables cheaper is the most direct way to encourage healthier eating, I firmly believe that taxing unhealthy food is a more effective and financially sustainable approach to improving public health.",
-            "vi": "Dù một số người cho rằng giảm giá rau quả là cách trực tiếp nhất để khuyến khích ăn lành mạnh, tôi tin thuế có mục tiêu lên sản phẩm không lành mạnh hiệu quả và bền vững tài chính hơn để cải thiện dinh dưỡng cộng đồng.",
+            "vi": "Dù một số người cho rằng giảm giá rau quả là cách trực tiếp nhất để khuyến khích ăn lành mạnh, tôi tin chắc thuế có mục tiêu lên sản phẩm không lành mạnh hiệu quả và bền vững tài chính hơn để cải thiện dinh dưỡng cộng đồng.",
             "idea": "Lập trường của bài: Dù một số người cho rằng giảm giá rau quả là cách trực tiếp nhất để khuyến khích ăn lành mạnh, tôi tin thuế có mục tiêu lên sản phẩm không lành mạnh hiệu quả và bền vững tài chính hơn để cải thiện dinh dưỡng cộng đồng",
             "words": [
               "sustainable approach to improving public health"
@@ -84513,28 +84520,28 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "More importantly, consumers with clear budgets and purchasing criteria can enjoy or dislike advertisements while still choosing according to actual needs.",
-              "vi": "Quan trọng hơn, người có ngân sách và tiêu chí mua rõ ràng có thể thưởng thức hoặc không thích quảng cáo mà vẫn chọn theo nhu cầu thực tế.",
-              "idea": "Luận điểm chính: Người có ngân sách và tiêu chí mua rõ ràng có thể thưởng thức hoặc không thích quảng cáo mà vẫn chọn theo nhu cầu thực tế",
+              "en": "More importantly, ordinary shopping itself supplies the check: people routinely compare need, price and quality before paying, so enjoying or disliking an advert rarely settles the purchase.",
+              "vi": "Quan trọng hơn, chính việc mua sắm thông thường tạo ra cơ chế kiểm chứng: mọi người thường xuyên so sánh nhu cầu, giá cả và chất lượng trước khi trả tiền, nên thích hay ghét một quảng cáo hiếm khi quyết định việc mua.",
+              "idea": "Luận điểm chính: mua sắm thông thường tự kiểm chứng bằng so sánh nhu cầu, giá, chất lượng",
               "words": [
-                "purchasing criteria"
+                "ordinary shopping itself supplies the check",
+                "routinely compare need, price and quality"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "More importantly, consumers with clear budgets and purchasing [nội dung] can enjoy or dislike advertisements while still choosing according to actual needs."
+              "structure": "More importantly, ordinary shopping itself supplies the [nội dung]: people routinely compare need, price and quality before paying, so enjoying or disliking an advert rarely settles the purchase."
             },
             "b2s2": {
               "section": "body2",
-              "en": "Consumers who decide in advance what they need and how much they can spend have a clear standard against which to judge each product.",
-              "vi": "Người tiêu dùng quyết định trước mình cần gì và chi được bao nhiêu có tiêu chuẩn rõ để đánh giá mỗi sản phẩm.",
-              "idea": "Lý do trực tiếp: Người tiêu dùng quyết định trước mình cần gì và chi được bao nhiêu có tiêu chuẩn rõ để đánh giá mỗi sản phẩm (ý chính)",
+              "en": "A shopper looking at a price tag, a size, a warranty or a bank balance is already judging the product against her own circumstances, not against the advert she saw.",
+              "vi": "Người mua nhìn vào nhãn giá, kích cỡ, bảo hành hay số dư tài khoản là đã đang đánh giá sản phẩm theo hoàn cảnh của chính mình, không phải theo quảng cáo đã xem.",
+              "idea": "Lý do trực tiếp: nhãn giá, bảo hành, số dư là tiêu chuẩn của chính người mua",
               "words": [
-                "decide in advance",
-                "clear standard"
+                "judging the product against her own circumstances"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Consumers who decide in [nội dung] what they need and how much they can spend have a clear [nội dung] against which to judge each [nội dung]."
+              "structure": "A shopper looking at a price tag, a size, a warranty or a bank balance is already judging the [nội dung] against her own circumstances, not against the advert she saw."
             },
             "b2s3": {
               "section": "body2",
@@ -84551,29 +84558,27 @@
             },
             "b2s6_de83_largely_agree_body2_primary_cons1": {
               "section": "body2",
-              "en": "Shoppers who buy in this way can therefore spend their money on products that genuinely suit them, instead of paying more for a familiar brand.",
-              "vi": "Nhờ đó, những người mua sắm theo cách này có thể chi tiền cho những sản phẩm thực sự phù hợp với mình, thay vì trả nhiều hơn cho một thương hiệu quen thuộc.",
-              "idea": "Hệ quả: Nhờ đó, những người mua sắm theo cách này có thể chi tiền cho những sản phẩm thực sự phù hợp với mình, thay vì trả nhiều hơn cho một thương hiệu quen thuộc",
+              "en": "Shoppers therefore generally spend their money on products that genuinely suit them, instead of paying more for a familiar brand.",
+              "vi": "Người mua vì vậy thường chi tiền cho những sản phẩm thực sự phù hợp với mình, thay vì trả nhiều hơn cho một thương hiệu quen thuộc.",
+              "idea": "Hệ quả: người mua thường chi cho sản phẩm phù hợp thay vì thương hiệu quen thuộc",
               "words": [
-                "spend their money on products",
-                "a familiar brand"
+                "generally spend their money on products that genuinely suit them"
               ],
               "mark": "S4",
               "title": "Hệ quả",
-              "structure": "Shoppers who buy in this [nội dung] can therefore spend their [nội dung] on products that genuinely suit them, instead of paying more for a [nội dung]."
+              "structure": "Shoppers therefore generally spend their money on [nội dung] that genuinely suit them, instead of paying more for a familiar brand."
             },
             "b2s4": {
               "section": "body2",
-              "en": "Consumers with clear criteria can therefore base a purchase on need and price rather than on the advertisements they enjoyed or disliked.",
-              "vi": "Người tiêu dùng có tiêu chí rõ ràng vì vậy có thể quyết định mua theo nhu cầu và giá, thay vì theo quảng cáo họ thích hay ghét.",
-              "idea": "Ý nghĩa rộng hơn: Người có tiêu chí rõ ràng có thể mua theo nhu cầu và giá thay vì theo quảng cáo họ thích hay ghét",
+              "en": "Most purchases are therefore based on need and price rather than on the advertisements buyers enjoyed or disliked.",
+              "vi": "Hầu hết lần mua vì vậy dựa trên nhu cầu và giá cả thay vì quảng cáo mà người mua thích hay ghét.",
+              "idea": "Hệ quả: hầu hết lần mua dựa trên nhu cầu và giá, không phải quảng cáo",
               "words": [
-                "clear criteria",
-                "base a purchase"
+                "Most purchases are therefore based on need and price"
               ],
               "mark": "S5",
               "title": "Ý nghĩa rộng hơn",
-              "structure": "Consumers with clear [nội dung] can therefore base a [nội dung] on need and [nội dung] rather than on the advertisements they enjoyed or disliked."
+              "structure": "Most [nội dung] are therefore based on need and price rather than on the advertisements buyers enjoyed or disliked."
             },
             "b2s5": {
               "section": "body2",
@@ -84592,15 +84597,16 @@
           "g7_n17_ad_budget_1": {
             "b2s1": {
               "section": "body2",
-              "en": "More importantly, consumers with clear budgets and purchasing criteria can enjoy or dislike advertisements while still choosing according to actual needs.",
-              "vi": "Quan trọng hơn, người có ngân sách và tiêu chí mua rõ ràng có thể thưởng thức hoặc không thích quảng cáo mà vẫn chọn theo nhu cầu thực tế.",
-              "idea": "Luận điểm chính: Người có ngân sách và tiêu chí mua rõ ràng có thể thưởng thức hoặc không thích quảng cáo mà vẫn chọn theo nhu cầu thực tế",
+              "en": "More importantly, ordinary shopping itself supplies the check: people routinely compare need, price and quality before paying, so enjoying or disliking an advert rarely settles the purchase.",
+              "vi": "Quan trọng hơn, chính việc mua sắm thông thường tạo ra cơ chế kiểm chứng: mọi người thường xuyên so sánh nhu cầu, giá cả và chất lượng trước khi trả tiền, nên thích hay ghét một quảng cáo hiếm khi quyết định việc mua.",
+              "idea": "Luận điểm chính: mua sắm thông thường tự kiểm chứng bằng so sánh nhu cầu, giá, chất lượng",
               "words": [
-                "purchasing criteria"
+                "ordinary shopping itself supplies the check",
+                "routinely compare need, price and quality"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "More importantly, consumers with clear budgets and purchasing [nội dung] can enjoy or dislike advertisements while still choosing according to actual needs."
+              "structure": "More importantly, ordinary shopping itself supplies the [nội dung]: people routinely compare need, price and quality before paying, so enjoying or disliking an advert rarely settles the purchase."
             },
             "b2s2": {
               "section": "body2",
@@ -84655,15 +84661,16 @@
           "g7_n17_ad_budget_2": {
             "b2s1": {
               "section": "body2",
-              "en": "More importantly, consumers with clear budgets and purchasing criteria can enjoy or dislike advertisements while still choosing according to actual needs.",
-              "vi": "Quan trọng hơn, người có ngân sách và tiêu chí mua rõ ràng có thể thưởng thức hoặc không thích quảng cáo mà vẫn chọn theo nhu cầu thực tế.",
-              "idea": "Luận điểm chính: Người có ngân sách và tiêu chí mua rõ ràng có thể thưởng thức hoặc không thích quảng cáo mà vẫn chọn theo nhu cầu thực tế",
+              "en": "More importantly, ordinary shopping itself supplies the check: people routinely compare need, price and quality before paying, so enjoying or disliking an advert rarely settles the purchase.",
+              "vi": "Quan trọng hơn, chính việc mua sắm thông thường tạo ra cơ chế kiểm chứng: mọi người thường xuyên so sánh nhu cầu, giá cả và chất lượng trước khi trả tiền, nên thích hay ghét một quảng cáo hiếm khi quyết định việc mua.",
+              "idea": "Luận điểm chính: mua sắm thông thường tự kiểm chứng bằng so sánh nhu cầu, giá, chất lượng",
               "words": [
-                "purchasing criteria"
+                "ordinary shopping itself supplies the check",
+                "routinely compare need, price and quality"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "More importantly, consumers with clear budgets and purchasing [nội dung] can enjoy or dislike advertisements while still choosing according to actual needs."
+              "structure": "More importantly, ordinary shopping itself supplies the [nội dung]: people routinely compare need, price and quality before paying, so enjoying or disliking an advert rarely settles the purchase."
             },
             "b2s2": {
               "section": "body2",
@@ -84732,31 +84739,29 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While advertising can make a brand easier to notice, I largely agree that people are not influenced by advertisements when making purchasing decisions, because for most purchases need, price and prior experience, not the advert, determine what is finally bought.",
-            "vi": "Dù quảng cáo có thể khiến một thương hiệu dễ được chú ý hơn, tôi phần lớn đồng ý rằng mọi người không bị quảng cáo ảnh hưởng khi đưa ra quyết định mua sắm, vì với hầu hết lần mua, nhu cầu, giá cả và kinh nghiệm trước đó, chứ không phải quảng cáo, quyết định món đồ cuối cùng được mua.",
-            "idea": "Lập trường của bài: phần lớn đồng ý mọi người không bị quảng cáo ảnh hưởng khi quyết định mua; nhu cầu, giá, kinh nghiệm quyết định",
+            "en": "While advertising can make a brand easier to notice, I largely agree with the people who say advertisements do not influence their purchasing decisions, because for most of their purchases need, price and prior experience, not the advert, determine what is finally bought.",
+            "vi": "Dù quảng cáo có thể khiến một thương hiệu dễ được chú ý hơn, tôi phần lớn đồng ý với những người nói quảng cáo không ảnh hưởng quyết định mua sắm của họ, vì với hầu hết lần mua của họ, nhu cầu, giá cả và kinh nghiệm trước đó, chứ không phải quảng cáo, quyết định món đồ cuối cùng được mua.",
+            "idea": "Lập trường của bài: phần lớn đồng ý với những người nói quảng cáo không ảnh hưởng quyết định mua của họ",
             "words": [
-              "not influenced by advertisements when making purchasing decisions",
-              "need, price and prior experience"
+              "the people who say advertisements do not influence their purchasing decisions"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While advertising can make a [nội dung] easier to notice, I largely agree that people are not influenced by advertisements when making purchasing decisions, because for most purchases need, price and prior experience, not the advert, determine what is finally bought."
+            "structure": "While advertising can make a brand easier to notice, I largely agree with the people who say advertisements do not influence their purchasing [nội dung], because for most of their purchases need, price and prior experience, not the advert, determine what is finally bought."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I largely agree that people are not influenced by advertisements when making purchasing decisions: adverts may make brands recognisable, but need, budget and comparison normally decide what is bought.",
-            "vi": "Tôi phần lớn đồng ý rằng mọi người không bị quảng cáo ảnh hưởng khi đưa ra quyết định mua sắm: quảng cáo có thể khiến thương hiệu dễ nhận ra, nhưng nhu cầu, ngân sách và sự so sánh thường quyết định món đồ được mua.",
-            "idea": "Khép lập luận: không bị quảng cáo ảnh hưởng khi quyết định mua; nhu cầu, ngân sách, so sánh quyết định",
+            "en": "I largely agree with those who say advertisements do not influence their purchasing decisions: adverts may make brands recognisable, but their own need, budget and comparison normally decide what they buy.",
+            "vi": "Tôi phần lớn đồng ý với những người nói quảng cáo không ảnh hưởng quyết định mua sắm của họ: quảng cáo có thể khiến thương hiệu dễ nhận ra, nhưng nhu cầu, ngân sách và sự so sánh của chính họ thường quyết định món đồ họ mua.",
+            "idea": "Khép lập luận: phần lớn đồng ý với những người nói quảng cáo không ảnh hưởng quyết định mua của họ",
             "words": [
-              "not influenced by advertisements when making purchasing decisions",
-              "need, budget and comparison normally decide"
+              "those who say advertisements do not influence their purchasing decisions"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I largely agree that people are not influenced by advertisements when making purchasing decisions: adverts may make [nội dung] recognisable, but need, budget and comparison normally decide what is bought."
+            "structure": "I largely agree with those who say advertisements do not influence their purchasing [nội dung]: adverts may make brands recognisable, but their own need, budget and comparison normally decide what they buy."
           }
         },
         "route_labels": {
@@ -90503,16 +90508,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe governments should spend more money on public transport because greater investment in it is a more effective long-term strategy for heavily populated cities.",
-              "vi": "Tôi tin chính phủ nên chi nhiều tiền hơn cho giao thông công cộng vì đầu tư nhiều hơn vào lĩnh vực này là chiến lược dài hạn hiệu quả hơn cho các thành phố đông dân.",
-              "idea": "Luận điểm chính: Tôi tin chính phủ nên chi nhiều tiền hơn cho giao thông công cộng vì đầu tư nhiều hơn vào lĩnh vực này là chiến lược dài hạn hiệu quả hơn cho các thành phố đông dân",
+              "en": "I believe governments should spend more money on public transport because it is the best way to reduce traffic congestion.",
+              "vi": "Tôi tin chính phủ nên chi nhiều tiền hơn cho giao thông công cộng vì đó là cách tốt nhất để giảm ùn tắc giao thông.",
+              "idea": "Luận điểm chính: chi nhiều hơn cho giao thông công cộng là cách tốt nhất giảm ùn tắc",
               "words": [
                 "spend more money on public transport",
-                "effective long-term strategy"
+                "best way to reduce traffic congestion"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe governments should spend more money on public [nội dung] because greater investment in it is a more effective long-term [nội dung] for heavily populated cities."
+              "structure": "I believe governments should spend more money on public [nội dung] because it is the best way to reduce traffic congestion."
             },
             "b2s2": {
               "section": "body2",
@@ -90528,16 +90533,15 @@
             },
             "b2s3": {
               "section": "body2",
-              "en": "If services are frequent, reliable, and affordable, commuters have a realistic alternative to driving during peak periods.",
-              "vi": "Nếu dịch vụ thường xuyên, đáng tin cậy và có giá phải chăng, người đi làm có lựa chọn thực tế thay cho lái xe vào giờ cao điểm.",
-              "idea": "Giới hạn/điều kiện: Nếu dịch vụ thường xuyên, đáng tin cậy và có giá phải chăng, người đi làm có lựa chọn thực tế thay cho lái xe vào giờ cao điểm",
+              "en": "Extra spending buys exactly what makes that alternative real: frequent, reliable and affordable services that commuters can use instead of driving at peak times.",
+              "vi": "Chi tiêu thêm mua đúng thứ làm lựa chọn thay thế ấy thành hiện thực: dịch vụ thường xuyên, đáng tin cậy và giá phải chăng mà người đi làm có thể dùng thay cho lái xe vào giờ cao điểm.",
+              "idea": "Cơ chế: chi thêm tạo dịch vụ thường xuyên, đáng tin cậy, giá phải chăng thay cho lái xe",
               "words": [
-                "realistic alternative to driving",
-                "peak periods"
+                "Extra spending buys exactly what makes that alternative real"
               ],
               "mark": "S3",
               "title": "Giới hạn/điều kiện",
-              "structure": "If services are frequent, reliable, and affordable, commuters have a realistic alternative to driving during [nội dung] periods."
+              "structure": "Extra spending buys exactly what makes that alternative real: frequent, reliable and affordable [nội dung] that commuters can use instead of driving at peak times."
             },
             "b2s4": {
               "section": "body2",
@@ -90568,16 +90572,16 @@
           "g7_n27_de89_view_a_stronger_body2_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe governments should spend more money on public transport because greater investment in it is a more effective long-term strategy for heavily populated cities.",
-              "vi": "Tôi tin chính phủ nên chi nhiều tiền hơn cho giao thông công cộng vì đầu tư nhiều hơn vào lĩnh vực này là chiến lược dài hạn hiệu quả hơn cho các thành phố đông dân.",
-              "idea": "Luận điểm chính: Tôi tin chính phủ nên chi nhiều tiền hơn cho giao thông công cộng vì đầu tư nhiều hơn vào lĩnh vực này là chiến lược dài hạn hiệu quả hơn cho các thành phố đông dân",
+              "en": "I believe governments should spend more money on public transport because it is the best way to reduce traffic congestion.",
+              "vi": "Tôi tin chính phủ nên chi nhiều tiền hơn cho giao thông công cộng vì đó là cách tốt nhất để giảm ùn tắc giao thông.",
+              "idea": "Luận điểm chính: chi nhiều hơn cho giao thông công cộng là cách tốt nhất giảm ùn tắc",
               "words": [
                 "spend more money on public transport",
-                "effective long-term strategy"
+                "best way to reduce traffic congestion"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe governments should spend more money on public [nội dung] because greater investment in it is a more effective long-term [nội dung] for heavily populated cities."
+              "structure": "I believe governments should spend more money on public [nội dung] because it is the best way to reduce traffic congestion."
             },
             "b2s2": {
               "section": "body2",
@@ -90645,31 +90649,32 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While some argue that expanding road capacity can relieve congestion in areas where existing routes are overloaded, I firmly believe that greater investment in public transport is a more effective long-term strategy for heavily populated cities.",
-            "vi": "Dù một số người cho rằng mở rộng năng lực đường bộ giảm ùn tắc ở tuyến quá tải, tôi tin đầu tư thêm cho giao thông công cộng là chiến lược dài hạn hiệu quả hơn ở đô thị đông dân.",
-            "idea": "Lập trường của bài: Dù một số người cho rằng mở rộng năng lực đường bộ giảm ùn tắc ở tuyến quá tải, tôi tin đầu tư thêm cho giao thông công cộng là chiến lược dài hạn hiệu quả hơn ở đô thị đông dân",
+            "en": "While some argue that building more roads is the best way to reduce traffic congestion, I firmly believe governments should spend more money on public transport, because moving people by bus and rail cuts congestion more effectively than adding road space for cars.",
+            "vi": "Dù một số người cho rằng xây thêm đường là cách tốt nhất để giảm ùn tắc giao thông, tôi tin chắc chính phủ nên chi nhiều tiền hơn cho giao thông công cộng, vì chở người bằng xe buýt và đường sắt giảm ùn tắc hiệu quả hơn việc thêm không gian đường cho ô tô.",
+            "idea": "Lập trường của bài: tin chắc nên chi nhiều hơn cho giao thông công cộng, hiệu quả hơn thêm đường cho ô tô",
             "words": [
-              "public transport",
-              "effective long-term strategy"
+              "firmly believe governments should spend more money on public transport",
+              "cuts congestion more effectively than adding road space"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While some argue that expanding [nội dung] can relieve [nội dung] in areas where existing routes are overloaded, I firmly believe that greater investment in public transport is a more effective [nội dung] for heavily populated cities."
+            "structure": "While some argue that building more roads is the best way to reduce traffic [nội dung], I firmly believe governments should spend more money on public transport, because moving people by bus and rail cuts congestion more effectively than adding road space for cars."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, greater investment in public transport is a more effective long-term strategy for heavily populated cities.",
-            "vi": "Xét tổng thể, đầu tư thêm cho giao thông công cộng là chiến lược dài hạn hiệu quả hơn ở đô thị đông dân.",
-            "idea": "Đầu tư thêm cho giao thông công cộng là chiến lược dài hạn hiệu quả hơn ở đô thị đông dân",
+            "en": "On balance, governments should spend more money on public transport: it is the best way to reduce traffic congestion, and road building should remain the secondary option.",
+            "vi": "Xét tổng thể, chính phủ nên chi nhiều tiền hơn cho giao thông công cộng: đó là cách tốt nhất để giảm ùn tắc giao thông, còn xây đường nên là lựa chọn thứ yếu.",
+            "idea": "Khép lập luận: chi nhiều hơn cho giao thông công cộng là cách tốt nhất giảm ùn tắc; xây đường thứ yếu",
             "words": [
-              "public transport",
-              "effective long-term strategy"
+              "spend more money on public transport",
+              "best way to reduce traffic congestion",
+              "secondary option"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, greater investment in public transport is a more effective [nội dung] for heavily populated cities."
+            "structure": "On balance, governments should spend more money on public [nội dung]: it is the best way to reduce traffic congestion, and road building should remain the secondary option."
           }
         },
         "route_labels": {
@@ -90678,7 +90683,7 @@
             "g7_n27_de89_view_a_stronger_body1_alternative": "Thay thế — đường tránh có mục tiêu có thể chuyển xe tải và xe đi xuyên qua khỏi đường phố phục vụ cả cửa hàng lẫn nhà dân"
           },
           "body2": {
-            "primary": "Chính — đáng tin cậy và có giá phải chăng, người đi làm có lựa chọn thực tế thay cho lái xe vào giờ cao điểm",
+            "primary": "Chính — chi thêm tạo dịch vụ thường xuyên, đáng tin cậy, giá phải chăng thay cho lái xe giờ cao điểm",
             "g7_n27_de89_view_a_stronger_body2_alternative": "Thay thế — dịch vụ xe buýt thường xuyên có thể khiến người đi làm thực sự chọn để ô tô ở nhà khi đỗ xe và ùn tắc tốn kém"
           }
         }
@@ -90688,16 +90693,16 @@
           "primary": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of spending more money on public transport argue that governments should spend more on it because greater investment is a more effective long-term strategy for heavily populated cities.",
-              "vi": "Người ủng hộ chi nhiều tiền hơn cho giao thông công cộng cho rằng chính phủ nên chi nhiều hơn cho lĩnh vực này vì đầu tư nhiều hơn là chiến lược dài hạn hiệu quả hơn cho các thành phố đông dân.",
-              "idea": "Luận điểm chính: Người ủng hộ chi nhiều tiền hơn cho giao thông công cộng cho rằng chính phủ nên chi nhiều hơn cho lĩnh vực này vì đầu tư nhiều hơn là chiến lược dài hạn hiệu quả hơn cho các thành phố đông dân (ý chính)",
+              "en": "Supporters of spending more money on public transport argue that governments should spend more on it because it is the best way to reduce traffic congestion.",
+              "vi": "Người ủng hộ chi nhiều tiền hơn cho giao thông công cộng cho rằng chính phủ nên chi nhiều hơn cho lĩnh vực này vì đó là cách tốt nhất để giảm ùn tắc giao thông.",
+              "idea": "Luận điểm chính: chi nhiều hơn cho giao thông công cộng là cách tốt nhất giảm ùn tắc",
               "words": [
                 "spending more money on public transport",
-                "effective long-term strategy"
+                "best way to reduce traffic congestion"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Supporters of spending more money on public [nội dung] argue that governments should spend more on it because greater investment is a more effective long-term [nội dung] for heavily populated cities."
+              "structure": "Supporters of spending more money on public transport argue that governments should spend more on it because it is the best way to reduce traffic [nội dung]."
             },
             "b1s2": {
               "section": "body1",
@@ -90753,16 +90758,16 @@
           "g7_n27_de89_view_b_stronger_body1_alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of spending more money on public transport argue that governments should spend more on it because greater investment is a more effective long-term strategy for heavily populated cities.",
-              "vi": "Người ủng hộ chi nhiều tiền hơn cho giao thông công cộng cho rằng chính phủ nên chi nhiều hơn cho lĩnh vực này vì đầu tư nhiều hơn là chiến lược dài hạn hiệu quả hơn cho các thành phố đông dân.",
-              "idea": "Luận điểm chính: Người ủng hộ chi nhiều tiền hơn cho giao thông công cộng cho rằng chính phủ nên chi nhiều hơn cho lĩnh vực này vì đầu tư nhiều hơn là chiến lược dài hạn hiệu quả hơn cho các thành phố đông dân (ý chính)",
+              "en": "Supporters of spending more money on public transport argue that governments should spend more on it because it is the best way to reduce traffic congestion.",
+              "vi": "Người ủng hộ chi nhiều tiền hơn cho giao thông công cộng cho rằng chính phủ nên chi nhiều hơn cho lĩnh vực này vì đó là cách tốt nhất để giảm ùn tắc giao thông.",
+              "idea": "Luận điểm chính: chi nhiều hơn cho giao thông công cộng là cách tốt nhất giảm ùn tắc",
               "words": [
                 "spending more money on public transport",
-                "effective long-term strategy"
+                "best way to reduce traffic congestion"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Supporters of spending more money on public [nội dung] argue that governments should spend more on it because greater investment is a more effective long-term [nội dung] for heavily populated cities."
+              "structure": "Supporters of spending more money on public transport argue that governments should spend more on it because it is the best way to reduce traffic [nội dung]."
             },
             "b1s2": {
               "section": "body1",
@@ -91008,16 +91013,16 @@
           "primary": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of spending more money on public transport argue that governments should spend more on it because greater investment is a more effective long-term strategy for heavily populated cities.",
-              "vi": "Người ủng hộ chi nhiều tiền hơn cho giao thông công cộng cho rằng chính phủ nên chi nhiều hơn cho lĩnh vực này vì đầu tư nhiều hơn là chiến lược dài hạn hiệu quả hơn cho các thành phố đông dân.",
-              "idea": "Luận điểm chính: Người ủng hộ chi nhiều tiền hơn cho giao thông công cộng cho rằng chính phủ nên chi nhiều hơn cho lĩnh vực này vì đầu tư nhiều hơn là chiến lược dài hạn hiệu quả hơn cho các thành phố đông dân (ý chính)",
+              "en": "Supporters of spending more money on public transport argue that governments should spend more on it because it is the best way to reduce traffic congestion.",
+              "vi": "Người ủng hộ chi nhiều tiền hơn cho giao thông công cộng cho rằng chính phủ nên chi nhiều hơn cho lĩnh vực này vì đó là cách tốt nhất để giảm ùn tắc giao thông.",
+              "idea": "Luận điểm chính: chi nhiều hơn cho giao thông công cộng là cách tốt nhất giảm ùn tắc",
               "words": [
                 "spending more money on public transport",
-                "effective long-term strategy"
+                "best way to reduce traffic congestion"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Supporters of spending more money on public [nội dung] argue that governments should spend more on it because greater investment is a more effective long-term [nội dung] for heavily populated cities."
+              "structure": "Supporters of spending more money on public transport argue that governments should spend more on it because it is the best way to reduce traffic [nội dung]."
             },
             "b1s2": {
               "section": "body1",
@@ -91073,16 +91078,16 @@
           "g7_n30_de89_integrated_body1_alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of spending more money on public transport argue that governments should spend more on it because greater investment is a more effective long-term strategy for heavily populated cities.",
-              "vi": "Người ủng hộ chi nhiều tiền hơn cho giao thông công cộng cho rằng chính phủ nên chi nhiều hơn cho lĩnh vực này vì đầu tư nhiều hơn là chiến lược dài hạn hiệu quả hơn cho các thành phố đông dân.",
-              "idea": "Luận điểm chính: Người ủng hộ chi nhiều tiền hơn cho giao thông công cộng cho rằng chính phủ nên chi nhiều hơn cho lĩnh vực này vì đầu tư nhiều hơn là chiến lược dài hạn hiệu quả hơn cho các thành phố đông dân (ý chính)",
+              "en": "Supporters of spending more money on public transport argue that governments should spend more on it because it is the best way to reduce traffic congestion.",
+              "vi": "Người ủng hộ chi nhiều tiền hơn cho giao thông công cộng cho rằng chính phủ nên chi nhiều hơn cho lĩnh vực này vì đó là cách tốt nhất để giảm ùn tắc giao thông.",
+              "idea": "Luận điểm chính: chi nhiều hơn cho giao thông công cộng là cách tốt nhất giảm ùn tắc",
               "words": [
                 "spending more money on public transport",
-                "effective long-term strategy"
+                "best way to reduce traffic congestion"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Supporters of spending more money on public [nội dung] argue that governments should spend more on it because greater investment is a more effective long-term [nội dung] for heavily populated cities."
+              "structure": "Supporters of spending more money on public transport argue that governments should spend more on it because it is the best way to reduce traffic [nội dung]."
             },
             "b1s2": {
               "section": "body1",
@@ -97276,17 +97281,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "More importantly, lifespan also depends on genetics, living conditions and access to medical care, so it cannot be inferred from diet and exercise alone.",
-              "vi": "Quan trọng hơn, tuổi thọ còn phụ thuộc di truyền, điều kiện sống và khả năng tiếp cận chăm sóc y tế nên không thể suy ra chỉ từ thói quen ăn uống và vận động.",
-              "idea": "Luận điểm chính: Quan trọng hơn, tuổi thọ còn phụ thuộc di truyền, điều kiện sống và khả năng tiếp cận chăm sóc y tế nên không thể suy ra chỉ từ thói quen ăn uống và vận động",
+              "en": "More importantly, how long and how well a person lives depends mainly on genetics, living conditions and access to medical care, which is why diet and exercise, however helpful, are not essential.",
+              "vi": "Quan trọng hơn, một người sống bao lâu và khỏe đến mức nào phụ thuộc chủ yếu vào di truyền, điều kiện sống và khả năng tiếp cận chăm sóc y tế, vì vậy ăn uống và vận động, dù hữu ích, không thiết yếu.",
+              "idea": "Luận điểm chính: tuổi thọ phụ thuộc chủ yếu di truyền, điều kiện sống, y tế nên ăn uống, vận động không thiết yếu",
               "words": [
-                "living conditions",
-                "medical care",
-                "diet and exercise"
+                "depends mainly on genetics",
+                "not essential"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "More importantly, [nội dung] also depends on [nội dung], living conditions and [nội dung] to medical [nội dung], so it cannot be inferred from [nội dung] and exercise [nội dung]."
+              "structure": "More importantly, how long and how well a person lives depends mainly on [nội dung], living conditions and access to medical care, which is why diet and exercise, however helpful, are not essential."
             },
             "b2s2": {
               "section": "body2",
@@ -97328,15 +97332,15 @@
             },
             "b2s4": {
               "section": "body2",
-              "en": "Healthy habits therefore cannot guarantee any one person's lifespan, but they can still improve the chances of good health across a population.",
-              "vi": "Vì vậy, thói quen lành mạnh không thể bảo đảm tuổi thọ của bất kỳ cá nhân nào, nhưng vẫn có thể cải thiện cơ hội có sức khỏe tốt trong cộng đồng.",
-              "idea": "Cân trọng lượng: Vì vậy, thói quen lành mạnh không thể bảo đảm tuổi thọ của bất kỳ cá nhân nào, nhưng vẫn có thể cải thiện cơ hội có sức khỏe tốt trong cộng đồng",
+              "en": "Healthy habits therefore improve the chances of good health, but a person can still live long and well without them, so they are beneficial rather than essential.",
+              "vi": "Thói quen lành mạnh vì vậy cải thiện cơ hội có sức khỏe tốt, nhưng một người vẫn có thể sống lâu và khỏe mà không có chúng, nên chúng có lợi chứ không thiết yếu.",
+              "idea": "Hệ quả: thói quen có lợi chứ không thiết yếu",
               "words": [
-                "guarantee any one person's lifespan"
+                "beneficial rather than essential"
               ],
               "mark": "S5",
               "title": "Cân trọng lượng",
-              "structure": "[nội dung] habits therefore cannot guarantee any [nội dung] lifespan, but they can still improve the chances of [nội dung] across a [nội dung]."
+              "structure": "Healthy habits therefore improve the chances of good [nội dung], but a person can still live long and well without them, so they are beneficial rather than essential."
             },
             "b2s5": {
               "section": "body2",
@@ -97355,15 +97359,16 @@
           "g7_n28_de95_largely_agree_body2_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "More importantly, lifespan also depends on genetics, living conditions and access to medical care, so it cannot be inferred from diet and exercise alone.",
-              "vi": "Quan trọng hơn, tuổi thọ còn phụ thuộc di truyền, điều kiện sống và khả năng tiếp cận chăm sóc y tế nên không thể suy ra chỉ từ thói quen ăn uống và vận động.",
-              "idea": "Luận điểm chính: Quan trọng hơn, tuổi thọ còn phụ thuộc di truyền, điều kiện sống và khả năng tiếp cận chăm sóc y tế nên không thể suy ra chỉ từ thói quen ăn uống và vận động",
+              "en": "More importantly, how long and how well a person lives depends mainly on genetics, living conditions and access to medical care, which is why diet and exercise, however helpful, are not essential.",
+              "vi": "Quan trọng hơn, một người sống bao lâu và khỏe đến mức nào phụ thuộc chủ yếu vào di truyền, điều kiện sống và khả năng tiếp cận chăm sóc y tế, vì vậy ăn uống và vận động, dù hữu ích, không thiết yếu.",
+              "idea": "Luận điểm chính: tuổi thọ phụ thuộc chủ yếu di truyền, điều kiện sống, y tế nên ăn uống, vận động không thiết yếu",
               "words": [
-                "living conditions"
+                "depends mainly on genetics",
+                "not essential"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "More importantly, [nội dung] also depends on [nội dung], living conditions and [nội dung] to medical [nội dung], so it cannot be inferred from [nội dung] and exercise [nội dung]."
+              "structure": "More importantly, how long and how well a person lives depends mainly on [nội dung], living conditions and access to medical care, which is why diet and exercise, however helpful, are not essential."
             },
             "b2s2": {
               "section": "body2",
@@ -97430,31 +97435,32 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While I acknowledge that healthy eating and exercise improve the chances of good health, I largely agree with the claim only in the narrow sense that they are not absolute prerequisites determining every individual's lifespan; genetics, circumstances and medical care also matter.",
-            "vi": "Dù thừa nhận ăn uống lành mạnh và vận động làm tăng cơ hội sống khỏe, tôi chỉ phần lớn đồng ý với nhận định trên theo nghĩa hẹp rằng chúng không phải điều kiện tuyệt đối bảo đảm hay quyết định tuổi thọ từng người; di truyền, hoàn cảnh và chăm sóc y tế cũng có vai trò.",
-            "idea": "Lập trường của bài: Dù thừa nhận ăn uống lành mạnh và vận động làm tăng cơ hội sống khỏe, tôi chỉ phần lớn đồng ý với nhận định trên theo nghĩa hẹp rằng chúng không phải điều kiện tuyệt đối bảo đảm hay quyết định tuổi thọ từng người; di truyền, hoàn cảnh và chăm sóc y tế cũng có vai trò",
+            "en": "While I acknowledge that healthy eating and exercise improve the chances of good health, I largely agree that they are not essential for a long and healthy life, because genetics, circumstances and medical care matter more to how long and how well a person lives.",
+            "vi": "Dù thừa nhận ăn uống lành mạnh và vận động cải thiện cơ hội có sức khỏe tốt, tôi phần lớn đồng ý rằng chúng không thiết yếu cho một cuộc sống dài và khỏe mạnh, vì di truyền, hoàn cảnh và chăm sóc y tế quan trọng hơn đối với việc một người sống bao lâu và khỏe đến mức nào.",
+            "idea": "Lập trường của bài: phần lớn đồng ý ăn uống, vận động không thiết yếu; di truyền, hoàn cảnh, y tế quan trọng hơn",
             "words": [
-              "individual's lifespan",
-              "medical care"
+              "largely agree that they are not essential",
+              "matter more"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While I acknowledge that [nội dung] eating and exercise improve the chances of [nội dung], I largely agree with the claim only in the narrow sense that they are not [nội dung] prerequisites determining every individual's lifespan; [nội dung], circumstances and medical [nội dung] also matter."
+            "structure": "While I acknowledge that healthy eating and exercise improve the chances of good health, I largely agree that they are not essential for a long and healthy [nội dung], because genetics, circumstances and medical care matter more to how long and how well a person lives."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I largely agree only in the narrow sense that diet and exercise are not absolute prerequisites determining every person's lifespan; this does not make them unimportant or provide a reason to dismiss their health benefits.",
-            "vi": "Tôi chỉ phần lớn đồng ý theo nghĩa hẹp rằng ăn uống và vận động không phải điều kiện tuyệt đối quyết định tuổi thọ từng người; điều này không khiến chúng trở nên không quan trọng hoặc là lý do để bỏ qua lợi ích sức khỏe của chúng.",
-            "idea": "Khép lập luận: Tôi chỉ phần lớn đồng ý theo nghĩa hẹp rằng ăn uống và vận động không phải điều kiện tuyệt đối quyết định tuổi thọ từng người; điều này không khiến chúng trở nên không quan trọng hoặc là lý do để bỏ qua lợi ích sức khỏe của chúng",
+            "en": "I largely agree that a healthy diet and regular exercise are not essential for a long and healthy life: they improve the odds, but genetics, circumstances and medical care are what mainly decide the outcome.",
+            "vi": "Tôi phần lớn đồng ý rằng chế độ ăn lành mạnh và vận động thường xuyên không thiết yếu cho một cuộc sống dài và khỏe mạnh: chúng cải thiện xác suất, nhưng di truyền, hoàn cảnh và chăm sóc y tế mới là yếu tố chính quyết định kết quả.",
+            "idea": "Khép lập luận: phần lớn đồng ý không thiết yếu; di truyền, hoàn cảnh, y tế quyết định chính",
             "words": [
-              "determining every person's lifespan",
-              "provide a reason"
+              "largely agree",
+              "not essential for a long and healthy life",
+              "mainly decide the outcome"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I largely agree only in the narrow sense that [nội dung] and exercise are not [nội dung] prerequisites determining every [nội dung] lifespan; this does not make them unimportant or provide a [nội dung] to dismiss their [nội dung] benefits."
+            "structure": "I largely agree that a healthy diet and regular exercise are not essential for a long and healthy [nội dung]: they improve the odds, but genetics, circumstances and medical care are what mainly decide the outcome."
           }
         },
         "route_labels": {

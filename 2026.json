@@ -1573,16 +1573,16 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Poor diets are often linked to time pressure, so solutions should make healthy food easier to choose during ordinary working days.",
-            "vi": "Chế độ ăn kém lành mạnh thường gắn với áp lực thời gian, vì vậy giải pháp nên giúp mọi người dễ chọn thực phẩm lành mạnh hơn trong ngày làm việc bình thường.",
-            "idea": "Lập trường của bài: Chế độ ăn kém lành mạnh thường gắn với áp lực thời gian, vì vậy giải pháp nên giúp mọi người dễ chọn thực phẩm lành mạnh hơn trong ngày làm việc bình thường",
+            "en": "Poor diets are often linked to time pressure, so solutions should make healthy food easier to choose in everyday life.",
+            "vi": "Chế độ ăn kém lành mạnh thường gắn với áp lực thời gian, vì vậy giải pháp nên giúp mọi người dễ chọn thực phẩm lành mạnh hơn trong đời sống hằng ngày.",
+            "idea": "Lập trường của bài: Chế độ ăn kém lành mạnh thường gắn với áp lực thời gian, vì vậy giải pháp nên giúp mọi người dễ chọn thực phẩm lành mạnh hơn trong đời sống hằng ngày",
             "words": [
               "make healthy food easier to choose",
-              "ordinary working days"
+              "everyday life"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "[nội dung] diets are often linked to time [nội dung], so solutions should make [nội dung] easier to choose during ordinary working days."
+            "structure": "[nội dung] diets are often linked to time [nội dung], so solutions should make [nội dung] easier to choose in everyday life."
           }
         },
         "conclusion": {
@@ -2525,16 +2525,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Whether countries must act together to tackle the world's most pressing shared crises, or whether other routes can work, is disputed.",
-            "vi": "Liệu các quốc gia có phải hành động cùng nhau để xử lý những khủng hoảng chung cấp bách nhất của thế giới, hay các cách khác cũng hiệu quả, vẫn gây tranh luận.",
-            "idea": "Diễn đạt lại đề: Liệu các quốc gia có phải hành động cùng nhau để xử lý những khủng hoảng chung cấp bách nhất của thế giới, hay các cách khác cũng hiệu quả, vẫn gây tranh luận.",
+            "en": "Whether countries must act together to tackle most urgent global problems, or whether other routes can work, is disputed.",
+            "vi": "Liệu các quốc gia có phải hành động cùng nhau để xử lý phần lớn các vấn đề toàn cầu cấp bách, hay các cách khác cũng hiệu quả, vẫn gây tranh luận.",
+            "idea": "Diễn đạt lại đề: Liệu các quốc gia có phải hành động cùng nhau để xử lý phần lớn các vấn đề toàn cầu cấp bách, hay các cách khác cũng hiệu quả, vẫn gây tranh luận.",
             "words": [
               "must act together",
-              "most pressing shared crises"
+              "most urgent global problems"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Whether countries must act together to tackle the [nội dung] most pressing shared crises, or whether other routes can work, is disputed."
+            "structure": "Whether countries must act together to tackle most urgent global [nội dung], or whether other routes can work, is disputed."
           },
           "intro2": {
             "section": "intro",
@@ -2847,16 +2847,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Whether countries must act together to tackle the world's most pressing shared crises, or whether other routes can work, is disputed.",
-            "vi": "Liệu các quốc gia có phải hành động cùng nhau để xử lý những khủng hoảng chung cấp bách nhất của thế giới, hay các cách khác cũng hiệu quả, vẫn gây tranh luận.",
-            "idea": "Diễn đạt lại đề: Liệu các quốc gia có phải hành động cùng nhau để xử lý những khủng hoảng chung cấp bách nhất của thế giới, hay các cách khác cũng hiệu quả, vẫn gây tranh luận.",
+            "en": "Whether countries must act together to tackle most urgent global problems, or whether other routes can work, is disputed.",
+            "vi": "Liệu các quốc gia có phải hành động cùng nhau để xử lý phần lớn các vấn đề toàn cầu cấp bách, hay các cách khác cũng hiệu quả, vẫn gây tranh luận.",
+            "idea": "Diễn đạt lại đề: Liệu các quốc gia có phải hành động cùng nhau để xử lý phần lớn các vấn đề toàn cầu cấp bách, hay các cách khác cũng hiệu quả, vẫn gây tranh luận.",
             "words": [
               "must act together",
-              "most pressing shared crises"
+              "most urgent global problems"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Whether countries must act together to tackle the [nội dung] most pressing shared crises, or whether other routes can work, is disputed."
+            "structure": "Whether countries must act together to tackle most urgent global [nội dung], or whether other routes can work, is disputed."
           },
           "intro2": {
             "section": "intro",
@@ -20995,16 +20995,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I largely agree that reducing the income gap by raising low incomes is the best way to ensure a happier society: it can ease several household constraints at once. Reliable public services remain necessary, especially where one missing service is the immediate barrier.",
-            "vi": "Tôi phần lớn đồng ý rằng giảm khoảng cách thu nhập bằng cách nâng thu nhập thấp là cách tốt nhất để bảo đảm một xã hội hạnh phúc hơn: nó có thể nới lỏng nhiều ràng buộc của hộ gia đình cùng lúc. Dịch vụ công đáng tin cậy vẫn cần thiết, đặc biệt khi một dịch vụ còn thiếu là rào cản trước mắt.",
-            "idea": "Khép lập luận: Tôi phần lớn đồng ý rằng giảm khoảng cách thu nhập bằng cách nâng thu nhập thấp là cách tốt nhất để bảo đảm một xã hội hạnh phúc hơn: nó có thể nới lỏng nhiều ràng buộc của hộ gia đình cùng lúc. Dịch vụ công đáng tin cậy vẫn cần thiết, đặc biệt khi một dịch vụ còn thiếu là rào cản trước mắt",
+            "en": "I largely agree that reducing the income gap is the best way to ensure a happier society: it can ease several household constraints at once. Reliable public services remain necessary, especially where one missing service is the immediate barrier.",
+            "vi": "Tôi phần lớn đồng ý rằng giảm khoảng cách thu nhập là cách tốt nhất để bảo đảm một xã hội hạnh phúc hơn: nó có thể nới lỏng nhiều ràng buộc của hộ gia đình cùng lúc. Dịch vụ công đáng tin cậy vẫn cần thiết, đặc biệt khi một dịch vụ còn thiếu là rào cản trước mắt.",
+            "idea": "Khép lập luận: Tôi phần lớn đồng ý rằng giảm khoảng cách thu nhập là cách tốt nhất để bảo đảm một xã hội hạnh phúc hơn: nó có thể nới lỏng nhiều ràng buộc của hộ gia đình cùng lúc. Dịch vụ công đáng tin cậy vẫn cần thiết, đặc biệt khi một dịch vụ còn thiếu là rào cản trước mắt",
             "words": [
               "I largely agree",
-              "reducing the income gap by raising low incomes is the best way"
+              "reducing the income gap is the best way"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I largely agree that reducing the [nội dung] by raising [tính từ bổ nghĩa] incomes is the best [nội dung] to ensure a happier [nội dung]: it can ease several [nội dung] constraints at once. Reliable public services remain necessary, especially where [nội dung] missing [nội dung] is the [nội dung]."
+            "structure": "I largely agree that reducing the [nội dung] is the best [nội dung] to ensure a happier [nội dung]: it can ease several [nội dung] constraints at once. Reliable public services remain necessary, especially where [nội dung] missing [nội dung] is the [nội dung]."
           }
         },
         "route_labels": {
@@ -30073,15 +30073,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, the government has a duty to ensure citizens have a healthy diet by removing barriers to healthy eating.",
-            "vi": "Xét tổng thể, chính phủ có trách nhiệm bảo đảm công dân có chế độ ăn lành mạnh bằng cách gỡ bỏ các rào cản đối với việc ăn uống lành mạnh.",
-            "idea": "Khép lập luận: Chính phủ có trách nhiệm bảo đảm công dân có chế độ ăn lành mạnh bằng cách gỡ bỏ các rào cản đối với việc ăn uống lành mạnh",
+            "en": "On balance, the government has a duty to ensure citizens have a healthy diet, because only the state can make healthy food easier to obtain and identify for everyone.",
+            "vi": "Xét tổng thể, chính phủ có trách nhiệm bảo đảm công dân có chế độ ăn lành mạnh, vì chỉ nhà nước mới có thể giúp mọi người dễ tiếp cận và nhận biết thực phẩm lành mạnh hơn.",
+            "idea": "Khép lập luận: Chính phủ có trách nhiệm bảo đảm công dân có chế độ ăn lành mạnh, vì chỉ nhà nước mới giúp mọi người dễ tiếp cận và nhận biết thực phẩm lành mạnh hơn",
             "words": [
-              "healthy eating"
+              "healthy diet",
+              "make healthy food easier to obtain and identify"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, the government has a [nội dung] to ensure citizens have a [nội dung] by removing barriers to healthy eating."
+            "structure": "On balance, the government has a [nội dung] to ensure citizens have a [nội dung], because only the state can make healthy food easier to obtain and identify for everyone."
           }
         },
         "route_labels": {
@@ -33643,16 +33644,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I largely agree that the final choice can be relatively independent of advertising because many planned purchases depend on clear needs or past experience. Advertising can still affect which brands receive attention, especially when there is little time to compare.",
-            "vi": "Tôi phần lớn đồng ý rằng quyết định mua cuối cùng có thể ít chịu ảnh hưởng của quảng cáo, vì nhiều giao dịch đã lên kế hoạch dựa vào nhu cầu cụ thể hoặc kinh nghiệm sử dụng. Quảng cáo vẫn có thể tác động đến việc thương hiệu nào được chú ý, đặc biệt khi người mua có ít thời gian so sánh.",
-            "idea": "Khép lập luận: Tôi phần lớn đồng ý rằng quyết định mua cuối cùng có thể ít chịu ảnh hưởng của quảng cáo, vì nhiều giao dịch đã lên kế hoạch dựa vào nhu cầu cụ thể hoặc kinh nghiệm sử dụng. Quảng cáo vẫn có thể tác động đến việc thương hiệu nào được chú ý, đặc biệt khi người mua có ít thời gian so sánh",
+            "en": "I largely agree that the final choice can be relatively independent of advertising because need, price and past experience often guide what people buy. Advertising can still affect which brands receive attention, especially when there is little time to compare.",
+            "vi": "Tôi phần lớn đồng ý rằng quyết định mua cuối cùng có thể ít chịu ảnh hưởng của quảng cáo, vì nhu cầu, giá cả và kinh nghiệm sử dụng thường định hướng món người ta mua. Quảng cáo vẫn có thể tác động đến việc thương hiệu nào được chú ý, đặc biệt khi người mua có ít thời gian so sánh.",
+            "idea": "Khép lập luận: Tôi phần lớn đồng ý rằng quyết định mua cuối cùng có thể ít chịu ảnh hưởng của quảng cáo, vì nhu cầu, giá cả và kinh nghiệm sử dụng thường định hướng món người ta mua. Quảng cáo vẫn có thể tác động đến việc thương hiệu nào được chú ý, đặc biệt khi người mua có ít thời gian so sánh",
             "words": [
-              "many planned purchases",
+              "need, price and past experience",
               "receive attention"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I largely agree that the final [nội dung] can be relatively independent of advertising because many planned purchases depend on clear needs or past experience. Advertising can still affect which brands receive [nội dung], especially when there is little [nội dung] to compare."
+            "structure": "I largely agree that the final [nội dung] can be relatively independent of advertising because need, price and past experience often guide what people buy. Advertising can still affect which brands receive [nội dung], especially when there is little [nội dung] to compare."
           }
         },
         "route_labels": {
@@ -35549,8 +35550,8 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "I largely agree that many workers would rather remain unemployed than do a job they do not enjoy, because persistent dissatisfaction can damage health, motivation and life outside work.",
-            "vi": "Tôi phần lớn đồng ý rằng nhiều người lao động thà thất nghiệp còn hơn làm một công việc họ không thích, vì bất mãn kéo dài có thể gây hại sức khỏe, động lực và đời sống ngoài công việc.",
+            "en": "I largely agree that many people would rather remain unemployed than do a job they do not enjoy, because persistent dissatisfaction can damage health, motivation and life outside work.",
+            "vi": "Tôi phần lớn đồng ý rằng nhiều người thà thất nghiệp còn hơn làm một công việc họ không thích, vì bất mãn kéo dài có thể gây hại sức khỏe, động lực và đời sống ngoài công việc.",
             "idea": "Phần lớn đồng ý: thà thất nghiệp còn hơn việc không thích",
             "words": [
               "rather remain unemployed",
@@ -35558,14 +35559,14 @@
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "I largely agree that many workers would rather remain unemployed than do a [nội dung] they do not enjoy, because persistent [nội dung] can damage [nội dung], [nội dung] and [nội dung] outside work."
+            "structure": "I largely agree that many people would rather remain unemployed than do a [nội dung] they do not enjoy, because persistent [nội dung] can damage [nội dung], [nội dung] and [nội dung] outside work."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, I largely agree that many workers would rather remain unemployed than stay in a job they do not enjoy: lost income is a real cost, but persistent dissatisfaction can harm quality of life every day the job continues.",
-            "vi": "Xét tổng thể, tôi phần lớn đồng ý rằng nhiều người lao động thà thất nghiệp còn hơn ở lại một công việc họ không thích: mất thu nhập là chi phí thật, nhưng bất mãn kéo dài có thể gây hại chất lượng sống mỗi ngày công việc còn tiếp diễn.",
+            "en": "On balance, I largely agree that many people would rather remain unemployed than stay in a job they do not enjoy: lost income is a real cost, but persistent dissatisfaction can harm quality of life every day the job continues.",
+            "vi": "Xét tổng thể, tôi phần lớn đồng ý rằng nhiều người thà thất nghiệp còn hơn ở lại một công việc họ không thích: mất thu nhập là chi phí thật, nhưng bất mãn kéo dài có thể gây hại chất lượng sống mỗi ngày công việc còn tiếp diễn.",
             "idea": "Kết: thà thất nghiệp còn hơn việc không thích",
             "words": [
               "rather remain unemployed",
@@ -35573,7 +35574,7 @@
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, I largely agree that many workers would rather remain unemployed than stay in a [nội dung] they do not enjoy: lost [nội dung] is a real cost, but persistent [nội dung] can harm [nội dung] of [nội dung] every [nội dung] the [nội dung] continues."
+            "structure": "On balance, I largely agree that many people would rather remain unemployed than stay in a [nội dung] they do not enjoy: lost [nội dung] is a real cost, but persistent [nội dung] can harm [nội dung] of [nội dung] every [nội dung] the [nội dung] continues."
           }
         },
         "route_labels": {
@@ -35866,7 +35867,7 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While job satisfaction matters, I largely disagree that many workers would prefer unemployment, because remaining employed protects their income and leaves them free to look for a better job.",
+            "en": "While job satisfaction matters, I largely disagree that many people would prefer unemployment, because remaining employed protects their income and leaves them free to look for a better job.",
             "vi": "Dù sự hài lòng trong công việc rất quan trọng, tôi phần lớn không đồng ý rằng nhiều người muốn thất nghiệp hơn, vì tiếp tục đi làm giúp họ giữ thu nhập và vẫn có thể tìm công việc phù hợp hơn.",
             "idea": "Lập trường của bài: Dù sự hài lòng trong công việc rất quan trọng, tôi phần lớn không đồng ý rằng nhiều người muốn thất nghiệp hơn, vì tiếp tục đi làm giúp họ giữ thu nhập và vẫn có thể tìm công việc phù hợp hơn",
             "words": [
@@ -35875,7 +35876,7 @@
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While [nội dung] matters, I largely disagree that many workers would prefer unemployment, because remaining employed protects their [nội dung] and leaves them free to look for a better [nội dung]."
+            "structure": "While [nội dung] matters, I largely disagree that many people would prefer unemployment, because remaining employed protects their [nội dung] and leaves them free to look for a better [nội dung]."
           }
         },
         "conclusion": {
@@ -36197,16 +36198,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I completely disagree that many workers would rather remain unemployed than stay in a job they do not enjoy. Even an unsatisfying role can provide income, routine and social contact while the worker looks for a better fit.",
-            "vi": "Tôi hoàn toàn không đồng ý rằng nhiều người lao động thà thất nghiệp còn hơn ở lại công việc họ không thích. Ngay cả vai trò không thỏa mãn vẫn có thể cho thu nhập, nếp sinh hoạt và tiếp xúc xã hội trong khi người lao động tìm công việc phù hợp hơn.",
+            "en": "I completely disagree that many people would rather remain unemployed than stay in a job they do not enjoy. Even an unsatisfying role can provide income, routine and social contact while they look for a better fit.",
+            "vi": "Tôi hoàn toàn không đồng ý rằng nhiều người thà thất nghiệp còn hơn ở lại công việc họ không thích. Ngay cả vai trò không thỏa mãn vẫn có thể cho thu nhập, nếp sinh hoạt và tiếp xúc xã hội trong khi họ tìm công việc phù hợp hơn.",
             "idea": "Khép hoàn toàn không đồng ý: bác bỏ thà thất nghiệp, việc không thỏa mãn vẫn cho thu nhập/nếp/tiếp xúc",
             "words": [
-              "completely disagree that many workers would rather remain unemployed",
+              "completely disagree that many people would rather remain unemployed",
               "Even an unsatisfying role can provide income"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I completely disagree that many workers would rather remain unemployed than stay in a job they do not enjoy. Even an unsatisfying [nội dung] can provide income, routine and social contact while the worker looks for a better fit."
+            "structure": "I completely disagree that many people would rather remain unemployed than stay in a job they do not enjoy. Even an unsatisfying [nội dung] can provide income, routine and social contact while they look for a better fit."
           }
         },
         "route_labels": {
@@ -55914,16 +55915,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I favour independent learning for most practical tasks because adults can practise what they need at a convenient time and see many of their own errors. Tasks with hidden errors or serious consequences still justify supervised instruction.",
-            "vi": "Tôi ủng hộ tự học cho phần lớn nhiệm vụ thực hành vì người lớn luyện điều cần vào thời gian thuận tiện và thấy nhiều lỗi của mình. Nhiệm vụ lỗi ẩn hoặc hậu quả nghiêm trọng vẫn biện minh hướng dẫn có giám sát.",
-            "idea": "Khép lập luận: Tôi ủng hộ tự học cho phần lớn nhiệm vụ thực hành vì người lớn luyện điều cần vào thời gian thuận tiện và thấy nhiều lỗi của mình. Nhiệm vụ lỗi ẩn hoặc hậu quả nghiêm trọng vẫn biện minh hướng dẫn có giám sát",
+            "en": "I favour independent learning in general because adults can practise what they need at a convenient time and see many of their own errors. Tasks with hidden errors or serious consequences still justify supervised instruction.",
+            "vi": "Tôi ủng hộ tự học nói chung vì người lớn luyện điều cần vào thời gian thuận tiện và thấy nhiều lỗi của mình. Nhiệm vụ lỗi ẩn hoặc hậu quả nghiêm trọng vẫn biện minh hướng dẫn có giám sát.",
+            "idea": "Khép lập luận: Tôi ủng hộ tự học nói chung vì người lớn luyện điều cần vào thời gian thuận tiện và thấy nhiều lỗi của mình. Nhiệm vụ lỗi ẩn hoặc hậu quả nghiêm trọng vẫn biện minh hướng dẫn có giám sát",
             "words": [
               "favour independent learning",
               "supervised instruction"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I favour independent learning for most practical tasks because adults can practise what they need at a convenient [nội dung] and see many of their own errors. Tasks with hidden errors or serious consequences still justify supervised [nội dung]."
+            "structure": "I favour independent learning in general because adults can practise what they need at a convenient [nội dung] and see many of their own errors. Tasks with hidden errors or serious consequences still justify supervised [nội dung]."
           }
         },
         "route_labels": {
@@ -86630,7 +86631,7 @@
               "vi": "Tuy nhiên, tăng trưởng ở quy mô này thường làm quá tải nhà ở, giao thông và hệ thống môi trường nhanh hơn khả năng mở rộng của chính quyền.",
               "idea": "Quy mô quá tải nhà/giao thông/môi trường",
               "words": [
-                "scale often overwhelms housing"
+                "growth at this scale often overwhelms housing, transport and environmental systems"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -86818,7 +86819,7 @@
               "vi": "Phải thừa nhận rằng tăng trưởng ở quy mô này thường làm quá tải nhà ở, giao thông và hệ thống môi trường nhanh hơn khả năng mở rộng của chính quyền.",
               "idea": "Luận điểm chính: Phải thừa nhận rằng tăng trưởng ở quy mô này thường làm quá tải nhà ở, giao thông và hệ thống môi trường nhanh hơn khả năng mở rộng của chính quyền",
               "words": [
-                "scale often overwhelms housing"
+                "growth at this scale often overwhelms housing, transport and environmental systems"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -106454,8 +106455,8 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although advertisements can inform buyers, I largely agree that their main purpose in many consumer markets is to generate additional purchases beyond what people originally needed.",
-            "vi": "Dù quảng cáo có thể cung cấp thông tin, tôi phần lớn đồng ý mục đích chính của chúng ở nhiều thị trường tiêu dùng là tạo thêm giao dịch ngoài nhu cầu ban đầu.",
+            "en": "Although advertisements can inform buyers, I largely agree that their main purpose is to generate additional purchases beyond what people originally needed.",
+            "vi": "Dù quảng cáo có thể cung cấp thông tin, tôi phần lớn đồng ý mục đích chính của chúng là tạo thêm giao dịch ngoài nhu cầu ban đầu.",
             "idea": "Phần lớn đồng ý: mục đích chính tạo mua thêm ngoài nhu cầu",
             "words": [
               "largely agree",
@@ -106463,22 +106464,22 @@
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although advertisements can inform buyers, I largely agree that their main [nội dung] in many [nội dung] markets is to generate additional purchases beyond what [nội dung] originally needed."
+            "structure": "Although advertisements can inform buyers, I largely agree that their main [nội dung] is to generate additional purchases beyond what [nội dung] originally needed."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I largely agree that, in many consumer markets, the main purpose of advertising is to increase sales of products people do not really need, even though advertising also informs consumers and supports competition.",
-            "vi": "Tôi phần lớn đồng ý rằng, ở nhiều thị trường tiêu dùng, mục đích chính của quảng cáo là tăng doanh số sản phẩm người ta không thực sự cần, dù quảng cáo cũng cung cấp thông tin và hỗ trợ cạnh tranh.",
-            "idea": "Khép lập luận: Tôi phần lớn đồng ý rằng, ở nhiều thị trường tiêu dùng, mục đích chính của quảng cáo là tăng doanh số sản phẩm người ta không thực sự cần, dù quảng cáo cũng cung cấp thông tin và hỗ trợ cạnh tranh",
+            "en": "I largely agree that the main purpose of advertising is to increase sales of products people do not really need, even though advertising also informs consumers and supports competition.",
+            "vi": "Tôi phần lớn đồng ý rằng mục đích chính của quảng cáo là tăng doanh số sản phẩm người ta không thực sự cần, dù quảng cáo cũng cung cấp thông tin và hỗ trợ cạnh tranh.",
+            "idea": "Khép lập luận: Tôi phần lớn đồng ý rằng mục đích chính của quảng cáo là tăng doanh số sản phẩm người ta không thực sự cần, dù quảng cáo cũng cung cấp thông tin và hỗ trợ cạnh tranh",
             "words": [
               "largely agree",
               "main purpose of advertising"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I largely agree that, in many [nội dung] markets, the main [nội dung] of advertising is to increase sales of products people do not really need, even though advertising also informs consumers and supports competition."
+            "structure": "I largely agree that the main [nội dung] of advertising is to increase sales of products people do not really need, even though advertising also informs consumers and supports competition."
           }
         },
         "route_labels": {

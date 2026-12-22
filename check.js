@@ -330,7 +330,7 @@ function checkAssembly(assembly, en, where) {
     // when bị cắt mảnh (#20 and supervised practice, #25 and
     // targeted feedback;) movable theo khối thì hợp lệ.
     const adjunctSplitGroup37 = gids.length >= 2
-      && /^(even though|when)\b/i.test(
+      && /^(even though|when|while)\b/i.test(
         chunks.find(c => c.id === gids[0])?.text || '')
     for (const id of gids) {
       const chunk = chunks.find(c => c.id === id)
@@ -346,7 +346,7 @@ function checkAssembly(assembly, en, where) {
           && !(becauseSplitGroup && id === gids[1]
             && /^(and|or)\b/i.test(chunk.text))
           && !(adjunctSplitGroup37 && id !== gids[0]
-            && /^(and|or)\b/i.test(chunk.text))) {
+            && /^(and|or|but)\b/i.test(chunk.text))) {
         fail(`${where}: chunk movable không hợp lệ (mệnh đề đẳng lập): “${chunk.text}”`)
       }
     }
@@ -684,7 +684,12 @@ if (overlay) {
       if (['simply', 'merely'].includes(after[0])) {
         return Boolean(after[1]?.endsWith('ing'))
       }
+      // Round-41 de31: instead of + bare NP with superlative
+      // adjective head modifier (maximum physical strength) is
+      // grammatical; a following base verb (rather than rank)
+      // is not, and stays rejected.
       return DETERMINERS.has(after[0])
+        || ['maximum', 'minimum'].includes(after[0])
         || ['it', 'them', 'this', 'that', 'these', 'those', 'one']
           .includes(after[0])
     }
@@ -1146,7 +1151,10 @@ if (overlay) {
             // support leaves…") mang nhãn cụm danh từ bổ nghĩa,
             // cùng lớp mảnh chủ ngữ này (badFrame 2 là false
             // positive của guard, frame đúng).
-            'danh từ bổ nghĩa', 'cụm danh từ bổ nghĩa']
+            'danh từ bổ nghĩa', 'cụm danh từ bổ nghĩa',
+            // Round 41: đầu cụm chủ ngữ của mệnh đề because
+            // ("because [food] becomes…") cùng lớp mảnh chủ ngữ.
+            'danh từ đầu cụm chủ ngữ', 'cụm danh từ chủ ngữ']
             .includes(becauseSlot.labelVi)))
         && finiteAfter
       // Round-24 chip typing fixed the de73/de135 residuals
@@ -1280,7 +1288,15 @@ if (overlay) {
               'would', 'should', 'may', 'might', 'must', 'and', 'but',
               'or', 'to', 'for', 'with', 'from', 'in', 'on', 'by']
               .includes(followingNoun)
-          if (atAdjModifier) atAdjModifierAllowed++
+          // Round 41: "at [home]" là trạng ngữ cố định, không
+          // phải giới từ kép (chip trạng ngữ, không cụm danh từ).
+          const atAdverbial41 = (type === 'adverbial'
+              && m[1] === 'trạng ngữ')
+            // "at [school]": đầu cụm sau giới từ là một danh từ,
+            // type content đúng, không phải giới từ kép.
+            || (type === 'content'
+              && m[1] === 'danh từ đầu cụm sau giới từ')
+          if (atAdjModifier || atAdverbial41) atAdjModifierAllowed++
           else badDoublePrep++
         }
       })
@@ -1663,8 +1679,11 @@ if (overlay) {
     // de37 branch EN was rewritten so the state, not its role,
     // controls the gerund and its by-chunk merged into the verb
     // phrase on re-chunk), bad still 0.
-    if (byDerived !== 28 || badByDerived)
-      fail(`by-gerund movable suy sai lớp (derived=${byDerived}, bad=${badByDerived}, kỳ vọng 28 an toàn)`)
+    // Round 41: de37 view_a conclusion rewritten (general
+    // duty), its by-removing-barriers chunk no longer exists;
+    // derived 28 -> 27, bad still 0.
+    if (byDerived !== 27 || badByDerived)
+      fail(`by-gerund movable suy sai lớp (derived=${byDerived}, bad=${badByDerived}, kỳ vọng 27 an toàn)`)
     if (fakeByFormula) fail(`formula by+V-ing giả, câu không có by+V-ing: ${fakeByFormula}`)
     if (howeverOrder) fail(`frame hiển thị còn đặt however sau lập trường/vế trước: ${howeverOrder}`)
     if (badChipLabel) fail(`nhãn chip however/but/while/think/before không khớp loại cụm: ${badChipLabel}`)
@@ -2828,9 +2847,13 @@ if (overlay) {
   // Round-40 recount: de24 celebrity culture + de59
   // productivity gain lost in-sentence attestation on EN
   // rewrite, net 2540/700 (round40_sync phase D).
-  if (tab2InSentence !== 2540 || tab2Expansion !== 700) {
+  // Round-41 recount: de41 engaging displays + historical
+  // significance, de64 transcend, de83 purchasing criteria,
+  // de37 barriers lost in-sentence on EN rewrite, net
+  // 2535/705 (round41_sync phase D).
+  if (tab2InSentence !== 2535 || tab2Expansion !== 705) {
     fail(`tab2 attestation counts ${tab2InSentence}/${tab2Expansion}, `
-      + 'kỳ vọng 2540/700')
+      + 'kỳ vọng 2535/705')
   }
   // Guided de1 intro1 assembly: pen/pencil/brush not split, only
   // the fronted PP movable.
@@ -3112,7 +3135,7 @@ if (overlay) {
       .tab1_paraphrase.paraphrases[i].en
     exact16(!/fast food/i.test(para(2025, 'de98', 1))
       && /musicians, painters and writers/.test(para(2025, 'de98', 1))
-      && /Advertisements may amuse or annoy people/
+      && /Advertisements may amuse or annoy some people/
         .test(para(2025, 'de83', 1))
       && /more than anything else/.test(para(2025, 'de65', 1))
       && /life is meaningless/.test(para(2025, 'de65', 1))
@@ -3751,7 +3774,7 @@ if (overlay) {
     exact19(/I completely agree that governments should provide free basic housing/
         .test(stanceText19(2026, 'de6', 'completely_agree'))
       && prompts19.get('2026/de46').stances.largely_agree.label
-        === 'Phần lớn đồng ý: thà thất nghiệp còn hơn việc gây hại kéo dài'
+        === 'Phần lớn đồng ý: nhiều người thà thất nghiệp còn hơn việc gây hại kéo dài'
       && /balance of benefits and drawbacks need to be examined/.test(
         prompts19.get('2026/de52').tab1_paraphrase.paraphrases[0].en)
       && !/short course|khóa ngắn/.test(allText19(2026, 'de61'))
@@ -4468,12 +4491,17 @@ if (overlay) {
   // cloze 5135 (3 honestly nulled on EN rewrite, 10
   // re-anchored, 48 EN-changed slots), assembly 8294/8594,
   // cues 12067 + 13854 = 25921 (hand cue completions).
-  if (cloze23 !== 5135 || assemblyRecords23 !== 8294
-      || assemblyParts23 !== 8594 || vocab23 !== 3240
-      || reviewFn !== 649 || cueTotal23 !== 25921) {
+  // Round-41 recount (integrator, post data-merge + sync):
+  // cloze 5125 (10 honestly nulled on EN rewrite, 9
+  // re-anchored, 56 EN-changed slots), assembly 8294/8593
+  // (1 sentence part merged by hand rewrites), cues 12073 +
+  // 13855 = 25928 (hand cue completions de20/de119).
+  if (cloze23 !== 5125 || assemblyRecords23 !== 8294
+      || assemblyParts23 !== 8593 || vocab23 !== 3240
+      || reviewFn !== 649 || cueTotal23 !== 25928) {
     fail(`round24 counts cloze=${cloze23} assembly=${assemblyRecords23}/`
       + `${assemblyParts23} vocab=${vocab23} reviewFn=${reviewFn} `
-      + `cues=${cueTotal23}, kỳ vọng 5135, 8294/8594, 3240, 649, 25921`)
+      + `cues=${cueTotal23}, kỳ vọng 5125, 8294/8593, 3240, 649, 25928`)
   }
   console.log('round23 guards:', { ...counts23, cloze: cloze23,
     assemblyRecords: assemblyRecords23,
@@ -4891,12 +4919,19 @@ if (overlay) {
   // culture, de59 productivity gain lost in_sentence).
   // Tab2 handoverlay false not-substitutable/contrast labels
   // removed: Gần nghĩa 3214 -> 3217, Tương phản 23 -> 20.
-  if (multiRecords24 !== 291 || multiParts24 !== 591
-      || renderParts24 !== 8594 || movableGroups24 !== 2385
-      || mainAdjunctMovable24 !== 419
-      || altOrdersChecked24 !== 2267
-      || ratherThanTotal24 !== 185 || conclusions24 !== 308
-      || attIn24 !== 2540 || attExp24 !== 700
+  // Round-41 recount (post-sync): multi 290/589, render 8593,
+  // movable 2379 raw / 417 main-adjunct (56 sync re-chunks of
+  // EN-changed records + 22 handoverlay rechunk specs;
+  // movable texts that did not survive hand rewrites are
+  // honestly gone), alt 2261 checked, ratherThan 184 (one
+  // rather-than cloze honestly nulled on EN rewrite),
+  // attestation 2535/705 (5 terms lost, see round15 pin).
+  if (multiRecords24 !== 290 || multiParts24 !== 589
+      || renderParts24 !== 8593 || movableGroups24 !== 2379
+      || mainAdjunctMovable24 !== 417
+      || altOrdersChecked24 !== 2261
+      || ratherThanTotal24 !== 184 || conclusions24 !== 308
+      || attIn24 !== 2535 || attExp24 !== 705
       || exampleTotal24 !== 3240
       // Round-31 Tab2 minors: net Gần nghĩa 3227 -> 3225
       // and Tương phản 8 -> 10; Dạng sai 2 / Không nên dùng 1 /
@@ -6487,6 +6522,48 @@ if (overlay) {
   for (const [name40, mutate40] of hollowCases40) {
     assert(!isUsableOverlay(hollow36(mutate40)),
       `overlay rỗng ruột round40 (${name40}) phải bị từ chối`)
+  }
+  // Round 41 (F): tước toàn bộ variants.*.final (dạng cuối câu của
+  // movable) hoặc tước guided Tab1/Tab2 (guided stance mất vocab
+  // riêng / paraphrase rơi về bản đề thường) phải bị reject.
+  const hollowCases41 = [
+    ['tước toàn bộ movable variants final (ngưỡng đếm)',
+      o => { for (const r of Object.values(o.records)) {
+        const parts = Array.isArray(r.assembly)
+          ? r.assembly : [r.assembly]
+        for (const part of parts) {
+          for (const group of part.movable || []) {
+            for (const form of Object.values(
+                group.variants || {})) delete form.final
+          }
+        } } }],
+    ['guided stance thiếu vocab Tab 2 riêng',
+      o => { const k = Object.keys(o.stances)[0]
+        o.stances['2026/de1/guided-positive'] = o.stances[k]
+        delete o.stances[k] }],
+    ['guided vocab bị tước một mục nội dung',
+      o => { const k = Object.keys(o.stances)[0]
+        const topic = Object.values(o.topics)[0]
+        o.stances['2026/de1/guided-positive'] = {
+          ...o.stances[k],
+          vocab: topic.vocab.map(v => ({ ...v })) }
+        delete o.stances[k]
+        delete o.stances['2026/de1/guided-positive']
+          .vocab[0].exampleVi }],
+    ['guided paraphrase trùng bản đề thường (Tab 1 bị tước)',
+      o => { const keys = Object.keys(o.stances)
+        const topic = Object.values(o.topics)[0]
+        o.stances['2026/de1/positive'] = o.stances[keys[0]]
+        o.stances['2026/de1/guided-positive'] = {
+          ...o.stances[keys[1]],
+          paraphrase: o.stances[keys[0]].paraphrase,
+          vocab: topic.vocab.map(v => ({ ...v })) }
+        delete o.stances[keys[0]]
+        delete o.stances[keys[1]] }],
+  ]
+  for (const [name41, mutate41] of hollowCases41) {
+    assert(!isUsableOverlay(hollow36(mutate41)),
+      `overlay rỗng ruột round41 (${name41}) phải bị từ chối`)
   }
   const truncatedOverlay34 = normalizeOverlay({
     version: 'academic-v2',
@@ -9019,14 +9096,20 @@ assert.equal(deriveRelation({
     C: new Set(), D: new Set(), E: new Set() }
   const severedSeen38 = new Set()
   const severedHits38 = []
-  const VERBS38 = new Set(('abandon accelerate accept achieve acknowledge act adapt add address adjust admire admit adopt advance affect afford aid aim allocate allow amplify analyse analyze annoy apologise apologize appear apply argue arise arrive ask assess attach attempt attend attest attract avoid await balance ban be bear beat became become begin benefit bring broaden build built buy calibrate call cannot carry catch cause change check choose chosen collaborate combine come commute compare compete complete concentrate concern conduct confirm connect consider consume continue contribute control convey cooperate coordinate cope copy cover create cross cut damage decide deepen delay deliver demand demonstrate denied deny depart depend depict describe deserve design detain deter determine develop diagnose differ direct disappear discipline discourage discover discuss displace dispose distinguish distribute diversify divert divide do dominate draw drawn drink drive dry earn ease eat educate eliminate emphasise emphasize employ enable encompass encounter encourage end endanger enforce engage enhance enjoy enrich ensure enter equate equip erode establish evaluate examine exceed exclude exert expand expect experience explain exploit explore expose exposed express extend face fail fall favor favour fear feel fill find fine fit fix focus follow force form free fund gain generate get give given go grow grown guarantee guide handle harden harm have hear help highlight hold house identify imitate implement impose imprison improve include increase incur influence inform inspect instil instill intensify internalise internalize interrupt introduce invest involve join justify keep kept know known lack last lead learn leave lengthen let limit link list listen live look lose lower maintain make manage master match matter maximise mean measure meet mention minimise misunderstand motivate move navigate need negotiate normalise normalize notice obscure observe obtain occur offer omitted open operate organise organize outpace outweigh overwhelm participate pass pay peak perform persist place plan play pollute pose post practice practise prefer prejudice prepare preserve prevent prioritise prioritize proceed process produce prohibit promote protect provide punish purchase pursue push put raise reach read realise realize rebuild receive recognise recognize recommend reconnect record recover recruit recycle redesign reduce refer refine reflect reformulate refuse regard regulate rehabilitate reinforce reject relate relay release rely remain remove reoffend repatriate repeat replace represent require rescue resolve respect respond restore restrict retain retire return reveal review revise reward rise risk run save say search secure see seek seem select sell send sentence separate serve served set shape share shift shorten show showcase shown sit slow solve speak specialise specialize spend sponsor spot spread staff stand start stay stimulate stop store strain strengthen stress struggle study submit subsidise subsidize succeed suffer suggest suit supplement supply support survive sustain switch tackle tailor take taken target teach tell tend test think threaten throw tie tighten trace train transfer transform transmit travel traveled travelled treat trigger trust try undermine understand undertake update use utilise utilize value vary view visit volunteer wait want waste watch weaken wear weigh widen win withdraw witness work write written distinguish collaborate anticipate communicate respond rely import compete adapt connect evaluate judge bridge foster participate enhance promote establish prepare protect monitor discover inspire retain correct adjust revise interpret analyse analyze summarise summarize organise organize prioritise prioritize specialise specialize concentrate negotiate coordinate facilitate accommodate demonstrate illustrate calculate estimate predict fund ensure enable amuse annoy fuel collect upload restrain invite behave sound weaken deteriorate scrutinise scrutinize normalise normalize lengthen broaden deepen strengthen shorten sharpen soften harden loosen brighten darken lighten diversify discipline enrich incur rebuild equip staff store undertake constitute agree disagree mediate prejudice transmit inform highlight operate erode diminish redesign irrigate stabilise stabilize unpick commit talk narrow belong finance turn borrow').split(' '))
+  const VERBS38 = new Set(('abandon accelerate accept achieve acknowledge act adapt add address adjust admire admit adopt advance affect afford aid aim allocate allow amplify analyse analyze annoy apologise apologize appear apply argue arise arrive ask assess attach attempt attend attest attract avoid await balance ban be bear beat became become begin benefit bring broaden build built buy calibrate call cannot carry catch cause change check choose chosen collaborate combine come commute compare compete complete concentrate concern conduct confirm connect consider consume continue contribute control convey cooperate coordinate cope copy cover create cross cut damage decide deepen delay deliver demand demonstrate denied deny depart depend depict describe deserve design detain deter determine develop diagnose differ direct disappear discipline discourage discover discuss displace dispose distinguish distribute diversify divert divide do dominate draw drawn drink drive dry earn ease eat educate eliminate emphasise emphasize employ enable encompass encounter encourage end endanger enforce engage enhance enjoy enrich ensure enter equate equip erode establish evaluate examine exceed exclude exert expand expect experience explain exploit explore expose exposed express extend face fail fall favor favour fear feel fill find fine fit fix focus follow force form free fund gain generate get give given go grow grown guarantee guide handle harden harm have hear help highlight hold house identify imitate implement impose imprison improve include increase incur influence inform inspect instil instill intensify internalise internalize interrupt introduce invest involve join justify keep kept know known lack last lead learn leave lengthen let limit link list listen live look lose lower maintain make manage master match matter maximise mean measure meet mention minimise misunderstand motivate move navigate need negotiate normalise normalize notice obscure observe obtain occur offer omitted open operate organise organize outpace outweigh overwhelm participate pass pay peak perform persist place plan play pollute pose post practice practise prefer prejudice prepare preserve prevent prioritise prioritize proceed process produce prohibit promote protect provide punish purchase pursue push put raise reach read realise realize rebuild receive recognise recognize recommend reconnect record recover recruit recycle redesign reduce refer refine reflect reformulate refuse regard regulate rehabilitate reinforce reject relate relay release rely remain remove reoffend repatriate repeat replace represent require rescue resolve respect respond restore restrict retain retire return reveal review revise reward rise risk run save say search secure see seek seem select sell send sentence separate serve served set shape share shift shorten show showcase shown sit slow solve speak specialise specialize spend sponsor spot spread staff stand start stay stimulate stop store strain strengthen stress struggle study submit subsidise subsidize succeed suffer suggest suit supplement supply support survive sustain switch tackle tailor take taken target teach tell tend test think threaten throw tie tighten trace train transfer transform transmit travel traveled travelled treat trigger trust try undermine understand undertake update use utilise utilize value vary view visit volunteer wait want waste watch weaken wear weigh widen win withdraw witness work write written distinguish collaborate anticipate communicate respond rely import compete adapt connect evaluate judge bridge foster participate enhance promote establish prepare protect monitor discover inspire retain correct adjust revise interpret analyse analyze summarise summarize organise organize prioritise prioritize specialise specialize concentrate negotiate coordinate facilitate accommodate demonstrate illustrate calculate estimate predict fund ensure enable amuse annoy fuel collect upload restrain invite behave sound weaken deteriorate scrutinise scrutinize normalise normalize lengthen broaden deepen strengthen shorten sharpen soften harden loosen brighten darken lighten diversify discipline enrich incur rebuild equip staff store undertake constitute agree disagree mediate prejudice transmit inform highlight operate erode diminish redesign irrigate stabilise stabilize unpick commit talk narrow belong finance turn borrow distract distort').split(' '))
   const stem38 = w => [w, w.replace(/ies$/, 'y'),
     w.replace(/es$/, ''), w.replace(/s$/, ''),
     w.replace(/es$/, 'e'), w.replace(/s$/, 'e')]
   const isVerb38 = w => !!w && (VERBS38.has(w)
     || (/(ise|ize|ify|ate|ish)$/.test(w) && w.length > 4)
     || (/(s|es)$/.test(w)
-      && stem38(w).some(z => VERBS38.has(z))))
+      && stem38(w).some(z => VERBS38.has(z)))
+    // Round-41 de35: reduced relative "shortened and repeated
+    // daily" — participle of a listed verb is a verb head.
+    || (/ed$/.test(w)
+      && [w.replace(/ed$/, ''), w.replace(/ed$/, 'e'),
+        w.replace(/ied$/, 'y')]
+        .some(z => VERBS38.has(z))))
   const isVerbLex38 = w => !!w && (VERBS38.has(w)
     || (/(s|es)$/.test(w)
       && stem38(w).some(z => VERBS38.has(z))))
@@ -10020,7 +10103,8 @@ assert.equal(deriveRelation({
     variantMedialMissingBad: 0, variantPluralBad: 0,
     variantPluralGood: 0,
     correctedWordsBad: 0, movableGroups40: 0,
-    precedencePairs40: 0, recordVocab40: 0 }
+    precedencePairs40: 0, recordVocab40: 0, finalForms41: 0,
+    severedCoord41: 0, severedButStill41: 0, chipContra41: 0 }
   const academic40 = readJson('academic-v2.json')
   const modal40 = /^(can|could|should|will|would|may|might|must|shall|cannot|is|are|was|were|has|have|had|does|did)\b/i
   for (const prompt of academic40.prompts) {
@@ -10071,6 +10155,12 @@ assert.equal(deriveRelation({
             // after/before/without + mạo từ + tính từ + đầu cụm.
             if (/\b(after|before|without)\s+(a|an|the|this|that)\s+[a-z-]+\s*$/i
                   .test(before)
+                // Round 41: "before the [project] is approved" /
+                // "after the original [fault] has been fixed" là
+                // chủ ngữ mệnh đề phụ bị động, không phải tân ngữ
+                // của giới từ.
+                && !/^(is|are|was|were|has|have)\b[^.;]*\b[a-z]+(ed|en)\b/i
+                  .test(after)
                 && (modal40.test(after) || /^[,.;:]/.test(after)
                   || /^(and|or|but|for|with|from|in|on|at|to|by)\b/i
                     .test(after))) {
@@ -10319,6 +10409,40 @@ assert.equal(deriveRelation({
         counts40.movableGroups40 += (part?.movable || []).length
         counts40.precedencePairs40
           += (part?.precedence || []).length
+        // Round 41: dạng final movable + severed coordination +
+        // chip mâu thuẫn nhãn vai (guard cơ học, baseline 0).
+        for (const group of part?.movable || []) {
+          for (const form of Object.values(group.variants || {})) {
+            if (typeof form?.final === 'string'
+                && form.final.trim()) counts40.finalForms41++
+          }
+        }
+        for (const chunk of part?.chunks || []) {
+          const text41 = String(chunk.text || '').trim()
+          if (/^or\s+[a-z' ]+,\s+or\s+(whether|if)\b/i
+              .test(text41)) counts40.severedCoord41++
+          if (['complement', 'main_clause'].includes(chunk.role)
+              && /\bbut still\s+[a-z]+/i.test(text41)
+              && !/^but\b/i.test(text41)) {
+            counts40.severedButStill41++
+          }
+        }
+      }
+      const frame41 = rec.frame
+        ? normalizeFrame(rec.frame, rec.corrected?.en || '') : null
+      if (frame41) {
+        const chips41 = slotChipTexts(frame41)
+        frame41.slots.forEach((slot, i) => {
+          if (chips41[i]
+              && /: cụm danh từ$/.test(
+                chips41[i].replace(/^Ô \d+ · /, ''))
+              && (/^danh từ (đầu cụm|bổ nghĩa)/
+                    .test(slot.labelVi)
+                || /^cụm danh từ bổ nghĩa/.test(slot.labelVi)
+                || slot.labelVi === 'trạng ngữ')) {
+            counts40.chipContra41++
+          }
+        })
       }
     }
   }
@@ -10380,9 +10504,15 @@ assert.equal(deriveRelation({
     'evenThoughBeforeAndAccepted']
   if (bad40.some(k => counts40[k] !== 0)
       || good40.some(k => counts40[k] === 0)
-      || counts40.movableGroups40 < 4093
-      || counts40.precedencePairs40 < 21316
-      || counts40.recordVocab40 < 7387) {
+      // Round-41 recount on synced data (frozen-base counts
+      // 4118/21284/7379/4154 minus sync re-chunk losses).
+      || counts40.movableGroups40 < 4111
+      || counts40.precedencePairs40 < 21280
+      || counts40.recordVocab40 < 7371
+      || counts40.finalForms41 < 4148
+      || counts40.severedCoord41 !== 0
+      || counts40.severedButStill41 !== 0
+      || counts40.chipContra41 !== 0) {
     fail(`round40 guards ${JSON.stringify(counts40)}`)
   }
   console.log('round40 guards:', counts40)
