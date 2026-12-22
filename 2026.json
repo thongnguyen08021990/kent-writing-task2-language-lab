@@ -2353,7 +2353,7 @@
               "section": "body1",
               "en": "Preparing schools and clinics for heatwaves is another part of a global problem that governments can often handle within their own borders.",
               "vi": "Chuẩn bị cho trường học và phòng khám ứng phó sóng nhiệt là một phần khác của vấn đề toàn cầu mà chính phủ thường có thể xử lý trong phạm vi nước mình.",
-              "idea": "Giới hạn: chuẩn bị sóng nhiệt trong nước cho vấn đề toàn cầu",
+              "idea": "Giới hạn: thích ứng tại chỗ với tác động sóng nhiệt, không xử lý nguyên nhân toàn cầu",
               "words": [
                 "Preparing schools and clinics for heatwaves",
                 "within their own borders"
@@ -2567,7 +2567,7 @@
         "route_labels": {
           "body1": {
             "primary": "Chính — giới hạn của “phần lớn”: ô nhiễm không khí đô thị có nguồn thải trong một khu vực pháp lý",
-            "editorial_2026_alternative": "Thay thế — chuẩn bị sóng nhiệt trong nước cho vấn đề toàn cầu"
+            "editorial_2026_alternative": "Thay thế — thích ứng tại chỗ với tác động sóng nhiệt, không xử lý nguyên nhân toàn cầu"
           },
           "body2": {
             "primary": "Chính — giả sử hai nước cùng sử dụng một con sông, nhưng chỉ nước ở hạ nguồn siết quy định về chất thải công nghiệp",
@@ -2807,7 +2807,7 @@
               "section": "body2",
               "en": "Preparing schools and clinics for heatwaves is another part of a global problem that governments can often handle within their own borders.",
               "vi": "Chuẩn bị cho trường học và phòng khám ứng phó sóng nhiệt là một phần khác của vấn đề toàn cầu mà chính phủ thường có thể xử lý trong phạm vi nước mình.",
-              "idea": "Minh họa: chuẩn bị sóng nhiệt trong nước",
+              "idea": "Minh họa: thích ứng tại chỗ với tác động sóng nhiệt, không xử lý nguyên nhân toàn cầu",
               "words": [
                 "Preparing schools and clinics for heatwaves",
                 "within their own borders"
@@ -2893,7 +2893,7 @@
           },
           "body2": {
             "primary": "Chính — ô nhiễm không khí đô thị: nguồn thải trong một khu vực pháp lý, xử lý bằng chính sách quốc gia",
-            "editorial_2026_alternative": "Thay thế — chuẩn bị sóng nhiệt trong nước"
+            "editorial_2026_alternative": "Thay thế — thích ứng tại chỗ với tác động sóng nhiệt, không xử lý nguyên nhân toàn cầu"
           }
         }
       }
@@ -5236,7 +5236,7 @@
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "People have different views about whether [nội dung] or having a permanent [nội dung] matters more."
+            "structure": "People have different views about whether [nội dung] matters more."
           },
           "intro2": {
             "section": "intro",
@@ -5690,7 +5690,7 @@
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "People have different views about whether [nội dung] or having a permanent [nội dung] matters more."
+            "structure": "People have different views about whether [nội dung] matters more."
           },
           "intro2": {
             "section": "intro",
@@ -6144,7 +6144,7 @@
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "People have different views about whether [nội dung] or having a permanent [nội dung] matters more."
+            "structure": "People have different views about whether [nội dung] matters more."
           },
           "intro2": {
             "section": "intro",
@@ -10620,7 +10620,7 @@
               "vi": "Đối chiếu các nguồn đó giúp người đọc xác định đoạn phim ghi lại sinh hoạt thường ngày hay sự kiện hiếm gặp.",
               "idea": "Hệ quả: Đối chiếu các nguồn đó giúp người đọc xác định đoạn phim ghi lại sinh hoạt thường ngày hay sự kiện hiếm gặp (ý chính)",
               "words": [
-                "depicts a routine",
+                "depicts a routine or an unusual event",
                 "unusual event"
               ],
               "mark": "S5",
@@ -10809,7 +10809,7 @@
               "vi": "Đối chiếu các nguồn đó giúp người đọc xác định đoạn phim ghi lại sinh hoạt thường ngày hay sự kiện hiếm gặp.",
               "idea": "Hệ quả: Đối chiếu các nguồn đó giúp người đọc xác định đoạn phim ghi lại sinh hoạt thường ngày hay sự kiện hiếm gặp (ý chính)",
               "words": [
-                "depicts a routine",
+                "depicts a routine or an unusual event",
                 "unusual event"
               ],
               "mark": "S5",
@@ -12316,7 +12316,7 @@
             "idea": "Lập trường của bài: Tôi hoàn toàn không đồng ý với việc không khuyến khích chuyến bay du lịch thay cho hạn chế ô tô: cả hai lĩnh vực cần biện pháp tương xứng, và chính sách phải so sánh phương án thay thế cùng lượng phát thải tránh được",
             "words": [
               "proportionate controls",
-              "compare available alternatives"
+              "compare available alternatives and the emissions avoided"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -15265,31 +15265,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although international contact creates economic opportunities and mutual understanding, I give greater weight to the risk of cultural loss when global firms and dominant languages displace local alternatives.",
-            "vi": "Dù tiếp xúc quốc tế tạo cơ hội kinh tế và hiểu biết lẫn nhau, tôi coi nguy cơ mất mát văn hóa đáng lo hơn khi doanh nghiệp toàn cầu và ngôn ngữ chiếm ưu thế lấn át các lựa chọn địa phương.",
-            "idea": "Lập trường của bài: Dù tiếp xúc quốc tế tạo cơ hội kinh tế và hiểu biết lẫn nhau, tôi coi nguy cơ mất mát văn hóa đáng lo hơn khi doanh nghiệp toàn cầu và ngôn ngữ chiếm ưu thế lấn át các lựa chọn địa phương",
+            "en": "Although international contact creates economic opportunities and mutual understanding, I give greater weight in general to the risk of cultural loss, because global firms and dominant languages tend to displace local alternatives.",
+            "vi": "Dù tiếp xúc quốc tế tạo cơ hội kinh tế và hiểu biết lẫn nhau, tôi coi rủi ro mất văn hóa quan trọng hơn nói chung, vì doanh nghiệp toàn cầu và ngôn ngữ chi phối có xu hướng thay thế lựa chọn địa phương.",
+            "idea": "Lập trường B: rủi ro mất văn hóa quan trọng hơn nói chung",
             "words": [
-              "the risk of cultural loss",
-              "creates economic opportunities"
+              "give greater weight in general to the risk of cultural loss",
+              "tend to displace local alternatives"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although international [nội dung] creates economic opportunities and mutual understanding, I give greater [nội dung] to the [nội dung] of cultural [nội dung] when global firms and dominant languages displace local alternatives."
+            "structure": "Although international contact creates economic opportunities and mutual understanding, I give greater weight in general to the risk of cultural [nội dung], because global firms and dominant languages tend to displace local alternatives."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "International contact can open markets and encourage mutual understanding, but I give greater weight to the risk of cultural loss where global competition makes it harder for communities to keep local practices alive.",
-            "vi": "Giao lưu quốc tế có thể mở rộng thị trường và giúp các bên hiểu nhau hơn, nhưng tôi coi nguy cơ mai một văn hóa là đáng lo hơn khi cạnh tranh toàn cầu khiến cộng đồng khó duy trì các tập quán địa phương.",
-            "idea": "Khép lập luận: Giao lưu quốc tế có thể mở rộng thị trường và giúp các bên hiểu nhau hơn, nhưng tôi coi nguy cơ mai một văn hóa là đáng lo hơn khi cạnh tranh toàn cầu khiến cộng đồng khó duy trì các tập quán địa phương",
+            "en": "International contact can open markets and encourage mutual understanding, but I give greater weight in general to the risk of cultural loss, because global competition makes it harder for communities to keep local practices alive.",
+            "vi": "Tiếp xúc quốc tế có thể mở thị trường và khuyến khích hiểu biết lẫn nhau, nhưng tôi coi rủi ro mất văn hóa quan trọng hơn nói chung, vì cạnh tranh toàn cầu khiến cộng đồng khó giữ thực hành địa phương sống động hơn.",
+            "idea": "Khép lập luận B: rủi ro mất văn hóa quan trọng hơn nói chung",
             "words": [
-              "keep local practices alive",
-              "encourage mutual understanding"
+              "give greater weight in general to the risk of cultural loss",
+              "keep local practices alive"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "International [nội dung] can open markets and encourage mutual understanding, but I give greater [nội dung] to the [nội dung] of cultural [nội dung] where global [nội dung] makes it harder for communities to keep local practices alive."
+            "structure": "International contact can open markets and encourage mutual understanding, but I give greater weight in general to the risk of cultural [nội dung], because global competition makes it harder for communities to keep local practices alive."
           }
         },
         "route_labels": {
@@ -18468,15 +18468,15 @@
             },
             "b2_six_p_result": {
               "section": "body2",
-              "en": "Where residents already have reliable digital access, some of that spending could instead fund material they cannot yet obtain.",
-              "vi": "Ở nơi người dân đã truy cập số ổn định, có thể chuyển một phần kinh phí đó sang tài liệu họ chưa tiếp cận được.",
-              "idea": "Hệ quả: Ở nơi người dân đã truy cập số ổn định, có thể chuyển một phần kinh phí đó sang tài liệu họ chưa tiếp cận được",
+              "en": "That spending could instead fund digital material and targeted help that readers cannot yet obtain.",
+              "vi": "Khoản chi đó thay vào đó có thể tài trợ tài liệu số và hỗ trợ có mục tiêu mà độc giả chưa có được.",
+              "idea": "Hệ quả: chi cho tài liệu số và hỗ trợ có mục tiêu",
               "words": [
-                "Where residents already have reliable digital access"
+                "fund digital material and targeted help"
               ],
               "mark": "S6",
               "title": "Hệ quả",
-              "structure": "Where residents already have reliable digital [nội dung], some of that spending could instead fund material they cannot yet obtain."
+              "structure": "That spending could instead fund digital [nội dung] and targeted help that readers cannot yet obtain."
             }
           },
           "illustrate": {
@@ -18584,41 +18584,41 @@
             },
             "b2_six_e_branch": {
               "section": "body2",
-              "en": "The case for shifting funds online depends on whether residents can actually use the alternatives being offered.",
-              "vi": "Lý do chuyển kinh phí sang hình thức trực tuyến phụ thuộc vào việc người dân có thực sự dùng được phương án thay thế hay không.",
-              "idea": "Cân trọng lượng: Lý do chuyển kinh phí sang hình thức trực tuyến phụ thuộc vào việc người dân có thực sự dùng được phương án thay thế hay không (ý chính)",
+              "en": "Uneven digital access is a reason to fund targeted access, not a reason to preserve traditional libraries for everyone.",
+              "vi": "Truy cập số không đều là lý do tài trợ truy cập có mục tiêu, không phải lý do giữ thư viện truyền thống cho mọi người.",
+              "idea": "Cân trọng lượng: truy cập không đều cần hỗ trợ có mục tiêu, không giữ thư viện cho tất cả",
               "words": [
-                "shifting funds online"
+                "fund targeted access",
+                "not a reason to preserve traditional libraries"
               ],
               "mark": "S4",
               "title": "Cân trọng lượng",
-              "structure": "The [nội dung] for shifting funds online depends on whether residents can actually use the alternatives being offered."
+              "structure": "Uneven digital [nội dung] is a reason to fund targeted access, not a reason to preserve traditional libraries for everyone."
             },
             "b2_six_e_detail": {
               "section": "body2",
-              "en": "A digital reference collection may serve people well when they have devices, internet access and permission to open the relevant titles.",
-              "vi": "Bộ tài liệu tham khảo số có thể phục vụ tốt nếu người dân có thiết bị, kết nối mạng và quyền mở những đầu sách cần thiết.",
-              "idea": "Cụ thể hóa: Bộ tài liệu tham khảo số có thể phục vụ tốt nếu người dân có thiết bị, kết nối mạng và quyền mở những đầu sách cần thiết",
+              "en": "Devices, connections and digital subscriptions can be supplied directly to residents who lack them, without paying to store and staff duplicate print collections.",
+              "vi": "Thiết bị, kết nối và đăng ký số có thể được cung cấp trực tiếp cho cư dân thiếu chúng, mà không phải trả chi phí lưu trữ và nhân sự cho kho in trùng lặp.",
+              "idea": "Cụ thể hóa: cấp thiết bị/kết nối/đăng ký trực tiếp, không nuôi kho in trùng lặp",
               "words": [
-                "digital reference collection",
-                "open the relevant titles"
+                "supplied directly to residents who lack them",
+                "duplicate print collections"
               ],
               "mark": "S5",
               "title": "Cụ thể hóa",
-              "structure": "A digital reference [nội dung] may serve [nội dung] when they have devices, internet [nội dung] and [nội dung] to open the relevant titles."
+              "structure": "Devices, connections and digital subscriptions can be supplied directly to residents who lack them, without paying to store and staff duplicate print [nội dung]."
             },
             "b2_six_e_result": {
               "section": "body2",
-              "en": "If those conditions are in place, the library can reduce duplicate holdings while still offering the same information to most readers.",
-              "vi": "Nếu đủ các điều kiện đó, thư viện có thể giảm bản trùng mà vẫn cung cấp cùng thông tin cho đa số độc giả.",
-              "idea": "Hệ quả: Thư viện có thể giảm bản trùng mà vẫn cung cấp cùng thông tin cho đa số độc giả",
+              "en": "Digital provision therefore remains the stronger general claim on public money, even where access still has to be built for some residents.",
+              "vi": "Vì vậy dịch vụ số vẫn là yêu cầu mạnh hơn nói chung đối với ngân sách công, ngay cả nơi vẫn phải xây dựng truy cập cho một số cư dân.",
+              "idea": "Hệ quả: dịch vụ số mạnh hơn nói chung kể cả nơi cần xây truy cập",
               "words": [
-                "offering the same information",
-                "duplicate holdings"
+                "stronger general claim on public money"
               ],
               "mark": "S6",
               "title": "Hệ quả",
-              "structure": "If those conditions are in place, the library can reduce [nội dung] holdings while still offering the same [nội dung] to most readers."
+              "structure": "Digital provision therefore remains the stronger general [nội dung] on public money, even where access still has to be built for some residents."
             }
           }
         },
@@ -18638,31 +18638,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although libraries provide valuable guidance or study space, I give greater weight to digital provision where residents already have reliable access, because maintaining duplicate physical collections can waste limited public funds.",
-            "vi": "Dù thư viện có thể cung cấp hướng dẫn hoặc chỗ học hữu ích, tôi ưu tiên dịch vụ số ở nơi cư dân đã có khả năng truy cập đáng tin cậy, vì duy trì kho tài liệu vật lý trùng lặp có thể lãng phí ngân sách hạn chế.",
-            "idea": "Lập trường của bài: Dù thư viện có thể cung cấp hướng dẫn hoặc chỗ học hữu ích, tôi ưu tiên dịch vụ số ở nơi cư dân đã có khả năng truy cập đáng tin cậy, vì duy trì kho tài liệu vật lý trùng lặp có thể lãng phí ngân sách hạn chế",
+            "en": "Although libraries provide valuable guidance or study space, I give greater weight to the second view in general: advanced computers have made traditional libraries a poor use of public money, because digital provision delivers information faster and more cheaply, and the help libraries offer can be provided without maintaining costly physical collections.",
+            "vi": "Dù thư viện có thể cung cấp hướng dẫn hoặc chỗ học hữu ích, tôi coi quan điểm thứ hai mạnh hơn nói chung: máy tính tiên tiến đã khiến thư viện truyền thống thành cách dùng ngân sách công kém hiệu quả, vì dịch vụ số cung cấp thông tin nhanh và rẻ hơn, và sự hỗ trợ thư viện mang lại có thể được cung cấp mà không cần duy trì kho tài liệu vật lý tốn kém.",
+            "idea": "Lập trường B: máy tính làm thư viện truyền thống kém hiệu quả nói chung, hỗ trợ không cần kho vật lý",
             "words": [
-              "duplicate physical collections",
-              "provide valuable guidance"
+              "give greater weight to the second view in general",
+              "poor use of public money"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although libraries provide valuable [nội dung] or study [nội dung], I give greater [nội dung] to digital [nội dung] where residents already have reliable [nội dung], because maintaining [nội dung] physical collections can waste limited public funds."
+            "structure": "Although libraries provide valuable guidance or study space, I give greater [nội dung] to the second view in general: advanced computers have made traditional libraries a poor use of public [nội dung], because digital provision delivers information faster and more cheaply, and the help libraries offer can be provided without maintaining costly physical collections."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Where residents already have reliable digital access, public money should prioritise online provision and cut duplicate print holdings, even if that means reducing some in-person help that digital services can replace.",
-            "vi": "Ở nơi cư dân đã có truy cập số ổn định, ngân sách công nên ưu tiên dịch vụ trực tuyến và cắt giảm kho in trùng lặp, ngay cả khi điều đó đồng nghĩa giảm một phần hỗ trợ trực tiếp mà dịch vụ số có thể thay thế.",
-            "idea": "Khép lập luận: Ở nơi cư dân đã có truy cập số ổn định, ngân sách công nên ưu tiên dịch vụ trực tuyến và cắt giảm kho in trùng lặp, ngay cả khi điều đó đồng nghĩa giảm một phần hỗ trợ trực tiếp mà dịch vụ số có thể thay thế",
+            "en": "Overall, public money should prioritise digital provision over traditional libraries: duplicate print holdings and buildings should be cut, and any remaining guidance or study space should be provided as a targeted service rather than as a reason to preserve libraries in their present form.",
+            "vi": "Nhìn chung, ngân sách công nên ưu tiên dịch vụ số hơn thư viện truyền thống: kho in trùng lặp và cơ sở vật chất nên bị cắt giảm, và hướng dẫn hay chỗ học còn lại nên được cung cấp như dịch vụ có mục tiêu thay vì lý do giữ thư viện ở hình thức hiện tại.",
+            "idea": "Khép lập luận B: ưu tiên số nói chung, cắt kho in/cơ sở, hỗ trợ còn lại là dịch vụ có mục tiêu",
             "words": [
-              "provision and cut duplicate print holdings",
-              "money should prioritise online provision"
+              "prioritise digital provision over traditional libraries",
+              "duplicate print holdings and buildings should be cut"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Where residents already have reliable digital [nội dung], public [nội dung] should prioritise [nội dung] and cut [nội dung] print holdings, even if that means reducing some [nội dung] help that digital services can replace."
+            "structure": "Overall, public money should prioritise digital [nội dung] over traditional libraries: duplicate print holdings and buildings should be cut, and any remaining guidance or study space should be provided as a targeted [nội dung] rather than as a reason to preserve libraries in their present form."
           }
         },
         "route_labels": {
@@ -18674,7 +18674,7 @@
           "body2": {
             "primary": "Chính — duy trì kho sách in có thể tốn kinh phí ngay cả khi phần lớn nội dung đã có trên mạng cho độc giả địa phương",
             "illustrate": "Minh họa — sinh viên có kết nối mạng ổn định có thể tìm báo cáo mới tại nhà thay vì đi đến thư viện đọc bản in",
-            "illustrate_and_evaluate": "Minh họa và đánh giá — lý do chuyển kinh phí sang hình thức trực tuyến phụ thuộc vào việc người dân có thực sự dùng được phương án thay thế hay không"
+            "illustrate_and_evaluate": "Minh họa và đánh giá — truy cập không đều cần hỗ trợ có mục tiêu, không phải giữ thư viện truyền thống cho mọi người"
           }
         }
       }
@@ -25120,16 +25120,16 @@
           "primary": {
             "b1s1": {
               "section": "body1",
-              "en": "Equal opportunity requires that a woman who meets the full standard for a post is appointed on the same terms as a man.",
-              "vi": "Cơ hội bình đẳng đòi hỏi phụ nữ đáp ứng đầy đủ tiêu chuẩn của một vị trí được bổ nhiệm với điều kiện như nam giới.",
-              "idea": "Tích hợp phía A: đạt đủ tiêu chuẩn thì bổ nhiệm như nam giới",
+              "en": "Across the police and most military posts, equal opportunity requires that a woman who meets the full standard for a post is appointed on the same terms as a man.",
+              "vi": "Trong cảnh sát và phần lớn vị trí quân đội, cơ hội bình đẳng đòi hỏi phụ nữ đáp ứng đầy đủ tiêu chuẩn của vị trí được bổ nhiệm với điều kiện như nam giới.",
+              "idea": "Tích hợp phía A: ngang bằng trong cảnh sát/phần lớn quân đội khi đạt đủ tiêu chuẩn",
               "words": [
-                "Equal opportunity requires",
-                "meets the full standard for a post"
+                "equal opportunity requires",
+                "appointed on the same terms as a man"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Equal opportunity [nội dung] that a woman who meets the full standard for a [nội dung] is appointed on the same terms as a man."
+              "structure": "Across the police and most military posts, equal [nội dung] requires that a woman who meets the full standard for a post is appointed on the same terms as a man."
             },
             "b1s2": {
               "section": "body1",
@@ -25186,16 +25186,16 @@
           "editorial_2026_alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Equal opportunity requires that a woman who meets the full standard for a post is appointed on the same terms as a man.",
-              "vi": "Cơ hội bình đẳng đòi hỏi phụ nữ đáp ứng đầy đủ tiêu chuẩn của một vị trí được bổ nhiệm với điều kiện như nam giới.",
-              "idea": "Tích hợp phía A: đạt đủ tiêu chuẩn thì bổ nhiệm như nam giới",
+              "en": "Across the police and most military posts, equal opportunity requires that a woman who meets the full standard for a post is appointed on the same terms as a man.",
+              "vi": "Trong cảnh sát và phần lớn vị trí quân đội, cơ hội bình đẳng đòi hỏi phụ nữ đáp ứng đầy đủ tiêu chuẩn của vị trí được bổ nhiệm với điều kiện như nam giới.",
+              "idea": "Tích hợp phía A: ngang bằng trong cảnh sát/phần lớn quân đội khi đạt đủ tiêu chuẩn",
               "words": [
-                "Equal opportunity requires",
-                "meets the full standard for a post"
+                "equal opportunity requires",
+                "appointed on the same terms as a man"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Equal opportunity [nội dung] that a woman who meets the full standard for a [nội dung] is appointed on the same terms as a man."
+              "structure": "Across the police and most military posts, equal [nội dung] requires that a woman who meets the full standard for a post is appointed on the same terms as a man."
             },
             "b1s2": {
               "section": "body1",
@@ -25265,94 +25265,94 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "Operational safety requires that the standard itself is not lowered, so some demanding roles may legitimately admit few applicants of either sex.",
-              "vi": "An toàn tác chiến đòi hỏi bản thân tiêu chuẩn không bị hạ thấp, nên một số vai trò khắt khe có thể hợp lệ chỉ nhận ít ứng viên của cả hai giới.",
-              "idea": "Tích hợp phía B: không hạ chuẩn, vai trò khắt khe có thể chỉ nhận ít ứng viên cả hai giới",
+              "en": "Close-combat roles are different: where unpredictable extreme physical performance is itself the job, restricting those posts is justified even though many individual duties elsewhere depend on judgement and technical skill.",
+              "vi": "Vai trò chiến đấu cận chiến thì khác: nơi hiệu quả thể chất cực đoan không dự đoán được tự nó là công việc, giới hạn những vị trí đó là hợp lý dù nhiều nhiệm vụ riêng lẻ ở nơi khác phụ thuộc vào phán đoán và kỹ năng kỹ thuật.",
+              "idea": "Tích hợp phía B: giới hạn chiến đấu cận chiến nơi cực hạn không dự đoán được là chính công việc",
               "words": [
-                "standard itself is not lowered",
-                "few applicants of either sex"
+                "Close-combat roles are different",
+                "restricting those posts is justified"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Operational safety requires that the standard itself is not lowered, so some demanding roles may legitimately admit few [nội dung] of either sex."
+              "structure": "Close-combat roles are different: where unpredictable extreme physical performance is itself the [nội dung], restricting those posts is justified even though many individual duties elsewhere depend on judgement and technical skill."
             },
             "b2s2": {
               "section": "body2",
-              "en": "In units where carrying heavy equipment or rescuing colleagues is essential, lowering standards to increase representation could create safety risks.",
-              "vi": "Ở các đơn vị mà mang thiết bị nặng hoặc cứu đồng đội là nhiệm vụ thiết yếu, hạ tiêu chuẩn để tăng tính đại diện có thể tạo rủi ro an toàn.",
-              "idea": "Lý do trực tiếp: Ở các đơn vị mà mang thiết bị nặng hoặc cứu đồng đội là nhiệm vụ thiết yếu, hạ tiêu chuẩn để tăng tính đại diện có thể tạo rủi ro an toàn",
+              "en": "In such units every member may have to carry heavy equipment or rescue colleagues without warning, and a test passed in training cannot guarantee that capacity under combat conditions.",
+              "vi": "Trong những đơn vị như vậy mọi thành viên có thể phải mang thiết bị nặng hoặc cứu đồng đội mà không có cảnh báo, và bài kiểm tra đạt trong huấn luyện không bảo đảm được năng lực đó trong điều kiện chiến đấu.",
+              "idea": "Lý do trực tiếp: mang nặng/cứu đồng đội bất ngờ, kiểm tra huấn luyện không bảo đảm trong chiến đấu",
               "words": [
-                "In units where carrying heavy equipment"
+                "carry heavy equipment or rescue colleagues without warning",
+                "cannot guarantee that capacity under combat conditions"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "In units where carrying [nội dung] equipment or rescuing colleagues is essential, lowering standards to increase [nội dung] could create [nội dung] risks."
+              "structure": "In such units every member may have to carry heavy equipment or rescue colleagues without warning, and a test passed in training cannot guarantee that [nội dung] under combat conditions."
             },
             "b2_six_p_branch": {
               "section": "body2",
-              "en": "A physical standard is justified when it represents something a person must be able to do in the role.",
-              "vi": "Tiêu chuẩn thể lực có cơ sở khi phản ánh việc một người buộc phải làm được trong vị trí đó.",
-              "idea": "Cụ thể hóa: Tiêu chuẩn thể lực có cơ sở khi phản ánh việc một người buộc phải làm được trong vị trí đó (ý chính)",
+              "en": "A physical standard can specify a known task, but it cannot specify every extreme a close-combat role may suddenly demand.",
+              "vi": "Tiêu chuẩn thể lực có thể xác định một nhiệm vụ đã biết, nhưng không thể xác định mọi cực hạn mà vai trò chiến đấu cận chiến có thể bất ngờ đòi hỏi.",
+              "idea": "Cơ chế: tiêu chuẩn xác định nhiệm vụ đã biết, không mọi cực hạn bất ngờ của cận chiến",
               "words": [
-                "physical standard",
-                "standard is justified when it represents something"
+                "cannot specify every extreme"
               ],
               "mark": "S3",
               "title": "Cụ thể hóa",
-              "structure": "A physical [nội dung] is justified when it represents something a person must be able to do in the [nội dung]."
+              "structure": "A physical [nội dung] can specify a known task, but it cannot specify every extreme a close-combat role may suddenly demand."
             },
             "b2_six_p_detail": {
               "section": "body2",
-              "en": "For example, an evacuation exercise can test whether an applicant can move an injured colleague with the equipment normally available.",
-              "vi": "Chẳng hạn, bài sơ tán có thể kiểm tra ứng viên có di chuyển được đồng đội bị thương bằng thiết bị thường có hay không.",
-              "idea": "Minh họa: Bài sơ tán có thể kiểm tra ứng viên có di chuyển được đồng đội bị thương bằng thiết bị thường có hay không",
+              "en": "An evacuation exercise, for example, tests one planned rescue with the equipment normally available, not repeated exertion when conditions have already broken down.",
+              "vi": "Ví dụ, bài tập sơ tán kiểm tra một lần cứu hộ có kế hoạch với thiết bị thường có, không phải gắng sức lặp lại khi điều kiện đã đổ vỡ.",
+              "idea": "Cụ thể hóa: bài tập sơ tán chỉ kiểm tra cứu hộ có kế hoạch, không gắng sức khi điều kiện đổ vỡ",
               "words": [
-                "move an injured colleague",
-                "evacuation exercise"
+                "tests one planned rescue",
+                "not repeated exertion when conditions have already broken down"
               ],
               "mark": "S4",
               "title": "Minh họa",
-              "structure": "For example, an [nội dung] exercise can test whether an applicant can move an injured [nội dung] with the equipment normally available."
+              "structure": "An evacuation exercise, for example, tests one planned [nội dung] with the equipment normally available, not repeated exertion when conditions have already broken down."
             },
             "b2_six_p_result": {
               "section": "body2",
-              "en": "Using the same realistic task for every applicant gives assessors direct evidence of readiness for that responsibility.",
-              "vi": "Dùng cùng nhiệm vụ sát thực tế cho mọi ứng viên cho người đánh giá bằng chứng trực tiếp về mức sẵn sàng đảm nhiệm trách nhiệm.",
-              "idea": "Hệ quả: Dùng cùng nhiệm vụ sát thực tế cho mọi ứng viên cho người đánh giá bằng chứng trực tiếp về mức sẵn sàng đảm nhiệm trách nhiệm (ý chính)",
+              "en": "That gap between a passed test and an unpredictable demand is what justifies restricting this narrow set of roles.",
+              "vi": "Khoảng cách đó giữa bài kiểm tra đã đạt và yêu cầu không dự đoán được là điều biện minh cho việc giới hạn nhóm vai trò hẹp này.",
+              "idea": "Hệ quả: khoảng cách kiểm tra/yêu cầu bất ngờ biện minh giới hạn nhóm hẹp",
               "words": [
-                "Using the same realistic task",
-                "direct evidence of readiness"
+                "gap between a passed test and an unpredictable demand"
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "Using the same realistic [nội dung] for every applicant gives assessors direct [nội dung] of [nội dung] for that [nội dung]."
+              "structure": "That [nội dung] between a passed test and an unpredictable demand is what justifies restricting this narrow set of roles."
             }
           },
           "editorial_2026_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "Operational safety requires that the standard itself is not lowered, so some demanding roles may legitimately admit few applicants of either sex.",
-              "vi": "An toàn tác chiến đòi hỏi bản thân tiêu chuẩn không bị hạ thấp, nên một số vai trò khắt khe có thể hợp lệ chỉ nhận ít ứng viên của cả hai giới.",
-              "idea": "Tích hợp phía B: không hạ chuẩn, vai trò khắt khe có thể chỉ nhận ít ứng viên cả hai giới",
+              "en": "Close-combat roles are different: where unpredictable extreme physical performance is itself the job, restricting those posts is justified even though many individual duties elsewhere depend on judgement and technical skill.",
+              "vi": "Vai trò chiến đấu cận chiến thì khác: nơi hiệu quả thể chất cực đoan không dự đoán được tự nó là công việc, giới hạn những vị trí đó là hợp lý dù nhiều nhiệm vụ riêng lẻ ở nơi khác phụ thuộc vào phán đoán và kỹ năng kỹ thuật.",
+              "idea": "Tích hợp phía B: giới hạn chiến đấu cận chiến nơi cực hạn không dự đoán được là chính công việc",
               "words": [
-                "standard itself is not lowered",
-                "few applicants of either sex"
+                "Close-combat roles are different",
+                "restricting those posts is justified"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Operational safety requires that the standard itself is not lowered, so some demanding roles may legitimately admit few [nội dung] of either sex."
+              "structure": "Close-combat roles are different: where unpredictable extreme physical performance is itself the [nội dung], restricting those posts is justified even though many individual duties elsewhere depend on judgement and technical skill."
             },
             "b2s2": {
               "section": "body2",
-              "en": "In units where carrying heavy equipment or rescuing colleagues is essential, lowering standards to increase representation could create safety risks.",
-              "vi": "Ở các đơn vị mà mang thiết bị nặng hoặc cứu đồng đội là nhiệm vụ thiết yếu, hạ tiêu chuẩn để tăng tính đại diện có thể tạo rủi ro an toàn.",
-              "idea": "Lý do trực tiếp: Ở các đơn vị mà mang thiết bị nặng hoặc cứu đồng đội là nhiệm vụ thiết yếu, hạ tiêu chuẩn để tăng tính đại diện có thể tạo rủi ro an toàn",
+              "en": "In such units every member may have to carry heavy equipment or rescue colleagues without warning, and a test passed in training cannot guarantee that capacity under combat conditions.",
+              "vi": "Trong những đơn vị như vậy mọi thành viên có thể phải mang thiết bị nặng hoặc cứu đồng đội mà không có cảnh báo, và bài kiểm tra đạt trong huấn luyện không bảo đảm được năng lực đó trong điều kiện chiến đấu.",
+              "idea": "Lý do trực tiếp: mang nặng/cứu đồng đội bất ngờ, kiểm tra huấn luyện không bảo đảm trong chiến đấu",
               "words": [
-                "carrying heavy equipment"
+                "carry heavy equipment or rescue colleagues without warning",
+                "cannot guarantee that capacity under combat conditions"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "In units where carrying [nội dung] equipment or rescuing colleagues is essential, lowering standards to increase [nội dung] could create [nội dung] risks."
+              "structure": "In such units every member may have to carry heavy equipment or rescue colleagues without warning, and a test passed in training cannot guarantee that [nội dung] under combat conditions."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -25382,15 +25382,15 @@
             },
             "b2_six_a_result": {
               "section": "body2",
-              "en": "This gives planners a reason to assess whether each member can carry out the duties on which colleagues must depend.",
-              "vi": "Điều đó tạo lý do để người tổ chức đánh giá từng thành viên có làm được các nhiệm vụ mà đồng đội phải dựa vào hay không.",
-              "idea": "Hệ quả: Điều đó tạo lý do để người tổ chức đánh giá từng thành viên có làm được các nhiệm vụ mà đồng đội phải dựa vào hay không (ý chính)",
+              "en": "This is why the restriction belongs to the role itself, not to an assessment of any individual applicant.",
+              "vi": "Đây là lý do giới hạn thuộc về chính vai trò, không thuộc về đánh giá bất kỳ ứng viên cá nhân nào.",
+              "idea": "Hệ quả: giới hạn thuộc về vai trò, không đánh giá cá nhân",
               "words": [
-                "carry out the duties"
+                "restriction belongs to the role itself"
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "This gives planners a [nội dung] to assess whether each [nội dung] can carry out the duties on which colleagues must depend."
+              "structure": "This is why the restriction belongs to the [nội dung] itself, not to an assessment of any individual applicant."
             }
           }
         },
@@ -25410,31 +25410,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "The answer splits by role: posts should be open to women who meet the full, unchanged job-specific standard, while a standard that genuinely predicts operational safety should not be lowered to produce equal numbers.",
-            "vi": "Đáp án chia theo vai trò: vị trí nên mở cho phụ nữ đáp ứng đầy đủ tiêu chuẩn đặc thù công việc không thay đổi, trong khi tiêu chuẩn thực sự dự báo an toàn tác chiến không nên bị hạ thấp để tạo số lượng bình đẳng.",
-            "idea": "Tích hợp: chia theo vai trò, mở khi đạt đủ tiêu chuẩn không đổi, không hạ chuẩn an toàn để cân số lượng",
+            "en": "The answer splits by the nature of the role: women should play an equal role across the police and in military posts whose demands can be specified and tested, while the small set of close-combat roles built around unpredictable, sustained physical extremes may legitimately remain restricted, because no selection test can guarantee that performance in advance.",
+            "vi": "Đáp án chia theo bản chất vai trò: phụ nữ nên đóng vai trò ngang bằng trong cảnh sát và ở các vị trí quân đội mà yêu cầu có thể xác định và kiểm tra được, trong khi nhóm nhỏ vai trò chiến đấu cận chiến xoay quanh cực hạn thể chất bền bỉ, không dự đoán được có thể hợp lý vẫn bị giới hạn, vì không bài kiểm tra tuyển chọn nào bảo đảm trước được hiệu quả đó.",
+            "idea": "Tích hợp: ngang bằng ở cảnh sát/vị trí kiểm tra được, giới hạn nhóm nhỏ chiến đấu cận chiến không dự đoán được",
             "words": [
-              "answer splits by role",
-              "full, unchanged job-specific standard"
+              "answer splits by the nature of the role",
+              "close-combat roles built around unpredictable, sustained physical extremes"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "The answer splits by [nội dung]: posts should be open to women who meet the full, unchanged job-specific [nội dung], while a standard that genuinely predicts operational safety should not be lowered to produce equal numbers."
+            "structure": "The answer splits by the nature of the [nội dung]: women should play an equal role across the police and in military posts whose demands can be specified and tested, while the small set of close-combat roles built around unpredictable, sustained physical extremes may legitimately remain restricted, because no selection test can guarantee that performance in advance."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Overall, equal opportunity and unlowered operational standards share the decision: individual capability against the real standard, not gender and not a quota, decides each appointment.",
-            "vi": "Nhìn chung, cơ hội bình đẳng và tiêu chuẩn tác chiến không hạ thấp cùng chia sẻ quyết định: năng lực cá nhân so với tiêu chuẩn thực, không phải giới tính hay hạn ngạch, quyết định từng vị trí.",
-            "idea": "Khép tích hợp: cơ hội bình đẳng và chuẩn không hạ thấp cùng quyết định, không theo giới hay hạn ngạch",
+            "en": "Overall, equal role and restriction each govern a real set of posts: women belong on the same terms as men across the police and in testable military roles, while close-combat roles whose physical extremes cannot be predicted or tested in advance may remain restricted.",
+            "vi": "Nhìn chung, vai trò ngang bằng và giới hạn mỗi bên chi phối một tập hợp vị trí thực: phụ nữ thuộc về với điều kiện như nam giới trong cảnh sát và ở vai trò quân đội kiểm tra được, trong khi vai trò chiến đấu cận chiến mà cực hạn thể chất không dự đoán hay kiểm tra trước được có thể vẫn bị giới hạn.",
+            "idea": "Khép tích hợp: ngang bằng và giới hạn mỗi bên một tập hợp thực, chia theo tính dự đoán/kiểm tra được",
             "words": [
-              "unlowered operational standards share the decision",
-              "not gender and not a quota"
+              "equal role and restriction each govern a real set of posts",
+              "cannot be predicted or tested in advance"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Overall, equal opportunity and unlowered operational standards share the [nội dung]: individual capability against the real standard, not gender and not a [nội dung], decides each appointment."
+            "structure": "Overall, equal role and restriction each govern a real set of [nội dung]: women belong on the same terms as men across the police and in testable military roles, while close-combat roles whose physical extremes cannot be predicted or tested in advance may remain restricted."
           }
         },
         "route_labels": {
@@ -25443,8 +25443,8 @@
             "editorial_2026_alternative": "Thay thế — tuyển dụng mở có thể tăng số người đủ năng lực được cân nhắc cho một vị trí trong cảnh sát hoặc quân đội"
           },
           "body2": {
-            "primary": "Chính — tiêu chuẩn thể lực có cơ sở khi phản ánh việc một người buộc phải làm được trong vị trí đó",
-            "editorial_2026_alternative": "Thay thế — trong đội nhỏ, việc một thành viên không thực hiện được nhiệm vụ nặng có thể ảnh hưởng cả đội"
+            "primary": "Chính — tiêu chuẩn xác định nhiệm vụ đã biết nhưng không mọi cực hạn bất ngờ của chiến đấu cận chiến",
+            "editorial_2026_alternative": "Thay thế — trong đội nhỏ, việc một thành viên không thực hiện được nhiệm vụ nặng bất ngờ có thể ảnh hưởng cả đội"
           }
         }
       },
@@ -26081,7 +26081,7 @@
             "idea": "Lập trường của bài: Dù nhiều nhiệm vụ riêng lẻ phụ thuộc vào phán đoán, kỷ luật và kỹ năng kỹ thuật, tôi tin quan điểm thứ hai mạnh hơn: phụ nữ không phù hợp với vai trò ngang bằng trong lực lượng cảnh sát hay quân đội của một quốc gia, vì mọi thành viên đều phải sẵn sàng triển khai cho những nhiệm vụ thể chất cực đoan không thể dự đoán hay kiểm tra trước",
             "words": [
               "second view is stronger",
-              "unsuitable for an equal role in a country's police"
+              "unsuitable for an equal role in a country's police or military forces"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -26096,7 +26096,7 @@
             "idea": "Khép lập luận: Xét tổng thể, quan điểm thứ hai mạnh hơn: phụ nữ không phù hợp với vai trò ngang bằng trong lực lượng cảnh sát hay quân đội của một quốc gia, vì vai trò đó đòi hỏi hiệu quả thể chất bền bỉ, không dự đoán trước ở mọi thành viên, dù nhiều nhiệm vụ riêng lẻ phụ thuộc vào phán đoán và kỹ năng kỹ thuật",
             "words": [
               "second view is stronger",
-              "unsuitable for an equal role in a country's police"
+              "unsuitable for an equal role in a country's police or military forces"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
@@ -30695,7 +30695,7 @@
             "idea": "Diễn đạt lại đề: Chơi trò chơi trên màn hình cầm tay, theo người phê phán, gây hại cho cả người chơi lẫn cộng đồng rộng hơn.",
             "words": [
               "Playing games on portable screens",
-              "damages both the players themselves"
+              "damages both the players themselves and the wider community"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
@@ -31015,7 +31015,7 @@
             "idea": "Diễn đạt lại đề: Chơi trò chơi trên màn hình cầm tay, theo người phê phán, gây hại cho cả người chơi lẫn cộng đồng rộng hơn.",
             "words": [
               "Playing games on portable screens",
-              "damages both the players themselves"
+              "damages both the players themselves and the wider community"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
@@ -37288,42 +37288,41 @@
             },
             "b1_six_a_branch": {
               "section": "body1",
-              "en": "Only in a small number of independently checked, closely supervised settings should adults be allowed to attempt more demanding challenges, and then only after demonstrating the relevant ability.",
-              "vi": "Chỉ trong một số ít cơ sở được kiểm tra độc lập và giám sát chặt chẽ, người lớn mới nên được phép thử thách thức khó hơn, và khi đó cũng chỉ sau khi chứng minh năng lực liên quan.",
-              "idea": "Cơ chế: chỉ một số ít cơ sở kiểm tra độc lập, giám sát chặt mới được thử thách thức khó hơn (ý chính)",
+              "en": "Even in independently checked, closely supervised settings, a fall, equipment failure or sudden change in conditions can still kill or seriously injure a participant.",
+              "vi": "Ngay cả ở cơ sở được kiểm tra độc lập, giám sát chặt, một cú ngã, hỏng thiết bị hoặc thay đổi điều kiện đột ngột vẫn có thể giết hoặc làm người tham gia bị thương nặng.",
+              "idea": "Cơ chế: ngay cả cơ sở kiểm tra/giám sát chặt vẫn có thể chết/thương nặng",
               "words": [
-                "independently checked",
-                "more demanding challenges"
+                "independently checked, closely supervised settings",
+                "still kill or seriously injure a participant"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "Only in a small number of independently checked, closely supervised [nội dung] should adults be allowed to attempt more demanding challenges, and then only after demonstrating the relevant [nội dung]."
+              "structure": "Even in independently checked, closely supervised [nội dung], a fall, equipment failure or sudden change in conditions can still kill or seriously injure a participant."
             },
             "b1_six_a_detail": {
               "section": "body1",
-              "en": "A beginner in such a setting can practise under controlled conditions and receive feedback before any decision to proceed is made.",
-              "vi": "Người mới trong cơ sở như vậy có thể luyện trong điều kiện được kiểm soát và nhận phản hồi trước khi có quyết định cho tiếp tục.",
-              "idea": "Cụ thể hóa: người mới luyện có kiểm soát, nhận phản hồi trước khi được quyết định cho tiếp tục (ý chính)",
+              "en": "Supervision can check preparation and give feedback, but it cannot intervene in the seconds in which such an accident happens.",
+              "vi": "Giám sát có thể kiểm tra chuẩn bị và phản hồi, nhưng không thể can thiệp trong vài giây tai nạn như vậy xảy ra.",
+              "idea": "Cụ thể hóa: giám sát kiểm tra/phản hồi, không can thiệp kịp vài giây tai nạn",
               "words": [
-                "controlled conditions",
-                "receive feedback"
+                "cannot intervene in the seconds"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "A [nội dung] in such a setting can practise under controlled conditions and receive [nội dung] before any decision to proceed is made."
+              "structure": "Supervision can check preparation and give feedback, but it cannot intervene in the [nội dung] in which such an accident happens."
             },
             "b1_six_a_result": {
               "section": "body1",
-              "en": "That narrow exception does not make exceptionally dangerous sports a normal leisure option; outside those checked settings, prohibition remains the default.",
-              "vi": "Ngoại lệ hẹp đó không biến thể thao đặc biệt nguy hiểm thành lựa chọn giải trí bình thường; ngoài các cơ sở đã kiểm tra đó, cấm vẫn là mặc định.",
-              "idea": "Hệ quả: ngoại lệ hẹp không thành lựa chọn bình thường; ngoài cơ sở đã kiểm tra, cấm vẫn là mặc định (ý chính)",
+              "en": "Checked settings therefore reduce risk without removing it, which is why they should not be an exception that reopens public participation.",
+              "vi": "Vì vậy cơ sở được kiểm tra giảm rủi ro mà không loại bỏ nó, đó là lý do chúng không nên là ngoại lệ mở lại tham gia công cộng.",
+              "idea": "Hệ quả: cơ sở kiểm tra giảm không xóa rủi ro, không là ngoại lệ mở lại công cộng",
               "words": [
-                "narrow exception",
-                "prohibition remains the default"
+                "reduce risk without removing it",
+                "not be an exception that reopens public participation"
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "That narrow exception does not make exceptionally dangerous [nội dung] a normal leisure option; outside those checked settings, prohibition remains the default."
+              "structure": "Checked settings therefore reduce risk without removing it, which is why they should not be an [nội dung] that reopens public participation."
             }
           }
         },
@@ -37331,28 +37330,29 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "A presumption against allowing exceptionally risky activities is justified where accidents can endanger rescuers or draw heavily on public services despite the precautions participants take.",
-              "vi": "Có cơ sở để mặc định không cho phép những hoạt động đặc biệt nguy hiểm nếu tai nạn vẫn có thể đe dọa người cứu hộ hoặc tiêu tốn nhiều nguồn lực công dù người tham gia đã áp dụng biện pháp phòng ngừa.",
-              "idea": "Luận điểm chính: Có cơ sở để mặc định không cho phép những hoạt động đặc biệt nguy hiểm nếu tai nạn vẫn có thể đe dọa người cứu hộ hoặc tiêu tốn nhiều nguồn lực công dù người tham gia đã áp dụng biện pháp phòng ngừa (ý chính)",
+              "en": "Banning these sports as public recreation is justified because accidents can endanger rescuers and draw heavily on public services despite the precautions participants take.",
+              "vi": "Cấm những môn này như giải trí công cộng là hợp lý vì tai nạn có thể gây nguy hiểm cho người cứu hộ và tiêu tốn nhiều dịch vụ công dù người tham gia có phòng ngừa.",
+              "idea": "Thân chính: cấm giải trí công cộng vì nguy cho cứu hộ/dịch vụ công dù phòng ngừa",
               "words": [
+                "Banning these sports as public recreation is justified",
                 "endanger rescuers"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "A [nội dung] against allowing exceptionally [nội dung] activities is justified where accidents can endanger rescuers or draw heavily on public services despite the precautions participants take."
+              "structure": "Banning these sports as public recreation is justified because accidents can endanger [nội dung] and draw heavily on public services despite the precautions participants take."
             },
             "b2s2": {
               "section": "body2",
-              "en": "Minimum training, licensing, weather rules and equipment standards reduce preventable risk and stop inexperienced operators from exposing participants to unreasonable danger.",
-              "vi": "Yêu cầu đào tạo tối thiểu, cấp phép, quy tắc thời tiết và tiêu chuẩn thiết bị giúp giảm rủi ro có thể phòng tránh và ngăn đơn vị vận hành thiếu kinh nghiệm khiến người tham gia gặp nguy hiểm quá mức.",
-              "idea": "Cơ chế: Yêu cầu đào tạo tối thiểu, cấp phép, quy tắc thời tiết và tiêu chuẩn thiết bị giúp giảm rủi ro có thể phòng tránh và ngăn đơn vị vận hành thiếu kinh nghiệm khiến người tham gia gặp nguy hiểm quá mức",
+              "en": "Training, licensing and equipment standards reduce preventable risk, but they cannot remove the danger that makes these sports exceptionally risky in the first place.",
+              "vi": "Huấn luyện, cấp phép và tiêu chuẩn thiết bị giảm rủi ro phòng tránh được, nhưng không thể loại bỏ nguy hiểm khiến những môn này đặc biệt rủi ro ngay từ đầu.",
+              "idea": "Lý do trực tiếp: tiêu chuẩn giảm rủi ro phòng tránh, không xóa nguy hiểm gốc",
               "words": [
-                "equipment standards reduce preventable risk",
-                "licensing"
+                "reduce preventable risk",
+                "cannot remove the danger"
               ],
               "mark": "S2",
               "title": "Cơ chế",
-              "structure": "[nội dung] training, licensing, [nội dung] rules and equipment standards reduce preventable [nội dung] and stop inexperienced operators from exposing participants to unreasonable [nội dung]."
+              "structure": "Training, licensing and equipment standards reduce preventable [nội dung], but they cannot remove the danger that makes these sports exceptionally risky in the first place."
             },
             "b2_six_p_branch": {
               "section": "body2",
@@ -37397,27 +37397,29 @@
           "editorial_2026_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "A presumption against allowing exceptionally risky activities is justified where accidents can endanger rescuers or draw heavily on public services despite the precautions participants take.",
-              "vi": "Có cơ sở để mặc định không cho phép những hoạt động đặc biệt nguy hiểm nếu tai nạn vẫn có thể đe dọa người cứu hộ hoặc tiêu tốn nhiều nguồn lực công dù người tham gia đã áp dụng biện pháp phòng ngừa.",
-              "idea": "Luận điểm chính: Có cơ sở để mặc định không cho phép những hoạt động đặc biệt nguy hiểm nếu tai nạn vẫn có thể đe dọa người cứu hộ hoặc tiêu tốn nhiều nguồn lực công dù người tham gia đã áp dụng biện pháp phòng ngừa (ý chính)",
+              "en": "Banning these sports as public recreation is justified because accidents can endanger rescuers and draw heavily on public services despite the precautions participants take.",
+              "vi": "Cấm những môn này như giải trí công cộng là hợp lý vì tai nạn có thể gây nguy hiểm cho người cứu hộ và tiêu tốn nhiều dịch vụ công dù người tham gia có phòng ngừa.",
+              "idea": "Thân chính: cấm giải trí công cộng vì nguy cho cứu hộ/dịch vụ công dù phòng ngừa",
               "words": [
+                "Banning these sports as public recreation is justified",
                 "endanger rescuers"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "A [nội dung] against allowing exceptionally [nội dung] activities is justified where accidents can endanger rescuers or draw heavily on public services despite the precautions participants take."
+              "structure": "Banning these sports as public recreation is justified because accidents can endanger [nội dung] and draw heavily on public services despite the precautions participants take."
             },
             "b2s2": {
               "section": "body2",
-              "en": "Minimum training, licensing, weather rules and equipment standards reduce preventable risk and stop inexperienced operators from exposing participants to unreasonable danger.",
-              "vi": "Yêu cầu đào tạo tối thiểu, cấp phép, quy tắc thời tiết và tiêu chuẩn thiết bị giúp giảm rủi ro có thể phòng tránh và ngăn đơn vị vận hành thiếu kinh nghiệm khiến người tham gia gặp nguy hiểm quá mức.",
-              "idea": "Cơ chế: Yêu cầu đào tạo tối thiểu, cấp phép, quy tắc thời tiết và tiêu chuẩn thiết bị giúp giảm rủi ro có thể phòng tránh và ngăn đơn vị vận hành thiếu kinh nghiệm khiến người tham gia gặp nguy hiểm quá mức",
+              "en": "Training, licensing and equipment standards reduce preventable risk, but they cannot remove the danger that makes these sports exceptionally risky in the first place.",
+              "vi": "Huấn luyện, cấp phép và tiêu chuẩn thiết bị giảm rủi ro phòng tránh được, nhưng không thể loại bỏ nguy hiểm khiến những môn này đặc biệt rủi ro ngay từ đầu.",
+              "idea": "Lý do trực tiếp: tiêu chuẩn giảm rủi ro phòng tránh, không xóa nguy hiểm gốc",
               "words": [
-                "reduce preventable risk"
+                "reduce preventable risk",
+                "cannot remove the danger"
               ],
               "mark": "S2",
               "title": "Cơ chế",
-              "structure": "[nội dung] training, licensing, [nội dung] rules and equipment standards reduce preventable [nội dung] and stop inexperienced operators from exposing participants to unreasonable [nội dung]."
+              "structure": "Training, licensing and equipment standards reduce preventable [nội dung], but they cannot remove the danger that makes these sports exceptionally risky in the first place."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -37475,37 +37477,37 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although informed adults deserve freedom to take reasonable risks, I largely agree that exceptionally dangerous sports should generally be banned unless qualified supervision and enforceable safety standards reduce the risks to an acceptable level.",
-            "vi": "Dù người trưởng thành có đầy đủ thông tin xứng đáng được tự do chấp nhận rủi ro hợp lý, tôi phần lớn đồng ý rằng thể thao đặc biệt nguy hiểm nhìn chung nên bị cấm, trừ khi giám sát chuyên môn và tiêu chuẩn an toàn có thể thực thi giảm nguy cơ đến mức chấp nhận được.",
-            "idea": "Lập trường của bài: Dù người trưởng thành có đầy đủ thông tin xứng đáng được tự do chấp nhận rủi ro hợp lý, tôi phần lớn đồng ý rằng thể thao đặc biệt nguy hiểm nhìn chung nên bị cấm, trừ khi giám sát chuyên môn và tiêu chuẩn an toàn có thể thực thi giảm nguy cơ đến mức chấp nhận được",
+            "en": "Although informed adults deserve freedom to take reasonable risks, I largely agree that dangerous and extreme sports should be banned as public recreational activities: qualified supervision and safety standards reduce the danger but do not remove it, so they should not turn an exceptionally risky activity into a permitted one.",
+            "vi": "Dù người trưởng thành có đầy đủ thông tin xứng đáng được tự do chấp nhận rủi ro hợp lý, tôi phần lớn đồng ý rằng thể thao nguy hiểm và mạo hiểm nên bị cấm như hoạt động giải trí công cộng: giám sát chuyên môn và tiêu chuẩn an toàn giảm nguy hiểm nhưng không loại bỏ nó, nên không nên biến hoạt động đặc biệt rủi ro thành hoạt động được phép.",
+            "idea": "Lập trường phần lớn đồng ý: cấm như giải trí công cộng, giám sát giảm nhưng không xóa nguy hiểm",
             "words": [
-              "enforceable safety standards",
-              "deserve freedom to take reasonable risks"
+              "banned as public recreational activities",
+              "reduce the danger but do not remove it"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although informed adults deserve [nội dung] to take reasonable risks, I largely agree that exceptionally dangerous sports should generally be banned unless qualified [nội dung] and enforceable [nội dung] standards reduce the risks to an acceptable [nội dung]."
+            "structure": "Although informed adults deserve freedom to take reasonable risks, I largely agree that dangerous and extreme sports should be banned as public recreational [nội dung]: qualified supervision and safety standards reduce the danger but do not remove it, so they should not turn an exceptionally risky activity into a permitted one."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Most exceptionally dangerous activities should remain prohibited unless independently checked safety measures justify a limited exception; personal choice alone does not remove the costs imposed on rescuers and public services. I largely agree that exceptionally dangerous sports should generally be banned unless qualified supervision and enforceable safety standards reduce the risks to an acceptable level.",
-            "vi": "Phần lớn hoạt động đặc biệt nguy hiểm nên tiếp tục bị cấm, trừ khi biện pháp an toàn được kiểm tra độc lập đủ cơ sở cho ngoại lệ hạn chế; lựa chọn cá nhân đơn thuần không xóa bỏ chi phí gây ra cho cứu hộ và dịch vụ công. Tôi phần lớn đồng ý rằng thể thao đặc biệt nguy hiểm nhìn chung nên bị cấm, trừ khi giám sát chuyên môn và tiêu chuẩn an toàn có thể thực thi giảm nguy cơ đến mức chấp nhận được.",
-            "idea": "Khép lập luận: Phần lớn hoạt động đặc biệt nguy hiểm nên tiếp tục bị cấm, trừ khi biện pháp an toàn được kiểm tra độc lập đủ cơ sở cho ngoại lệ hạn chế; lựa chọn cá nhân đơn thuần không xóa bỏ chi phí gây ra cho cứu hộ và dịch vụ công. Tôi phần lớn đồng ý rằng thể thao đặc biệt nguy hiểm nhìn chung nên bị cấm, trừ khi giám sát chuyên môn và tiêu chuẩn an toàn có thể thực thi giảm nguy cơ đến mức chấp nhận được",
+            "en": "I largely agree that dangerous and extreme sports should be banned as public recreation. Supervision and safety standards reduce the risk without removing it, and personal choice does not remove the costs imposed on rescuers and public services; only closed professional or scientific work, not public participation, should fall outside the ban.",
+            "vi": "Tôi phần lớn đồng ý rằng thể thao nguy hiểm và mạo hiểm nên bị cấm như giải trí công cộng. Giám sát và tiêu chuẩn an toàn giảm rủi ro mà không loại bỏ nó, và lựa chọn cá nhân không xóa bỏ chi phí gây ra cho cứu hộ và dịch vụ công; chỉ công việc chuyên nghiệp hoặc khoa học khép kín, không phải tham gia công cộng, nên nằm ngoài lệnh cấm.",
+            "idea": "Khép phần lớn đồng ý: cấm giải trí công cộng, an toàn không xóa rủi ro, chỉ việc chuyên nghiệp/khoa học khép kín ngoài cấm",
             "words": [
-              "largely agree",
-              "checked safety measures justify a limited exception"
+              "banned as public recreation",
+              "only closed professional or scientific work"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Most exceptionally dangerous activities should remain prohibited unless independently checked [nội dung] measures justify a limited [nội dung]; personal [nội dung] alone does not remove the costs imposed on rescuers and public services. I largely agree that exceptionally dangerous sports should generally be banned unless qualified [nội dung] and enforceable [nội dung] standards reduce the risks to an acceptable [nội dung]."
+            "structure": "I largely agree that dangerous and extreme sports should be banned as public [nội dung]. Supervision and safety standards reduce the risk without removing it, and personal choice does not remove the costs imposed on rescuers and public services; only closed professional or scientific work, not public participation, should fall outside the ban."
           }
         },
         "route_labels": {
           "body1": {
             "primary": "Chính — cùng một môn thể thao có thể có rủi ro rất khác ở cơ sở có giám sát và nơi biệt lập",
-            "editorial_2026_alternative": "Thay thế — chỉ một số ít cơ sở kiểm tra độc lập, giám sát chặt mới là ngoại lệ hẹp; ngoài đó cấm vẫn là mặc định"
+            "editorial_2026_alternative": "Thay thế — ngay cả cơ sở kiểm tra độc lập, giám sát chặt vẫn giảm mà không xóa rủi ro, nên không là ngoại lệ"
           },
           "body2": {
             "primary": "Chính — tai nạn nơi biệt lập vẫn có thể đặt người cứu hộ vào rủi ro",
@@ -47732,7 +47734,7 @@
               "idea": "Cơ chế: Một trò chơi định kỳ mà trẻ tự chọn tham gia tạo lý do để vận động và cơ hội hợp tác với bạn cùng lớp (ý chính)",
               "words": [
                 "cooperate with classmates",
-                "a reason to move"
+                "a reason to move and a chance to cooperate"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -47920,7 +47922,7 @@
               "idea": "Cơ chế: Một trò chơi định kỳ mà trẻ tự chọn tham gia tạo lý do để vận động và cơ hội hợp tác với bạn cùng lớp (ý chính)",
               "words": [
                 "cooperate with classmates",
-                "a reason to move"
+                "a reason to move and a chance to cooperate"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -48727,7 +48729,7 @@
               "vi": "Yêu cầu đó khi ấy sẽ tạo thiếu hụt trước và giảm phát thải chỉ đến sau, vì vậy tốc độ giảm nên do từng nước đặt theo năng lực thay vì áp đặt ngay lập tức lên mọi quốc gia.",
               "idea": "Hệ quả: yêu cầu ngay tạo thiếu hụt trước, tốc độ giảm nên đặt theo năng lực từng nước",
               "words": [
-                "create shortages first and reductions",
+                "create shortages first and reductions only later",
                 "should be set nationally"
               ],
               "mark": "S5",
@@ -57017,7 +57019,7 @@
               "vi": "Khi doanh nghiệp thay xe tải nhẹ, giá nhiên liệu tăng kéo dài có thể khiến mẫu tiết kiệm nhiên liệu có chi phí vận hành thấp hơn qua nhiều năm sử dụng.",
               "idea": "Cơ chế: Khi doanh nghiệp thay xe tải nhẹ, giá nhiên liệu tăng kéo dài có thể khiến mẫu tiết kiệm nhiên liệu có chi phí vận hành thấp hơn qua nhiều năm sử dụng",
               "words": [
-                "run over the years",
+                "cheaper to run over the years it will be used",
                 "sustained rise in fuel prices"
               ],
               "mark": "S3",
@@ -57030,8 +57032,8 @@
               "vi": "Chủ doanh nghiệp có thêm lý do so sánh chi phí nhiên liệu suốt vòng đời cùng với giá mua.",
               "idea": "Cụ thể hóa: Chủ doanh nghiệp có thêm lý do so sánh chi phí nhiên liệu suốt vòng đời cùng với giá mua (ý chính)",
               "words": [
-                "lifetime fuel costs alongside the purchase",
-                "purchase price"
+                "more reason to compare lifetime fuel costs",
+                "alongside the purchase price"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
@@ -57472,7 +57474,7 @@
               "vi": "Khi doanh nghiệp thay xe tải nhẹ, giá nhiên liệu tăng kéo dài có thể khiến mẫu tiết kiệm nhiên liệu có chi phí vận hành thấp hơn qua nhiều năm sử dụng.",
               "idea": "Cơ chế: Khi doanh nghiệp thay xe tải nhẹ, giá nhiên liệu tăng kéo dài có thể khiến mẫu tiết kiệm nhiên liệu có chi phí vận hành thấp hơn qua nhiều năm sử dụng",
               "words": [
-                "run over the years",
+                "cheaper to run over the years it will be used",
                 "sustained rise in fuel prices"
               ],
               "mark": "S3",
@@ -57485,8 +57487,8 @@
               "vi": "Chủ doanh nghiệp có thêm lý do so sánh chi phí nhiên liệu suốt vòng đời cùng với giá mua.",
               "idea": "Cụ thể hóa: Chủ doanh nghiệp có thêm lý do so sánh chi phí nhiên liệu suốt vòng đời cùng với giá mua (ý chính)",
               "words": [
-                "lifetime fuel costs alongside the purchase",
-                "purchase price"
+                "more reason to compare lifetime fuel costs",
+                "alongside the purchase price"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
@@ -58145,7 +58147,7 @@
               "vi": "Khi đó, em có mục tiêu thực tế và lý do luyện tiếp dù không theo đuổi chứng chỉ nâng cao.",
               "idea": "Hệ quả: Em có mục tiêu thực tế và lý do luyện tiếp dù không theo đuổi chứng chỉ nâng cao",
               "words": [
-                "realistic goal",
+                "realistic goal and a reason to continue practising",
                 "advanced qualification"
               ],
               "mark": "S5",
@@ -59019,7 +59021,7 @@
               "idea": "Lý do trực tiếp: Khi các nhu cầu tài chính cơ bản đã được đáp ứng, tăng lương có thể ít tác dụng trong việc giữ một người tiếp tục đi làm hơn lịch làm ổn định hoặc cơ hội thực sự để đảm nhận công việc có yêu cầu cao hơn",
               "words": [
                 "Once basic financial needs",
-                "predictable hours"
+                "predictable hours or a credible chance to take on more demanding work"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -59208,7 +59210,7 @@
               "idea": "Lý do trực tiếp: Khi các nhu cầu tài chính cơ bản đã được đáp ứng, tăng lương có thể ít tác dụng trong việc giữ một người tiếp tục đi làm hơn lịch làm ổn định hoặc cơ hội thực sự để đảm nhận công việc có yêu cầu cao hơn",
               "words": [
                 "Once basic financial needs",
-                "predictable hours"
+                "predictable hours or a credible chance to take on more demanding work"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -60447,31 +60449,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although hard work and determination are major drivers of success, I give more weight to money and appearance in settings where costs or first impressions can keep capable people from being considered at all.",
-            "vi": "Dù chăm chỉ và quyết tâm là những động lực chính dẫn đến thành công, tôi đánh giá cao hơn ảnh hưởng của tiền bạc và ngoại hình trong những môi trường mà chi phí hoặc ấn tượng ban đầu có thể khiến người có năng lực bị loại trước cả khi được xem xét.",
-            "idea": "Nghiêng B khi chi phí/ấn tượng loại người giỏi",
+            "en": "Although hard work and determination are major drivers of success, I give more weight in general to money and appearance, because costs and first impressions decide who is considered for an opportunity at all.",
+            "vi": "Dù chăm chỉ và quyết tâm là động lực lớn của thành công, tôi coi tiền và ngoại hình quan trọng hơn nói chung, vì chi phí và ấn tượng đầu quyết định ai được cân nhắc cho một cơ hội.",
+            "idea": "Lập trường B: tiền/ngoại hình quan trọng hơn nói chung vì quyết định được cân nhắc",
             "words": [
-              "major drivers of success",
-              "give more weight"
+              "give more weight in general to money and appearance",
+              "decide who is considered for an opportunity"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although hard work and [nội dung] are major drivers of [nội dung], I give more [nội dung] to money and [nội dung] in settings where costs or first impressions can keep capable [nội dung] from being considered at all."
+            "structure": "Although hard work and determination are major drivers of success, I give more weight in general to money and appearance, because costs and first impressions decide who is considered for an [nội dung] at all."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I give greater weight to advantages that determine access, especially where applicants face substantial costs or are screened before their work is seen. Hard work matters once people can use it, but it cannot always secure that first opportunity.",
-            "vi": "Tôi coi trọng hơn lợi thế quyết định tiếp cận, nhất là khi ứng viên chịu chi phí lớn hay bị lọc trước khi sản phẩm được xem. Chăm chỉ có ích khi có cơ hội dùng nó, nhưng không phải lúc nào cũng giành được cơ hội đầu.",
-            "idea": "Kết nghiêng B: Tôi coi trọng hơn lợi thế quyết định tiếp cận, nhất là khi ứng viên chịu chi phí lớn hay bị lọc trước khi sản phẩm được xem. Chăm chỉ có ích khi có cơ hội dùng nó, nhưng không phải lúc nào cũng giành được cơ hội đầu",
+            "en": "I give greater weight in general to advantages that determine access: money and appearance decide whose work is seen at all, while hard work matters only once that first opportunity has been secured.",
+            "vi": "Tôi coi lợi thế quyết định tiếp cận quan trọng hơn nói chung: tiền và ngoại hình quyết định công việc của ai được nhìn thấy, trong khi chăm chỉ chỉ quan trọng khi cơ hội đầu tiên đã được bảo đảm.",
+            "idea": "Khép lập luận B: lợi thế tiếp cận quan trọng hơn nói chung",
             "words": [
-              "that first opportunity",
-              "face substantial costs"
+              "greater weight in general to advantages that determine access",
+              "decide whose work is seen at all"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I give greater [nội dung] to advantages that determine [nội dung], especially where applicants face substantial costs or are screened before their work is seen. Hard work matters once people can use it, but it cannot always secure that first [nội dung]."
+            "structure": "I give greater weight in general to advantages that determine [nội dung]: money and appearance decide whose work is seen at all, while hard work matters only once that first opportunity has been secured."
           }
         },
         "route_labels": {
@@ -64962,7 +64964,7 @@
               "vi": "Việc đó có thể tránh lỡ lịch hẹn hoặc mất công đến ga đã đóng.",
               "idea": "Tránh lỡ hẹn, chuyến thừa tới ga đóng",
               "words": [
-                "missed appointment",
+                "missed appointment or an unnecessary trip",
                 "unnecessary trip"
               ],
               "mark": "S5",
@@ -65071,7 +65073,7 @@
             "idea": "Khép lập luận: Tôi phần lớn không đồng ý theo dõi tin là phí thời gian. Cập nhật lặp hoặc giật gân ít bổ sung, nhưng tin đáng tin đổi điều người ta làm hằng ngày và giúp đánh giá quyết định được đưa ra thay họ",
             "words": [
               "reliable coverage",
-              "judge decisions made"
+              "judge decisions made on their behalf"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
@@ -65251,7 +65253,7 @@
               "vi": "Khi chiến thắng trở thành thước đo duy nhất của giá trị bản thân hoặc con đường duy nhất để được công nhận, mỗi người có thể ít sẵn lòng chia sẻ thông tin hoặc giúp đỡ đồng nghiệp.",
               "idea": "Thắng thành thước đo tự trọng: ít chia sẻ, giúp đồng nghiệp",
               "words": [
-                "sole measure of self-worth",
+                "sole measure of self-worth or the only route to recognition",
                 "share information"
               ],
               "mark": "S2",
@@ -65318,7 +65320,7 @@
               "vi": "Khi chiến thắng trở thành thước đo duy nhất của giá trị bản thân hoặc con đường duy nhất để được công nhận, mỗi người có thể ít sẵn lòng chia sẻ thông tin hoặc giúp đỡ đồng nghiệp.",
               "idea": "Lý do trực tiếp: Khi chiến thắng trở thành thước đo duy nhất của giá trị bản thân hoặc con đường duy nhất để được công nhận, mỗi người có thể ít sẵn lòng chia sẻ thông tin hoặc giúp đỡ đồng nghiệp",
               "words": [
-                "sole measure of self-worth"
+                "sole measure of self-worth or the only route to recognition"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -67082,7 +67084,7 @@
               "idea": "Cơ chế: cập nhật địa chỉ trong hồ sơ xác minh chung",
               "words": [
                 "update the address",
-                "verified record used"
+                "verified record used by its authorised support staff"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -67536,7 +67538,7 @@
               "idea": "Cơ chế: cập nhật địa chỉ trong hồ sơ xác minh chung",
               "words": [
                 "update the address",
-                "verified record used"
+                "verified record used by its authorised support staff"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -68351,7 +68353,7 @@
               "section": "body1",
               "en": "Supporters of engaging, audience-focused museums argue that visits to museums should be engaging experiences that attract a broad public audience.",
               "vi": "Người ủng hộ bảo tàng hấp dẫn, hướng tới công chúng cho rằng chuyến tham quan bảo tàng nên là trải nghiệm hấp dẫn thu hút công chúng rộng rãi.",
-              "idea": "Quan điểm A: chuyến tham quan hấp dẫn thu hút công chúng",
+              "idea": "Tích hợp phía A: thưởng thức gánh phần đáng kể mục đích, chuyến hấp dẫn thu hút công chúng",
               "words": [
                 "Supporters of engaging, audience-focused museums",
                 "engaging experiences that attract"
@@ -68418,7 +68420,7 @@
               "section": "body1",
               "en": "Supporters of engaging, audience-focused museums argue that visits to museums should be engaging experiences that attract a broad public audience.",
               "vi": "Người ủng hộ bảo tàng hấp dẫn, hướng tới công chúng cho rằng chuyến tham quan bảo tàng nên là trải nghiệm hấp dẫn thu hút công chúng rộng rãi.",
-              "idea": "Quan điểm A: chuyến tham quan hấp dẫn thu hút công chúng",
+              "idea": "Tích hợp phía A: thưởng thức gánh phần đáng kể mục đích, chuyến hấp dẫn thu hút công chúng",
               "words": [
                 "audience-focused museums",
                 "engaging experiences that attract"
@@ -68660,12 +68662,12 @@
         },
         "route_labels": {
           "body1": {
-            "primary": "Chính — ví dụ bảo tàng giao thông: mô hình ga đông",
-            "alternative": "Thay thế — khách lần đầu có thể không biết bắt đầu ở đâu trong tòa nhà đầy nhãn chuyên môn và hiện vật xa lạ"
+            "primary": "Chính — phía thưởng thức, một phần đáng kể của mục đích: ví dụ bảo tàng giao thông, mô hình ga đông",
+            "alternative": "Thay thế — phía thưởng thức, một phần đáng kể của mục đích: khách lần đầu có thể không biết bắt đầu ở đâu"
           },
           "body2": {
-            "primary": "Chính — ví dụ hai lá thư cùng sự kiện, vị trí khác",
-            "alternative": "Thay thế — bảo tàng giữ khung cửi có thể ghi lại ai dùng nó, họ làm gì và thành phẩm được bán ra sao"
+            "primary": "Chính — phía giáo dục, một phần đáng kể của mục đích: ví dụ hai lá thư cùng sự kiện, vị trí khác",
+            "alternative": "Thay thế — phía giáo dục, một phần đáng kể của mục đích: bảo tàng giữ khung cửi ghi lại ai dùng, làm gì, bán ra sao"
           }
         }
       }
@@ -77409,7 +77411,7 @@
               "vi": "Hiện vật nghi lễ bị lấy không có đồng thuận có thể vẫn được trưng công khai dù cộng đồng xuất xứ cho rằng không phù hợp để trưng bày.",
               "idea": "Hiện vật nghi lễ trưng bày trái ý cộng đồng",
               "words": [
-                "ceremonial object taken",
+                "ceremonial object taken without consent",
                 "unsuitable for exhibition"
               ],
               "mark": "S3",
@@ -77597,7 +77599,7 @@
               "vi": "Hiện vật nghi lễ bị lấy không có đồng thuận có thể vẫn được trưng công khai dù cộng đồng xuất xứ cho rằng không phù hợp để trưng bày.",
               "idea": "Hiện vật nghi lễ trưng bày trái ý cộng đồng",
               "words": [
-                "ceremonial object taken",
+                "ceremonial object taken without consent",
                 "unsuitable for exhibition"
               ],
               "mark": "S3",
@@ -78564,7 +78566,7 @@
               "idea": "Loại bỏ tội phạm bạo lực, công lý cho nạn nhân",
               "words": [
                 "violent offenders",
-                "provides justice to victims"
+                "provides justice to victims and their families"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -79020,7 +79022,7 @@
               "idea": "Loại bỏ tội phạm bạo lực, công lý cho nạn nhân",
               "words": [
                 "violent offenders",
-                "provides justice to victims"
+                "provides justice to victims and their families"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -80231,7 +80233,7 @@
               "idea": "Không biết tin hiện tại hay sự việc cũ",
               "words": [
                 "only the copy",
-                "current event"
+                "current event or an older incident"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
@@ -80684,7 +80686,7 @@
               "idea": "Không biết tin hiện tại hay sự việc cũ",
               "words": [
                 "only the copy",
-                "current event"
+                "current event or an older incident"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
@@ -82808,7 +82810,7 @@
               "idea": "Công bằng tạo niềm tin lẫn nhau/nhà nước",
               "words": [
                 "applied fairly",
-                "trust one another"
+                "trust one another and the state"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -85543,7 +85545,7 @@
               "idea": "Hệ quả: Thành phố có thể cần ít đất mới hơn cho nhà ở và các tuyến đường phục vụ mở rộng ra ngoài (ý chính)",
               "words": [
                 "roads that would serve an outward expansion",
-                "additional land for housing"
+                "additional land for housing and the roads"
               ],
               "mark": "S6",
               "title": "Hệ quả",
@@ -86012,7 +86014,7 @@
               "idea": "Hệ quả: Thành phố có thể cần ít đất mới hơn cho nhà ở và các tuyến đường phục vụ mở rộng ra ngoài (ý chính)",
               "words": [
                 "roads that would serve an outward expansion",
-                "additional land for housing"
+                "additional land for housing and the roads"
               ],
               "mark": "S6",
               "title": "Hệ quả",
@@ -86347,7 +86349,7 @@
               "idea": "Hệ quả: Thành phố có thể cần ít đất mới hơn cho nhà ở và các tuyến đường phục vụ mở rộng ra ngoài (ý chính)",
               "words": [
                 "roads that would serve an outward expansion",
-                "additional land for housing"
+                "additional land for housing and the roads"
               ],
               "mark": "S6",
               "title": "Hệ quả",
@@ -105791,16 +105793,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I give priority to urgent needs on Earth where research would delay a project with a clear and timely public benefit. The search can still have scientific value, but its scale should reflect how much must be given up and what usable evidence it is expected to produce.",
-            "vi": "Tôi ưu tiên nhu cầu gấp trên Trái Đất khi nghiên cứu làm chậm dự án có lợi ích công rõ và kịp. Việc tìm vẫn có giá trị khoa học, nhưng quy mô cần phản ánh phải bỏ bao nhiêu và dự kiến tạo chứng cứ dùng được gì.",
-            "idea": "Kết luận B: ưu tiên nhu cầu gấp, quy mô theo chi phí cơ hội",
+            "en": "I give priority in general to urgent needs on Earth: the search can still have scientific value, but its scale should reflect how much must be given up and what usable evidence it is expected to produce.",
+            "vi": "Tôi ưu tiên nhu cầu cấp thiết trên Trái Đất nói chung: việc tìm kiếm vẫn có thể có giá trị khoa học, nhưng quy mô của nó nên phản ánh điều phải từ bỏ và chứng cứ dùng được kỳ vọng tạo ra.",
+            "idea": "Khép lập luận B: ưu tiên Trái Đất nói chung, quy mô tìm kiếm theo chi phí cơ hội/chứng cứ",
             "words": [
-              "priority to urgent needs",
-              "timely public benefit"
+              "give priority in general to urgent needs on Earth",
+              "how much must be given up"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I give [nội dung] to urgent needs on [nội dung] where research would delay a [nội dung] with a clear and timely public benefit. The search can still have scientific value, but its [nội dung] should reflect how much must be given up and what usable [nội dung] it is expected to produce."
+            "structure": "I give priority in general to urgent needs on Earth: the search can still have scientific [nội dung], but its scale should reflect how much must be given up and what usable evidence it is expected to produce."
           }
         },
         "route_labels": {
@@ -106094,7 +106096,7 @@
               "vi": "Quay lại sau để xem điều gì có ích có thể cho độc giả cái nhìn đầy đủ hơn về sự kiện và hệ quả.",
               "idea": "Hệ quả: Quay lại sau để xem điều gì có ích có thể cho độc giả cái nhìn đầy đủ hơn về sự kiện và hệ quả (ý chính)",
               "words": [
-                "a fuller account of the event",
+                "a fuller account of the event and its consequences",
                 "give readers a fuller account"
               ],
               "mark": "S6",
@@ -107623,7 +107625,7 @@
               "idea": "Tuân thủ áp đặt ngăn chọn giáo dục/nghề/quan hệ/bản sắc",
               "words": [
                 "conformity is enforced",
-                "regardless of harm"
+                "regardless of harm or preference"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -107688,7 +107690,7 @@
               "vi": "Nếu sự tuân thủ bị áp đặt bất kể tác hại hay sở thích, con người có thể bị ngăn chọn giáo dục, nghề nghiệp, mối quan hệ hoặc bản sắc phù hợp.",
               "idea": "Lý do trực tiếp: Ép tuân thủ bất kể tác hại hoặc sở thích có thể ngăn người trẻ chọn giáo dục, nghề nghiệp, quan hệ hoặc bản sắc phù hợp",
               "words": [
-                "enforced regardless of harm"
+                "enforced regardless of harm or preference"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -107812,7 +107814,7 @@
               "idea": "Tuân thủ áp đặt ngăn chọn giáo dục/nghề/quan hệ/bản sắc",
               "words": [
                 "conformity is enforced",
-                "regardless of harm"
+                "regardless of harm or preference"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -107877,7 +107879,7 @@
               "vi": "Nếu sự tuân thủ bị áp đặt bất kể tác hại hay sở thích, con người có thể bị ngăn chọn giáo dục, nghề nghiệp, mối quan hệ hoặc bản sắc phù hợp.",
               "idea": "Lý do trực tiếp: Ép tuân thủ bất kể tác hại hoặc sở thích có thể ngăn người trẻ chọn giáo dục, nghề nghiệp, quan hệ hoặc bản sắc phù hợp",
               "words": [
-                "enforced regardless of harm"
+                "enforced regardless of harm or preference"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -108270,7 +108272,7 @@
               "idea": "Tuân thủ áp đặt ngăn chọn giáo dục/nghề/quan hệ/bản sắc",
               "words": [
                 "conformity is enforced",
-                "regardless of harm"
+                "regardless of harm or preference"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -108335,7 +108337,7 @@
               "vi": "Nếu sự tuân thủ bị áp đặt bất kể tác hại hay sở thích, con người có thể bị ngăn chọn giáo dục, nghề nghiệp, mối quan hệ hoặc bản sắc phù hợp.",
               "idea": "Lý do trực tiếp: Ép tuân thủ bất kể tác hại hoặc sở thích có thể ngăn người trẻ chọn giáo dục, nghề nghiệp, quan hệ hoặc bản sắc phù hợp",
               "words": [
-                "enforced regardless of harm"
+                "enforced regardless of harm or preference"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -108413,16 +108415,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I give priority to individual freedom where a traditional expectation would shape a choice with lasting consequences. Shared customs can still support belonging and learning, and allowing people to adapt them can preserve what remains valuable.",
-            "vi": "Tôi ưu tiên tự do cá nhân khi kỳ vọng truyền thống định hình lựa chọn có hậu quả lâu. Tập quán chung vẫn giúp gắn bó và học, và cho điều chỉnh giữ phần còn giá trị.",
-            "idea": "Kết luận B: ưu tiên tự do khi lựa chọn hậu quả lâu",
+            "en": "I give priority in general to individual freedom: shared customs can still support belonging and learning, and allowing people to adapt them can preserve what remains valuable, but a traditional expectation should not shape a young person's lasting choices for them.",
+            "vi": "Tôi ưu tiên tự do cá nhân nói chung: tập quán chung vẫn có thể hỗ trợ cảm giác thuộc về và học hỏi, và cho phép mọi người thích ứng chúng có thể giữ điều còn giá trị, nhưng kỳ vọng truyền thống không nên định hình lựa chọn lâu dài của người trẻ thay họ.",
+            "idea": "Khép lập luận B: tự do cá nhân ưu tiên nói chung, tập quán thích ứng giữ phần giá trị",
             "words": [
-              "priority to individual freedom",
-              "lasting consequences"
+              "give priority in general to individual freedom",
+              "should not shape a young person's lasting choices"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I give [nội dung] to individual [nội dung] where a traditional [nội dung] would shape a [nội dung] with lasting consequences. Shared customs can still support belonging and learning, and allowing [nội dung] to adapt them can preserve what remains valuable."
+            "structure": "I give priority in general to individual [nội dung]: shared customs can still support belonging and learning, and allowing people to adapt them can preserve what remains valuable, but a traditional expectation should not shape a young person's lasting choices for them."
           }
         },
         "route_labels": {
@@ -108771,94 +108773,96 @@
           "primary": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of imprisonment argue that prison serves essential functions such as protecting society and deterring crime.",
-              "vi": "Người ủng hộ hình phạt tù cho rằng tù giam phục vụ các chức năng thiết yếu như bảo vệ xã hội và răn đe tội phạm.",
-              "idea": "Quan điểm A: tù bảo vệ xã hội, răn đe",
+              "en": "Prison must retain a substantial role, not only for serious or dangerous crimes but also when a minor offender repeatedly breaks the law.",
+              "vi": "Tù phải giữ vai trò đáng kể, không chỉ với tội nghiêm trọng hoặc nguy hiểm mà cả khi người phạm tội nhẹ liên tục vi phạm pháp luật.",
+              "idea": "Tích hợp phía A: tù giữ phần đáng kể, gồm tái phạm nhẹ",
               "words": [
-                "protecting society",
-                "deterring crime"
+                "Prison must retain a substantial role",
+                "repeatedly breaks the law"
               ],
               "mark": "S1",
               "title": "Luận điểm chính (quan điểm A)",
-              "structure": "Supporters of imprisonment argue that [nội dung] serves essential functions such as protecting [nội dung] and deterring [nội dung]."
+              "structure": "Prison must retain a substantial [nội dung], not only for serious or dangerous crimes but also when a minor offender repeatedly breaks the law."
             },
             "b1s2": {
               "section": "body1",
-              "en": "Supporters of fixed prison sentences argue that a certain prison sentence deters offending, and that applying the same penalty to every conviction shows the law treats all offending seriously.",
-              "vi": "Người ủng hộ án tù cố định cho rằng một án tù chắc chắn sẽ răn đe hành vi phạm tội, và việc áp dụng cùng một hình phạt cho mọi bản án cho thấy pháp luật xem mọi hành vi phạm tội đều nghiêm trọng.",
-              "idea": "Án tù chắc chắn răn đe, đối xử nhất quán",
+              "en": "A certain custodial sentence for repeat minor offending deters further offences and shows that alternatives are a first chance, not a permanent exemption from prison.",
+              "vi": "Án giam giữ chắc chắn cho phạm tội nhẹ lặp lại răn đe tội tiếp theo và cho thấy hình phạt thay thế là cơ hội đầu tiên, không phải miễn trừ tù vĩnh viễn.",
+              "idea": "Lý do trực tiếp: tù chắc chắn cho tái phạm nhẹ, thay thế là cơ hội đầu không miễn trừ vĩnh viễn",
               "words": [
-                "deters offending",
-                "same penalty to every conviction"
+                "certain custodial sentence for repeat minor offending",
+                "not a permanent exemption from prison"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Supporters of fixed [nội dung] sentences argue that a certain [nội dung] deters offending, and that applying the same [nội dung] to every [nội dung] shows the [nội dung] treats all offending seriously."
+              "structure": "A certain custodial sentence for repeat minor offending deters further offences and shows that alternatives are a first chance, not a permanent [nội dung] from prison."
             },
             "b1_six_p_branch": {
               "section": "body1",
-              "en": "Supporters of universal imprisonment may object when two people convicted of similar offences receive sanctions that seem very different.",
-              "vi": "Người ủng hộ giam giữ mọi người phạm tội có thể phản đối khi hai người bị kết án vì hành vi tương tự nhận hình phạt có vẻ rất khác.",
-              "idea": "Phản đối chế tài khác nhau cho tội tương tự",
+              "en": "Two people convicted of similar minor offences may therefore receive different sanctions when one is a first offender and the other keeps reoffending.",
+              "vi": "Vì vậy hai người bị kết án tội nhẹ tương tự có thể nhận chế tài khác nhau khi một người phạm lần đầu và người kia cứ tái phạm.",
+              "idea": "Cơ chế: tội nhẹ tương tự, chế tài khác theo lần đầu/tái phạm",
               "words": [
-                "universal imprisonment",
-                "similar offences"
+                "similar minor offences",
+                "one is a first offender and the other keeps reoffending"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "Supporters of universal imprisonment may object when [nội dung] convicted of similar offences receive sanctions that seem very different."
+              "structure": "Two people convicted of similar minor offences may therefore receive different [nội dung] when one is a first offender and the other keeps reoffending."
             },
             "b1_six_p_detail": {
               "section": "body1",
-              "en": "A common custodial rule would make the type of penalty easy to predict in both cases.",
-              "vi": "Quy tắc giam giữ chung sẽ làm loại hình phạt dễ dự đoán ở cả hai trường hợp.",
-              "idea": "Quy tắc giam giữ chung dễ dự đoán",
+              "en": "The difference is predictable in advance: a first minor offence brings a supervised community sentence, and repeated minor offending brings custody.",
+              "vi": "Khác biệt dự đoán được trước: tội nhẹ lần đầu mang án cộng đồng có giám sát, và phạm tội nhẹ lặp lại mang giam giữ.",
+              "idea": "Cụ thể hóa: dự đoán được, lần đầu cộng đồng, lặp lại giam giữ",
               "words": [
-                "common custodial rule",
-                "easy to predict"
+                "difference is predictable in advance",
+                "repeated minor offending brings custody"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "A common custodial rule would make the [nội dung] of [nội dung] easy to predict in both cases."
+              "structure": "The difference is predictable in advance: a first minor offence brings a supervised community sentence, and repeated minor offending brings [nội dung]."
             },
             "b1_six_p_result": {
               "section": "body1",
-              "en": "To these supporters, that predictability can signal that the law treats comparable cases alike.",
-              "vi": "Với người ủng hộ, tính dự đoán có thể cho thấy luật đối xử giống nhau với vụ tương đương.",
-              "idea": "Hệ quả: Tính dự đoán có thể cho thấy luật đối xử giống nhau với vụ tương đương",
+              "en": "That predictability treats comparable histories alike while still reserving prison for those who have already had a community chance.",
+              "vi": "Khả năng dự đoán đó đối xử như nhau với tiền sử tương tự đồng thời vẫn dành tù cho người đã có cơ hội cộng đồng.",
+              "idea": "Hệ quả: tiền sử tương tự như nhau, tù dành người đã có cơ hội",
               "words": [
-                "predictability",
-                "comparable cases alike"
+                "treats comparable histories alike",
+                "already had a community chance"
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "To these supporters, that [nội dung] can signal that the [nội dung] treats comparable cases alike."
+              "structure": "That predictability treats comparable histories alike while still reserving prison for those who have already had a community [nội dung]."
             }
           },
           "alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of imprisonment argue that prison serves essential functions such as protecting society and deterring crime.",
-              "vi": "Người ủng hộ hình phạt tù cho rằng tù giam phục vụ các chức năng thiết yếu như bảo vệ xã hội và răn đe tội phạm.",
-              "idea": "Quan điểm thứ nhất: Người ủng hộ hình phạt tù cho rằng tù giam phục vụ các chức năng thiết yếu như bảo vệ xã hội và răn đe tội phạm",
+              "en": "Prison must retain a substantial role, not only for serious or dangerous crimes but also when a minor offender repeatedly breaks the law.",
+              "vi": "Tù phải giữ vai trò đáng kể, không chỉ với tội nghiêm trọng hoặc nguy hiểm mà cả khi người phạm tội nhẹ liên tục vi phạm pháp luật.",
+              "idea": "Tích hợp phía A: tù giữ phần đáng kể, gồm tái phạm nhẹ",
               "words": [
-                "serves essential functions"
+                "Prison must retain a substantial role",
+                "repeatedly breaks the law"
               ],
               "mark": "S1",
               "title": "Luận điểm chính (quan điểm A)",
-              "structure": "Supporters of imprisonment argue that [nội dung] serves essential functions such as protecting [nội dung] and deterring [nội dung]."
+              "structure": "Prison must retain a substantial [nội dung], not only for serious or dangerous crimes but also when a minor offender repeatedly breaks the law."
             },
             "b1s2": {
               "section": "body1",
-              "en": "Supporters of fixed prison sentences argue that a certain prison sentence deters offending, and that applying the same penalty to every conviction shows the law treats all offending seriously.",
-              "vi": "Người ủng hộ án tù cố định cho rằng một án tù chắc chắn sẽ răn đe hành vi phạm tội, và việc áp dụng cùng một hình phạt cho mọi bản án cho thấy pháp luật xem mọi hành vi phạm tội đều nghiêm trọng.",
-              "idea": "Án tù chắc chắn răn đe, đối xử nhất quán",
+              "en": "A certain custodial sentence for repeat minor offending deters further offences and shows that alternatives are a first chance, not a permanent exemption from prison.",
+              "vi": "Án giam giữ chắc chắn cho phạm tội nhẹ lặp lại răn đe tội tiếp theo và cho thấy hình phạt thay thế là cơ hội đầu tiên, không phải miễn trừ tù vĩnh viễn.",
+              "idea": "Lý do trực tiếp: tù chắc chắn cho tái phạm nhẹ, thay thế là cơ hội đầu không miễn trừ vĩnh viễn",
               "words": [
-                "a certain prison sentence"
+                "certain custodial sentence for repeat minor offending",
+                "not a permanent exemption from prison"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Supporters of fixed [nội dung] sentences argue that a certain [nội dung] deters offending, and that applying the same [nội dung] to every [nội dung] shows the [nội dung] treats all offending seriously."
+              "structure": "A certain custodial sentence for repeat minor offending deters further offences and shows that alternatives are a first chance, not a permanent [nội dung] from prison."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -108875,29 +108879,29 @@
             },
             "b1_six_a_detail": {
               "section": "body1",
-              "en": "Advocates of imprisonment for all offenders might argue that the possibility of custody would create a more serious deterrent, even in such cases.",
-              "vi": "Người ủng hộ việc bỏ tù mọi người phạm luật có thể lập luận rằng nguy cơ bị giam giữ tạo sức răn đe mạnh hơn, kể cả trong những trường hợp như vậy.",
-              "idea": "Cụ thể hóa: Người ủng hộ việc bỏ tù mọi người phạm luật có thể lập luận rằng nguy cơ bị giam giữ tạo sức răn đe mạnh hơn, kể cả trong những trường hợp như vậy",
+              "en": "When community sanctions have already been tried and the offending continues, custody creates a more serious deterrent than another easily dismissed penalty.",
+              "vi": "Khi chế tài cộng đồng đã được thử và hành vi phạm tội vẫn tiếp diễn, giam giữ tạo răn đe nghiêm túc hơn một hình phạt dễ bỏ qua nữa.",
+              "idea": "Cụ thể hóa: cộng đồng đã thử mà vẫn phạm, giam giữ răn đe hơn",
               "words": [
-                "a more serious deterrent",
-                "the possibility of custody"
+                "community sanctions have already been tried",
+                "more serious deterrent"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "Advocates of imprisonment for all offenders might argue that the [nội dung] of [nội dung] would create a more serious deterrent, even in such cases."
+              "structure": "When community sanctions have already been tried and the offending continues, custody creates a more serious [nội dung] than another easily dismissed penalty."
             },
             "b1_six_a_result": {
               "section": "body1",
-              "en": "They would therefore prefer a predictable custodial rule to sanctions that some offenders could easily dismiss.",
-              "vi": "Vì vậy, họ có thể thích một quy tắc phạt tù có thể dự đoán trước hơn những chế tài mà một số người vi phạm dễ xem nhẹ.",
-              "idea": "Hệ quả: Họ có thể thích một quy tắc phạt tù có thể dự đoán trước hơn những chế tài mà một số người vi phạm dễ xem nhẹ",
+              "en": "Prison therefore remains a real part of the response to minor crime, reached by repetition rather than imposed on every first offence.",
+              "vi": "Vì vậy tù vẫn là phần thực của đáp ứng với tội nhẹ, đạt tới qua lặp lại thay vì áp đặt lên mọi tội lần đầu.",
+              "idea": "Hệ quả: tù là phần thực với tội nhẹ qua lặp lại, không mọi lần đầu",
               "words": [
-                "a predictable custodial rule",
-                "easily dismiss"
+                "reached by repetition",
+                "rather than imposed on every first offence"
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "They would therefore prefer a [nội dung] custodial rule to sanctions that some offenders could easily dismiss."
+              "structure": "Prison therefore remains a real part of the response to minor crime, reached by repetition rather than imposed on every first [nội dung]."
             }
           }
         },
@@ -108905,16 +108909,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "For less serious offences where supervision is enough, alternative punishments can address the root causes of offending.",
-              "vi": "Với tội ít nghiêm trọng nơi giám sát là đủ, hình phạt thay thế có thể xử lý nguyên nhân gốc rễ của việc phạm tội.",
-              "idea": "Tích hợp phía B: thay thế khi giám sát đủ, xử lý nguyên nhân gốc",
+              "en": "For a first minor offence where supervision is enough, alternative punishments can address the root causes of offending.",
+              "vi": "Với tội nhẹ lần đầu nơi giám sát là đủ, hình phạt thay thế có thể xử lý nguyên nhân gốc của hành vi phạm tội.",
+              "idea": "Tích hợp phía B: thay thế cho tội nhẹ lần đầu khi giám sát đủ",
               "words": [
-                "where supervision is enough",
+                "first minor offence where supervision is enough",
                 "address the root causes of offending"
               ],
               "mark": "S1",
               "title": "Luận điểm chính (quan điểm B)",
-              "structure": "For less serious offences where supervision is [nội dung], alternative punishments can address the root causes of offending."
+              "structure": "For a first minor offence where supervision is enough, alternative punishments can address the root [nội dung] of offending."
             },
             "b2s2": {
               "section": "body2",
@@ -108931,16 +108935,16 @@
             },
             "b2_six_p_branch": {
               "section": "body2",
-              "en": "For a minor offence, a court could require a fixed number of hours of supervised work that benefits the community.",
-              "vi": "Với hành vi nhẹ, tòa có thể yêu cầu số giờ lao động có giám sát mang lợi ích cho cộng đồng.",
-              "idea": "Tòa áp số giờ lao động có giám sát",
+              "en": "For a first minor offence, a court could require a fixed number of hours of supervised work that benefits the community.",
+              "vi": "Với tội nhẹ lần đầu, tòa có thể yêu cầu số giờ cố định lao động có giám sát mang lợi cho cộng đồng.",
+              "idea": "Cơ chế: tội nhẹ lần đầu, tòa áp số giờ lao động có giám sát",
               "words": [
-                "minor offence",
-                "supervised work"
+                "first minor offence",
+                "fixed number of hours of supervised work"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "For a minor [nội dung], a [nội dung] could require a fixed [nội dung] of hours of supervised work that benefits the [nội dung]."
+              "structure": "For a first minor offence, a court could require a fixed number of hours of supervised [nội dung] that benefits the community."
             },
             "b2_six_p_detail": {
               "section": "body2",
@@ -108972,16 +108976,16 @@
           "alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "For less serious offences where supervision is enough, alternative punishments can address the root causes of offending.",
-              "vi": "Với tội ít nghiêm trọng nơi giám sát là đủ, hình phạt thay thế có thể xử lý nguyên nhân gốc rễ của việc phạm tội.",
-              "idea": "Tích hợp phía B: thay thế khi giám sát đủ, xử lý nguyên nhân gốc",
+              "en": "For a first minor offence where supervision is enough, alternative punishments can address the root causes of offending.",
+              "vi": "Với tội nhẹ lần đầu nơi giám sát là đủ, hình phạt thay thế có thể xử lý nguyên nhân gốc của hành vi phạm tội.",
+              "idea": "Tích hợp phía B: thay thế cho tội nhẹ lần đầu khi giám sát đủ",
               "words": [
-                "where supervision is enough",
+                "first minor offence where supervision is enough",
                 "address the root causes of offending"
               ],
               "mark": "S1",
               "title": "Luận điểm chính (quan điểm B)",
-              "structure": "For less serious offences where supervision is [nội dung], alternative punishments can address the root causes of offending."
+              "structure": "For a first minor offence where supervision is enough, alternative punishments can address the root [nội dung] of offending."
             },
             "b2s2": {
               "section": "body2",
@@ -109052,37 +109056,37 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Sentencing should split by seriousness and risk: imprisonment for serious or dangerous crimes, and community service or rehabilitation for less serious offences where supervision is enough.",
-            "vi": "Kết án nên chia theo mức nghiêm trọng và rủi ro: tù cho tội nghiêm trọng hoặc nguy hiểm, và lao động công ích hay phục hồi cho tội ít nghiêm trọng nơi giám sát là đủ.",
-            "idea": "Tích hợp: chia theo nghiêm trọng/rủi ro, tù cho nguy hiểm, cộng đồng/phục hồi khi giám sát đủ",
+            "en": "Sentencing should split by seriousness and history: imprisonment for serious or dangerous crimes and for minor offenders who keep reoffending, and community service or rehabilitation for a first minor offence where supervision is enough.",
+            "vi": "Kết án nên chia theo mức nghiêm trọng và tiền sử: tù cho tội nghiêm trọng hoặc nguy hiểm và cho người phạm tội nhẹ cứ tái phạm, và lao động công ích hay phục hồi cho tội nhẹ lần đầu nơi giám sát là đủ.",
+            "idea": "Tích hợp: chia theo nghiêm trọng/tiền sử, tù cho nguy hiểm và tái phạm nhẹ, cộng đồng cho tội nhẹ lần đầu",
             "words": [
-              "Sentencing should split by seriousness and risk",
-              "where supervision is enough"
+              "split by seriousness and history",
+              "minor offenders who keep reoffending"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Sentencing should split by seriousness and [nội dung]: imprisonment for serious or dangerous crimes, and community service or rehabilitation for less serious offences where supervision is [nội dung]."
+            "structure": "Sentencing should split by seriousness and [nội dung]: imprisonment for serious or dangerous crimes and for minor offenders who keep reoffending, and community service or rehabilitation for a first minor offence where supervision is enough."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Prison and alternatives each govern a substantial set of cases, divided by the seriousness of the crime and the risk the offender poses.",
-            "vi": "Tù và hình phạt thay thế mỗi bên chi phối một tập hợp trường hợp đáng kể, phân chia theo mức nghiêm trọng của tội và rủi ro người phạm tội gây ra.",
-            "idea": "Khép tích hợp: tù và thay thế mỗi bên một tập hợp đáng kể, chia theo nghiêm trọng/rủi ro",
+            "en": "Prison and alternatives each govern a substantial set of cases: custody answers serious crime and repeated minor offending, while a first minor offence is met in the community under supervision.",
+            "vi": "Tù và hình phạt thay thế mỗi bên chi phối một tập hợp trường hợp đáng kể: giam giữ đáp ứng tội nghiêm trọng và phạm tội nhẹ lặp lại, trong khi tội nhẹ lần đầu được xử lý trong cộng đồng dưới giám sát.",
+            "idea": "Khép tích hợp: tù cho nghiêm trọng/tái phạm nhẹ, cộng đồng cho tội nhẹ lần đầu",
             "words": [
               "each govern a substantial set of cases",
-              "divided by the seriousness of the crime"
+              "repeated minor offending"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Prison and alternatives each govern a substantial set of [nội dung], divided by the seriousness of the crime and the risk the offender [nội dung]."
+            "structure": "Prison and alternatives each govern a substantial set of [nội dung]: custody answers serious crime and repeated minor offending, while a first minor offence is met in the community under supervision."
           }
         },
         "route_labels": {
           "body1": {
-            "primary": "Chính — phản đối chế tài khác nhau cho tội tương tự",
-            "alternative": "Thay thế — một người liên tục vi phạm ở mức nhẹ có thể xem khoản phạt tiền nhỏ như một chi phí thường lệ thay vì hình phạt đáng kể"
+            "primary": "Chính — tội nhẹ tương tự nhận chế tài khác theo lần đầu hay tái phạm, dự đoán được trước",
+            "alternative": "Thay thế — người liên tục vi phạm nhẹ xem phạt nhỏ như chi phí thường lệ, cộng đồng đã thử mà vẫn phạm thì giam giữ"
           },
           "body2": {
             "primary": "Chính — tòa áp số giờ lao động có giám sát",
@@ -111425,7 +111429,7 @@
               "vi": "Dự án đắt tiền được chọn thiếu ủng hộ công chúng cũng có thể trở thành công trình biểu tượng ít lợi ích hằng ngày hoặc chi phí bảo trì cao.",
               "idea": "Dự án đắt thiếu ủng hộ: biểu tượng ít lợi, bảo trì cao",
               "words": [
-                "Expensive commissions chosen",
+                "Expensive commissions chosen without public support",
                 "maintenance costs"
               ],
               "mark": "S2",
@@ -111479,7 +111483,7 @@
               "vi": "Phải thừa nhận rằng tác phẩm nghệ thuật lớn không nên được ưu tiên hơn dịch vụ công thiết yếu vì ngân sách hữu hạn và giá trị văn hóa khó biện minh khi nhu cầu cơ bản chưa được đáp ứng.",
               "idea": "Không ưu tiên hơn dịch vụ thiết yếu, ngân sách hạn chế",
               "words": [
-                "limited and cultural value"
+                "budgets are limited"
               ],
               "mark": "S1",
               "title": "Luận điểm chính (nhượng bộ)",
@@ -111491,7 +111495,7 @@
               "vi": "Dự án đắt tiền được chọn thiếu ủng hộ công chúng cũng có thể trở thành công trình biểu tượng ít lợi ích hằng ngày hoặc chi phí bảo trì cao.",
               "idea": "Dự án đắt thiếu ủng hộ: biểu tượng ít lợi, bảo trì cao",
               "words": [
-                "Expensive commissions chosen"
+                "Expensive commissions chosen without public support"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -111933,7 +111937,7 @@
               "vi": "Tác phẩm nghệ thuật lớn không nên được ưu tiên hơn dịch vụ công thiết yếu vì ngân sách hữu hạn và giá trị văn hóa khó biện minh khi nhu cầu cơ bản chưa được đáp ứng.",
               "idea": "Không ưu tiên hơn dịch vụ thiết yếu, ngân sách hạn chế",
               "words": [
-                "limited and cultural value"
+                "budgets are limited"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
