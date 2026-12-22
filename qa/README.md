@@ -17,10 +17,11 @@ Kết quả máy đọc: `ui-qa-report.json`. Ảnh full-page trong thư mục n
 
 ## Kết quả
 
-- Chạy lại 2026-12-21 trên dữ liệu/code hiện tại: `node qa/ui-qa.mjs`
+- Chạy lại 2026-12-21 trên dữ liệu/code ở vòng 32: `node qa/ui-qa.mjs`
   exit 0, 14/14 ảnh đã chụp lại (refresh), không tràn ngang
   (scrollWidth = innerWidth, 0 phần tử vượt viewport), không notice lỗi,
   console sạch (`consoleErrors: []`).
+- Chạy lại 2026-12-22 trên dữ liệu/code ở vòng 33: `node qa/ui-qa.mjs` exit 0, 14/14 ảnh đã chụp lại (refresh), không tràn ngang, không notice lỗi, console sạch (`consoleErrors: []`), tab 3 exercise OK ở 390/1440px. Số vòng 33 (`node check.js` exit 0): classifier 16,286 records, reviewFn 645; cues 2025: 12,064, 2026: 13,760; overlay 8,294 records, vocabRecords 4,447; cloze 5,254 (variants 1,974, null 3,040); assembly 8,647 sentence parts (movable 3,233, alternative orders 3,198, null 0); attestation 2,568/672; round33 guards đều 0 (medial-after-verb accepted 486).
 - Đổi stance `view_a_stronger → view_b_stronger` ở cả 2 bề rộng (script
   set select route Body1/Body2 về `primary`/`primary`): hash
   `#2025/de1/view_b_stronger/primary/primary/vocab/body1`, select và nội

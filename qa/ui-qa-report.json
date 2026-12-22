@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:43453/index.html",
+  "base": "http://127.0.0.1:43041/index.html",
   "shots": {
     "390-tab1-paraphrase.png": {
       "innerWidth": 390,
@@ -30,7 +30,7 @@
     "390-tab2-vocab.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 10332,
+      "scrollHeight": 10480,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/vocab/body1",
@@ -134,7 +134,7 @@
     "390-stance-route-switch.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 11934,
+      "scrollHeight": 12081,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_b_stronger/primary/primary/vocab/body1",
@@ -187,7 +187,7 @@
     "1440-tab2-vocab.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 5371,
+      "scrollHeight": 5469,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/vocab/body1",
@@ -291,7 +291,7 @@
     "1440-stance-route-switch.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 5879,
+      "scrollHeight": 5977,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_b_stronger/primary/primary/vocab/body1",
@@ -344,7 +344,7 @@
     "390-de108-pairing-guidance.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 4001,
+      "scrollHeight": 4050,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de108/largely_agree/g7_n28_de108_largely_agree_body1_alternative/g7_n28_de108_largely_agree_body2_alternative/paraphrase/body1",
@@ -364,7 +364,7 @@
       ],
       "selectedTab": 0,
       "tiles": 7,
-      "firstEn": "Good relationships between countries are becoming more important than ever as the world faces more problems that affect ",
+      "firstEn": "It is argued that, as more problems affect the entire planet, good relationships between countries are becoming more imp",
       "barHeight": 143
     }
   },

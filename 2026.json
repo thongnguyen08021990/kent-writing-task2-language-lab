@@ -259,7 +259,7 @@
               "vi": "Nếu phần lớn tiết học chuyển thẳng sang dùng bàn phím, học sinh ít có dịp lặp lại các động tác này trong hoạt động trên lớp hằng ngày.",
               "idea": "Hệ quả: Nếu phần lớn tiết học chuyển thẳng sang dùng bàn phím, học sinh ít có dịp lặp lại các động tác này trong hoạt động trên lớp hằng ngày",
               "words": [
-                "of ordinary classroom work",
+                "repeat these movements",
                 "move directly to a keyboard"
               ],
               "mark": "S5",
@@ -1824,7 +1824,7 @@
               "vi": "Kỹ năng xã hội tốt rất quan trọng trong nhiều công việc vì nhân viên phải phối hợp, thuyết phục và phản hồi người khác thay vì làm việc cô lập.",
               "idea": "Luận điểm chính: Kỹ năng xã hội tốt rất quan trọng trong nhiều công việc vì nhân viên phải phối hợp, thuyết phục và phản hồi người khác thay vì làm việc cô lập",
               "words": [
-                "to other people"
+                "respond to other people"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -2009,7 +2009,7 @@
               "vi": "Phải thừa nhận rằng kỹ năng xã hội tốt rất quan trọng trong nhiều công việc vì nhân viên phải phối hợp, thuyết phục và phản hồi người khác thay vì làm việc cô lập.",
               "idea": "Luận điểm chính: Phải thừa nhận rằng kỹ năng xã hội tốt rất quan trọng trong nhiều công việc vì nhân viên phải phối hợp, thuyết phục và phản hồi người khác thay vì làm việc cô lập",
               "words": [
-                "to other people"
+                "respond to other people"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -2568,7 +2568,7 @@
         },
         "route_labels": {
           "body1": {
-            "primary": "Chính — giới hạn của “phần lớn”: thích ứng khí hậu địa phương trong vấn đề toàn cầu",
+            "primary": "Chính — giới hạn của “phần lớn”: ô nhiễm không khí đô thị có nguồn thải trong một khu vực pháp lý",
             "editorial_2026_alternative": "Thay thế — chuẩn bị sóng nhiệt trong nước cho vấn đề toàn cầu"
           },
           "body2": {
@@ -2894,7 +2894,7 @@
             "editorial_2026_alternative": "Thay thế — hợp tác quốc tế cũng quan trọng với cảnh báo sớm vì dấu hiệu đầu tiên của một mối đe dọa có thể mới được quan sát ở một nước"
           },
           "body2": {
-            "primary": "Chính — thích ứng địa phương cho rủi ro toàn cầu",
+            "primary": "Chính — ô nhiễm không khí đô thị: nguồn thải trong một khu vực pháp lý, xử lý bằng chính sách quốc gia",
             "editorial_2026_alternative": "Thay thế — chuẩn bị sóng nhiệt trong nước"
           }
         }
@@ -3003,7 +3003,7 @@
               "vi": "Ngưỡng thu nhập để được cấp nhà miễn phí cũng có thể tạo ra chênh lệch lớn về hỗ trợ giữa những hộ có thu nhập gần bằng nhau.",
               "idea": "Giới hạn/điều kiện: Ngưỡng thu nhập để được cấp nhà miễn phí cũng có thể tạo ra chênh lệch lớn về hỗ trợ giữa những hộ có thu nhập gần bằng nhau (ý chính)",
               "words": [
-                "create a sharp difference",
+                "difference between households",
                 "similar earnings"
               ],
               "mark": "S3",
@@ -3451,7 +3451,7 @@
               "vi": "Ngưỡng thu nhập để được cấp nhà miễn phí cũng có thể tạo ra chênh lệch lớn về hỗ trợ giữa những hộ có thu nhập gần bằng nhau.",
               "idea": "Giới hạn/điều kiện: Ngưỡng thu nhập để được cấp nhà miễn phí cũng có thể tạo ra chênh lệch lớn về hỗ trợ giữa những hộ có thu nhập gần bằng nhau (ý chính)",
               "words": [
-                "create a sharp difference",
+                "difference between households",
                 "similar earnings"
               ],
               "mark": "S3",
@@ -3954,7 +3954,7 @@
               "vi": "Ngưỡng thu nhập để được cấp nhà miễn phí cũng có thể tạo ra chênh lệch lớn về hỗ trợ giữa những hộ có thu nhập gần bằng nhau.",
               "idea": "Giới hạn/điều kiện: Ngưỡng thu nhập để được cấp nhà miễn phí cũng có thể tạo ra chênh lệch lớn về hỗ trợ giữa những hộ có thu nhập gần bằng nhau (ý chính)",
               "words": [
-                "create a sharp difference",
+                "difference between households",
                 "similar earnings"
               ],
               "mark": "S3",
@@ -8689,7 +8689,7 @@
               "vi": "Khi so sánh chi cho không gian với dịch vụ công, cũng cần tính nguồn lực phải huy động ngoài con số ngân sách ban đầu.",
               "idea": "Lý do bổ sung: Khi so sánh chi cho không gian với dịch vụ công, cũng cần tính nguồn lực phải huy động ngoài con số ngân sách ban đầu",
               "words": [
-                "comparison of space spending",
+                "space spending with public services",
                 "initial budget figure"
               ],
               "mark": "S3",
@@ -8873,7 +8873,7 @@
               "vi": "Khi so sánh chi cho không gian với dịch vụ công, cũng cần tính nguồn lực phải huy động ngoài con số ngân sách ban đầu.",
               "idea": "Lý do bổ sung: Khi so sánh chi cho không gian với dịch vụ công, cũng cần tính nguồn lực phải huy động ngoài con số ngân sách ban đầu",
               "words": [
-                "comparison of space spending",
+                "space spending with public services",
                 "initial budget figure"
               ],
               "mark": "S3",
@@ -9200,7 +9200,7 @@
               "vi": "Khi so sánh chi cho không gian với dịch vụ công, cũng cần tính nguồn lực phải huy động ngoài con số ngân sách ban đầu.",
               "idea": "Lý do bổ sung: Khi so sánh chi cho không gian với dịch vụ công, cũng cần tính nguồn lực phải huy động ngoài con số ngân sách ban đầu",
               "words": [
-                "comparison of space spending",
+                "space spending with public services",
                 "initial budget figure"
               ],
               "mark": "S3",
@@ -9360,7 +9360,7 @@
               "idea": "Cụ thể hóa: Một thử nghiệm ban đầu thành công có thể cho thấy ý tưởng khả thi, trong khi độ tin cậy qua nhiều nhiệm vụ vẫn chưa được chứng minh",
               "words": [
                 "successful early test",
-                "repeated missions unproven"
+                "reliability across repeated missions"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
@@ -10955,7 +10955,7 @@
               "vi": "Để tìm hiểu cách mọi người sinh sống, tư liệu phim và video có lợi thế quyết định là cho thấy đồng thời hành vi, môi trường, lời nói và tương tác phi ngôn ngữ.",
               "idea": "Thân chính: để học cách mọi người sống, phim và video cho thấy đồng thời hành vi, môi trường, lời nói, tương tác",
               "words": [
-                "For learning",
+                "film and video records",
                 "decisive advantage of showing behaviour"
               ],
               "mark": "S1",
@@ -13113,7 +13113,7 @@
               "vi": "Giám sát chính thức có thể giúp các nước hợp tác mà không phụ thuộc vào quan hệ cá nhân thân thiết giữa lãnh đạo.",
               "idea": "Giới hạn/điều kiện: Giám sát chính thức có thể giúp các nước hợp tác mà không phụ thuộc vào quan hệ cá nhân thân thiết giữa lãnh đạo (ý chính)",
               "words": [
-                "close personal relationship",
+                "relationship between their leaders",
                 "Formal monitoring"
               ],
               "mark": "S3",
@@ -15830,7 +15830,7 @@
               "vi": "Thực phẩm sản xuất tại địa phương trở nên hấp dẫn hơn khi chính sách thu hẹp bất lợi về giá và làm rõ nơi sản xuất với người mua.",
               "idea": "Luận điểm chính: Thực phẩm sản xuất tại địa phương trở nên hấp dẫn hơn khi chính sách thu hẹp bất lợi về giá và làm rõ nơi sản xuất với người mua (ý chính)",
               "words": [
-                "to consumers"
+                "visible to consumers"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -18950,7 +18950,7 @@
               "vi": "Chẳng hạn, một khán giả lần đầu thấy thành phố chủ nhà qua sóng truyền hình trực tiếp cuộc thi marathon có thể sau đó đặt chuyến đi để dạo bộ dọc bến cảng cổ kính của thành phố và thăm các bảo tàng ở đó.",
               "idea": "Minh họa: Một khán giả lần đầu thấy thành phố chủ nhà qua sóng truyền hình trực tiếp cuộc thi marathon có thể sau đó đặt chuyến đi để dạo bộ dọc bến cảng cổ kính của thành phố và thăm các bảo tàng ở đó",
               "words": [
-                "during television coverage",
+                "coverage of the marathon",
                 "book a trip"
               ],
               "mark": "S5",
@@ -19150,7 +19150,7 @@
               "vi": "Chẳng hạn, một khán giả lần đầu thấy thành phố chủ nhà qua sóng truyền hình trực tiếp cuộc thi marathon có thể sau đó đặt chuyến đi để dạo bộ dọc bến cảng cổ kính của thành phố và thăm các bảo tàng ở đó.",
               "idea": "Minh họa: Một khán giả lần đầu thấy thành phố chủ nhà qua sóng truyền hình trực tiếp cuộc thi marathon có thể sau đó đặt chuyến đi để dạo bộ dọc bến cảng cổ kính của thành phố và thăm các bảo tàng ở đó",
               "words": [
-                "during television coverage",
+                "coverage of the marathon",
                 "book a trip"
               ],
               "mark": "S5",
@@ -19494,7 +19494,7 @@
               "vi": "Chẳng hạn, một khán giả lần đầu thấy thành phố chủ nhà qua sóng truyền hình trực tiếp cuộc thi marathon có thể sau đó đặt chuyến đi để dạo bộ dọc bến cảng cổ kính của thành phố và thăm các bảo tàng ở đó.",
               "idea": "Minh họa: Một khán giả lần đầu thấy thành phố chủ nhà qua sóng truyền hình trực tiếp cuộc thi marathon có thể sau đó đặt chuyến đi để dạo bộ dọc bến cảng cổ kính của thành phố và thăm các bảo tàng ở đó",
               "words": [
-                "during television coverage",
+                "coverage of the marathon",
                 "book a trip"
               ],
               "mark": "S5",
@@ -20251,7 +20251,7 @@
               "vi": "Đối với đại đa số mọi người, chế độ ăn chay được lên kế hoạch tốt có thể là lựa chọn thông thường chứ không phải ngoại lệ hiếm gặp.",
               "idea": "Luận điểm chính: Đối với đại đa số mọi người, chế độ ăn chay được lên kế hoạch tốt có thể là lựa chọn thông thường chứ không phải ngoại lệ hiếm gặp",
               "words": [
-                "For the great majority"
+                "great majority of people"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -21251,7 +21251,7 @@
               "idea": "Lý do bổ sung: Một công ty lớn có thể cung cấp cơ sở thể thao và sinh hoạt xã hội mà nhân viên địa phương và cư dân khác không thể tự duy trì riêng lẻ (ý chính)",
               "words": [
                 "provide sports and social facilities",
-                "could not maintain separately"
+                "local employees and other residents"
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
@@ -21277,7 +21277,7 @@
               "idea": "Hệ quả: Nhân viên sống gần đó khi ấy có thể tham gia cùng hàng xóm trong cơ sở được cung cấp cho cộng đồng chứ không chỉ cho nhân viên (ý chính)",
               "words": [
                 "provided for the community",
-                "community rather than only for staff"
+                "take part alongside neighbours"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -21439,7 +21439,7 @@
               "idea": "Lý do bổ sung: Một công ty lớn có thể cung cấp cơ sở thể thao và sinh hoạt xã hội mà nhân viên địa phương và cư dân khác không thể tự duy trì riêng lẻ (ý chính)",
               "words": [
                 "provide sports and social facilities",
-                "could not maintain separately"
+                "local employees and other residents"
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
@@ -21465,7 +21465,7 @@
               "idea": "Hệ quả: Nhân viên sống gần đó khi ấy có thể tham gia cùng hàng xóm trong cơ sở được cung cấp cho cộng đồng chứ không chỉ cho nhân viên (ý chính)",
               "words": [
                 "provided for the community",
-                "community rather than only for staff"
+                "take part alongside neighbours"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -21651,7 +21651,7 @@
         },
         "route_labels": {
           "body1": {
-            "primary": "Chính — doanh nghiệp có thể hỗ trợ kéo dài giờ mở cửa của trung tâm thể thao địa phương mà cư dân đang sử dụng",
+            "primary": "Chính — công ty lớn cung cấp nhà thi đấu và phòng sinh hoạt cộng đồng để cư dân tập luyện, họp mặt và sinh hoạt nhóm địa phương",
             "alternative": "Thay thế — công ty lớn cung cấp cơ sở thể thao và sinh hoạt xã hội mà nhân viên và cư dân không thể tự duy trì riêng lẻ"
           },
           "body2": {
@@ -25201,7 +25201,7 @@
               "vi": "Tuyển dụng mở có thể tăng số người đủ năng lực được cân nhắc cho một vị trí trong cảnh sát hoặc quân đội.",
               "idea": "Cơ chế: Tuyển dụng mở có thể tăng số người đủ năng lực được cân nhắc cho một vị trí trong cảnh sát hoặc quân đội (ý chính)",
               "words": [
-                "of qualified people",
+                "number of qualified people",
                 "Open recruitment"
               ],
               "mark": "S3",
@@ -25372,7 +25372,7 @@
               "vi": "Điều đó tạo lý do để người tổ chức đánh giá từng thành viên có làm được các nhiệm vụ mà đồng đội phải dựa vào hay không.",
               "idea": "Hệ quả: Điều đó tạo lý do để người tổ chức đánh giá từng thành viên có làm được các nhiệm vụ mà đồng đội phải dựa vào hay không (ý chính)",
               "words": [
-                "gives planners a reason"
+                "carry out the duties"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -25560,7 +25560,7 @@
               "vi": "Điều đó tạo lý do để người tổ chức đánh giá từng thành viên có làm được các nhiệm vụ mà đồng đội phải dựa vào hay không.",
               "idea": "Hệ quả: Điều đó tạo lý do để người tổ chức đánh giá từng thành viên có làm được các nhiệm vụ mà đồng đội phải dựa vào hay không (ý chính)",
               "words": [
-                "gives planners a reason"
+                "carry out the duties"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -25665,7 +25665,7 @@
               "vi": "Tuyển dụng mở có thể tăng số người đủ năng lực được cân nhắc cho một vị trí trong cảnh sát hoặc quân đội.",
               "idea": "Cơ chế: Tuyển dụng mở có thể tăng số người đủ năng lực được cân nhắc cho một vị trí trong cảnh sát hoặc quân đội (ý chính)",
               "words": [
-                "of qualified people",
+                "number of qualified people",
                 "Open recruitment"
               ],
               "mark": "S3",
@@ -25865,7 +25865,7 @@
               "vi": "Tuyển dụng mở có thể tăng số người đủ năng lực được cân nhắc cho một vị trí trong cảnh sát hoặc quân đội.",
               "idea": "Cơ chế: Tuyển dụng mở có thể tăng số người đủ năng lực được cân nhắc cho một vị trí trong cảnh sát hoặc quân đội (ý chính)",
               "words": [
-                "of qualified people",
+                "number of qualified people",
                 "Open recruitment"
               ],
               "mark": "S3",
@@ -26036,7 +26036,7 @@
               "vi": "Điều đó tạo lý do để người tổ chức đánh giá từng thành viên có làm được các nhiệm vụ mà đồng đội phải dựa vào hay không.",
               "idea": "Hệ quả: Điều đó tạo lý do để người tổ chức đánh giá từng thành viên có làm được các nhiệm vụ mà đồng đội phải dựa vào hay không (ý chính)",
               "words": [
-                "gives planners a reason"
+                "carry out the duties"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -26093,7 +26093,7 @@
             "editorial_2026_alternative": "Thay thế — tuyển dụng mở có thể tăng số người đủ năng lực được cân nhắc cho một vị trí trong cảnh sát hoặc quân đội"
           },
           "body2": {
-            "primary": "Chính — tiêu chuẩn thể lực có cơ sở khi phản ánh việc một người buộc phải làm được trong vị trí đó",
+            "primary": "Chính — vai trò ngang bằng đòi hỏi khả năng sẵn sàng triển khai ngang bằng, không chỉ cơ hội ngang bằng trong một bài kiểm tra",
             "editorial_2026_alternative": "Thay thế — trong đội nhỏ, việc một thành viên không thực hiện được nhiệm vụ nặng có thể ảnh hưởng cả đội"
           }
         }
@@ -36096,7 +36096,7 @@
               "idea": "Lý do bổ sung: Công việc có thể cho một người phần đóng góp rõ vào nhiệm vụ chung dù không hợp hoài bão dài hạn (ý chính)",
               "words": [
                 "shared task",
-                "defined contribution"
+                "give someone a defined contribution"
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
@@ -37064,40 +37064,42 @@
             },
             "b2_six_a_branch": {
               "section": "body2",
-              "en": "A regulated activity can allow adults to attempt more demanding challenges only after demonstrating the relevant ability.",
-              "vi": "Hoạt động được quản lý có thể cho người lớn thử thách thức khó hơn chỉ sau khi chứng minh năng lực liên quan.",
-              "idea": "Cơ chế: Hoạt động được quản lý có thể cho người lớn thử thách thức khó hơn chỉ sau khi chứng minh năng lực liên quan (ý chính)",
+              "en": "Regulated access should be the normal route for adults: they can take on more demanding challenges in stages as they demonstrate the relevant ability, without needing a special exemption from a general ban.",
+              "vi": "Tiếp cận có quản lý nên là con đường bình thường cho người lớn: họ có thể nhận thách thức khó hơn theo từng giai đoạn khi chứng minh năng lực liên quan, mà không cần ngoại lệ đặc biệt khỏi lệnh cấm chung.",
+              "idea": "Cơ chế: tiếp cận có quản lý là con đường bình thường, không cần ngoại lệ khỏi lệnh cấm chung (ý chính)",
               "words": [
-                "attempt more demanding challenges"
+                "normal route for adults",
+                "more demanding challenges"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "A regulated [nội dung] can allow adults to attempt more demanding challenges only after demonstrating the relevant [nội dung]."
+              "structure": "Regulated [nội dung] should be the normal route for adults: they can take on more demanding challenges in stages as they demonstrate the relevant [nội dung], without needing a special exemption from a general ban."
             },
             "b2_six_a_detail": {
               "section": "body2",
-              "en": "A beginner can practise in a controlled setting and receive feedback before deciding whether to proceed.",
-              "vi": "Người mới có thể luyện ở môi trường được kiểm soát và nhận phản hồi trước khi quyết định tiếp tục.",
-              "idea": "Cụ thể hóa: Người mới có thể luyện ở môi trường được kiểm soát và nhận phản hồi trước khi quyết định tiếp tục (ý chính)",
+              "en": "A beginner can therefore start with supervised practice, receive feedback and choose whether to continue, just as participants in other regulated risky activities do.",
+              "vi": "Vì vậy, người mới có thể bắt đầu bằng luyện tập có giám sát, nhận phản hồi và chọn có tiếp tục hay không, như người tham gia các hoạt động rủi ro có quản lý khác.",
+              "idea": "Cụ thể hóa: người mới bắt đầu có giám sát, nhận phản hồi và tự chọn tiếp tục như hoạt động rủi ro có quản lý khác (ý chính)",
               "words": [
-                "receive feedback",
-                "controlled setting"
+                "supervised practice",
+                "receive feedback"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "A [nội dung] can practise in a controlled setting and receive [nội dung] before deciding whether to proceed."
+              "structure": "A [nội dung] can therefore start with supervised practice, receive [nội dung] and choose whether to continue, just as participants in other regulated risky activities do."
             },
             "b2_six_a_result": {
               "section": "body2",
-              "en": "This gives both the participant and the organiser more information about whether the next level is suitable.",
-              "vi": "Điều đó cho cả người chơi lẫn đơn vị tổ chức thêm thông tin về mức độ phù hợp của cấp độ tiếp theo.",
-              "idea": "Hệ quả: Điều đó cho cả người chơi lẫn đơn vị tổ chức thêm thông tin về mức độ phù hợp của cấp độ tiếp theo (ý chính)",
+              "en": "That ordinary, staged access treats informed adults as capable of judging personal risk, while reserving bans for activities whose dangers cannot be controlled.",
+              "vi": "Cách tiếp cận bình thường theo giai đoạn đó coi người lớn có hiểu biết là đủ khả năng đánh giá rủi ro cá nhân, đồng thời dành lệnh cấm cho hoạt động mà nguy hiểm không kiểm soát được.",
+              "idea": "Hệ quả: tiếp cận bình thường theo giai đoạn, lệnh cấm chỉ dành cho nguy hiểm không kiểm soát được (ý chính)",
               "words": [
-                "next level"
+                "judging personal risk",
+                "reserving bans"
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "This gives both the participant and the [nội dung] more [nội dung] about whether the [nội dung] is suitable."
+              "structure": "That ordinary, staged [nội dung] treats informed adults as capable of judging personal risk, while reserving bans for activities whose dangers cannot be controlled."
             }
           }
         },
@@ -37132,16 +37134,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I largely disagree with a general ban because informed adults can take part under enforceable safety conditions. Targeted restrictions remain justified where organisers cannot control risks to participants or to the people who would have to rescue them.",
-            "vi": "Tôi phần lớn không đồng ý cấm chung vì người trưởng thành có hiểu biết có thể tham gia dưới điều kiện an toàn thực thi được. Hạn chế có mục tiêu vẫn hợp lý ở nơi đơn vị tổ chức không kiểm soát được rủi ro với người chơi hay người phải cứu hộ.",
-            "idea": "Khép lập luận: Tôi phần lớn không đồng ý cấm chung vì người trưởng thành có hiểu biết có thể tham gia dưới điều kiện an toàn thực thi được. Hạn chế có mục tiêu vẫn hợp lý ở nơi đơn vị tổ chức không kiểm soát được rủi ro với người chơi hay người phải cứu hộ (ý chính)",
+            "en": "I largely disagree with a general ban because informed adults should normally be free to take part under enforceable safety conditions, without needing an exemption from a general prohibition. Targeted restrictions remain justified where organisers cannot control risks to participants or to the people who would have to rescue them.",
+            "vi": "Tôi phần lớn không đồng ý cấm chung vì người trưởng thành có hiểu biết bình thường nên được tự do tham gia dưới điều kiện an toàn thực thi được, mà không cần ngoại lệ khỏi lệnh cấm chung. Hạn chế có mục tiêu vẫn hợp lý ở nơi đơn vị tổ chức không kiểm soát được rủi ro với người chơi hay người phải cứu hộ.",
+            "idea": "Khép lập luận: Tôi phần lớn không đồng ý cấm chung vì người trưởng thành có hiểu biết bình thường nên được tự do tham gia dưới điều kiện an toàn thực thi được, không cần ngoại lệ khỏi lệnh cấm. Hạn chế có mục tiêu vẫn hợp lý ở nơi đơn vị tổ chức không kiểm soát được rủi ro với người chơi hay người phải cứu hộ (ý chính)",
             "words": [
-              "enforceable safety conditions",
-              "control risks"
+              "normally be free to take part",
+              "enforceable safety conditions"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I largely disagree with a general ban because informed adults can take [nội dung] under enforceable [nội dung] conditions. Targeted restrictions remain justified where organisers cannot control risks to participants or to the [nội dung] who would have to rescue them."
+            "structure": "I largely disagree with a general ban because informed adults should normally be free to take [nội dung] under enforceable [nội dung] conditions, without needing an exemption from a general prohibition. Targeted restrictions remain justified where organisers cannot control risks to participants or to the [nội dung] who would have to rescue them."
           }
         },
         "route_labels": {
@@ -37151,7 +37153,7 @@
           },
           "body2": {
             "primary": "Chính — cùng một môn thể thao có thể có rủi ro rất khác ở cơ sở có giám sát và nơi biệt lập",
-            "editorial_2026_alternative": "Thay thế — hoạt động được quản lý có thể cho người lớn thử thách thức khó hơn chỉ sau khi chứng minh năng lực liên quan"
+            "editorial_2026_alternative": "Thay thế — tiếp cận có quản lý là con đường bình thường cho người lớn, không cần ngoại lệ khỏi lệnh cấm chung"
           }
         }
       },
@@ -37250,40 +37252,42 @@
             },
             "b1_six_a_branch": {
               "section": "body1",
-              "en": "A regulated activity can allow adults to attempt more demanding challenges only after demonstrating the relevant ability.",
-              "vi": "Hoạt động được quản lý có thể cho người lớn thử thách thức khó hơn chỉ sau khi chứng minh năng lực liên quan.",
-              "idea": "Cơ chế: Hoạt động được quản lý có thể cho người lớn thử thách thức khó hơn chỉ sau khi chứng minh năng lực liên quan (ý chính)",
+              "en": "Only in a small number of independently checked, closely supervised settings should adults be allowed to attempt more demanding challenges, and then only after demonstrating the relevant ability.",
+              "vi": "Chỉ trong một số ít cơ sở được kiểm tra độc lập và giám sát chặt chẽ, người lớn mới nên được phép thử thách thức khó hơn, và khi đó cũng chỉ sau khi chứng minh năng lực liên quan.",
+              "idea": "Cơ chế: chỉ một số ít cơ sở kiểm tra độc lập, giám sát chặt mới được thử thách thức khó hơn (ý chính)",
               "words": [
-                "attempt more demanding challenges"
+                "independently checked",
+                "more demanding challenges"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "A regulated [nội dung] can allow adults to attempt more demanding challenges only after demonstrating the relevant [nội dung]."
+              "structure": "Only in a small number of independently checked, closely supervised [nội dung] should adults be allowed to attempt more demanding challenges, and then only after demonstrating the relevant [nội dung]."
             },
             "b1_six_a_detail": {
               "section": "body1",
-              "en": "A beginner can practise in a controlled setting and receive feedback before deciding whether to proceed.",
-              "vi": "Người mới có thể luyện ở môi trường được kiểm soát và nhận phản hồi trước khi quyết định tiếp tục.",
-              "idea": "Cụ thể hóa: Người mới có thể luyện ở môi trường được kiểm soát và nhận phản hồi trước khi quyết định tiếp tục (ý chính)",
+              "en": "A beginner in such a setting can practise under controlled conditions and receive feedback before any decision to proceed is made.",
+              "vi": "Người mới trong cơ sở như vậy có thể luyện trong điều kiện được kiểm soát và nhận phản hồi trước khi có quyết định cho tiếp tục.",
+              "idea": "Cụ thể hóa: người mới luyện có kiểm soát, nhận phản hồi trước khi được quyết định cho tiếp tục (ý chính)",
               "words": [
-                "receive feedback",
-                "controlled setting"
+                "controlled conditions",
+                "receive feedback"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "A [nội dung] can practise in a controlled setting and receive [nội dung] before deciding whether to proceed."
+              "structure": "A [nội dung] in such a setting can practise under controlled conditions and receive [nội dung] before any decision to proceed is made."
             },
             "b1_six_a_result": {
               "section": "body1",
-              "en": "This gives both the participant and the organiser more information about whether the next level is suitable.",
-              "vi": "Điều đó cho cả người chơi lẫn đơn vị tổ chức thêm thông tin về mức độ phù hợp của cấp độ tiếp theo.",
-              "idea": "Hệ quả: Điều đó cho cả người chơi lẫn đơn vị tổ chức thêm thông tin về mức độ phù hợp của cấp độ tiếp theo (ý chính)",
+              "en": "That narrow exception does not make exceptionally dangerous sports a normal leisure option; outside those checked settings, prohibition remains the default.",
+              "vi": "Ngoại lệ hẹp đó không biến thể thao đặc biệt nguy hiểm thành lựa chọn giải trí bình thường; ngoài các cơ sở đã kiểm tra đó, cấm vẫn là mặc định.",
+              "idea": "Hệ quả: ngoại lệ hẹp không thành lựa chọn bình thường; ngoài cơ sở đã kiểm tra, cấm vẫn là mặc định (ý chính)",
               "words": [
-                "next level"
+                "narrow exception",
+                "prohibition remains the default"
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "This gives both the participant and the [nội dung] more [nội dung] about whether the [nội dung] is suitable."
+              "structure": "That narrow exception does not make exceptionally dangerous [nội dung] a normal leisure option; outside those checked settings, prohibition remains the default."
             }
           }
         },
@@ -37465,7 +37469,7 @@
         "route_labels": {
           "body1": {
             "primary": "Chính — cùng một môn thể thao có thể có rủi ro rất khác ở cơ sở có giám sát và nơi biệt lập",
-            "editorial_2026_alternative": "Thay thế — hoạt động được quản lý có thể cho người lớn thử thách thức khó hơn chỉ sau khi chứng minh năng lực liên quan"
+            "editorial_2026_alternative": "Thay thế — chỉ một số ít cơ sở kiểm tra độc lập, giám sát chặt mới là ngoại lệ hẹp; ngoài đó cấm vẫn là mặc định"
           },
           "body2": {
             "primary": "Chính — tai nạn nơi biệt lập vẫn có thể đặt người cứu hộ vào rủi ro",
@@ -46088,7 +46092,7 @@
               "vi": "Khoản đóng góp vừa phải từ người đủ khả năng có thể giữ nguồn lực cho sinh viên vốn không thể tiếp cận thực tế.",
               "idea": "Hệ quả: Khoản đóng góp vừa phải từ người đủ khả năng có thể giữ nguồn lực cho sinh viên vốn không thể tiếp cận thực tế (ý chính)",
               "words": [
-                "modest contribution",
+                "contribution from those able to pay",
                 "no realistic access"
               ],
               "mark": "S5",
@@ -46276,7 +46280,7 @@
               "vi": "Khoản đóng góp vừa phải từ người đủ khả năng có thể giữ nguồn lực cho sinh viên vốn không thể tiếp cận thực tế.",
               "idea": "Hệ quả: Khoản đóng góp vừa phải từ người đủ khả năng có thể giữ nguồn lực cho sinh viên vốn không thể tiếp cận thực tế (ý chính)",
               "words": [
-                "modest contribution",
+                "contribution from those able to pay",
                 "no realistic access"
               ],
               "mark": "S5",
@@ -46731,7 +46735,7 @@
               "vi": "Khoản đóng góp vừa phải từ người đủ khả năng có thể giữ nguồn lực cho sinh viên vốn không thể tiếp cận thực tế.",
               "idea": "Hệ quả: Khoản đóng góp vừa phải từ người đủ khả năng có thể giữ nguồn lực cho sinh viên vốn không thể tiếp cận thực tế (ý chính)",
               "words": [
-                "modest contribution",
+                "contribution from those able to pay",
                 "no realistic access"
               ],
               "mark": "S5",
@@ -49007,7 +49011,7 @@
               "idea": "Hệ quả: Phát hiện đó cho nhà hoạch định hiện nay lý do cụ thể để kiểm tra ai sẽ khó cung cấp loại giấy tờ đó (ý chính)",
               "words": [
                 "policy makers",
-                "concrete reason"
+                "provide the same document"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -49193,7 +49197,7 @@
               "idea": "Hệ quả: Phát hiện đó cho nhà hoạch định hiện nay lý do cụ thể để kiểm tra ai sẽ khó cung cấp loại giấy tờ đó (ý chính)",
               "words": [
                 "policy makers",
-                "concrete reason"
+                "provide the same document"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -49649,7 +49653,7 @@
               "idea": "Hệ quả: Phát hiện đó cho nhà hoạch định hiện nay lý do cụ thể để kiểm tra ai sẽ khó cung cấp loại giấy tờ đó (ý chính)",
               "words": [
                 "policy makers",
-                "concrete reason"
+                "provide the same document"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -49816,7 +49820,7 @@
               "vi": "Bản số của một tiểu thuyết thường được giao đọc có thể được cung cấp cho học sinh sống xa chi nhánh thư viện.",
               "idea": "Cơ chế: Bản số của một tiểu thuyết thường được giao đọc có thể được cung cấp cho học sinh sống xa chi nhánh thư viện (ý chính)",
               "words": [
-                "of a commonly assigned novel"
+                "a commonly assigned novel"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -50270,7 +50274,7 @@
               "vi": "Bản số của một tiểu thuyết thường được giao đọc có thể được cung cấp cho học sinh sống xa chi nhánh thư viện.",
               "idea": "Cơ chế: Bản số của một tiểu thuyết thường được giao đọc có thể được cung cấp cho học sinh sống xa chi nhánh thư viện (ý chính)",
               "words": [
-                "of a commonly assigned novel"
+                "a commonly assigned novel"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -59071,7 +59075,7 @@
               "idea": "Hệ quả: Tiến bộ thấy được có thể khơi lại động lực tiếp tục đi làm khi một lần tăng lương nhỏ nữa ít thay đổi đời sống hằng ngày (ý chính)",
               "words": [
                 "renew the motivation",
-                "make little difference"
+                "difference to daily life"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -59260,7 +59264,7 @@
               "idea": "Hệ quả: Tiến bộ thấy được có thể khơi lại động lực tiếp tục đi làm khi một lần tăng lương nhỏ nữa ít thay đổi đời sống hằng ngày (ý chính)",
               "words": [
                 "renew the motivation",
-                "make little difference"
+                "difference to daily life"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -66452,7 +66456,7 @@
               "idea": "Cụ thể hóa: Nhận xét chỉ ra chỗ tham chiếu không rõ cho người viết lý do cụ thể để sửa câu trước khi đăng (ý chính)",
               "words": [
                 "revise a sentence",
-                "gives the writer a specific reason"
+                "unclear reference"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
@@ -66906,7 +66910,7 @@
               "idea": "Cụ thể hóa: Nhận xét chỉ ra chỗ tham chiếu không rõ cho người viết lý do cụ thể để sửa câu trước khi đăng (ý chính)",
               "words": [
                 "revise a sentence",
-                "gives the writer a specific reason"
+                "unclear reference"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
@@ -72258,10 +72262,10 @@
         "route_labels": {
           "body1": {
             "primary": "Chính — họ có thể ăn ngay khi về nhà",
-            "editorial_2026_alternative": "Thay thế — quầy bán món truyền thống có thể dựa vào khách địa phương thường xuyên vốn có thể mua đồ ăn nhanh với giá tương đương"
+            "editorial_2026_alternative": "Thay thế — quán truyền thống ứng phó cạnh tranh đồ ăn nhanh bằng cách bán món của mình dưới dạng nhanh và dễ mang đi hơn"
           },
           "body2": {
-            "primary": "Chính — gia đình có kế hoạch buổi tối thay đổi đột ngột có thể mua bữa ăn nhanh trên đường về",
+            "primary": "Chính — gia đình mua đồ ăn nhanh quốc tế vài buổi tối mỗi tuần dùng thời gian nấu ăn tiết kiệm được cho bài tập, nghỉ ngơi hoặc ăn cùng nhau",
             "editorial_2026_alternative": "Thay thế — nhà hàng có thể điều chỉnh món bánh mì kẹp quốc tế để dùng xốt làm từ nguyên liệu quen thuộc trong ẩm thực địa phương"
           }
         }
@@ -77710,7 +77714,7 @@
               "idea": "Không mặc định trả chỉ vì xuất xứ",
               "words": [
                 "default duty to return an object",
-                "of its origin"
+                "merely because of its origin"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -79401,7 +79405,7 @@
               "vi": "Con đường vào việc làm hợp pháp đó chính là điều giam giữ đơn thuần không cung cấp.",
               "idea": "Con đường vào việc làm hợp pháp đó chính là điều giam giữ đơn thuần không cung cấp (ý chính)",
               "words": [
-                "into lawful work",
+                "route into lawful work",
                 "custody by itself"
               ],
               "mark": "S6",
@@ -79460,7 +79464,7 @@
           },
           "body2": {
             "primary": "Chính — khóa cộng đồng: kỹ năng + hồ sơ xin việc",
-            "alternative": "Thay thế — khóa ngắn trong tù có giá trị hạn chế nếu bên tuyển dụng không biết chứng chỉ đại diện cho chuẩn nào"
+            "alternative": "Thay thế — khóa học trong cộng đồng được đánh giá theo chuẩn được công nhận, cho bằng chứng kỹ năng nhà tuyển dụng hiểu được"
           }
         }
       }
@@ -87111,29 +87115,29 @@
             },
             "b1_six_a_detail": {
               "section": "body1",
-              "en": "Repayment of the full amount that begins only above a specified income gives each graduate time to establish what they can realistically afford before repaying the whole cost.",
-              "vi": "Việc trả đủ toàn bộ số tiền chỉ bắt đầu trên mức thu nhập quy định giúp mỗi người tốt nghiệp có thời gian xác định khả năng chi trả thực tế trước khi trả toàn bộ chi phí.",
-              "idea": "Cụ thể hóa: trả đủ toàn bộ chỉ bắt đầu trên mức thu nhập quy định, sau khi xác định khả năng chi trả thực tế",
+              "en": "Under a shared funding model, the graduate would repay only part of the cost, while public funding covered the rest in recognition of the benefits others receive.",
+              "vi": "Theo mô hình tài trợ chung, người tốt nghiệp chỉ trả một phần chi phí, còn ngân sách công chi phần còn lại để ghi nhận lợi ích mà người khác nhận được.",
+              "idea": "Cụ thể hóa: mô hình tài trợ chung — người tốt nghiệp chỉ trả một phần, ngân sách công chi phần còn lại",
               "words": [
-                "Repayment of the full amount",
-                "repaying the whole cost"
+                "shared funding model",
+                "only part of the cost"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "Repayment of the full amount that begins only above a specified [nội dung] gives each graduate [nội dung] to establish what they can realistically afford before repaying the whole cost."
+              "structure": "Under a shared funding [nội dung], the graduate would repay only part of the [nội dung], while public funding covered the rest in recognition of the benefits others receive."
             },
             "b1_six_a_result": {
               "section": "body1",
-              "en": "Graduates with higher earnings can then repay the full amount sooner, while those on lower pay still repay the full amount but face less immediate pressure.",
-              "vi": "Người tốt nghiệp có thu nhập cao hơn khi đó có thể trả đủ toàn bộ sớm hơn, còn người lương thấp vẫn trả đủ toàn bộ nhưng ít chịu áp lực trước mắt hơn.",
-              "idea": "Hệ quả: thu nhập cao trả đủ toàn bộ sớm hơn; lương thấp vẫn trả đủ toàn bộ, ít áp lực trước mắt",
+              "en": "Higher earners could therefore contribute more without every graduate eventually repaying the full amount, and lower-paid graduates would not carry the whole cost of a degree that also serves the public.",
+              "vi": "Vì vậy, người có thu nhập cao hơn có thể đóng góp nhiều hơn mà không phải mọi người tốt nghiệp cuối cùng đều trả toàn bộ số tiền, và người lương thấp sẽ không gánh toàn bộ chi phí của tấm bằng cũng phục vụ công chúng.",
+              "idea": "Hệ quả: thu nhập cao đóng góp nhiều hơn, nhưng không ai phải trả toàn bộ; lương thấp không gánh toàn bộ chi phí",
               "words": [
-                "repay the full amount sooner",
-                "pay still repay the full amount"
+                "Higher earners",
+                "carry the whole cost"
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "Graduates with higher earnings can then [nội dung] the full amount sooner, while those on lower pay still [nội dung] the full amount but face less [nội dung]."
+              "structure": "Higher [nội dung] could therefore contribute more without every graduate eventually repaying the full [nội dung], and lower-paid graduates would not carry the whole cost of a degree that also serves the public."
             }
           }
         },
@@ -104887,7 +104891,7 @@
               "idea": "Hệ quả: Một phần khoản đầu tư khi đó có thể hỗ trợ thử nghiệm không liên quan trực tiếp tới tìm sự sống (ý chính)",
               "words": [
                 "support experiments",
-                "no direct connection"
+                "connection with the search for life"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -104995,7 +104999,7 @@
               "idea": "Cơ chế: Chương trình cải thiện dịch vụ nước thiếu ổn định có thể nêu hộ nào được kết nối và tiến độ được đo ra sao (ý chính)",
               "words": [
                 "unreliable water services",
-                "be measured"
+                "how progress will be measured"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -105008,7 +105012,7 @@
               "idea": "Cụ thể hóa: Cải thiện dự kiến dễ đánh giá hơn triển vọng phát hiện lớn từ cuộc tìm sự sống mới (ý chính)",
               "words": [
                 "a major discovery",
-                "is easier to assess"
+                "The expected improvement"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
@@ -105183,7 +105187,7 @@
               "idea": "Cơ chế: Chương trình cải thiện dịch vụ nước thiếu ổn định có thể nêu hộ nào được kết nối và tiến độ được đo ra sao (ý chính)",
               "words": [
                 "unreliable water services",
-                "be measured"
+                "how progress will be measured"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -105196,7 +105200,7 @@
               "idea": "Cụ thể hóa: Cải thiện dự kiến dễ đánh giá hơn triển vọng phát hiện lớn từ cuộc tìm sự sống mới (ý chính)",
               "words": [
                 "a major discovery",
-                "is easier to assess"
+                "The expected improvement"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
@@ -105342,7 +105346,7 @@
               "idea": "Hệ quả: Một phần khoản đầu tư khi đó có thể hỗ trợ thử nghiệm không liên quan trực tiếp tới tìm sự sống (ý chính)",
               "words": [
                 "support experiments",
-                "no direct connection"
+                "connection with the search for life"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -105531,7 +105535,7 @@
               "idea": "Hệ quả: Một phần khoản đầu tư khi đó có thể hỗ trợ thử nghiệm không liên quan trực tiếp tới tìm sự sống (ý chính)",
               "words": [
                 "support experiments",
-                "no direct connection"
+                "connection with the search for life"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -105639,7 +105643,7 @@
               "idea": "Cơ chế: Chương trình cải thiện dịch vụ nước thiếu ổn định có thể nêu hộ nào được kết nối và tiến độ được đo ra sao (ý chính)",
               "words": [
                 "unreliable water services",
-                "be measured"
+                "how progress will be measured"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -105652,7 +105656,7 @@
               "idea": "Cụ thể hóa: Cải thiện dự kiến dễ đánh giá hơn triển vọng phát hiện lớn từ cuộc tìm sự sống mới (ý chính)",
               "words": [
                 "a major discovery",
-                "is easier to assess"
+                "The expected improvement"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
@@ -106309,7 +106313,7 @@
               "vi": "Chiến dịch có thể cho thấy nhóm người được ngưỡng mộ đều đi cùng đôi giày đắt tại sự kiện xã hội.",
               "idea": "Minh họa: Chiến dịch có thể cho thấy nhóm người được ngưỡng mộ đều đi cùng đôi giày đắt tại sự kiện xã hội (ý chính)",
               "words": [
-                "of admired people",
+                "group of admired people",
                 "a social event"
               ],
               "mark": "S3",
@@ -106498,7 +106502,7 @@
               "vi": "Chiến dịch có thể cho thấy nhóm người được ngưỡng mộ đều đi cùng đôi giày đắt tại sự kiện xã hội.",
               "idea": "Minh họa: Chiến dịch có thể cho thấy nhóm người được ngưỡng mộ đều đi cùng đôi giày đắt tại sự kiện xã hội (ý chính)",
               "words": [
-                "of admired people",
+                "group of admired people",
                 "a social event"
               ],
               "mark": "S3",
@@ -106821,7 +106825,7 @@
               "vi": "Chiến dịch có thể cho thấy nhóm người được ngưỡng mộ đều đi cùng đôi giày đắt tại sự kiện xã hội.",
               "idea": "Minh họa: Chiến dịch có thể cho thấy nhóm người được ngưỡng mộ đều đi cùng đôi giày đắt tại sự kiện xã hội (ý chính)",
               "words": [
-                "of admired people",
+                "group of admired people",
                 "a social event"
               ],
               "mark": "S3",

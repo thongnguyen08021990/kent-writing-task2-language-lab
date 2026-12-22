@@ -5,7 +5,8 @@
 // được merge tạm để validate sớm đúng schema sẽ render.
 import { topics } from './lab-topics.js'
 import {
-  FUNCTION_TABLE, LINKER_LEXICON, SLOT_TYPE_LABELS, assembleChunkText,
+  FUNCTION_TABLE, LINKER_LEXICON, SLOT_TYPE_LABELS, alignedSlotTexts,
+  assembleChunkText,
   assemblySentenceParts, buildNearSynonym, classifyRecord, clozeAccepts,
   correctClozeHintVi, deriveByGerundMovable, deriveMovableAdjuncts,
   deriveRelationToPrev,
@@ -2327,7 +2328,11 @@ if (overlay) {
     // entries (discouraged/modelled) and invariant-plural
     // species; kept instead of flattening to adjective/noun [C].
     'past participle', 'past participle (passive adjective)',
-    'noun [C] (plural: species)'])
+    'noun [C] (plural: species)',
+    // Round-33 tab2 hand edit: 2026 de40 "populations age" is a
+    // clause (subject + verb), not a noun phrase; precise label
+    // kept instead of flattening back to the wrong POS.
+    'clause'])
   const exampleViSeen = new Map()
   for (const p of academic12.prompts) {
     const q = p.question
@@ -3803,8 +3808,10 @@ if (overlay) {
       .find(t => t.slot === 'b2s3')
     exact20(/pressures outside/.test(allText20(2025, 'de111'))
       && /Teachers may then avoid/.test(allText20(2025, 'de1'))
-      && de28slot.title === 'So sánh'
-      && de28tab3.function === 'So sánh'
+      // Round-33 hand title: However contrast carrying a
+      // consequence (weakened bonds / emotional strain).
+      && de28slot.title === 'Hệ quả'
+      && de28tab3.function === 'Hệ quả'
       && /^However,/.test(de28tab3.formula),
       'alt de111 pressures, de1 structure, tab3 de28 contrast')
   }
@@ -4287,14 +4294,24 @@ if (overlay) {
   // drops, possessive-boundary cue expansions; every cue
   // verbatim word-boundary, invalidCues 0, truncated/severed
   // guards 0).
+  // Round-33 hand-edit pipeline (hand2025 311 fields ->
+  // hand2026 115 -> handoverlay tab2 132 -> round33_sync
+  // mechanical): cloze 5254 (29 EN-changed overlay slots, 1
+  // span re-anchored exact, 1 nulled honestly where the hand
+  // rewrite removed its span and no replacement exercise was
+  // generated), assembly 8294/8647 (22 records re-chunked
+  // generic + 7 exact hand re-chunks in round33_sync), vocab
+  // 3240, reviewFn 645 (2 topic-sentence heads retitled by
+  // hand), cues 12064 + 13760 = 25824 (hand cue completions;
+  // every cue verbatim word-boundary, invalidCues 0).
   const cueTotal23 = Object.values(cueStats)
     .reduce((a, x) => a + x.cues, 0)
-  if (cloze23 !== 5255 || assemblyRecords23 !== 8294
+  if (cloze23 !== 5254 || assemblyRecords23 !== 8294
       || assemblyParts23 !== 8647 || vocab23 !== 3240
-      || reviewFn !== 647 || cueTotal23 !== 25791) {
+      || reviewFn !== 645 || cueTotal23 !== 25824) {
     fail(`round24 counts cloze=${cloze23} assembly=${assemblyRecords23}/`
       + `${assemblyParts23} vocab=${vocab23} reviewFn=${reviewFn} `
-      + `cues=${cueTotal23}, kỳ vọng 5255, 8294/8647, 3240, 647, 25791`)
+      + `cues=${cueTotal23}, kỳ vọng 5254, 8294/8647, 3240, 645, 25824`)
   }
   console.log('round23 guards:', { ...counts23, cloze: cloze23,
     assemblyRecords: assemblyRecords23,
@@ -4634,10 +4651,20 @@ if (overlay) {
   // 192, attestation 2568/672 (see round-15 note).
   // altOrderPunctuation stays 0 and every original order is
   // still accepted.
+  // Round-33 recount: movable 2455 raw groups / 452
+  // main-adjunct (handoverlay fixed however initial in
+  // de23/de119, removing 2 raw movable groups; sync re-chunk
+  // of 2026 de49 conclusion lost its because movable to the
+  // hand EN rewrite, de85 because movable preserved by exact
+  // re-chunk), alt 2318 checked, ratherThan 192, attestation
+  // 2568/672 unchanged.  Tab2 hand edits: Gần nghĩa 3225 ->
+  // 3215 and Tương phản 10 -> 20 (contrast heads hand-written
+  // into condition text); Dạng sai 2 / Không nên dùng 1 /
+  // Trái nghĩa 2 (3240 total).
   if (multiRecords24 !== 343 || multiParts24 !== 696
-      || renderParts24 !== 8647 || movableGroups24 !== 2458
-      || mainAdjunctMovable24 !== 453
-      || altOrdersChecked24 !== 2319
+      || renderParts24 !== 8647 || movableGroups24 !== 2455
+      || mainAdjunctMovable24 !== 452
+      || altOrdersChecked24 !== 2318
       || ratherThanTotal24 !== 192 || conclusions24 !== 308
       || attIn24 !== 2568 || attExp24 !== 672
       || exampleTotal24 !== 3240
@@ -4645,8 +4672,8 @@ if (overlay) {
       // and Tương phản 8 -> 10; Dạng sai 2 / Không nên dùng 1 /
       // Trái nghĩa 2 (3240 total; headings derived in JS from
       // condition text).
-      || headLabels24['Gần nghĩa'] !== 3225
-      || headLabels24['Tương phản — không thay thế'] !== 10
+      || headLabels24['Gần nghĩa'] !== 3215
+      || headLabels24['Tương phản — không thay thế'] !== 20
       || headLabels24['Không nên dùng — không thay thế'] !== 1
       || headLabels24['Trái nghĩa'] !== 2
       || headLabels24['Dạng sai cần tránh'] !== 2) {
@@ -4981,7 +5008,26 @@ if (overlay) {
                     .includes(heads[i])
                   && ['because', 'although', 'even though', 'but',
                     'while', 'when', 'if'].includes(heads[i + 1])) {
-                counts32.discourseBeforeSubAccepted++
+                // Round 33: từ nối sau vị ngữ mệnh đề chính hoàn
+                // chỉnh đứng trước adjunct là tự nhiên ("contact
+                // is largely positive, on balance, because…");
+                // chỉ tính xấu khi mệnh đề chính chưa hoàn chỉnh
+                // (sau chủ ngữ/mệnh đề phụ) hoặc trước vế but.
+                const prevChunk = part.chunks.find(
+                  c => c.id === order[i - 1])
+                const frontedStack = ['subordinate_clause',
+                    'concession_clause', 'condition_clause']
+                    .includes(prevChunk?.role)
+                  && order.slice(0, i - 1).every(id =>
+                    (part.movable || []).some(g => g.ids.includes(id)))
+                if (heads[i + 1] === 'but'
+                    || (['subject_np', 'linker', 'subordinate_clause',
+                      'concession_clause', 'condition_clause']
+                      .includes(prevChunk?.role) && !frontedStack)
+                    || /\b(even|especially|only|simply|merely)\s*,?$/i
+                      .test(String(prevChunk?.text || '').trim())) {
+                  counts32.discourseBeforeSubAccepted++
+                }
               }
             }
             if (heads.at(-1) === 'however'
@@ -5081,6 +5127,174 @@ if (overlay) {
     .startsWith('Danh từ làm tân ngữ'), 'de108 trust noun')
 }
 
+/* ---------------- Round-33 guards (audit round 32 D) ---------------- */
+{
+  const counts33 = { asEvidenceMovable: 0, discourseStackedAccepted: 0,
+    discourseThanAccepted: 0, medialVerbAccepted: 0,
+    chipYearSubject: 0, chipContactSubject: 0 }
+  const academic33 = readJson('academic-v2.json')
+  const perms33 = a => a.length <= 1 ? [a]
+    : a.flatMap((x, i) => perms33(
+        [...a.slice(0, i), ...a.slice(i + 1)]).map(r => [x, ...r]))
+  for (const prompt of academic33.prompts) {
+    for (const stance of Object.values(prompt.stances)) {
+      for (const t of stance.tab3_sentence_structure || []) {
+        const parts = Array.isArray(t.assembly) ? t.assembly
+          : t.assembly ? [t.assembly] : []
+        for (const rawPart of parts) {
+          const part = deriveMovableAdjuncts(rawPart, t.example_en)
+          const byId33 = id => part.chunks.find(c => c.id === id)
+          for (const group of part.movable || []) {
+            const text = (group.ids || [])
+              .map(id => byId33(id)?.text || '').join(' ').trim()
+            if (/^as\s+[a-z-]+\s+(that|of)\b/i.test(text)) {
+              counts33.asEvidenceMovable++
+            }
+          }
+          const ids = part.chunks.map(c => c.id)
+          if (ids.length > 8) continue
+          for (const order of perms33(ids)) {
+            if (order.join() === ids.join()) continue
+            if (!checkAssemblyOrder(part, order).ok) continue
+            order.forEach((id, i) => {
+              const text = String(byId33(id)?.text || '').trim()
+              if (!/^(overall|on balance|however|admittedly|nevertheless),?$/i
+                  .test(text) || i === 0 || i === order.length - 1) {
+                return
+              }
+              const prev = byId33(order[i - 1])
+              const next = byId33(order[i + 1])
+              const nextText = String(next?.text || '').trim()
+              if (/^(even so|nevertheless|however|admittedly|overall|on balance|all things considered|in contrast|by contrast|on the other hand|for example|for instance)\b/i
+                  .test(nextText)) {
+                counts33.discourseStackedAccepted++
+              }
+              const prevText = String(prev?.text || '').trim()
+              const tail = prevText.match(
+                /\b(that|who|which|than)\s+([^,;]+)$/i)
+              if (prev?.role === 'subject_np' && tail
+                  && tail.index > 0
+                  && !/^(for|in|on|at|with|from|of|to|by)\b/i
+                    .test(tail[2].trim())
+                  && !/\b(is|are|was|were|can|could|should|will|would|may|might|must|has|have|cannot)\b/i
+                    .test(tail[2])
+                  && next?.role === 'verb_phrase') {
+                counts33.discourseThanAccepted++
+              }
+              if (prev?.role === 'verb_phrase') {
+                counts33.medialVerbAccepted++
+              }
+            })
+          }
+        }
+      }
+    }
+  }
+  if (overlay) {
+    for (const rec of Object.values(overlay.records)) {
+      const en = rec.corrected?.en || ''
+      const frame = rec.frame
+      if (!frame || !en) continue
+      const texts = alignedSlotTexts(frame.pattern || '', en) || []
+      ;(frame.slots || []).forEach((slot, i) => {
+        const text = String(texts[i] || '').trim().toLowerCase()
+        if (slot.labelVi !== 'cụm danh từ chủ ngữ') return
+        if (text === 'year'
+            && /\b(testing|requiring)\b[^.]*\b(each|every)\s+year\b/i
+              .test(en)) counts33.chipYearSubject++
+        if (text === 'contact'
+            && /\b(increasing|expanding)\s+(global|international)\s+contact\b/i
+              .test(en)) counts33.chipContactSubject++
+      })
+    }
+  }
+  if (counts33.asEvidenceMovable || counts33.discourseStackedAccepted
+      || counts33.discourseThanAccepted || counts33.chipYearSubject
+      || counts33.chipContactSubject
+      || counts33.medialVerbAccepted === 0) {
+    fail(`round33 guards ${JSON.stringify(counts33)}`)
+  }
+  console.log('round33 guards:', counts33)
+  // Ca đặt tên round 33: medial tự nhiên sau động từ/bổ ngữ phải
+  // được nhận; as-evidence dangling, however trước even so và
+  // however trong than-clause phải bị từ chối.
+  const asm33 = (texts, roles) => ({
+    chunks: texts.map((text, i) => ({ id: `c${i + 1}`,
+      role: roles[i], text })),
+    precedence: [], movable: [], equivalent: [] })
+  const medial33 = [
+    [['Overall,', 'I', 'agree', 'that costs rise.'],
+      ['linker', 'subject_np', 'verb_phrase', 'that_clause'],
+      ['c2', 'c3', 'c1', 'c4'], 'I agree overall that'],
+    [['On balance,', 'schools', 'are well placed',
+      'to teach recycling.'],
+      ['linker', 'subject_np', 'verb_phrase', 'adverbial'],
+      ['c2', 'c3', 'c1', 'c4'], 'well placed on balance to'],
+    [['However,', 'I', 'believe', 'libraries remain valuable.'],
+      ['linker', 'subject_np', 'verb_phrase', 'complement'],
+      ['c2', 'c3', 'c1', 'c4'], 'I believe however'],
+    [['Overall,', 'roles', 'should be open', 'to any applicant.'],
+      ['linker', 'subject_np', 'verb_phrase', 'prepositional_phrase'],
+      ['c2', 'c3', 'c1', 'c4'], 'open overall to'],
+    [['Overall,', 'enough security', 'is', 'necessary.'],
+      ['linker', 'subject_np', 'verb_phrase', 'complement'],
+      ['c2', 'c3', 'c1', 'c4'], 'is overall necessary'],
+    [['Overall,', 'cooperation', 'should reinforce',
+      'each other because costs shift.'],
+      ['linker', 'subject_np', 'verb_phrase', 'complement'],
+      ['c2', 'c3', 'c1', 'c4'], 'reinforce overall because'],
+  ]
+  for (const [texts, roles, order, name] of medial33) {
+    assert(checkAssemblyOrder(asm33(texts, roles), order).ok, name)
+  }
+  assert(!checkAssemblyOrder(asm33(
+    ['The popularity of fashion', 'is presented',
+      'as evidence that people copy one another.'],
+    ['subject_np', 'verb_phrase', 'prepositional_phrase']),
+    ['c3', 'c1', 'c2']).ok, 'de99 as-evidence dangling')
+  assert(checkAssemblyOrder(asm33(
+    ['However,', 'fertility risks', 'change with age,',
+      'so postponement can reduce time;',
+      'even so, stability can outweigh this drawback.'],
+    ['linker', 'subject_np', 'complement', 'main_clause',
+      'main_clause']),
+    ['c2', 'c1', 'c3', 'c4', 'c5']).ok,
+    'de23 however medial sau chủ ngữ')
+  assert(!checkAssemblyOrder(asm33(
+    ['However,', 'fertility risks', 'change with age,',
+      'so postponement can reduce time;',
+      'even so, stability can outweigh this drawback.'],
+    ['linker', 'subject_np', 'complement', 'main_clause',
+      'main_clause']),
+    ['c2', 'c3', 'c4', 'c1', 'c5']).ok,
+    'de23 however trước even so')
+  assert(!checkAssemblyOrder(asm33(
+    ['Admittedly,', 'growth often overwhelms systems faster than authorities',
+      'can expand', 'them.'],
+    ['linker', 'subject_np', 'verb_phrase', 'complement']),
+    ['c2', 'c1', 'c3', 'c4']).ok, 'de119 however/admittedly than-clause')
+  assert.equal(makeFrame(
+    'testing every driver each [nội dung] creates costs.',
+    'testing every driver each year creates costs.')
+    .slots[0].labelVi, 'cụm danh từ chỉ thời gian', 'chip year')
+  assert.equal(makeFrame(
+    'increasing global [nội dung] threatens traditions.',
+    'increasing global contact threatens traditions.')
+    .slots[0].labelVi, 'danh từ đầu cụm chủ ngữ', 'chip contact')
+  // Stacked comma: dạng medial có dấu phẩy hai phía khi ghép,
+  // không xếp chồng với dấu phẩy của mảnh trước.
+  assert.equal(assembleChunkText(
+    ['Schools are well placed', 'on balance,', 'to teach recycling.'],
+    'On balance, schools are well placed to teach recycling.'),
+    'Schools are well placed, on balance, to teach recycling.',
+    'stacked comma medial')
+  assert.equal(assembleChunkText(
+    ['growth outweighs the drawbacks,', 'on balance'],
+    'On balance, growth outweighs the drawbacks.'),
+    'Growth outweighs the drawbacks, on balance.',
+    'stacked comma final')
+}
+
 /* ---------------- Unit test logic thuần ---------------- */
 // Classifier: mọi dòng bảng, xung đột Admittedly, title lạ, mark không đổi function.
 for (const [pair, fn] of Object.entries(FUNCTION_TABLE)) {
@@ -5173,22 +5387,18 @@ assert.equal(deriveRelation({
   assert(checkAssemblyOrder(assembly, ['subj', 'verb', 'pp', 'link']).ok, 'linker cuối câu phải được nhận')
   const bad = checkAssemblyOrder(assembly, ['verb', 'subj', 'pp', 'link'])
   assert(!bad.ok && bad.violated.join() === 'subj,verb')
-  // Movable chunks never sit in the middle, even when every precedence
-  // pair is satisfied (the round-3 blocker).
-  // Round 32: however ngay sau chủ ngữ ("teams, however, benefit")
-  // là trật tự tự nhiên; however kẹt sau động từ vẫn bị từ chối.
+  // Round 32/33: however ngay sau chủ ngữ ("teams, however,
+  // benefit") và sau động từ ("teams benefit, however, from
+  // speed") đều là trật tự tự nhiên.
   assert(checkAssemblyOrder(assembly, ['subj', 'link', 'verb', 'pp']).ok,
     'however medial sau chủ ngữ phải được nhận')
-  {
-    const result = checkAssemblyOrder(assembly,
-      ['subj', 'verb', 'link', 'pp'])
-    assert(!result.ok && result.reason === 'movable_position',
-      'however sau động từ phải bị từ chối')
-  }
+  assert(checkAssemblyOrder(assembly, ['subj', 'verb', 'link', 'pp']).ok,
+    'however medial sau động từ phải được nhận')
   for (const order of permutations(['link', 'subj', 'verb', 'pp'])) {
     const expected = (order[0] === 'link'
         || order[order.length - 1] === 'link'
-        || order.join() === 'subj,link,verb,pp')
+        || order.join() === 'subj,link,verb,pp'
+        || order.join() === 'subj,verb,link,pp')
       && order.indexOf('subj') < order.indexOf('verb')
       && order.indexOf('verb') < order.indexOf('pp')
     assert.equal(checkAssemblyOrder(assembly, order).ok, expected, order.join(','))

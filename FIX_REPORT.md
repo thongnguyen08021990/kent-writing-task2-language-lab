@@ -1,16 +1,24 @@
 # Language Lab academic-v2 — fix report
 
 Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
-No push, no deploy, no merge to main.
+Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`; no merge to main, no deploy. Round-33 hand-overlay edits (`fix/round33_handoverlay.py`, tab2 + docs) are working-tree changes until the integrator commits/pushes them and refreshes the counts below.
 
-## Current status (round-32 counts, refresh, 2026-12-21)
+## Current status (round 33 hand-edit, 2026-12-22)
+
+- Round 33 (Owner hand-edit order; rules scanned candidates only, final content hand-written per record): hand2025 311 field changes, hand2026 115 field changes incl. handwriting cues, handoverlay tab2 132 hand edits + 3 exact assembly records, JS discourse/chips guards; integrator `fix/round33_sync.py` mechanical sync only (98 stale overlay slots synced, 29 EN-changed, 1 cloze span re-anchored, 1 cloze nulled honestly where the hand rewrite removed its span, 22 assembly records re-chunked generic + 7 exact hand re-chunks, attestation unchanged 2,568/672). Pre-sync check errors resolved honestly: function/title 14 and slotSourceMismatch 98 cleared by sync; tab2 POS `clause` admitted for 2026 de40 `populations age`; structureCollapse 2 folded back into the owning hand scripts (2025 de44 placeholder masks `sport's` whole, 2026 de120 `Higher` unmasked); count pins updated to verified counts (reviewFn 645, cues 25,824, movable raw 2,455/452, alt 2,318, head labels 3,215/20, cloze 5,254), not weakened.
+- `node check.js` exit 0 at round 33: 2025: 115 topics / 289 profiles / 1,442 branches; 2026: 155 / 339 / 1,380; classifier 16,286 records, unknownFn 0, reviewFn 645, titles 97; cues 2025: 12,064, 2026: 13,760 (invalid 0); overlay 270 topics / 630 stances / 8,294 records, coverage 50.93%, vocabRecords 4,447; cloze 5,254 (variants 1,974, null 3,040); assembly 8,647 sentence parts (movable 3,233, alternative orders 3,198, null 0; raw movable groups 2,455, main-adjunct 452, alt orders checked 2,318); tab2 attestation 2,568 in_sentence / 672 expansion, head labels Gần nghĩa 3,215 / Tương phản — không thay thế 20; functionMismatch 0, structureCollapse 0, slotSourceMismatch 0; systemic, re-sample, JS-derived, frame/assembly, route-label and round33 guards (as-evidence movable 0, stacked discourse 0, than-clause discourse 0, medial-after-verb accepted 486, chip year/contact 0) all 0.
+- UI QA re-run 2026-12-22 on round-33 data/code (`node qa/ui-qa.mjs` exit 0, 14 shots at 390/1440 px incl. alt-route de108 pairing guidance, no horizontal overflow, console clean, tab-3 exercise OK at both widths; see `qa/README.md`).
+- Pipeline `round33_hand2025 -> round33_hand2026 -> round33_handoverlay -> round33_sync` re-run idempotent (zero changes, hashes stable). Resolution unchanged: **1,618 Fixed / 0 Pending / 0 Rejected**. No merge to main, no deploy; merge/deploy needs separate Owner approval.
+
+## Status at round 32 (counts refresh, 2026-12-21)
 
 - `resolution.csv`: **1,618 Fixed / 0 Pending / 0 Rejected** (P0 20, P1 883, P2 715 — all Fixed), unchanged by round 32. No pending set remains.
 - `node check.js` exit 0 at round 32: 2025: 115 topics / 289 profiles / 1,442 branches; 2026: 155 / 339 / 1,380; classifier 16,286 records, unknownFn 0, reviewFn 647, titles 97; cues 2025: 12,035, 2026: 13,756 (invalid 0); overlay 270 topics / 630 stances / 8,294 records, coverage 50.93%, vocabRecords 4,446; cloze 5,255 (variants 1,974, null 3,039); assembly 8,647 sentence parts (movable 3,202, alternative orders 3,137, null 0); tab2 attestation 2,568 in_sentence / 672 expansion; systemic, re-sample, JS-derived, frame/assembly and route-label guards all 0.
 - `coverage-after.csv`: 16,320 rows, 11,883 `pass`, 4,437 `issue` — regenerated in round 32 incl. the 2025 de52 round27 routes; the `issue` rows are the alternative-route systemic residual, not pending audit findings.
 - `ipa-sources.csv`: 270 entries — 237 verified-dictionary, 1 verified phrase-entry, 32 composed from verified parts, 0 pending.
 - Round 32 (JS discourse guards; source2025 intro/degree + strict cues; source2026 de51 differentiated + alt strict cues; overlay tab2 70 / tab1 76 / assembly severed-NP; integrator sync 218 EN-changed slots, cloze restored 19, de51/de127 stance labels): docs refreshed to the counts above, UI shots 14 incl. alt-route de108.
-- Sections below are the chronological record; where an older section gives then-current counts, the current status above supersedes it.
+- Round 33 (hand overlay, tab2 + docs): round-27 C tab2 sample 2 blocking + 94 minors hand-fixed, plus hand-reviewed scan extras (pronoun-subject, modal-in-VI, near-clause head, meta condition) and 3 exact assembly rechunks from reader D; no attestation change; term changes only 2025 de1 gaining its object and de58 hold officials accountable. Counts in this section are the round-32 counts; the integrator refreshes them after sync + `node check.js`.
+- Sections below are the chronological record; where an older section gives then-current counts, the round-32 status above supersedes it.
 
 ## What was merged
 
@@ -39,7 +47,7 @@ over **all** routes, then `academic-v2.json` is built from the merged data.
 | Tab 4 argument chains | 630 stances |
 | Primary slots applied from fragments | 4,615 |
 | Slot-patch targets applied | 1,170 (+2 inserted synthesis slots) |
-| Records total (current, check.js classifier) | 16,276 |
+| Records total (merge-time, check.js classifier; round-32: 16,286) | 16,276 |
 | Records touched editorially | 5,727 |
 | Records systemic-only (mostly alternative routes) | 10,297 |
 | Cues dropped as non-verbatim | 540 |
@@ -80,7 +88,7 @@ shorthand/generic slot names onto long base IDs (batch H `b2s3–b2s5`,
 
 At merge time stance counts were 2025: 283, 2026: 336 (branches
 1,407/1,368); the missing-stance round below later added 9 stances
-(current: 289/339, branches 1,440/1,380), including 2026 de1 `positive`.
+(after the missing-stance round: 289/339, branches 1,440/1,380), including 2026 de1 `positive`.
 
 ## Findings resolution (`resolution.csv`, 1,618 rows)
 
@@ -124,13 +132,13 @@ cues, `idea == vi`, placeholder text, and every guard class above
   verified.
 - Derived cues/gists/frames on systemic-only records are mechanical and
   attested/function-specific, but they are not editorial writing.
-- UI QA at 390/1440 px was re-run 2026-12-21 on the current
+- UI QA at 390/1440 px was re-run 2026-12-21 on the round-32
   data/code (`node qa/ui-qa.mjs` exit 0, 14 refreshed shots incl.
   alt-route de108 pairing guidance + `qa/ui-qa-report.json`, no
   horizontal overflow, console clean, tab-3 exercise OK at both
   widths); real user-browser/HTTP serving remains unverified
   (sandbox Chromium limits in `qa/README.md`).
-- Nothing was pushed, merged or deployed. Merge/deploy needs separate
+- The branch was pushed as `cffbdca` (rounds 7–32, PR #1); nothing was merged or deployed. Merge/deploy needs separate
   Owner approval.
 
 ## Alternative-route semantic fix (62 findings, Owner-confirmed)
@@ -161,18 +169,18 @@ route before patching.
   slots. 2025 de61 keeps “Supporters of this view” (single-proposition
   task, shared with primary, unambiguous from intro1).
 - `resolution.csv`: 62 findings moved to Fixed (intermediate split then
-  1,352 Fixed / 266 Pending; current split is 1,618 / 0). `coverage-after.csv`: the 60 reviewed units pass
+  1,352 Fixed / 266 Pending; split after the completion round is 1,618 / 0). `coverage-after.csv`: the 60 reviewed units pass
   vocab/structure/linking (180 rows); 4,431 `issue` rows remain for
   alternative routes outside this scope. `fix/resolution.py` regenerates
   both files with these results.
 - `academic-v2.json` holds primary routes only and was not rebuilt.
-  `node check.js` exit 0 (output above). Nothing pushed/deployed/merged.
+  `node check.js` exit 0 (output above). Nothing was pushed at that stage (the branch was later pushed as `cffbdca`); nothing merged/deployed.
 
 ## Missing-stance fix (7 findings + 2026 de1 positive, Owner-confirmed 2026-12-21)
 
 Script: `fix/add_missing_stances.py` (idempotent; keys in
 `fix/new-stance-editorial-keys.json`). Owner explicitly confirmed
-proceeding after the execution-risk warning. Nothing pushed/deployed/merged.
+proceeding after the execution-risk warning. Nothing was pushed at that stage (the branch was later pushed as `cffbdca`); nothing merged/deployed.
 
 Decisions:
 
@@ -209,12 +217,12 @@ Decisions:
   621 → 630, primary records 8,177 → 8,294. `check.js` asserts and
   README table updated. `resolution.csv`: 7 findings Pending → Fixed
   (intermediate split then 1,359 Fixed / 259 Pending; the IPA round
-  below closed the rest — current 1,618 / 0).
+  below closed the rest — 1,618 / 0 after that round).
   `coverage-after.csv`: +252 rows, all pass (new-stance routes are
   editorially authored); 4,431 systemic-only alt-route issue rows remain.
 
 Check output at that round (`node check.js`, exit 0; cloze/assembly
-were added later — current output in Current status):
+were added later — round-32 output in the status section above):
 
 ```
 { year: 2025, topics: 115, profiles: 289, branches: 1440 }
@@ -241,12 +249,12 @@ generically — re-run `fix/add_missing_stances.py` after any merge.
 - IPA: 217/217 entries (259 findings) verified page-by-page against
   Cambridge UK / Oxford BrE (`fix/ipa_verify.py`,
   `ipa-verification-evidence.csv` 2,612 tokens, 0 mismatch); corrections
-  applied. Resolution now **1,618 Fixed / 0 Pending / 0 Rejected**.
+  applied. Resolution after that round: **1,618 Fixed / 0 Pending / 0 Rejected**.
 - Missing stances: 9 stances added (7 findings + 2026 de1 positive),
   IDs preserved; 2025 stances 289, 2026 stances 339.
 - Cloze/assembly overlay generated and rendered in tab 3 (counts at
-  that round: cloze 5,272, assembly movable 3,523; current counts in
-  Current status above), answers hidden until first attempt.
+  that round: cloze 5,272, assembly movable 3,523; round-32 counts in
+  the status section above), answers hidden until first attempt.
 - `node check.js` OK; UI QA 390/1440 screenshots in `qa/`.
 
 ## Independent-sample blocker round 2026-12-21
@@ -314,8 +322,8 @@ findings remain systemic-only (see `remaining-issues.md` §2).
   above all/furthermore/in addition/in contrast/for this reason/
   to conclude/in summary/to sum up) never trail at the end; final
   subordinate clauses never front across a semicolon or coordinate
-  clause (22 stated cases). Scan 0/0. Movable overlay records 2,552 at that round (current movable
-  sentence parts 2,547, alternative orders 2,545).
+  clause (22 stated cases). Scan 0/0. Movable overlay records 2,552 at that round (a later count in that sequence: movable
+  sentence parts 2,547, alternative orders 2,545; round-32: movable 3,202, alternative orders 3,137).
 - Learner meta: Tab 4 machine codes purged (additional_lý do 22,
   B2g7/B1partialfix/B2_synthesis class 25, illustration_extension,
   synthesis/integrated/limitation/primary/default words) — chains
@@ -357,15 +365,14 @@ Honest limits: POS/frame parsing is heuristic and sampled, not a
 full POS tagger or hand edit; complete-proposition gists are longer
 than editorial gists; movable removal is conservative (some
 list-comma even-though cases lose movable status). Fresh independent
-semantic sample remains the release gate. Nothing pushed/merged/
-deployed.
+semantic sample remains the release gate. Nothing was pushed at that stage (later pushed as `cffbdca`); nothing merged/deployed.
 
 ## Fresh-sample round 2026-12-21 (JS-derived + data fixes)
 
 Fixes from the fresh independent sample, in `language-lab.js` /
 `check.js` (render-time derivation, so no stale derived text is stored)
 and in the base/overlay data. `node check.js` exit 0 with the new
-JS-derived guards all 0 (output in Current status).
+JS-derived guards all 0 (round-32 output in the status section above).
 
 - Tab 3 frames: slot typing is context-driven (`makeFrame`/
   `normalizeFrame` against the model sentence) — `because` slots are
@@ -416,4 +423,4 @@ fit on those routes still need an editorial pass before they are
 presented as verified. This is a residual quality risk outside the
 1,618-finding set — resolution is 1,618 Fixed / 0 Pending — and it is
 the main item for the Owner's release decision, together with a fresh
-independent semantic sample. Nothing pushed/merged/deployed.
+independent semantic sample. Nothing was pushed at that stage (later pushed as `cffbdca`); nothing merged/deployed.

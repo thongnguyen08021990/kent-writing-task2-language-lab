@@ -78,8 +78,8 @@ Owner confirmed 2026-12-21; implemented by `fix/add_missing_stances.py`
 `fix/cloze_assembly.py` (deterministic, stdlib-only, idempotent) generates
 tab-3 exercises from each primary-route example sentence into
 `tab3_sentence_structure[].cloze/assembly` in `academic-v2.json`; the
-renderer converts them into overlay records. Current `node check.js`
-counts over 8,294 overlay records:
+renderer converts them into overlay records. Round-32 `node check.js`
+counts over 8,294 overlay records (integrator refreshes after round 33):
 
 - Cloze: 5,255 records; 1,974 accept a context-whitelisted
   safe variant (instead of/rather than, growing/increasing and
@@ -118,9 +118,11 @@ the heuristics fixed, but a further fresh independent semantic sample
 of exercises/frames is still part of the release gate in §5–6.
 Alternative routes still have no overlay (§2).
 
+- Round-33 counts (2026-12-22, `node check.js` exit 0): cloze 5,254 records (variants 1,974, null 3,040 — one cloze nulled honestly where the round-33 hand rewrite removed its span); assembly 8,294 records / 8,647 sentence parts, movable 3,233, alternative orders 3,198, null 0 (raw movable groups 2,455, main-adjunct 452, alt orders checked 2,318); attestation 2,568/672; head labels Gần nghĩa 3,215 / Tương phản 20.
+
 ## 5. QA status / not yet verified
 
-- UI QA at 390/1440 px was re-run 2026-12-21 on the current data/code
+- UI QA at 390/1440 px was re-run 2026-12-21 on the round-32 data/code
   (`node qa/ui-qa.mjs` exit 0, 14 refreshed screenshots (incl. alt-route de108 pairing guidance) +
   `qa/ui-qa-report.json`, no horizontal overflow, console clean),
   including tab-3 cloze/assembly interaction:
@@ -129,6 +131,7 @@ Alternative routes still have no overlay (§2).
   horizontal overflow, clean console. Hash restore/long-title stress beyond the de57 shot and real
   user-browser/HTTP serving remain unverified (sandbox Chromium limits in
   `qa/README.md`).
+- UI QA at 390/1440 px was re-run 2026-12-22 on the round-33 data/code (`node qa/ui-qa.mjs` exit 0, 14 refreshed screenshots (incl. alt-route de108 pairing guidance) + `qa/ui-qa-report.json`, no horizontal overflow, console clean), including tab-3 cloze/assembly interaction.
 - Independent semantic samples were run (blocker, re-sample and
   fresh-sample rounds; fixes in `FIX_REPORT.md`), but `check.js` itself
   is structural/systemic, not a meaning check — a final fresh sample
