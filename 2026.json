@@ -5124,7 +5124,7 @@
               "idea": "Minh họa: Có thể thấy rõ giá trị thực tế của việc làm ổn định qua trường hợp một phụ huynh phải trả cả tiền thuê nhà lẫn phí trông trẻ (ý chính)",
               "words": [
                 "childcare fees",
-                "parent paying both rent and childcare"
+                "parent paying both rent and childcare fees"
               ],
               "mark": "S3",
               "title": "Minh họa",
@@ -5380,7 +5380,7 @@
               "idea": "Minh họa: Có thể thấy rõ giá trị thực tế của việc làm ổn định qua trường hợp một phụ huynh phải trả cả tiền thuê nhà lẫn phí trông trẻ (ý chính)",
               "words": [
                 "childcare fees",
-                "parent paying both rent and childcare"
+                "parent paying both rent and childcare fees"
               ],
               "mark": "S3",
               "title": "Minh họa",
@@ -6032,7 +6032,7 @@
               "idea": "Minh họa: Có thể thấy rõ giá trị thực tế của việc làm ổn định qua trường hợp một phụ huynh phải trả cả tiền thuê nhà lẫn phí trông trẻ (ý chính)",
               "words": [
                 "childcare fees",
-                "parent paying both rent and childcare"
+                "parent paying both rent and childcare fees"
               ],
               "mark": "S3",
               "title": "Minh họa",
@@ -8742,30 +8742,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although developing space-exploration technology can produce useful innovations, I largely agree that money spent on it is not justified where the same money could be used in more beneficial ways, such as addressing urgent shortages in essential services.",
-            "vi": "Dù phát triển công nghệ khám phá vũ trụ có thể tạo ra đổi mới hữu ích, tôi phần lớn đồng ý rằng tiền chi cho việc đó không chính đáng khi cùng số tiền có thể dùng vào những cách có lợi hơn, như xử lý thiếu hụt cấp bách trong các dịch vụ thiết yếu.",
-            "idea": "Lập trường của bài: Dù phát triển công nghệ khám phá vũ trụ có thể tạo ra đổi mới hữu ích, tôi phần lớn đồng ý rằng tiền chi cho việc đó không chính đáng khi cùng số tiền có thể dùng vào những cách có lợi hơn, như xử lý thiếu hụt cấp bách trong các dịch vụ thiết yếu",
+            "en": "Although developing space-exploration technology can produce useful innovations, I largely agree that money spent on it is not justified in general, because the same money has more beneficial uses, such as addressing urgent shortages in essential services.",
+            "vi": "Dù phát triển công nghệ khám phá vũ trụ có thể tạo ra đổi mới hữu ích, tôi phần lớn đồng ý rằng tiền chi cho việc đó không chính đáng nói chung, vì cùng số tiền có những cách dùng có lợi hơn, như xử lý thiếu hụt cấp bách trong các dịch vụ thiết yếu.",
+            "idea": "Lập trường: phần lớn đồng ý không chính đáng nói chung, tiền có cách dùng có lợi hơn",
             "words": [
-              "urgent shortages in essential services",
-              "produce useful innovations"
+              "not justified in general",
+              "urgent shortages in essential services"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although developing [nội dung] can produce useful innovations, I largely agree that [nội dung] spent on it is not justified where the same [nội dung] could be used in more beneficial ways, such as addressing urgent shortages in essential services."
+            "structure": "Although developing space-exploration technology can produce useful [nội dung], I largely agree that money spent on it is not justified in general, because the same money has more beneficial uses, such as addressing urgent shortages in essential [nội dung]."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Overall, I largely agree that money spent on developing technology for space exploration is not justified when it could instead address urgent social needs, although the technology can still produce useful scientific benefits.",
-            "vi": "Nhìn chung, tôi phần lớn đồng ý rằng tiền chi cho phát triển công nghệ khám phá vũ trụ không chính đáng khi nó có thể thay vào đó xử lý nhu cầu xã hội cấp thiết, dù công nghệ ấy vẫn có thể tạo ra lợi ích khoa học hữu ích.",
-            "idea": "Khép lập luận: Nhìn chung, tôi phần lớn đồng ý rằng tiền chi cho phát triển công nghệ khám phá vũ trụ không chính đáng khi nó có thể thay vào đó xử lý nhu cầu xã hội cấp thiết, dù công nghệ ấy vẫn có thể tạo ra lợi ích khoa học hữu ích",
+            "en": "Overall, I largely agree that money spent on developing technology for space exploration is not justified, because urgent social needs are a more beneficial use of the same money, although the technology can still produce useful scientific benefits.",
+            "vi": "Nhìn chung, tôi phần lớn đồng ý rằng tiền chi cho phát triển công nghệ khám phá vũ trụ không chính đáng, vì nhu cầu xã hội cấp thiết là cách dùng cùng số tiền có lợi hơn, dù công nghệ ấy vẫn có thể tạo ra lợi ích khoa học hữu ích.",
+            "idea": "Khép lập luận: phần lớn đồng ý không chính đáng, nhu cầu xã hội có lợi hơn",
             "words": [
-              "useful scientific benefits"
+              "useful scientific benefits",
+              "urgent social needs are a more beneficial use"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Overall, I largely agree that [nội dung] spent on developing [nội dung] for [nội dung] is not justified when it could instead address urgent social needs, although the [nội dung] can still produce useful scientific benefits."
+            "structure": "Overall, I largely agree that money spent on developing technology for space exploration is not justified, because urgent social [nội dung] are a more beneficial use of the same money, although the technology can still produce useful scientific [nội dung]."
           }
         },
         "route_labels": {
@@ -11213,15 +11214,15 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "More importantly, non-essential flights with practical substitutes are a reasonable priority because avoiding them can reduce emissions without removing access to necessary daily travel.",
-              "vi": "Quan trọng hơn, chuyến bay không thiết yếu có phương án thay thế khả thi là đối tượng ưu tiên hợp lý, vì tránh các chuyến này có thể giảm phát thải mà không làm mất khả năng đi lại thiết yếu hằng ngày.",
-              "idea": "Luận điểm chính: Quan trọng hơn, chuyến bay không thiết yếu có phương án thay thế khả thi là đối tượng ưu tiên hợp lý, vì tránh các chuyến này có thể giảm phát thải mà không làm mất khả năng đi lại thiết yếu hằng ngày",
+              "en": "More importantly, discouraging non-essential flights deserves priority because avoiding discretionary trips can reduce substantial emissions without removing access to necessary daily travel.",
+              "vi": "Quan trọng hơn, không khuyến khích chuyến bay không thiết yếu đáng được ưu tiên vì tránh chuyến đi tùy ý có thể giảm lượng phát thải đáng kể mà không làm mất khả năng đi lại thiết yếu hằng ngày.",
+              "idea": "Luận điểm chính: ưu tiên giảm chuyến bay không thiết yếu, cắt phát thải lớn",
               "words": [
-                "practical substitutes"
+                "discouraging non-essential flights deserves priority"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "More importantly, non-essential flights with practical substitutes are a reasonable [nội dung] because avoiding them can reduce emissions without removing [nội dung] to necessary daily travel."
+              "structure": "More importantly, discouraging non-essential flights deserves [nội dung] because avoiding discretionary trips can reduce substantial emissions without removing access to necessary daily [nội dung]."
             },
             "b2s2": {
               "section": "body2",
@@ -11278,15 +11279,15 @@
           "alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "More importantly, non-essential flights with practical substitutes are a reasonable priority because avoiding them can reduce emissions without removing access to necessary daily travel.",
-              "vi": "Quan trọng hơn, chuyến bay không thiết yếu có phương án thay thế khả thi là đối tượng ưu tiên hợp lý, vì tránh các chuyến này có thể giảm phát thải mà không làm mất khả năng đi lại thiết yếu hằng ngày.",
-              "idea": "Luận điểm chính: Quan trọng hơn, chuyến bay không thiết yếu có phương án thay thế khả thi là đối tượng ưu tiên hợp lý, vì tránh các chuyến này có thể giảm phát thải mà không làm mất khả năng đi lại thiết yếu hằng ngày",
+              "en": "More importantly, discouraging non-essential flights deserves priority because avoiding discretionary trips can reduce substantial emissions without removing access to necessary daily travel.",
+              "vi": "Quan trọng hơn, không khuyến khích chuyến bay không thiết yếu đáng được ưu tiên vì tránh chuyến đi tùy ý có thể giảm lượng phát thải đáng kể mà không làm mất khả năng đi lại thiết yếu hằng ngày.",
+              "idea": "Luận điểm chính: ưu tiên giảm chuyến bay không thiết yếu, cắt phát thải lớn",
               "words": [
-                "practical substitutes"
+                "discouraging non-essential flights deserves priority"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "More importantly, non-essential flights with practical substitutes are a reasonable [nội dung] because avoiding them can reduce emissions without removing [nội dung] to necessary daily travel."
+              "structure": "More importantly, discouraging non-essential flights deserves [nội dung] because avoiding discretionary trips can reduce substantial emissions without removing access to necessary daily [nội dung]."
             },
             "b2s2": {
               "section": "body2",
@@ -11357,31 +11358,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although transport policy should still address car emissions, I largely agree that discouraging non-essential flights deserves priority over restricting necessary daily car journeys where practical alternatives are scarce.",
-            "vi": "Dù chính sách giao thông vẫn cần xử lý phát thải ô tô, tôi phần lớn đồng ý rằng không khuyến khích chuyến bay không thiết yếu đáng được ưu tiên hơn việc hạn chế các chuyến đi ô tô cần thiết hằng ngày ở nơi thiếu phương án thay thế khả thi.",
-            "idea": "Lập trường của bài: Dù chính sách giao thông vẫn cần xử lý phát thải ô tô, tôi phần lớn đồng ý rằng không khuyến khích chuyến bay không thiết yếu đáng được ưu tiên hơn việc hạn chế các chuyến đi ô tô cần thiết hằng ngày ở nơi thiếu phương án thay thế khả thi",
+            "en": "Although transport policy should still address car emissions, I largely agree that discouraging non-essential flights should take priority over limiting car use in general, because discretionary flights can be avoided or replaced while many car journeys meet daily needs.",
+            "vi": "Dù chính sách giao thông vẫn cần xử lý phát thải ô tô, tôi phần lớn đồng ý rằng không khuyến khích chuyến bay không thiết yếu nên được ưu tiên hơn hạn chế sử dụng ô tô nói chung, vì chuyến bay tùy ý có thể tránh hoặc thay thế trong khi nhiều chuyến ô tô đáp ứng nhu cầu hằng ngày.",
+            "idea": "Lập trường: phần lớn đồng ý ưu tiên giảm chuyến bay không thiết yếu hơn hạn chế ô tô nói chung",
             "words": [
               "discouraging non-essential flights",
-              "address car emissions"
+              "take priority over limiting car use in general"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although transport [nội dung] should still address car emissions, I largely agree that discouraging non-essential flights deserves priority over restricting necessary daily [nội dung] journeys where practical alternatives are scarce."
+            "structure": "Although transport policy should still address car [nội dung], I largely agree that discouraging non-essential flights should take priority over limiting car use in general, because discretionary flights can be avoided or replaced while many car journeys meet daily [nội dung]."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, I largely agree that policy should first discourage non-essential long-haul flights where doing so avoids substantial emissions without restricting necessary daily journeys. Car emissions still deserve attention where practical alternatives are available.",
-            "vi": "Nhìn chung, tôi phần lớn đồng ý rằng chính sách nên ưu tiên không khuyến khích các chuyến bay đường dài không thiết yếu khi cách đó giảm được lượng phát thải đáng kể mà vẫn bảo đảm việc đi lại thiết yếu hằng ngày. Phát thải từ ô tô vẫn cần được xử lý ở nơi có phương án thay thế khả thi.",
-            "idea": "Khép lập luận: Nhìn chung, tôi phần lớn đồng ý rằng chính sách nên ưu tiên không khuyến khích các chuyến bay đường dài không thiết yếu khi cách đó giảm được lượng phát thải đáng kể mà vẫn bảo đảm việc đi lại thiết yếu hằng ngày. Phát thải từ ô tô vẫn cần được xử lý ở nơi có phương án thay thế khả thi",
+            "en": "On balance, I largely agree that policy should first discourage non-essential long-haul flights rather than limit car use, because avoiding discretionary trips cuts substantial emissions without restricting necessary daily journeys. Car emissions still deserve attention, but they do not reverse that priority.",
+            "vi": "Nhìn chung, tôi phần lớn đồng ý rằng chính sách nên ưu tiên không khuyến khích các chuyến bay đường dài không thiết yếu thay vì hạn chế sử dụng ô tô, vì tránh chuyến đi tùy ý cắt giảm lượng phát thải đáng kể mà không hạn chế đi lại thiết yếu hằng ngày. Phát thải ô tô vẫn cần được xử lý, nhưng không đảo ngược ưu tiên đó.",
+            "idea": "Khép lập luận: phần lớn đồng ý ưu tiên chuyến bay không thiết yếu, phát thải ô tô không đảo ưu tiên",
             "words": [
-              "necessary daily journeys",
-              "discourage non-essential long-haul flights"
+              "discourage non-essential long-haul flights",
+              "necessary daily journeys"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, I largely agree that [nội dung] should first discourage non-essential [nội dung] flights where doing so avoids substantial emissions without restricting necessary daily journeys. [nội dung] emissions still deserve [nội dung] where practical alternatives are available."
+            "structure": "On balance, I largely agree that policy should first discourage non-essential long-haul flights rather than limit car [nội dung], because avoiding discretionary trips cuts substantial emissions without restricting necessary daily journeys. Car emissions still deserve [nội dung], but they do not reverse that priority."
           }
         },
         "route_labels": {
@@ -12364,7 +12365,7 @@
               "vi": "Phải thừa nhận rằng truyền hình và trò chơi không tự thân gây hại vì nội dung, thời lượng và bối cảnh quan trọng hơn bản thân phương tiện đó.",
               "idea": "Nhượng bộ: nội dung, thời lượng và bối cảnh quan trọng hơn bản thân phương tiện",
               "words": [
-                "games are not inherently"
+                "games are not inherently harmful"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -12821,7 +12822,7 @@
               "vi": "Truyền hình và trò chơi không tự thân gây hại vì nội dung, thời lượng và bối cảnh quan trọng hơn bản thân phương tiện đó.",
               "idea": "Thân chính: nội dung, thời lượng và bối cảnh quan trọng hơn bản thân phương tiện",
               "words": [
-                "games are not inherently"
+                "games are not inherently harmful"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -13340,16 +13341,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I largely agree that good relations between countries matter more than ever where threats or disruptions require several governments to act quickly. Their value is greatest when governments can turn trust and timely contact into action.",
-            "vi": "Tôi phần lớn đồng ý rằng quan hệ tốt giữa các nước quan trọng hơn bao giờ hết khi các mối đe dọa hoặc gián đoạn đòi hỏi nhiều chính phủ hành động nhanh. Giá trị của các mối quan hệ ấy lớn nhất khi các chính phủ có thể chuyển sự tin cậy và liên lạc kịp thời thành hành động.",
-            "idea": "Khép lập luận: Tôi phần lớn đồng ý rằng quan hệ tốt giữa các nước quan trọng hơn bao giờ hết khi các mối đe dọa hoặc gián đoạn đòi hỏi nhiều chính phủ hành động nhanh. Giá trị của các mối quan hệ ấy lớn nhất khi các chính phủ có thể chuyển sự tin cậy và liên lạc kịp thời thành hành động",
+            "en": "I largely agree that good relations between countries matter more than ever in general, because cross-border threats and disruptions increasingly require several governments to act quickly. Friendly relations alone do not guarantee effective action, but trust and timely contact make a joint response far easier to organise.",
+            "vi": "Tôi phần lớn đồng ý rằng quan hệ tốt giữa các nước quan trọng hơn bao giờ hết nói chung, vì các mối đe dọa và gián đoạn xuyên biên giới ngày càng đòi hỏi nhiều chính phủ hành động nhanh. Quan hệ hữu hảo tự nó không bảo đảm hành động hiệu quả, nhưng sự tin cậy và liên lạc kịp thời giúp tổ chức phản ứng chung dễ hơn nhiều.",
+            "idea": "Khép lập luận: phần lớn đồng ý quan trọng hơn bao giờ hết nói chung, tin cậy/liên lạc giúp phản ứng chung",
             "words": [
-              "timely contact",
-              "act quickly"
+              "matter more than ever in general",
+              "timely contact"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I largely agree that [tính từ bổ nghĩa] relations between countries matter more than ever where threats or disruptions require several governments to act quickly. Their value is greatest when governments can turn trust and timely [nội dung] into [nội dung]."
+            "structure": "I largely agree that good relations between countries matter more than ever in [nội dung], because cross-border threats and disruptions increasingly require several governments to act quickly. Friendly relations alone do not guarantee effective action, but trust and timely [nội dung] make a joint response far easier to organise."
           }
         },
         "route_labels": {
@@ -15962,7 +15963,7 @@
               "idea": "Luận điểm chính: Chuỗi cung ứng thực phẩm rất dài có thể làm tăng phát thải từ vận chuyển và gây áp lực lên các nhà sản xuất địa phương",
               "words": [
                 "long food supply chains",
-                "very long food supply"
+                "very long food supply chains"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -19180,15 +19181,15 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe the financial risks of hosting major sports events are often greater, especially for developing countries.",
-              "vi": "Tôi cho rằng rủi ro tài chính của việc đăng cai các sự kiện thể thao lớn thường lớn hơn, đặc biệt với các nước đang phát triển.",
-              "idea": "Rủi ro tài chính của việc đăng cai các sự kiện thể thao lớn thường lớn hơn, đặc biệt với các nước đang phát triển",
+              "en": "I believe the financial risks of hosting major sports events generally outweigh the benefits, especially for developing countries.",
+              "vi": "Tôi cho rằng rủi ro tài chính của việc đăng cai các sự kiện thể thao lớn nói chung lớn hơn lợi ích, đặc biệt với các nước đang phát triển.",
+              "idea": "Rủi ro tài chính nói chung lớn hơn lợi ích, đặc biệt nước đang phát triển",
               "words": [
-                "believe the financial risks of hosting major sports events are often greater"
+                "financial risks of hosting major sports events generally outweigh the benefits"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe the financial risks of hosting major sports events are often greater, [nội dung] for developing countries."
+              "structure": "I believe the financial risks of hosting major sports events generally outweigh the [nội dung], especially for developing countries."
             },
             "b2s2": {
               "section": "body2",
@@ -19259,15 +19260,15 @@
           "alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe the financial risks of hosting major sports events are often greater, especially for developing countries.",
-              "vi": "Tôi cho rằng rủi ro tài chính của việc đăng cai các sự kiện thể thao lớn thường lớn hơn, đặc biệt với các nước đang phát triển.",
-              "idea": "Rủi ro tài chính của việc đăng cai các sự kiện thể thao lớn thường lớn hơn, đặc biệt với các nước đang phát triển",
+              "en": "I believe the financial risks of hosting major sports events generally outweigh the benefits, especially for developing countries.",
+              "vi": "Tôi cho rằng rủi ro tài chính của việc đăng cai các sự kiện thể thao lớn nói chung lớn hơn lợi ích, đặc biệt với các nước đang phát triển.",
+              "idea": "Rủi ro tài chính nói chung lớn hơn lợi ích, đặc biệt nước đang phát triển",
               "words": [
-                "hosting major sports events"
+                "financial risks of hosting major sports events generally outweigh the benefits"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe the financial risks of hosting major sports events are often greater, [nội dung] for developing countries."
+              "structure": "I believe the financial risks of hosting major sports events generally outweigh the [nội dung], especially for developing countries."
             },
             "b2s2": {
               "section": "body2",
@@ -19335,31 +19336,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although major sports events can bring tourism and investment, I believe their financial risks are often greater, especially for developing countries.",
-            "vi": "Mặc dù các sự kiện thể thao lớn có thể mang lại du lịch và đầu tư, tôi cho rằng rủi ro tài chính thường lớn hơn, đặc biệt với các nước đang phát triển.",
-            "idea": "Lập trường của bài: Mặc dù các sự kiện thể thao lớn có thể mang lại du lịch và đầu tư, tôi cho rằng rủi ro tài chính thường lớn hơn, đặc biệt với các nước đang phát triển",
+            "en": "Although major sports events can bring tourism and investment, I believe hosting them is generally bad for a country because the financial risks outweigh those gains, especially for developing countries.",
+            "vi": "Dù các sự kiện thể thao lớn có thể mang lại du lịch và đầu tư, tôi cho rằng đăng cai nói chung có hại cho một quốc gia vì rủi ro tài chính lớn hơn những lợi ích đó, đặc biệt với các nước đang phát triển.",
+            "idea": "Lập trường B: đăng cai nói chung có hại, rủi ro tài chính lớn hơn lợi ích",
             "words": [
-              "especially for developing countries",
-              "financial risks"
+              "hosting them is generally bad for a country",
+              "financial risks outweigh those gains"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although major sports events can bring [nội dung] and investment, I believe their financial risks are often greater, especially for developing countries."
+            "structure": "Although major sports events can bring tourism and [nội dung], I believe hosting them is generally bad for a country because the financial risks outweigh those [nội dung], especially for developing countries."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Overall, the financial risks can outweigh the benefits when facilities become costly to maintain long after the event has ended.",
-            "vi": "Nhìn chung, rủi ro tài chính có thể lớn hơn lợi ích khi các công trình trở nên tốn kém để bảo trì rất lâu sau khi sự kiện kết thúc.",
-            "idea": "Khép lập luận: Rủi ro tài chính có thể lớn hơn lợi ích khi các công trình trở nên tốn kém để bảo trì rất lâu sau khi sự kiện kết thúc",
+            "en": "Overall, the financial risks of hosting major sports events outweigh the benefits in general: venues, security and maintenance must be paid for long after the event has ended, while the tourism and investment gains are uncertain.",
+            "vi": "Nhìn chung, rủi ro tài chính của việc đăng cai sự kiện thể thao lớn lớn hơn lợi ích nói chung: địa điểm, an ninh và bảo trì phải được chi trả rất lâu sau khi sự kiện kết thúc, trong khi lợi ích du lịch và đầu tư không chắc chắn.",
+            "idea": "Khép lập luận B: rủi ro tài chính lớn hơn lợi ích nói chung",
             "words": [
-              "outweigh the benefits",
+              "outweigh the benefits in general",
               "financial risks"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Overall, the financial risks can outweigh the benefits when facilities become costly to maintain [nội dung] after the event has ended."
+            "structure": "Overall, the financial risks of hosting major sports events outweigh the benefits in [nội dung]: venues, security and maintenance must be paid for long after the event has ended, while the tourism and investment gains are [nội dung]."
           }
         },
         "route_labels": {
@@ -24479,7 +24480,7 @@
               "vi": "Phải thừa nhận rằng ảnh hưởng bên ngoài ngày càng quan trọng khi trẻ lớn lên vì trường học, bạn bè và truyền thông đưa trẻ tiếp xúc với ý tưởng và kỳ vọng ngoài gia đình.",
               "idea": "Luận điểm chính (nhượng bộ): Phải thừa nhận rằng ảnh hưởng bên ngoài ngày càng quan trọng khi trẻ lớn lên vì trường học, bạn bè và truyền thông đưa trẻ tiếp xúc với ý tưởng và kỳ vọng ngoài gia đình",
               "words": [
-                "outside influences become increasingly",
+                "outside influences become increasingly important",
                 "influences become increasingly important as children grow"
               ],
               "mark": "S1",
@@ -29088,16 +29089,16 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although young people should have room to pursue careers they genuinely value, realistic constraints should take priority when a chosen path has no feasible route into work, because labour-market demand, aptitude and training costs limit what is possible.",
-            "vi": "Mặc dù người trẻ nên có không gian theo đuổi nghề họ thực sự coi trọng, các ràng buộc thực tế nên được ưu tiên khi con đường đã chọn không có lối khả thi vào việc làm, vì nhu cầu thị trường lao động, năng khiếu và chi phí đào tạo giới hạn những gì có thể.",
-            "idea": "Lập trường của bài: Mặc dù người trẻ nên có không gian theo đuổi nghề họ thực sự coi trọng, các ràng buộc thực tế nên được ưu tiên khi con đường đã chọn không có lối khả thi vào việc làm, vì nhu cầu thị trường lao động, năng khiếu và chi phí đào tạo giới hạn những gì có thể",
+            "en": "Although young people's interests matter, I believe realistic constraints should take priority in career choice in general, because labour-market demand, aptitude and training costs limit what is possible; interests should guide the choice among feasible paths.",
+            "vi": "Dù hứng thú của người trẻ quan trọng, tôi cho rằng các ràng buộc thực tế nên được ưu tiên trong lựa chọn nghề nghiệp nói chung, vì nhu cầu thị trường lao động, năng khiếu và chi phí đào tạo giới hạn những gì có thể; hứng thú nên dẫn dắt lựa chọn giữa các hướng khả thi.",
+            "idea": "Lập trường B: ràng buộc thực tế ưu tiên nói chung, hứng thú chọn trong hướng khả thi",
             "words": [
-              "room to pursue careers",
-              "Although young people should have room"
+              "realistic constraints should take priority",
+              "choice among feasible paths"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although young people should have room to pursue careers they genuinely value, realistic constraints should take [nội dung] when a chosen [nội dung] has no feasible [nội dung] into work, because [nội dung] demand, [nội dung] and training costs limit what is possible."
+            "structure": "Although young people's interests matter, I believe realistic constraints should take [nội dung] in career choice in general, because labour-market demand, aptitude and training costs limit what is possible; interests should guide the choice among [nội dung] paths."
           }
         },
         "conclusion": {
@@ -32502,16 +32503,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "This system has real benefits for food availability, but I regard long-distance supply as a drawback when it increases emissions or leaves retailers exposed to disruption without meaningfully improving what consumers can buy.",
-              "vi": "Hệ thống này giúp thực phẩm dễ mua hơn, nhưng tôi xem việc cung ứng từ xa là bất lợi khi nó làm tăng phát thải hoặc khiến nhà bán lẻ dễ bị gián đoạn nguồn cung mà ít cải thiện lựa chọn của người mua.",
-              "idea": "Luận điểm chính: Hệ thống này giúp thực phẩm dễ mua hơn, nhưng tôi xem việc cung ứng từ xa là bất lợi khi nó làm tăng phát thải hoặc khiến nhà bán lẻ dễ bị gián đoạn nguồn cung mà ít cải thiện lựa chọn của người mua",
+              "en": "This system has real benefits for food availability, but long-distance supply is mainly a drawback because it increases emissions and leaves retailers exposed to disruption without meaningfully improving what consumers can buy.",
+              "vi": "Hệ thống này giúp thực phẩm dễ mua hơn, nhưng cung ứng từ xa chủ yếu là bất lợi vì nó làm tăng phát thải và khiến nhà bán lẻ dễ bị gián đoạn nguồn cung mà ít cải thiện lựa chọn của người mua.",
+              "idea": "Luận điểm chính: cung ứng từ xa chủ yếu bất lợi, phát thải và gián đoạn",
               "words": [
                 "real benefits for food availability",
-                "emissions"
+                "mainly a drawback"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "This [nội dung] has real benefits for [nội dung], but I regard [nội dung] supply as a [nội dung] when it increases emissions or leaves retailers exposed to disruption without meaningfully improving what consumers can buy."
+              "structure": "This system has real benefits for food [nội dung], but long-distance supply is mainly a drawback because it increases emissions and leaves retailers exposed to disruption without meaningfully improving what consumers can [nội dung]."
             },
             "b2s2": {
               "section": "body2",
@@ -32568,15 +32569,16 @@
           "editorial_2026_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "This system has real benefits for food availability, but I regard long-distance supply as a drawback when it increases emissions or leaves retailers exposed to disruption without meaningfully improving what consumers can buy.",
-              "vi": "Hệ thống này giúp thực phẩm dễ mua hơn, nhưng tôi xem việc cung ứng từ xa là bất lợi khi nó làm tăng phát thải hoặc khiến nhà bán lẻ dễ bị gián đoạn nguồn cung mà ít cải thiện lựa chọn của người mua.",
-              "idea": "Luận điểm chính: Hệ thống này giúp thực phẩm dễ mua hơn, nhưng tôi xem việc cung ứng từ xa là bất lợi khi nó làm tăng phát thải hoặc khiến nhà bán lẻ dễ bị gián đoạn nguồn cung mà ít cải thiện lựa chọn của người mua",
+              "en": "This system has real benefits for food availability, but long-distance supply is mainly a drawback because it increases emissions and leaves retailers exposed to disruption without meaningfully improving what consumers can buy.",
+              "vi": "Hệ thống này giúp thực phẩm dễ mua hơn, nhưng cung ứng từ xa chủ yếu là bất lợi vì nó làm tăng phát thải và khiến nhà bán lẻ dễ bị gián đoạn nguồn cung mà ít cải thiện lựa chọn của người mua.",
+              "idea": "Luận điểm chính: cung ứng từ xa chủ yếu bất lợi, phát thải và gián đoạn",
               "words": [
-                "real benefits for food availability"
+                "real benefits for food availability",
+                "mainly a drawback"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "This [nội dung] has real benefits for [nội dung], but I regard [nội dung] supply as a [nội dung] when it increases emissions or leaves retailers exposed to disruption without meaningfully improving what consumers can buy."
+              "structure": "This system has real benefits for food [nội dung], but long-distance supply is mainly a drawback because it increases emissions and leaves retailers exposed to disruption without meaningfully improving what consumers can [nội dung]."
             },
             "b2s2": {
               "section": "body2",
@@ -32645,31 +32647,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Modern supply chains make food from distant sources affordable and available year-round, but I regard the trend as negative where long journeys add environmental costs or supply risks with little gain for consumers.",
-            "vi": "Chuỗi cung ứng hiện đại giúp thực phẩm từ xa có giá phải chăng và được bán quanh năm, nhưng tôi xem xu hướng này là tiêu cực nếu vận chuyển đường dài làm tăng chi phí môi trường hoặc rủi ro nguồn cung mà mang lại ít lợi ích cho người mua.",
-            "idea": "Lập trường của bài: Chuỗi cung ứng hiện đại giúp thực phẩm từ xa có giá phải chăng và được bán quanh năm, nhưng tôi xem xu hướng này là tiêu cực nếu vận chuyển đường dài làm tăng chi phí môi trường hoặc rủi ro nguồn cung mà mang lại ít lợi ích cho người mua",
+            "en": "Modern supply chains make food from distant sources affordable and available year-round, but I regard the trend as mainly negative in general because long journeys add environmental costs and supply risks that outweigh the gain for consumers.",
+            "vi": "Chuỗi cung ứng hiện đại giúp thực phẩm từ xa có giá phải chăng và được bán quanh năm, nhưng tôi xem xu hướng này chủ yếu tiêu cực nói chung vì vận chuyển đường dài làm tăng chi phí môi trường và rủi ro nguồn cung, lớn hơn lợi ích cho người mua.",
+            "idea": "Lập trường: chủ yếu tiêu cực nói chung, chi phí/rủi ro lớn hơn lợi ích",
             "words": [
-              "available year-round",
-              "add environmental costs"
+              "mainly negative in general",
+              "available year-round"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Modern supply chains make [nội dung] from distant sources affordable and available [nội dung], but I regard the [nội dung] as negative where [tính từ bổ nghĩa] journeys add environmental costs or supply risks with [nội dung] gain for consumers."
+            "structure": "Modern supply chains make food from distant sources affordable and available [nội dung], but I regard the trend as mainly negative in general because long journeys add environmental costs and supply risks that outweigh the [nội dung] for consumers."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Food travels long distances because storage, transport and large orders can make distant supply commercially viable. I regard the development as negative where such journeys add environmental cost or supply risk without giving consumers a meaningful advantage over local alternatives.",
-            "vi": "Thực phẩm đi xa vì bảo quản, vận chuyển và đơn hàng lớn có thể giúp nguồn xa khả thi về kinh tế. Tôi coi xu hướng tiêu cực khi các hành trình ấy thêm chi phí môi trường hoặc rủi ro nguồn cung mà người mua không được lợi đáng kể so với hàng địa phương.",
-            "idea": "Khép lập luận: Thực phẩm đi xa vì bảo quản, vận chuyển và đơn hàng lớn có thể giúp nguồn xa khả thi về kinh tế. Tôi coi xu hướng tiêu cực khi các hành trình ấy thêm chi phí môi trường hoặc rủi ro nguồn cung mà người mua không được lợi đáng kể so với hàng địa phương",
+            "en": "Food travels long distances because storage, transport and large orders can make distant supply commercially viable. I regard the development as mainly negative overall, because the environmental cost and supply risk of such journeys outweigh the advantage over local alternatives.",
+            "vi": "Thực phẩm đi xa vì bảo quản, vận chuyển và đơn hàng lớn có thể giúp nguồn xa khả thi về kinh tế. Tôi coi xu hướng chủ yếu tiêu cực xét tổng thể, vì chi phí môi trường và rủi ro nguồn cung của các hành trình ấy lớn hơn lợi thế so với hàng địa phương.",
+            "idea": "Khép lập luận: chủ yếu tiêu cực tổng thể, chi phí/rủi ro lớn hơn lợi thế",
             "words": [
-              "commercially viable",
-              "add environmental cost or supply risk"
+              "mainly negative overall",
+              "commercially viable"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "[nội dung] travels long distances because [nội dung], transport and [tính từ bổ nghĩa] orders can make distant supply commercially viable. I regard the development as negative where such journeys add environmental cost or supply [nội dung] without giving consumers a meaningful [nội dung] over local alternatives."
+            "structure": "Food travels long distances because storage, transport and large orders can make distant supply commercially [nội dung]. I regard the development as mainly negative overall, because the environmental cost and supply risk of such journeys outweigh the [nội dung] over local alternatives."
           }
         },
         "route_labels": {
@@ -44723,16 +44725,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "Rapid robot adoption can harm society when machines replace jobs or make high-stakes decisions without adequate accountability.",
-              "vi": "Việc áp dụng robot quá nhanh có thể gây hại khi máy móc thay thế việc làm hoặc đưa ra quyết định quan trọng mà thiếu trách nhiệm giải trình.",
-              "idea": "Luận điểm chính: Việc áp dụng robot quá nhanh có thể gây hại khi máy móc thay thế việc làm hoặc đưa ra quyết định quan trọng mà thiếu trách nhiệm giải trình (ý chính)",
+              "en": "Wider robot adoption harms society in general because machines replace jobs and can make high-stakes decisions without adequate accountability.",
+              "vi": "Việc áp dụng robot rộng hơn gây hại cho xã hội nói chung vì máy móc thay thế việc làm và có thể đưa ra quyết định quan trọng mà thiếu trách nhiệm giải trình đầy đủ.",
+              "idea": "Luận điểm chính: áp dụng robot rộng hơn gây hại nói chung, mất việc và quyết định thiếu trách nhiệm",
               "words": [
                 "make high-stakes decisions without adequate accountability",
                 "robot adoption"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[nội dung] can harm [nội dung] when machines replace jobs or make high-stakes decisions without [nội dung]."
+              "structure": "Wider robot [nội dung] harms society in general because machines replace jobs and can make high-stakes decisions without adequate [nội dung]."
             },
             "b2s2": {
               "section": "body2",
@@ -44790,15 +44792,15 @@
           "editorial_2026_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "Rapid robot adoption can harm society when machines replace jobs or make high-stakes decisions without adequate accountability.",
-              "vi": "Việc áp dụng robot quá nhanh có thể gây hại khi máy móc thay thế việc làm hoặc đưa ra quyết định quan trọng mà thiếu trách nhiệm giải trình.",
-              "idea": "Luận điểm chính: Việc áp dụng robot quá nhanh có thể gây hại khi máy móc thay thế việc làm hoặc đưa ra quyết định quan trọng mà thiếu trách nhiệm giải trình (ý chính)",
+              "en": "Wider robot adoption harms society in general because machines replace jobs and can make high-stakes decisions without adequate accountability.",
+              "vi": "Việc áp dụng robot rộng hơn gây hại cho xã hội nói chung vì máy móc thay thế việc làm và có thể đưa ra quyết định quan trọng mà thiếu trách nhiệm giải trình đầy đủ.",
+              "idea": "Luận điểm chính: áp dụng robot rộng hơn gây hại nói chung, mất việc và quyết định thiếu trách nhiệm",
               "words": [
                 "make high-stakes decisions without adequate accountability"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[nội dung] can harm [nội dung] when machines replace jobs or make high-stakes decisions without [nội dung]."
+              "structure": "Wider robot [nội dung] harms society in general because machines replace jobs and can make high-stakes decisions without adequate [nội dung]."
             },
             "b2s2": {
               "section": "body2",
@@ -44868,29 +44870,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although robots can perform valuable work, I believe rapid robot adoption should be limited where workers cannot retrain in time or no one can reliably detect and stop errors.",
-            "vi": "Dù robot có thể đảm nhiệm những công việc hữu ích, tôi cho rằng cần hạn chế việc triển khai quá nhanh ở nơi người lao động không thể học nghề mới kịp thời hoặc thiếu người có khả năng phát hiện và chặn sai sót.",
-            "idea": "Lập trường của bài: Dù robot có thể đảm nhiệm những công việc hữu ích, tôi cho rằng cần hạn chế việc triển khai quá nhanh ở nơi người lao động không thể học nghề mới kịp thời hoặc thiếu người có khả năng phát hiện và chặn sai sót",
+            "en": "Although robots can perform valuable work in dangerous or repetitive tasks, I give more weight to the danger they pose to society in general: wider robot adoption displaces workers faster than they can retrain and lets design errors or unaccountable decisions affect many people at once, so adoption should be limited rather than treated as essential to future development.",
+            "vi": "Dù robot có thể làm những công việc hữu ích nguy hiểm hoặc lặp lại, tôi coi trọng hơn mối nguy chúng gây cho xã hội nói chung: việc dùng robot rộng hơn khiến người lao động mất việc nhanh hơn khả năng học nghề mới và để lỗi thiết kế hay quyết định thiếu trách nhiệm ảnh hưởng nhiều người cùng lúc, nên cần hạn chế việc áp dụng thay vì coi đó là thiết yếu cho phát triển tương lai.",
+            "idea": "Lập trường B: robot nguy hiểm hơn là thiết yếu nói chung, cần hạn chế áp dụng",
             "words": [
-              "believe rapid robot adoption should be limited"
+              "give more weight to the danger they pose to society in general",
+              "adoption should be limited"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although robots can perform valuable work, I believe [nội dung] should be limited where workers cannot retrain in [nội dung] or no one can reliably detect and stop errors."
+            "structure": "Although robots can perform valuable work in dangerous or repetitive tasks, I give more [nội dung] to the danger they pose to society in general: wider robot adoption displaces workers faster than they can retrain and lets design errors or unaccountable decisions affect many people at once, so adoption should be limited rather than treated as [nội dung] to future development."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Robots can be valuable in dangerous and repetitive work, but I give more weight to the risks of adopting them too quickly. A productivity gain is less convincing if workers cannot make the transition and nobody has clear authority to stop a repeated error.",
-            "vi": "Robot hữu ích trong việc nguy hiểm và lặp lại, nhưng tôi coi trọng hơn rủi ro áp dụng quá nhanh. Tăng năng suất kém thuyết phục nếu người lao động không chuyển đổi được và không ai có quyền rõ để dừng lỗi lặp.",
-            "idea": "Khép lập luận: Robot hữu ích trong việc nguy hiểm và lặp lại, nhưng tôi coi trọng hơn rủi ro áp dụng quá nhanh. Tăng năng suất kém thuyết phục nếu người lao động không chuyển đổi được và không ai có quyền rõ để dừng lỗi lặp",
+            "en": "Overall, robots are more dangerous than essential to human development: their productivity gains do not outweigh the displacement of workers and the harm that repeated errors or unaccountable decisions can cause. Robot adoption should therefore be limited in general, not expanded as a necessary part of the future.",
+            "vi": "Nhìn chung, robot nguy hiểm hơn là thiết yếu cho sự phát triển của con người: lợi ích năng suất không lớn hơn việc người lao động bị thay thế và tác hại lỗi lặp lại hay quyết định thiếu trách nhiệm có thể gây ra. Vì vậy cần hạn chế việc áp dụng robot nói chung, không mở rộng như phần cần thiết của tương lai.",
+            "idea": "Khép lập luận B: nguy hiểm hơn thiết yếu, hạn chế áp dụng nói chung",
             "words": [
-              "A productivity gain"
+              "more dangerous than essential",
+              "Robot adoption should therefore be limited in general"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Robots can be valuable in dangerous and repetitive work, but I give more [nội dung] to the risks of adopting them too quickly. A [nội dung] gain is less convincing if workers cannot make the [nội dung] and nobody has clear [nội dung] to stop a repeated [nội dung]."
+            "structure": "Overall, robots are more dangerous than [nội dung] to human development: their productivity gains do not outweigh the displacement of workers and the harm that repeated errors or unaccountable decisions can cause. Robot adoption should therefore be limited in [nội dung], not expanded as a necessary part of the future."
           }
         },
         "route_labels": {
@@ -46872,7 +46876,7 @@
               "vi": "Mức phạt đáng kể, tạm đình chỉ giấy phép lái xe và xử lý người tái phạm lái xe khi có cồn làm tăng chi phí của lựa chọn nguy hiểm và có thể răn đe một số vi phạm.",
               "idea": "Lý do trực tiếp: Tạm đình chỉ giấy phép lái xe và xử lý người tái phạm lái xe khi có cồn làm tăng chi phí của lựa chọn nguy hiểm và có thể răn đe một số vi phạm",
               "words": [
-                "penalties for repeat drink-driving raise the cost of risky"
+                "penalties for repeat drink-driving raise the cost of risky choices"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -47328,7 +47332,7 @@
               "vi": "Mức phạt đáng kể, tạm đình chỉ giấy phép lái xe và xử lý người tái phạm lái xe khi có cồn làm tăng chi phí của lựa chọn nguy hiểm và có thể răn đe một số vi phạm.",
               "idea": "Lý do trực tiếp: Tạm đình chỉ giấy phép lái xe và xử lý người tái phạm lái xe khi có cồn làm tăng chi phí của lựa chọn nguy hiểm và có thể răn đe một số vi phạm",
               "words": [
-                "penalties for repeat drink-driving raise the cost of risky"
+                "penalties for repeat drink-driving raise the cost of risky choices"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -48730,7 +48734,7 @@
               "idea": "Hệ quả: yêu cầu ngay tạo thiếu hụt trước, tốc độ giảm nên đặt theo năng lực từng nước",
               "words": [
                 "create shortages first and reductions only later",
-                "should be set nationally"
+                "should be set nationally according to capacity"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -50516,7 +50520,7 @@
               "vi": "Một cư dân có thể biết bìa sạch được thu gom nhưng không được hướng dẫn rõ về hộp đồ ăn dính thức ăn.",
               "idea": "Cơ chế: Một cư dân có thể biết bìa sạch được thu gom nhưng không được hướng dẫn rõ về hộp đồ ăn dính thức ăn (ý chính)",
               "words": [
-                "clear guidance on a takeaway",
+                "clear guidance on a takeaway box",
                 "takeaway box"
               ],
               "mark": "S3",
@@ -51048,16 +51052,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I largely agree that senior managers should have much higher salaries than other workers when the scale of their responsibilities and the scarcity of suitable candidates are clear. Bonuses and other executive rewards are separate questions and do not by themselves justify the salary gap.",
-            "vi": "Tôi phần lớn đồng ý rằng quản lý cấp cao nên có lương cao hơn nhiều so với người lao động khác khi quy mô trách nhiệm và sự khan hiếm ứng viên phù hợp rõ ràng. Tiền thưởng và các khoản đãi ngộ điều hành khác là vấn đề riêng và tự chúng không biện minh cho chênh lệch lương.",
-            "idea": "Kết đồng ý phần lớn: lương cao hơn nhiều vì trách nhiệm và khan hiếm, thưởng là vấn đề riêng",
+            "en": "I largely agree that senior managers should have much higher salaries than other workers in general, because of the scale of their responsibilities and the scarcity of suitable candidates. Bonuses and other executive rewards are separate questions and do not by themselves justify the salary gap.",
+            "vi": "Tôi phần lớn đồng ý rằng quản lý cấp cao nên có lương cao hơn nhiều so với người lao động khác nói chung, vì quy mô trách nhiệm và sự khan hiếm ứng viên phù hợp. Tiền thưởng và các khoản đãi ngộ điều hành khác là vấn đề riêng và tự chúng không biện minh cho chênh lệch lương.",
+            "idea": "Kết đồng ý phần lớn: lương cao hơn nhiều nói chung vì trách nhiệm và khan hiếm, thưởng là vấn đề riêng",
             "words": [
-              "much higher salaries than other workers",
+              "much higher salaries than other workers in general",
               "Bonuses and other executive rewards are separate"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I largely agree that [nội dung] managers should have much higher salaries than other workers when the scale of their responsibilities and the [nội dung] of suitable candidates are clear. Bonuses and other executive rewards are separate questions and do not by themselves justify the salary [nội dung]."
+            "structure": "I largely agree that senior managers should have much higher salaries than other workers in [nội dung], because of the scale of their responsibilities and the scarcity of suitable candidates. Bonuses and other executive rewards are separate questions and do not by themselves justify the salary [nội dung]."
           }
         },
         "route_labels": {
@@ -51548,7 +51552,7 @@
               "vi": "Mọi người cha nên có quyền nghỉ làm khi con chào đời vì giai đoạn sau sinh có nhu cầu chăm sóc cao không nên dồn hoàn toàn lên người mẹ.",
               "idea": "Luận điểm chính: Mọi người cha nên có quyền nghỉ làm khi con chào đời vì giai đoạn sau sinh có nhu cầu chăm sóc cao không nên dồn hoàn toàn lên người mẹ (ý chính)",
               "words": [
-                "period after birth creates intensive care"
+                "period after birth creates intensive care needs"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -51613,7 +51617,7 @@
               "vi": "Mọi người cha nên có quyền nghỉ làm khi con chào đời vì giai đoạn sau sinh có nhu cầu chăm sóc cao không nên dồn hoàn toàn lên người mẹ.",
               "idea": "Luận điểm chính: Mọi người cha nên có quyền nghỉ làm khi con chào đời vì giai đoạn sau sinh có nhu cầu chăm sóc cao không nên dồn hoàn toàn lên người mẹ (ý chính)",
               "words": [
-                "creates intensive care"
+                "creates intensive care needs"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -51732,7 +51736,7 @@
               "vi": "Phải thừa nhận giai đoạn sau sinh tạo nhu cầu chăm sóc cao không nên dồn hoàn toàn lên người mẹ, và nhiều người cha muốn ở nhà khi đó.",
               "idea": "Luận điểm chính: Phải thừa nhận giai đoạn sau sinh tạo nhu cầu chăm sóc cao không nên dồn hoàn toàn lên người mẹ, và nhiều người cha muốn ở nhà khi đó",
               "words": [
-                "period after birth creates intensive care",
+                "period after birth creates intensive care needs",
                 "fall entirely on mothers"
               ],
               "mark": "S1",
@@ -51798,7 +51802,7 @@
               "vi": "Phải thừa nhận giai đoạn sau sinh tạo nhu cầu chăm sóc cao không nên dồn hoàn toàn lên người mẹ, và nhiều người cha muốn ở nhà khi đó.",
               "idea": "Luận điểm chính: Phải thừa nhận giai đoạn sau sinh tạo nhu cầu chăm sóc cao không nên dồn hoàn toàn lên người mẹ, và nhiều người cha muốn ở nhà khi đó",
               "words": [
-                "creates intensive care",
+                "creates intensive care needs",
                 "fall entirely on mothers"
               ],
               "mark": "S1",
@@ -61288,7 +61292,7 @@
               "vi": "Bảo tàng không nên tập trung vào tác phẩm trong nước thay vì tác phẩm từ các nơi khác trên thế giới, vì bộ sưu tập so sánh mở rộng hiểu biết và đặt lịch sử địa phương trong bối cảnh.",
               "idea": "Không tập trung trong nước: bộ sưu tập so sánh mở rộng hiểu biết",
               "words": [
-                "should not concentrate",
+                "should not concentrate on works from their own country",
                 "comparative collections broaden understanding"
               ],
               "mark": "S1",
@@ -73348,7 +73352,7 @@
               ],
               "mark": "S3",
               "title": "Minh họa",
-              "structure": "A [nội dung] who already has access to a frequent [nội dung] might still choose the [nội dung] when paying for tickets every [nội dung] makes the [nội dung] relatively expensive."
+              "structure": "A [nội dung] who already has access to a frequent [nội dung] might still choose the [nội dung] when paying for tickets [nội dung] makes the [nội dung] relatively expensive."
             },
             "b1_six_p_detail": {
               "section": "body1",
@@ -73804,7 +73808,7 @@
               ],
               "mark": "S3",
               "title": "Minh họa",
-              "structure": "A [nội dung] who already has access to a frequent [nội dung] might still choose the [nội dung] when paying for tickets every [nội dung] makes the [nội dung] relatively expensive."
+              "structure": "A [nội dung] who already has access to a frequent [nội dung] might still choose the [nội dung] when paying for tickets [nội dung] makes the [nội dung] relatively expensive."
             },
             "b2_six_p_detail": {
               "section": "body2",
@@ -83048,7 +83052,7 @@
               "vi": "Công bố phát hiện và yêu cầu phản hồi có thể thúc đẩy thay đổi cách cán bộ ra quyết định.",
               "idea": "Hệ quả: Công bố phát hiện và yêu cầu phản hồi có thể thúc đẩy thay đổi cách cán bộ ra quyết định (ý chính)",
               "words": [
-                "prompt changes to the way",
+                "prompt changes to the way officials make decisions",
                 "make decisions"
               ],
               "mark": "S5",
@@ -84428,7 +84432,7 @@
               "vi": "Phải thừa nhận rằng tài xế trẻ có xác suất gây tai nạn cao hơn do thiếu kinh nghiệm và hành vi chấp nhận rủi ro.",
               "idea": "Nhượng bộ tài xế trẻ dễ tai nạn",
               "words": [
-                "more prone to accidents due",
+                "more prone to accidents due to inexperience",
                 "risk-taking behaviour"
               ],
               "mark": "S1",
@@ -84494,7 +84498,7 @@
               "vi": "Phải thừa nhận rằng tài xế trẻ có xác suất gây tai nạn cao hơn do thiếu kinh nghiệm và hành vi chấp nhận rủi ro.",
               "idea": "Nhượng bộ tài xế trẻ dễ tai nạn",
               "words": [
-                "prone to accidents due"
+                "prone to accidents due to inexperience"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -92683,15 +92687,15 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "The advantages do not fully outweigh the disadvantages because convenience is gained at the cost of local identity and economic diversity.",
-              "vi": "Lợi ích không hoàn toàn lớn hơn bất lợi vì sự tiện lợi đạt được phải đánh đổi bằng bản sắc địa phương và đa dạng kinh tế.",
-              "idea": "Luận điểm chính: Lợi ích không hoàn toàn lớn hơn bất lợi vì sự tiện lợi đạt được phải đánh đổi bằng bản sắc địa phương và đa dạng kinh tế (ý chính)",
+              "en": "The disadvantages outweigh the advantages overall because convenience is gained at the cost of local identity and economic diversity.",
+              "vi": "Bất lợi lớn hơn lợi ích xét tổng thể vì sự tiện lợi đạt được phải đánh đổi bằng bản sắc địa phương và đa dạng kinh tế.",
+              "idea": "Luận điểm chính: bất lợi lớn hơn lợi ích tổng thể, đánh đổi bản sắc và đa dạng",
               "words": [
-                "cost of local identity"
+                "disadvantages outweigh the advantages overall"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "The advantages do not fully outweigh the disadvantages because [nội dung] is gained at the cost of local [nội dung] and economic [nội dung]."
+              "structure": "The disadvantages outweigh the advantages [nội dung] because convenience is gained at the cost of local identity and economic diversity."
             },
             "b2s2": {
               "section": "body2",
@@ -92747,15 +92751,15 @@
           "editorial_2026_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "The advantages do not fully outweigh the disadvantages because convenience is gained at the cost of local identity and economic diversity.",
-              "vi": "Lợi ích không hoàn toàn lớn hơn bất lợi vì sự tiện lợi đạt được phải đánh đổi bằng bản sắc địa phương và đa dạng kinh tế.",
-              "idea": "Luận điểm chính: Lợi ích không hoàn toàn lớn hơn bất lợi vì sự tiện lợi đạt được phải đánh đổi bằng bản sắc địa phương và đa dạng kinh tế (ý chính)",
+              "en": "The disadvantages outweigh the advantages overall because convenience is gained at the cost of local identity and economic diversity.",
+              "vi": "Bất lợi lớn hơn lợi ích xét tổng thể vì sự tiện lợi đạt được phải đánh đổi bằng bản sắc địa phương và đa dạng kinh tế.",
+              "idea": "Luận điểm chính: bất lợi lớn hơn lợi ích tổng thể, đánh đổi bản sắc và đa dạng",
               "words": [
-                "cost of local identity"
+                "disadvantages outweigh the advantages overall"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "The advantages do not fully outweigh the disadvantages because [nội dung] is gained at the cost of local [nội dung] and economic [nội dung]."
+              "structure": "The disadvantages outweigh the advantages [nội dung] because convenience is gained at the cost of local identity and economic diversity."
             },
             "b2s2": {
               "section": "body2",
@@ -92818,7 +92822,7 @@
             "idea": "Diễn đạt lại đề: Các địa điểm trên khắp thế giới đang ngày càng trở nên giống nhau (ý chính)",
             "words": [
               "becoming increasingly alike",
-              "are becoming increasingly"
+              "are becoming increasingly alike"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
@@ -92826,31 +92830,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Places are becoming more alike because global firms repeat shop formats and developers reuse building plans. I regard the disadvantages as greater when the convenience of familiar services comes at the cost of local identity and independent businesses.",
-            "vi": "Các nơi ngày càng giống nhau vì doanh nghiệp toàn cầu lặp lại mô hình cửa hàng và nhà phát triển tái sử dụng bản thiết kế. Tôi cho rằng bất lợi lớn hơn khi sự tiện lợi của dịch vụ quen thuộc phải đánh đổi bằng bản sắc địa phương và các cơ sở kinh doanh độc lập.",
-            "idea": "Lập trường của bài: Các nơi ngày càng giống nhau vì doanh nghiệp toàn cầu lặp lại mô hình cửa hàng và nhà phát triển tái sử dụng bản thiết kế. Tôi cho rằng bất lợi lớn hơn khi sự tiện lợi của dịch vụ quen thuộc phải đánh đổi bằng bản sắc địa phương và các cơ sở kinh doanh độc lập",
+            "en": "Places are becoming more alike because global firms repeat shop formats and developers reuse building plans. I regard the disadvantages as greater overall, because the convenience of familiar services comes at the cost of local identity and independent businesses.",
+            "vi": "Các nơi ngày càng giống nhau vì doanh nghiệp toàn cầu lặp lại mô hình cửa hàng và nhà phát triển tái sử dụng bản thiết kế. Tôi cho rằng bất lợi lớn hơn xét tổng thể, vì sự tiện lợi của dịch vụ quen thuộc phải đánh đổi bằng bản sắc địa phương và các cơ sở kinh doanh độc lập.",
+            "idea": "Lập trường: bất lợi lớn hơn tổng thể, tiện lợi đánh đổi bản sắc và kinh doanh độc lập",
             "words": [
-              "local identity",
-              "independent businesses"
+              "disadvantages as greater overall",
+              "local identity"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Places are becoming more alike because global firms repeat shop formats and developers reuse building plans. I regard the disadvantages as greater when the [nội dung] of [nội dung] services comes at the cost of local [nội dung] and independent businesses."
+            "structure": "Places are becoming more alike because global firms repeat shop formats and developers reuse building plans. I regard the disadvantages as greater [nội dung], because the convenience of familiar services comes at the cost of local identity and independent [nội dung]."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Places become more similar because firms and developers can save time and money by repeating familiar formats. I consider the disadvantages greater when the resulting convenience comes at the cost of distinctive places and businesses that are difficult to restore.",
-            "vi": "Nơi chốn giống nhau vì doanh nghiệp và nhà phát triển tiết kiệm thời gian và tiền bằng cách lặp mẫu quen. Tôi coi bất lợi lớn hơn khi tiện lợi đổi bằng nơi chốn và cơ sở riêng khó khôi phục.",
-            "idea": "Khép lập luận: Nơi chốn giống nhau vì doanh nghiệp và nhà phát triển tiết kiệm thời gian và tiền bằng cách lặp mẫu quen. Tôi coi bất lợi lớn hơn khi tiện lợi đổi bằng nơi chốn và cơ sở riêng khó khôi phục",
+            "en": "Places become more similar because firms and developers can save time and money by repeating familiar formats. I consider the disadvantages greater overall, because the resulting convenience comes at the cost of distinctive places and businesses that are difficult to restore.",
+            "vi": "Nơi chốn giống nhau vì doanh nghiệp và nhà phát triển tiết kiệm thời gian và tiền bằng cách lặp mẫu quen. Tôi coi bất lợi lớn hơn xét tổng thể, vì tiện lợi đổi bằng nơi chốn và cơ sở riêng khó khôi phục.",
+            "idea": "Khép lập luận: bất lợi lớn hơn tổng thể, nơi chốn riêng khó khôi phục",
             "words": [
-              "familiar formats",
+              "disadvantages greater overall",
               "difficult to restore"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Places become more similar because firms and developers can save [nội dung] and [nội dung] by repeating [nội dung] formats. I consider the disadvantages greater when the resulting [nội dung] comes at the cost of distinctive places and businesses that are difficult to restore."
+            "structure": "Places become more similar because firms and developers can save time and money by repeating familiar [nội dung]. I consider the disadvantages greater overall, because the resulting convenience comes at the cost of distinctive places and businesses that are difficult to [nội dung]."
           }
         },
         "route_labels": {
@@ -93132,7 +93136,7 @@
             "idea": "Diễn đạt lại đề: Các địa điểm trên khắp thế giới đang ngày càng trở nên giống nhau (ý chính)",
             "words": [
               "becoming increasingly alike",
-              "are becoming increasingly"
+              "are becoming increasingly alike"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
@@ -94960,7 +94964,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[nội dung] and [nội dung] can undermine [nội dung], [nội dung] and livelihoods, imposing costs that conventional [nội dung] measures fail to capture."
+              "structure": "[nội dung] and [nội dung] can undermine [nội dung], [nội dung] and livelihoods, imposing costs that conventional [nội dung] fail to capture."
             },
             "b2_six_p_branch": {
               "section": "body2",
@@ -95026,7 +95030,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[nội dung] and [nội dung] can undermine [nội dung], [nội dung] and livelihoods, imposing costs that conventional [nội dung] measures fail to capture."
+              "structure": "[nội dung] and [nội dung] can undermine [nội dung], [nội dung] and livelihoods, imposing costs that conventional [nội dung] fail to capture."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -95149,7 +95153,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[nội dung] and [nội dung] can undermine [nội dung], [nội dung] and livelihoods, imposing costs that conventional [nội dung] measures fail to capture."
+              "structure": "[nội dung] and [nội dung] can undermine [nội dung], [nội dung] and livelihoods, imposing costs that conventional [nội dung] fail to capture."
             },
             "b1_six_p_branch": {
               "section": "body1",
@@ -95215,7 +95219,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[nội dung] and [nội dung] can undermine [nội dung], [nội dung] and livelihoods, imposing costs that conventional [nội dung] measures fail to capture."
+              "structure": "[nội dung] and [nội dung] can undermine [nội dung], [nội dung] and livelihoods, imposing costs that conventional [nội dung] fail to capture."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -95604,7 +95608,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[nội dung] and [nội dung] can undermine [nội dung], [nội dung] and livelihoods, imposing costs that conventional [nội dung] measures fail to capture."
+              "structure": "[nội dung] and [nội dung] can undermine [nội dung], [nội dung] and livelihoods, imposing costs that conventional [nội dung] fail to capture."
             },
             "b2_six_p_branch": {
               "section": "body2",
@@ -95670,7 +95674,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "[nội dung] and [nội dung] can undermine [nội dung], [nội dung] and livelihoods, imposing costs that conventional [nội dung] measures fail to capture."
+              "structure": "[nội dung] and [nội dung] can undermine [nội dung], [nội dung] and livelihoods, imposing costs that conventional [nội dung] fail to capture."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -96711,7 +96715,7 @@
             "vi": "Tôi ưu tiên sản xuất trong nước vì giữ năng lực kể chuyện địa phương bên cạnh cung cấp bản thân câu chuyện. Chương trình ngoại mở rộng hiểu biết khán giả và hỗ trợ sản xuất nội địa, nhất là khi người làm còn cơ hội phát triển tác phẩm riêng.",
             "idea": "Khép lập luận: Tôi ưu tiên sản xuất trong nước vì giữ năng lực kể chuyện địa phương bên cạnh cung cấp bản thân câu chuyện. Chương trình ngoại mở rộng hiểu biết khán giả và hỗ trợ sản xuất nội địa, nhất là khi người làm còn cơ hội phát triển tác phẩm riêng",
             "words": [
-              "tell local stories as well",
+              "tell local stories as well as providing the stories themselves",
               "broaden audiences’ understanding"
             ],
             "mark": "S1",
@@ -100092,7 +100096,7 @@
               "vi": "Áp lực quá mức chủ yếu tiêu cực vì có thể làm suy yếu động lực và sức khỏe tinh thần dù tạo ra thành tích ngắn hạn.",
               "idea": "Luận điểm chính: Áp lực quá mức chủ yếu tiêu cực vì có thể làm suy yếu động lực và sức khỏe tinh thần dù tạo ra thành tích ngắn hạn (ý chính)",
               "words": [
-                "Excessive pressure is mainly"
+                "Excessive pressure is mainly negative"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -102523,7 +102527,7 @@
             "vi": "Nguồn lực từ thiện nên chủ yếu phân bổ theo mức nghiêm trọng của nhu cầu và mức hiệu quả viện trợ có thể đáp ứng, đồng thời vẫn dành một phần cho vấn đề cấp bách trong cộng đồng nhà tài trợ.",
             "idea": "Kết luận tích hợp: phân bổ theo mức nghiêm trọng/hiệu quả",
             "words": [
-              "allocated mainly",
+              "allocated mainly according to how severe a need is and how effectively aid can meet it",
               "provision for urgent problems"
             ],
             "mark": "S1",
@@ -106497,7 +106501,7 @@
               "vi": "Phải thừa nhận rằng một số quảng cáo khuyến khích người ta mua những sản phẩm họ không thực sự cần.",
               "idea": "Nhượng bộ: một số quảng cáo khuyến khích mua đồ không cần",
               "words": [
-                "some advertising encourages people to buy",
+                "some advertising encourages people to buy products they do not really need",
                 "do not really need"
               ],
               "mark": "S1",

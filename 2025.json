@@ -14017,8 +14017,7 @@
               "vi": "Trong môi trường gia đình, cha mẹ có thể điều chỉnh bài học để phù hợp với tốc độ học tập, sở thích và điểm mạnh riêng của con.",
               "idea": "Lý do trực tiếp: Trong môi trường gia đình, cha mẹ có thể điều chỉnh bài học để phù hợp với tốc độ học tập, sở thích và điểm mạnh riêng của con",
               "words": [
-                "tailor lessons to match their child's",
-                "learning pace"
+                "tailor lessons to match their child's unique learning pace"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -14082,8 +14081,7 @@
               "vi": "Trong môi trường gia đình, cha mẹ có thể điều chỉnh bài học để phù hợp với tốc độ học tập, sở thích và điểm mạnh riêng của con.",
               "idea": "Lý do trực tiếp: Trong môi trường gia đình, cha mẹ có thể điều chỉnh bài học để phù hợp với tốc độ học tập, sở thích và điểm mạnh riêng của con",
               "words": [
-                "tailor lessons to match their child's",
-                "learning pace"
+                "tailor lessons to match their child's unique learning pace"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -21134,7 +21132,7 @@
               "vi": "Bản án tù rõ ràng cũng răn đe tái phạm không bạo lực bằng cách cho thấy mỗi tội mới mang lại mất tự do thật, không phải thêm một cảnh cáo.",
               "idea": "Cơ chế: Bản án tù rõ ràng cũng răn đe tái phạm không bạo lực bằng cách cho thấy mỗi tội mới mang lại mất tự do thật, không phải thêm một cảnh cáo",
               "words": [
-                "repeated non-violent",
+                "repeated non-violent offending",
                 "real loss of liberty"
               ],
               "mark": "S3",
@@ -22563,37 +22561,39 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Appearance pressure from social media, celebrity culture and the marketing of cosmetic surgery is a major driver of this trend; I believe it is largely negative because it poses significant health risks and reinforces dissatisfaction with appearance.",
-            "vi": "Áp lực ngoại hình từ mạng xã hội, văn hóa người nổi tiếng và tiếp thị phẫu thuật thẩm mỹ là động lực lớn của xu hướng này; tôi tin nó phần lớn tiêu cực vì đặt ra rủi ro sức khỏe đáng kể và củng cố sự bất mãn với ngoại hình.",
-            "idea": "Lập trường của bài: Áp lực ngoại hình từ mạng xã hội, văn hóa người nổi tiếng và tiếp thị phẫu thuật thẩm mỹ là động lực lớn của xu hướng này; tôi tin nó phần lớn tiêu cực vì đặt ra rủi ro sức khỏe đáng kể và củng cố sự bất mãn với ngoại hình",
+            "en": "Appearance pressure from filtered images and idealised beauty standards, together with the marketing of cosmetic surgery, is a major driver of this trend; I believe it is largely negative because it poses significant health risks and reinforces dissatisfaction with appearance.",
+            "vi": "Áp lực ngoại hình từ hình ảnh đã lọc và tiêu chuẩn sắc đẹp lý tưởng hóa, cùng với tiếp thị phẫu thuật thẩm mỹ, là động lực lớn của xu hướng này; tôi tin nó phần lớn tiêu cực vì đặt ra rủi ro sức khỏe đáng kể và củng cố sự bất mãn với ngoại hình.",
+            "idea": "Lập trường của bài: áp lực ngoại hình từ hình ảnh đã lọc, tiêu chuẩn sắc đẹp lý tưởng hóa và tiếp thị phẫu thuật thẩm mỹ là động lực lớn; xu hướng phần lớn tiêu cực vì rủi ro sức khỏe và bất mãn ngoại hình",
             "words": [
               "Appearance pressure",
+              "idealised beauty standards",
               "marketing of cosmetic surgery"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "[nội dung] from social [nội dung], [nội dung] and the marketing of cosmetic [nội dung] is a major [nội dung] of this [nội dung]; I believe it is largely negative because it poses significant [nội dung] risks and reinforces dissatisfaction with [nội dung]."
+            "structure": "[nội dung] from filtered images and idealised [nội dung] standards, together with the marketing of cosmetic [nội dung], is a major [nội dung] of this [nội dung]; I believe it is largely negative because it poses significant [nội dung] risks and reinforces dissatisfaction with [nội dung]."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, appearance pressure from social media, celebrity culture and marketing drives much cosmetic surgery, and I regard the trend as largely negative because of health risks and the potential to deepen dissatisfaction with appearance.",
-            "vi": "Xét tổng thể, áp lực ngoại hình từ mạng xã hội, văn hóa người nổi tiếng và tiếp thị thúc đẩy phần lớn phẫu thuật thẩm mỹ, và tôi coi xu hướng này phần lớn tiêu cực vì rủi ro sức khỏe và nguy cơ làm sâu thêm bất mãn với ngoại hình.",
-            "idea": "Khép lập luận: Xét tổng thể, áp lực ngoại hình từ mạng xã hội, văn hóa người nổi tiếng và tiếp thị thúc đẩy phần lớn phẫu thuật thẩm mỹ, và tôi coi xu hướng này phần lớn tiêu cực, vì rủi ro sức khỏe và nguy cơ làm sâu thêm bất mãn với ngoại hình",
+            "en": "On balance, appearance pressure from filtered images and idealised beauty standards, together with marketing, drives much cosmetic surgery, and I regard the trend as largely negative because of health risks and the potential to deepen dissatisfaction with appearance.",
+            "vi": "Xét tổng thể, áp lực ngoại hình từ hình ảnh đã lọc và tiêu chuẩn sắc đẹp lý tưởng hóa, cùng với tiếp thị, thúc đẩy phần lớn phẫu thuật thẩm mỹ, và tôi coi xu hướng này phần lớn tiêu cực vì rủi ro sức khỏe và nguy cơ làm sâu thêm bất mãn với ngoại hình.",
+            "idea": "Khép lập luận: áp lực ngoại hình từ hình ảnh đã lọc, tiêu chuẩn sắc đẹp lý tưởng hóa và tiếp thị thúc đẩy phẫu thuật thẩm mỹ; xu hướng phần lớn tiêu cực vì rủi ro sức khỏe và bất mãn ngoại hình",
             "words": [
+              "idealised beauty standards",
               "regard the trend",
               "dissatisfaction with appearance"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, [nội dung] from social [nội dung], [nội dung] and marketing drives much cosmetic [nội dung], and I regard the [nội dung] as largely negative because of [nội dung] risks and the potential to deepen [nội dung] with [nội dung]."
+            "structure": "On balance, [nội dung] from filtered images and idealised [nội dung] standards, together with marketing, drives much cosmetic [nội dung], and I regard the [nội dung] as largely negative because of [nội dung] risks and the potential to deepen [nội dung] with [nội dung]."
           }
         },
         "route_labels": {
           "body1": {
             "primary": "Chính — sự bùng nổ phẫu thuật thẩm mỹ được thúc đẩy bởi cả áp lực ngoại hình và tiếp thị quyết liệt phẫu thuật thẩm mỹ",
-            "g7_n22_de24_body1_distinct_development": "Thay thế — áp lực ngoại hình thúc đẩy phẫu thuật thẩm mỹ"
+            "g7_n22_de24_body1_distinct_development": "Thay thế — áp lực ngoại hình nơi làm việc: ngành chú trọng ngoại hình gắn phần thưởng nghề nghiệp với việc tuân theo sở thích thị giác hẹp"
           },
           "body2": {
             "primary": "Chính — thay đổi ngoại hình có thể không giải quyết được cảm giác tự ti hoặc kỳ vọng thiếu thực tế đã khiến một số người tìm đến phẫu thuật",
@@ -23211,7 +23211,7 @@
             "idea": "Lập trường của bài: Sự suy giảm chủ yếu do phá hủy môi trường sống và áp lực khí hậu; để giải quyết, chính phủ nên bảo vệ và phục hồi môi trường sống, bảo vệ loài thực vật cũng như động vật, và giảm phát thải để hạn chế biến đổi khí hậu",
             "words": [
               "habitat destruction and climate pressures",
-              "safeguard plant"
+              "safeguard plant as well as animal species"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -31090,7 +31090,7 @@
               "idea": "Doanh nghiệp chỉnh theo du khách, không theo cộng đồng",
               "words": [
                 "competing for visitors",
-                "to the community's"
+                "to the community's own rhythms"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -31116,7 +31116,7 @@
               "idea": "Hệ quả: Vì vậy những gì còn lại được chọn để bán cho du khách, ngược với việc bảo tồn văn hóa theo điều kiện của chính cộng đồng",
               "words": [
                 "sale to visitors",
-                "culture on the community's"
+                "culture on the community's own terms"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -31157,7 +31157,7 @@
               "idea": "Doanh nghiệp chỉnh theo du khách, không theo cộng đồng",
               "words": [
                 "competing for visitors",
-                "to the community's"
+                "to the community's own rhythms"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -31224,7 +31224,7 @@
               "idea": "Doanh nghiệp chỉnh theo du khách, không theo cộng đồng",
               "words": [
                 "competing for visitors",
-                "to the community's"
+                "to the community's own rhythms"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -32243,7 +32243,7 @@
               "idea": "Lý do trực tiếp: Nạn nhân và gia đình xứng đáng được hưởng công lý bất kể tuổi người gây hại, nên mức phạt quá nhẹ có thể khiến họ cảm thấy tổn hại chưa được nhìn nhận đúng",
               "words": [
                 "deserve justice",
-                "feel like"
+                "feel like a denial of that justice"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -32308,7 +32308,7 @@
               "idea": "Lý do trực tiếp: Nạn nhân và gia đình xứng đáng được hưởng công lý bất kể tuổi người gây hại, nên mức phạt quá nhẹ có thể khiến họ cảm thấy tổn hại chưa được nhìn nhận đúng",
               "words": [
                 "deserve justice",
-                "feel like"
+                "feel like a denial of that justice"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -32566,7 +32566,7 @@
               "idea": "Lý do trực tiếp: Nạn nhân và gia đình xứng đáng được hưởng công lý bất kể tuổi người gây hại, nên mức phạt quá nhẹ có thể khiến họ cảm thấy tổn hại chưa được nhìn nhận đúng",
               "words": [
                 "deserve justice",
-                "feel like"
+                "feel like a denial of that justice"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -32631,7 +32631,7 @@
               "idea": "Lý do trực tiếp: Nạn nhân và gia đình xứng đáng được hưởng công lý bất kể tuổi người gây hại, nên mức phạt quá nhẹ có thể khiến họ cảm thấy tổn hại chưa được nhìn nhận đúng",
               "words": [
                 "deserve justice",
-                "feel like"
+                "feel like a denial of that justice"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -43018,15 +43018,16 @@
           "primary": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of government-funded school transport argue that it can improve access to education for children whose families cannot arrange a safe journey.",
-              "vi": "Người ủng hộ dịch vụ đưa đón do chính phủ tài trợ cho rằng nó có thể giúp trẻ tiếp cận giáo dục khi gia đình không thu xếp được hành trình an toàn.",
-              "idea": "Luận điểm chính: Người ủng hộ dịch vụ đưa đón do chính phủ tài trợ cho rằng nó có thể giúp trẻ tiếp cận giáo dục khi gia đình không thu xếp được hành trình an toàn (ý chính)",
+              "en": "Supporters of government-organised school transport argue that it can improve access to education for children whose families cannot arrange a safe journey.",
+              "vi": "Người ủng hộ đưa đón học sinh do chính phủ tổ chức cho rằng dịch vụ này có thể giúp trẻ tiếp cận giáo dục khi gia đình không thu xếp được hành trình an toàn.",
+              "idea": "Luận điểm chính: đưa đón do chính phủ tổ chức giúp trẻ tiếp cận giáo dục khi gia đình không thu xếp được hành trình an toàn",
               "words": [
+                "government-organised school transport",
                 "safe journey"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Supporters of government-funded [nội dung] transport argue that it can improve [nội dung] to education for [nội dung] whose families cannot arrange a [nội dung]."
+              "structure": "Supporters of government-organised [nội dung] transport argue that it can improve [nội dung] to education for [nội dung] whose families cannot arrange a [nội dung]."
             },
             "b1s2": {
               "section": "body1",
@@ -43082,15 +43083,16 @@
           "g7_11_alt": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of government-funded school transport argue that it can improve access to education for children whose families cannot arrange a safe journey.",
-              "vi": "Người ủng hộ dịch vụ đưa đón do chính phủ tài trợ cho rằng nó có thể giúp trẻ tiếp cận giáo dục khi gia đình không thu xếp được hành trình an toàn.",
-              "idea": "Luận điểm chính: Người ủng hộ dịch vụ đưa đón do chính phủ tài trợ cho rằng nó có thể giúp trẻ tiếp cận giáo dục khi gia đình không thu xếp được hành trình an toàn (ý chính)",
+              "en": "Supporters of government-organised school transport argue that it can improve access to education for children whose families cannot arrange a safe journey.",
+              "vi": "Người ủng hộ đưa đón học sinh do chính phủ tổ chức cho rằng dịch vụ này có thể giúp trẻ tiếp cận giáo dục khi gia đình không thu xếp được hành trình an toàn.",
+              "idea": "Luận điểm chính: đưa đón do chính phủ tổ chức giúp trẻ tiếp cận giáo dục khi gia đình không thu xếp được hành trình an toàn",
               "words": [
+                "government-organised school transport",
                 "safe journey"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Supporters of government-funded [nội dung] transport argue that it can improve [nội dung] to education for [nội dung] whose families cannot arrange a [nội dung]."
+              "structure": "Supporters of government-organised [nội dung] transport argue that it can improve [nội dung] to education for [nội dung] whose families cannot arrange a [nội dung]."
             },
             "b1s2": {
               "section": "body1",
@@ -43312,17 +43314,17 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although government-funded school transport can improve equal access to education, I believe parents should transport their children to school because they can respond to individual needs and strengthen family bonds.",
-            "vi": "Dù đưa đón do chính phủ tài trợ có thể cải thiện tiếp cận giáo dục bình đẳng, tôi tin cha mẹ nên đưa con đến trường vì họ có thể đáp ứng nhu cầu cá nhân và tăng gắn kết gia đình.",
+            "en": "Although government-organised school transport can improve equal access to education, I believe parents should transport their children to school because they can respond to individual needs and strengthen family bonds.",
+            "vi": "Dù đưa đón học sinh do chính phủ tổ chức có thể cải thiện tiếp cận giáo dục bình đẳng, tôi tin cha mẹ nên đưa con đến trường vì họ có thể đáp ứng nhu cầu cá nhân và tăng gắn kết gia đình.",
             "idea": "Lập trường của bài: cha mẹ nên đưa con đến trường vì đáp ứng nhu cầu cá nhân và tăng gắn kết gia đình",
             "words": [
-              "government-funded school transport",
+              "government-organised school transport",
               "individual needs",
               "family bonds"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although government-funded [nội dung] transport can improve equal [nội dung] to education, I believe parents should transport their [nội dung] to school because they can respond to individual needs and strengthen family bonds."
+            "structure": "Although government-organised [nội dung] transport can improve equal [nội dung] to education, I believe parents should transport their [nội dung] to school because they can respond to individual needs and strengthen family bonds."
           }
         },
         "conclusion": {
@@ -43928,15 +43930,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe technology can make crime prevention and investigation more effective through carefully governed surveillance, forensic analysis and rapid information sharing.",
-              "vi": "Tôi tin công nghệ có thể nâng hiệu quả phòng ngừa và điều tra tội phạm thông qua giám sát có kiểm soát, phân tích giám định và chia sẻ thông tin nhanh.",
-              "idea": "Luận điểm chính: Tôi tin công nghệ có thể nâng hiệu quả phòng ngừa và điều tra tội phạm thông qua giám sát có kiểm soát, phân tích giám định và chia sẻ thông tin nhanh",
+              "en": "I believe technology makes crime prevention and investigation more effective through surveillance, forensic analysis and rapid information sharing.",
+              "vi": "Tôi tin công nghệ làm phòng ngừa và điều tra tội phạm hiệu quả hơn nhờ giám sát, phân tích giám định và chia sẻ thông tin nhanh.",
+              "idea": "Luận điểm chính: công nghệ làm phòng ngừa, điều tra hiệu quả hơn nhờ giám sát, giám định, chia sẻ thông tin",
               "words": [
-                "forensic analysis"
+                "crime prevention and investigation",
+                "rapid information sharing"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe [nội dung] can make [nội dung] and [nội dung] more effective through carefully governed [nội dung], forensic [nội dung] and [nội dung] sharing."
+              "structure": "I believe [nội dung] makes crime prevention and investigation more effective through surveillance, forensic [nội dung] and rapid information sharing."
             },
             "b2s2": {
               "section": "body2",
@@ -43992,15 +43995,16 @@
           "g7_12_main": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe technology can make crime prevention and investigation more effective through carefully governed surveillance, forensic analysis and rapid information sharing.",
-              "vi": "Tôi tin công nghệ có thể nâng hiệu quả phòng ngừa và điều tra tội phạm thông qua giám sát có kiểm soát, phân tích giám định và chia sẻ thông tin nhanh.",
-              "idea": "Luận điểm chính: Tôi tin công nghệ có thể nâng hiệu quả phòng ngừa và điều tra tội phạm thông qua giám sát có kiểm soát, phân tích giám định và chia sẻ thông tin nhanh",
+              "en": "I believe technology makes crime prevention and investigation more effective through surveillance, forensic analysis and rapid information sharing.",
+              "vi": "Tôi tin công nghệ làm phòng ngừa và điều tra tội phạm hiệu quả hơn nhờ giám sát, phân tích giám định và chia sẻ thông tin nhanh.",
+              "idea": "Luận điểm chính: công nghệ làm phòng ngừa, điều tra hiệu quả hơn nhờ giám sát, giám định, chia sẻ thông tin",
               "words": [
-                "forensic analysis"
+                "crime prevention and investigation",
+                "rapid information sharing"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe [nội dung] can make [nội dung] and [nội dung] more effective through carefully governed [nội dung], forensic [nội dung] and [nội dung] sharing."
+              "structure": "I believe [nội dung] makes crime prevention and investigation more effective through surveillance, forensic [nội dung] and rapid information sharing."
             },
             "b2s2": {
               "section": "body2",
@@ -44054,15 +44058,16 @@
           "g7_12_alt": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe technology can make crime prevention and investigation more effective through carefully governed surveillance, forensic analysis and rapid information sharing.",
-              "vi": "Tôi tin công nghệ có thể nâng hiệu quả phòng ngừa và điều tra tội phạm thông qua giám sát có kiểm soát, phân tích giám định và chia sẻ thông tin nhanh.",
-              "idea": "Luận điểm chính: Tôi tin công nghệ có thể nâng hiệu quả phòng ngừa và điều tra tội phạm thông qua giám sát có kiểm soát, phân tích giám định và chia sẻ thông tin nhanh",
+              "en": "I believe technology makes crime prevention and investigation more effective through surveillance, forensic analysis and rapid information sharing.",
+              "vi": "Tôi tin công nghệ làm phòng ngừa và điều tra tội phạm hiệu quả hơn nhờ giám sát, phân tích giám định và chia sẻ thông tin nhanh.",
+              "idea": "Luận điểm chính: công nghệ làm phòng ngừa, điều tra hiệu quả hơn nhờ giám sát, giám định, chia sẻ thông tin",
               "words": [
-                "forensic analysis"
+                "crime prevention and investigation",
+                "rapid information sharing"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe [nội dung] can make [nội dung] and [nội dung] more effective through carefully governed [nội dung], forensic [nội dung] and [nội dung] sharing."
+              "structure": "I believe [nội dung] makes crime prevention and investigation more effective through surveillance, forensic [nội dung] and rapid information sharing."
             },
             "b2s2": {
               "section": "body2",
@@ -44143,30 +44148,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although technology creates opportunities for new forms of crime, I believe its tools can prevent and detect crime more effectively than offenders can exploit them, provided effective safeguards govern their use.",
-            "vi": "Dù công nghệ tạo cơ hội cho các hình thức tội phạm mới, tôi tin các công cụ của nó có thể phòng ngừa và phát hiện tội phạm hiệu quả hơn mức tội phạm lợi dụng được chúng, miễn là việc sử dụng được kiểm soát bằng biện pháp bảo vệ hiệu quả.",
-            "idea": "Công cụ phòng ngừa/điều tra nặng hơn cơ hội phạm tội mới, với điều kiện biện pháp bảo vệ",
+            "en": "Although technology creates opportunities for new forms of crime, I believe its tools prevent and detect crime more effectively than offenders can exploit them.",
+            "vi": "Dù công nghệ tạo cơ hội cho các hình thức tội phạm mới, tôi tin các công cụ của nó phòng ngừa và phát hiện tội phạm hiệu quả hơn mức tội phạm lợi dụng được chúng.",
+            "idea": "Lập trường của bài: công cụ phòng ngừa, phát hiện tội phạm nặng hơn cơ hội phạm tội mới",
             "words": [
-              "believe its tools",
-              "prevent and detect crime"
+              "prevent and detect crime",
+              "more effectively than offenders can exploit them"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although [nội dung] creates opportunities for new forms of [nội dung], I believe its tools can prevent and detect [nội dung] more effectively than offenders can exploit them, provided effective safeguards govern their use."
+            "structure": "Although [nội dung] creates opportunities for new forms of [nội dung], I believe its tools prevent and detect [nội dung] more effectively than offenders can exploit them."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, technological tools can improve monitoring, detection and prevention; I give these benefits greater weight when safeguards address the new forms of offending they enable.",
-            "vi": "Xét tổng thể, công cụ công nghệ có thể tăng hiệu quả giám sát, phát hiện và phòng ngừa; tôi coi lợi ích này là quan trọng hơn khi có biện pháp bảo vệ trước những hình thức phạm tội mới.",
-            "idea": "Công cụ công nghệ có thể tăng hiệu quả giám sát, phát hiện và phòng ngừa; tôi coi lợi ích này là quan trọng hơn khi có biện pháp bảo vệ trước những hình thức phạm tội mới",
+            "en": "On balance, technological tools improve monitoring, detection and prevention, and I give these benefits greater weight than the new criminal opportunities technology creates.",
+            "vi": "Xét tổng thể, công cụ công nghệ tăng hiệu quả giám sát, phát hiện và phòng ngừa, và tôi coi lợi ích này quan trọng hơn những cơ hội phạm tội mới mà công nghệ tạo ra.",
+            "idea": "Khép lập luận: lợi ích giám sát, phát hiện, phòng ngừa nặng hơn cơ hội phạm tội mới",
             "words": [
-              "monitoring, detection and prevention"
+              "monitoring, detection and prevention",
+              "greater weight than the new criminal opportunities"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, technological tools can improve monitoring, [nội dung] and [nội dung]; I give these benefits greater [nội dung] when safeguards address the new forms of offending they enable."
+            "structure": "On balance, technological tools improve monitoring, [nội dung] and [nội dung], and I give these benefits greater [nội dung] than the new criminal opportunities technology creates."
           }
         },
         "route_labels": {
@@ -44187,15 +44193,16 @@
           "primary": {
             "b1s1": {
               "section": "body1",
-              "en": "Those who stress technology in crime prevention argue that technology can strengthen prevention and investigation through forensic analysis and rapid information sharing, when safeguards are in place.",
-              "vi": "Người nhấn mạnh vai trò công nghệ trong phòng chống tội phạm cho rằng công nghệ có thể tăng hiệu quả phòng ngừa và điều tra bằng phân tích giám định và chia sẻ thông tin nhanh khi có biện pháp bảo vệ phù hợp.",
-              "idea": "Luận điểm chính: Người nhấn mạnh vai trò công nghệ trong phòng chống tội phạm cho rằng công nghệ có thể tăng hiệu quả phòng ngừa và điều tra bằng phân tích giám định và chia sẻ thông tin nhanh khi có biện pháp bảo vệ phù hợp (ý chính)",
+              "en": "Those who stress technology in crime prevention argue that technology strengthens prevention and investigation through forensic analysis and rapid information sharing.",
+              "vi": "Người nhấn mạnh vai trò của công nghệ trong phòng chống tội phạm cho rằng công nghệ tăng cường phòng ngừa và điều tra nhờ phân tích giám định và chia sẻ thông tin nhanh.",
+              "idea": "Luận điểm chính: phía đối lập nói công nghệ tăng cường phòng ngừa, điều tra nhờ giám định và chia sẻ thông tin",
               "words": [
-                "stress technology in crime prevention"
+                "strengthens prevention and investigation",
+                "rapid information sharing"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Those who stress technology in [nội dung] argue that [nội dung] can strengthen [nội dung] and [nội dung] through forensic [nội dung] and [nội dung] sharing, when safeguards are in place."
+              "structure": "Those who stress [nội dung] in crime prevention argue that technology strengthens prevention and investigation through forensic [nội dung] and rapid information sharing."
             },
             "b1s2": {
               "section": "body1",
@@ -44249,15 +44256,16 @@
           "g7_12_main": {
             "b1s1": {
               "section": "body1",
-              "en": "Those who stress technology in crime prevention argue that technology can strengthen prevention and investigation through forensic analysis and rapid information sharing, when safeguards are in place.",
-              "vi": "Người nhấn mạnh vai trò công nghệ trong phòng chống tội phạm cho rằng công nghệ có thể tăng hiệu quả phòng ngừa và điều tra bằng phân tích giám định và chia sẻ thông tin nhanh khi có biện pháp bảo vệ phù hợp.",
-              "idea": "Luận điểm chính: Người nhấn mạnh vai trò công nghệ trong phòng chống tội phạm cho rằng công nghệ có thể tăng hiệu quả phòng ngừa và điều tra bằng phân tích giám định và chia sẻ thông tin nhanh khi có biện pháp bảo vệ phù hợp (ý chính)",
+              "en": "Those who stress technology in crime prevention argue that technology strengthens prevention and investigation through forensic analysis and rapid information sharing.",
+              "vi": "Người nhấn mạnh vai trò của công nghệ trong phòng chống tội phạm cho rằng công nghệ tăng cường phòng ngừa và điều tra nhờ phân tích giám định và chia sẻ thông tin nhanh.",
+              "idea": "Luận điểm chính: phía đối lập nói công nghệ tăng cường phòng ngừa, điều tra nhờ giám định và chia sẻ thông tin",
               "words": [
-                "stress technology in crime prevention"
+                "strengthens prevention and investigation",
+                "rapid information sharing"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Those who stress technology in [nội dung] argue that [nội dung] can strengthen [nội dung] and [nội dung] through forensic [nội dung] and [nội dung] sharing, when safeguards are in place."
+              "structure": "Those who stress [nội dung] in crime prevention argue that technology strengthens prevention and investigation through forensic [nội dung] and rapid information sharing."
             },
             "b1s2": {
               "section": "body1",
@@ -44311,15 +44319,16 @@
           "g7_12_alt": {
             "b1s1": {
               "section": "body1",
-              "en": "Those who stress technology in crime prevention argue that technology can strengthen prevention and investigation through forensic analysis and rapid information sharing, when safeguards are in place.",
-              "vi": "Người nhấn mạnh vai trò công nghệ trong phòng chống tội phạm cho rằng công nghệ có thể tăng hiệu quả phòng ngừa và điều tra bằng phân tích giám định và chia sẻ thông tin nhanh khi có biện pháp bảo vệ phù hợp.",
-              "idea": "Luận điểm chính: Người nhấn mạnh vai trò công nghệ trong phòng chống tội phạm cho rằng công nghệ có thể tăng hiệu quả phòng ngừa và điều tra bằng phân tích giám định và chia sẻ thông tin nhanh khi có biện pháp bảo vệ phù hợp (ý chính)",
+              "en": "Those who stress technology in crime prevention argue that technology strengthens prevention and investigation through forensic analysis and rapid information sharing.",
+              "vi": "Người nhấn mạnh vai trò của công nghệ trong phòng chống tội phạm cho rằng công nghệ tăng cường phòng ngừa và điều tra nhờ phân tích giám định và chia sẻ thông tin nhanh.",
+              "idea": "Luận điểm chính: phía đối lập nói công nghệ tăng cường phòng ngừa, điều tra nhờ giám định và chia sẻ thông tin",
               "words": [
-                "stress technology in crime prevention"
+                "strengthens prevention and investigation",
+                "rapid information sharing"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Those who stress technology in [nội dung] argue that [nội dung] can strengthen [nội dung] and [nội dung] through forensic [nội dung] and [nội dung] sharing, when safeguards are in place."
+              "structure": "Those who stress [nội dung] in crime prevention argue that technology strengthens prevention and investigation through forensic [nội dung] and rapid information sharing."
             },
             "b1s2": {
               "section": "body1",
@@ -45326,28 +45335,28 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe hosting an international sporting event benefits the host country on balance, bringing significant economic and cultural gains that outweigh well-controlled costs.",
-              "vi": "Tôi tin đăng cai sự kiện thể thao quốc tế nhìn chung có lợi cho nước chủ nhà, mang lại lợi ích kinh tế và văn hóa đáng kể vượt chi phí được kiểm soát tốt.",
-              "idea": "Luận điểm chính: đăng cai nhìn chung có lợi; lợi ích đáng kể vượt chi phí kiểm soát tốt",
+              "en": "I believe hosting an international sporting event benefits the host country on balance, bringing significant economic and cultural gains that outweigh the costs of staging it.",
+              "vi": "Tôi tin đăng cai sự kiện thể thao quốc tế nhìn chung có lợi cho nước chủ nhà, mang lại thành quả kinh tế và văn hóa đáng kể vượt chi phí tổ chức.",
+              "idea": "Luận điểm chính: đăng cai nhìn chung có lợi; thành quả kinh tế, văn hóa vượt chi phí tổ chức",
               "words": [
                 "benefits the host country on balance",
-                "outweigh well-controlled costs"
+                "outweigh the costs of staging it"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe hosting an international sporting [nội dung] benefits the host country on balance, bringing significant economic and cultural gains that outweigh well-controlled costs."
+              "structure": "I believe hosting an international sporting [nội dung] benefits the host country on balance, bringing significant economic and cultural gains that outweigh the costs of staging it."
             },
             "b2s2": {
               "section": "body2",
-              "en": "When costs are controlled, events create jobs, boost tourism and attract foreign investment while showcasing the nation's culture to a global audience.",
-              "vi": "Khi chi phí được kiểm soát, các sự kiện tạo việc làm, thúc đẩy du lịch và thu hút đầu tư nước ngoài, đồng thời giới thiệu văn hoá quốc gia với khán giả toàn cầu.",
-              "idea": "Việc làm/du lịch/đầu tư chỉ thành lợi ích ròng khi chi phí được kiểm soát",
+              "en": "Events create jobs, boost tourism and attract foreign investment while showcasing the nation's culture to a global audience.",
+              "vi": "Sự kiện tạo việc làm, thúc đẩy du lịch và thu hút đầu tư nước ngoài, đồng thời giới thiệu văn hóa của quốc gia với khán giả toàn cầu.",
+              "idea": "Lý do trực tiếp: sự kiện tạo việc làm, thúc đẩy du lịch, thu hút đầu tư và giới thiệu văn hóa",
               "words": [
                 "create jobs, boost tourism and attract foreign investment"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "When costs are controlled, events create jobs, boost [nội dung] and attract foreign investment while showcasing the [nội dung] culture to a global [nội dung]."
+              "structure": "Events create jobs, boost tourism and attract foreign [nội dung] while showcasing the nation's culture to a global [nội dung]."
             },
             "b2s3": {
               "section": "body2",
@@ -45377,31 +45386,31 @@
             },
             "b2s5": {
               "section": "body2",
-              "en": "For example, a host city that reuses existing venues and links event spending to long-term urban projects may gain tourism and regeneration benefits without relying on prestige alone.",
-              "vi": "Ví dụ, một thành phố chủ nhà tái sử dụng địa điểm sẵn có và gắn chi tiêu sự kiện với các dự án đô thị dài hạn có thể thu được lợi ích về du lịch và tái phát triển mà không chỉ dựa vào uy tín.",
-              "idea": "Minh họa: Một thành phố chủ nhà tái sử dụng địa điểm sẵn có và gắn chi tiêu sự kiện với các dự án đô thị dài hạn có thể thu được lợi ích về du lịch và tái phát triển mà không chỉ dựa vào uy tín (ý chính)",
+              "en": "For example, a host city can gain visitors, business and improved transport links that continue serving residents long after the closing ceremony.",
+              "vi": "Ví dụ, một thành phố đăng cai có thể có thêm khách, hoạt động kinh doanh và các tuyến giao thông được cải thiện, tiếp tục phục vụ người dân rất lâu sau lễ bế mạc.",
+              "idea": "Minh họa: thành phố đăng cai có thêm khách, kinh doanh và giao thông tốt hơn lâu dài",
               "words": [
-                "existing venues",
-                "long-term urban projects"
+                "improved transport links",
+                "long after the closing ceremony"
               ],
               "mark": "S5",
               "title": "Minh họa",
-              "structure": "For example, a host city that reuses existing [nội dung] and links event spending to long-term urban [nội dung] may gain tourism and regeneration benefits without relying on prestige alone."
+              "structure": "For example, a host [nội dung] can gain visitors, business and improved transport links that continue serving residents long after the closing [nội dung]."
             }
           },
           "g7_12_main": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe hosting an international sporting event benefits the host country on balance, bringing significant economic and cultural gains that outweigh well-controlled costs.",
-              "vi": "Tôi tin đăng cai sự kiện thể thao quốc tế nhìn chung có lợi cho nước chủ nhà, mang lại lợi ích kinh tế và văn hóa đáng kể vượt chi phí được kiểm soát tốt.",
-              "idea": "Luận điểm chính: đăng cai nhìn chung có lợi; lợi ích đáng kể vượt chi phí kiểm soát tốt",
+              "en": "I believe hosting an international sporting event benefits the host country on balance, bringing significant economic and cultural gains that outweigh the costs of staging it.",
+              "vi": "Tôi tin đăng cai sự kiện thể thao quốc tế nhìn chung có lợi cho nước chủ nhà, mang lại thành quả kinh tế và văn hóa đáng kể vượt chi phí tổ chức.",
+              "idea": "Luận điểm chính: đăng cai nhìn chung có lợi; thành quả kinh tế, văn hóa vượt chi phí tổ chức",
               "words": [
                 "benefits the host country on balance",
-                "outweigh well-controlled costs"
+                "outweigh the costs of staging it"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe hosting an international sporting [nội dung] benefits the host country on balance, bringing significant economic and cultural gains that outweigh well-controlled costs."
+              "structure": "I believe hosting an international sporting [nội dung] benefits the host country on balance, bringing significant economic and cultural gains that outweigh the costs of staging it."
             },
             "b2s2": {
               "section": "body2",
@@ -45455,16 +45464,16 @@
           "g7_12_alt": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe hosting an international sporting event benefits the host country on balance, bringing significant economic and cultural gains that outweigh well-controlled costs.",
-              "vi": "Tôi tin đăng cai sự kiện thể thao quốc tế nhìn chung có lợi cho nước chủ nhà, mang lại lợi ích kinh tế và văn hóa đáng kể vượt chi phí được kiểm soát tốt.",
-              "idea": "Luận điểm chính: đăng cai nhìn chung có lợi; lợi ích đáng kể vượt chi phí kiểm soát tốt",
+              "en": "I believe hosting an international sporting event benefits the host country on balance, bringing significant economic and cultural gains that outweigh the costs of staging it.",
+              "vi": "Tôi tin đăng cai sự kiện thể thao quốc tế nhìn chung có lợi cho nước chủ nhà, mang lại thành quả kinh tế và văn hóa đáng kể vượt chi phí tổ chức.",
+              "idea": "Luận điểm chính: đăng cai nhìn chung có lợi; thành quả kinh tế, văn hóa vượt chi phí tổ chức",
               "words": [
                 "benefits the host country on balance",
-                "outweigh well-controlled costs"
+                "outweigh the costs of staging it"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe hosting an international sporting [nội dung] benefits the host country on balance, bringing significant economic and cultural gains that outweigh well-controlled costs."
+              "structure": "I believe hosting an international sporting [nội dung] benefits the host country on balance, bringing significant economic and cultural gains that outweigh the costs of staging it."
             },
             "b2s2": {
               "section": "body2",
@@ -45532,31 +45541,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While some argue that hosting can have serious negative effects, I believe hosting an international sporting event benefits the host country on balance, because its economic and cultural advantages outweigh the costs when budgets are kept realistic.",
-            "vi": "Dù một số người cho rằng đăng cai có thể gây tác động tiêu cực nghiêm trọng, tôi tin đăng cai sự kiện thể thao quốc tế nhìn chung có lợi cho nước chủ nhà, vì lợi ích kinh tế và văn hóa vượt chi phí khi ngân sách được giữ thực tế.",
-            "idea": "Lập trường của bài: đăng cai nhìn chung có lợi; lợi ích kinh tế, văn hóa vượt chi phí khi ngân sách thực tế",
+            "en": "While some argue that hosting can have serious negative effects, I believe hosting an international sporting event benefits the host country on balance, because its lasting economic and cultural advantages outweigh even substantial costs.",
+            "vi": "Dù một số người cho rằng đăng cai có thể gây tác động tiêu cực nghiêm trọng, tôi tin đăng cai sự kiện thể thao quốc tế nhìn chung có lợi cho nước chủ nhà, vì lợi ích kinh tế và văn hóa lâu dài của nó vượt cả những chi phí đáng kể.",
+            "idea": "Lập trường của bài: đăng cai nhìn chung có lợi; lợi ích kinh tế, văn hóa lâu dài vượt cả chi phí đáng kể",
             "words": [
               "benefits the host country on balance",
-              "outweigh the costs"
+              "outweigh even substantial costs"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While some argue that hosting can have serious negative effects, I believe hosting an international sporting [nội dung] benefits the host country on balance, because its economic and cultural advantages outweigh the costs when budgets are kept realistic."
+            "structure": "While some argue that hosting can have serious negative effects, I believe hosting an international sporting [nội dung] benefits the host country on balance, because its lasting economic and cultural advantages outweigh even substantial costs."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, I support hosting an international sporting event: its economic and cultural benefits outweigh the costs, provided budgets are realistic and infrastructure is planned for lasting use.",
-            "vi": "Xét tổng thể, tôi ủng hộ đăng cai sự kiện thể thao quốc tế: lợi ích kinh tế và văn hóa vượt chi phí, miễn ngân sách thực tế và hạ tầng được quy hoạch để dùng lâu dài.",
-            "idea": "Khép lập luận: ủng hộ đăng cai; lợi ích vượt chi phí khi ngân sách thực tế, hạ tầng dùng lâu dài",
+            "en": "On balance, I support hosting an international sporting event: its lasting economic and cultural benefits outweigh the costs and leave gains long after the event ends.",
+            "vi": "Xét tổng thể, tôi ủng hộ đăng cai sự kiện thể thao quốc tế: lợi ích kinh tế và văn hóa lâu dài của nó vượt chi phí và để lại thành quả rất lâu sau khi sự kiện kết thúc.",
+            "idea": "Khép lập luận: ủng hộ đăng cai; lợi ích kinh tế, văn hóa lâu dài vượt chi phí",
             "words": [
               "I support hosting",
               "benefits outweigh the costs"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, I support hosting an international sporting [nội dung]: its economic and cultural benefits outweigh the costs, provided budgets are realistic and infrastructure is planned for lasting use."
+            "structure": "On balance, I support hosting an international sporting [nội dung]: its lasting economic and cultural benefits outweigh the costs and leave gains long after the [nội dung] ends."
           }
         },
         "route_labels": {
@@ -45566,7 +45575,7 @@
             "g7_12_alt": "Thay thế 2 — doanh thu du lịch và tài trợ không chắc chắn, trong khi nhiều hóa đơn an ninh và xây dựng vẫn phải thanh toán bất kể lượng khách"
           },
           "body2": {
-            "primary": "Chính — việc làm/du lịch/đầu tư chỉ thành lợi ích ròng khi chi phí được kiểm soát",
+            "primary": "Chính — việc làm, du lịch, đầu tư và hạ tầng dùng lâu dài vượt chi phí đăng cai",
             "g7_12_main": "Thay thế 1 — việc nâng cấp giao thông gắn với quy hoạch đô thị sẵn có có thể giúp người đi làm và doanh nghiệp lâu sau khi khán giả rời đi",
             "g7_12_alt": "Thay thế 2 — truyền thông quốc tế có thể giới thiệu văn hóa và điểm đến nước chủ nhà với người trước đây chưa từng nghĩ sẽ du lịch tới đó"
           }
@@ -46459,7 +46468,7 @@
             "idea": "Lập trường của bài: Đăng cai sự kiện thể thao quốc tế có thể có lợi khi hạ tầng sẵn có, ngân sách thực tế và kế hoạch sử dụng lâu dài giúp hạn chế rủi ro tài chính; nếu thiếu các điều kiện này, danh tiếng đơn thuần không đủ để biện minh cho chi phí",
             "words": [
               "financial risk",
-              "hosting an international sporting event"
+              "Hosting an international sporting event"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -47101,16 +47110,15 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, governments should ensure that citizens have access to healthy food and lifestyles, because individuals cannot take responsibility for daily choices when healthy food is unaffordable or their environment is unsafe; once that access is secured, everyday diet and activity remain each person's own responsibility.",
-            "vi": "Xét tổng thể, chính phủ nên bảo đảm công dân tiếp cận được thực phẩm và lối sống lành mạnh, vì cá nhân không thể chịu trách nhiệm về lựa chọn hằng ngày khi thực phẩm lành mạnh quá đắt hoặc môi trường của họ không an toàn; khi khả năng tiếp cận ấy đã được bảo đảm, ăn uống và vận động hằng ngày vẫn là trách nhiệm của chính mỗi người.",
-            "idea": "Khép lập luận: chính phủ bảo đảm tiếp cận thực phẩm và lối sống lành mạnh; cá nhân vẫn chịu trách nhiệm lựa chọn ăn uống, vận động hằng ngày",
+            "en": "On balance, governments should ensure that citizens have access to healthy food and lifestyles, because individuals cannot take responsibility for daily choices when healthy food is unaffordable or their environment is unsafe.",
+            "vi": "Xét tổng thể, chính phủ nên bảo đảm công dân tiếp cận được thực phẩm và lối sống lành mạnh, vì cá nhân không thể chịu trách nhiệm về lựa chọn hằng ngày khi thực phẩm lành mạnh quá đắt hoặc môi trường của họ không an toàn.",
+            "idea": "Khép lập luận: chính phủ bảo đảm tiếp cận thực phẩm và lối sống lành mạnh vì cá nhân không tự gỡ được rào cản giá cả, môi trường",
             "words": [
-              "ensure that citizens have access to healthy food and lifestyles",
-              "remain each person's own responsibility"
+              "ensure that citizens have access to healthy food and lifestyles"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, governments should ensure that citizens have access to healthy [nội dung] and lifestyles, because individuals cannot take responsibility for daily choices when healthy food is unaffordable or their environment is unsafe; once that access is secured, everyday diet and activity remain each person's own responsibility."
+            "structure": "On balance, governments should ensure that citizens have access to healthy [nội dung] and lifestyles, because individuals cannot take responsibility for daily choices when healthy food is unaffordable or their environment is unsafe."
           }
         },
         "route_labels": {
@@ -47471,15 +47479,16 @@
           "primary": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of mixed-ability classrooms argue that mixed-ability classrooms are generally better because they promote social equality and prepare students for diverse real-world environments.",
-              "vi": "Người ủng hộ lớp học nhiều trình độ cho rằng lớp học nhiều trình độ thường tốt hơn vì chúng thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh làm việc trong môi trường thực tế đa dạng.",
-              "idea": "Luận điểm chính: Người ủng hộ lớp học nhiều trình độ cho rằng lớp học nhiều trình độ thường tốt hơn vì chúng thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh làm việc trong môi trường thực tế đa dạng (ý chính)",
+              "en": "Supporters of non-selective schools argue that having students of different abilities study together is generally better because it promotes social equality and prepares students for diverse real-world environments.",
+              "vi": "Người ủng hộ trường không tuyển chọn cho rằng để học sinh có năng lực khác nhau học cùng nhau thường tốt hơn vì thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh môi trường thực tế đa dạng.",
+              "idea": "Luận điểm chính: trường không tuyển chọn, học sinh khác năng lực học cùng nhau, tốt hơn vì bình đẳng xã hội và môi trường đa dạng",
               "words": [
-                "Supporters of mixed-ability classrooms"
+                "Supporters of non-selective schools",
+                "students of different abilities study together"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Supporters of [nội dung] classrooms argue that [nội dung] classrooms are generally better because they promote social [nội dung] and prepare students for [nội dung] environments."
+              "structure": "Supporters of non-selective [nội dung] argue that having students of different abilities study together is generally better because it promotes social [nội dung] and prepares students for diverse real-world environments."
             },
             "b1s2": {
               "section": "body1",
@@ -47535,15 +47544,16 @@
           "g7_n26_de49_view_a_stronger_body1_alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Supporters of mixed-ability classrooms argue that mixed-ability classrooms are generally better because they promote social equality and prepare students for diverse real-world environments.",
-              "vi": "Người ủng hộ lớp học nhiều trình độ cho rằng lớp học nhiều trình độ thường tốt hơn vì chúng thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh làm việc trong môi trường thực tế đa dạng.",
-              "idea": "Luận điểm chính: Người ủng hộ lớp học nhiều trình độ cho rằng lớp học nhiều trình độ thường tốt hơn vì chúng thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh làm việc trong môi trường thực tế đa dạng (ý chính)",
+              "en": "Supporters of non-selective schools argue that having students of different abilities study together is generally better because it promotes social equality and prepares students for diverse real-world environments.",
+              "vi": "Người ủng hộ trường không tuyển chọn cho rằng để học sinh có năng lực khác nhau học cùng nhau thường tốt hơn vì thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh môi trường thực tế đa dạng.",
+              "idea": "Luận điểm chính: trường không tuyển chọn, học sinh khác năng lực học cùng nhau, tốt hơn vì bình đẳng xã hội và môi trường đa dạng",
               "words": [
-                "Supporters of mixed-ability classrooms"
+                "Supporters of non-selective schools",
+                "students of different abilities study together"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Supporters of [nội dung] classrooms argue that [nội dung] classrooms are generally better because they promote social [nội dung] and prepare students for [nội dung] environments."
+              "structure": "Supporters of non-selective [nội dung] argue that having students of different abilities study together is generally better because it promotes social [nội dung] and prepares students for diverse real-world environments."
             },
             "b1s2": {
               "section": "body1",
@@ -47730,46 +47740,49 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Whether schools should select students based on academic ability or promote mixed-ability classrooms remains a subject of debate.",
-            "vi": "Việc trường học nên chọn học sinh dựa trên năng lực học tập hay thúc đẩy lớp học nhiều trình độ vẫn là chủ đề tranh luận.",
-            "idea": "Diễn đạt lại đề: Việc trường học nên chọn học sinh dựa trên năng lực học tập hay thúc đẩy lớp học nhiều trình độ vẫn là chủ đề tranh luận (ý chính)",
+            "en": "Whether schools should select students based on academic ability or admit students of different abilities to study together without selection remains a subject of debate.",
+            "vi": "Việc trường học nên tuyển chọn học sinh theo năng lực học tập hay nhận học sinh có năng lực khác nhau vào học cùng nhau mà không tuyển chọn vẫn là chủ đề tranh luận.",
+            "idea": "Diễn đạt lại đề: tuyển chọn theo năng lực học tập hay nhận học sinh khác năng lực học cùng nhau không tuyển chọn",
             "words": [
+              "students of different abilities to study together",
               "subject of debate"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Whether schools should select students based on academic [nội dung] or promote [nội dung] classrooms remains a [nội dung] of debate."
+            "structure": "Whether schools should select students based on academic [nội dung] or admit students of different abilities to study together without selection remains a subject of debate."
           },
           "intro2": {
             "section": "intro",
-            "en": "While some argue that mixed-ability classes support equality and prepare students for diverse social environments, I believe selective admission by academic ability can help schools match the level of challenge more closely to learners' needs.",
-            "vi": "Dù một số người cho rằng lớp học có nhiều trình độ hỗ trợ bình đẳng và chuẩn bị cho môi trường xã hội đa dạng, tôi tin tuyển chọn đầu vào theo năng lực học tập có thể giúp trường học điều chỉnh mức thử thách sát với nhu cầu học sinh hơn.",
-            "idea": "Lập trường của bài: tuyển chọn đầu vào theo năng lực giúp điều chỉnh mức thử thách phù hợp với nhu cầu học sinh",
+            "en": "While some argue that non-selective schools, where students of different abilities study together, support equality and prepare students for diverse social environments, I believe selective admission by academic ability can help schools match the level of challenge more closely to learners' needs.",
+            "vi": "Dù một số người cho rằng trường không tuyển chọn, nơi học sinh có năng lực khác nhau học cùng nhau, hỗ trợ bình đẳng và chuẩn bị cho học sinh môi trường xã hội đa dạng, tôi tin tuyển chọn đầu vào theo năng lực học tập có thể giúp trường khớp mức thử thách sát hơn với nhu cầu của người học.",
+            "idea": "Lập trường của bài: tuyển chọn theo năng lực giúp khớp mức thử thách với nhu cầu người học, dù trường không tuyển chọn hỗ trợ bình đẳng",
             "words": [
+              "non-selective schools",
               "selective admission by academic ability"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While some argue that [nội dung] classes support [nội dung] and prepare students for [nội dung] social environments, I believe selective [nội dung] by academic [nội dung] can help schools match the [nội dung] of challenge more closely to learners' needs."
+            "structure": "While some argue that non-selective [nội dung], where students of different abilities study together, support equality and prepare students for diverse social environments, I believe selective admission by academic [nội dung] can help schools match the level of challenge more closely to learners' needs."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, selective admission by academic ability can help schools provide appropriately challenging lessons, provided selection is reassessed and transfer remains possible.",
-            "vi": "Xét tổng thể, tuyển chọn đầu vào theo năng lực học tập có thể giúp trường học tạo bài học có mức thử thách phù hợp, với điều kiện việc tuyển chọn được đánh giá lại và học sinh vẫn có thể chuyển trường.",
-            "idea": "Tuyển chọn đầu vào giúp bài học vừa sức thách thức, với đánh giá lại và chuyển trường",
+            "en": "On balance, selective admission by academic ability can help schools provide appropriately challenging lessons matched to learners' current attainment.",
+            "vi": "Xét tổng thể, tuyển chọn đầu vào theo năng lực học tập có thể giúp trường đưa ra bài học có độ thử thách phù hợp với trình độ hiện tại của người học.",
+            "idea": "Khép lập luận: tuyển chọn theo năng lực giúp bài học vừa sức thách thức với trình độ hiện tại",
             "words": [
+              "selective admission by academic ability",
               "appropriately challenging lessons"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, selective [nội dung] by academic [nội dung] can help schools provide appropriately challenging lessons, provided [nội dung] is reassessed and transfer remains possible."
+            "structure": "On balance, selective admission by academic [nội dung] can help schools provide appropriately challenging lessons matched to learners' current [nội dung]."
           }
         },
         "route_labels": {
           "body1": {
-            "primary": "Chính — học sinh được chuẩn bị tốt hơn cho môi trường làm việc và cộng đồng bao trùm",
+            "primary": "Chính — trường không tuyển chọn theo năng lực: học sinh khác trình độ học cùng nhau, chuẩn bị cho môi trường bao trùm",
             "g7_n26_de49_view_a_stronger_body1_alternative": "Thay thế — các nhiệm vụ dành cho lớp nhiều trình độ có thể giúp học sinh luyện giải thích ý tưởng với bạn có thế mạnh khác mình"
           },
           "body2": {
@@ -47914,15 +47927,17 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe that mixed-ability classrooms are generally better because they promote social equality and prepare students for diverse real-world environments.",
-              "vi": "Tôi tin rằng lớp học nhiều trình độ thường tốt hơn vì chúng thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh làm việc trong môi trường thực tế đa dạng.",
-              "idea": "Lớp học nhiều trình độ thường tốt hơn vì chúng thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh làm việc trong môi trường thực tế đa dạng",
+              "en": "I believe that non-selective schools, where students of different abilities study together, are generally better because they promote social equality and prepare students for diverse real-world environments.",
+              "vi": "Tôi tin rằng trường không tuyển chọn, nơi học sinh có năng lực khác nhau học cùng nhau, thường tốt hơn vì thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh môi trường thực tế đa dạng.",
+              "idea": "Luận điểm chính: trường không tuyển chọn, học sinh khác năng lực học cùng nhau, tốt hơn vì bình đẳng xã hội và môi trường đa dạng",
               "words": [
+                "non-selective schools",
+                "students of different abilities study together",
                 "promote social equality"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe that [nội dung] classrooms are generally better because they promote social [nội dung] and prepare students for [nội dung] environments."
+              "structure": "I believe that non-selective [nội dung], where students of different abilities study together, are generally better because they promote social [nội dung] and prepare students for diverse real-world environments."
             },
             "b2s2": {
               "section": "body2",
@@ -47979,15 +47994,17 @@
           "g7_n26_de49_view_b_stronger_body2_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe that mixed-ability classrooms are generally better because they promote social equality and prepare students for diverse real-world environments.",
-              "vi": "Tôi tin rằng lớp học nhiều trình độ thường tốt hơn vì chúng thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh làm việc trong môi trường thực tế đa dạng.",
-              "idea": "Lớp học nhiều trình độ thường tốt hơn vì chúng thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh làm việc trong môi trường thực tế đa dạng",
+              "en": "I believe that non-selective schools, where students of different abilities study together, are generally better because they promote social equality and prepare students for diverse real-world environments.",
+              "vi": "Tôi tin rằng trường không tuyển chọn, nơi học sinh có năng lực khác nhau học cùng nhau, thường tốt hơn vì thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh môi trường thực tế đa dạng.",
+              "idea": "Luận điểm chính: trường không tuyển chọn, học sinh khác năng lực học cùng nhau, tốt hơn vì bình đẳng xã hội và môi trường đa dạng",
               "words": [
+                "non-selective schools",
+                "students of different abilities study together",
                 "promote social equality"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe that [nội dung] classrooms are generally better because they promote social [nội dung] and prepare students for [nội dung] environments."
+              "structure": "I believe that non-selective [nội dung], where students of different abilities study together, are generally better because they promote social [nội dung] and prepare students for diverse real-world environments."
             },
             "b2s2": {
               "section": "body2",
@@ -48042,42 +48059,46 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Whether schools should select students based on academic ability or promote mixed-ability classrooms remains a subject of debate.",
-            "vi": "Việc trường học nên chọn học sinh dựa trên năng lực học tập hay thúc đẩy lớp học nhiều trình độ vẫn là chủ đề tranh luận.",
-            "idea": "Diễn đạt lại đề: Việc trường học nên chọn học sinh dựa trên năng lực học tập hay thúc đẩy lớp học nhiều trình độ vẫn là chủ đề tranh luận (ý chính)",
+            "en": "Whether schools should select students based on academic ability or admit students of different abilities to study together without selection remains a subject of debate.",
+            "vi": "Việc trường học nên tuyển chọn học sinh theo năng lực học tập hay nhận học sinh có năng lực khác nhau vào học cùng nhau mà không tuyển chọn vẫn là chủ đề tranh luận.",
+            "idea": "Diễn đạt lại đề: tuyển chọn theo năng lực học tập hay nhận học sinh khác năng lực học cùng nhau không tuyển chọn",
             "words": [
+              "students of different abilities to study together",
               "subject of debate"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Whether schools should select students based on academic [nội dung] or promote [nội dung] classrooms remains a [nội dung] of debate."
+            "structure": "Whether schools should select students based on academic [nội dung] or admit students of different abilities to study together without selection remains a subject of debate."
           },
           "intro2": {
             "section": "intro",
-            "en": "While some argue that selecting students by academic ability allows schools to deliver more appropriately challenging lessons, I firmly believe that mixed-ability classrooms are generally better because they promote social equality and prepare students for diverse real-world environments.",
-            "vi": "Dù một số người cho rằng tuyển chọn học sinh theo năng lực học tập giúp trường học đưa ra mức thử thách phù hợp hơn, tôi tin chắc rằng lớp học nhiều trình độ thường tốt hơn vì hỗ trợ bình đẳng xã hội và giúp học sinh chuẩn bị cho môi trường thực tế đa dạng.",
-            "idea": "Lập trường của bài: tin chắc lớp nhiều trình độ tốt hơn vì bình đẳng xã hội và môi trường đa dạng",
+            "en": "While some argue that selecting students by academic ability allows schools to deliver more appropriately challenging lessons, I firmly believe that non-selective schools, where students of different abilities study together, are generally better because they promote social equality and prepare students for diverse real-world environments.",
+            "vi": "Dù một số người cho rằng tuyển chọn học sinh theo năng lực học tập giúp trường đưa ra mức thử thách phù hợp hơn, tôi tin chắc rằng trường không tuyển chọn, nơi học sinh có năng lực khác nhau học cùng nhau, thường tốt hơn vì thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh môi trường thực tế đa dạng.",
+            "idea": "Lập trường của bài: tin chắc trường không tuyển chọn, học sinh khác năng lực học cùng nhau, tốt hơn vì bình đẳng xã hội và môi trường đa dạng",
             "words": [
+              "non-selective schools",
+              "students of different abilities study together",
               "social equality"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While some argue that selecting students by academic [nội dung] allows schools to deliver more appropriately challenging lessons, I firmly believe that [nội dung] classrooms are generally better because they promote social [nội dung] and prepare students for [nội dung] environments."
+            "structure": "While some argue that selecting students by academic [nội dung] allows schools to deliver more appropriately challenging lessons, I firmly believe that non-selective [nội dung], where students of different abilities study together, are generally better because they promote social [nội dung] and prepare students for diverse real-world environments."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, mixed-ability classrooms are generally better because they foster equality, empathy, and well-rounded development, even though selective education can challenge high-achievers.",
-            "vi": "Xét tổng thể, lớp học nhiều trình độ thường tốt hơn vì hỗ trợ bình đẳng, sự đồng cảm và phát triển toàn diện, dù tuyển chọn đầu vào có thể tạo thử thách cho học sinh giỏi.",
-            "idea": "Lớp học nhiều trình độ thường tốt hơn vì hỗ trợ bình đẳng, sự đồng cảm và phát triển toàn diện, dù tuyển chọn đầu vào có thể tạo thử thách cho học sinh giỏi",
+            "en": "On balance, non-selective schools where students of different abilities study together are generally better because they foster equality, empathy, and well-rounded development, even though selective education can challenge high-achievers.",
+            "vi": "Xét tổng thể, trường không tuyển chọn, nơi học sinh có năng lực khác nhau học cùng nhau, thường tốt hơn vì nuôi dưỡng bình đẳng, đồng cảm và phát triển toàn diện, dù giáo dục tuyển chọn có thể thử thách học sinh giỏi.",
+            "idea": "Khép lập luận: trường không tuyển chọn, học sinh khác năng lực học cùng nhau, tốt hơn vì bình đẳng, đồng cảm, phát triển toàn diện",
             "words": [
-              "On balance",
-              "selective education"
+              "non-selective schools",
+              "students of different abilities study together",
+              "On balance"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, [nội dung] classrooms are generally better because they foster [nội dung], and well-rounded development, even though selective [nội dung] can challenge high-achievers."
+            "structure": "On balance, non-selective [nội dung] where students of different abilities study together are generally better because they foster equality, empathy, and well-rounded development, even though selective education can challenge high-achievers."
           }
         },
         "route_labels": {
@@ -48086,7 +48107,7 @@
             "g7_n26_de49_view_b_stronger_body1_alternative": "Thay thế — lớp được tuyển chọn có dải thành tích hẹp hơn giúp đặt bài học đúng mức sẵn sàng"
           },
           "body2": {
-            "primary": "Chính — học sinh được chuẩn bị tốt hơn cho môi trường làm việc và cộng đồng bao trùm",
+            "primary": "Chính — trường không tuyển chọn theo năng lực: học sinh khác trình độ học cùng nhau, chuẩn bị cho môi trường bao trùm",
             "g7_n26_de49_view_b_stronger_body2_alternative": "Thay thế — các nhiệm vụ dành cho lớp nhiều trình độ có thể giúp học sinh luyện giải thích ý tưởng với bạn có thế mạnh khác mình"
           }
         }
@@ -48227,16 +48248,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "Supporters of mixed-ability classrooms argue that mixed-ability classrooms are generally better because they promote social equality and prepare students for diverse real-world environments.",
-              "vi": "Người ủng hộ lớp học nhiều trình độ cho rằng lớp học nhiều trình độ thường tốt hơn vì chúng thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh làm việc trong môi trường thực tế đa dạng.",
-              "idea": "Luận điểm chính: Người ủng hộ lớp học nhiều trình độ cho rằng lớp học nhiều trình độ thường tốt hơn vì chúng thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh làm việc trong môi trường thực tế đa dạng (ý chính)",
+              "en": "Supporters of non-selective schools argue that having students of different abilities study together is generally better because it promotes social equality and prepares students for diverse real-world environments.",
+              "vi": "Người ủng hộ trường không tuyển chọn cho rằng để học sinh có năng lực khác nhau học cùng nhau thường tốt hơn vì thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh môi trường thực tế đa dạng.",
+              "idea": "Luận điểm chính: trường không tuyển chọn, học sinh khác năng lực học cùng nhau, tốt hơn vì bình đẳng xã hội và môi trường đa dạng",
               "words": [
-                "Supporters of mixed-ability classrooms",
-                "social equality"
+                "Supporters of non-selective schools",
+                "students of different abilities study together"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Supporters of [nội dung] classrooms argue that [nội dung] classrooms are generally better because they promote social [nội dung] and prepare students for [nội dung] environments."
+              "structure": "Supporters of non-selective [nội dung] argue that having students of different abilities study together is generally better because it promotes social [nội dung] and prepares students for diverse real-world environments."
             },
             "b2s2": {
               "section": "body2",
@@ -48305,16 +48326,16 @@
           "g7_n30_de49_integrated_body2_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "Supporters of mixed-ability classrooms argue that mixed-ability classrooms are generally better because they promote social equality and prepare students for diverse real-world environments.",
-              "vi": "Người ủng hộ lớp học nhiều trình độ cho rằng lớp học nhiều trình độ thường tốt hơn vì chúng thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh làm việc trong môi trường thực tế đa dạng.",
-              "idea": "Luận điểm chính: Người ủng hộ lớp học nhiều trình độ cho rằng lớp học nhiều trình độ thường tốt hơn vì chúng thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh làm việc trong môi trường thực tế đa dạng (ý chính)",
+              "en": "Supporters of non-selective schools argue that having students of different abilities study together is generally better because it promotes social equality and prepares students for diverse real-world environments.",
+              "vi": "Người ủng hộ trường không tuyển chọn cho rằng để học sinh có năng lực khác nhau học cùng nhau thường tốt hơn vì thúc đẩy bình đẳng xã hội và chuẩn bị cho học sinh môi trường thực tế đa dạng.",
+              "idea": "Luận điểm chính: trường không tuyển chọn, học sinh khác năng lực học cùng nhau, tốt hơn vì bình đẳng xã hội và môi trường đa dạng",
               "words": [
-                "Supporters of mixed-ability classrooms",
-                "social equality"
+                "Supporters of non-selective schools",
+                "students of different abilities study together"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Supporters of [nội dung] classrooms argue that [nội dung] classrooms are generally better because they promote social [nội dung] and prepare students for [nội dung] environments."
+              "structure": "Supporters of non-selective [nội dung] argue that having students of different abilities study together is generally better because it promotes social [nội dung] and prepares students for diverse real-world environments."
             },
             "b2s2": {
               "section": "body2",
@@ -48382,43 +48403,46 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Whether schools should select students based on academic ability or promote mixed-ability classrooms remains a subject of debate.",
-            "vi": "Việc trường học nên chọn học sinh dựa trên năng lực học tập hay thúc đẩy lớp học nhiều trình độ vẫn là chủ đề tranh luận.",
-            "idea": "Diễn đạt lại đề: Việc trường học nên chọn học sinh dựa trên năng lực học tập hay thúc đẩy lớp học nhiều trình độ vẫn là chủ đề tranh luận (ý chính)",
+            "en": "Whether schools should select students based on academic ability or admit students of different abilities to study together without selection remains a subject of debate.",
+            "vi": "Việc trường học nên tuyển chọn học sinh theo năng lực học tập hay nhận học sinh có năng lực khác nhau vào học cùng nhau mà không tuyển chọn vẫn là chủ đề tranh luận.",
+            "idea": "Diễn đạt lại đề: tuyển chọn theo năng lực học tập hay nhận học sinh khác năng lực học cùng nhau không tuyển chọn",
             "words": [
+              "students of different abilities to study together",
               "subject of debate"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Whether schools should select students based on academic [nội dung] or promote [nội dung] classrooms remains a [nội dung] of debate."
+            "structure": "Whether schools should select students based on academic [nội dung] or admit students of different abilities to study together without selection remains a subject of debate."
           },
           "intro2": {
             "section": "intro",
-            "en": "Mixed-ability schools should remain the default because they support inclusion and social learning, while selective admission should be limited to cases where a school's programme genuinely requires a particular level of prior attainment.",
-            "vi": "Trường học nhiều trình độ nên là mô hình mặc định vì hỗ trợ hòa nhập và học hỏi xã hội, còn tuyển chọn đầu vào chỉ nên giới hạn ở trường hợp chương trình của trường thực sự đòi hỏi một mức thành tích trước nhất định.",
-            "idea": "Lập trường của bài: trường nhiều trình độ là mặc định, tuyển chọn đầu vào chỉ giới hạn khi chương trình thực sự đòi hỏi",
+            "en": "Schools that do not select by academic ability, where students of different abilities study together, should remain the default because they support inclusion and social learning, while selective admission should be limited to cases where a school's programme genuinely requires a particular level of prior attainment.",
+            "vi": "Trường không tuyển chọn theo năng lực học tập, nơi học sinh có năng lực khác nhau học cùng nhau, nên vẫn là mặc định vì hỗ trợ hòa nhập và học tập xã hội, còn tuyển chọn đầu vào chỉ nên giới hạn ở những trường hợp chương trình của trường thực sự đòi hỏi một mức trình độ đầu vào nhất định.",
+            "idea": "Lập trường của bài: trường không tuyển chọn là mặc định vì hòa nhập và học tập xã hội; tuyển chọn chỉ khi chương trình thực sự đòi hỏi",
             "words": [
-              "Mixed-ability schools",
+              "do not select by academic ability",
+              "students of different abilities study together",
               "selective admission"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "[nội dung] schools should remain the [nội dung] because they support [nội dung] and social learning, while selective [nội dung] should be limited to cases where a [nội dung] programme genuinely requires a particular [nội dung] of [nội dung] attainment."
+            "structure": "Schools that do not select by academic [nội dung], where students of different abilities study together, should remain the default because they support inclusion and social learning, while selective admission should be limited to cases where a school's programme genuinely requires a particular level of prior [nội dung]."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Mixed-ability schooling should remain the norm for inclusion, with selective admission used only where a programme genuinely requires it and later transfer remains possible.",
-            "vi": "Học tập nhiều trình độ nên là chuẩn mực để bảo đảm hòa nhập, còn tuyển chọn đầu vào chỉ nên dùng khi chương trình thực sự đòi hỏi và học sinh vẫn có thể chuyển trường sau này.",
-            "idea": "Khép lập luận: nhiều trình độ là mặc định, tuyển chọn đầu vào giới hạn và vẫn có chuyển trường",
+            "en": "Non-selective schooling, with students of different abilities studying together, should remain the norm for inclusion, with selective admission used only where a programme genuinely requires it and later transfer remains possible.",
+            "vi": "Giáo dục không tuyển chọn, với học sinh có năng lực khác nhau học cùng nhau, nên vẫn là chuẩn mực vì hòa nhập, còn tuyển chọn đầu vào chỉ dùng khi chương trình thực sự đòi hỏi và việc chuyển trường sau này vẫn khả thi.",
+            "idea": "Khép lập luận: trường không tuyển chọn là chuẩn mực hòa nhập; tuyển chọn chỉ khi chương trình đòi hỏi, vẫn chuyển trường được",
             "words": [
-              "selective admission",
-              "later transfer"
+              "Non-selective schooling",
+              "students of different abilities studying together",
+              "selective admission"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "[nội dung] schooling should remain the [nội dung] for [nội dung], with selective [nội dung] used only where a [nội dung] genuinely requires it and later transfer remains possible."
+            "structure": "Non-selective schooling, with students of different abilities studying together, should remain the [nội dung] for inclusion, with selective admission used only where a programme genuinely requires it and later transfer remains possible."
           }
         },
         "route_labels": {
@@ -48427,7 +48451,7 @@
             "g7_n30_de49_integrated_body1_alternative": "Thay thế — lớp được tuyển chọn có dải thành tích hẹp hơn giúp đặt bài học đúng mức sẵn sàng"
           },
           "body2": {
-            "primary": "Chính — học sinh được chuẩn bị tốt hơn cho môi trường làm việc và cộng đồng bao trùm",
+            "primary": "Chính — trường không tuyển chọn theo năng lực: học sinh khác trình độ học cùng nhau, chuẩn bị cho môi trường bao trùm",
             "g7_n30_de49_integrated_body2_alternative": "Thay thế — các nhiệm vụ dành cho lớp nhiều trình độ có thể giúp học sinh luyện giải thích ý tưởng với bạn có thế mạnh khác mình"
           }
         }
@@ -54604,30 +54628,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although international contact creates economic and cultural opportunities, I believe its expansion can weaken national identity when local languages, skills and traditions receive too little support.",
-            "vi": "Dù giao lưu quốc tế tạo ra cơ hội kinh tế và văn hóa, tôi cho rằng sự mở rộng ấy có thể làm suy yếu bản sắc dân tộc khi ngôn ngữ, kỹ năng và truyền thống địa phương không được hỗ trợ thích đáng.",
-            "idea": "Lập trường của bài: Dù giao lưu quốc tế tạo ra cơ hội kinh tế và văn hóa, tôi cho rằng sự mở rộng ấy có thể làm suy yếu bản sắc dân tộc khi ngôn ngữ, kỹ năng và truyền thống địa phương không được hỗ trợ thích đáng",
+            "en": "Although international contact creates economic and cultural opportunities, I believe its expansion weakens national identity by pushing local languages, skills and traditions to the margins.",
+            "vi": "Dù giao lưu quốc tế tạo ra cơ hội kinh tế và văn hóa, tôi cho rằng sự mở rộng ấy làm suy yếu bản sắc dân tộc bằng cách đẩy ngôn ngữ, kỹ năng và truyền thống địa phương ra bên lề.",
+            "idea": "Lập trường của bài: mở rộng giao lưu quốc tế làm suy yếu bản sắc dân tộc, đẩy ngôn ngữ, kỹ năng, truyền thống địa phương ra bên lề",
             "words": [
-              "weaken national identity"
+              "weakens national identity",
+              "pushing local languages, skills and traditions to the margins"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although international [nội dung] creates economic and cultural opportunities, I believe its [nội dung] can weaken national [nội dung] when local languages, skills and traditions receive too [nội dung] support."
+            "structure": "Although international [nội dung] creates economic and cultural opportunities, I believe its [nội dung] weakens national [nội dung] by pushing local languages, skills and traditions to the margins."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "For these reasons, I give greater weight to the risk to national identity: expanding international contact can weaken local languages, skills and traditions when they receive too little support, so protecting those practices matters more than simply expanding contact further.",
-            "vi": "Vì những lý do ấy, tôi coi trọng hơn nguy cơ đối với bản sắc dân tộc: mở rộng giao lưu quốc tế có thể làm suy yếu ngôn ngữ, kỹ năng và truyền thống địa phương khi chúng không được hỗ trợ thích đáng, vì vậy bảo vệ những thực hành ấy quan trọng hơn việc chỉ mở rộng giao lưu thêm.",
-            "idea": "Khép lập luận: Vì những lý do ấy, tôi coi trọng hơn nguy cơ đối với bản sắc dân tộc: mở rộng giao lưu quốc tế có thể làm suy yếu ngôn ngữ, kỹ năng và truyền thống địa phương khi chúng không được hỗ trợ thích đáng, vì vậy bảo vệ những thực hành ấy quan trọng hơn việc chỉ mở rộng giao lưu thêm",
+            "en": "For these reasons, I give greater weight to the loss of national identity: expanding international contact weakens local languages, skills and traditions, so protecting those practices matters more than expanding contact further.",
+            "vi": "Vì những lý do ấy, tôi coi trọng hơn sự mai một bản sắc dân tộc: mở rộng giao lưu quốc tế làm suy yếu ngôn ngữ, kỹ năng và truyền thống địa phương, vì vậy bảo vệ những thực hành ấy quan trọng hơn việc mở rộng giao lưu thêm.",
+            "idea": "Khép lập luận: mai một bản sắc dân tộc nặng hơn; bảo vệ ngôn ngữ, kỹ năng, truyền thống địa phương quan trọng hơn mở rộng giao lưu",
             "words": [
-              "the risk to national identity",
-              "receive too little support"
+              "loss of national identity",
+              "weakens local languages, skills and traditions"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "For these reasons, I give greater [nội dung] to the [nội dung] to national [nội dung]: expanding international [nội dung] can weaken local languages, skills and traditions when they receive too [nội dung] support, so protecting those practices matters more than simply expanding [nội dung] further."
+            "structure": "For these reasons, I give greater [nội dung] to the loss of national [nội dung]: expanding international [nội dung] weakens local languages, skills and traditions, so protecting those practices matters more than expanding [nội dung] further."
           }
         },
         "route_labels": {
@@ -67675,7 +67700,7 @@
               "vi": "Đầu tư thời gian cho những vai trò ngoài công việc tạo sự gắn kết, cảm giác đóng góp và bản sắc không phụ thuộc vào vị thế nghề nghiệp.",
               "idea": "Cơ chế: Đầu tư thời gian cho những vai trò ngoài công việc tạo sự gắn kết, cảm giác đóng góp và bản sắc không phụ thuộc vào vị thế nghề nghiệp",
               "words": [
-                "Investing time",
+                "Investing time in these non-work roles",
                 "belonging, contribution, and identity"
               ],
               "mark": "S3",
@@ -68136,7 +68161,7 @@
         "route_labels": {
           "body1": {
             "primary": "Chính — lựa chọn thay thế khởi đầu nhanh hơn",
-            "g7_n27_de66_view_a_stronger_body1_alternative": "Thay thế — lựa chọn ngoài đại học nhanh và đáng giá"
+            "g7_n27_de66_view_a_stronger_body1_alternative": "Thay thế — khóa nghề ngắn dạy kỹ năng chuyên biệt; thợ điện học việc có lương, lợi thế trực tiếp cho nghề xác định hẹp"
           },
           "body2": {
             "primary": "Chính — bằng mở nhiều cửa, nghề bắt buộc bằng",
@@ -68452,7 +68477,7 @@
           },
           "body2": {
             "primary": "Chính — nhiều nghề trọng kỹ năng thực chứng",
-            "g7_n27_de66_view_b_stronger_body2_alternative": "Thay thế — lựa chọn ngoài đại học nhanh và đáng giá"
+            "g7_n27_de66_view_b_stronger_body2_alternative": "Thay thế — đào tạo tại nơi làm việc dạy đúng việc được trả lương; thợ điện học việc được đánh giá bằng năng lực thực tế"
           }
         }
       },
@@ -68788,7 +68813,7 @@
           },
           "body2": {
             "primary": "Chính — ngoài các lĩnh vực được quản lý, nhà tuyển dụng thường đánh giá hồ sơ năng lực, kinh nghiệm và kết quả thay vì chứng chỉ",
-            "g7_n30_de66_integrated_body2_alternative": "Thay thế — lựa chọn ngoài đại học nhanh và đáng giá"
+            "g7_n30_de66_integrated_body2_alternative": "Thay thế — năng lực nghề qua việc có hướng dẫn; thợ điện học việc vừa kiếm tiền vừa đạt năng lực được công nhận"
           }
         }
       }
@@ -72186,7 +72211,7 @@
               "vi": "Xây nhà cần đất, vật liệu và lao động có tay nghề, tất cả đều tốn kém, trong khi sửa chữa, tiện ích và quản lý lại phát sinh thêm chi phí năm này qua năm khác.",
               "idea": "Lý do trực tiếp: Xây nhà cần đất, vật liệu và lao động có tay nghề, tất cả đều tốn kém, trong khi sửa chữa, tiện ích và quản lý lại phát sinh thêm chi phí năm này qua năm khác",
               "words": [
-                "add further costs year"
+                "add further costs year after year"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -72263,7 +72288,7 @@
               "vi": "Xây nhà cần đất, vật liệu và lao động có tay nghề, tất cả đều tốn kém, trong khi sửa chữa, tiện ích và quản lý lại phát sinh thêm chi phí năm này qua năm khác.",
               "idea": "Lý do trực tiếp: Xây nhà cần đất, vật liệu và lao động có tay nghề, tất cả đều tốn kém, trong khi sửa chữa, tiện ích và quản lý lại phát sinh thêm chi phí năm này qua năm khác",
               "words": [
-                "add further costs year"
+                "add further costs year after year"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -72326,7 +72351,7 @@
               "vi": "Xây nhà cần đất, vật liệu và lao động có tay nghề, tất cả đều tốn kém, trong khi sửa chữa, tiện ích và quản lý lại phát sinh thêm chi phí năm này qua năm khác.",
               "idea": "Lý do trực tiếp: Xây nhà cần đất, vật liệu và lao động có tay nghề, tất cả đều tốn kém, trong khi sửa chữa, tiện ích và quản lý lại phát sinh thêm chi phí năm này qua năm khác",
               "words": [
-                "add further costs year"
+                "add further costs year after year"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -72828,7 +72853,7 @@
               "vi": "Xây nhà cần đất, vật liệu và lao động có tay nghề, tất cả đều tốn kém, trong khi sửa chữa, tiện ích và quản lý lại phát sinh thêm chi phí năm này qua năm khác.",
               "idea": "Lý do trực tiếp: Xây nhà cần đất, vật liệu và lao động có tay nghề, tất cả đều tốn kém, trong khi sửa chữa, tiện ích và quản lý lại phát sinh thêm chi phí năm này qua năm khác",
               "words": [
-                "add further costs year"
+                "add further costs year after year"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -72890,7 +72915,7 @@
               "vi": "Xây nhà cần đất, vật liệu và lao động có tay nghề, tất cả đều tốn kém, trong khi sửa chữa, tiện ích và quản lý lại phát sinh thêm chi phí năm này qua năm khác.",
               "idea": "Lý do trực tiếp: Xây nhà cần đất, vật liệu và lao động có tay nghề, tất cả đều tốn kém, trong khi sửa chữa, tiện ích và quản lý lại phát sinh thêm chi phí năm này qua năm khác",
               "words": [
-                "add further costs year"
+                "add further costs year after year"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -72952,7 +72977,7 @@
               "vi": "Xây nhà cần đất, vật liệu và lao động có tay nghề, tất cả đều tốn kém, trong khi sửa chữa, tiện ích và quản lý lại phát sinh thêm chi phí năm này qua năm khác.",
               "idea": "Lý do trực tiếp: Xây nhà cần đất, vật liệu và lao động có tay nghề, tất cả đều tốn kém, trong khi sửa chữa, tiện ích và quản lý lại phát sinh thêm chi phí năm này qua năm khác",
               "words": [
-                "add further costs year"
+                "add further costs year after year"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -74937,7 +74962,7 @@
               "idea": "Luận điểm chính: Các nhà phê bình cho rằng ngưỡng mộ mù quáng người nổi tiếng có hành vi xấu có thể ảnh hưởng tiêu cực đến giá trị và lựa chọn lối sống của người trẻ (ý chính)",
               "words": [
                 "blind admiration of celebrities",
-                "young people's"
+                "young people's values"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -75004,7 +75029,7 @@
               "idea": "Luận điểm chính: Các nhà phê bình cho rằng ngưỡng mộ mù quáng người nổi tiếng có hành vi xấu có thể ảnh hưởng tiêu cực đến giá trị và lựa chọn lối sống của người trẻ (ý chính)",
               "words": [
                 "blind admiration of celebrities",
-                "young people's"
+                "young people's values"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -83615,7 +83640,7 @@
             "g7_n27_de82_view_a_stronger_body1_alternative": "Thay thế — thói quen gia đình có thể biến việc giảm lượng rác từ bài học thỉnh thoảng thành hành vi trẻ thực hành mỗi ngày"
           },
           "body2": {
-            "primary": "Chính — đưa tái chế vào chương trình giúp nhiều học sinh nhận được hướng dẫn nhất quán có cơ sở, dù hiệu quả còn phụ thuộc việc thực hiện và tiếp cận trường học",
+            "primary": "Chính — đưa tái chế vào chương trình giúp mọi học sinh nhận hướng dẫn nhất quán, có cơ sở tại trường",
             "g7_n27_de82_view_a_stronger_body2_alternative": "Thay thế — quy trình phân loại toàn trường có thể khiến kiến thức về tái chế đồng đều giữa các học sinh có điều kiện gia đình rất khác nhau"
           }
         }
@@ -83929,7 +83954,7 @@
         },
         "route_labels": {
           "body1": {
-            "primary": "Chính — đưa tái chế vào chương trình giúp nhiều học sinh nhận được hướng dẫn nhất quán có cơ sở, dù hiệu quả còn phụ thuộc việc thực hiện và tiếp cận trường học",
+            "primary": "Chính — đưa tái chế vào chương trình giúp mọi học sinh nhận hướng dẫn nhất quán, có cơ sở tại trường",
             "g7_n27_de82_view_b_stronger_body1_alternative": "Thay thế — quy trình phân loại toàn trường có thể khiến kiến thức về tái chế đồng đều giữa các học sinh có điều kiện gia đình rất khác nhau"
           },
           "body2": {
@@ -84268,7 +84293,7 @@
         },
         "route_labels": {
           "body1": {
-            "primary": "Chính — đưa tái chế vào chương trình giúp nhiều học sinh nhận được hướng dẫn nhất quán có cơ sở, dù hiệu quả còn phụ thuộc việc thực hiện và tiếp cận trường học",
+            "primary": "Chính — đưa tái chế vào chương trình giúp mọi học sinh nhận hướng dẫn nhất quán, có cơ sở tại trường",
             "g7_n30_de82_integrated_body1_alternative": "Thay thế — quy trình phân loại toàn trường có thể khiến kiến thức về tái chế đồng đều giữa các học sinh có điều kiện gia đình rất khác nhau"
           },
           "body2": {
@@ -101856,7 +101881,7 @@
             "g7_n21_de100_body1_distinct_development": "Thay thế — nhà ở mở rộng xa trung tâm việc làm có thể khiến việc đi lại hằng ngày kéo dài khi giao thông công cộng còn hạn chế"
           },
           "body2": {
-            "primary": "Chính — phát triển việc làm và dịch vụ ở các thành phố nhỏ hơn cùng khu vực nông thôn có thể phân tán nhu cầu khỏi các thành phố lớn nhất, nơi nhà ở và giao thông quá tải",
+            "primary": "Chính — cải cách quy hoạch, đầu tư dịch vụ công, giao thông, nhà ở và không gian xanh trong thành phố lớn",
             "g7_n21_de100_body2_distinct_development": "Thay thế — phát triển việc làm và dịch vụ ở các đô thị nhỏ hơn cùng khu vực nông thôn có thể phân tán áp lực khỏi siêu đô thị"
           }
         }
@@ -103475,7 +103500,7 @@
             "words": [
               "academic momentum",
               "financial cost",
-              "a gap year"
+              "A gap year"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
@@ -103484,8 +103509,8 @@
         },
         "route_labels": {
           "body1": {
-            "primary": "Chính — làm việc hoặc du lịch ở nơi xa lạ cho người trẻ tiếp xúc với văn hóa, ngôn ngữ và quan điểm mới mở rộng thế giới quan của họ",
-            "g7_n29_de103_default_body1_alternative": "Thay thế — du lịch và làm việc ở nước ngoài cho người trẻ tiếp xúc với văn hóa, ngôn ngữ và quan điểm mới mở rộng thế giới quan của họ"
+            "primary": "Chính — năm nghỉ mở rộng thế giới quan, đồng thời rèn trưởng thành và tự lập trước đại học",
+            "g7_n29_de103_default_body1_alternative": "Thay thế — làm việc thực tế hoặc tình nguyện có cấu trúc ở nước ngoài rèn tự lập qua trách nhiệm thật"
           },
           "body2": {
             "primary": "Chính — bằng cách nghỉ một năm, sinh viên có thể mất thói quen học tập và thấy khó khăn hơn khi trở lại nề nếp học thuật",
@@ -103894,7 +103919,7 @@
             "vi": "Nhiều công ty lớn dựa vào phỏng vấn như một cách cơ bản để tuyển chọn nhân viên, nhưng một số người nghi ngờ phỏng vấn có thể xác định một cách đáng tin cậy nên thuê ai.",
             "idea": "Diễn đạt lại đề: Nhiều công ty lớn dựa vào phỏng vấn như một cách cơ bản để tuyển chọn nhân viên, nhưng một số người nghi ngờ phỏng vấn có thể xác định một cách đáng tin cậy nên thuê ai",
             "words": [
-              "many large firms",
+              "Many large firms",
               "basic way of selecting staff"
             ],
             "mark": "S1",
@@ -104340,7 +104365,7 @@
             "vi": "Nhiều công ty lớn dựa vào phỏng vấn như một cách cơ bản để tuyển chọn nhân viên, nhưng một số người nghi ngờ phỏng vấn có thể xác định một cách đáng tin cậy nên thuê ai.",
             "idea": "Diễn đạt lại đề: Nhiều công ty lớn dựa vào phỏng vấn như một cách cơ bản để tuyển chọn nhân viên, nhưng một số người nghi ngờ phỏng vấn có thể xác định một cách đáng tin cậy nên thuê ai",
             "words": [
-              "many large firms",
+              "Many large firms",
               "basic way of selecting staff"
             ],
             "mark": "S1",
@@ -104721,7 +104746,7 @@
             "vi": "Nhiều công ty lớn dựa vào phỏng vấn như một cách cơ bản để tuyển chọn nhân viên, nhưng một số người nghi ngờ phỏng vấn có thể xác định một cách đáng tin cậy nên thuê ai.",
             "idea": "Diễn đạt lại đề: Nhiều công ty lớn dựa vào phỏng vấn như một cách cơ bản để tuyển chọn nhân viên, nhưng một số người nghi ngờ phỏng vấn có thể xác định một cách đáng tin cậy nên thuê ai",
             "words": [
-              "many large firms",
+              "Many large firms",
               "basic way of selecting staff"
             ],
             "mark": "S1",
@@ -105164,7 +105189,7 @@
             "vi": "Nhiều công ty lớn dựa vào phỏng vấn như một cách cơ bản để tuyển chọn nhân viên, nhưng một số người nghi ngờ phỏng vấn có thể xác định một cách đáng tin cậy nên thuê ai.",
             "idea": "Diễn đạt lại đề: Nhiều công ty lớn dựa vào phỏng vấn như một cách cơ bản để tuyển chọn nhân viên, nhưng một số người nghi ngờ phỏng vấn có thể xác định một cách đáng tin cậy nên thuê ai",
             "words": [
-              "many large firms",
+              "Many large firms",
               "basic way of selecting staff"
             ],
             "mark": "S1",
@@ -106727,7 +106752,7 @@
           },
           "body2": {
             "primary": "Chính — chính phủ nên mở rộng nhà ở được trợ giá và chương trình việc làm cho thanh niên",
-            "g7_n21_de107_body2_distinct_development": "Thay thế — chính phủ nên thực hiện chính sách nhà ở giá phải chăng và chương trình việc làm cho thanh niên"
+            "g7_n21_de107_body2_distinct_development": "Thay thế — kiểm soát tiền thuê, nhà ở trợ giá và đất gần giao thông giảm chi phí sống cho người trẻ"
           }
         }
       }
@@ -108712,7 +108737,7 @@
             "g7_9_alt": "Thay thế — bỏ vườn riêng tiết kiệm thời gian, tiền và nước"
           },
           "body2": {
-            "primary": "Chính — hại sức khoẻ/gia đình nặng hơn",
+            "primary": "Chính — mất không gian ngoài trời gây hại sức khỏe thể chất, tinh thần và đời sống gia đình nặng hơn lợi ích thực tế",
             "g7_9_alt": "Thay thế — mất không gian ngoài trời phần lớn là xu hướng tiêu cực"
           }
         }
@@ -109041,7 +109066,7 @@
         },
         "route_labels": {
           "body1": {
-            "primary": "Chính — vấn đề từ hai phía",
+            "primary": "Chính — khối lượng công việc, kỳ vọng luôn sẵn sàng cùng áp lực tài chính, chăm sóc và đi lại phá vỡ cân bằng",
             "g7_n21_de111_body1_distinct_development": "Thay thế — khối lượng việc quá mức và áp lực tài chính, chăm sóc, đi lại ngoài công việc"
           },
           "body2": {
@@ -109494,7 +109519,7 @@
             "g7_n15_balance_2": "Thay thế 2 — giảng dạy ngoài khoa học có thể phát triển năng lực cân nhắc đánh đổi khi công nghệ mới tác động khác nhau tới các nhóm"
           },
           "body2": {
-            "primary": "Chính — giữ nhân văn, nghệ thuật",
+            "primary": "Chính — đầu tư thêm cho khoa học nhưng vẫn giữ tài trợ cho nhân văn, nghệ thuật và các môn khác",
             "g7_n15_science_1": "Thay thế 1 — giảng dạy khoa học tốt xây dựng kỹ năng thực nghiệm mà kỹ sư và nhà nghiên cứu tương lai cần để kiểm thử giải pháp đáng tin",
             "g7_n15_science_2": "Thay thế 2 — giáo dục khoa học có thể kết nối kiến thức lớp học với vấn đề địa phương cần quan sát và kiểm thử có hệ thống"
           }
@@ -111024,7 +111049,7 @@
         },
         "route_labels": {
           "body1": {
-            "primary": "Chính — ngăn bệnh trước khi gây hại",
+            "primary": "Chính — lối sống lành mạnh ngăn bệnh trước khi bệnh gây đau đớn, tàn tật và chi phí điều trị",
             "g7_9_alt": "Thay thế — chăm sóc người đang mắc bệnh là nghĩa vụ đạo đức và xã hội cơ bản"
           },
           "body2": {
@@ -111081,7 +111106,7 @@
               "vi": "Vì vậy, điều trị là cách dùng tiền công quan trọng hơn khi nhu cầu hiện tại đang bị đe dọa.",
               "idea": "Hệ quả: Điều trị là cách dùng tiền công quan trọng hơn khi nhu cầu hiện tại đang bị đe dọa",
               "words": [
-                "Public money",
+                "public money",
                 "current needs"
               ],
               "mark": "S4",
@@ -111342,7 +111367,7 @@
             "g7_9_alt": "Thay thế — người ủng hộ đầu tư vào lối sống lành mạnh cho rằng đầu tư cho lối sống lành mạnh có thể giảm một phần gánh nặng bệnh và nhu cầu điều trị tránh được"
           },
           "body2": {
-            "primary": "Chính — dự phòng vẫn quan trọng",
+            "primary": "Chính — dự phòng có giá trị nhưng không nên nhận phần chi lớn hơn điều trị người đang bệnh",
             "g7_9_alt": "Thay thế — tôi phần lớn phản đối mặc định chi nhiều hơn cho khuyến khích lối sống thay vì điều trị"
           }
         }

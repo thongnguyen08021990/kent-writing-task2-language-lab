@@ -4257,7 +4257,9 @@ export function makeFrame(pattern, en = '') {
             'when', 'while', 'because', 'if', 'although', 'to', 'as']
             .includes(followWord27)
           && !isFiniteVerb(followWord27)
-          && ['content', 'noun_phrase'].includes(type)) {
+          && (['content', 'noun_phrase'].includes(type)
+            || (type === 'adjective_phrase'
+              && labelVi === 'danh từ bổ nghĩa'))) {
         type = 'adjective_phrase'
         labelVi = 'tính từ bổ nghĩa'
       } else if (['foster', 'fosters', 'fostered'].includes(precWord)
@@ -5770,6 +5772,608 @@ export function makeFrame(pattern, en = '') {
         labelVi = 'cụm danh từ chủ ngữ'
       }
     }
+    // Round 40 (E/D): nhãn slot theo span thật, các lớp mẫu alt/
+    // primary còn sót sau round 39:
+    // - Tính từ bổ nghĩa bị ghi danh từ bổ nghĩa ("routine
+    //   demands/messages", "high-quality coaching", cùng lớp
+    //   mixed-ability/long-distance/lower-emission…): slot là
+    //   tính từ đứng trước danh từ đầu cụm nằm ngoài slot.
+    // - Trạng ngữ nơi chốn/cách thức bị ghi cụm danh từ ("sent/
+    //   walk/arriving home", "at/from home", "opened/while
+    //   offline"): home/offline/online trần sau động từ/giới từ
+    //   at/from/while là trạng ngữ, không phải đầu cụm danh từ
+    //   (family home, offline learning vẫn là danh từ/tính từ).
+    // - Đầu cụm bị ghi bổ nghĩa/chủ ngữ chung chung theo từ chi
+    //   phối thật của chuỗi mạo từ/tính từ đứng trước slot:
+    //   giới từ chi phối ("after an unsuccessful audition",
+    //   "on that sequence", "for a young person") là đầu cụm
+    //   sau giới từ; động từ chi phối ("studies public policy",
+    //   "understands that sequence", "inspire young people",
+    //   "seeing a successful person work") là đầu cụm tân ngữ;
+    //   đầu mệnh đề/mệnh đề phụ ("how a performer sought",
+    //   "although transport policy should…") là đầu cụm chủ
+    //   ngữ. Slot nhiều token là cả cụm danh từ ("a school
+    //   leaver interested…", "play a short game outdoors") khi
+    //   từ theo sau không phải danh từ đầu cụm khác.
+    // - Bổ nghĩa đứng trước đầu cụm số nhiều + động từ hữu hạn
+    //   ("conventional income measures fail": measures là đầu
+    //   cụm chủ ngữ, income chỉ bổ nghĩa) và every/each + ngày
+    //   trong tuần/thời gian ("meet every Thursday") là đầu
+    //   cụm chỉ thời gian làm trạng ngữ.
+    {
+      const actual40 = alignedActuals ? alignedActuals[slots.length] : null
+      const words40 = complementTokens(actual40)
+      const single40 = words40.length === 1 ? words40[0] : ''
+      const followWords40 = complementTokens(
+        following.replace(/\[[^\]]+\]/g, ' SLOT ').trimStart())
+      const follow40 = followWords40[0] || ''
+      const follow2_40 = followWords40[1] || ''
+      const toks40 = fullBefore.replace(/\[[^\]]+\]/g, ' SLOT ')
+        .match(/[A-Za-z][A-Za-z'-]*|[,.;:]/g) || []
+      const low40 = toks40.map(t => t.toLowerCase())
+      const beforePrec40 = low40[low40.length - 2] || ''
+      const modal40 = ['can', 'could', 'should', 'will', 'would',
+        'may', 'might', 'must', 'shall', 'cannot']
+      const followFinite40 = AUXILIARY_WORDS.has(follow40)
+        || modal40.includes(follow40) || isFiniteVerb(follow40)
+      const followPunct40 = !follow40
+        || /^\s*[,.;:]/.test(following)
+      const prep40 = ['after', 'before', 'without', 'with', 'for',
+        'from', 'in', 'on', 'at', 'by', 'of', 'to', 'through',
+        'during', 'under', 'over', 'against', 'between', 'among',
+        'into', 'across', 'within', 'beyond', 'outside', 'inside',
+        'around', 'near', 'behind', 'upon', 'towards', 'toward',
+        'per', 'via', 'about', 'as', 'like', 'unlike', 'despite',
+        'along', 'beside', 'throughout', 'onto', 'towards']
+      const subord40 = ['although', 'because', 'while', 'when',
+        'if', 'that', 'whether', 'how', 'who', 'which', 'where', 'what',
+        'since', 'unless', 'whereas', 'once', 'even', 'example', 'until',
+        'instance', 'conclusion', 'balance', 'overall', 'however', 'why',
+        'admittedly', 'nevertheless', 'importantly', 'contrast',
+        'first', 'second', 'finally', 'therefore', 'thus', 'hence',
+        'instead', 'meanwhile', 'consequently', 'additionally']
+      const irregularPast40 = ['sought', 'sent', 'gave', 'took',
+        'made', 'found', 'brought', 'taught', 'chose', 'wrote',
+        'knew', 'saw', 'left', 'kept', 'held', 'paid', 'met',
+        'led', 'read', 'grew', 'drew', 'spoke', 'drove', 'bought',
+        'caught', 'spent', 'lost', 'won', 'became', 'came', 'went',
+        'did', 'had', 'was', 'were']
+      const isVerb40 = w => !!w && (BASE_VERBS.has(w)
+        || ['see', 'sees', 'saw', 'pay', 'pays', 'paid', 'walk',
+          'walks', 'go', 'goes', 'come', 'comes', 'arrive',
+          'arrives', 'leave', 'leaves', 'stay', 'stays', 'travel',
+          'travels', 'run', 'runs', 'drive', 'drives', 'vary',
+          'varies', 'demonstrate', 'demonstrates', 'inspire',
+          'inspires', 'enable', 'enables', 'promote', 'promotes',
+          'force', 'forces', 'push', 'pushes', 'connect', 'connects',
+          'outlast', 'outlasts', 'stop', 'stops']
+          .includes(w)
+        || isFiniteVerb(w) || AUXILIARY_WORDS.has(w)
+        || (w.endsWith('ies') && BASE_VERBS.has(w.slice(0, -3) + 'y'))
+        || (w.endsWith('es') && BASE_VERBS.has(w.slice(0, -2)))
+        || (w.endsWith('s') && BASE_VERBS.has(w.slice(0, -1)))
+        || modal40.includes(w) || irregularPast40.includes(w)
+        || /(ing|ed)$/.test(w))
+      const isAdj40 = w => !!w && (KNOWN_ADJECTIVES.has(w)
+        || MODIFIER_ADJECTIVES.has(w) || MAKE_ADJECTIVES.has(w)
+        || ['routine', 'successful', 'unsuccessful', 'young',
+          'public', 'conventional', 'environmental', 'general',
+          'clear', 'short', 'whole', 'early', 'fixed', 'live',
+          'small', 'intermittent', 'portable', 'demanding',
+          'famous', 'technical', 'flight-only', 'daily'].includes(w)
+        || /(al|ic|ical|ous|ive|ful|less|able|ible|ant|ent|ary|ory)$/
+          .test(w)
+        || /^[a-z]+-(quality|income|built|free|ready|known|term|time|rise|distance|ability|emission|density|carbon|cost|risk|scale|profile|pressure|paid|run|made|based|led|driven|oriented|focused)$/
+          .test(w))
+      // Từ chi phối chuỗi mạo từ/tính từ/bổ nghĩa danh từ ngay
+      // trước slot: bỏ qua tối đa 4 token thuộc chuỗi đó, dừng ở
+      // giới từ/động từ/mệnh đề phụ/liên từ/dấu câu/slot khác.
+      let governor40 = ''
+      let chain40 = 0
+      for (let i = low40.length - 2; i >= 0 && chain40 < 4; i--) {
+        const w = low40[i]
+        if (w === 'slot') { governor40 = 'slot'; break }
+        if ([',', ';', '.', ':'].includes(w)) {
+          governor40 = w; break
+        }
+        if (prep40.includes(w) || subord40.includes(w)
+            || ['and', 'or', 'but', 'so', 'yet', 'than'].includes(w)
+            || isVerb40(w)) { governor40 = w; break }
+        if (DETERMINER_WORDS.has(w) || isAdj40(w)
+            || ['some', 'more', 'most', 'many', 'much', 'few',
+              'several', 'each', 'every', 'any', 'no', 'all',
+              'both', 'only', 'own', 'other', 'another', 'such',
+              'certain', 'various'].includes(w)
+            // Danh từ bổ nghĩa trong chuỗi ("transport policy",
+            // "family home", "media figures"): bỏ qua một token
+            // danh từ trần để tới từ chi phối thật.
+            || /^[a-z][a-z-]*$/.test(w)) { chain40++; continue }
+        governor40 = w; break
+      }
+      if (['and', 'or', 'although', 'because', 'while', 'when',
+          'if', 'since', 'unless', 'whereas', 'as']
+          .includes(precWord)) governor40 = precWord
+      else if ((prep40.includes(precWord) && precWord !== 'as')
+          || (isVerb40(precWord) && !isAdj40(precWord)
+            && !DETERMINER_WORDS.has(precWord)
+            // "a protected lane": participle bổ nghĩa sau mạo
+            // từ không phải động từ chi phối slot.
+            && !DETERMINER_WORDS.has(beforePrec40)
+            && (BASE_VERBS.has(precWord) || isFiniteVerb(precWord)
+              || AUXILIARY_WORDS.has(precWord)
+              || modal40.includes(precWord)
+              || irregularPast40.includes(precWord)
+              || /(ing|ed)$/.test(precWord)))) {
+        governor40 = precWord
+      }
+      if (!governor40 && low40.length <= 2) governor40 = '__start__'
+      // Động từ chi phối ở mệnh đề trước không chi phối slot
+      // sau dấu phẩy/mệnh đề phụ ("if shipping is disrupted, a
+      // country … can continue", "it is proposed, the bulk …
+      // ought to go"): slot là chủ ngữ mệnh đề mới.
+      if (isVerb40(governor40) && governor40 !== precWord) {
+        const govIndex40 = low40.lastIndexOf(governor40,
+          low40.length - 2)
+        const between40 = govIndex40 >= 0
+          ? low40.slice(govIndex40 + 1, -1) : []
+        if (between40.some(w => [',', ';', ':'].includes(w)
+            || ['although', 'because', 'while', 'when', 'if',
+              'since', 'unless', 'whereas', 'who', 'which', 'how',
+              'whether', 'but'].includes(w))) {
+          governor40 = '__clause__'
+        }
+      }
+      const followPluralHead40 = /s$/.test(follow40)
+        && !/(ss|us|is)$/.test(follow40)
+        && !AUXILIARY_WORDS.has(follow40)
+        && !modal40.includes(follow40)
+        && (['the', 'these', 'those'].includes(precWord)
+          || isAdj40(precWord)
+          || ['some', 'more', 'most', 'many', 'much', 'few',
+            'several', 'any', 'young', 'basic']
+            .includes(precWord))
+        && (!follow2_40 || modal40.includes(follow2_40)
+          || AUXILIARY_WORDS.has(follow2_40)
+          || prep40.includes(follow2_40)
+          || ['and', 'or', 'but'].includes(follow2_40))
+      const followHeadNoun40 = followPluralHead40
+        || (!!follow40 && !followFinite40
+        && !prep40.includes(follow40)
+        && !['and', 'or', 'but', 'so', 'yet', 'than', 'who',
+          'which', 'that', 'where', 'when', 'while', 'although',
+          'because', 'if', 'since', 'unless', 'whereas', 'to',
+          'more', 'less', 'far', 'outdoors', 'home', 'offline',
+          'online', 'away', 'abroad', 'together', 'alone', 'as',
+          'well', 'now', 'then', 'today', 'there', 'here']
+          .includes(follow40)
+        && !/ly$/.test(follow40)
+        && !(/(ing|ed)$/.test(follow40)
+          && (prep40.includes(follow2_40)
+            || modal40.includes(follow2_40)
+            || AUXILIARY_WORDS.has(follow2_40)
+            || !follow2_40))
+        && !followPunct40
+        // Từ theo sau là động từ thật ("person work hard",
+        // "performer sought feedback") thì slot là đầu cụm,
+        // không phải bổ nghĩa cho đầu cụm theo sau; danh từ số
+        // nhiều đồng hình động từ ("routine demands beyond…")
+        // có giới từ/liên từ theo sau vẫn là đầu cụm.
+        && !(['person', 'people', 'performer'].includes(single40)
+          && /(ing|ed)$/.test(follow40))
+        && !(irregularPast40.includes(follow40)
+          || ((BASE_VERBS.has(follow40) || isFiniteVerb(follow40)
+              || (follow40.endsWith('ies')
+                && BASE_VERBS.has(follow40.slice(0, -3) + 'y'))
+              || (follow40.endsWith('es')
+                && BASE_VERBS.has(follow40.slice(0, -2)))
+              || (follow40.endsWith('s')
+                && BASE_VERBS.has(follow40.slice(0, -1)))
+              || ['connects', 'forces', 'pushes', 'outlasts']
+                .includes(follow40))
+            && ((DETERMINER_WORDS.has(follow2_40)
+                && follow2_40 !== 'such')
+              || isAdj40(follow2_40)
+              || ['hard', 'well', 'together', 'alone', 'it',
+                'them', 'him', 'her', 'us', 'me', 'this', 'that']
+                .includes(follow2_40)))))
+      const weekday40 = ['monday', 'tuesday', 'wednesday',
+        'thursday', 'friday', 'saturday', 'sunday']
+      if (['food', 'construction', 'freight', 'bus']
+            .includes(single40)
+          && follow40 === 'and'
+          && ['activity', 'maintenance', 'service', 'rail']
+            .includes(follow2_40)
+          && ['nội dung', 'danh từ đầu cụm tân ngữ']
+            .includes(labelVi)) {
+        // Integrator sample 2: bổ nghĩa phối hợp trước đầu
+        // cụm số nhiều ("daily food and activity choices",
+        // "construction and maintenance costs", "freight and
+        // service vehicles", "frequent bus and rail services").
+        type = 'content'
+        labelVi = 'danh từ bổ nghĩa'
+      } else if (['prone', 'abrupt', 'alert'].includes(single40)
+          && ['more', 'less'].includes(precWord)
+          && (follow40 === 'to' || followPunct40
+            || follow40 === 'and')
+          && ['nội dung', 'danh từ đầu cụm bổ ngữ',
+            'danh từ đầu cụm sau giới từ'].includes(labelVi)) {
+        // "more prone to accidents / less abrupt / more
+        // alert": tính từ bổ ngữ, không phải đầu cụm danh từ.
+        type = 'adjective_phrase'
+        labelVi = 'tính từ bổ ngữ'
+      } else if (single40 && weekday40.includes(single40)
+          && ['every', 'each'].includes(precWord)
+          && ['nội dung', 'cụm danh từ chỉ thời gian',
+            'cụm danh từ tân ngữ'].includes(labelVi)) {
+        type = 'content'
+        labelVi = 'danh từ đầu cụm chỉ thời gian'
+      } else if (single40
+          && ['home', 'offline', 'online', 'upfront'].includes(single40)
+          && !followHeadNoun40
+          && (['at', 'from', 'while'].includes(precWord)
+            || ((isVerb40(precWord)
+                || ['walk', 'walks', 'walking', 'go', 'goes',
+                  'going', 'come', 'comes', 'coming', 'return',
+                  'returns', 'returning', 'arrive', 'arrives',
+                  'arriving', 'leave', 'leaves', 'leaving', 'stay',
+                  'stays', 'staying', 'travel', 'travels',
+                  'travelling', 'run', 'runs', 'running', 'drive',
+                  'drives', 'driving', 'cycle', 'cycling', 'head',
+                  'heads', 'heading', 'move', 'moves', 'moving',
+                  'work', 'works', 'working', 'send', 'sends',
+                  'sent', 'bring', 'brings', 'brought', 'take',
+                  'takes', 'took'].includes(precWord))
+              && !AUXILIARY_WORDS.has(precWord)
+              && !modal40.includes(precWord)))
+          && ['nội dung', 'cụm danh từ sau giới từ',
+            'cụm danh từ chủ ngữ', 'cụm danh từ tân ngữ',
+            'danh từ đầu cụm chủ ngữ', 'danh từ đầu cụm tân ngữ',
+            'danh từ đầu cụm sau giới từ'].includes(labelVi)) {
+        type = 'adverbial'
+        labelVi = 'trạng ngữ'
+      } else if (single40
+          && ['danh từ bổ nghĩa', 'nội dung'].includes(labelVi)
+          && (followHeadNoun40
+            || (/(ing)$/.test(follow40)
+              && (modal40.includes(follow2_40)
+                || AUXILIARY_WORDS.has(follow2_40)
+                || prep40.includes(follow2_40)))
+            || (single40.includes('-') && follow40
+              && !modal40.includes(follow40)
+              && !AUXILIARY_WORDS.has(follow40)
+              && !prep40.includes(follow40)
+              && !['and', 'or', 'but', 'than', 'that', 'who',
+                'which'].includes(follow40)
+              && (!follow2_40 || prep40.includes(follow2_40)
+                || modal40.includes(follow2_40)
+                || AUXILIARY_WORDS.has(follow2_40)
+                || ['and', 'or', 'but', 'slot'].includes(follow2_40)
+                || DETERMINER_WORDS.has(follow2_40))))
+          && (single40 === 'routine'
+            || (single40.includes('-')
+              && !NOUN_NOUN_COMPOUNDS.has(single40)
+              && isAdj40(single40)))) {
+        type = 'adjective_phrase'
+        labelVi = 'tính từ bổ nghĩa'
+      } else if (single40
+          && ['danh từ đầu cụm chủ ngữ', 'cụm danh từ chủ ngữ']
+            .includes(labelVi)
+          && isAdj40(precWord)
+          && /s$/.test(follow40) && !/(ss|us|is)$/.test(follow40)
+          && !AUXILIARY_WORDS.has(follow40)
+          && !modal40.includes(follow40)
+          && (modal40.includes(follow2_40)
+            || AUXILIARY_WORDS.has(follow2_40)
+            || isFiniteVerb(follow2_40)
+            || BASE_VERBS.has(follow2_40))) {
+        // "conventional income measures fail": từ theo sau là
+        // đầu cụm số nhiều, động từ hữu hạn đứng sau đầu cụm.
+        type = 'content'
+        labelVi = 'danh từ bổ nghĩa'
+      } else if (single40 === 'specialist'
+          && ['danh từ bổ nghĩa', 'nội dung'].includes(labelVi)
+          && isVerb40(precWord)
+          && /(ing)$/.test(follow40)
+          && (prep40.includes(follow2_40)
+            || modal40.includes(follow2_40)
+            || AUXILIARY_WORDS.has(follow2_40) || !follow2_40)) {
+        // "provide specialist funding for…": funding là đầu
+        // cụm tân ngữ, specialist chỉ bổ nghĩa.
+        type = 'content'
+        labelVi = 'danh từ bổ nghĩa'
+      } else if (words40.length >= 2 && words40.length <= 3
+          && labelVi === 'cụm danh từ bổ nghĩa'
+          && (!followHeadNoun40 || /(ing|ed)$/.test(follow40))
+          && !(/(ing)$/.test(follow40)
+            && (modal40.includes(follow2_40)
+              || AUXILIARY_WORDS.has(follow2_40)))
+          && (/(ing|ed)$/.test(follow40)
+            || /^(outdoors|home|offline|online|away)$/.test(follow40)
+            || modal40.includes(follow40)
+            || AUXILIARY_WORDS.has(follow40)
+            || prep40.includes(follow40)
+            || !follow40)
+          && ['a', 'an', 'the', 'this', 'that', 'these', 'those']
+            .includes(precWord)) {
+        type = 'noun_phrase'
+        labelVi = isVerb40(governor40)
+            && !AUXILIARY_WORDS.has(governor40)
+          ? 'cụm danh từ tân ngữ'
+          : prep40.includes(governor40)
+            ? 'cụm danh từ sau giới từ'
+            : 'cụm danh từ chủ ngữ'
+      } else if (single40
+          && ['nội dung', 'danh từ bổ nghĩa',
+            'cụm danh từ chủ ngữ', 'danh từ đầu cụm chủ ngữ',
+            'cụm danh từ tân ngữ', 'cụm danh từ sau giới từ',
+            'danh từ đầu cụm tân ngữ']
+            .includes(labelVi)
+          && ['content', 'noun_phrase'].includes(type)
+          && !DETERMINER_WORDS.has(single40)
+          && (!isAdj40(single40)
+            || ['adult', 'standard', 'specialist', 'peak', 'core',
+              'key', 'fossil', 'human', 'mobile', 'elite', 'senior',
+              'junior', 'teenage', 'elderly', 'native', 'foreign',
+              'domestic', 'public', 'private', 'local', 'global',
+              'future', 'past', 'present', 'current', 'average',
+              'total', 'single', 'double', 'front', 'back', 'left',
+              'right', 'inner', 'outer', 'upper', 'lower', 'higher',
+              'primary', 'secondary', 'final', 'initial', 'regular',
+              'normal', 'usual', 'common', 'rare', 'typical', 'routine']
+              .includes(single40))
+          && !/ly$/.test(single40)
+          && (!BASE_VERBS.has(single40)
+            || (single40 === 'use' && precWord.includes('-')
+              && modal40.includes(follow40)))
+          && !AUXILIARY_WORDS.has(single40)
+          && !modal40.includes(single40)
+          && !prep40.includes(single40)
+          && !subord40.includes(single40)
+          && !['and', 'or', 'but', 'it', 'they', 'he', 'she',
+            'we', 'i', 'you', 'them', 'him', 'her', 'us', 'me',
+            'one', 'ones', 'something', 'anything', 'nothing',
+            'everything', 'someone', 'anyone', 'everyone',
+            'more', 'less', 'most', 'many', 'much', 'few',
+            'several', 'each', 'every', 'any', 'all', 'both',
+            'other', 'others', 'another', 'such', 'same', 'own',
+            'far', 'ought', 'itself', 'himself', 'herself',
+            'themselves', 'myself', 'yourself', 'away', 'abroad',
+            'together', 'alone', 'well', 'now', 'then', 'today',
+            'there', 'here', 'much', 'many', 'more', 'less', 'little',
+            'few', 'several', 'some', 'any', 'all', 'both', 'each',
+            'every']
+            .includes(single40)
+          && !followHeadNoun40
+          // Nhãn nội dung chung chung chỉ nâng lên vai trò cụ
+          // thể khi ngữ cảnh chi phối rõ (giới từ/động từ +
+          // mạo từ/tính từ, đầu mệnh đề + động từ theo sau,
+          // hoặc đầu cụm được nêu tên person/policy/sequence…);
+          // nâng hàng loạt theo suy đoán tạo nhãn sai nhiều hơn
+          // nhãn chung chung vốn không sai.
+          && (labelVi !== 'nội dung'
+            || ['person', 'performer', 'people', 'policy',
+              'sequence', 'audition', 'game', 'leaver']
+              .includes(single40)
+            || (prep40.includes(governor40)
+              && governor40 !== 'as'
+              && (DETERMINER_WORDS.has(precWord)
+                || isAdj40(precWord)
+                || ['family', 'school', 'community', 'household']
+                  .includes(precWord))
+              && (modal40.includes(follow40)
+                || AUXILIARY_WORDS.has(follow40)
+                || followPunct40
+                || prep40.includes(follow40)
+                || ['and', 'or', 'but', 'who', 'which', 'that']
+                  .includes(follow40)))
+            || (isVerb40(governor40)
+              && (DETERMINER_WORDS.has(precWord)
+                || isAdj40(precWord)
+                || ['some', 'more', 'most', 'many', 'much', 'few',
+                  'several', 'each', 'every', 'any', 'young']
+                  .includes(precWord))
+              && (modal40.includes(follow40)
+                || AUXILIARY_WORDS.has(follow40)
+                || followPunct40
+                || prep40.includes(follow40)
+                || ['and', 'or', 'but', 'who', 'which', 'that']
+                  .includes(follow40)
+                || BASE_VERBS.has(follow40)))
+            || ((subord40.includes(governor40)
+                || ['__start__', '__clause__', ',', ';', ':']
+                  .includes(governor40))
+              && (DETERMINER_WORDS.has(precWord)
+                || isAdj40(precWord) || precWord.includes('-'))
+              && (followFinite40 || BASE_VERBS.has(follow40)
+                || /(ing|ed)$/.test(follow40)
+                || prep40.includes(follow40)
+                || ['who', 'which', 'that'].includes(follow40))))
+          && governor40
+          && (labelVi !== 'danh từ đầu cụm tân ngữ'
+            || prep40.includes(governor40)
+            || subord40.includes(governor40)
+            || ['provided', 'providing'].includes(governor40))
+          && (governor40 !== 'slot'
+            || (['person', 'people', 'performer', 'policy',
+                'sequence'].includes(single40)
+              && DETERMINER_WORDS.has(precWord)
+              && ['who', 'which', 'that'].includes(follow40)))
+          && (DETERMINER_WORDS.has(precWord) || isAdj40(precWord)
+            || precWord.includes('-')
+            || ['family', 'school', 'community', 'household']
+              .includes(precWord)
+            || prep40.includes(precWord) || isVerb40(precWord)
+            || ['some', 'more', 'most', 'many', 'much', 'few',
+              'several', 'each', 'every', 'any', 'no', 'all',
+              'both', 'young', 'other', 'another'].includes(precWord)
+            || governor40 === '__start__'
+            || [',', ';', ':', 'and', 'or'].includes(precWord))) {
+        if (prep40.includes(governor40)
+            && /\b(at|in|on|during|after|before)\s+(some|a|an|the|this|that|each|every)\s+[a-z-]+\s+(the|a|an|this|that)\s*$/i
+              .test(fullBefore.replace(/\[[^\]]+\]/g, ' '))
+            && (followFinite40 || BASE_VERBS.has(follow40))) {
+          type = 'content'
+          labelVi = 'danh từ đầu cụm chủ ngữ'
+        } else if (['as', 'while', 'when', 'if', 'although', 'because',
+            'since', 'unless', 'whereas'].includes(governor40)
+            && (followFinite40 || BASE_VERBS.has(follow40)
+              || /(ing|ed)$/.test(follow40))) {
+          type = 'content'
+          labelVi = 'danh từ đầu cụm chủ ngữ'
+        } else if (prep40.includes(governor40)) {
+          type = 'content'
+          labelVi = 'danh từ đầu cụm sau giới từ'
+        } else if (['is', 'are', 'was', 'were', 'be', 'been',
+            'being', 'become', 'becomes', 'remain', 'remains',
+            'seem', 'seems'].includes(governor40)) {
+          type = 'content'
+          labelVi = 'danh từ đầu cụm bổ ngữ'
+        } else if (((precWord === 'that'
+              && ['argue', 'argues', 'fear', 'fears', 'claim',
+                'claims', 'acknowledge', 'acknowledges', 'believe',
+                'believes', 'think', 'thinks', 'say', 'says',
+                'show', 'shows', 'suggest', 'suggests', 'agree',
+                'agrees', 'disagree', 'disagrees', 'reject',
+                'rejects', 'accept', 'accepts', 'note', 'notes',
+                'provided', 'providing'].includes(beforePrec40))
+            || ['provided', 'providing'].includes(governor40))
+            && (modal40.includes(follow40)
+              || AUXILIARY_WORDS.has(follow40)
+              || followFinite40)) {
+          // "argue that technology has…", "provided the
+          // information is…": slot là chủ ngữ mệnh đề that/
+          // provided, không tân ngữ động từ nói/nhận thức.
+          type = 'content'
+          labelVi = 'danh từ đầu cụm chủ ngữ'
+        } else if (['something', 'anything', 'nothing',
+              'everything', 'someone', 'anyone', 'everyone']
+              .includes(beforePrec40)
+            && DETERMINER_WORDS.has(precWord)
+            && (modal40.includes(follow40)
+              || AUXILIARY_WORDS.has(follow40)
+              || followFinite40)) {
+          // "something a person must do": mệnh đề quan hệ lược,
+          // person là chủ ngữ của must, không tân ngữ represents.
+          type = 'content'
+          labelVi = 'danh từ đầu cụm chủ ngữ'
+        } else if (isVerb40(governor40)
+            && /(ing|ed)$/.test(governor40)
+            && isAdj40(precWord)
+            && (modal40.includes(follow40)
+              || AUXILIARY_WORDS.has(follow40)
+              || followFinite40)) {
+          type = 'content'
+          labelVi = 'danh từ đầu cụm chủ ngữ'
+        } else if (isVerb40(governor40) || governor40 === 'slot') {
+          type = 'content'
+          labelVi = 'danh từ đầu cụm tân ngữ'
+        } else if (['and', 'or', ','].includes(governor40)) {
+          type = 'content'
+          // Mục danh sách tân ngữ ("promotes understanding,
+          // tolerance, and appreciation…", "promotes health,
+          // social cohesion and development"): động từ hữu hạn
+          // có chủ ngữ đứng trước dấu phẩy đầu tiên của danh
+          // sách chi phối cả danh sách, modal theo sau slot
+          // thuộc chủ ngữ chính. Danh sách chủ ngữ ("sleep,
+          // comparison and fragmented attention can outweigh…")
+          // không có động từ hữu hạn trước danh sách; adjunct
+          // mở đầu "Taken together," không phải động từ chính.
+          const segment40 = fullBefore
+            .replace(/\[[^\]]+\]/g, ' SLOT ')
+            .split(/;|\b(?:although|because|while|when|if|since|unless|whereas|but)\b/i)
+            .pop() || ''
+          const segToks40 = segment40.toLowerCase()
+            .match(/[a-z][a-z'-]*|[,.;:]/g) || []
+          const firstComma40 = segToks40.indexOf(',')
+          const verbBeforeList40 = firstComma40 > 1
+            && segToks40.slice(1, firstComma40).some(w =>
+              isVerb40(w) && !AUXILIARY_WORDS.has(w)
+              && !modal40.includes(w)
+              && !['taken', 'considering', 'given'].includes(w))
+          const demonstrativeSubject40 =
+            ['this', 'that', 'these', 'those'].includes(precWord)
+            && (followFinite40 || BASE_VERBS.has(follow40))
+          const clauseSubject40 =
+            ((governor40 === ','
+              && DETERMINER_WORDS.has(precWord))
+            || (governor40 === 'and'
+              && DETERMINER_WORDS.has(precWord)
+              && (/,\s+and\s+(a|an|the|this|that)\s*$/i
+                  .test(fullBefore.replace(/\[[^\]]+\]/g, ' '))
+                || (() => {
+                  const seg = fullBefore
+                    .replace(/\[[^\]]+\]/g, ' SLOT ')
+                    .split(/[,;:]/).pop() || ''
+                  const toks = seg.toLowerCase()
+                    .match(/[a-z][a-z'-]*/g) || []
+                  const andAt = toks.lastIndexOf('and')
+                  return andAt > 2 && toks.slice(0, andAt)
+                    .some(w => isVerb40(w)
+                      && !AUXILIARY_WORDS.has(w)
+                      && !modal40.includes(w))
+                })())))
+            && (modal40.includes(follow40)
+              || AUXILIARY_WORDS.has(follow40))
+          const linkerSubject40 = governor40 === ','
+            && /\b(for example|for instance|in conclusion|on balance|overall|however|admittedly|nevertheless|more importantly|by contrast|in contrast)\s*,\s*(a|an|the|this|that)?\s*$/i
+              .test(fullBefore.replace(/\[[^\]]+\]/g, ' '))
+            && (followFinite40 || BASE_VERBS.has(follow40)
+              || ['who', 'which', 'that'].includes(follow40))
+          // Integrator sample round 40: đầu cụm chủ ngữ sau
+          // opener không động từ ("For example, a protected
+          // lane along…, separated…, can let…", "In earlier
+          // periods, a breakdown in relations could lead…",
+          // "For example, a commuter with/in… cannot/can…"):
+          // mạo từ/tính từ + slot + PP/mệnh đề quan hệ rồi mới
+          // tới modal của chính chủ ngữ đó; đoạn trước dấu
+          // phẩy không có động từ chi phối tân ngữ.
+          const openerSeg40 = fullBefore
+            .replace(/\[[^\]]+\]/g, ' SLOT ')
+            .split(',').slice(0, -1).join(',')
+          const openerNoVerb40 = !(openerSeg40.toLowerCase()
+            .match(/[a-z][a-z'-]*/g) || [])
+            .some(w => isVerb40(w)
+              && !['example', 'instance', 'balance', 'conclusion']
+                .includes(w))
+          const openerSubject40 = governor40 === ','
+            && openerNoVerb40
+            && (DETERMINER_WORDS.has(precWord)
+              || isAdj40(precWord)
+              || DETERMINER_WORDS.has(beforePrec40))
+            && (prep40.includes(follow40)
+              || ['who', 'which', 'that', 'with'].includes(follow40))
+            && followWords40.slice(0, 14).some(w =>
+              modal40.includes(w) || AUXILIARY_WORDS.has(w)
+              || ['lets', 'allows', 'enables', 'helps', 'gives',
+                'provides', 'creates', 'leads', 'makes']
+                .includes(w))
+          const listObject40 = verbBeforeList40
+            && !demonstrativeSubject40 && !linkerSubject40
+            && !clauseSubject40 && !openerSubject40
+          labelVi = ((followFinite40 || BASE_VERBS.has(follow40)
+              || demonstrativeSubject40 || linkerSubject40
+              || clauseSubject40 || openerSubject40))
+              && !listObject40
+            ? 'danh từ đầu cụm chủ ngữ'
+            : 'danh từ đầu cụm tân ngữ'
+        } else if (subord40.includes(governor40)
+            || governor40 === '__start__'
+            || governor40 === '__clause__'
+            || [';', '.', ':'].includes(governor40)) {
+          // Slot trần ở đầu mệnh đề là cả cụm chủ ngữ; slot sau
+          // mạo từ/tính từ/bổ nghĩa chỉ là đầu cụm của nó.
+          const bareSubject40 = !DETERMINER_WORDS.has(precWord)
+            && !isAdj40(precWord) && !precWord.includes('-')
+            && (governor40 === '__start__'
+              || subord40.includes(precWord)
+              || [',', ';', ':'].includes(precWord))
+          type = bareSubject40 ? 'noun_phrase' : 'content'
+          labelVi = bareSubject40
+            ? 'cụm danh từ chủ ngữ'
+            : 'danh từ đầu cụm chủ ngữ'
+        }
+      }
+    }
     // Tiền tố nhãn bị lặp do suy diễn chồng lớp ("cụm danh từ chủ ngữ:
     // cụm danh từ chủ ngữ: tài trợ") chỉ giữ một lần.
     labelVi = labelVi.replace(/^(cụm danh từ chủ ngữ:\s*){2,}/i,
@@ -6299,7 +6903,7 @@ function explicitSubstitutable(condition) {
   // thế được chuyến đi cụ thể"), không phải khẳng định hai cụm thay
   // nhau: chỉ nhận thay (thế) được khi nó là vị ngữ của cặp cụm
   // (hai cụm/cả hai/gần như/cụm giải thích… thay được, hoặc thay
-  // được đứng cuối vế / trước "trong ngữ cảnh này/đề này/cho nhau").
+  // được đứng cuối vế / trước "trong ngữ cảnh này/đề này/câu mẫu/cho nhau").
   for (const segment of c.split(/[.;]/)) {
     const s = segment.trim()
     if (!s) continue
@@ -6313,7 +6917,7 @@ function explicitSubstitutable(condition) {
         .test(s)) continue
     if (/(hai cụm|cả hai|cụm giải thích|cụm gần nghĩa|gần như|gần|đồng nghĩa)[^.;]*thay (?:thế )?(?:được|nhau được|trực tiếp được)/i
         .test(s)) return true
-    if (/thay (?:thế )?(?:được|nhau được|trực tiếp được)(?=\s*(?:$|trong (?:ngữ cảnh|đề) này|ở đây|cho nhau))/i
+    if (/thay (?:thế )?(?:được|nhau được|trực tiếp được)(?=\s*(?:$|trong (?:ngữ cảnh|đề) này|trong câu mẫu|ở đây|cho nhau))/i
         .test(s)) return true
   }
   return false
@@ -7915,9 +8519,20 @@ export const EXPECTED_OVERLAY_RECORDS = 8294
 // cao hơn thì overlay phải đạt số đã khai.
 export const EXPECTED_OVERLAY_PARAPHRASES = 540
 export const EXPECTED_OVERLAY_VOCAB = 3240
-export const EXPECTED_OVERLAY_CLOZE = 5138 // round-39 recount: 5 more cloze honestly nulled on EN rewrite (span removed, 2 re-anchored), net -5 from 5143
+export const EXPECTED_OVERLAY_CLOZE = 5135 // round-40 recount: 3 more cloze honestly nulled on EN rewrite (span removed, 10 re-anchored), net -3 from 5138
 export const EXPECTED_OVERLAY_ASSEMBLY_PARTS = 8594 // round-39 recount: hand rewrites merged 3 sentence parts, net -3 from 8597
 export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
+// Round 40 (F): assembly movable/precedence và vocab trong
+// record cũng là hợp đồng đếm: tước toàn bộ movable (4093 nhóm
+// sau recount round-40 sync, base 4095), precedence (21316 cặp,
+// base 21392) hoặc vocab của record (7387 mục, base 7402) vẫn
+// đủ chunks/records nên từng được nhận là overlay nguyên vẹn,
+// học viên mất bài đổi vị trí/ràng buộc thứ tự và mục từ trong
+// câu mà không có banner/thử lại. counts khai các trường này
+// cao hơn thì overlay phải đạt số đã khai (max hai nguồn).
+export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 4093 // round-40 recount post-sync: 48 EN-changed re-chunks, net -2
+export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 21316 // round-40 recount post-sync + de47 exact re-chunk, net -76
+export const EXPECTED_OVERLAY_RECORD_VOCAB = 7387 // round-40 recount post-sync, net -15
 export function isUsableOverlay(overlay) {
   if (!overlay || typeof overlay !== 'object') return false
   // Round 36 (F): đủ số lượng vẫn chưa đủ — overlay "rỗng ruột"
@@ -8059,8 +8674,50 @@ export function isUsableOverlay(overlay) {
   // id/text không rỗng. Cloze/assembly rỗng ruột đếm đủ số
   // lượng vẫn là tải hỏng.
   let clozeTotal = 0, assemblyRecords = 0, assemblyParts = 0
+  let movableGroupTotal = 0, precedencePairTotal = 0
+  let recordVocabTotal = 0
   for (const record of Object.values(recordBucket)) {
     if (!record || typeof record !== 'object') return false
+    // Round 40 (F): field còn sót sau quét toàn bộ normalized
+    // overlay — function/relationToPrev/mark/title của record
+    // và corrected.title/mark/words, frame.kind đều hiện cho
+    // học viên (tiêu đề/nhãn quan hệ/cue trong câu) và đủ
+    // 8294/8294 ở overlay nguyên vẹn; bị tước/rỗng là rỗng
+    // ruột. corrected.words phải là danh sách chuỗi không rỗng
+    // ở MỌI record (cue Tab 3), không chỉ khi có mặt.
+    if (!nonEmpty(record.function)
+        || !nonEmpty(record.relationToPrev)
+        || !nonEmpty(record.mark)
+        || !nonEmpty(record.title)
+        || !nonEmpty(record.corrected?.title)
+        || !nonEmpty(record.corrected?.mark)
+        || !stringList(record.corrected?.words)
+        || !nonEmpty(record.frame?.kind)) return false
+    // Vocab trong record (7387 mục ở 4401 record sau round-40): mục còn lại
+    // phải đủ lemma/pos/vi/ipa/span khớp câu mẫu/near synonym;
+    // tước toàn bộ bị ngưỡng đếm ở cuối hàm bắt. Record không
+    // có vocab là hợp lệ (3889 record), vocab không phải mảng
+    // thì không.
+    if (record.vocab !== undefined) {
+      if (!Array.isArray(record.vocab)) return false
+      for (const item of record.vocab) {
+        const span = item?.span
+        if (!item || typeof item !== 'object'
+            || !nonEmpty(item.lemma) || !nonEmpty(item.pos)
+            || !nonEmpty(item.vi) || !nonEmpty(item.ipa)
+            || !span || typeof span !== 'object'
+            || !Number.isInteger(span.start)
+            || !Number.isInteger(span.end)
+            || span.start < 0 || span.end <= span.start
+            || !nonEmpty(span.text)
+            || span.end - span.start !== span.text.length
+            || (nonEmpty(record.corrected?.en)
+              && record.corrected.en.slice(span.start, span.end)
+                !== span.text)
+            || !nearSynonymOk38(item.nearSynonym)) return false
+      }
+      recordVocabTotal += record.vocab.length
+    }
     // Tab 3: câu mẫu đã sửa + formula/structure (frame.pattern
     // + frame.slots có nhãn/loại) là nội dung học viên thấy;
     // thiếu một trong hai là record rỗng ruột. Assembly bắt
@@ -8097,6 +8754,7 @@ export function isUsableOverlay(overlay) {
           || span.end - span.start !== span.text.length
           || (en && en.slice(span.start, span.end) !== span.text)
           || !nonEmpty(cloze.hintVi) || !nonEmpty(cloze.target)
+          || !nonEmpty(cloze.en)
           || !stringList(cloze.answers)) return false
       clozeTotal++
     }
@@ -8110,9 +8768,43 @@ export function isUsableOverlay(overlay) {
             || !part.chunks.every(chunk => chunk
               && typeof chunk === 'object'
               && nonEmpty(chunk.id) && nonEmpty(chunk.role)
-              && nonEmpty(chunk.text))) {
+              && nonEmpty(chunk.text))
+            // Round 40 (F): movable/precedence/equivalent phải
+            // hiện diện đúng kiểu mảng ở mọi part (part không
+            // movable hợp lệ là movable: [], tước hẳn trường
+            // thì không), nhóm movable tham chiếu đúng chunk id
+            // kèm variant render được, cặp precedence tham
+            // chiếu hai chunk id khác nhau có thật.
+            || !Array.isArray(part.movable)
+            || !Array.isArray(part.precedence)
+            || !Array.isArray(part.equivalent)) {
           return false
         }
+        const chunkIds40 = new Set(part.chunks.map(c => c.id))
+        if (chunkIds40.size !== part.chunks.length) return false
+        for (const group of part.movable) {
+          if (!group || typeof group !== 'object'
+              || Array.isArray(group)
+              || !stringList(group.ids)
+              || !group.ids.every(id => chunkIds40.has(id))
+              || !group.variants
+              || typeof group.variants !== 'object'
+              || Array.isArray(group.variants)
+              || !group.ids.every(id => {
+                const form = group.variants[id]
+                return form && typeof form === 'object'
+                  && (nonEmpty(form.initial) || nonEmpty(form.final)
+                    || nonEmpty(form.medial))
+              })) return false
+        }
+        for (const pair of part.precedence) {
+          if (!Array.isArray(pair) || pair.length !== 2
+              || !chunkIds40.has(pair[0])
+              || !chunkIds40.has(pair[1])
+              || pair[0] === pair[1]) return false
+        }
+        movableGroupTotal += part.movable.length
+        precedencePairTotal += part.precedence.length
       }
       if (assemblySentenceParts(record.assembly,
             record.corrected.en).length !== parts.length) {
@@ -8128,6 +8820,15 @@ export function isUsableOverlay(overlay) {
       Number(counts.assembly_records) || 0)
     && assemblyParts >= Math.max(EXPECTED_OVERLAY_ASSEMBLY_PARTS,
       Number(counts.assembly_parts) || 0)
+    && movableGroupTotal >= Math.max(
+      EXPECTED_OVERLAY_MOVABLE_GROUPS,
+      Number(counts.movable_groups) || 0)
+    && precedencePairTotal >= Math.max(
+      EXPECTED_OVERLAY_PRECEDENCE_PAIRS,
+      Number(counts.precedence_pairs) || 0)
+    && recordVocabTotal >= Math.max(
+      EXPECTED_OVERLAY_RECORD_VOCAB,
+      Number(counts.record_vocab) || 0)
 }
 // Bank năm dùng được phải chứa đủ mọi đề của năm đó theo
 // lab-topics.js, mỗi đề có ít nhất một lập trường. Bank bị cắt
@@ -9648,20 +10349,23 @@ function deriveMovableAdjunctsUncached(rawAssembly) {
       const variants = {}
       ids.forEach((id, i) => {
         const text = textOf(chunks.find(c => c.id === id))
-        const bare = text.replace(/[.\\s]+$/, '')
+        // Round 40 integrator: regex phải là /[.\s]+$/ một
+        // escape; bản hai escape ăn chữ s cuối ("choices."
+        // -> "choice") ở variant de148.
+        const bare = text.replace(/[.\s]+$/, '')
         const lower = lowerFirst(bare)
         variants[id] = {
           initial: i === 0
-            ? `${upperFirst(bare.replace(/;\\s*$/, ','))}${
-              /[,;]\\s*$/.test(bare) ? '' : ','}`
-            : `${bare.replace(/;\\s*$/, ',')}${
-              i === ids.length - 1 && !/[,;]\\s*$/.test(bare)
+            ? `${upperFirst(bare.replace(/;\s*$/, ','))}${
+              /[,;]\s*$/.test(bare) ? '' : ','}`
+            : `${bare.replace(/;\s*$/, ',')}${
+              i === ids.length - 1 && !/[,;]\s*$/.test(bare)
                 ? ',' : ''}`,
-          medial: `${lower.replace(/;\\s*$/, ',')}${
-            /[,;]\\s*$/.test(lower) ? '' : ','}`,
+          medial: `${lower.replace(/;\s*$/, ',')}${
+            /[,;]\s*$/.test(lower) ? '' : ','}`,
           final: i === 0
-            ? lower.replace(/[,;]\\s*$/, '')
-            : bare.replace(/[,;]\\s*$/, ''),
+            ? lower.replace(/[,;]\s*$/, '')
+            : bare.replace(/[,;]\s*$/, ''),
         }
       })
       return variants
@@ -10278,6 +10982,30 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
         || (prev?.role === 'main_clause'
           && /\b(is|are|was|were|can|could|should|will|would|may|might|must|has|have|had)\b/i
             .test(prevText)))
+    // Round 40 (D): for example/for instance medial sau bổ ngữ
+    // đã trọn của mệnh đề chính, ngay trước adjunct even while/
+    // without, là parenthetical tự nhiên ("may leave machinery
+    // idle, for example, even while degree-holders struggle…";
+    // "may practise as a doctor, for example, without completing
+    // medical school…"). Phạm vi ví dụ là cả mệnh đề chính đứng
+    // trước, adjunct theo sau vẫn bổ nghĩa cho mệnh đề đó. For
+    // example trước while/although tương phản trần, trong mệnh
+    // đề phụ chưa đóng, hoặc sau động từ chưa có tân ngữ vẫn bị
+    // các guard dưới từ chối (negative controls).
+    const forExampleAdjunct40 =
+      ['for example', 'for instance'].includes(head34)
+      && /^(even while|without)\b/i.test(nextText)
+      && ['complement', 'main_clause', 'verb_phrase']
+        .includes(prev?.role)
+      && !/^(although|even though|while|when|if|because|since|unless|whereas|where)\b/i
+        .test(prevText)
+      && !/\b(of|for|with|from|in|on|at|to|by|the|a|an|this|that|these|those|their|its|his|her)\s*,?$/i
+        .test(prevText)
+      && (order.slice(0, pos - 1).some(id =>
+            byId(id)?.role === 'verb_phrase')
+        || (prev?.role === 'main_clause'
+          && /\b(is|are|was|were|can|could|should|will|would|may|might|must|has|have|had)\b/i
+            .test(prevText)))
     // Round 39 (D de32): overall/on balance không chen giữa danh
     // sách phối hợp bị cắt mảnh ("provide resources for
     // competitions, overall, training facilities and young
@@ -10772,7 +11500,8 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
             'prepositional_phrase'].includes(prev?.role)
           && !/^(although|even though|while|when|if|because|since|unless|whereas)\b/i
             .test(prevText))
-        && !forExampleRatherWhere39) {
+        && !forExampleRatherWhere39
+        && !forExampleAdjunct40) {
       return false
     }
     if (['complement', 'main_clause', 'that_clause', 'adverbial',
@@ -10878,7 +11607,67 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
           === 'main_clause'
         && /;\s*$/.test(String(
           byId(group[group.length - 1])?.text || '').trim())
-      if (althoughMedial35 || medial36 || whenSemiMedial37) {
+      // Round 40 (D): ba vị trí medial giữ nguyên phạm vi gốc:
+      // - while nhượng bộ đứng đầu vế sau dấu hai chấm ("…life:
+      //   while shared traditions sustain identity, enduring
+      //   principles can guide…"): while gốc ở cuối vế hai chấm,
+      //   đưa lên đầu chính vế đó, không đưa lên đầu toàn câu
+      //   (fronting qua hai chấm vẫn bị discourseScopeBad từ
+      //   chối như round 35).
+      // - if điều kiện chen sau mệnh đề chính đã trọn, ngay
+      //   trước mệnh đề since/because cố định ("The decision
+      //   affects others as well, if one member cannot continue,
+      //   since a group may have to stop…"): điều kiện bổ nghĩa
+      //   cho mệnh đề chính, lý do theo sau vẫn của mệnh đề
+      //   chính. If nằm trong mệnh đề since, trước vế or phối
+      //   hợp, vẫn bị từ chối.
+      // - even though/although nhượng bộ chen sau mệnh đề
+      //   because đã trọn, ngay trước vế and + động từ nguyên
+      //   mẫu dùng chung chủ ngữ ("…because they restrict
+      //   freedom even though they protect employees, and make
+      //   it harder…"): nhượng bộ dính vào vế because đứng
+      //   trước, vế and vẫn phối hợp với động từ của vế đó.
+      //   Even though trước and + cụm danh từ/mệnh đề độc lập
+      //   khác chủ ngữ không thuộc lớp này.
+      const medial40 = group.length === 1
+        && positions[0] > 0 && positions[0] < order.length - 1
+        && ((/^while\b/i.test(groupText36)
+            && /:\s*$/.test(String(prevChunk36?.text || '').trim())
+            && ['main_clause', 'subject_np'].includes(nextChunk36?.role)
+            && ids.indexOf(group[0]) > 0
+            && chunks.slice(0, ids.indexOf(group[0]))
+              .some(c => String(c.text || '').includes(':'))
+            && ids.indexOf(nextChunk36.id) < ids.indexOf(group[0]))
+          || (/^if\b/i.test(groupText36)
+            && ['complement', 'main_clause', 'that_clause']
+              .includes(prevChunk36?.role)
+            && !/^(although|even though|while|when|if|because|since|unless|whereas)\b/i
+              .test(String(prevChunk36?.text || '').trim())
+            && /^(since|because)\b/i
+              .test(String(nextChunk36?.text || '').trim())
+            && !movable.has(order[positions[0] + 1])
+            && (order.slice(0, positions[0] - 1).some(id =>
+                  byId(id)?.role === 'verb_phrase')
+              || (prevChunk36?.role === 'main_clause'
+                && /\b(is|are|was|were|can|could|should|will|would|may|might|must|has|have|had)\b/i
+                  .test(String(prevChunk36?.text || '')))))
+          || (/^(although|even though)\b/i.test(groupText36)
+            && ['subordinate_clause', 'complement', 'main_clause']
+              .includes(prevChunk36?.role)
+            && (/^(because|since)\b/i
+                .test(String(prevChunk36?.text || '').trim())
+              || order.slice(0, positions[0]).some(id =>
+                /^(because|since)\b/i
+                  .test(String(byId(id)?.text || '').trim())))
+            && ['verb_phrase', 'main_clause']
+              .includes(nextChunk36?.role)
+            && /^and\s+[a-z][a-z'-]*\b/i
+              .test(String(nextChunk36?.text || '').trim())
+            && BASE_VERBS.has((String(nextChunk36?.text || '')
+                .trim().toLowerCase()
+                .match(/^and\s+([a-z][a-z'-]*)/) || [])[1] || '')
+            && !movable.has(order[positions[0] + 1])))
+      if (althoughMedial35 || medial36 || whenSemiMedial37 || medial40) {
         // Nhượng bộ medial tự nhiên: không tính quota đầu/cuối.
       } else if (isDiscourseGroup(group)
           && balanceMedialOk(order, positions[0])) {
