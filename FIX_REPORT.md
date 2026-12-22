@@ -1,7 +1,87 @@
 # Language Lab academic-v2 — fix report
 
 Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
-Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+
+## Reopen6 integration (2026-12-23, base `3e375f4`)
+
+Confirmation5 samples on `3e375f4` reopened C22 (Tab3 severed/
+merged chunks), C18/C19 (slot-label derivation) and C28 (alt
+cue gerund cut). Owner confirmation verbatim: "Xác nhận, cứ xử
+lý repo Language Lab tiếp đi" — authorised. Blocking only per
+the 39 frozen classes; minor residuals in `remaining-issues.md`
+§0.6. Slices: OV-B `fix/reopen6_ovb.py` (58 specs / 78 record
+instances: participle/embedded-verb severed 7, object/complement
++ finite contrastive while/although/whereas/even-though merged
+37 split + 6 anchored, demonstrative-that/relative severed 7,
+anchored subject/VP merges; chunks 34,173 -> 34,215, raw movable
+groups 2,375 unchanged), JS label derivation in
+`language-lab.js` (gerund-object labelled head-after-preposition
+17 fixed, 1 adjective "lasting" kept; finite/base verb labelled
+noun modifier burn/bore/override/revisit/download and head noun
+labelled modifier children/visitors/investigators/individuals/
+Alerts/relations/critics/problems/products/freedom/criteria/
+text/guidance fixed; corpus label diff exactly 44 slot diffs,
+12 named asserts incl. 2 negative controls in `check.js`),
+source `fix/reopen6_source.py` (9 unique cues / 18 source
+copies: prep+gerund particle/object cut, gerund+particle object
+cut, modifier+head cut, stranded-prep modifier cut; candidate
+pools G1/P1/P2/P3/G3 hand-read, reject pools pinned),
+integrator `fix/reopen6_sync.py` (overlay 11 cue mirrors,
+fragment batch-K 1). Integrator flag pool because/when/if/since
+(narrowed 72/199/73/6 instances): hand-sample seed6006
+15/15/15/5 plus every narrowed/broad candidate hand-read —
+adjunct-role even/especially when/if chunks, stacked
+subordinate, that/wh-clause content, embedded-question/
+relative when, because-of and since+gerund are legit design,
+but complement/VP/adverbial/PP merging a constituent with a
+finite because/when/if/since clause is the same blocking shape
+as the contrastive splits, so it was fixed corpus-wide in
+`reopen6_ovb.py` + guard (83 split + 8 anchored specs, 111
+instances; merely-because inside a gerund complement in a
+6-chunk part, de69, left and recorded §0.6). Total OV-B: 149
+specs / 189 records / 196 rechunks, chunks 34,173 -> 34,317.
+Pins recounted exact on synced data: movable groups 4,887
+(reopen5 pin 4,768; slice derivation +38, flag pool +81) /
+precedence pairs 20,418 (20,410, net +8; counted AFTER
+derivation) / record vocab 7,376 / final+initial+medial forms
+5,090+5,151+2,635 / frame slots 23,643 / cue words 14,607 /
+cloze answers 9,421 / analysis 1,854 / pitfalls 1,943 /
+substitutionTest 108 / chain 2,520 / guided 2 / equivalent
+groups 0; altOrdersChecked 2,297, chips 3,998, cloze 5,125
+(variants 2,177, null 3,169), assembly 8,592 parts (movable
+4,103, alt orders 4,030, chunks 34,317), attestation 2,534/706,
+classifier 16,286 records unknownFn 0 reviewFn 0, cues
+12,085+13,855, semiChunks 33 (semiMedialBad 0). Older guards
+reconciled narrowly, each hand-verified, none loosened:
+reopen4_ovb/reopen5_ovb chunks pin 34,215 -> 34,317 (flag
+pool), reopen4_source sub_in_last6 pool 203 -> 204 (completed
+cue "write a short message confirming when they can attend"
+enters, hand-read complete), reopen5_source a_content_next
+479 -> 480 and c_verb_particle 67 -> 66 (completed cue "find a
+relevant section without working through every page" >>
+manually, hand-read complete; through now inside cue).
+Pipeline `reopen6_source -> reopen6_ovb academic-v2.json
+academic-v2.json -> reopen6_sync` from the `3e375f4` archive
+reproduces 2025/2026/academic-v2/fragments byte-exact; re-run
+zero-hash. Integrator hand-sample on synced data: 25 rechunk
+specs (seed6007), 25 edited cue copies (seed6008, of 29
+source+overlay), 25 label diffs (seed6009, of 44) — all
+faithful/correct; 25 accepted fronting orders of
+because/when/if/since adjuncts (seed6010) hand-read natural,
+scope preserved. `node check.js` exit 0 (reopen6 python guards
+wired in and 0); UI QA exit 0 at 390/1440 incl. guided +
+bad-hash + de108/de113 pairing locks. Not complete/merge-ready:
+a confirmation sample of the reopened classes gates
+merge/deploy. No merge/deploy/main.
+
+### Per-class reopen6 table
+
+| Class | Candidates hand-read (corpus scan) | Fixed (hand-edited) | Guard | Residual |
+|---|---|---|---|---|
+| C22 severed/merged chunks | ~252 unique chunk sequences hand-read over 8,592 parts / 34,173 chunks, incl. flag pool because/when/if/since narrowed 72/199/73/6 + broad candidates | 149 specs / 189 records rechunked/relabelled, join byte-exact, chunks 34,317, raw movable 2,375 | reopen6_ovb `--check` signatures + narrowed detectors 0 in check.js; severed A–E 0/0 | other severed shapes may remain; merely-because gerund complement (de69) and legit adjunct designs §0.6 |
+| C18/C19 slot labels | gerund-object / finite-verb / head-noun-as-modifier detectors over 8,294 records, 44 slot diffs hand-confirmed | JS derivation fixed 44 slots (17 gerund-object, verb/head-as-modifier rest), 1 adjective gerund kept | 12 named asserts incl. 2 negative controls + expectedLabels46 recount in check.js | heuristic POS ambiguities remain (§0) |
+| C28 alt cue fragment | alt+primary 14,374 records / 22,253 cues; pools G1 58, P1 12, P2 5, P3 30, G3 21 unique hand-read | 9 unique cues / 18 source copies completed verbatim; overlay 11 + fragment 1 mirrors | reopen6_source `--check` old absent / exact counts / reject pools pinned + reopen6_sync `--check`, in check.js | complete gerund/NP cues legit (reject pools pinned) |
 
 ## Reopen5 integration (2026-12-23, base `24cf57c`)
 

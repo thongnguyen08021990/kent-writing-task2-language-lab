@@ -484,7 +484,7 @@ MOVABLE_FIX = {
 READ_CANDIDATES = 680
 PIN_PARTS = 8592
 PIN_MOVABLE_GROUPS = 2375
-PIN_CHUNKS = 34173  # REOPEN5 recount (reopen4 post-fix 34150, reopen5 rechunk net +23)
+PIN_CHUNKS = 34317  # REOPEN6 integrator recount (reopen5 pin 34173, C22 rechunk +144 incl. flag pool)  # REOPEN5 recount (reopen4 post-fix 34150, reopen5 rechunk net +23)
 
 
 def iter_records(data):

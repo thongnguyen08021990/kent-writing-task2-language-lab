@@ -7806,6 +7806,115 @@ export function makeFrame(pattern, en = '') {
         labelVi = 'danh từ bổ nghĩa'; type = 'content'
       }
     }
+    // REOPEN6 (confirmation5 D #4/#19, C18/C19): nhãn suy diễn
+    // sai vai/POS còn sót sau các round trước, quét toàn corpus
+    // 8.294 record / 23.643 slot, chỉ sửa khi ngữ cảnh rõ:
+    // - Tân ngữ của gerund sau giới từ bị ghi đầu cụm sau giới từ
+    //   ("spent on developing [technology]", "by growing
+    //   [reliance]", "for developing [independence]"): slot là đầu
+    //   cụm tân ngữ của V-ing, không phải đầu cụm của giới từ.
+    //   Gerund tính từ ("grow into lasting [distance]") giữ nguyên.
+    // - Động từ hữu hạn/nguyên thể bị ghi danh từ bổ nghĩa
+    //   ("distances [burn] enormous quantities", "texts [bore]
+    //   pupils", "should not [override] individual rights",
+    //   "or [revisit] difficult material", "and [download]
+    //   editions"): slot là động từ chính/phối hợp.
+    // - Danh từ đầu cụm bị ghi bổ nghĩa khi từ theo sau là động
+    //   từ/trạng từ + động từ/mệnh đề quan hệ rút gọn, không phải
+    //   đầu cụm ("[individuals] control…", "[Alerts] tempt…",
+    //   "when [relations] deteriorate", "[critics] say",
+    //   "Earth-based [problems] likewise deserve…", "help
+    //   [investigators] connect…", "give [visitors] pleasure",
+    //   "their [children] unfair advantages", "demand for
+    //   [products] people do not need", "the [guidance] pupils
+    //   need", "how much [text] people encounter", "and [freedom]/
+    //   [criteria] people have/use").
+    {
+      const actual6 = alignedActuals
+        ? alignedActuals[slots.length] : null
+      const words6 = complementTokens(actual6 || '')
+      const single6 = words6.length === 1 ? words6[0] : ''
+      const followWords6 = /^[A-Za-z]/.test(following.trimStart())
+        ? complementTokens(following.trimStart()) : []
+      const follow6 = followWords6[0] || ''
+      const follow2_6 = followWords6[1] || ''
+      const beforeWords6 = complementTokens(
+        fullBefore.replace(/\[[^\]]+\]/g, ' slot '))
+      const prec6 = beforeWords6[beforeWords6.length - 1] || ''
+      const beforePrec6 =
+        beforeWords6[beforeWords6.length - 2] || ''
+      if (labelVi === 'danh từ đầu cụm sau giới từ'
+          && /ing$/.test(prec6)
+          && !['lasting', 'existing', 'remaining', 'following',
+            'leading', 'emerging', 'during', 'morning', 'evening']
+            .includes(prec6)
+          && ['on', 'for', 'by', 'in', 'of', 'to', 'from', 'with',
+            'without', 'about', 'against', 'through', 'into',
+            'over', 'after', 'before', 'towards', 'toward', 'upon']
+            .includes(beforePrec6)) {
+        labelVi = 'danh từ đầu cụm tân ngữ'; type = 'content'
+      } else if (single6 && labelVi === 'danh từ bổ nghĩa') {
+        const adjFollow6 = KNOWN_ADJECTIVES.has(follow6)
+          || MAKE_ADJECTIVES.has(follow6)
+          || MODIFIER_ADJECTIVES.has(follow6)
+          || ['enormous', 'unfair', 'individual', 'difficult']
+            .includes(follow6)
+        const pluralPrec6 = /s$/.test(prec6)
+          && !/(ss|us|is)$/.test(prec6)
+        const pluralSingle6 = /s$/.test(single6)
+          || ['children', 'people', 'men', 'women'].includes(single6)
+        const headHomograph6 = ['change', 'use', 'study',
+          'practice', 'support', 'design', 'work', 'travel',
+          'play', 'form', 'demand', 'supply', 'risk', 'value',
+          'view', 'experience', 'influence', 'control', 'plan',
+          'hope', 'need', 'help', 'answer', 'visit', 'move',
+          'approach', 'process', 'report', 'benefit', 'exercise',
+          'research', 'care', 'news', 'waste', 'trust', 'damage',
+          'funding', 'equipment', 'clothing', 'size', 'table',
+          'transport', 'development', 'space', 'session', 'book',
+          'resources', 'systems'].includes(follow6)
+        if ((['not', 'or', 'and'].includes(prec6)
+              && ['override', 'revisit', 'download'].includes(single6))
+            || (pluralPrec6 && ['burn', 'bore'].includes(single6)
+              && (adjFollow6 || /s$/.test(follow6)))) {
+          // Động từ chính/phối hợp một token, không phải danh từ
+          // bổ nghĩa (nhãn động từ chính, không chip cụm).
+          labelVi = 'động từ chính'; type = 'content'
+        } else if (['freedom', 'criteria', 'text', 'guidance',
+            'products'].includes(single6)
+            && ['people', 'pupils'].includes(follow6)) {
+          // Đầu cụm tân ngữ + mệnh đề quan hệ rút gọn theo sau.
+          labelVi = 'danh từ đầu cụm tân ngữ'; type = 'content'
+        } else if (prec6 === 'their' && adjFollow6
+            && /s$/.test(follow2_6)) {
+          labelVi = 'danh từ đầu cụm tân ngữ'; type = 'content'
+        } else if (['give', 'gives', 'gave', 'help', 'helps']
+            .includes(prec6) && pluralSingle6) {
+          labelVi = 'danh từ đầu cụm tân ngữ'; type = 'content'
+        } else if (['likewise', 'often', 'still', 'also',
+              'usually', 'generally', 'frequently', 'rarely',
+              'now', 'then', 'alone'].includes(follow6)
+            && (BASE_VERBS.has(follow2_6)
+              || isFiniteVerb(follow2_6)
+              || ['deserve', 'differ', 'remain', 'become',
+                'exist', 'belong', 'matter'].includes(follow2_6))) {
+          // Trạng từ + động từ ngay sau slot: slot là đầu cụm
+          // chủ ngữ, không có đầu cụm nào chen giữa.
+          labelVi = 'danh từ đầu cụm chủ ngữ'; type = 'content'
+        } else if (pluralSingle6 && follow6
+            && (BASE_VERBS.has(follow6) || isFiniteVerb(follow6)
+              || ['tempt', 'deteriorate', 'say', 'connect',
+                'control'].includes(follow6))
+            && !(headHomograph6 && !['control'].includes(follow6))
+            && !['the', 'a', 'an', 'this', 'that', 'these',
+              'those'].includes(prec6)) {
+          // Danh từ số nhiều + động từ nguyên thể/hữu hạn: đầu
+          // cụm chủ ngữ (tân ngữ nếu động từ chi phối đứng trước
+          // đã xử lý ở nhánh give/help trên).
+          labelVi = 'danh từ đầu cụm chủ ngữ'; type = 'content'
+        }
+      }
+    }
     slots.push({ labelVi, type })
     rebuilt += `[${labelVi}]`
     offset = end + 1
@@ -10087,15 +10196,15 @@ export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 // học viên mất bài đổi vị trí/ràng buộc thứ tự và mục từ trong
 // câu mà không có banner/thử lại. counts khai các trường này
 // cao hơn thì overlay phải đạt số đã khai (max hai nguồn).
-export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 4768 // REOPEN5 integrator recount exact on synced data: reopen4 pin 4756, C22 rechunk (chunks 34150->34173) derivation net +12
-export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 20410 // REOPEN5 integrator recount exact on synced data: reopen4 pin 20399, C22 rechunk net +11 pairs; precedence counted AFTER derivation; -1 mutation must reject
+export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 4887 // REOPEN6 integrator recount exact: reopen5 pin 4768, C22 splits incl. flag because/when/if/since pool (chunks 34173->34317) derivation net +119
+export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 20418 // REOPEN6 integrator recount exact: reopen5 pin 20410, C22 rechunk incl. flag pool net +8 pairs; precedence counted AFTER derivation; -1 mutation must reject
 export const EXPECTED_OVERLAY_RECORD_VOCAB = 7376 // REOPEN integrator recount exact on synced data (de86 EN rewrite net +5 in-sentence vocab occurrences)
 // Round 41 (F): dạng final của movable variants cũng là hợp đồng
 // đếm — tước toàn bộ variants.*.final vẫn đủ nhóm movable/chunks
 // nên từng được nhận là overlay nguyên vẹn, học viên mất dạng cuối
 // câu của mọi adjunct. Ngưỡng recount trên dữ liệu đã sync
 // round-41 (derivation while-block/once/rather-than + sync).
-export const EXPECTED_OVERLAY_FINAL_FORMS = 4956 // REOPEN5 integrator recount exact on synced data: reopen4 pin 4943, C22 rechunk net +13
+export const EXPECTED_OVERLAY_FINAL_FORMS = 5090 // REOPEN6 integrator recount exact: reopen5 pin 4956, C22 rechunk incl. flag pool net +134
 // Round 42 (F): dạng initial/medial của movable variants và
 // nearSynonym.substitutionTest cũng là hợp đồng đếm như final —
 // tước một dạng (hoặc toàn bộ lớp) vẫn đủ nhóm movable/vocab nên
@@ -10103,8 +10212,8 @@ export const EXPECTED_OVERLAY_FINAL_FORMS = 4956 // REOPEN5 integrator recount e
 // giữa câu của adjunct hoặc bài kiểm tra thay thế từ gần nghĩa.
 // Ngưỡng recount trên base đóng băng 01bf6a0 (integrator recount
 // lại sau khi data slices hạ cánh).
-export const EXPECTED_OVERLAY_INITIAL_FORMS = 5017 // REOPEN5 integrator recount exact on synced data: reopen4 pin 5004, C22 rechunk net +13
-export const EXPECTED_OVERLAY_MEDIAL_FORMS = 2524 // REOPEN5 integrator recount exact on synced data: reopen4 pin 2514, C22 rechunk net +10
+export const EXPECTED_OVERLAY_INITIAL_FORMS = 5151 // REOPEN6 integrator recount exact: reopen5 pin 5017, C22 rechunk incl. flag pool net +134
+export const EXPECTED_OVERLAY_MEDIAL_FORMS = 2635 // REOPEN6 integrator recount exact: reopen5 pin 2524, C22 rechunk incl. flag pool net +111
 export const EXPECTED_OVERLAY_SUBSTITUTION_TESTS = 108 // round-42 recount: topic vocab 33 + topicVocab 7 + record vocab 68, guided 0
 export const EXPECTED_OVERLAY_GUIDED_STANCES = 2 // 2026/de1 guided-positive + guided-negative
 // Class-closure C32: danh sách nội dung học viên (analysis/

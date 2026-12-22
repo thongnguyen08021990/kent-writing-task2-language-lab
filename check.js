@@ -10910,12 +10910,12 @@ assert.equal(deriveRelation({
       // REOPEN C32/C26: pin exact sau derivation (precedence
       // thực base 21310, pin cũ 21308 làm mutation -1 lọt;
       // derivation C26 lọc cặp chạm nhóm movable mới).
-      || counts40.movableGroups40 !== 4768
-      || counts40.precedencePairs40 !== 20410 // REOPEN5 integrator recount synced (reopen4 pin 20399, C22 rechunk net +11)
+      || counts40.movableGroups40 !== 4887 // REOPEN6 integrator recount incl. flag pool (slice pin 4806, because/when/if/since splits +81)
+      || counts40.precedencePairs40 !== 20418 // REOPEN6 integrator recount incl. flag pool (slice pin 20403, flag net +15)
       || counts40.recordVocab40 < 7376
-      || counts40.finalForms41 !== 4956
-      || counts40.initialForms42 !== 5017
-      || counts40.medialForms42 !== 2524
+      || counts40.finalForms41 !== 5090 // REOPEN6 flag recount (slice 5005 +85)
+      || counts40.initialForms42 !== 5151 // REOPEN6 flag recount (slice 5066 +85)
+      || counts40.medialForms42 !== 2635 // REOPEN6 flag recount (slice 2573 +62)
       || counts40.substitutionTests42 < 108
       || counts40.guidedStances42 !== 2
       || counts40.severedCoord41 !== 0
@@ -11155,6 +11155,58 @@ assert.equal(deriveRelation({
     'increasing business and cultural contact should be welcomed.'),
     'danh từ đầu cụm chủ ngữ', 'negative: contact chủ ngữ phối hợp')
 
+  // Ca đặt tên REOPEN6 (confirmation5 D #4/#19, C18/C19): tân ngữ
+  // gerund, động từ hữu hạn/nguyên thể và đầu cụm bị ghi bổ nghĩa.
+  assert.equal(label42(
+    'money spent on developing [nội dung] for a mission needs comparison.',
+    'money spent on developing technology for a mission needs comparison.'),
+    'danh từ đầu cụm tân ngữ', 'reopen6 technology tân ngữ của developing')
+  assert.equal(label42(
+    'travel can be useful for developing [nội dung] and understanding.',
+    'travel can be useful for developing independence and understanding.'),
+    'danh từ đầu cụm tân ngữ', 'reopen6 independence tân ngữ của developing')
+  assert.equal(label42(
+    'misunderstandings may grow into lasting [nội dung] over time.',
+    'misunderstandings may grow into lasting distance over time.'),
+    'danh từ đầu cụm sau giới từ',
+    'negative reopen6: lasting là tính từ, distance đầu cụm sau giới từ')
+  assert.equal(label42(
+    'Because journeys over long distances [nội dung] enormous quantities of fuel and pollute, discouraging trips is proposed.',
+    'Because journeys over long distances burn enormous quantities of fuel and pollute, discouraging trips is proposed.'),
+    'động từ chính', 'reopen6 burn động từ hữu hạn')
+  assert.equal(label42(
+    'Printed texts [nội dung] pupils, it is claimed.',
+    'Printed texts bore pupils, it is claimed.'),
+    'động từ chính', 'reopen6 bore động từ hữu hạn')
+  assert.equal(label42(
+    'traditions should not [nội dung] individual rights.',
+    'traditions should not override individual rights.'),
+    'động từ chính', 'reopen6 override động từ sau modal')
+  assert.equal(label42(
+    'children can move on or [nội dung] difficult material.',
+    'children can move on or revisit difficult material.'),
+    'động từ chính', 'reopen6 revisit động từ phối hợp')
+  assert.equal(label42(
+    'readers can search and [nội dung] editions locally.',
+    'readers can search and download editions locally.'),
+    'động từ chính', 'reopen6 download động từ phối hợp')
+  assert.equal(label42(
+    'Responsibility is genuinely shared: [nội dung] control their everyday diet, while governments must ensure access.',
+    'Responsibility is genuinely shared: individuals control their everyday diet, while governments must ensure access.'),
+    'danh từ đầu cụm chủ ngữ', 'reopen6 individuals đầu cụm chủ ngữ')
+  assert.equal(label42(
+    'tools can help [nội dung] connect clues more quickly.',
+    'tools can help investigators connect clues more quickly.'),
+    'danh từ đầu cụm tân ngữ', 'reopen6 investigators đầu cụm tân ngữ')
+  assert.equal(label42(
+    'advertising increases demand for [nội dung] people do not really need.',
+    'advertising increases demand for products people do not really need.'),
+    'danh từ đầu cụm tân ngữ', 'reopen6 products đầu cụm tân ngữ')
+  assert.equal(label42(
+    'because [nội dung] risks and living circumstances differ.',
+    'because disease risks and living circumstances differ.'),
+    'danh từ bổ nghĩa',
+    'negative reopen6: disease bổ nghĩa thật cho risks')
   // Ca đặt tên round 40 (D): movable + variant render khớp.
   const asm40 = (chunks, movableIds = [], precedence = []) => ({
     chunks: chunks.map(([id, role, text]) => ({ id, role, text })),
@@ -12084,10 +12136,13 @@ assert.equal(deriveRelation({
         }
       }
     }
+    // REOPEN6 recount: gerund-object + verb/head-as-modifier
+    // derivation (44 slot diffs): chủ ngữ +6, tân ngữ +28,
+    // bổ nghĩa -27, sau giới từ -17.
     const expectedLabels46 = {
-      'trạng ngữ': 174, 'danh từ đầu cụm chủ ngữ': 2396,
-      'danh từ đầu cụm tân ngữ': 2537, 'danh từ bổ nghĩa': 1581,
-      'danh từ đầu cụm sau giới từ': 3222,
+      'trạng ngữ': 174, 'danh từ đầu cụm chủ ngữ': 2402,
+      'danh từ đầu cụm tân ngữ': 2565, 'danh từ bổ nghĩa': 1554,
+      'danh từ đầu cụm sau giới từ': 3205,
       'tính từ bổ ngữ': 38, 'tính từ bổ nghĩa': 1823,
     }
     for (const [labelName46, count46]
@@ -12130,7 +12185,7 @@ assert.equal(deriveRelation({
           + 'patience to their children, by waiting until they '
           + 'are more established.') r3.namedOrdersBad++
     if (r3.labelBad !== 0 || r3.clozeBadFrame !== 0
-        || r3.clozeAnswers46 !== 9421 || r3.semiChunks !== 31 // REOPEN4 recount: C22 rechunk +1 semicolon movable chunk, medial form keeps ; (semiMedialBad 0)
+        || r3.clozeAnswers46 !== 9421 || r3.semiChunks !== 33 // REOPEN6 recount: although split +1 (de42) and flag adjunct split +1 semicolon movable chunk, medial keeps ; (semiMedialBad 0)
         || r3.semiMedialBad !== 0 || r3.namedOrdersBad !== 0) {
       fail(`reopen3 guards ${JSON.stringify(r3)}`)
     }
@@ -12784,6 +12839,15 @@ for (const [script, args] of [
   ['fix/reopen5_source.py', ['--check']],
   ['fix/reopen5_ovb.py', ['--check', 'academic-v2.json']],
   ['fix/reopen5_sync.py', ['--check']],
+  // REOPEN6 guards: C28 gerund-cut cue old strings + exact
+  // copy counts + reject-pool pins (reopen6_source --check),
+  // C22 severed/merged signatures + narrowed
+  // participle/contrastive/that detectors (reopen6_ovb --check),
+  // overlay + fragment cue mirror parity (reopen6_sync --check).
+  // C18/C19 label derivation named guards live in round42 block.
+  ['fix/reopen6_source.py', ['--check']],
+  ['fix/reopen6_ovb.py', ['--check', 'academic-v2.json']],
+  ['fix/reopen6_sync.py', ['--check']],
 ]) {
   try {
     const out = execFileSync('python3', [script, ...args],

@@ -222,12 +222,12 @@ CUE_EDITS = [
 # Post-fix hand-read reject-pool pins (candidate generators on alt
 # routes, unique EN+cue): count + sha256 of sorted "EN\tcue" lines.
 POOL_PINS = {
-    "a_content_next": (479, "47fdd6bc64dea087ec8e47455494dbb4f2a3506a8d2029f6d34c2a18813e1d0c"),
+    "a_content_next": (480, "a6180a33f9cc68e1dad18a1dd9c3c8e9dda7bead6ed2247a3690f54bd25a7880"),  # REOPEN6 recount: completed cue "find a relevant section without working through every page" >> manually, hand-read complete
     "a_ambig_next": (97, "65b00bf7c67f2cbee48110a281e401785a08dbd07c952d45f1da7bfe62643302"),
     "a_more_next": (56, "4bdc8813e18e189a6b1c18a1aba5518bdcc3adea933c586e177f0edab074a057"),
     "b_turn_convert_transform": (18, "8f2d5d9f8b70ac770c493e54a90326c76848269641c36fb88228062512a09aba"),
     "c_true_particle": (11, "b97909ef26bc0ca32b820de766bbd28dcd6df0c97c04eb0a7fd5553bf715d243"),
-    "c_verb_particle": (67, "ce7d6a5043546d961b0f27dbbfbca63c9fd8db7e6c774bd85c50e7fb28db25f7"),
+    "c_verb_particle": (66, "f5bb97c2c27da598d81cac47a0e34d6746e8a8360dd0a8455c8786ac10ee96c6"),  # REOPEN6 recount: same completed cue leaves pool (through now inside cue)
     "c_particle_prep": (2, "4defbd14ceae2f383e041fbc9a51ab1c24a6cb5744acc2c663b23ceb69e1155c"),
     "d_give_offer_show": (77, "48b61fddeef9c1bdbb8cf776a48b1871c3b350dab979ccbcd088c5ce58702e93"),
     "e_transitive_final": (32, "9076746b65101fa1469b854bfd9952aaec796f037113639aef5b9ad06f28d00a"),

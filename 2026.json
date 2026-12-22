@@ -5070,7 +5070,7 @@
               "vi": "Người có triển vọng giữ được việc có thể cam kết chi trả tiền nhà mà không phải để dành đủ tiền cho mọi khoảng thời gian có thể mất thu nhập.",
               "idea": "Cụ thể hóa: Người có triển vọng giữ được việc có thể cam kết chi trả tiền nhà mà không phải để dành đủ tiền cho mọi khoảng thời gian có thể mất thu nhập (ý chính)",
               "words": [
-                "make a housing commitment without setting aside",
+                "make a housing commitment without setting aside enough money",
                 "cover every possible gap"
               ],
               "mark": "S4",
@@ -5326,7 +5326,7 @@
               "vi": "Người có triển vọng giữ được việc có thể cam kết chi trả tiền nhà mà không phải để dành đủ tiền cho mọi khoảng thời gian có thể mất thu nhập.",
               "idea": "Cụ thể hóa: Người có triển vọng giữ được việc có thể cam kết chi trả tiền nhà mà không phải để dành đủ tiền cho mọi khoảng thời gian có thể mất thu nhập (ý chính)",
               "words": [
-                "make a housing commitment without setting aside",
+                "make a housing commitment without setting aside enough money",
                 "cover every possible gap"
               ],
               "mark": "S4",
@@ -5978,7 +5978,7 @@
               "vi": "Người có triển vọng giữ được việc có thể cam kết chi trả tiền nhà mà không phải để dành đủ tiền cho mọi khoảng thời gian có thể mất thu nhập.",
               "idea": "Cụ thể hóa: Người có triển vọng giữ được việc có thể cam kết chi trả tiền nhà mà không phải để dành đủ tiền cho mọi khoảng thời gian có thể mất thu nhập (ý chính)",
               "words": [
-                "make a housing commitment without setting aside",
+                "make a housing commitment without setting aside enough money",
                 "cover every possible gap"
               ],
               "mark": "S4",
@@ -17569,7 +17569,7 @@
               "vi": "Kho lưu trữ có chức năng tìm kiếm cũng giúp sinh viên đến phần liên quan mà không phải dò từng trang.",
               "idea": "Cụ thể hóa: Kho lưu trữ có chức năng tìm kiếm cũng giúp sinh viên đến phần liên quan mà không phải dò từng trang (ý chính)",
               "words": [
-                "find a relevant section without working",
+                "find a relevant section without working through every page",
                 "working through every page"
               ],
               "mark": "S4",
@@ -17848,7 +17848,7 @@
               "vi": "Kho lưu trữ có chức năng tìm kiếm cũng giúp sinh viên đến phần liên quan mà không phải dò từng trang.",
               "idea": "Cụ thể hóa: Kho lưu trữ có chức năng tìm kiếm cũng giúp sinh viên đến phần liên quan mà không phải dò từng trang (ý chính)",
               "words": [
-                "find a relevant section without working",
+                "find a relevant section without working through every page",
                 "working through every page"
               ],
               "mark": "S4",
@@ -18524,7 +18524,7 @@
               "vi": "Kho lưu trữ có chức năng tìm kiếm cũng giúp sinh viên đến phần liên quan mà không phải dò từng trang.",
               "idea": "Cụ thể hóa: Kho lưu trữ có chức năng tìm kiếm cũng giúp sinh viên đến phần liên quan mà không phải dò từng trang (ý chính)",
               "words": [
-                "find a relevant section without working",
+                "find a relevant section without working through every page",
                 "working through every page"
               ],
               "mark": "S4",
@@ -33266,7 +33266,7 @@
               "idea": "Cụ thể hóa: Học viên có thể đọc lịch làm mẫu, tìm ca bị đổi và viết tin nhắn ngắn xác nhận khi nào có thể đến",
               "words": [
                 "read a sample work rota",
-                "write a short message confirming"
+                "write a short message confirming when they can attend"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
@@ -39469,7 +39469,7 @@
               "vi": "Nhiều người trẻ ưu tiên giáo dục, thăng tiến nghề nghiệp và ổn định tài chính trước khi lập gia đình.",
               "idea": "Lý do trực tiếp: Nhiều người trẻ ưu tiên giáo dục, thăng tiến nghề nghiệp và ổn định tài chính trước khi lập gia đình",
               "words": [
-                "financial stability before starting"
+                "financial stability before starting a family"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -43966,7 +43966,7 @@
               "vi": "Người ủng hộ ứng dụng robot cho rằng robot có thể hỗ trợ sự phát triển của con người bằng cách thực hiện công việc nguy hiểm, lặp lại và đòi hỏi độ chính xác cao hiệu quả hơn con người.",
               "idea": "Quan điểm này: Người ủng hộ ứng dụng robot cho rằng robot có thể hỗ trợ sự phát triển của con người bằng cách thực hiện công việc nguy hiểm, lặp lại và đòi hỏi độ chính xác cao hiệu quả hơn con người",
               "words": [
-                "human development by performing dangerous, repetitive"
+                "human development by performing dangerous, repetitive and highly precise tasks"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -44417,7 +44417,7 @@
               "vi": "Robot có thể hỗ trợ sự phát triển của con người bằng cách thực hiện công việc nguy hiểm, lặp lại và đòi hỏi độ chính xác cao hiệu quả hơn con người.",
               "idea": "Luận điểm chính: Robot có thể hỗ trợ sự phát triển của con người bằng cách thực hiện công việc nguy hiểm, lặp lại và đòi hỏi độ chính xác cao hiệu quả hơn con người",
               "words": [
-                "human development by performing dangerous, repetitive"
+                "human development by performing dangerous, repetitive and highly precise tasks"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -44600,7 +44600,7 @@
               "vi": "Người ủng hộ ứng dụng robot cho rằng robot có thể hỗ trợ sự phát triển của con người bằng cách thực hiện công việc nguy hiểm, lặp lại và đòi hỏi độ chính xác cao hiệu quả hơn con người.",
               "idea": "Quan điểm này: Người ủng hộ ứng dụng robot cho rằng robot có thể hỗ trợ sự phát triển của con người bằng cách thực hiện công việc nguy hiểm, lặp lại và đòi hỏi độ chính xác cao hiệu quả hơn con người",
               "words": [
-                "human development by performing dangerous, repetitive"
+                "human development by performing dangerous, repetitive and highly precise tasks"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",

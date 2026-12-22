@@ -1,5 +1,7 @@
 # Remaining issues — Language Lab academic-v2
 
+Status at reopen6 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `3e375f4` (reopen5); confirmation5 samples reopened C22, C18/C19, C28 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen6 table"), including the integrator flag pool because/when/if/since adjunct merges (same blocking shape as contrastive splits, fixed corpus-wide; legit designs §0.6), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen6 python guards 0; pins exact on synced data: movable 4,887 / precedence 20,418 / record vocab 7,376 / forms 5,090+5,151+2,635 / frame slots 23,643 / cue words 14,607 / cloze answers 9,421 / chips 3,998 / altOrdersChecked 2,297 / chunks 34,317 / equivalent groups 0); pipeline `reopen6_source -> reopen6_ovb -> reopen6_sync` from the `3e375f4` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0. Minor residuals §0.6 below; a confirmation sample of the reopened classes gates merge/deploy.
+
 Status at reopen5 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `24cf57c` (reopen4); confirmation4 samples reopened C22, C28, C32 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen5 table"), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (C32 mutations 17/17, reopen5 python guards 0; pins exact on synced data: movable 4,768 / precedence 20,410 / record vocab 7,376 / forms 4,956+5,017+2,524 / frame slots 23,643 / cue words 14,607 / cloze answers 9,421 / chips 3,998 / altOrdersChecked 2,297 / chunks 34,173 / equivalent groups 0); pipeline `reopen5_source -> reopen5_ovb -> reopen5_sync` from the `24cf57c` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0. Minor residuals §0.5 below; a confirmation sample of the reopened classes gates merge/deploy.
 
 Status at reopen4 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `be07042` (reopen3); confirmation3 samples reopened C18–C22, C25–C28, C32 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen4 table"), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen4 corpus guards 0, C32 mutations 13/13, reopen4 python guards 0; pins exact on synced data: movable 4,756 / precedence 20,399 / record vocab 7,376 / forms 4,943+5,004+2,514 / frame slots 23,643 / cue words 14,607 / cloze answers 9,421 / chips 3,998 / altOrdersChecked 2,297 / chunks 34,150); pipeline `reopen4_source -> reopen4_ovb -> reopen4_sync` from the `be07042` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0. Minor residuals §0.4 below; a confirmation sample of the reopened classes gates merge/deploy.
@@ -23,6 +25,47 @@ Status at class closure (2026-12-22) on `fix/language-lab-academic-v2`: round 42
 - **C24 cloze nulls**: 120/3,169 null records demonstrably contain a safe element; stored reason is now the honest rendered constant, no cloze added (5,125 pin kept).
 - **C25/C27 assembly**: final comma before by/when/if remains stylistic/scope-soft in some accepted orders; fronted without/by abstract-agent cases heuristic.
 - **C01/C06/C07/C08 kept pools**: nearest stance pair jac 0.33 distinct on hand-read; can→được implicit VI; 30 factual-premise intro1; de127 short conclusion restatement.
+
+## 0.6 Reopen6 minor residuals (record, do not chase)
+
+- **C22 flag pool legit designs (evidence)**: hand-sample
+  seed6006 because/when/if/since 15/15/15/5 plus every
+  narrowed/broad candidate hand-read. Left as design:
+  adjunct-role chunks already separate ("even if no major
+  company is based nearby.", "especially when enrolment
+  rises…", 15/15 if-sample), stacked subordinate adjuncts
+  ("where their size allows it, because…"), that/wh-clause
+  content ("that career plans need to be realistic because…",
+  "both when help is expected and how to offer it", "patients
+  decide when and where to seek treatment"), when-relative of
+  a noun ("sessions at times when people…can attend", "In an
+  age when texts can be kept…"), because-of PP ("different
+  outcomes because of an inherited condition;") and
+  since+gerund ("long gaps since licensing"). The blocking
+  subset (complement/VP/adverbial/PP + finite adjunct, e.g.
+  "an ornamental kitchen gadget because a countdown ends
+  tonight…", "traffic even when the family still drives…",
+  "residents more willing to contribute, since they can
+  see…") was fixed corpus-wide, not left here.
+- **C22 merely-because gerund complement**: 2025/de69
+  "punishing parents merely because their child offends;" in a
+  6-chunk part left merged (splitting exceeds the 3–6 chunk
+  contract without merging the main/concession chunks);
+  recorded for the confirmation sample.
+- **C22 other severed shapes**: reopen6_ovb guard pins the
+  confirmed signatures + narrowed detectors; other severed
+  shapes may remain (slice-declared).
+- **C18/C19 heuristic labels**: 44 slot diffs fixed; POS
+  ambiguities where context does not determine role remain
+  heuristic (§0).
+- **C28 reject pools**: complete gerund/NP cues hand-read
+  standalone (funding/housing/training nouns, object inside
+  cue with adjunct cut, basis for deciding/judging wh-clause);
+  reject pools pinned in reopen6_source.
+- **Integrator sample**: 25 rechunk specs (seed6007) + 25 cue
+  copies (seed6008) + 25 label diffs (seed6009) + 25 fronting
+  orders (seed6010) hand-read, no finding; not a completeness
+  claim.
 
 ## 0.5 Reopen5 minor residuals (record, do not chase)
 
