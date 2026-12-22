@@ -795,6 +795,27 @@ def verbatim(en, cue):
     return re.search(r"(?<![A-Za-z])" + re.escape(cue) + r"(?![A-Za-z])",
                      en, re.I) is not None
 
+# Round-35 edit targets later rounds rewrote again (de48
+# conclusion round 36, de61/de30 intro1 round 35 sync mirrors,
+# de37 intro1 round 37): rerun on the current tree reports
+# SUPERSEDED, not UNMATCHED, with changes=0.
+SUPERSEDED_EN = {
+    "On balance, individuals remain responsible for their "
+    "daily choices, but governments should ensure that "
+    "citizens have access to healthy food and lifestyles by "
+    "changing the conditions that make healthy choices "
+    "possible at scale.",
+    "Some people argue that being unemployed is preferable "
+    "to having a job that brings no satisfaction.",
+    "Young offenders who commit serious crimes should "
+    "receive the same punishment as adults, some people "
+    "believe.",
+    "Arts subjects tend to attract girls, whereas science "
+    "subjects are more often chosen by boys, in many "
+    "countries.",
+}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -819,7 +840,17 @@ def main():
                 already += 1
         print(f"{pid} edit matched={matched} already={already} :: {old_en[:70]}")
         if not matched and not already:
-            print(f"  UNMATCHED {pid} [{path_contains}]: {old_en}", file=sys.stderr)
+            if old_en in SUPERSEDED_EN:
+                # Later hand rounds rewrote this record again, so
+                # neither the round-35 old nor new EN survives on
+                # the current tree; changes stay 0.  On the
+                # 7d275c5 base this branch never triggers (the
+                # edit matches there), so the round-35 pipeline
+                # still reproduces a546f47 byte-exact.
+                print(f"  SUPERSEDED by later round {pid} "
+                      f"[{path_contains}]: {old_en[:70]}")
+            else:
+                print(f"  UNMATCHED {pid} [{path_contains}]: {old_en}", file=sys.stderr)
     for pid, old_cue, new_cue in CUE_PAIRS:
         n = skipped = 0
         for path, r in records(data, pid):

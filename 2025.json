@@ -2681,7 +2681,7 @@
               "vi": "Qua nhiều lượt chơi, người chơi có thể học cách dự đoán những đánh đổi và điều chỉnh kế hoạch khi một ràng buộc mới làm thay đổi lựa chọn phù hợp nhất.",
               "idea": "Hệ quả: Người chơi có thể học cách dự đoán những đánh đổi và điều chỉnh kế hoạch khi một ràng buộc mới làm thay đổi lựa chọn phù hợp nhất",
               "words": [
-                "new constraint changes"
+                "changes which option is most useful"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -2693,7 +2693,7 @@
               "vi": "Ví dụ, trong trò chơi xây thành phố, trẻ có thể nhận ra rằng dùng hết ngân sách làm đường sẽ không còn đủ tiền cho dịch vụ công, rồi đổi kế hoạch ở lượt sau.",
               "idea": "Minh họa: Ví dụ, trong trò chơi xây thành phố, trẻ có thể nhận ra rằng dùng hết ngân sách làm đường sẽ không còn đủ tiền cho dịch vụ công, rồi đổi kế hoạch ở lượt sau",
               "words": [
-                "public services and plan"
+                "plan the next round differently"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -3552,16 +3552,16 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While I acknowledge that university education remains essential for certain advanced professions, I largely agree that governments should spend more on vocational training for practical work than on university education, because it directly addresses practical labour-market needs.",
-            "vi": "Dù thừa nhận giáo dục đại học vẫn thiết yếu cho một số ngành nghề chuyên sâu, tôi phần lớn đồng ý rằng chính phủ nên chi nhiều hơn cho đào tạo nghề phục vụ công việc thực tiễn so với giáo dục đại học, vì nó trực tiếp giải quyết nhu cầu thực tiễn của thị trường lao động.",
-            "idea": "Lập trường của bài: Dù thừa nhận giáo dục đại học vẫn thiết yếu cho một số ngành nghề chuyên sâu, tôi phần lớn đồng ý rằng chính phủ nên chi nhiều hơn cho đào tạo nghề phục vụ công việc thực tiễn so với giáo dục đại học, vì nó trực tiếp giải quyết nhu cầu thực tiễn của thị trường lao động",
+            "en": "While I acknowledge that university education remains essential for certain advanced professions, I largely agree that governments should spend more on skills and vocational training for practical work than on university education, because it directly addresses practical labour-market needs.",
+            "vi": "Dù thừa nhận giáo dục đại học vẫn thiết yếu cho một số ngành nghề chuyên sâu, tôi phần lớn đồng ý rằng chính phủ nên chi nhiều hơn cho kỹ năng và đào tạo nghề phục vụ công việc thực tiễn so với giáo dục đại học, vì nó trực tiếp giải quyết nhu cầu thực tiễn của thị trường lao động.",
+            "idea": "Lập trường của bài: phần lớn đồng ý chi nhiều hơn cho kỹ năng, đào tạo nghề thực tiễn so với đại học",
             "words": [
               "largely agree",
-              "vocational training for practical work"
+              "skills and vocational training for practical work"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While I acknowledge that [nội dung] remains essential for certain advanced professions, I largely agree that governments should spend more on vocational training for practical work than on [nội dung], because it directly addresses practical [nội dung] needs."
+            "structure": "While I acknowledge that [nội dung] remains essential for certain advanced professions, I largely agree that governments should spend more on skills and vocational training for practical work than on [nội dung], because it directly addresses practical [nội dung] needs."
           }
         },
         "conclusion": {
@@ -4568,15 +4568,16 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "I completely agree because investing more in vocational education can meet specific labour shortages and offer a shorter route into work for learners who do not need a lengthy academic degree.",
-            "vi": "Tôi hoàn toàn đồng ý vì đầu tư thêm vào đào tạo nghề có thể đáp ứng nhu cầu lao động cụ thể và tạo con đường đi làm ngắn hơn cho những người không cần bằng đại học dài hạn.",
-            "idea": "Lập trường của bài: Tôi hoàn toàn đồng ý vì đầu tư thêm vào đào tạo nghề có thể đáp ứng nhu cầu lao động cụ thể và tạo con đường đi làm ngắn hơn cho những người không cần bằng đại học dài hạn (ý chính)",
+            "en": "I completely agree that governments should spend more on skills and vocational training for practical work than on university education, because investing more in vocational education can meet specific labour shortages and offer a shorter route into work for learners who do not need a lengthy academic degree.",
+            "vi": "Tôi hoàn toàn đồng ý rằng chính phủ nên chi nhiều hơn cho kỹ năng và đào tạo nghề phục vụ công việc thực tiễn so với giáo dục đại học, vì đầu tư thêm vào đào tạo nghề có thể đáp ứng nhu cầu lao động cụ thể và tạo con đường đi làm ngắn hơn cho những người không cần bằng đại học dài hạn.",
+            "idea": "Lập trường của bài: hoàn toàn đồng ý chi nhiều hơn cho kỹ năng, đào tạo nghề so với đại học; đáp ứng thiếu lao động, đi làm ngắn hơn",
             "words": [
-              "labour shortages"
+              "completely agree",
+              "more on skills and vocational training for practical work than on university education"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "I completely agree because investing more in vocational [nội dung] can meet specific [nội dung] shortages and offer a shorter [nội dung] into work for learners who do not need a [nội dung] academic [nội dung]."
+            "structure": "I completely agree that governments should spend more on skills and vocational training for practical [nội dung] than on university [nội dung], because investing more in vocational [nội dung] can meet specific [nội dung] shortages and offer a shorter [nội dung] into work for learners who do not need a [nội dung] academic [nội dung]."
           }
         },
         "conclusion": {
@@ -6248,7 +6249,7 @@
               "vi": "Thiết bị gia dụng đáng tin cậy có thể khiến việc vệ sinh thường ngày và bảo quản thực phẩm an toàn trở nên dễ thực hiện hơn.",
               "idea": "Cơ chế: Thiết bị gia dụng đáng tin cậy có thể khiến việc vệ sinh thường ngày và bảo quản thực phẩm an toàn trở nên dễ thực hiện hơn (ý chính)",
               "words": [
-                "Reliable household equipment"
+                "make routine cleaning and food storage easier to manage safely"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -6272,7 +6273,7 @@
               "vi": "Sự linh hoạt này giảm áp lực hằng ngày và giúp việc sắp xếp bữa ăn theo lịch làm việc hoặc học tập khả thi hơn.",
               "idea": "Hệ quả: Sự linh hoạt này giảm áp lực hằng ngày và giúp việc sắp xếp bữa ăn theo lịch làm việc hoặc học tập khả thi hơn (ý chính)",
               "words": [
-                "daily pressure"
+                "reduces daily pressure and makes planning meals"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -8386,15 +8387,15 @@
           "primary": {
             "b1s1": {
               "section": "body1",
-              "en": "Producing food domestically offers clear advantages, particularly in terms of national security and economic independence.",
-              "vi": "Sản xuất lương thực trong nước mang lại lợi thế rõ ràng, đặc biệt về an ninh quốc gia và độc lập kinh tế.",
-              "idea": "Luận điểm chính: Sản xuất lương thực trong nước mang lại lợi thế rõ ràng, đặc biệt về an ninh quốc gia và độc lập kinh tế",
+              "en": "Admittedly, producing food domestically does offer clear advantages, particularly in terms of national security and economic independence.",
+              "vi": "Phải thừa nhận rằng sản xuất lương thực trong nước quả thực mang lại lợi thế rõ ràng, đặc biệt về an ninh quốc gia và độc lập kinh tế.",
+              "idea": "Nhượng bộ: sản xuất lương thực trong nước có lợi thế về an ninh quốc gia và độc lập kinh tế",
               "words": [
                 "national security and economic independence"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Producing [nội dung] domestically offers clear advantages, particularly in terms of national [nội dung] and economic [nội dung]."
+              "structure": "Admittedly, producing [nội dung] domestically does offer clear advantages, particularly in terms of national [nội dung] and economic [nội dung]."
             },
             "b1s2": {
               "section": "body1",
@@ -8449,15 +8450,15 @@
           "g7_full_capacity": {
             "b1s1": {
               "section": "body1",
-              "en": "Producing food domestically offers clear advantages, particularly in terms of national security and economic independence.",
-              "vi": "Sản xuất lương thực trong nước mang lại lợi thế rõ ràng, đặc biệt về an ninh quốc gia và độc lập kinh tế.",
-              "idea": "Luận điểm chính: Sản xuất lương thực trong nước mang lại lợi thế rõ ràng, đặc biệt về an ninh quốc gia và độc lập kinh tế",
+              "en": "Admittedly, producing food domestically does offer clear advantages, particularly in terms of national security and economic independence.",
+              "vi": "Phải thừa nhận rằng sản xuất lương thực trong nước quả thực mang lại lợi thế rõ ràng, đặc biệt về an ninh quốc gia và độc lập kinh tế.",
+              "idea": "Nhượng bộ: sản xuất lương thực trong nước có lợi thế về an ninh quốc gia và độc lập kinh tế",
               "words": [
                 "national security and economic independence"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Producing [nội dung] domestically offers clear advantages, particularly in terms of national [nội dung] and economic [nội dung]."
+              "structure": "Admittedly, producing [nội dung] domestically does offer clear advantages, particularly in terms of national [nội dung] and economic [nội dung]."
             },
             "b1s2": {
               "section": "body1",
@@ -8804,7 +8805,7 @@
               "vi": "Ví dụ, trồng cây cần nhiều nước ở vùng khô hạn có thể đòi hỏi tưới tiêu tốn kém và trợ cấp chỉ để duy trì sản lượng.",
               "idea": "Minh họa: Trồng cây cần nhiều nước ở vùng khô hạn có thể đòi hỏi tưới tiêu tốn kém và trợ cấp chỉ để duy trì sản lượng",
               "words": [
-                "require expensive irrigation"
+                "require expensive irrigation and subsidies merely to maintain output"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -9038,7 +9039,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Careers such as [nội dung], and engineering require years of focused study and rigorous training to achieve professional [nội dung]."
+              "structure": "Careers such as [nội dung], law, and engineering require years of focused study and rigorous training to achieve professional [nội dung]."
             },
             "b1s3": {
               "section": "body1",
@@ -9102,7 +9103,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Careers such as [nội dung], and engineering require years of focused study and rigorous training to achieve professional [nội dung]."
+              "structure": "Careers such as [nội dung], law, and engineering require years of focused study and rigorous training to achieve professional [nội dung]."
             },
             "b1g7_de10_largely_agree_body1_g7_full_research_3": {
               "section": "body1",
@@ -9620,7 +9621,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Careers such as [nội dung], and engineering require years of focused study and rigorous training to achieve professional [nội dung], yet a [nội dung] contains only a fixed [nội dung] of terms and advising appointments cannot simply be expanded."
+              "structure": "Careers such as [nội dung], law, and engineering require years of focused study and rigorous training to achieve professional [nội dung], yet a [nội dung] contains only a fixed [nội dung] of terms and advising appointments cannot simply be expanded."
             },
             "b2s3": {
               "section": "body2",
@@ -9688,7 +9689,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Careers such as [nội dung], and engineering require years of focused study and rigorous training to achieve professional [nội dung], yet a [nội dung] contains only a fixed [nội dung] of terms and advising appointments cannot simply be expanded."
+              "structure": "Careers such as [nội dung], law, and engineering require years of focused study and rigorous training to achieve professional [nội dung], yet a [nội dung] contains only a fixed [nội dung] of terms and advising appointments cannot simply be expanded."
             },
             "b2g7_de10_largely_disagree_body2_g7_full_research_3": {
               "section": "body2",
@@ -9933,7 +9934,7 @@
               "vi": "Đại học nên khuyến khích học rộng hơn bên cạnh lĩnh vực chính vì nó cũng chuẩn bị cho sinh viên thích nghi với thị trường việc làm thay đổi nhanh chóng và các ngành công nghiệp mới nổi.",
               "idea": "Luận điểm chính: Đại học nên khuyến khích học rộng hơn bên cạnh lĩnh vực chính vì nó cũng chuẩn bị cho sinh viên thích nghi với thị trường việc làm thay đổi nhanh chóng và các ngành công nghiệp mới nổi",
               "words": [
-                "broader study",
+                "encourage broader study in addition to a main field",
                 "rapidly changing job markets"
               ],
               "mark": "S1",
@@ -9946,8 +9947,8 @@
               "vi": "Vai trò nghề nghiệp và công nghệ thay đổi nhanh, vì vậy sinh viên tốt nghiệp có thể phải chuyển sang những nghề chưa tồn tại khi họ bắt đầu đại học.",
               "idea": "Lý do trực tiếp: Vai trò nghề nghiệp và công nghệ thay đổi nhanh, vì vậy sinh viên tốt nghiệp có thể phải chuyển sang những nghề chưa tồn tại khi họ bắt đầu đại học",
               "words": [
-                "Job roles",
-                "change quickly"
+                "move into occupations that did not exist",
+                "Job roles and technologies change quickly"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -9997,7 +9998,7 @@
               "vi": "Đại học nên khuyến khích học rộng hơn bên cạnh lĩnh vực chính vì nó cũng chuẩn bị cho sinh viên thích nghi với thị trường việc làm thay đổi nhanh chóng và các ngành công nghiệp mới nổi.",
               "idea": "Luận điểm chính: Đại học nên khuyến khích học rộng hơn bên cạnh lĩnh vực chính vì nó cũng chuẩn bị cho sinh viên thích nghi với thị trường việc làm thay đổi nhanh chóng và các ngành công nghiệp mới nổi",
               "words": [
-                "broader study",
+                "encourage broader study in addition to a main field",
                 "rapidly changing job markets"
               ],
               "mark": "S1",
@@ -10010,8 +10011,8 @@
               "vi": "Vai trò nghề nghiệp và công nghệ thay đổi nhanh, vì vậy sinh viên tốt nghiệp có thể phải chuyển sang những nghề chưa tồn tại khi họ bắt đầu đại học.",
               "idea": "Lý do trực tiếp: Vai trò nghề nghiệp và công nghệ thay đổi nhanh, vì vậy sinh viên tốt nghiệp có thể phải chuyển sang những nghề chưa tồn tại khi họ bắt đầu đại học",
               "words": [
-                "Job roles",
-                "change quickly"
+                "move into occupations that did not exist",
+                "Job roles and technologies change quickly"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -10035,7 +10036,7 @@
               "vi": "Ví dụ, sinh viên sinh học học một môn lập trình cơ bản có thể phát hiện mình quan tâm đến phân tích dữ liệu y tế.",
               "idea": "Minh họa: Sinh viên sinh học học một môn lập trình cơ bản có thể phát hiện mình quan tâm đến phân tích dữ liệu y tế",
               "words": [
-                "basic programming course"
+                "discover an interest in analysing medical data"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -10047,7 +10048,7 @@
               "vi": "Sự tiếp xúc bổ sung đó mở ra hướng đào tạo tiếp theo có cơ sở thay vì buộc sinh viên đổi hoàn toàn bằng cấp.",
               "idea": "Hệ quả: Sự tiếp xúc bổ sung đó mở ra hướng đào tạo tiếp theo có cơ sở thay vì buộc sinh viên đổi hoàn toàn bằng cấp (ý chính)",
               "words": [
-                "additional exposure"
+                "creates an informed route into further training"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -10133,7 +10134,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Careers such as [nội dung], and engineering require years of focused study and rigorous training to achieve professional [nội dung]."
+              "structure": "Careers such as [nội dung], law, and engineering require years of focused study and rigorous training to achieve professional [nội dung]."
             },
             "b1s3": {
               "section": "body1",
@@ -10197,7 +10198,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Careers such as [nội dung], and engineering require years of focused study and rigorous training to achieve professional [nội dung]."
+              "structure": "Careers such as [nội dung], law, and engineering require years of focused study and rigorous training to achieve professional [nội dung]."
             },
             "b1g7_n23_de10_completely_disagree_body1_distinct_s3": {
               "section": "body1",
@@ -10259,7 +10260,7 @@
               "vi": "Nghiên cứu ở tuyến đầu của y học, kỹ thuật hoặc khoa học đòi hỏi kiến thức chi tiết về những phương pháp và khái niệm cần nhiều năm để thành thạo.",
               "idea": "Lý do trực tiếp: Nghiên cứu ở tuyến đầu của y học, kỹ thuật hoặc khoa học đòi hỏi kiến thức chi tiết về những phương pháp và khái niệm cần nhiều năm để thành thạo",
               "words": [
-                "detailed knowledge of methods",
+                "detailed knowledge of methods and concepts",
                 "frontier of medicine"
               ],
               "mark": "S2",
@@ -10325,7 +10326,7 @@
               "vi": "Nghiên cứu ở tuyến đầu của y học, kỹ thuật hoặc khoa học đòi hỏi kiến thức chi tiết về những phương pháp và khái niệm cần nhiều năm để thành thạo.",
               "idea": "Lý do trực tiếp: Nghiên cứu ở tuyến đầu của y học, kỹ thuật hoặc khoa học đòi hỏi kiến thức chi tiết về những phương pháp và khái niệm cần nhiều năm để thành thạo",
               "words": [
-                "detailed knowledge of methods",
+                "detailed knowledge of methods and concepts",
                 "frontier of medicine"
               ],
               "mark": "S2",
@@ -12188,7 +12189,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "A capped [nội dung] budget can run alongside protected funding for essential services such as [nội dung], and transport [nội dung]."
+              "structure": "A capped [nội dung] budget can run alongside protected funding for essential services such as [nội dung], education, and transport [nội dung]."
             },
             "b1s3": {
               "section": "body1",
@@ -12252,7 +12253,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "A capped [nội dung] budget can run alongside protected funding for essential services such as [nội dung], and transport [nội dung]."
+              "structure": "A capped [nội dung] budget can run alongside protected funding for essential services such as [nội dung], education, and transport [nội dung]."
             },
             "b1g7_de13_largely_agree_body1_g7_full_maintenance_3": {
               "section": "body1",
@@ -12753,7 +12754,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Limited public funds must first be allocated to essential services such as [nội dung], and transport [nội dung]."
+              "structure": "Limited public funds must first be allocated to essential services such as [nội dung], education, and transport [nội dung]."
             },
             "b2s3": {
               "section": "body2",
@@ -12817,7 +12818,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Limited public funds must first be allocated to essential services such as [nội dung], and transport [nội dung]."
+              "structure": "Limited public funds must first be allocated to essential services such as [nội dung], education, and transport [nội dung]."
             },
             "b2g7_de13_largely_disagree_body2_g7_full_maintenance_3": {
               "section": "body2",
@@ -13254,7 +13255,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Limited public funds must first be allocated to essential services such as [nội dung], and transport [nội dung]."
+              "structure": "Limited public funds must first be allocated to essential services such as [nội dung], education, and transport [nội dung]."
             },
             "b1s3": {
               "section": "body1",
@@ -13318,7 +13319,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Limited public funds must first be allocated to essential services such as [nội dung], and transport [nội dung]."
+              "structure": "Limited public funds must first be allocated to essential services such as [nội dung], education, and transport [nội dung]."
             },
             "b1g7_n24_de13_completely_disagree_body1_alt_s3": {
               "section": "body1",
@@ -31619,7 +31620,7 @@
               "vi": "Báo cáo minh bạch giúp khách phân biệt kết quả được kiểm chứng độc lập với tuyên bố chỉ do chính đơn vị cung cấp đưa ra.",
               "idea": "Cơ chế: Báo cáo minh bạch giúp khách phân biệt kết quả được kiểm chứng độc lập với tuyên bố chỉ do chính đơn vị cung cấp đưa ra (ý chính)",
               "words": [
-                "distinguish independently checked performance from claims"
+                "distinguish independently checked performance from claims made solely by an operator itself"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -31631,7 +31632,7 @@
               "vi": "Khách lưu trú có thể chọn nơi công bố đánh giá độc lập về xử lý nước và rác thải thay vì tin vào nhãn xanh.",
               "idea": "Minh họa: Khách lưu trú có thể chọn nơi công bố đánh giá độc lập về xử lý nước và rác thải thay vì tin vào nhãn xanh (ý chính)",
               "words": [
-                "waste management"
+                "independent assessments of water treatment and waste management"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -31877,7 +31878,7 @@
               "vi": "Nền tảng mạng cho phép tiêu đề gây hiểu lầm được sao chép rộng trước khi nhà báo hay cơ quan công xác minh nhận định bên dưới.",
               "idea": "Cơ chế: Nền tảng mạng cho phép tiêu đề gây hiểu lầm được sao chép rộng trước khi nhà báo hay cơ quan công xác minh nhận định bên dưới (ý chính)",
               "words": [
-                "misleading headline",
+                "allow a misleading headline to be copied widely",
                 "verified the underlying claim"
               ],
               "mark": "S3",
@@ -31890,7 +31891,7 @@
               "vi": "Trong tình huống khẩn cấp, bức ảnh cũ bị lan truyền như bằng chứng mới có thể khiến người dân tránh con đường thực tế vẫn thông suốt.",
               "idea": "Minh họa: Trong tình huống khẩn cấp, bức ảnh cũ bị lan truyền như bằng chứng mới có thể khiến người dân tránh con đường thực tế vẫn thông suốt",
               "words": [
-                "current evidence"
+                "old photograph circulated as current evidence"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -31902,7 +31903,7 @@
               "vi": "Đính chính có thể đến sau và tiếp cận ít người hơn, khiến quyết định vẫn chịu ảnh hưởng của ấn tượng sai ban đầu.",
               "idea": "Hệ quả: Đính chính có thể đến sau và tiếp cận ít người hơn, khiến quyết định vẫn chịu ảnh hưởng của ấn tượng sai ban đầu",
               "words": [
-                "first inaccurate impression"
+                "decisions influenced by the first inaccurate impression"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -32237,8 +32238,8 @@
               "vi": "Người trẻ phạm tội nghiêm trọng nên bị phạt giống như người trưởng thành phạm tội nghiêm trọng.",
               "idea": "Luận điểm chính: Người trẻ phạm tội nghiêm trọng nên bị phạt giống như người trưởng thành phạm tội nghiêm trọng (ý chính)",
               "words": [
-                "serious crimes",
-                "same way as adults"
+                "Young people who commit serious crimes",
+                "punished in the same way as adults"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -32302,8 +32303,8 @@
               "vi": "Người trẻ phạm tội nghiêm trọng nên bị phạt giống như người trưởng thành phạm tội nghiêm trọng.",
               "idea": "Luận điểm chính: Người trẻ phạm tội nghiêm trọng nên bị phạt giống như người trưởng thành phạm tội nghiêm trọng (ý chính)",
               "words": [
-                "serious crimes",
-                "same way as adults"
+                "Young people who commit serious crimes",
+                "punished in the same way as adults"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -32369,8 +32370,8 @@
               "vi": "Xã hội cũng có lợi ích chính đáng trong việc áp dụng cùng mức phạt cho người trẻ phạm tội nghiêm trọng như cho người trưởng thành phạm tội đó.",
               "idea": "Luận điểm chính: Xã hội cũng có lợi ích chính đáng trong việc áp dụng cùng mức phạt cho người trẻ phạm tội nghiêm trọng như cho người trưởng thành phạm tội đó (ý chính)",
               "words": [
-                "the same punishment",
-                "serious crimes"
+                "applying the same punishment to young people who commit serious crimes",
+                "as to adults who commit them"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -32436,8 +32437,8 @@
               "vi": "Xã hội cũng có lợi ích chính đáng trong việc áp dụng cùng mức phạt cho người trẻ phạm tội nghiêm trọng như cho người trưởng thành phạm tội đó.",
               "idea": "Luận điểm chính: Xã hội cũng có lợi ích chính đáng trong việc áp dụng cùng mức phạt cho người trẻ phạm tội nghiêm trọng như cho người trưởng thành phạm tội đó (ý chính)",
               "words": [
-                "the same punishment",
-                "serious crimes"
+                "applying the same punishment to young people who commit serious crimes",
+                "as to adults who commit them"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -32463,7 +32464,7 @@
               "idea": "Cơ chế: Bảo vệ cộng đồng là lý do bổ sung, không phải điều kiện: khi người phạm tội trẻ còn gây nguy cơ tiếp diễn, việc giám sát an toàn thuộc mức phạt dành cho người trưởng thành có thể ngăn những vụ tấn công khác",
               "words": [
                 "an additional reason, not a condition",
-                "continuing danger"
+                "prevent further attacks"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -32475,8 +32476,8 @@
               "vi": "Ví dụ, sau một vụ hành hung nghiêm trọng lần đầu, tòa nên áp cùng mức phạt như đối với người trưởng thành, với chương trình giáo dục và trị liệu có cấu trúc được cung cấp trong khuôn khổ mức phạt đó chứ không thay thế nó.",
               "idea": "Minh họa: Ví dụ, sau một vụ hành hung nghiêm trọng lần đầu, tòa nên áp cùng mức phạt như đối với người trưởng thành, với chương trình giáo dục và trị liệu có cấu trúc được cung cấp trong khuôn khổ mức phạt đó chứ không thay thế nó",
               "words": [
-                "the same penalty",
-                "structured education and treatment"
+                "impose the same penalty as for an adult",
+                "provided within that penalty rather than instead of it"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -32488,8 +32489,8 @@
               "vi": "Cách xử lý đó xử lý mọi tội nghiêm trọng do người trẻ thực hiện một cách nhất quán, đồng thời bảo vệ các nạn nhân tiềm năng khi nguy cơ còn tiếp diễn.",
               "idea": "Hệ quả: Cách xử lý đó xử lý mọi tội nghiêm trọng do người trẻ thực hiện một cách nhất quán, đồng thời bảo vệ các nạn nhân tiềm năng khi nguy cơ còn tiếp diễn (ý chính)",
               "words": [
-                "every serious offence",
-                "also protecting potential victims"
+                "treats every serious offence by a young person consistently",
+                "protecting potential victims where a danger continues"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -32500,16 +32501,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "It is sometimes argued that young offenders who commit serious crimes should receive the same punishment as adults.",
-            "vi": "Đôi khi có ý kiến cho rằng người trẻ phạm tội nghiêm trọng nên nhận hình phạt giống người trưởng thành.",
-            "idea": "Diễn đạt lại đề: có ý kiến người trẻ phạm tội nghiêm trọng nên bị phạt giống người trưởng thành",
+            "en": "Some people believe that young people who commit serious crimes should face exactly the same punishment as adults.",
+            "vi": "Một số người tin rằng người trẻ phạm tội nghiêm trọng nên bị phạt giống như người trưởng thành.",
+            "idea": "Diễn đạt lại đề: một số người tin người trẻ phạm tội nghiêm trọng nên bị phạt giống người trưởng thành",
             "words": [
-              "young offenders who commit serious crimes",
-              "receive the same punishment as adults"
+              "young people who commit serious crimes",
+              "face exactly the same punishment as adults"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "It is sometimes argued that young [nội dung] who commit serious crimes should receive the same punishment as adults."
+            "structure": "Some people believe that young [nội dung] who commit serious crimes should face exactly the same [nội dung] as adults."
           },
           "intro2": {
             "section": "intro",
@@ -32815,16 +32816,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "It is sometimes argued that young offenders who commit serious crimes should receive the same punishment as adults.",
-            "vi": "Đôi khi có ý kiến cho rằng người trẻ phạm tội nghiêm trọng nên nhận hình phạt giống người trưởng thành.",
-            "idea": "Diễn đạt lại đề: có ý kiến người trẻ phạm tội nghiêm trọng nên bị phạt giống người trưởng thành",
+            "en": "Some people believe that young people who commit serious crimes should face exactly the same punishment as adults.",
+            "vi": "Một số người tin rằng người trẻ phạm tội nghiêm trọng nên bị phạt giống như người trưởng thành.",
+            "idea": "Diễn đạt lại đề: một số người tin người trẻ phạm tội nghiêm trọng nên bị phạt giống người trưởng thành",
             "words": [
-              "young offenders who commit serious crimes",
-              "receive the same punishment as adults"
+              "young people who commit serious crimes",
+              "face exactly the same punishment as adults"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "It is sometimes argued that young [nội dung] who commit serious crimes should receive the same punishment as adults."
+            "structure": "Some people believe that young [nội dung] who commit serious crimes should face exactly the same [nội dung] as adults."
           },
           "intro2": {
             "section": "intro",
@@ -32928,15 +32929,16 @@
             },
             "b1s5": {
               "section": "body1",
-              "en": "For example, a town that redesigns a dangerous junction and enforces its speed limits consistently can reduce serious crashes at that junction without changing the legal driving age.",
-              "vi": "Ví dụ, một thị trấn thiết kế lại ngã tư nguy hiểm và thực thi giới hạn tốc độ một cách nhất quán có thể giảm số vụ tai nạn nghiêm trọng tại ngã tư đó mà không cần thay đổi độ tuổi lái xe hợp pháp.",
-              "idea": "Minh họa: Một thị trấn thiết kế lại ngã tư nguy hiểm và thực thi giới hạn tốc độ một cách nhất quán có thể giảm số vụ tai nạn nghiêm trọng tại ngã tư đó mà không cần thay đổi độ tuổi lái xe hợp pháp",
+              "en": "For example, a town that redesigns a dangerous junction and enforces its speed limits consistently can reduce serious crashes at that junction, yet that gain does not make it safe for the youngest teenagers to drive independently on every other road; a higher age limit is still needed alongside such measures.",
+              "vi": "Ví dụ, một thị trấn thiết kế lại ngã tư nguy hiểm và thực thi giới hạn tốc độ nhất quán có thể giảm tai nạn nghiêm trọng tại ngã tư đó, nhưng lợi ích ấy không khiến việc thiếu niên nhỏ tuổi nhất tự lái trên mọi con đường khác trở nên an toàn; giới hạn tuổi cao hơn vẫn cần thiết bên cạnh những biện pháp như vậy.",
+              "idea": "Minh họa có giới hạn: sửa ngã tư giảm tai nạn tại đó nhưng không thay thế nâng tuổi lái xe",
               "words": [
-                "legal driving age"
+                "redesigns a dangerous junction",
+                "a higher age limit is still needed"
               ],
               "mark": "S5",
               "title": "Minh họa",
-              "structure": "For example, a [nội dung] that redesigns a dangerous junction and enforces its speed limits consistently can reduce serious crashes at that [nội dung] without changing the legal driving [nội dung]."
+              "structure": "For example, a [nội dung] that redesigns a dangerous junction and enforces its speed limits consistently can reduce serious crashes at that [nội dung], yet that gain does not make it safe for the youngest teenagers to drive independently on every other road; a higher age limit is still needed alongside such measures."
             }
           },
           "g7_n14_broad_safety_1": {
@@ -38845,7 +38847,7 @@
               "vi": "Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó.",
               "idea": "Lý do trực tiếp: Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó",
               "words": [
-                "natural aptitude"
+                "point to unusually rapid progress as evidence of individual differences"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -38896,7 +38898,7 @@
               "vi": "Ví dụ, hai người được dạy cùng một bài nhạc có thể khác nhau về mức độ dễ dàng nhận ra giai điệu; người ủng hộ năng khiếu coi điều này là lý do hướng dẫn không tạo ra kết quả ngang nhau.",
               "idea": "Minh họa: Ví dụ, hai người được dạy cùng một bài nhạc có thể khác nhau về mức độ dễ dàng nhận ra giai điệu; người ủng hộ năng khiếu coi điều này là lý do hướng dẫn không tạo ra kết quả ngang nhau",
               "words": [
-                "equal outcomes"
+                "instruction does not produce equal outcomes"
               ],
               "mark": "S6",
               "title": "Minh họa",
@@ -38923,7 +38925,7 @@
               "vi": "Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó.",
               "idea": "Lý do trực tiếp: Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó",
               "words": [
-                "natural aptitude"
+                "point to unusually rapid progress as evidence of individual differences"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -38959,7 +38961,7 @@
               "vi": "Ví dụ, hai người được dạy cùng một bài nhạc có thể khác nhau về mức độ dễ dàng nhận ra giai điệu; người ủng hộ năng khiếu coi điều này là lý do hướng dẫn không tạo ra kết quả ngang nhau.",
               "idea": "Minh họa: Ví dụ, hai người được dạy cùng một bài nhạc có thể khác nhau về mức độ dễ dàng nhận ra giai điệu; người ủng hộ năng khiếu coi điều này là lý do hướng dẫn không tạo ra kết quả ngang nhau",
               "words": [
-                "equal outcomes"
+                "instruction does not produce equal outcomes"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -38986,7 +38988,7 @@
               "vi": "Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó.",
               "idea": "Lý do trực tiếp: Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó",
               "words": [
-                "natural aptitude"
+                "point to unusually rapid progress as evidence of individual differences"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -39407,7 +39409,7 @@
               "vi": "Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó.",
               "idea": "Lý do trực tiếp: Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó",
               "words": [
-                "natural aptitude"
+                "point to unusually rapid progress as evidence of individual differences"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -39459,7 +39461,7 @@
               "vi": "Ví dụ, hai người được dạy cùng một bài nhạc có thể khác nhau về mức độ dễ dàng nhận ra giai điệu; người ủng hộ năng khiếu coi điều này là lý do hướng dẫn không tạo ra kết quả ngang nhau.",
               "idea": "Minh họa: Ví dụ, hai người được dạy cùng một bài nhạc có thể khác nhau về mức độ dễ dàng nhận ra giai điệu; người ủng hộ năng khiếu coi điều này là lý do hướng dẫn không tạo ra kết quả ngang nhau",
               "words": [
-                "equal outcomes"
+                "instruction does not produce equal outcomes"
               ],
               "mark": "S6",
               "title": "Minh họa",
@@ -39486,7 +39488,7 @@
               "vi": "Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó.",
               "idea": "Lý do trực tiếp: Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó",
               "words": [
-                "natural aptitude"
+                "point to unusually rapid progress as evidence of individual differences"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -39522,7 +39524,7 @@
               "vi": "Ví dụ, hai người được dạy cùng một bài nhạc có thể khác nhau về mức độ dễ dàng nhận ra giai điệu; người ủng hộ năng khiếu coi điều này là lý do hướng dẫn không tạo ra kết quả ngang nhau.",
               "idea": "Minh họa: Ví dụ, hai người được dạy cùng một bài nhạc có thể khác nhau về mức độ dễ dàng nhận ra giai điệu; người ủng hộ năng khiếu coi điều này là lý do hướng dẫn không tạo ra kết quả ngang nhau",
               "words": [
-                "equal outcomes"
+                "instruction does not produce equal outcomes"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -39549,7 +39551,7 @@
               "vi": "Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó.",
               "idea": "Lý do trực tiếp: Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó",
               "words": [
-                "natural aptitude"
+                "point to unusually rapid progress as evidence of individual differences"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -39813,7 +39815,7 @@
               "vi": "Người giữ quan điểm thứ hai khẳng định khả năng nghệ thuật là tài năng bẩm sinh mà chỉ một số người có.",
               "idea": "Luận điểm chính: quan điểm thứ hai coi khả năng nghệ thuật là tài năng bẩm sinh chỉ một số người có",
               "words": [
-                "second view",
+                "artistic ability is an innate talent",
                 "innate talent that only some people possess"
               ],
               "mark": "S1",
@@ -39826,7 +39828,7 @@
               "vi": "Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó.",
               "idea": "Lý do trực tiếp: Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó",
               "words": [
-                "natural aptitude"
+                "point to unusually rapid progress as evidence of individual differences"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -39877,7 +39879,7 @@
               "vi": "Ví dụ, hai người được dạy cùng một bài nhạc có thể khác nhau về mức độ dễ dàng nhận ra giai điệu; người ủng hộ năng khiếu coi điều này là lý do hướng dẫn không tạo ra kết quả ngang nhau.",
               "idea": "Minh họa: Ví dụ, hai người được dạy cùng một bài nhạc có thể khác nhau về mức độ dễ dàng nhận ra giai điệu; người ủng hộ năng khiếu coi điều này là lý do hướng dẫn không tạo ra kết quả ngang nhau",
               "words": [
-                "equal outcomes"
+                "instruction does not produce equal outcomes"
               ],
               "mark": "S6",
               "title": "Minh họa",
@@ -39889,7 +39891,7 @@
               "vi": "Điểm cần phân biệt là khả năng sáng tạo nghệ thuật, vốn có thể phát triển nhờ giảng dạy và luyện tập, và thành tựu xuất sắc, khi người học có thể tiến bộ với tốc độ khác nhau.",
               "idea": "Tổng hợp hai phía: Điểm cần phân biệt là khả năng sáng tạo nghệ thuật, vốn có thể phát triển nhờ giảng dạy và luyện tập, và thành tựu xuất sắc, khi người học có thể tiến bộ với tốc độ khác nhau",
               "words": [
-                "exceptional achievement"
+                "ability to create art, which teaching and practice can develop"
               ],
               "mark": "S7",
               "title": "Tổng hợp hai phía",
@@ -39903,7 +39905,7 @@
               "vi": "Người giữ quan điểm thứ hai khẳng định khả năng nghệ thuật là tài năng bẩm sinh mà chỉ một số người có.",
               "idea": "Luận điểm chính: quan điểm thứ hai coi khả năng nghệ thuật là tài năng bẩm sinh chỉ một số người có",
               "words": [
-                "second view",
+                "artistic ability is an innate talent",
                 "innate talent that only some people possess"
               ],
               "mark": "S1",
@@ -39916,7 +39918,7 @@
               "vi": "Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó.",
               "idea": "Lý do trực tiếp: Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó",
               "words": [
-                "natural aptitude"
+                "point to unusually rapid progress as evidence of individual differences"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -39928,8 +39930,8 @@
               "vi": "Năng khiếu còn có thể thể hiện ở phối hợp vận động: một số người mới kiểm soát vĩ đàn, cọ vẽ hoặc đục vững vàng ngay từ những buổi học đầu, trong khi người khác cần nhiều tháng mới tạo được một đường nét gọn hoặc một nốt nhạc tròn trịa.",
               "idea": "Bằng chứng: Năng khiếu còn có thể thể hiện ở phối hợp vận động: một số người mới kiểm soát vĩ đàn, cọ vẽ hoặc đục vững vàng ngay từ những buổi học đầu, trong khi người khác cần nhiều tháng mới tạo được nét vẽ hay nốt nhạc sạch",
               "words": [
-                "motor coordination",
-                "produce a clean line"
+                "control a bow, brush or chisel steadily",
+                "produce a clean line or note"
               ],
               "mark": "S3",
               "title": "Bằng chứng",
@@ -39941,8 +39943,8 @@
               "vi": "Lợi thế thể chất ban đầu đó giúp người học như vậy dành thời gian học cho biểu đạt thay vì kiểm soát cơ bản, dù nó không khiến luyện tập bền bỉ hay cơ hội tiếp cận trở nên không quan trọng.",
               "idea": "Ý nghĩa rộng hơn: Lợi thế thể chất ban đầu đó giúp người học như vậy dành thời gian học cho biểu đạt thay vì kiểm soát cơ bản, dù nó không khiến luyện tập bền bỉ hay cơ hội tiếp cận trở nên không quan trọng",
               "words": [
-                "physical head start",
-                "basic control"
+                "spend lesson time on expression rather than basic control",
+                "does not make sustained training or access to opportunities irrelevant"
               ],
               "mark": "S4",
               "title": "Ý nghĩa rộng hơn",
@@ -39954,7 +39956,7 @@
               "vi": "Ví dụ, hai người được dạy cùng một bài nhạc có thể khác nhau về mức độ dễ dàng nhận ra giai điệu; người ủng hộ năng khiếu coi điều này là lý do hướng dẫn không tạo ra kết quả ngang nhau.",
               "idea": "Minh họa: Ví dụ, hai người được dạy cùng một bài nhạc có thể khác nhau về mức độ dễ dàng nhận ra giai điệu; người ủng hộ năng khiếu coi điều này là lý do hướng dẫn không tạo ra kết quả ngang nhau",
               "words": [
-                "equal outcomes"
+                "instruction does not produce equal outcomes"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -39966,7 +39968,7 @@
               "vi": "Điểm cần phân biệt là khả năng sáng tạo nghệ thuật, vốn có thể phát triển nhờ giảng dạy và luyện tập, và thành tựu xuất sắc, khi người học có thể tiến bộ với tốc độ khác nhau.",
               "idea": "Tổng hợp hai phía: Điểm cần phân biệt là khả năng sáng tạo nghệ thuật, vốn có thể phát triển nhờ giảng dạy và luyện tập, và thành tựu xuất sắc, khi người học có thể tiến bộ với tốc độ khác nhau",
               "words": [
-                "exceptional achievement"
+                "ability to create art, which teaching and practice can develop"
               ],
               "mark": "S6",
               "title": "Tổng hợp hai phía",
@@ -39980,7 +39982,7 @@
               "vi": "Người giữ quan điểm thứ hai khẳng định khả năng nghệ thuật là tài năng bẩm sinh mà chỉ một số người có.",
               "idea": "Luận điểm chính: quan điểm thứ hai coi khả năng nghệ thuật là tài năng bẩm sinh chỉ một số người có",
               "words": [
-                "second view",
+                "artistic ability is an innate talent",
                 "innate talent that only some people possess"
               ],
               "mark": "S1",
@@ -39993,7 +39995,7 @@
               "vi": "Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó.",
               "idea": "Lý do trực tiếp: Những người ủng hộ năng khiếu tự nhiên thường chỉ ra sự tiến bộ nhanh bất thường như bằng chứng của khác biệt cá nhân, dù tốc độ học cũng có thể phản ánh luyện tập và cơ hội trước đó",
               "words": [
-                "natural aptitude"
+                "point to unusually rapid progress as evidence of individual differences"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -40054,7 +40056,7 @@
               "vi": "Điểm cần phân biệt là khả năng sáng tạo nghệ thuật, vốn có thể phát triển nhờ giảng dạy và luyện tập, và thành tựu xuất sắc, khi người học có thể tiến bộ với tốc độ khác nhau.",
               "idea": "Tổng hợp hai phía: Điểm cần phân biệt là khả năng sáng tạo nghệ thuật, vốn có thể phát triển nhờ giảng dạy và luyện tập, và thành tựu xuất sắc, khi người học có thể tiến bộ với tốc độ khác nhau",
               "words": [
-                "exceptional achievement"
+                "ability to create art, which teaching and practice can develop"
               ],
               "mark": "S7",
               "title": "Tổng hợp hai phía",
@@ -40082,8 +40084,8 @@
             "vi": "Bất cứ ai cũng có thể phát triển kỹ năng nghệ thuật nhờ hướng dẫn và luyện tập, dù năng khiếu bẩm sinh vẫn ảnh hưởng đến tốc độ và mức độ tiến bộ; vì vậy, khả năng nghệ thuật không hoàn toàn bẩm sinh cũng không được phân bố đồng đều.",
             "idea": "Lập trường của bài: Bất cứ ai cũng có thể phát triển kỹ năng nghệ thuật nhờ hướng dẫn và luyện tập, dù năng khiếu bẩm sinh vẫn ảnh hưởng đến tốc độ và mức độ tiến bộ; vì vậy, khả năng nghệ thuật không hoàn toàn bẩm sinh cũng không được phân bố đồng đều",
             "words": [
-              "instruction and practice",
-              "natural aptitude"
+              "developed by anyone through instruction and practice",
+              "natural aptitude still affects how quickly and how far individuals progress"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -40097,8 +40099,8 @@
             "vi": "Khả năng nghệ thuật nên được hiểu là sự kết hợp giữa kỹ năng có thể rèn luyện và năng khiếu tự nhiên không đồng đều, vì luyện tập có thể phát triển tài năng nhưng không khiến mọi người có năng lực ngang nhau.",
             "idea": "Khép lập luận: Khả năng nghệ thuật nên được hiểu là sự kết hợp giữa kỹ năng có thể rèn luyện và năng khiếu tự nhiên không đồng đều, vì luyện tập có thể phát triển tài năng nhưng không khiến mọi người có năng lực ngang nhau",
             "words": [
-              "Artistic ability",
-              "natural aptitude"
+              "combination of learnable skill and unequal natural aptitude",
+              "practice can develop talent without making everyone equally capable"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
@@ -41101,7 +41103,7 @@
               "vi": "Việc bảo vệ các môi trường sống xung quanh cũng có thể giúp động vật hoang dã địa phương tồn tại gần thành phố, thay vì bị đẩy ra xa bởi những khu ngoại ô mới mọc lên không ngừng.",
               "idea": "Hệ quả: Việc bảo vệ các môi trường sống xung quanh cũng có thể giúp động vật hoang dã địa phương tồn tại gần thành phố, thay vì bị đẩy ra xa bởi những khu ngoại ô mới mọc lên không ngừng",
               "words": [
-                "local wildlife"
+                "allow local wildlife to survive near the city"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -49933,7 +49935,7 @@
               "idea": "Minh họa: Trong thời gian trường học hoặc nơi làm việc đóng cửa, thiết bị di động có thể giúp học sinh tiếp tục học và nhân viên tiếp tục làm việc tại nhà",
               "words": [
                 "mobile devices",
-                "allow students to keep learning"
+                "allow students to keep learning and employees to continue working from home"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -49971,7 +49973,7 @@
               "vi": "Với những người ở xa nhau, nhắn tin qua thiết bị di động giúp trao đổi quyết định hằng ngày và thông tin khẩn cấp mà không cần hẹn gặp.",
               "idea": "Cơ chế: Với những người ở xa nhau, nhắn tin qua thiết bị di động giúp trao đổi quyết định hằng ngày và thông tin khẩn cấp mà không cần hẹn gặp",
               "words": [
-                "mobile messaging allows everyday decisions"
+                "mobile messaging allows everyday decisions and urgent information to be exchanged"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -49983,7 +49985,7 @@
               "vi": "Nhờ đó, tin khẩn cấp có thể đến được với các thành viên gia đình trong vài giây, giúp họ phản ứng kịp thời khi vẫn còn quan trọng.",
               "idea": "Hệ quả: Nhờ đó, tin khẩn cấp có thể đến được với các thành viên gia đình trong vài giây, giúp họ phản ứng kịp thời khi vẫn còn quan trọng",
               "words": [
-                "Urgent news",
+                "respond while it still matters",
                 "reach family members in seconds"
               ],
               "mark": "S4",
@@ -49996,7 +49998,7 @@
               "vi": "Chẳng hạn, một phụ huynh làm việc ở thành phố khác có thể sắp xếp việc chăm sóc con với người thân qua một cuộc gọi video ngắn.",
               "idea": "Minh họa: Một phụ huynh làm việc ở thành phố khác có thể sắp xếp việc chăm sóc con với người thân qua một cuộc gọi video ngắn",
               "words": [
-                "working in another city"
+                "coordinate childcare with relatives through a short video call"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -50631,7 +50633,7 @@
               "idea": "Minh họa: Trong thời gian trường học hoặc nơi làm việc đóng cửa, thiết bị di động có thể giúp học sinh tiếp tục học và nhân viên tiếp tục làm việc tại nhà",
               "words": [
                 "mobile devices",
-                "allow students to keep learning"
+                "allow students to keep learning and employees to continue working from home"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -50671,7 +50673,7 @@
               "vi": "Với những người ở xa nhau, nhắn tin qua thiết bị di động giúp trao đổi quyết định hằng ngày và thông tin khẩn cấp mà không cần hẹn gặp.",
               "idea": "Cơ chế: Với những người ở xa nhau, nhắn tin qua thiết bị di động giúp trao đổi quyết định hằng ngày và thông tin khẩn cấp mà không cần hẹn gặp",
               "words": [
-                "mobile messaging allows everyday decisions"
+                "mobile messaging allows everyday decisions and urgent information to be exchanged"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -50696,7 +50698,7 @@
               "vi": "Chẳng hạn, một phụ huynh làm việc ở thành phố khác có thể sắp xếp việc chăm sóc con với người thân qua một cuộc gọi video ngắn.",
               "idea": "Minh họa: Một phụ huynh làm việc ở thành phố khác có thể sắp xếp việc chăm sóc con với người thân qua một cuộc gọi video ngắn",
               "words": [
-                "working in another city"
+                "coordinate childcare with relatives through a short video call"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -51458,7 +51460,7 @@
               "idea": "Minh họa: Trong thời gian trường học hoặc nơi làm việc đóng cửa, thiết bị di động có thể giúp học sinh tiếp tục học và nhân viên tiếp tục làm việc tại nhà",
               "words": [
                 "mobile devices",
-                "allow students to keep learning"
+                "allow students to keep learning and employees to continue working from home"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -54077,7 +54079,7 @@
               "vi": "Hợp tác xuyên biên giới giúp doanh nghiệp và nghệ sĩ địa phương tiếp cận khách hàng vốn sẽ không biết đến sản phẩm của họ.",
               "idea": "Cơ chế: Hợp tác xuyên biên giới giúp doanh nghiệp và nghệ sĩ địa phương tiếp cận khách hàng vốn sẽ không biết đến sản phẩm của họ (ý chính)",
               "words": [
-                "local businesses and artists"
+                "allow local businesses and artists to reach customers"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -54089,7 +54091,7 @@
               "vi": "Chẳng hạn, một xưởng gốm nhỏ có thể hợp tác với phòng trưng bày ở nước ngoài mà vẫn giữ mẫu mã và kỹ thuật của địa phương.",
               "idea": "Minh họa: Một xưởng gốm nhỏ có thể hợp tác với phòng trưng bày ở nước ngoài mà vẫn giữ mẫu mã và kỹ thuật của địa phương",
               "words": [
-                "small ceramics studio"
+                "collaborate with an overseas gallery"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -54101,7 +54103,7 @@
               "vi": "Nhu cầu tăng thêm có thể tạo thu nhập khiến nghề thủ công truyền thống hấp dẫn hơn đối với lao động trẻ.",
               "idea": "Hệ quả: Nhu cầu tăng thêm có thể tạo thu nhập khiến nghề thủ công truyền thống hấp dẫn hơn đối với lao động trẻ (ý chính)",
               "words": [
-                "traditional craftsmanship"
+                "makes traditional craftsmanship more attractive to younger workers"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -54324,7 +54326,7 @@
               "vi": "Hợp tác xuyên biên giới giúp doanh nghiệp và nghệ sĩ địa phương tiếp cận khách hàng vốn sẽ không biết đến sản phẩm của họ.",
               "idea": "Cơ chế: Hợp tác xuyên biên giới giúp doanh nghiệp và nghệ sĩ địa phương tiếp cận khách hàng vốn sẽ không biết đến sản phẩm của họ (ý chính)",
               "words": [
-                "local businesses and artists"
+                "allow local businesses and artists to reach customers"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -54336,7 +54338,7 @@
               "vi": "Chẳng hạn, một xưởng gốm nhỏ có thể hợp tác với phòng trưng bày ở nước ngoài mà vẫn giữ mẫu mã và kỹ thuật của địa phương.",
               "idea": "Minh họa: Một xưởng gốm nhỏ có thể hợp tác với phòng trưng bày ở nước ngoài mà vẫn giữ mẫu mã và kỹ thuật của địa phương",
               "words": [
-                "small ceramics studio"
+                "collaborate with an overseas gallery"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -54348,7 +54350,7 @@
               "vi": "Nhu cầu tăng thêm có thể tạo thu nhập khiến nghề thủ công truyền thống hấp dẫn hơn đối với lao động trẻ.",
               "idea": "Hệ quả: Nhu cầu tăng thêm có thể tạo thu nhập khiến nghề thủ công truyền thống hấp dẫn hơn đối với lao động trẻ (ý chính)",
               "words": [
-                "traditional craftsmanship"
+                "makes traditional craftsmanship more attractive to younger workers"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -54762,7 +54764,7 @@
               "vi": "Hợp tác xuyên biên giới giúp doanh nghiệp và nghệ sĩ địa phương tiếp cận khách hàng vốn sẽ không biết đến sản phẩm của họ.",
               "idea": "Cơ chế: Hợp tác xuyên biên giới giúp doanh nghiệp và nghệ sĩ địa phương tiếp cận khách hàng vốn sẽ không biết đến sản phẩm của họ (ý chính)",
               "words": [
-                "local businesses and artists"
+                "allow local businesses and artists to reach customers"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -54774,7 +54776,7 @@
               "vi": "Chẳng hạn, một xưởng gốm nhỏ có thể hợp tác với phòng trưng bày ở nước ngoài mà vẫn giữ mẫu mã và kỹ thuật của địa phương.",
               "idea": "Minh họa: Một xưởng gốm nhỏ có thể hợp tác với phòng trưng bày ở nước ngoài mà vẫn giữ mẫu mã và kỹ thuật của địa phương",
               "words": [
-                "small ceramics studio"
+                "collaborate with an overseas gallery"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -54786,7 +54788,7 @@
               "vi": "Nhu cầu tăng thêm có thể tạo thu nhập khiến nghề thủ công truyền thống hấp dẫn hơn đối với lao động trẻ.",
               "idea": "Hệ quả: Nhu cầu tăng thêm có thể tạo thu nhập khiến nghề thủ công truyền thống hấp dẫn hơn đối với lao động trẻ (ý chính)",
               "words": [
-                "traditional craftsmanship"
+                "makes traditional craftsmanship more attractive to younger workers"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -56160,7 +56162,7 @@
               "idea": "Lý do bổ sung: Bằng cách tài trợ khoa học xã hội, chính phủ có thể phát triển chính sách tốt hơn cho giáo dục, phúc lợi và y tế công cộng",
               "words": [
                 "public health",
-                "funding social sciences, governments can develop"
+                "governments can develop better policies for education, welfare, and public health"
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
@@ -56802,7 +56804,7 @@
               "idea": "Lý do bổ sung: Bằng cách tài trợ khoa học xã hội, chính phủ có thể phát triển chính sách tốt hơn cho giáo dục, phúc lợi và y tế công cộng",
               "words": [
                 "public health",
-                "funding social sciences, governments can develop"
+                "governments can develop better policies for education, welfare, and public health"
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
@@ -57040,12 +57042,12 @@
               "vi": "Nghiên cứu khoa học trong các lĩnh vực như y học, nông nghiệp, khoa học môi trường và kỹ thuật có thể thúc đẩy đổi mới, cứu sống và hỗ trợ tăng trưởng kinh tế.",
               "idea": "Lý do trực tiếp: Nghiên cứu khoa học trong các lĩnh vực như y học, nông nghiệp, khoa học môi trường và kỹ thuật có thể thúc đẩy đổi mới, cứu sống và hỗ trợ tăng trưởng kinh tế",
               "words": [
-                "Scientific research",
-                "economic growth"
+                "fields such as medicine, agriculture, environmental science and engineering",
+                "drive innovation, save lives and support economic growth"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Scientific research across fields such as [nội dung], environmental [nội dung] and engineering can drive [nội dung], save lives and support economic [nội dung]."
+              "structure": "Scientific research across fields such as [nội dung], agriculture, environmental [nội dung] and engineering can drive [nội dung], save lives and support economic [nội dung]."
             },
             "b1s3": {
               "section": "body1",
@@ -57107,12 +57109,12 @@
               "vi": "Nghiên cứu khoa học trong các lĩnh vực như y học, nông nghiệp, khoa học môi trường và kỹ thuật có thể thúc đẩy đổi mới, cứu sống và hỗ trợ tăng trưởng kinh tế.",
               "idea": "Lý do trực tiếp: Nghiên cứu khoa học trong các lĩnh vực như y học, nông nghiệp, khoa học môi trường và kỹ thuật có thể thúc đẩy đổi mới, cứu sống và hỗ trợ tăng trưởng kinh tế",
               "words": [
-                "Scientific research",
-                "economic growth"
+                "fields such as medicine, agriculture, environmental science and engineering",
+                "drive innovation, save lives and support economic growth"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Scientific research across fields such as [nội dung], environmental [nội dung] and engineering can drive [nội dung], save lives and support economic [nội dung]."
+              "structure": "Scientific research across fields such as [nội dung], agriculture, environmental [nội dung] and engineering can drive [nội dung], save lives and support economic [nội dung]."
             },
             "b1g7_de56_body1_g7_full_development_mechanism": {
               "section": "body1",
@@ -57171,12 +57173,12 @@
               "vi": "Nghiên cứu khoa học trong các lĩnh vực như y học, nông nghiệp, khoa học môi trường và kỹ thuật có thể thúc đẩy đổi mới, cứu sống và hỗ trợ tăng trưởng kinh tế.",
               "idea": "Lý do trực tiếp: Nghiên cứu khoa học trong các lĩnh vực như y học, nông nghiệp, khoa học môi trường và kỹ thuật có thể thúc đẩy đổi mới, cứu sống và hỗ trợ tăng trưởng kinh tế",
               "words": [
-                "Scientific research",
-                "economic growth"
+                "fields such as medicine, agriculture, environmental science and engineering",
+                "drive innovation, save lives and support economic growth"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Scientific research across fields such as [nội dung], environmental [nội dung] and engineering can drive [nội dung], save lives and support economic [nội dung]."
+              "structure": "Scientific research across fields such as [nội dung], agriculture, environmental [nội dung] and engineering can drive [nội dung], save lives and support economic [nội dung]."
             },
             "b1g7_de56_body1_g7_full_scalable_public_use_mechanism": {
               "section": "body1",
@@ -57235,12 +57237,12 @@
               "vi": "Nghiên cứu khoa học trong các lĩnh vực như y học, nông nghiệp, khoa học môi trường và kỹ thuật có thể thúc đẩy đổi mới, cứu sống và hỗ trợ tăng trưởng kinh tế.",
               "idea": "Lý do trực tiếp: Nghiên cứu khoa học trong các lĩnh vực như y học, nông nghiệp, khoa học môi trường và kỹ thuật có thể thúc đẩy đổi mới, cứu sống và hỗ trợ tăng trưởng kinh tế",
               "words": [
-                "Scientific research",
-                "economic growth"
+                "fields such as medicine, agriculture, environmental science and engineering",
+                "drive innovation, save lives and support economic growth"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Scientific research across fields such as [nội dung], environmental [nội dung] and engineering can drive [nội dung], save lives and support economic [nội dung]."
+              "structure": "Scientific research across fields such as [nội dung], agriculture, environmental [nội dung] and engineering can drive [nội dung], save lives and support economic [nội dung]."
             },
             "b1g7_b8_de56_completely_agree_body1_clinical_trials_s3": {
               "section": "body1",
@@ -57248,7 +57250,7 @@
               "vi": "Thử nghiệm lâm sàng và nghiên cứu chẩn đoán có thể xác định biện pháp có an toàn và hiệu quả trước khi dịch vụ y tế áp dụng rộng rãi.",
               "idea": "Cơ chế: Thử nghiệm lâm sàng và nghiên cứu chẩn đoán có thể xác định biện pháp có an toàn và hiệu quả trước khi dịch vụ y tế áp dụng rộng rãi (ý chính)",
               "words": [
-                "trials and diagnostic studies"
+                "Clinical trials and diagnostic studies"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -57299,12 +57301,12 @@
               "vi": "Nghiên cứu khoa học trong các lĩnh vực như y học, nông nghiệp, khoa học môi trường và kỹ thuật có thể thúc đẩy đổi mới, cứu sống và hỗ trợ tăng trưởng kinh tế.",
               "idea": "Lý do trực tiếp: Nghiên cứu khoa học trong các lĩnh vực như y học, nông nghiệp, khoa học môi trường và kỹ thuật có thể thúc đẩy đổi mới, cứu sống và hỗ trợ tăng trưởng kinh tế",
               "words": [
-                "Scientific research",
-                "economic growth"
+                "fields such as medicine, agriculture, environmental science and engineering",
+                "drive innovation, save lives and support economic growth"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Scientific research across fields such as [nội dung], environmental [nội dung] and engineering can drive [nội dung], save lives and support economic [nội dung]."
+              "structure": "Scientific research across fields such as [nội dung], agriculture, environmental [nội dung] and engineering can drive [nội dung], save lives and support economic [nội dung]."
             },
             "b1g7_b8_de56_completely_agree_body1_energy_resilience_s3": {
               "section": "body1",
@@ -58501,15 +58503,16 @@
             },
             "b2g7_n10_de57_agree_body2_intl_monitoring_s5": {
               "section": "body2",
-              "en": "For instance, a regional programme could train forestry staff to interpret satellite images showing newly cleared land near a protected area.",
-              "vi": "Chẳng hạn, một chương trình khu vực có thể đào tạo nhân viên lâm nghiệp đọc ảnh vệ tinh cho thấy diện tích đất mới bị phát quang gần khu bảo tồn.",
-              "idea": "Minh họa: Một chương trình khu vực có thể đào tạo nhân viên lâm nghiệp đọc ảnh vệ tinh cho thấy diện tích đất mới bị phát quang gần khu bảo tồn",
+              "en": "For instance, that single organisation could run a regional programme that trains forestry staff in several countries to interpret satellite images showing newly cleared land near a protected area, expertise no one poorer country could fund alone.",
+              "vi": "Chẳng hạn, chính tổ chức duy nhất đó có thể vận hành một chương trình khu vực đào tạo nhân viên lâm nghiệp ở nhiều nước đọc ảnh vệ tinh cho thấy diện tích đất mới bị phát quang gần khu bảo tồn, chuyên môn mà không một nước nghèo nào tự tài trợ nổi.",
+              "idea": "Minh họa: tổ chức quốc tế duy nhất vận hành chương trình khu vực đào tạo đọc ảnh vệ tinh cho nhiều nước",
               "words": [
-                "cleared land near a protected area"
+                "that single organisation could run a regional programme",
+                "newly cleared land near a protected area"
               ],
               "mark": "S5",
               "title": "Minh họa",
-              "structure": "For instance, a regional [nội dung] could train [nội dung] to interpret [nội dung] images showing newly cleared [nội dung] near a protected [nội dung]."
+              "structure": "For instance, that single organisation could run a regional [nội dung] that trains forestry staff in several countries to interpret satellite images showing newly cleared land near a protected [nội dung], expertise no one poorer country could fund alone."
             }
           },
           "g7_n10_intl_funding": {
@@ -59198,7 +59201,7 @@
               "vi": "Giá trị của bản tin nằm ở việc giúp ra quyết định kịp thời, dù tác động cảm xúc tức thời mang tính tiêu cực.",
               "idea": "Hệ quả: Giá trị của bản tin nằm ở việc giúp ra quyết định kịp thời, dù tác động cảm xúc tức thời mang tính tiêu cực",
               "words": [
-                "immediate emotional effect"
+                "value lies in enabling timely decisions"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -59836,7 +59839,7 @@
               "vi": "Giá trị của bản tin nằm ở việc giúp ra quyết định kịp thời, dù tác động cảm xúc tức thời mang tính tiêu cực.",
               "idea": "Hệ quả: Giá trị của bản tin nằm ở việc giúp ra quyết định kịp thời, dù tác động cảm xúc tức thời mang tính tiêu cực",
               "words": [
-                "immediate emotional effect"
+                "value lies in enabling timely decisions"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -60451,7 +60454,7 @@
               "vi": "Giá trị của bản tin nằm ở việc giúp ra quyết định kịp thời, dù tác động cảm xúc tức thời mang tính tiêu cực.",
               "idea": "Hệ quả: Giá trị của bản tin nằm ở việc giúp ra quyết định kịp thời, dù tác động cảm xúc tức thời mang tính tiêu cực",
               "words": [
-                "immediate emotional effect"
+                "value lies in enabling timely decisions"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -62754,7 +62757,7 @@
               "vi": "Cách đánh giá ngoại ngữ đồng loạt cũng có thể không phản ánh được tiến bộ của học sinh cần những hình thức khác nhau để thể hiện khả năng giao tiếp.",
               "idea": "Khía cạnh bổ sung: Cách đánh giá ngoại ngữ đồng loạt cũng có thể không phản ánh được tiến bộ của học sinh cần những hình thức khác nhau để thể hiện khả năng giao tiếp (ý chính)",
               "words": [
-                "to demonstrate"
+                "demonstrate what they can communicate"
               ],
               "mark": "S3",
               "title": "Khía cạnh bổ sung",
@@ -62818,7 +62821,7 @@
             "vi": "Tôi đồng ý rằng trường học không nên ép trẻ học ngoại ngữ, vì một số học sinh không có năng khiếu tự nhiên về ngôn ngữ và sự ép buộc có thể làm suy giảm tự tin của các em.",
             "idea": "Đồng ý không ép học ngoại ngữ vì một số học sinh thiếu năng khiếu tự nhiên",
             "words": [
-              "force children to learn",
+              "force children to learn a foreign language",
               "natural ability for languages"
             ],
             "mark": "S2",
@@ -62833,7 +62836,7 @@
             "vi": "Vì vậy, trường học không nên ép trẻ học ngoại ngữ: khi một số học sinh thiếu năng khiếu tự nhiên về ngôn ngữ, ép buộc làm hại tự tin mà không tạo ra kỹ năng dùng được.",
             "idea": "Khép lập luận: Vì vậy, trường học không nên ép trẻ học ngoại ngữ: khi một số học sinh thiếu năng khiếu tự nhiên về ngôn ngữ, ép buộc làm hại tự tin mà không tạo ra kỹ năng dùng được",
             "words": [
-              "force children to learn",
+              "force children to learn a foreign language",
               "natural ability for languages"
             ],
             "mark": "S1",
@@ -64911,7 +64914,7 @@
               "idea": "Luận điểm chính: Người cho rằng thời lượng xem có ảnh hưởng lớn hơn lập luận rằng lượng thời gian trẻ xem truyền hình quan trọng hơn vì xem quá nhiều gây hại cho phát triển nhận thức, thể chất và xã hội của chúng",
               "words": [
                 "viewing time has the greater influence",
-                "excessive viewing damages"
+                "damages their cognitive, physical, and social development"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -64976,7 +64979,7 @@
               "idea": "Luận điểm chính: Người cho rằng thời lượng xem có ảnh hưởng lớn hơn lập luận rằng lượng thời gian trẻ xem truyền hình quan trọng hơn vì xem quá nhiều gây hại cho phát triển nhận thức, thể chất và xã hội của chúng",
               "words": [
                 "viewing time has the greater influence",
-                "excessive viewing damages"
+                "damages their cognitive, physical, and social development"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -65672,7 +65675,7 @@
               "idea": "Luận điểm chính: Người cho rằng thời lượng xem có ảnh hưởng lớn hơn lập luận rằng lượng thời gian trẻ xem truyền hình quan trọng hơn vì xem quá nhiều gây hại cho phát triển nhận thức, thể chất và xã hội của chúng",
               "words": [
                 "viewing time has the greater influence",
-                "excessive viewing damages"
+                "damages their cognitive, physical, and social development"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -65749,7 +65752,7 @@
               "idea": "Luận điểm chính: Người cho rằng thời lượng xem có ảnh hưởng lớn hơn lập luận rằng lượng thời gian trẻ xem truyền hình quan trọng hơn vì xem quá nhiều gây hại cho phát triển nhận thức, thể chất và xã hội của chúng",
               "words": [
                 "viewing time has the greater influence",
-                "excessive viewing damages"
+                "damages their cognitive, physical, and social development"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -68080,7 +68083,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Degrees remain mandatory for prestigious professions such as [nội dung], engineering, and [nội dung]."
+              "structure": "Degrees remain mandatory for prestigious professions such as [nội dung], law, engineering, and [nội dung]."
             },
             "b2g7_n27_de66_view_a_stronger_body2_alt_s3": {
               "section": "body2",
@@ -68263,7 +68266,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Degrees remain mandatory for prestigious professions such as [nội dung], engineering, and [nội dung]."
+              "structure": "Degrees remain mandatory for prestigious professions such as [nội dung], law, engineering, and [nội dung]."
             },
             "b1g7_n27_de66_view_b_stronger_body1_alt_s3": {
               "section": "body1",
@@ -68575,7 +68578,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Degrees remain mandatory for prestigious professions such as [nội dung], engineering, and [nội dung]."
+              "structure": "Degrees remain mandatory for prestigious professions such as [nội dung], law, engineering, and [nội dung]."
             },
             "b1g7_n30_de66_integrated_body1_alternative_s3": {
               "section": "body1",
@@ -75535,7 +75538,7 @@
               "idea": "Hệ quả: Cách tiếp nhận chọn lọc này cho phép phong cách cá nhân phát triển song song với xu hướng chung, thay vì chỉ bắt chước theo chúng",
               "words": [
                 "selective approach",
-                "personal style"
+                "allows personal style to develop alongside shared trends"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -75795,7 +75798,7 @@
               "idea": "Hệ quả: Cách tiếp nhận chọn lọc này cho phép phong cách cá nhân phát triển song song với xu hướng chung, thay vì chỉ bắt chước theo chúng",
               "words": [
                 "selective approach",
-                "personal style"
+                "allows personal style to develop alongside shared trends"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -83931,16 +83934,16 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While some argue that children should be taught recycling at school through organised lessons, I believe children should be taught this at home because they observe and practise waste habits daily with their families.",
-            "vi": "Dù một số người cho rằng trẻ nên được dạy tái chế ở trường qua bài học có hệ thống, tôi tin trẻ nên được dạy điều này ở nhà vì các em quan sát và thực hành thói quen xử lý rác hằng ngày cùng gia đình.",
-            "idea": "Lập trường của bài: Trẻ nên được dạy tái chế và tránh lãng phí ở nhà",
+            "en": "While some argue that children should be taught recycling and waste avoidance at school through organised lessons, I believe children should be taught recycling and waste avoidance at home because they observe and practise waste habits daily with their families.",
+            "vi": "Dù một số người cho rằng trẻ nên được dạy tái chế và tránh lãng phí ở trường qua bài học có hệ thống, tôi tin trẻ nên được dạy tái chế và tránh lãng phí ở nhà vì các em quan sát và thực hành thói quen xử lý rác hằng ngày cùng gia đình.",
+            "idea": "Lập trường của bài: trẻ nên được dạy tái chế và tránh lãng phí ở nhà, nơi các em thực hành thói quen rác thải hằng ngày",
             "words": [
-              "should be taught this at home",
-              "practise waste habits"
+              "taught recycling and waste avoidance at home",
+              "practise waste habits daily"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While some argue that children should be taught recycling at [nội dung] through organised lessons, I believe children should be taught this at [nội dung] because they observe and practise waste habits daily with their families."
+            "structure": "While some argue that children should be taught recycling and waste avoidance at [nội dung] through organised lessons, I believe children should be taught recycling and waste avoidance at [nội dung] because they observe and practise waste habits daily with their families."
           }
         },
         "conclusion": {
@@ -84285,15 +84288,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Recycling habits can be reinforced when schools provide a common foundation and families continue the practice through everyday waste decisions.",
-            "vi": "Thói quen tái chế có thể được củng cố khi trường học tạo nền tảng chung và gia đình tiếp tục thực hành qua những quyết định xử lý rác hằng ngày.",
-            "idea": "Khép lập luận: Thói quen tái chế có thể được củng cố khi trường học tạo nền tảng chung và gia đình tiếp tục thực hành qua những quyết định xử lý rác hằng ngày (ý chính)",
+            "en": "Recycling and waste-avoidance habits can be reinforced when schools provide a common foundation and families continue the practice through everyday waste decisions.",
+            "vi": "Thói quen tái chế và tránh lãng phí có thể được củng cố khi trường học tạo nền tảng chung và gia đình tiếp tục thực hành qua những quyết định xử lý rác hằng ngày.",
+            "idea": "Khép lập luận: thói quen tái chế, tránh lãng phí được củng cố khi trường tạo nền tảng chung, gia đình thực hành hằng ngày",
             "words": [
-              "Recycling habits"
+              "Recycling and waste-avoidance habits",
+              "common foundation"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Recycling habits can be reinforced when schools provide a common [nội dung] and families continue the practice through [nội dung] waste decisions."
+            "structure": "Recycling and waste-avoidance habits can be reinforced when schools provide a common [nội dung] and families continue the practice through [nội dung] waste decisions."
           }
         },
         "route_labels": {
@@ -84905,7 +84909,7 @@
               "vi": "Ví dụ này cho thấy phản ứng cảm xúc đáng nhớ không nhất thiết tạo ra đơn hàng tức thời hoặc làm thay đổi giỏ hàng.",
               "idea": "Hệ quả: Ví dụ này cho thấy phản ứng cảm xúc đáng nhớ không nhất thiết tạo ra đơn hàng tức thời hoặc làm thay đổi giỏ hàng (ý chính)",
               "words": [
-                "a memorable emotional reaction does not necessarily create"
+                "does not necessarily create an immediate sale or change the basket"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -93242,7 +93246,7 @@
               "vi": "Sự phát triển của mua sắm trực tuyến mang lại lợi ích rõ ràng cho người tiêu dùng, đặc biệt về tiện lợi, lựa chọn và giá cả.",
               "idea": "Luận điểm chính: Sự phát triển của mua sắm trực tuyến mang lại lợi ích rõ ràng cho người tiêu dùng, đặc biệt về tiện lợi, lựa chọn và giá cả",
               "words": [
-                "online shopping"
+                "growth of online shopping has brought clear benefits"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -93255,7 +93259,7 @@
               "idea": "Lý do trực tiếp: Mọi người có thể so sánh sản phẩm từ nhiều người bán, mua sắm bất cứ lúc nào và nhận hàng trực tiếp tại nhà",
               "words": [
                 "delivered directly to their homes",
-                "compare products"
+                "compare products from many sellers"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -93308,7 +93312,7 @@
               "vi": "Sự phát triển của mua sắm trực tuyến mang lại lợi ích rõ ràng cho người tiêu dùng, đặc biệt về tiện lợi, lựa chọn và giá cả.",
               "idea": "Luận điểm chính: Sự phát triển của mua sắm trực tuyến mang lại lợi ích rõ ràng cho người tiêu dùng, đặc biệt về tiện lợi, lựa chọn và giá cả",
               "words": [
-                "online shopping"
+                "growth of online shopping has brought clear benefits"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -93320,7 +93324,7 @@
               "vi": "Mọi người có thể so sánh sản phẩm từ nhiều người bán, mua sắm bất cứ lúc nào và nhận hàng trực tiếp tại nhà.",
               "idea": "Lý do trực tiếp: Mọi người có thể so sánh sản phẩm từ nhiều người bán, mua sắm bất cứ lúc nào và nhận hàng trực tiếp tại nhà",
               "words": [
-                "compare products",
+                "compare products from many sellers",
                 "delivered directly to their homes"
               ],
               "mark": "S2",
@@ -93371,7 +93375,7 @@
               "vi": "Sự phát triển của mua sắm trực tuyến mang lại lợi ích rõ ràng cho người tiêu dùng, đặc biệt về tiện lợi, lựa chọn và giá cả.",
               "idea": "Luận điểm chính: Sự phát triển của mua sắm trực tuyến mang lại lợi ích rõ ràng cho người tiêu dùng, đặc biệt về tiện lợi, lựa chọn và giá cả",
               "words": [
-                "online shopping"
+                "growth of online shopping has brought clear benefits"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -93383,7 +93387,7 @@
               "vi": "Mọi người có thể so sánh sản phẩm từ nhiều người bán, mua sắm bất cứ lúc nào và nhận hàng trực tiếp tại nhà.",
               "idea": "Lý do trực tiếp: Mọi người có thể so sánh sản phẩm từ nhiều người bán, mua sắm bất cứ lúc nào và nhận hàng trực tiếp tại nhà",
               "words": [
-                "compare products",
+                "compare products from many sellers",
                 "delivered directly to their homes"
               ],
               "mark": "S2",
@@ -93408,7 +93412,7 @@
               "vi": "Một học sinh tìm phụ tùng cho nhạc cụ ít phổ biến có thể mua từ người bán chuyên biệt ở xa.",
               "idea": "Minh họa: Một học sinh tìm phụ tùng cho nhạc cụ ít phổ biến có thể mua từ người bán chuyên biệt ở xa (ý chính)",
               "words": [
-                "uncommon musical instrument"
+                "replacement part for an uncommon musical instrument"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -93420,7 +93424,7 @@
               "vi": "Nguồn người bán rộng hơn khiến việc mua khả thi dù nhu cầu gần nhà quá ít để duy trì cửa hàng riêng.",
               "idea": "Hệ quả: Nguồn người bán rộng hơn khiến việc mua khả thi dù nhu cầu gần nhà quá ít để duy trì cửa hàng riêng (ý chính)",
               "words": [
-                "purchase possible"
+                "makes the purchase possible"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -93645,9 +93649,9 @@
             "vi": "Mặc dù mua sắm trực tuyến mang lại cho người tiêu dùng sự tiện lợi và lựa chọn lớn hơn, tôi xem việc mua sắm trực tuyến ngày càng phổ biến trong khi nhiều cửa hàng địa phương đóng cửa là xu hướng phần lớn tiêu cực vì nó làm suy yếu kinh tế địa phương và đời sống cộng đồng.",
             "idea": "Lập trường của bài: Mặc dù mua sắm trực tuyến mang lại cho người tiêu dùng sự tiện lợi và lựa chọn lớn hơn, tôi xem việc mua sắm trực tuyến ngày càng phổ biến trong khi nhiều cửa hàng địa phương đóng cửa là xu hướng phần lớn tiêu cực vì nó làm suy yếu kinh tế địa phương và đời sống cộng đồng",
             "words": [
-              "online shopping",
-              "local shops",
-              "negative development"
+              "online shopping gives consumers greater convenience and choice",
+              "many local shops close",
+              "largely negative development"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -93944,7 +93948,7 @@
               "idea": "Hệ quả: Vì vậy, chi số tiền đó cho dịch vụ công cũng có thể tạo ra thay đổi rõ rệt trong đời sống hằng ngày, bằng cách tài trợ cho những dịch vụ mà người dân dùng mỗi ngày thay vì một sứ mệnh mà lợi ích phải nhiều năm sau mới tới",
               "words": [
                 "tangible difference to daily life",
-                "people use"
+                "services that people use every day"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -96336,7 +96340,7 @@
               "idea": "Luận điểm chính: Chi số tiền đó cho thể thao trẻ em từ nhỏ thay vào đó sẽ giúp nhiều gia đình tiếp cận hoạt động có tổ chức hơn hẳn so với tập trung vào nhóm nhỏ vận động viên ưu tú (ý chính)",
               "words": [
                 "from an early age",
-                "far more families"
+                "allow far more families to access organised activities"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -96400,7 +96404,7 @@
               "idea": "Luận điểm chính: Chi số tiền đó cho thể thao trẻ em từ nhỏ thay vào đó sẽ giúp nhiều gia đình tiếp cận hoạt động có tổ chức hơn hẳn so với tập trung vào nhóm nhỏ vận động viên ưu tú (ý chính)",
               "words": [
                 "from an early age",
-                "far more families"
+                "allow far more families to access organised activities"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -96464,7 +96468,7 @@
               "idea": "Luận điểm chính: Chi số tiền đó cho thể thao trẻ em từ nhỏ thay vào đó sẽ giúp nhiều gia đình tiếp cận hoạt động có tổ chức hơn hẳn so với tập trung vào nhóm nhỏ vận động viên ưu tú (ý chính)",
               "words": [
                 "from an early age",
-                "far more families"
+                "allow far more families to access organised activities"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -101088,32 +101092,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "I argue that the arts reveal inner experience and shared meaning in ways that factual explanation alone cannot.",
-            "vi": "Tôi cho rằng nghệ thuật hé lộ trải nghiệm nội tâm và ý nghĩa chung theo cách mà chỉ giải thích sự kiện không thể làm được.",
-            "idea": "Lập trường của bài: Tôi cho rằng nghệ thuật hé lộ trải nghiệm nội tâm và ý nghĩa chung theo cách mà chỉ giải thích sự kiện không thể làm được (ý chính)",
+            "en": "I argue that the arts reveal inner experience and shared meaning in ways that science and technology, through factual explanation alone, cannot.",
+            "vi": "Tôi cho rằng nghệ thuật hé lộ trải nghiệm nội tâm và ý nghĩa chung theo cách mà khoa học và công nghệ, chỉ bằng giải thích sự kiện, không thể làm được.",
+            "idea": "Lập trường của bài: nghệ thuật hé lộ trải nghiệm nội tâm và ý nghĩa chung mà khoa học, công nghệ chỉ bằng giải thích sự kiện không làm được",
             "words": [
-              "inner experience",
-              "meaning in ways"
+              "inner experience and shared meaning",
+              "science and technology"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "I argue that the arts reveal [nội dung] experience and shared meaning in ways that factual [nội dung] cannot."
+            "structure": "I argue that the arts reveal [nội dung] experience and shared meaning in ways that science and technology, through factual [nội dung] alone, cannot."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Science can explain many facts about the world, but the arts remain uniquely able to communicate subjective emotion, moral questions and cultural meaning.",
-            "vi": "Khoa học có thể giải thích nhiều sự thật về thế giới, nhưng nghệ thuật vẫn có khả năng độc đáo trong việc truyền đạt cảm xúc chủ quan, câu hỏi đạo đức và ý nghĩa văn hóa.",
-            "idea": "Khép lập luận: Khoa học có thể giải thích nhiều sự thật về thế giới, nhưng nghệ thuật vẫn có khả năng độc đáo trong việc truyền đạt cảm xúc chủ quan, câu hỏi đạo đức và ý nghĩa văn hóa",
+            "en": "Science and technology can explain many facts about the world, but the arts remain uniquely able to communicate subjective emotion, moral questions and cultural meaning.",
+            "vi": "Khoa học và công nghệ có thể giải thích nhiều sự thật về thế giới, nhưng nghệ thuật vẫn có khả năng độc đáo trong việc truyền đạt cảm xúc chủ quan, câu hỏi đạo đức và ý nghĩa văn hóa.",
+            "idea": "Khép lập luận: khoa học, công nghệ giải thích sự thật; nghệ thuật truyền đạt cảm xúc chủ quan, câu hỏi đạo đức, ý nghĩa văn hóa",
             "words": [
-              "cultural meaning",
-              "moral questions",
-              "the arts"
+              "Science and technology can explain many facts",
+              "cultural meaning"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "[nội dung] can explain many facts about the [nội dung], but the arts remain uniquely able to communicate subjective [nội dung], moral questions and cultural meaning."
+            "structure": "Science and technology can explain many facts about the [nội dung], but the arts remain uniquely able to communicate subjective [nội dung], moral questions and cultural meaning."
           }
         },
         "route_labels": {
@@ -103323,7 +103326,7 @@
               "idea": "Cơ chế: Đi làm thực tế hoặc tình nguyện có tổ chức giúp học sinh mới rời trường tự quyết định mà không có hỗ trợ hằng ngày thường do thầy cô và cha mẹ cung cấp (ý chính)",
               "words": [
                 "structured volunteering",
-                "school leavers"
+                "allows school leavers to make decisions"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -104242,16 +104245,16 @@
             },
             "b2s5": {
               "section": "body2",
-              "en": "Many tech companies use multiple rounds of interviews to filter for both technical skills and cultural fit.",
-              "vi": "Nhiều công ty công nghệ sử dụng nhiều vòng phỏng vấn để lọc cả kỹ năng kỹ thuật lẫn sự phù hợp văn hóa.",
-              "idea": "Minh họa: Nhiều công ty công nghệ sử dụng nhiều vòng phỏng vấn để lọc cả kỹ năng kỹ thuật lẫn sự phù hợp văn hóa (ý chính)",
+              "en": "For example, a technology company that asks every shortlisted candidate the same situational questions and scores each answer against set criteria can compare candidates' judgement consistently, rather than relying on one interviewer's first impression.",
+              "vi": "Ví dụ, một công ty công nghệ đặt cùng câu hỏi tình huống cho mọi ứng viên vào vòng cuối và chấm từng câu trả lời theo tiêu chí định sẵn có thể so sánh khả năng phán đoán của ứng viên một cách nhất quán, thay vì dựa vào ấn tượng đầu tiên của một người phỏng vấn.",
+              "idea": "Minh họa: cùng câu hỏi tình huống, chấm theo tiêu chí định sẵn giúp so sánh phán đoán nhất quán, không dựa ấn tượng đầu tiên",
               "words": [
-                "technical skills",
-                "cultural fit"
+                "asks every shortlisted candidate the same situational questions",
+                "scores each answer against set criteria"
               ],
               "mark": "S5",
               "title": "Minh họa",
-              "structure": "Many [nội dung] companies use multiple rounds of interviews to filter for both technical skills and cultural fit."
+              "structure": "For example, a technology [nội dung] that asks every shortlisted [nội dung] the same situational questions and scores each answer against set criteria can compare candidates' judgement consistently, rather than relying on one interviewer's first [nội dung]."
             }
           },
           "g7_n13_interview_structured_1": {
@@ -106551,7 +106554,7 @@
               "idea": "Lý do trực tiếp: Giá nhà tăng và cạnh tranh gay gắt để thuê số ít căn nhà còn trống có thể buộc lao động trẻ chọn chỗ ở chật hoặc xa nơi làm việc (ý chính)",
               "words": [
                 "property prices",
-                "young workers"
+                "force many young workers to live in cramped or distant accommodation"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -111669,10 +111672,11 @@
             "b2s1": {
               "section": "body2",
               "en": "Community programmes promoting a healthy lifestyle can improve health by helping more people adopt sustainable routines before illness develops.",
-              "vi": "Khuyến khích lối sống lành mạnh dựa vào cộng đồng có thể cải thiện sức khỏe bằng cách giúp nhiều người áp dụng thói quen bền vững trước khi bệnh tật phát sinh.",
-              "idea": "Luận điểm chính: Khuyến khích lối sống lành mạnh dựa vào cộng đồng có thể cải thiện sức khỏe bằng cách giúp nhiều người áp dụng thói quen bền vững trước khi bệnh tật phát sinh (ý chính)",
+              "vi": "Chương trình cộng đồng khuyến khích lối sống lành mạnh có thể cải thiện sức khỏe bằng cách giúp nhiều người áp dụng thói quen bền vững trước khi bệnh tật phát sinh.",
+              "idea": "Luận điểm chính: chương trình cộng đồng khuyến khích lối sống lành mạnh giúp nhiều người áp dụng thói quen bền vững trước khi bệnh phát sinh",
               "words": [
-                "adopt sustainable routines before illness"
+                "Community programmes promoting a healthy lifestyle",
+                "adopt sustainable routines before illness develops"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -111684,7 +111688,7 @@
               "vi": "Chương trình hỗ trợ ăn uống và vận động có thể giảm nguy cơ phát triển một số bệnh liên quan lối sống.",
               "idea": "Lý do trực tiếp: Chương trình hỗ trợ ăn uống và vận động có thể giảm nguy cơ phát triển một số bệnh liên quan lối sống (ý chính)",
               "words": [
-                "lifestyle-related diseases"
+                "reduce the risk of developing some lifestyle-related diseases"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -111696,11 +111700,11 @@
               "vi": "Lời khuyên về lối sống lành mạnh dễ tiếp cận có thể đến với mọi người từ lâu trước khi cần hẹn khám khẩn cấp.",
               "idea": "Cơ chế: Lời khuyên về lối sống lành mạnh dễ tiếp cận có thể đến với mọi người từ lâu trước khi cần hẹn khám khẩn cấp (ý chính)",
               "words": [
-                "medical appointment"
+                "reach people long before a medical appointment becomes urgent"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "Accessible [nội dung] can reach [nội dung] before a medical appointment becomes urgent."
+              "structure": "Accessible [nội dung] can reach [nội dung] long before a medical appointment becomes urgent."
             },
             "b2g7_n18_de113_completely_agree_b2_113_habit2_s4": {
               "section": "body2",
@@ -111712,7 +111716,7 @@
               ],
               "mark": "S4",
               "title": "Minh họa",
-              "structure": "A [nội dung] could provide [nội dung] sessions and refer willing [nội dung] to suitable support services."
+              "structure": "A [nội dung] could provide short smoking-cessation sessions and refer willing [nội dung] to suitable support services."
             },
             "b2g7_n18_de113_completely_agree_b2_113_habit2_s5": {
               "section": "body2",
@@ -111720,7 +111724,7 @@
               "vi": "Hướng dẫn sớm có thể giúp một số người đổi hành vi khi còn đủ sức duy trì nếp sống.",
               "idea": "Hệ quả: Hướng dẫn sớm có thể giúp một số người đổi hành vi khi còn đủ sức duy trì nếp sống (ý chính)",
               "words": [
-                "maintain their routines"
+                "change behaviour while they still feel well enough to maintain their routines"
               ],
               "mark": "S5",
               "title": "Hệ quả",

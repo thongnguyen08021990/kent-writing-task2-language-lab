@@ -21,7 +21,7 @@ import {
   routeMenuEntries, safeSubstitutionTest, shuffleChunks, weighingFallback,
   checkAssemblyOrder, spanIsSafe, isGeneralClaimExample,
   isUsableOverlay, isUsableYearBank, parseOverlayJsonTextChunked,
-  semanticFunctionOverride,
+  semanticFunctionOverride, isInfinitiveToCloze,
 } from './language-lab.js'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
@@ -289,7 +289,17 @@ function checkAssembly(assembly, en, where) {
       && /^if\b/i.test(chunks[1]?.text || '')
       && /^(for example|for instance|however|overall|on balance),?$/i
         .test(String(chunks[0]?.text || '').trim())
-    if (!contiguousAtEnd && !ifAfterLinker36) {
+    // Round 37: khối when bị cắt hai mảnh giữa câu, ngay trước
+    // mệnh đề độc lập sau dấu chấm phẩy (#25), suy movable đưa
+    // lên đầu; vị trí gốc giữa câu là hợp lệ.
+    const whenSplitSemi37 = gids.length === 2
+      && positions.every((pos, i) => pos === positions[0] + i)
+      && /^when\b/i.test(chunks[positions[0]]?.text || '')
+      && /^and\b/i.test(chunks[positions[0] + 1]?.text || '')
+      && /;\s*$/.test(String(
+        chunks[positions[0] + 1]?.text || '').trim())
+      && chunks[positions[1] + 1]?.role === 'main_clause'
+    if (!contiguousAtEnd && !ifAfterLinker36 && !whenSplitSemi37) {
       fail(`${where}: nhóm movable không ở đầu/cuối câu gốc: ${gids.join('+')}`)
     }
   }
@@ -316,6 +326,12 @@ function checkAssembly(assembly, en, where) {
     const becauseSplitGroup = gids.length === 2
       && /^(because|since|if)\b/i.test(
         chunks.find(c => c.id === gids[0])?.text || '')
+    // Round 37: mảnh and là phần tiếp nối của khối even though/
+    // when bị cắt mảnh (#20 and supervised practice, #25 and
+    // targeted feedback;) movable theo khối thì hợp lệ.
+    const adjunctSplitGroup37 = gids.length >= 2
+      && /^(even though|when)\b/i.test(
+        chunks.find(c => c.id === gids[0])?.text || '')
     for (const id of gids) {
       const chunk = chunks.find(c => c.id === id)
       if (!chunk) continue
@@ -328,6 +344,8 @@ function checkAssembly(assembly, en, where) {
       if (/^(but|and|or|yet|so)\b/i.test(chunk.text)
           && !/^so that\b/i.test(chunk.text)
           && !(becauseSplitGroup && id === gids[1]
+            && /^(and|or)\b/i.test(chunk.text))
+          && !(adjunctSplitGroup37 && id !== gids[0]
             && /^(and|or)\b/i.test(chunk.text))) {
         fail(`${where}: chunk movable không hợp lệ (mệnh đề đẳng lập): “${chunk.text}”`)
       }
@@ -3298,7 +3316,9 @@ if (overlay) {
     exact17(!/\bmajor\b/.test(intro47)
       && /advantages outweigh the costs/.test(intro47)
       && /negative effects/.test(intro47)
-      && /should be taught this at home/.test(
+      // Round-37 hand2025 restores recycling AND waste
+      // avoidance in view_b intro2 (was 'taught this').
+      && /should be taught recycling and waste avoidance at home/.test(
         stanceText17(2025, 'de82', 'view_b_stronger'))
       && !/families have greater influence/.test(
         stanceText17(2025, 'de82', 'view_b_stronger'))
@@ -3738,7 +3758,9 @@ if (overlay) {
         prompts19.get('2026/de34').topic_pair_correction.near_synonym_conditions)
       && v19(2026, 'de5', 2).pos === 'noun phrase [U]'
       && /cùng làm việc chung/.test(v19(2026, 'de5', 2).near_synonym_conditions)
-      && /Không thay trực tiếp/.test(v19(2025, 'de50', 3).near_synonym_conditions)
+      // Round-37 C8 supersedes the old de50 condition: the
+      // digital/electronic distinction was overstated.
+      && /thay thế được trong phần lớn/.test(v19(2025, 'de50', 3).near_synonym_conditions)
       && /Không thay trực tiếp/.test(v19(2026, 'de67', 10).near_synonym_conditions)
       && /Không thay trực tiếp/.test(v19(2025, 'de97', 1).near_synonym_conditions)
       && /không tự nó có nghĩa là học toàn thời gian/.test(v19(2026, 'de51', 2).near_synonym_conditions) // round-35 condition
@@ -4414,12 +4436,17 @@ if (overlay) {
   // re-anchored on 33 EN-changed slots), assembly 8294/8600
   // (hand conclusions merged 13 sentence parts), cues
   // 12101 + 13839 = 25940 (hand cue completions).
-  if (cloze23 !== 5154 || assemblyRecords23 !== 8294
+  // Round-37 recount (integrator, post data-merge): cloze
+  // 5152 (2 honestly nulled on de142 own-voice rewrite, 1
+  // re-anchored, 17 EN-changed slots), assembly 8294/8600,
+  // cues 12105 + 13844 = 25949, reviewFn 649 (classifier
+  // needsReview on the hand-rewritten records; unknownFn 0).
+  if (cloze23 !== 5152 || assemblyRecords23 !== 8294
       || assemblyParts23 !== 8600 || vocab23 !== 3240
-      || reviewFn !== 647 || cueTotal23 !== 25940) {
+      || reviewFn !== 649 || cueTotal23 !== 25949) {
     fail(`round24 counts cloze=${cloze23} assembly=${assemblyRecords23}/`
       + `${assemblyParts23} vocab=${vocab23} reviewFn=${reviewFn} `
-      + `cues=${cueTotal23}, kỳ vọng 5154, 8294/8600, 3240, 647, 25940`)
+      + `cues=${cueTotal23}, kỳ vọng 5152, 8294/8600, 3240, 649, 25949`)
   }
   console.log('round23 guards:', { ...counts23, cloze: cloze23,
     assemblyRecords: assemblyRecords23,
@@ -4794,10 +4821,20 @@ if (overlay) {
   // Tab2 handoverlay 44 hand edits: Gần nghĩa 3214 -> 3216,
   // Tương phản 22 -> 21, Dạng sai 2 -> 1; Không nên dùng 0 /
   // Trái nghĩa 2 (3240).
+  // Round-37 JS recount (snapshot de22bb0, data không đổi): alt
+  // 2290 -> 2285 checked (5 part mất trật tự thay thế duy nhất
+  // do reject main > concession > because / discourse
+  // verb-object / when medial-final and-so của audit D).
+  // Round-37 integrator recount (post data-merge + sync):
+  // movable 2403 -> 2402 raw groups (17 sync re-chunks, 7
+  // exact hand; one movable text did not survive the EN
+  // rewrites), alt 2285 -> 2284 checked, head labels Gần
+  // nghĩa 3216 -> 3214 / Tương phản 21 -> 23 (handoverlay
+  // contrast markers family bonds + provocation).
   if (multiRecords24 !== 297 || multiParts24 !== 603
-      || renderParts24 !== 8600 || movableGroups24 !== 2403
+      || renderParts24 !== 8600 || movableGroups24 !== 2402
       || mainAdjunctMovable24 !== 424
-      || altOrdersChecked24 !== 2290
+      || altOrdersChecked24 !== 2284
       || ratherThanTotal24 !== 185 || conclusions24 !== 308
       || attIn24 !== 2541 || attExp24 !== 699
       || exampleTotal24 !== 3240
@@ -4805,8 +4842,8 @@ if (overlay) {
       // and Tương phản 8 -> 10; Dạng sai 2 / Không nên dùng 1 /
       // Trái nghĩa 2 (3240 total; headings derived in JS from
       // condition text).
-      || headLabels24['Gần nghĩa'] !== 3216
-      || headLabels24['Tương phản — không thay thế'] !== 21
+      || headLabels24['Gần nghĩa'] !== 3214
+      || headLabels24['Tương phản — không thay thế'] !== 23
       || (headLabels24['Không nên dùng — không thay thế'] || 0) !== 0
       || headLabels24['Trái nghĩa'] !== 2
       || headLabels24['Dạng sai cần tránh'] !== 1) {
@@ -5199,24 +5236,11 @@ if (overlay) {
                   .includes(heads[0])
                 && ['although', 'because', 'while', 'when', 'if']
                   .includes(heads[1])) counts32.twoFrontedAccepted++
-            // Round 35: although medial trước because cố định sau
-            // mệnh đề chính hoàn chỉnh là tự nhiên (#35); chỉ stack
-            // cuối cả although lẫn because đều movable mới là lớp
-            // although+because dính phạm vi của round 34.
-            // Round 36: although/while medial sau lập trường
-            // ngôi một trước because lý do của lập trường
-            // (#50 và tương tự although) là tự nhiên kể cả khi
-            // because là khối movable ở cuối.
-            const medialConcessionStance32 =
-              ['although', 'while'].includes(tail[0])
-              && tail[1] === 'because'
-              && ids.indexOf(order[order.length - 2]) === 0
-              && /\bI\s+(?:largely\s+|completely\s+|firmly\s+)?(believe|consider|agree|disagree|oppose|support|regard|favour|favor)\b/i
-                .test(order.slice(0, order.length - 2)
-                  .map(id => part.chunks.find(c => c.id === id)
-                    ?.text || '').join(' '))
+            // Round 37 (D): main > although > because ở stack
+            // cuối bị từ chối kể cả sau lập trường ngôi một
+            // (because dính vào mệnh đề nhượng bộ); ngoại lệ
+            // medial round 36 bị gỡ.
             if (tail[0] === 'although' && tail[1] === 'because'
-                && !medialConcessionStance32
                 && [order[order.length - 2], order[order.length - 1]]
                   .every(id => (part.movable || [])
                     .some(g => g.ids.includes(id)))) {
@@ -5517,16 +5541,19 @@ if (overlay) {
     return out
   }
   const head34 = text => (String(text || '').trim()
-    .match(/^(although|even though|even if|while|when|if|because|since|unless|whereas|as|however|admittedly|nevertheless|overall|on balance|for example|for instance|but)\b/i)
+    .match(/^(although|even though|even if|even when|while|when|where|if|once|because|since|unless|whereas|as|however|admittedly|nevertheless|overall|on balance|for example|for instance|but)\b/i)
     || [])[1]?.toLowerCase() || ''
   const badFinalPair34 = (a, b) =>
-    (['although', 'even though', 'while', 'when', 'if', 'even if', 'as']
+    (['although', 'even though', 'while', 'when', 'if', 'even if', 'as', 'once']
         .includes(a) && ['because', 'since'].includes(b))
-    || (['as', 'although', 'while', 'when'].includes(a)
+    || (['as', 'although', 'while', 'when', 'once'].includes(a)
         && ['even if', 'if'].includes(b))
     || (a === 'if' && b === 'even though')
     || (a === 'even though' && b === 'if')
     || (a === 'when' && b === 'although')
+    || (a === 'once'
+      && ['even though', 'although', 'while', 'whereas', 'when']
+        .includes(b))
   const discourseFinalSafe34 = rest => !/[;:]/.test(rest)
     && !/\b(because|although|even though|while|when|if|since|unless|whereas)\b/i
       .test(rest)
@@ -5596,20 +5623,9 @@ if (overlay) {
                 tailHeads.push(head34(byId34(id)?.text))
               }
             }
-            // Round 36: nhượng bộ medial sau lập trường ngôi
-            // một, trước because lý do của lập trường (#50),
-            // không phải stack cuối although/while+because dính
-            // phạm vi.
-            const medialConcessionStance36 = tailIds.length >= 2
-              && ['although', 'even though', 'while']
-                .includes(tailHeads[0])
-              && ['because', 'since'].includes(tailHeads[1])
-              && ids.indexOf(tailIds[0]) === 0
-              && /\bI\s+(?:largely\s+|completely\s+|firmly\s+)?(believe|consider|agree|disagree|oppose|support|regard|favour|favor)\b/i
-                .test(order.slice(0, order.indexOf(tailIds[0]))
-                  .map(id => byId34(id)?.text || '').join(' '))
+            // Round 37 (D): main > concession > because stack
+            // cuối bị từ chối, không còn ngoại lệ medial.
             for (let i = 0; i + 1 < tailHeads.length; i++) {
-              if (medialConcessionStance36 && i === 0) continue
               if (badFinalPair34(tailHeads[i], tailHeads[i + 1])) {
                 counts34.finalStackBadAccepted++
               }
@@ -6124,7 +6140,7 @@ if (overlay) {
     records: Object.fromEntries(Array.from({ length: 8294 },
       (_, i) => [`record-${i}`, {
         corrected: { en: 'A word here.' },
-        ...(i < 5154 ? { cloze: {
+        ...(i < 5152 ? { cloze: {
           span: { start: 2, end: 6, text: 'word' },
           answers: ['word'], en: 'A word here.' } } : {}),
         assembly: i < 306
@@ -6132,7 +6148,7 @@ if (overlay) {
              { chunks: [{ id: 'c1', text: 'A word here.' }] }]
           : { chunks: [{ id: 'c1', text: 'A word here.' }] } }])),
     counts: { prompts: 270, vocab_items: 3240, paraphrases: 540,
-      cloze: 5154, assembly_records: 8294, assembly_parts: 8600 } }
+      cloze: 5152, assembly_records: 8294, assembly_parts: 8600 } }
   assert(isUsableOverlay(fullOverlay34), 'overlay đủ hợp đồng dùng được')
   // Round 36 (F): overlay rỗng ruột đủ counts nhưng hỏng nội
   // dung từng trường phải bị coi là tải hỏng (failure + retry),
@@ -8015,7 +8031,9 @@ assert.equal(deriveRelation({
     ['c6', 'subordinate_clause', 'where exemptions exist.']], []),
     ['c1', 'c5', 'c6', 'c2', 'c3', 'c4'],
     '#50 stacked while+because+where')
-  accept36(asm36([
+  // Round 37 (D) supersedes: main > while > because stack cuối
+  // bị từ chối (because dính vào mệnh đề nhượng bộ).
+  reject36(asm36([
     ['c1', 'concession_clause',
       'While I acknowledge that fewer cars can reduce pollution,'],
     ['c2', 'subject_np', 'I'], ['c3', 'verb_phrase', 'largely oppose'],
@@ -8024,7 +8042,7 @@ assert.equal(deriveRelation({
       'because broad restrictions can hinder essential journeys even'],
     ['c6', 'subordinate_clause', 'where exemptions exist.']], []),
     ['c2', 'c3', 'c4', 'c1', 'c5', 'c6'],
-    '#50 while medial trước because')
+    '#50 while medial trước because (round37 reject)')
   // #9 because+when, #25 if+and, #56 when lên đầu.
   accept36(asm36([
     ['c1', 'subject_np', 'I'], ['c2', 'verb_phrase', 'completely disagree'],
@@ -8065,14 +8083,17 @@ assert.equal(deriveRelation({
     ['c6', 'c1', 'c2', 'c3', 'c4', 'c5'],
     '#13 while-working đưa lên đầu, and VP cùng chủ ngữ')
   // #46 when medial; #57 if medial; #59 however cuối mainly.
-  accept36(asm36([
+  // Round 37 (D #53) supersedes: when medial trước vế and bị
+  // từ chối (when dính vào vế gần nhất).
+  reject36(asm36([
     ['c1', 'subordinate_clause', 'When employees move home,'],
     ['c2', 'subject_np', 'housing demand'],
     ['c3', 'verb_phrase', 'shifts with them'],
     ['c4', 'prepositional_phrase', 'into one congested centre,'],
     ['c5', 'main_clause', 'and transport pressure grows'],
     ['c6', 'complement', 'quickly.']], ['c1']),
-    ['c2', 'c3', 'c4', 'c1', 'c5', 'c6'], '#46 when medial')
+    ['c2', 'c3', 'c4', 'c1', 'c5', 'c6'],
+    '#46 when medial (round37 reject)')
   accept36(asm36([
     ['c1', 'linker', 'For example,'],
     ['c2', 'condition_clause', 'if international shipping is disrupted,'],
@@ -8170,6 +8191,485 @@ assert.equal(deriveRelation({
     'Overall, self-study suits straightforward skills.', 0),
     { labelVi: 'cụm danh từ chủ ngữ', type: 'noun_phrase' },
     '#38 self-study là cụm danh từ chủ ngữ')
+}
+
+
+/* ---------------- Round-37 guards (audit D seed3104) ---------------- */
+{
+  const counts37 = { origOrderBad: 0,
+    stackedConcessionBecauseFinalAccepted: 0,
+    onceStackFinalAccepted: 0,
+    frontedConcessionBecauseAccepted: 0,
+    becauseConcessionFinalAccepted: 0,
+    fairnessModifierBad: 0, countrysideSubjectBad: 0,
+    clozeInfinitiveToBad: 0,
+    moreImportantlyMedialAccepted: 0,
+    evenWhenWhereasWhereFrontAccepted: 0,
+    evenThoughSplitFrontAccepted: 0,
+    whenSplitFrontAccepted: 0,
+    discourseVerbObjectAccepted: 0,
+    neverthelessBeforeBecauseAccepted: 0,
+    discourseBeforeSubAccepted: 0,
+    ifFinalAfterRelativeAccepted: 0,
+    whenMedialFinalAndSoAccepted: 0,
+    moreImportantlyFinalAccepted: 0 }
+  const academic37 = readJson('academic-v2.json')
+  const plausible37 = part => {
+    const ids = part.chunks.map(c => c.id)
+    const groups = (part.movable || []).map(g => g.ids || [])
+    const movIds = new Set(groups.flat())
+    const fixed = ids.filter(id => !movIds.has(id))
+    const out = [], seen = new Set()
+    const rec = (fi, remaining, acc) => {
+      if (fi === fixed.length && !remaining.length) {
+        const key = acc.join()
+        if (!seen.has(key)) { seen.add(key); out.push([...acc]) }
+        return
+      }
+      if (fi < fixed.length) rec(fi + 1, remaining, [...acc, fixed[fi]])
+      remaining.forEach((g, i) => rec(fi,
+        remaining.filter((_, j) => j !== i), [...acc, ...g]))
+    }
+    rec(0, groups, [])
+    return out
+  }
+  const head37 = text => (String(text || '').trim()
+    .match(/^(although|even though|even if|even when|while|when|where|if|once|because|since|unless|whereas|however|admittedly|nevertheless|more importantly|overall|on balance|for example|for instance|but)\b/i)
+    || [])[1]?.toLowerCase() || ''
+  for (const prompt of academic37.prompts) {
+    for (const stance of Object.values(prompt.stances)) {
+      const slotById37 = new Map((stance.slots || [])
+        .map(x => [x.slot, x]))
+      for (const t of stance.tab3_sentence_structure || []) {
+        const en37 = slotById37.get(t.slot)?.en || ''
+        if (en37 && t.formula) {
+          const frame37 = normalizeFrame(
+            makeFrame(t.formula, en37), en37)
+          const aligned37 = alignedSlotTexts(frame37.pattern, en37)
+            || []
+          const parts37 = frame37.pattern.split(/\[([^\]]*)\]/)
+          frame37.slots.forEach((sl, i) => {
+            const before37 = (parts37[i * 2] || '').trim()
+            const after37 = (parts37[i * 2 + 2] || '').trim()
+            const actual37 = String(aligned37[i] || '').trim()
+            // #10: make that [fairness] real — đầu cụm tân ngữ,
+            // không phải danh từ bổ nghĩa cho real.
+            if (sl.labelVi === 'danh từ bổ nghĩa'
+                && /\b(make|makes|made|keep|keeps|find|finds|consider|considers|render|renders|leave|leaves)\s+(that|this|the|a|an)$/i
+                  .test(before37)
+                && /^(real|possible|necessary|essential|important|available|accessible|effective|clear|visible|safe|fair|equal|stable|sustainable|affordable|practical|useful|valuable|meaningful)\b/i
+                  .test(after37)) {
+              counts37.fairnessModifierBad++
+            }
+            // #30: rather than suburbs or the [countryside] is —
+            // đối tượng so sánh, không phải đầu cụm chủ ngữ.
+            if (['danh từ đầu cụm chủ ngữ', 'cụm danh từ chủ ngữ']
+                  .includes(sl.labelVi)
+                && /\brather than\b[^.;]*\b(or|and)\s+(the|a|an|this|that)$/i
+                  .test(before37.replace(/\[[^\]]*\]/g, ' '))
+                && /^(is|are|was|were|can|could|should|will|would|may|might|must)\b/i
+                  .test(after37)) {
+              counts37.countrysideSubjectBad++
+            }
+            void actual37
+          })
+        }
+        const parts = Array.isArray(t.assembly) ? t.assembly
+          : t.assembly ? [t.assembly] : []
+        for (const rawPart of parts) {
+          const part = deriveMovableAdjuncts(rawPart)
+          const byId37 = id => part.chunks.find(c => c.id === id)
+          const ids = part.chunks.map(c => c.id)
+          const groups37 = (part.movable || [])
+            .map(g => g.ids || [])
+          const movableIds37 = new Set(groups37.flat())
+          if (!checkAssemblyOrder(part, ids).ok) {
+            counts37.origOrderBad++
+          }
+          for (const order of plausible37(part)) {
+            if (order.join() === ids.join()) continue
+            if (!checkAssemblyOrder(part, order).ok) continue
+            const texts = order.map(id =>
+              String(byId37(id)?.text || '').trim())
+            const heads = texts.map(head37)
+            const groupAt37 = pos => groups37.find(g =>
+              g.every((id, i) => order[pos + i] === id))
+            // Stack cuối: hai nhóm movable cuối câu.
+            const tailGroups37 = []
+            for (let i = order.length - 1; i >= 0;) {
+              if (!movableIds37.has(order[i])) break
+              const g = groups37.find(x => x.includes(order[i]))
+              if (!g || order.indexOf(g[0]) > i) break
+              tailGroups37.unshift(g)
+              i = order.indexOf(g[0]) - 1
+            }
+            const tailHeads37 = tailGroups37.map(g =>
+              head37(byId37(g[0])?.text))
+            for (let i = 0; i + 1 < tailHeads37.length; i++) {
+              if (['although', 'even though', 'while']
+                    .includes(tailHeads37[i])
+                  && ['because', 'since']
+                    .includes(tailHeads37[i + 1])) {
+                counts37.stackedConcessionBecauseFinalAccepted++
+              }
+              if (tailHeads37[i] === 'once'
+                  && ['even if', 'even though', 'although',
+                    'while', 'whereas', 'when', 'if', 'because',
+                    'since'].includes(tailHeads37[i + 1])) {
+                counts37.onceStackFinalAccepted++
+              }
+              if (['because', 'since'].includes(tailHeads37[i])
+                  && ['although', 'even though', 'while']
+                    .includes(tailHeads37[i + 1])) {
+                counts37.becauseConcessionFinalAccepted++
+              }
+            }
+            const firstGroup37 = groupAt37(0)
+            if (firstGroup37
+                && ['although', 'even though', 'while']
+                  .includes(heads[0])) {
+              const second37 = groupAt37(firstGroup37.length)
+              if (second37 && ['because', 'since']
+                    .includes(heads[firstGroup37.length])) {
+                counts37.frontedConcessionBecauseAccepted++
+              }
+            }
+            if (firstGroup37
+                && ['even when', 'even if', 'whereas', 'where']
+                  .includes(heads[0])
+                && ids.indexOf(order[0]) === ids.length - 1) {
+              counts37.evenWhenWhereasWhereFrontAccepted++
+            }
+            if (firstGroup37 && heads[0] === 'even though'
+                && firstGroup37.length >= 2
+                && ids.indexOf(order[0]) > 0) {
+              counts37.evenThoughSplitFrontAccepted++
+            }
+            if (firstGroup37 && heads[0] === 'when'
+                && firstGroup37.length >= 2
+                && ids.indexOf(order[0]) > 0) {
+              counts37.whenSplitFrontAccepted++
+            }
+            order.forEach((id, i) => {
+              const head = heads[i]
+              if (head === 'more importantly'
+                  && i === order.length - 1) {
+                counts37.moreImportantlyFinalAccepted++
+              }
+              if (i === 0 || i === order.length - 1) return
+              const prev = byId37(order[i - 1])
+              const next = byId37(order[i + 1])
+              if (head === 'more importantly'
+                  && prev?.role === 'subject_np') {
+                counts37.moreImportantlyMedialAccepted++
+              }
+              if (['nevertheless', 'admittedly',
+                    'more importantly'].includes(head)
+                  && prev?.role === 'verb_phrase'
+                  && next?.role === 'complement'
+                  && !/^(that|to|for|because|although|even though|while|when|if|as|but|and|or|only|each other|one another)\b/i
+                    .test(texts[i + 1])
+                  && !/\b(am|is|are|was|were|be|been|being|remain|remains|seem|seems|feel|feels|become|becomes)\s*$/i
+                    .test(texts[i - 1].replace(/[,;:]+$/, ''))) {
+                counts37.discourseVerbObjectAccepted++
+              }
+              if (head === 'nevertheless'
+                  && ['because', 'since'].includes(heads[i + 1])) {
+                counts37.neverthelessBeforeBecauseAccepted++
+              }
+              if (['nevertheless', 'admittedly',
+                    'more importantly', 'for example',
+                    'for instance'].includes(head)
+                  && ['although', 'even though', 'even if',
+                    'even when', 'while', 'when', 'where', 'if',
+                    'once', 'whereas', 'unless', 'since']
+                    .includes(heads[i + 1])
+                  && !(['for example', 'for instance']
+                      .includes(head)
+                    && ['if', 'since'].includes(heads[i + 1]))) {
+                counts37.discourseBeforeSubAccepted++
+              }
+            })
+            for (const group of groups37) {
+              const pos = order.indexOf(group[0])
+              const gHead = heads[pos]
+              const originalPos = ids.indexOf(group[0])
+              const atEnd = order.slice(pos + group.length)
+                .every(id => movableIds37.has(id))
+              if (gHead === 'if' && originalPos === 0 && atEnd
+                  && pos > 0
+                  && part.chunks.some(c =>
+                    !movableIds37.has(c.id)
+                    && (c.role === 'relative_clause'
+                      || (c.role === 'main_clause'
+                        && /^(so|but)\b/i
+                          .test(String(c.text || '').trim()))))) {
+                counts37.ifFinalAfterRelativeAccepted++
+              }
+              if (gHead === 'when' && originalPos <= 1 && pos > 0
+                  && part.chunks.some(c =>
+                    !movableIds37.has(c.id)
+                    && c.role === 'main_clause'
+                    && (/^so\b/i
+                        .test(String(c.text || '').trim())
+                      || (/^and\b/i
+                          .test(String(c.text || '').trim())
+                        && pos + group.length
+                          < order.length)))) {
+                counts37.whenMedialFinalAndSoAccepted++
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  // Cloze #56: overlay đã chuẩn hoá không còn target=preposition
+  // cho "to" nguyên thể (derivation đổi verb_pattern + hint).
+  if (overlay) {
+    for (const rec of Object.values(overlay.records)) {
+      if (rec.cloze
+          && isInfinitiveToCloze(rec.cloze,
+            rec.corrected?.en || rec.cloze.en || '')) {
+        counts37.clozeInfinitiveToBad++
+      }
+    }
+  }
+  const bad37 = ['origOrderBad',
+    'stackedConcessionBecauseFinalAccepted',
+    'onceStackFinalAccepted', 'fairnessModifierBad',
+    'countrysideSubjectBad', 'clozeInfinitiveToBad',
+    'discourseVerbObjectAccepted',
+    'neverthelessBeforeBecauseAccepted',
+    'discourseBeforeSubAccepted',
+    'ifFinalAfterRelativeAccepted',
+    'whenMedialFinalAndSoAccepted',
+    'moreImportantlyFinalAccepted']
+  const good37 = ['frontedConcessionBecauseAccepted',
+    'becauseConcessionFinalAccepted',
+    'moreImportantlyMedialAccepted',
+    'evenWhenWhereasWhereFrontAccepted',
+    'evenThoughSplitFrontAccepted', 'whenSplitFrontAccepted']
+  if (bad37.some(k => counts37[k] !== 0)
+      || good37.some(k => counts37[k] === 0)) {
+    fail(`round37 guards ${JSON.stringify(counts37)}`)
+  }
+  console.log('round37 guards:', counts37)
+
+  // Ca đặt tên round 37 (audit D #2/#7/#8/#9/#10/#11/#14/#20/
+  // #24/#25/#29/#30/#31/#43/#47/#51/#53/#54/#56/#60).
+  const asm37 = (chunks, movableIds) => ({
+    chunks: chunks.map(([id, role, text]) => ({ id, role, text })),
+    precedence: [],
+    movable: movableIds.map(id => {
+      const text = chunks.find(c => c[0] === id)[2]
+      const bare = text.replace(/[,\s]+$/, '').replace(/\.$/, '')
+      const lower = bare.charAt(0).toLowerCase() + bare.slice(1)
+      return { ids: [id], variants: { [id]: {
+        initial: text.endsWith(',') ? text : `${bare},`,
+        medial: `${lower},`, final: `, ${lower}` } } }
+    }),
+    equivalent: [] })
+  const accept37 = (asm, order, name) =>
+    assert(checkAssemblyOrder(asm, order).ok, name)
+  const reject37 = (asm, order, name) =>
+    assert(!checkAssemblyOrder(asm, order).ok, name)
+  // #2/#31/#43/#47 main > concession > because reject; fronted
+  // stacks + main > because > concession accept.
+  const stacked37 = asm37([
+    ['c1', 'concession_clause',
+      'While I acknowledge that communication technology makes communication and information more accessible,'],
+    ['c2', 'subject_np', 'I'],
+    ['c3', 'verb_phrase', 'largely agree'],
+    ['c4', 'that_clause',
+      'that its disadvantages outweigh its advantages'],
+    ['c5', 'subordinate_clause',
+      'because recurring interruptions can undermine attention and relationships.']],
+    ['c1', 'c5'])
+  reject37(stacked37, ['c2', 'c3', 'c4', 'c1', 'c5'],
+    '#2 main > while > because')
+  accept37(stacked37, ['c1', 'c5', 'c2', 'c3', 'c4'],
+    '#2 while + because đưa lên đầu')
+  accept37(stacked37, ['c5', 'c1', 'c2', 'c3', 'c4'],
+    '#2 because + while đưa lên đầu')
+  accept37(stacked37, ['c2', 'c3', 'c4', 'c5', 'c1'],
+    '#2 main > because > while')
+  accept37(stacked37, ['c1', 'c2', 'c3', 'c4', 'c5'],
+    '#2 trật tự gốc')
+  // #51 main > once > even if reject; fronted/final đảo accept.
+  const once37 = asm37([
+    ['c1', 'subordinate_clause', 'Once the results are public,'],
+    ['c2', 'subject_np', 'many organisations'],
+    ['c3', 'verb_phrase', 'can use'],
+    ['c4', 'complement', 'them'],
+    ['c5', 'concession_clause',
+      'even if they contributed nothing to the study.']],
+    ['c1', 'c5'])
+  reject37(once37, ['c2', 'c3', 'c4', 'c1', 'c5'],
+    '#51 main > once > even if')
+  accept37(once37, ['c1', 'c5', 'c2', 'c3', 'c4'],
+    '#51 once + even if đưa lên đầu')
+  accept37(once37, ['c2', 'c3', 'c4', 'c5', 'c1'],
+    '#51 main > even if > once')
+  // #7 more importantly medial sau chủ ngữ; final/verb-object reject.
+  const more37 = asm37([
+    ['c1', 'linker', 'More importantly,'],
+    ['c2', 'subject_np', 'companies'],
+    ['c3', 'verb_phrase', 'should not be burdened'],
+    ['c4', 'prepositional_phrase',
+      'with responsibilities that traditionally belong to governments.']],
+    [])
+  accept37(more37, ['c2', 'c1', 'c3', 'c4'],
+    '#7 companies, more importantly, should')
+  reject37(more37, ['c2', 'c3', 'c4', 'c1'],
+    '#7 more importantly cuối câu')
+  // #8 even when / #24 where / #29 whereas đưa lên đầu.
+  accept37(asm37([
+    ['c1', 'subject_np', 'Maintaining a print collection'],
+    ['c2', 'verb_phrase', 'can absorb'],
+    ['c3', 'complement', 'funds'],
+    ['c4', 'subordinate_clause',
+      'even when most of its contents are already available online.']],
+    []), ['c4', 'c1', 'c2', 'c3'], '#8 even when đưa lên đầu')
+  accept37(asm37([
+    ['c1', 'subject_np', 'Individuals'],
+    ['c2', 'verb_phrase', 'can also reduce'],
+    ['c3', 'complement', 'pollution'],
+    ['c4', 'subordinate_clause',
+      'where their travel and delivery choices allow it.']],
+    []), ['c4', 'c1', 'c2', 'c3'], '#24 where đưa lên đầu')
+  accept37(asm37([
+    ['c1', 'subject_np', 'Messages, forms and documents'],
+    ['c2', 'verb_phrase',
+      'can now be typed, edited, copied and shared instantly,'],
+    ['c3', 'concession_clause',
+      'whereas handwriting is slower and harder to search or store.']],
+    []), ['c3', 'c1', 'c2'], '#29 whereas đưa lên đầu')
+  // #11 even though + that-clause / #20 even though + and NP +
+  // where-relative đưa lên đầu theo khối.
+  accept37(asm37([
+    ['c1', 'subject_np', 'I'],
+    ['c2', 'verb_phrase',
+      'regard that greater influence as mainly negative,'],
+    ['c3', 'subordinate_clause',
+      'because repeated alerts amplify anxiety'],
+    ['c4', 'main_clause',
+      'and unverified reports can spread before verification catches up,'],
+    ['c5', 'concession_clause',
+      'even though accurate warnings show'],
+    ['c6', 'that_clause',
+      'that the same speed can be valuable.']],
+    []), ['c5', 'c6', 'c1', 'c2', 'c3', 'c4'],
+    '#11 even though + that đưa lên đầu')
+  accept37(asm37([
+    ['c1', 'main_clause', 'This remains mainly positive'],
+    ['c2', 'concession_clause',
+      'even though online courses need live discussion'],
+    ['c3', 'verb_phrase', 'and supervised practice'],
+    ['c4', 'relative_clause',
+      'where the course depends on them.']],
+    []), ['c2', 'c3', 'c4', 'c1'],
+    '#20 even though + and NP + where đưa lên đầu')
+  // #25 when + and NP; đưa lên đầu, gốc giữ, cuối sau chấm phẩy reject.
+  const whenSplit37 = asm37([
+    ['c1', 'subject_np', 'Reducing class size'],
+    ['c2', 'verb_phrase', 'pays'],
+    ['c3', 'prepositional_phrase', 'off most'],
+    ['c4', 'subordinate_clause',
+      'when teachers use the extra attention for speaking practice'],
+    ['c5', 'verb_phrase', 'and targeted feedback;'],
+    ['c6', 'main_clause',
+      'simply placing fewer pupils in an unchanged lecture format may offer little advantage.']],
+    [])
+  accept37(whenSplit37, ['c4', 'c5', 'c1', 'c2', 'c3', 'c6'],
+    '#25 when + and NP đưa lên đầu')
+  accept37(whenSplit37, ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'],
+    '#25 trật tự gốc')
+  reject37(whenSplit37, ['c1', 'c2', 'c3', 'c6', 'c4', 'c5'],
+    '#25 when xuống cuối sau chấm phẩy')
+  // #9 if cuối sau relative reject; #53 when medial/final and-so reject.
+  const if37 = asm37([
+    ['c1', 'condition_clause', 'If demand remains lower,'],
+    ['c2', 'subject_np', 'airlines'],
+    ['c3', 'verb_phrase', 'may adjust'],
+    ['c4', 'complement', 'the capacity they provide,'],
+    ['c5', 'relative_clause', 'which is'],
+    ['c6', 'relative_clause',
+      'where larger emissions savings can arise.']],
+    ['c1'])
+  reject37(if37, ['c2', 'c3', 'c4', 'c5', 'c6', 'c1'],
+    '#9 if cuối sau which/where')
+  const whenAndSo37 = asm37([
+    ['c1', 'subordinate_clause',
+      'When employees move with their jobs to regional towns,'],
+    ['c2', 'subject_np', 'fewer workers'],
+    ['c3', 'verb_phrase', 'need to commute'],
+    ['c4', 'prepositional_phrase', 'into one congested centre'],
+    ['c5', 'main_clause', 'and housing demand shifts with them,'],
+    ['c6', 'main_clause',
+      "so much of the city's traffic and housing pressure is removed."]],
+    ['c1'])
+  reject37(whenAndSo37, ['c2', 'c3', 'c4', 'c1', 'c5', 'c6'],
+    '#53 when medial trước and')
+  reject37(whenAndSo37, ['c2', 'c3', 'c4', 'c5', 'c1', 'c6'],
+    '#53 when medial trước so')
+  reject37(whenAndSo37, ['c2', 'c3', 'c4', 'c5', 'c6', 'c1'],
+    '#53 when cuối sau so')
+  // #14 nevertheless verb/object + trước because reject;
+  // #54/#60 admittedly verb/object reject, subject-medial accept.
+  const nevertheless37 = asm37([
+    ['c1', 'linker', 'Nevertheless,'],
+    ['c2', 'subject_np', 'I'],
+    ['c3', 'verb_phrase', 'believe'],
+    ['c4', 'complement',
+      'every lawbreaker, including minor offenders, should receive a prison sentence,'],
+    ['c5', 'subordinate_clause',
+      'because the law must deter offending consistently.']],
+    ['c1', 'c5'])
+  reject37(nevertheless37, ['c2', 'c3', 'c1', 'c4', 'c5'],
+    '#14 believe, nevertheless, every lawbreaker')
+  reject37(nevertheless37, ['c2', 'c3', 'c4', 'c1', 'c5'],
+    '#14 nevertheless trước because')
+  accept37(nevertheless37, ['c2', 'c1', 'c3', 'c4', 'c5'],
+    '#14 I, nevertheless, believe')
+  const admittedly37 = asm37([
+    ['c1', 'linker', 'Admittedly,'],
+    ['c2', 'subject_np', 'advertising'],
+    ['c3', 'verb_phrase', 'can influence'],
+    ['c4', 'complement', 'brand familiarity'],
+    ['c5', 'subordinate_clause',
+      'even when viewers do not clearly recognise the effect.']],
+    ['c1'])
+  reject37(admittedly37, ['c2', 'c3', 'c1', 'c4', 'c5'],
+    '#60 can influence, admittedly, brand familiarity')
+  accept37(admittedly37, ['c2', 'c1', 'c3', 'c4', 'c5'],
+    '#60 advertising, admittedly, can influence')
+  // Frame #10/#30 + cloze #56.
+  const frame37 = (formula, en) => normalizeFrame(
+    makeFrame(formula, en), en)
+  assert.deepEqual(frame37(
+    'Published criteria and independent oversight can make that [danh từ bổ nghĩa] real in practice.',
+    'Published criteria and independent oversight can make that fairness real in practice.')
+    .slots[0],
+    { labelVi: 'danh từ đầu cụm tân ngữ', type: 'content' },
+    '#10 fairness là đầu cụm tân ngữ')
+  assert.deepEqual(frame37(
+    'I largely agree that encouraging people to live in cities rather than suburbs or the [danh từ đầu cụm chủ ngữ] is the best way to tackle traffic problems.',
+    'I largely agree that encouraging people to live in cities rather than suburbs or the countryside is the best way to tackle traffic problems.')
+    .slots[0],
+    { labelVi: 'danh từ làm đối tượng so sánh', type: 'content' },
+    '#30 countryside là đối tượng so sánh')
+  const clozeEn37 = 'A scene that models a polite request may give a child a more constructive response to use.'
+  const cloze37 = { span: { start: clozeEn37.lastIndexOf(' to ') + 1,
+      end: clozeEn37.lastIndexOf(' to ') + 3, text: 'to' },
+    target: 'preposition', answers: ['to'],
+    hintVi: 'Giới từ cố định đi với “response” trong câu này.' }
+  assert(isInfinitiveToCloze(cloze37, clozeEn37),
+    '#56 to use là nguyên thể, không phải giới từ')
+  assert(!isInfinitiveToCloze({ ...cloze37,
+      span: { start: 20, end: 22, text: 'to' } },
+    'Consumers have access to further education.'),
+    '#56 access to NP là giới từ thật')
 }
 
 for (const message of warnings.slice(0, 20)) console.log('warning:', message)
