@@ -2,7 +2,7 @@
 
 Chạy lại: `node qa/ui-qa.mjs` (exit 1 nếu có tràn ngang / notice / console error).
 Kết quả máy đọc: `ui-qa-report.json`. Ảnh full-page trong thư mục này:
-4 tab × {390, 1440}px + tab 3 exercise sau khi thử × {390, 1440}px + đổi stance/route × {390, 1440}px + stress de57 (tiêu đề dài nhất 2025) ở 390px + alt-route pairing guidance 2026 de108 ở 390px (`390-de108-pairing-guidance.png`) = 14 ảnh.
+4 tab × {390, 1440}px + tab 3 exercise sau khi thử × {390, 1440}px + đổi stance/route × {390, 1440}px + stress de57 (tiêu đề dài nhất 2025) ở 390px + alt-route pairing guidance 2025 de108 ở 390px (`390-de108-pairing-guidance.png`) = 14 ảnh.
 
 ## Cách chạy / giới hạn môi trường
 
@@ -23,11 +23,14 @@ Kết quả máy đọc: `ui-qa-report.json`. Ảnh full-page trong thư mục n
   console sạch (`consoleErrors: []`).
 - Chạy lại 2026-12-22 trên dữ liệu/code ở vòng 33: `node qa/ui-qa.mjs` exit 0, 14/14 ảnh đã chụp lại (refresh), không tràn ngang, không notice lỗi, console sạch (`consoleErrors: []`), tab 3 exercise OK ở 390/1440px. Số vòng 33 (`node check.js` exit 0): classifier 16,286 records, reviewFn 645; cues 2025: 12,064, 2026: 13,760; overlay 8,294 records, vocabRecords 4,447; cloze 5,254 (variants 1,974, null 3,040); assembly 8,647 sentence parts (movable 3,233, alternative orders 3,198, null 0); attestation 2,568/672; round33 guards đều 0 (medial-after-verb accepted 486).
 - Chạy lại 2026-12-22 trên dữ liệu/code ở vòng 34: `node qa/ui-qa.mjs` exit 0, 14/14 ảnh đã chụp lại (refresh), không tràn ngang, không notice lỗi, console sạch (`consoleErrors: []`), tab 3 exercise OK ở 390/1440px, de108 pairing locks + guidance OK. Số vòng 34 (`node check.js` exit 0): classifier 16,286 records, unknownFn 0, reviewFn 647, titles 97; cues 2025: 12,083, 2026: 13,759; overlay 8,294 records, coverage 50.93%, vocabRecords 4,437; cloze 5,245 (variants 1,972, null 3,049); assembly 8,646 sentence parts (movable 3,238, alternative orders 3,219, null 0; raw movable groups 2,448, main-adjunct 449, alt orders checked 2,307); attestation 2,561/679, head labels Gần nghĩa 3,213 / Tương phản 22; round33 + round34 guards đều 0 (for-example medial accepted 510).
+- Chạy lại 2026-12-22 trên dữ liệu/code ở vòng 35: `node qa/ui-qa.mjs` exit 0, 14/14 ảnh đã chụp lại (refresh), không tràn ngang, không notice lỗi, console sạch (`consoleErrors: []`), tab 3 exercise OK ở 390/1440px, de108 (2025) pairing locks + guidance OK. Số vòng 35 (`node check.js` exit 0): classifier 16,286 records, unknownFn 0, reviewFn 647, titles 97; cues 2025: 12,100, 2026: 13,825; overlay 8,294 records, coverage 50.93%, vocabRecords 4,405; cloze 5,160 (variants 1,915, null 3,134, multi-occurrence 0); assembly 8,613 sentence parts (movable 3,335, alternative orders 3,291, null 0; raw movable groups 2,409, main-adjunct 428, alt orders checked 2,293); attestation 2,539/701, head labels Gần nghĩa 3,214 / Tương phản 22; round33 + round34 + round35 guards đều 0.
 - Đổi stance `view_a_stronger → view_b_stronger` ở cả 2 bề rộng (script
   set select route Body1/Body2 về `primary`/`primary`): hash
   `#2025/de1/view_b_stronger/primary/primary/vocab/body1`, select và nội
   dung đều đổi đúng (`contentChanged: true`). Đổi route sang
-  `alternative` chưa được script kiểm — xem mục Chưa phủ.
+  `alternative` được kiểm ở ca de108 (2025) pairing locks/guidance;
+  đổi route alternative nói chung ngoài de108 chưa được script kiểm
+  — xem mục Chưa phủ.
 - Tab 3 exercise OK ở cả 390/1440px (`exercise.*.ok: true`): đáp án/câu
   minh họa ẩn trước lần thử đầu, feedback sai/đúng, biến thể được nhận,
   ghép câu + reset (chi tiết ở mục Chưa phủ / ghi nhận).
@@ -42,7 +45,7 @@ Kết quả máy đọc: `ui-qa-report.json`. Ảnh full-page trong thư mục n
 
 ## Chưa phủ / ghi nhận
 
-- Cloze + assembly đã có dữ liệu overlay (vòng 34, `node check.js` exit 0: classifier 16,286 records, unknownFn 0, reviewFn 647, titles 97; cues 12,083/13,759; coverage 50.93%, vocabRecords 4,437; cloze 5,245 (variants 1,972, null 3,049); assembly 8,646 sentence parts (movable 3,238, alternative orders 3,219; raw movable groups 2,448, main-adjunct 449, alt orders checked 2,307); attestation 2,561/679, head labels Gần nghĩa 3,213 / Tương phản 22; UI QA vòng 34 đã chạy 2026-12-22 exit 0, 14 ảnh 390/1440px trong thư mục này đã chụp lại) và được kiểm tương tác ở cả 2 bề rộng: đáp án/câu minh họa ẩn (nút disabled) trước lần thử đầu, hướng dẫn nhớ lại chính xác câu mẫu hiển thị, feedback sai "Chưa khớp câu mẫu"/đúng, biến thể `contend`/`maintain` cho `argue` được nhận, ghép câu kiểm tra + làm lại reset. Ảnh alt-route de108 kiểm hướng dẫn ghép cặp (pairing guidance) khi chọn nhánh thay thế. Chi tiết máy đọc ở `exercise` trong `ui-qa-report.json`.
+- Cloze + assembly đã có dữ liệu overlay (vòng 35, `node check.js` exit 0: classifier 16,286 records, unknownFn 0, reviewFn 647, titles 97; cues 12,100/13,825; coverage 50.93%, vocabRecords 4,405; cloze 5,160 (variants 1,915, null 3,134, multi-occurrence 0); assembly 8,613 sentence parts (movable 3,335, alternative orders 3,291; raw movable groups 2,409, main-adjunct 428, alt orders checked 2,293); attestation 2,539/701, head labels Gần nghĩa 3,214 / Tương phản 22; UI QA vòng 35 đã chạy 2026-12-22 exit 0, 14 ảnh 390/1440px trong thư mục này đã chụp lại) và được kiểm tương tác ở cả 2 bề rộng: đáp án/câu minh họa ẩn (nút disabled) trước lần thử đầu, hướng dẫn nhớ lại chính xác câu mẫu hiển thị, feedback sai "Chưa khớp câu mẫu"/đúng, biến thể `contend`/`maintain` cho `argue` được nhận, ghép câu kiểm tra + làm lại reset. Ảnh alt-route de108 kiểm hướng dẫn ghép cặp (pairing guidance) khi chọn nhánh thay thế. Chi tiết máy đọc ở `exercise` trong `ui-qa-report.json`.
 - Vòng fresh-sample sau đó sửa thêm ở tầng render (che đáp án cloze
   trong mảnh ghép câu/aria/preview trước lần thử đầu, giữ chữ hoa danh
   từ riêng khi ghép, ẩn idea trùng bản dịch, lọc pitfalls rỗng, quan hệ
@@ -50,8 +53,12 @@ Kết quả máy đọc: `ui-qa-report.json`. Ảnh full-page trong thư mục n
   `node check.js` (JS-derived guards đều 0); ảnh QA + `ui-qa-report.json`
   trong thư mục này đã được chụp lại 2026-12-21 sau vòng đó
   (`node qa/ui-qa.mjs` exit 0).
-- Script chưa kiểm đổi route Body1/Body2 sang `alternative` (chỉ set
-  `primary`/`primary` khi đổi stance); ảnh stress de57 có route
+- Script kiểm đổi route sang `alternative` ở ca de108 (2025) pairing
+  locks/guidance (ghép chéo bị sửa, ghép hợp lệ giữ nguyên, chọn menu
+  chuyển Body 1, largely_disagree alternative bị chặn, completely
+  mọi cách ghép); đổi route Body1/Body2 sang `alternative` nói chung
+  ngoài de108 chưa được script kiểm (đổi stance chỉ set
+  `primary`/`primary`); ảnh stress de57 có route
   `g7_n10_intl_monitoring` được chọn qua hash mặc định.
 - Thanh tab sticky ở 390px cao 143px (tiêu đề + lưới tab 2×2) — giữ nguyên thiết kế.
 - Mã route dài (vd `g7_n10_intl_monitoring`) bị cắt trong select hẹp: hành vi native, không tràn.

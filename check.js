@@ -310,7 +310,10 @@ function checkAssembly(assembly, en, where) {
     for (const id of gids) {
       const chunk = chunks.find(c => c.id === id)
       if (!chunk) continue
+      // Round 35: "so that…" là mệnh đề mục đích phụ thuộc, không
+      // phải vế đẳng lập "so…"; movable đưa lên đầu được.
       if (/^(but|and|or|yet|so)\b/i.test(chunk.text)
+          && !/^so that\b/i.test(chunk.text)
           && !(becauseSplitGroup && id === gids[1]
             && /^and\b/i.test(chunk.text))) {
         fail(`${where}: chunk movable không hợp lệ (mệnh đề đẳng lập): “${chunk.text}”`)
@@ -1619,6 +1622,16 @@ if (overlay) {
     // governments, limits, AI, platforms, retailers, robots,
     // fuel prices, mega-cities, tuition, offenders, technology),
     // bad still 0.
+    // Round 35: churn net zero (28); integrator hand-scanned
+    // all 28 (subjects: vocational programmes, physical
+    // activity, advertising, parents, education/training,
+    // tourists, measures, governments, limits, AI, longer
+    // education, platforms, governments/employers, compulsory
+    // art education, retailers, robots, fuel prices,
+    // mega-cities, free tuition, offenders, technology; the
+    // de37 branch EN was rewritten so the state, not its role,
+    // controls the gerund and its by-chunk merged into the verb
+    // phrase on re-chunk), bad still 0.
     if (byDerived !== 28 || badByDerived)
       fail(`by-gerund movable suy sai lớp (derived=${byDerived}, bad=${badByDerived}, kỳ vọng 28 an toàn)`)
     if (fakeByFormula) fail(`formula by+V-ing giả, câu không có by+V-ing: ${fakeByFormula}`)
@@ -1638,7 +1651,9 @@ if (overlay) {
     // rewritten (span no longer attested), leaving 368.  Round 24
     // EN rewrites nulled two more, leaving 366, bad still 0.
     // Round 32: intro EN rewrites left one fewer (365), bad 0.
-    if (badClozeTo || clozeToInf !== 365)
+    // Round 35: EN rewrites honestly nulled five to-infinitive
+    // cloze (360), bad still 0.
+    if (badClozeTo || clozeToInf !== 360)
       fail(`cloze to-infinitive hint sai (nguyên mẫu=${clozeToInf}, bad=${badClozeTo})`)
     if (exactRound8) fail(`vocab round8 de87/de84/de39/de20/condition hồi quy: ${exactRound8}`)
     if (altFragments) fail(`alt idea fragment còn sót: ${altFragments}`)
@@ -1794,8 +1809,10 @@ if (overlay) {
         || !/unsuitable for an equal role/.test(slotEn(2026, 'de31', 'view_b_stronger', 'conclusion'))
         || /equal access is fair/i.test(allSlotEn(2026, 'de31', 'view_b_stronger')))
       exactRound9++
-    if (!/content matters more/.test(slotEn(2026, 'de84', 'integrated', 'intro2'))
-        || !/content matters more/.test(slotEn(2026, 'de84', 'integrated', 'conclusion')))
+    // Round-35 hand differentiation: de84 integrated is a
+    // genuine split (neither matters more), not the content view.
+    if (!/Neither content nor duration matters more in general/.test(slotEn(2026, 'de84', 'integrated', 'intro2'))
+        || !/Neither factor matters more in general/.test(slotEn(2026, 'de84', 'integrated', 'conclusion')))
       exactRound9++
     // Round-31: de93 advantages verdict is unconditional again
     // (superseding the round-28/30 conditional-on-safeguards
@@ -2185,7 +2202,9 @@ if (overlay) {
   // Frame/formula duplicated adjacent English words or phrases
   // (idioms X to/by X exempt), bracket-content duplication, nested
   // brackets, learner meta parentheticals and cue fragments.
-  const IDIOM_DUP = /^(face to face|step by step|week to week|side by side|may or may)$/
+  // Round-35: town by town / case by case are the same X-by-X
+  // idiom class (de45 conclusion, de70 cue).
+  const IDIOM_DUP = /^(face to face|step by step|week to week|side by side|may or may|town by town|case by case)$/
   const dupWords = text => {
     const outside = String(text || '').replace(/\[[^\]]*\]/g, ' [] ')
     const toks = [...outside.matchAll(/[A-Za-z][A-Za-z'-]{2,}/g)]
@@ -2225,7 +2244,8 @@ if (overlay) {
   for (const entry of canonical.values()) {
     checkFrameText(entry.record.structure)
     for (const w of entry.record.words || []) {
-      if (dupWords(w) && !IDIOM_DUP.test(w.toLowerCase())) {
+      if (dupWords(w) && !IDIOM_DUP.test(w.toLowerCase())
+          && !/(town by town|case by case)/.test(w.toLowerCase())) {
         counts11.dupFrameWords++
       }
     }
@@ -2344,7 +2364,14 @@ if (overlay) {
     // Round-33 tab2 hand edit: 2026 de40 "populations age" is a
     // clause (subject + verb), not a noun phrase; precise label
     // kept instead of flattening back to the wrong POS.
-    'clause'])
+    'clause',
+    // Round-35 tab2 hand edits: precise labels kept instead of
+    // flattening (inherently better, punished/reused passive
+    // verb phrases, in season predicative PP, introduced
+    // species invariant plural).
+    'adverb + comparative adjective', 'passive verb phrase',
+    'prepositional phrase (predicative)',
+    'noun phrase [C; species không đổi dạng số nhiều]'])
   const exampleViSeen = new Map()
   for (const p of academic12.prompts) {
     const q = p.question
@@ -2760,9 +2787,12 @@ if (overlay) {
   // de99 first-hand reassurance), 1 gained it (2025 de83
   // amusing), net 2561/679 (recomputed both ways in
   // round34_sync phase D; attestationWrong guard stays 0).
-  if (tab2InSentence !== 2561 || tab2Expansion !== 679) {
+  // Round-35 hand edits + sync (223 EN-changed slots): 26 terms
+  // lost in_sentence, 4 gained it, net 2539/701 (recomputed both
+  // ways in round35_sync phase D; attestationWrong stays 0).
+  if (tab2InSentence !== 2539 || tab2Expansion !== 701) {
     fail(`tab2 attestation counts ${tab2InSentence}/${tab2Expansion}, `
-      + 'kỳ vọng 2561/679')
+      + 'kỳ vọng 2539/701')
   }
   // Guided de1 intro1 assembly: pen/pencil/brush not split, only
   // the fronted PP movable.
@@ -3167,7 +3197,11 @@ if (overlay) {
     // species)") is the same countability label, not a conflict.
     const base = new Set([...labels].map(l =>
       l.replace(/\s*\([^)]*\)$/, '')))
-    if (term !== 'safeguard' && base.size > 1
+    // Round-35: discipline [C] academic field (2025 de56) vs
+    // [U] self-control (2026 de33/de57) are different senses,
+    // each stated in its condition text, not a conflict.
+    if (term !== 'safeguard' && term !== 'discipline'
+        && base.size > 1
         && [...base].every(l => l.startsWith('noun'))) {
       counts17.tab2PosSameTerm++
     }
@@ -3242,7 +3276,10 @@ if (overlay) {
       '2025 stance de105/de60/de42/de77/de22/de80/de61/de64')
     const intro47 = Object.values(banks[2025].de47.stances)
       .map(s => s.intro.intro1.en + s.intro.intro2.en).join(' ')
-    exact17(!/\bmajor\b|outweigh/.test(intro47)
+    // Round-35 de47 view A intro verdict: advantages outweigh
+    // the costs (conditional on realistic budgets).
+    exact17(!/\bmajor\b/.test(intro47)
+      && /advantages outweigh the costs/.test(intro47)
       && /negative effects/.test(intro47)
       && /should be taught this at home/.test(
         stanceText17(2025, 'de82', 'view_b_stronger'))
@@ -3303,7 +3340,7 @@ if (overlay) {
       && /dự đoán trước/.test(v(2026, 'de61', 10).vi)
       && /nhu cầu địa phương chưa được đáp ứng/
         .test(v(2026, 'de142', 4).vi)
-      && /không tái chế/.test(v(2026, 'de68', 5).vi)
+      && /rác thải thông thường/.test(v(2026, 'de68', 5).vi) // round-35 gloss
       && !/sáng kiến cá nhân|khắt khe|chuyển đổi được|đón trước|tội phạm mạng cho phép/
         .test(JSON.stringify([
           v(2025, 'de11', 9), v(2025, 'de21', 11),
@@ -3597,10 +3634,15 @@ if (overlay) {
       && /severity and urgency alone/.test(stanceText19(2025, 'de64', 'integrated'))
       && !/meet urgent responsibilities at home|dành một phần cho nhu cầu khẩn/
         .test(allText19(2025, 'de64'))
-      && !/state has both the power and the duty to protect public health|lies mainly with individuals|tend to achieve better long-term outcomes/
+      && !/state has both the power and the duty to protect public health|tend to achieve better long-term outcomes/
         .test(allText19(2025, 'de48'))
+      // Round-35 de48 differentiation: view A responsibility
+      // lies mainly with individuals; view B + integrated keep
+      // governments ensure citizens have access (7 mentions).
+      && /responsibility lies mainly with individuals/
+        .test(stanceText19(2025, 'de48', 'view_a_stronger'))
       && (allText19(2025, 'de48')
-        .match(/ensure that citizens have access/g) || []).length >= 8
+        .match(/ensure that citizens have access/g) || []).length >= 7
       && /largely disagree both/.test(stanceText19(2025, 'de93', 'largely_disagree'))
       && /completely disagree both/.test(stanceText19(2025, 'de93', 'completely_disagree'))
       && !/can be justified/.test(stanceText19(2025, 'de93', 'completely_disagree')),
@@ -3680,7 +3722,7 @@ if (overlay) {
       && /Không thay trực tiếp/.test(v19(2025, 'de50', 3).near_synonym_conditions)
       && /Không thay trực tiếp/.test(v19(2026, 'de67', 10).near_synonym_conditions)
       && /Không thay trực tiếp/.test(v19(2025, 'de97', 1).near_synonym_conditions)
-      && /Không thay trực tiếp/.test(v19(2026, 'de51', 2).near_synonym_conditions)
+      && /không tự nó có nghĩa là học toàn thời gian/.test(v19(2026, 'de51', 2).near_synonym_conditions) // round-35 condition
       && /as well as providing formal education/.test(v19(2026, 'de90', 1).example_en)
       && /global body gợi/.test(v19(2025, 'de57', 2).near_synonym_conditions)
       // Round-31 tab2 example rewrite drops the stray "same".
@@ -3806,7 +3848,9 @@ if (overlay) {
     // 2026 three
     exact20(/should be banned/.test(allText20(2026, 'de50'))
       && /entirely bad/.test(allText20(2026, 'de125'))
-      && /not entirely bad/
+      // Round-35 de125 integrated split: real decline and
+      // better support each shape a substantial part.
+      && /Neither picture is complete alone/
         .test(stanceText20(2026, 'de125', 'integrated'))
       // Round-31 de101 P0 near-verbatim rewrite keeps both
       // tasks as causes + remedies, without the question form.
@@ -3966,8 +4010,8 @@ if (overlay) {
         stanceText21(2026, 'de138', 'view_a_stronger'))
       && !/geography/.test(
         stanceText21(2026, 'de138', 'view_a_stronger'))
-      && /embedding international news within existing subjects/
-        .test(stanceText21(2026, 'de138', 'integrated')),
+      && /embedded within existing lessons/
+        .test(stanceText21(2026, 'de138', 'integrated')), // round-35 wording
       '2026 de138 tab1 integrated vs separate subject')
     exact21(/more effective overall in addressing crime/
         .test(stanceText21(2026, 'de108', 'largely_agree'))
@@ -4343,12 +4387,16 @@ if (overlay) {
   // cue verbatim word-boundary, invalidCues 0).
   const cueTotal23 = Object.values(cueStats)
     .reduce((a, x) => a + x.cues, 0)
-  if (cloze23 !== 5245 || assemblyRecords23 !== 8294
-      || assemblyParts23 !== 8646 || vocab23 !== 3240
-      || reviewFn !== 647 || cueTotal23 !== 25842) {
+  // Round-35 recount: cloze 5160 (85 honestly nulled on EN
+  // rewrite, 27 re-anchored, 12 expanded to the Tab2 term
+  // phrase; net -85 from 5245), assembly 8294/8613, cues
+  // 12100 + 13825 = 25925 (hand cue completions).
+  if (cloze23 !== 5160 || assemblyRecords23 !== 8294
+      || assemblyParts23 !== 8613 || vocab23 !== 3240
+      || reviewFn !== 647 || cueTotal23 !== 25925) {
     fail(`round24 counts cloze=${cloze23} assembly=${assemblyRecords23}/`
       + `${assemblyParts23} vocab=${vocab23} reviewFn=${reviewFn} `
-      + `cues=${cueTotal23}, kỳ vọng 5245, 8294/8646, 3240, 647, 25842`)
+      + `cues=${cueTotal23}, kỳ vọng 5160, 8294/8613, 3240, 647, 25925`)
   }
   console.log('round23 guards:', { ...counts23, cloze: cloze23,
     assemblyRecords: assemblyRecords23,
@@ -4709,20 +4757,27 @@ if (overlay) {
   // attestation 2561/679 (see round-15 note).  Tab2 handoverlay
   // 97 hand edits: Gần nghĩa 3215 -> 3213 and Tương phản 20 ->
   // 22; Dạng sai 2 / Không nên dùng 1 / Trái nghĩa 2 (3240).
-  if (multiRecords24 !== 342 || multiParts24 !== 694
-      || renderParts24 !== 8646 || movableGroups24 !== 2448
-      || mainAdjunctMovable24 !== 449
-      || altOrdersChecked24 !== 2307
-      || ratherThanTotal24 !== 191 || conclusions24 !== 308
-      || attIn24 !== 2561 || attExp24 !== 679
+  // Round-35 recount: multi 310/629, render 8613, movable 2409
+  // raw groups / 428 main-adjunct (215 sync re-chunks + 141
+  // handoverlay + 34 exact; More importantly non-final linker
+  // movable removed x3), alt 2293 checked, ratherThan cloze
+  // 185, attestation 2539/701.  Tab2 handoverlay 111 hand
+  // edits: Gần nghĩa 3213 -> 3214, Không nên dùng 1 -> 0;
+  // Tương phản 22 / Dạng sai 2 / Trái nghĩa 2 (3240).
+  if (multiRecords24 !== 310 || multiParts24 !== 629
+      || renderParts24 !== 8613 || movableGroups24 !== 2409
+      || mainAdjunctMovable24 !== 428
+      || altOrdersChecked24 !== 2293
+      || ratherThanTotal24 !== 185 || conclusions24 !== 308
+      || attIn24 !== 2539 || attExp24 !== 701
       || exampleTotal24 !== 3240
       // Round-31 Tab2 minors: net Gần nghĩa 3227 -> 3225
       // and Tương phản 8 -> 10; Dạng sai 2 / Không nên dùng 1 /
       // Trái nghĩa 2 (3240 total; headings derived in JS from
       // condition text).
-      || headLabels24['Gần nghĩa'] !== 3213
+      || headLabels24['Gần nghĩa'] !== 3214
       || headLabels24['Tương phản — không thay thế'] !== 22
-      || headLabels24['Không nên dùng — không thay thế'] !== 1
+      || (headLabels24['Không nên dùng — không thay thế'] || 0) !== 0
       || headLabels24['Trái nghĩa'] !== 2
       || headLabels24['Dạng sai cần tránh'] !== 2) {
     fail(`round24 counts multi=${multiRecords24}/${multiParts24} `
@@ -5071,13 +5126,23 @@ if (overlay) {
                     .includes(prevChunk?.role)
                   && order.slice(0, i - 1).every(id =>
                     (part.movable || []).some(g => g.ids.includes(id)))
-                if ((heads[i + 1] === 'but'
+                // Round 35: overall/on balance sau mệnh đề because
+                // hoàn chỉnh, trước although/even though, tổng kết
+                // cả lập trường kèm nhượng bộ — không tính xấu.
+                const overallBeforeAlthough35 =
+                  ['overall', 'on balance'].includes(heads[i])
+                  && ['although', 'even though'].includes(heads[i + 1])
+                  && prevChunk?.role === 'subordinate_clause'
+                  && /^(because|since)\b/i.test(
+                    String(prevChunk?.text || '').trim())
+                if (!overallBeforeAlthough35
+                    && ((heads[i + 1] === 'but'
                       && !['overall', 'on balance'].includes(heads[i]))
                     || (['subject_np', 'linker', 'subordinate_clause',
                       'concession_clause', 'condition_clause']
                       .includes(prevChunk?.role) && !frontedStack)
                     || /\b(even|especially|only|simply|merely)\s*,?$/i
-                      .test(String(prevChunk?.text || '').trim())) {
+                      .test(String(prevChunk?.text || '').trim()))) {
                   counts32.discourseBeforeSubAccepted++
                 }
               }
@@ -5092,7 +5157,14 @@ if (overlay) {
                   .includes(heads[0])
                 && ['although', 'because', 'while', 'when', 'if']
                   .includes(heads[1])) counts32.twoFrontedAccepted++
-            if (tail[0] === 'although' && tail[1] === 'because') {
+            // Round 35: although medial trước because cố định sau
+            // mệnh đề chính hoàn chỉnh là tự nhiên (#35); chỉ stack
+            // cuối cả although lẫn because đều movable mới là lớp
+            // although+because dính phạm vi của round 34.
+            if (tail[0] === 'although' && tail[1] === 'because'
+                && [order[order.length - 2], order[order.length - 1]]
+                  .every(id => (part.movable || [])
+                    .some(g => g.ids.includes(id)))) {
               counts32.althoughBecauseFinalAccepted++
             }
             if (tail[0] === 'because' && tail[1] === 'although') {
@@ -5674,9 +5746,12 @@ if (overlay) {
   assert(checkAssemblyOrder(becauseHowever34,
     ['c4', 'c2', 'c1', 'c3']).ok,
     'Because…, I, however, disagree phải được nhận')
-  assert(!checkAssemblyOrder(becauseHowever34,
+  // Round 35: Because…, however, I disagree là tự nhiên (however
+  // tương phản đoạn trước, because là lý do của lập trường); round
+  // 34 từ chối lớp này nên trật tự tự nhiên bị chấm sai.
+  assert(checkAssemblyOrder(becauseHowever34,
     ['c4', 'c1', 'c2', 'c3']).ok,
-    'Because…, however, I disagree phải bị từ chối')
+    'Because…, however, I disagree phải được nhận')
   assert(!checkAssemblyOrder(becauseHowever34,
     ['c2', 'c3', 'c4', 'c1']).ok,
     'however cuối sau because phải bị từ chối')
@@ -5958,14 +6033,24 @@ if (overlay) {
       + 'persistent sense of [nội dung].',
     'structure giữ mục danh sách depression')
   // F1: overlay một phần / JSON hỏng / bank năm một phần.
+  // Round 35 (F): overlay đủ hợp đồng gồm cả Tab 1 (2 paraphrase/
+  // đề), Tab 2 (12 vocab/đề), cloze/assembly/chain khớp counts.
   const fullOverlay34 = {
     topics: Object.fromEntries(Object.keys(topics)
-      .map(key => [key.replace('-', '/'), {}])),
-    stances: Object.fromEntries(Array.from({ length: 630 },
-      (_, i) => [`stance-${i}`, {}])),
+      .map(key => [key.replace('-', '/'),
+        { vocab: Array.from({ length: 12 }, () => ({})) }])),
+    stances: Object.fromEntries(Object.keys(topics)
+      .flatMap((key, ti) => [0, 1, 2].slice(0, ti < 90 ? 3 : 2)
+        .map(si => [`${key.replace('-', '/')}/stance-${si}`, {
+          paraphrase: { alternatives: [{ en: 'A.' }, { en: 'B.' }] },
+          argumentChain: ['a', 'b', 'c', 'd'] }]))
+      .slice(0, 630)),
     records: Object.fromEntries(Array.from({ length: 8294 },
-      (_, i) => [`record-${i}`, {}])),
-    counts: { prompts: 270, assembly_records: 8294 } }
+      (_, i) => [`record-${i}`, {
+        ...(i < 5160 ? { cloze: { span: { text: 'x' } } } : {}),
+        assembly: i < 352 ? [{}, {}] : {} }])),
+    counts: { prompts: 270, vocab_items: 3240, paraphrases: 540,
+      cloze: 5160, assembly_records: 8294, assembly_parts: 8613 } }
   assert(isUsableOverlay(fullOverlay34), 'overlay đủ hợp đồng dùng được')
   const truncatedOverlay34 = normalizeOverlay({
     version: 'academic-v2',
@@ -6028,6 +6113,464 @@ if (overlay) {
   ], ['c4']))
   assert.equal((conclusionO2.movable || []).length, 0,
     'even though cuối câu In conclusion không movable')
+}
+
+/* ---------------- Round-35 guards (audit D cloze/F) ---------------- */
+{
+  const counts35 = { origOrderBad: 0,
+    whileFrontedColonAccepted: 0, asFinalAfterRelativeAccepted: 0,
+    howeverInsideBecauseAccepted: 0, overallVerbObjectAccepted: 0,
+    overallColonAccepted: 0, overallBeforeWhileWhenAccepted: 0,
+    overallThatPPAccepted: 0, howeverFinalOverallStackAccepted: 0,
+    whileGerundFrontedAccepted: 0, ratherThanFrontedAccepted: 0,
+    soThatFrontedAccepted: 0, howeverAsBecauseFrontedAccepted: 0,
+    althoughMedialBeforeBecauseAccepted: 0,
+    forExampleVerbToAccepted: 0, howeverAfterFrontedBecauseAccepted: 0,
+    overallBeforeAlthoughAccepted: 0,
+    clozeBlankBad: 0, clozeFrameBlankBad: 0 }
+  const academic35 = readJson('academic-v2.json')
+  const plausible35 = part => {
+    const ids = part.chunks.map(c => c.id)
+    const groups = (part.movable || []).map(g => g.ids || [])
+    const movIds = new Set(groups.flat())
+    const fixed = ids.filter(id => !movIds.has(id))
+    const out = [], seen = new Set()
+    const rec = (fi, remaining, acc) => {
+      if (fi === fixed.length && !remaining.length) {
+        const key = acc.join()
+        if (!seen.has(key)) { seen.add(key); out.push([...acc]) }
+        return
+      }
+      if (fi < fixed.length) rec(fi + 1, remaining, [...acc, fixed[fi]])
+      remaining.forEach((g, i) => rec(fi,
+        remaining.filter((_, j) => j !== i), [...acc, ...g]))
+    }
+    rec(0, groups, [])
+    return out
+  }
+  const head35 = text => (String(text || '').trim()
+    .match(/^(although|even though|even if|while|when|if|because|since|unless|whereas|as|however|admittedly|nevertheless|overall|on balance|for example|for instance|rather than|so that|but)\b/i)
+    || [])[1]?.toLowerCase() || ''
+  for (const prompt of academic35.prompts) {
+    for (const stance of Object.values(prompt.stances)) {
+      for (const t of stance.tab3_sentence_structure || []) {
+        const parts = Array.isArray(t.assembly) ? t.assembly
+          : t.assembly ? [t.assembly] : []
+        for (const rawPart of parts) {
+          const part = deriveMovableAdjuncts(rawPart)
+          const byId35 = id => part.chunks.find(c => c.id === id)
+          const ids = part.chunks.map(c => c.id)
+          if (!checkAssemblyOrder(part, ids).ok) {
+            counts35.origOrderBad++
+          }
+          const movableIds35 = new Set((part.movable || [])
+            .flatMap(g => g.ids || []))
+          for (const order of plausible35(part)) {
+            if (order.join() === ids.join()) continue
+            if (!checkAssemblyOrder(part, order).ok) continue
+            const texts = order.map(id =>
+              String(byId35(id)?.text || '').trim())
+            const heads = texts.map(head35)
+            // While cuối vế sau dấu hai chấm đưa lên đầu.
+            if (heads[0] === 'while' && ids.indexOf(order[0]) > 0
+                && part.chunks.slice(0, ids.indexOf(order[0]))
+                  .some(c => String(c.text || '').includes(':'))) {
+              counts35.whileFrontedColonAccepted++
+            }
+            if (heads[heads.length - 1] === 'as'
+                && ids.indexOf(order[order.length - 1]) === 0
+                && byId35(order[order.length - 2])?.role
+                  === 'relative_clause') {
+              counts35.asFinalAfterRelativeAccepted++
+            }
+            if (heads[heads.length - 1] === 'however'
+                && /\b(overall|on balance)\s*,?$/i
+                  .test(texts[texts.length - 2] || '')) {
+              counts35.howeverFinalOverallStackAccepted++
+            }
+            if (heads[0] === 'however'
+                && ['as', 'because'].includes(heads[1])) {
+              counts35.howeverAsBecauseFrontedAccepted++
+            }
+            if (heads[0] === 'because' && heads[1] === 'however') {
+              counts35.howeverAfterFrontedBecauseAccepted++
+            }
+            if (/^while\s+[a-z]+ing\b/i.test(texts[0])
+                && ids.indexOf(order[0]) === ids.length - 1) {
+              counts35.whileGerundFrontedAccepted++
+            }
+            if (heads[0] === 'rather than'
+                && ids.indexOf(order[0]) === ids.length - 1) {
+              counts35.ratherThanFrontedAccepted++
+            }
+            if (heads[0] === 'so that'
+                && ids.indexOf(order[0]) === ids.length - 1) {
+              counts35.soThatFrontedAccepted++
+            }
+            order.forEach((id, i) => {
+              if (i === 0 || i === order.length - 1) return
+              const prev = byId35(order[i - 1])
+              const next = byId35(order[i + 1])
+              const prevText = texts[i - 1], nextText = texts[i + 1]
+              const head = heads[i]
+              if (['although', 'even though'].includes(head)
+                  && ['because', 'since'].includes(heads[i + 1])
+                  && movableIds35.has(id)) {
+                counts35.althoughMedialBeforeBecauseAccepted++
+              }
+              if (['for example', 'for instance'].includes(head)
+                  && prev?.role === 'verb_phrase'
+                  && /^to\s+[a-z]+\b/i.test(nextText)) {
+                counts35.forExampleVerbToAccepted++
+              }
+              if (!['overall', 'on balance', 'however', 'admittedly',
+                  'nevertheless'].includes(head)) return
+              const becauseAt = heads.slice(0, i)
+                .findIndex((h, j) => h === 'because'
+                  && order.slice(0, j).some(x => !movableIds35.has(x)))
+              if (becauseAt >= 0
+                  && !texts.slice(becauseAt, i).some(x => x.includes(';'))
+                  && !['because', 'since', 'although', 'even though',
+                    'but'].includes(heads[i + 1])) {
+                counts35.howeverInsideBecauseAccepted++
+              }
+              if (!['overall', 'on balance'].includes(head)) return
+              if (/:\s*$/.test(prevText)) {
+                counts35.overallColonAccepted++
+              }
+              if (['while', 'when'].includes(heads[i + 1])
+                  && !(/^(while|when)\s+(?:still\s+|not\s+|only\s+|even\s+)?[a-z]+ing\b/i
+                      .test(nextText)
+                    && !/\b(is|are|was|were|remain|remains|can|could|should|will|would|may|might|must|has|have)\b/i
+                      .test(nextText))) {
+                counts35.overallBeforeWhileWhenAccepted++
+              }
+              if (['although', 'even though'].includes(heads[i + 1])) {
+                counts35.overallBeforeAlthoughAccepted++
+              }
+              if (prev?.role === 'that_clause'
+                  && next?.role === 'prepositional_phrase') {
+                counts35.overallThatPPAccepted++
+              }
+              if (prev?.role === 'verb_phrase'
+                  && next?.role === 'complement'
+                  && !/^(that|to|for|because|although|even though|while|when|if|as|but|and|or|only|each other|one another)\b/i
+                    .test(nextText)) {
+                const lastVerb = (prevText.replace(/[,;:]+$/, '')
+                  .match(/[a-z][a-z'-]*$/i) || [''])[0].toLowerCase()
+                if (!['believe', 'consider', 'regard', 'agree',
+                    'disagree', 'argue', 'claim', 'think', 'feel',
+                    'seem', 'seems', 'remain', 'remains', 'am', 'is',
+                    'are', 'was', 'were', 'be', 'been', 'being', 'has',
+                    'have', 'had', 'oppose', 'opposes', 'favour',
+                    'favours', 'favor', 'favors', 'support', 'supports',
+                    'acknowledge', 'acknowledges'].includes(lastVerb)
+                    && !/\b(am|is|are|was|were|be|been|being)\s+(?:\w+ly\s+)?[a-z]+(ed|en)$/i
+                      .test(prevText.replace(/[,;:]+$/, ''))) {
+                  counts35.overallVerbObjectAccepted++
+                }
+              }
+            })
+          }
+        }
+      }
+    }
+  }
+  // Cloze: đúng một chỗ trống ở lần xuất hiện đích, kể cả khi
+  // caller chỉ truyền {en} hoặc {en, offset} không kèm targetOnly.
+  if (overlay) {
+    for (const rec of Object.values(overlay.records)) {
+      const en = rec.corrected?.en || ''
+      if (!rec.cloze?.span || !en || !spanIsSafe(en, rec.cloze.span)) {
+        continue
+      }
+      for (const context of [{ en }, { en, offset: 0 },
+          { en, targetOnly: true }]) {
+        const masked = maskClozeAnswers(en, rec.cloze, context)
+        if ((masked.match(/____/g) || []).length !== 1) {
+          counts35.clozeBlankBad++
+        }
+      }
+      if (rec.frame) {
+        const frameText = numberedFramePattern(rec.frame)
+        const maskedFrame = maskClozeAnswers(frameText, rec.cloze,
+          { en })
+        if ((maskedFrame.match(/____/g) || []).length > 1) {
+          counts35.clozeFrameBlankBad++
+        }
+      }
+    }
+  }
+  const bad35 = ['origOrderBad', 'whileFrontedColonAccepted',
+    'asFinalAfterRelativeAccepted', 'howeverInsideBecauseAccepted',
+    'overallVerbObjectAccepted', 'overallColonAccepted',
+    'overallBeforeWhileWhenAccepted', 'overallThatPPAccepted',
+    'howeverFinalOverallStackAccepted', 'clozeBlankBad',
+    'clozeFrameBlankBad']
+  const good35 = ['whileGerundFrontedAccepted',
+    'ratherThanFrontedAccepted', 'soThatFrontedAccepted',
+    'howeverAsBecauseFrontedAccepted',
+    'althoughMedialBeforeBecauseAccepted', 'forExampleVerbToAccepted',
+    'howeverAfterFrontedBecauseAccepted',
+    'overallBeforeAlthoughAccepted']
+  if (bad35.some(k => counts35[k] !== 0)
+      || good35.some(k => counts35[k] === 0)) {
+    fail(`round35 guards ${JSON.stringify(counts35)}`)
+  }
+  console.log('round35 guards:', counts35)
+
+  // Ca đặt tên round 35 (mẫu #3/#11/#16/#19/#35/#38/#42/#45/#49/
+  // #50/#51/#53/#55/#56/#57/#58/#59/#60 của audit D).
+  const asm35 = (chunks, movableIds) => ({
+    chunks: chunks.map(([id, role, text]) => ({ id, role, text })),
+    precedence: [],
+    movable: movableIds.map(id => {
+      const text = chunks.find(c => c[0] === id)[2]
+      const bare = text.replace(/[,.\s]+$/, '')
+      const lower = bare.charAt(0).toLowerCase() + bare.slice(1)
+      return { ids: [id], variants: { [id]: {
+        initial: text.endsWith(',') ? text : `${bare},`,
+        medial: `${lower},`, final: `, ${lower}` } } }
+    }),
+    equivalent: [] })
+  const accept35 = (asm, order, name) =>
+    assert(checkAssemblyOrder(asm, order).ok, name)
+  const reject35 = (asm, order, name) =>
+    assert(!checkAssemblyOrder(asm, order).ok, name)
+  // Adjunct cuối câu suy movable theo mẫu.
+  accept35(asm35([
+    ['c1', 'subject_np', 'This'], ['c2', 'verb_phrase', 'allows'],
+    ['c3', 'complement', 'cities to improve public spaces'],
+    ['c4', 'adverbial',
+      'while preserving more public money for services.']], []),
+    ['c4', 'c1', 'c2', 'c3'], '#3 while-preserving đưa lên đầu')
+  accept35(asm35([
+    ['c1', 'subject_np', 'A comprehensive environmental strategy'],
+    ['c2', 'verb_phrase', 'should address'],
+    ['c3', 'complement', 'both transport sectors'],
+    ['c4', 'adverbial', 'rather than singling out one.']], []),
+    ['c4', 'c1', 'c2', 'c3'], '#11 rather than + V-ing đưa lên đầu')
+  accept35(asm35([
+    ['c1', 'subject_np', 'Sport'], ['c2', 'verb_phrase', 'is'],
+    ['c3', 'complement', 'sometimes viewed as a distraction'],
+    ['c4', 'adverbial',
+      'rather than a meaningful contribution to progress.']], []),
+    ['c4', 'c1', 'c2', 'c3'], '#16 rather than + NP sau viewed as')
+  reject35(asm35([
+    ['c1', 'subject_np', 'Facilities'],
+    ['c2', 'verb_phrase', 'can be located'],
+    ['c3', 'complement', 'according to residents’ needs'],
+    ['c4', 'adverbial', 'rather than the availability of sponsors.']],
+    []), ['c4', 'c1', 'c2', 'c3'],
+    'rather than + NP ngoài mẫu viewed as không suy movable')
+  accept35(asm35([
+    ['c1', 'subject_np', 'Any selective admission'],
+    ['c2', 'verb_phrase', 'should be reviewed'],
+    ['c3', 'complement', 'regularly, with transfer kept open,'],
+    ['c4', 'subordinate_clause',
+      'so that an early decision never becomes a permanent label.']],
+    []), ['c4', 'c1', 'c2', 'c3'], '#19 so that đưa lên đầu')
+  accept35(asm35([
+    ['c1', 'linker', 'However,'], ['c2', 'subject_np', 'I'],
+    ['c3', 'verb_phrase', 'largely disagree with'],
+    ['c4', 'complement', 'targeting only flights,'],
+    ['c5', 'subordinate_clause',
+      'as cars remain a major source of emissions.']], ['c1']),
+    ['c1', 'c5', 'c2', 'c3', 'c4'], '#51 however + as đưa lên')
+  accept35(asm35([
+    ['c1', 'linker', 'However,'], ['c2', 'subject_np', 'I'],
+    ['c3', 'verb_phrase', 'believe'],
+    ['c4', 'that_clause', 'that buying goods is largely positive'],
+    ['c5', 'subordinate_clause',
+      'because it can improve living standards.']], ['c1']),
+    ['c1', 'c5', 'c2', 'c3', 'c4'], '#53 however + because đưa lên')
+  // Although medial trước because; for example giữa động từ và to V.
+  accept35(asm35([
+    ['c1', 'subject_np', 'I'], ['c2', 'verb_phrase', 'regard'],
+    ['c3', 'complement', 'the trend as mainly positive'],
+    ['c4', 'subordinate_clause',
+      'because the search connects generations,'],
+    ['c5', 'concession_clause',
+      'although sensitive information needs careful handling.']],
+    ['c5']), ['c1', 'c2', 'c3', 'c5', 'c4'],
+    '#35 although medial trước because')
+  const forExample35 = asm35([
+    ['c1', 'linker', 'For example,'],
+    ['c2', 'subject_np', 'one household'],
+    ['c3', 'verb_phrase', 'may want'],
+    ['c4', 'adverbial', 'to travel frequently,'],
+    ['c5', 'concession_clause',
+      'while another would rather save the money.']], ['c1', 'c5'])
+  accept35(forExample35, ['c2', 'c3', 'c1', 'c4', 'c5'],
+    '#38 for example giữa may want và to travel')
+  accept35(forExample35, ['c5', 'c2', 'c3', 'c1', 'c4'],
+    '#38 for example + to V khi while đưa lên đầu')
+  // Phạm vi bị đổi / cắt cụm: phải từ chối.
+  reject35(asm35([
+    ['c1', 'subject_np', 'I'],
+    ['c2', 'verb_phrase', 'largely agree'],
+    ['c3', 'that_clause',
+      'that society would benefit from a ban on advertising:'],
+    ['c4', 'main_clause',
+      'factual information can come from non-commercial sources,'],
+    ['c5', 'concession_clause',
+      'while society would be spared the damage of manipulation.']],
+    ['c5']), ['c5', 'c1', 'c2', 'c3', 'c4'],
+    '#42 while sau dấu hai chấm đưa lên đầu thành nhượng bộ')
+  reject35(asm35([
+    ['c1', 'subordinate_clause', 'As incomes rise,'],
+    ['c2', 'subject_np', 'diets'],
+    ['c3', 'verb_phrase', 'often shift'],
+    ['c4', 'complement', 'towards more animal products,'],
+    ['c5', 'relative_clause',
+      'which require more land than plant foods.']], ['c1']),
+    ['c2', 'c3', 'c4', 'c5', 'c1'],
+    '#45 as xuống cuối sau mệnh đề quan hệ')
+  const howeverBecause35 = asm35([
+    ['c1', 'linker', 'However,'],
+    ['c2', 'main_clause', 'I largely disagree'],
+    ['c3', 'subordinate_clause',
+      'because, when rights are properly managed,'],
+    ['c4', 'subject_np', 'the fees companies pay'],
+    ['c5', 'verb_phrase', 'can provide'],
+    ['c6', 'complement', 'substantial financial support.']], ['c1'])
+  reject35(howeverBecause35, ['c2', 'c3', 'c1', 'c4', 'c5', 'c6'],
+    '#49 however trong because trước chủ ngữ')
+  reject35(howeverBecause35, ['c2', 'c3', 'c4', 'c1', 'c5', 'c6'],
+    '#49 however trong because sau chủ ngữ')
+  reject35(howeverBecause35, ['c2', 'c3', 'c4', 'c5', 'c1', 'c6'],
+    '#49 however trong because giữa động từ và tân ngữ')
+  accept35(asm35([
+    ['c1', 'linker', 'However,'], ['c2', 'subject_np', 'I'],
+    ['c3', 'verb_phrase', 'believe'],
+    ['c4', 'complement',
+      'companies should provide community facilities'],
+    ['c5', 'subordinate_clause',
+      'because this brings substantial mutual benefits.']],
+    ['c1', 'c5']), ['c5', 'c1', 'c2', 'c3', 'c4'],
+    '#50 because đưa lên đầu + however trước chủ ngữ')
+  const overall55 = asm35([
+    ['c1', 'linker', 'Overall,'],
+    ['c2', 'subject_np', 'the financial risks'],
+    ['c3', 'verb_phrase', 'can outweigh'],
+    ['c4', 'complement', 'the benefits'],
+    ['c5', 'subordinate_clause',
+      'when facilities become costly to maintain.']], ['c1'])
+  reject35(overall55, ['c2', 'c3', 'c1', 'c4', 'c5'],
+    '#55 overall cắt can outweigh + the benefits')
+  reject35(overall55, ['c2', 'c3', 'c4', 'c1', 'c5'],
+    '#55 overall trước when')
+  const overall56 = asm35([
+    ['c1', 'linker', 'Overall,'],
+    ['c2', 'subject_np', 'the fairest system'],
+    ['c3', 'verb_phrase', 'shares responsibility broadly evenly:'],
+    ['c4', 'main_clause',
+      'the state guarantees essential costs through a pension,'],
+    ['c5', 'concession_clause',
+      'while savings supply a substantial second pillar'],
+    ['c6', 'adverbial', 'rather than a small top-up.']], ['c1'])
+  reject35(overall56, ['c2', 'c3', 'c1', 'c4', 'c5', 'c6'],
+    '#56 overall sau dấu hai chấm')
+  reject35(overall56, ['c2', 'c3', 'c4', 'c1', 'c5', 'c6'],
+    '#56 overall trước while')
+  accept35(asm35([
+    ['c1', 'linker', 'Overall,'],
+    ['c2', 'main_clause',
+      'advertisements are largely a positive development'],
+    ['c3', 'subordinate_clause',
+      'because it improves access to information and services,'],
+    ['c4', 'concession_clause',
+      'even though intrusive targeting needs restraint.']],
+    ['c1', 'c4']), ['c2', 'c3', 'c1', 'c4'],
+    '#57 overall trước even though sau because')
+  const overall58 = asm35([
+    ['c1', 'linker', 'Overall,'], ['c2', 'subject_np', 'I'],
+    ['c3', 'verb_phrase', 'largely agree'],
+    ['c4', 'that_clause',
+      'that a higher minimum age is the best single measure'],
+    ['c5', 'prepositional_phrase', 'for improving road safety,'],
+    ['c6', 'concession_clause',
+      'while training remains a necessary supporting measure.']],
+    ['c1'])
+  reject35(overall58, ['c2', 'c3', 'c4', 'c1', 'c5', 'c6'],
+    '#58 overall cắt NP + PP trong mệnh đề that')
+  reject35(overall58, ['c2', 'c3', 'c4', 'c5', 'c1', 'c6'],
+    '#58 overall trước while')
+  reject35(asm35([
+    ['c1', 'linker', 'Overall,'],
+    ['c2', 'subject_np', 'scientific curiosity'],
+    ['c3', 'verb_phrase', 'justifies'],
+    ['c4', 'complement', 'continued listening and research,'],
+    ['c5', 'main_clause',
+      'but deliberate contact should wait for agreement.']], ['c1']),
+    ['c2', 'c3', 'c1', 'c4', 'c5'],
+    '#59 overall cắt justifies + tân ngữ')
+  accept35(asm35([
+    ['c1', 'linker', 'Overall,'], ['c2', 'subject_np', 'I'],
+    ['c3', 'verb_phrase', 'largely agree'],
+    ['c4', 'that_clause',
+      'that it is impossible to be a responsible tourist'],
+    ['c5', 'subordinate_clause',
+      'because travellers have limited control over supply chains,'],
+    ['c6', 'concession_clause',
+      'although conscious choices can still reduce harm.']],
+    ['c1', 'c6']), ['c2', 'c3', 'c4', 'c5', 'c1', 'c6'],
+    '#60 overall trước although sau because')
+  // Cloze #29/#32: chỉ che lần xuất hiện đích.
+  const cloze29 = { span: { start: 24, end: 26, text: 'on' },
+    answers: ['on'] }
+  const en29 = 'Innovation also depends on designers, entrepreneurs '
+    + 'and communicators, not only on scientists.'
+  assert.equal(maskClozeAnswers(en29, cloze29, { en: en29, offset: 0 }),
+    'Innovation also depends ____ designers, entrepreneurs and '
+    + 'communicators, not only on scientists.', '#29 cloze on x2')
+  const en32 = 'Although transport can improve equal access to '
+    + 'education, I believe parents should transport their children '
+    + 'to school because they can respond to individual needs.'
+  const cloze32 = { span: { start: en32.indexOf(' to ') + 1,
+      end: en32.indexOf(' to ') + 3, text: 'to' }, answers: ['to'] }
+  assert.equal((maskClozeAnswers(en32, cloze32, { en: en32 })
+    .match(/____/g) || []).length, 1, '#32 cloze to x3 một chỗ trống')
+  assert.equal(maskClozeAnswers(
+    '[nội dung] also depends on designers, not only on scientists.',
+    cloze29, { en: en29 }),
+    '[nội dung] also depends ____ designers, not only on scientists.',
+    '#29 khung cloze chỉ che đích')
+  // F: overlay bị tước Tab 1/Tab 2/cloze/assembly/chain là tải
+  // hỏng (banner + thử lại), không nhận là đã tải.
+  if (overlay) {
+    assert(isUsableOverlay(overlay),
+      'overlay thật đủ hợp đồng Tab1/Tab2/cloze/assembly/chain')
+    const topicKey35 = Object.keys(overlay.topics)[0]
+    const stanceKey35 = Object.keys(overlay.stances)[0]
+    const recordKey35 = Object.keys(overlay.records)
+      .find(k => overlay.records[k].cloze
+        && overlay.records[k].assembly)
+    assert(!isUsableOverlay({ ...overlay, topics: {
+      ...overlay.topics,
+      [topicKey35]: { ...overlay.topics[topicKey35], vocab: [] } } }),
+      'overlay tước Tab 2 một đề là tải hỏng')
+    assert(!isUsableOverlay({ ...overlay, stances: {
+      ...overlay.stances,
+      [stanceKey35]: { ...overlay.stances[stanceKey35],
+        paraphrase: { alternatives: [] } } } }),
+      'overlay tước Tab 1 một lập trường là tải hỏng')
+    assert(!isUsableOverlay({ ...overlay, stances: {
+      ...overlay.stances,
+      [stanceKey35]: { ...overlay.stances[stanceKey35],
+        argumentChain: [] } } }),
+      'overlay tước chuỗi Tab 4 là tải hỏng')
+    assert(!isUsableOverlay({ ...overlay, records: {
+      ...overlay.records,
+      [recordKey35]: { ...overlay.records[recordKey35],
+        cloze: null } } }),
+      'overlay thiếu cloze so với counts là tải hỏng')
+    assert(!isUsableOverlay({ ...overlay, records: {
+      ...overlay.records,
+      [recordKey35]: { ...overlay.records[recordKey35],
+        assembly: null } } }),
+      'overlay thiếu assembly so với counts là tải hỏng')
+  }
 }
 
 /* ---------------- Unit test logic thuần ---------------- */
