@@ -6565,6 +6565,510 @@ export function makeFrame(pattern, en = '') {
       if (/^cụm danh từ bổ nghĩa/.test(labelVi)
           && type === 'noun_phrase') type = 'content'
     }
+    // Round 42 (D/E): lớp nhãn vai còn sót sau round 41, đối chiếu
+    // span thật + ngữ cảnh hai phía. Động từ hữu hạn ngoài lexicon
+    // (owns/manipulates/smiles/deserve dạng gốc số nhiều) từng làm
+    // chủ ngữ bị ghi bổ nghĩa/tân ngữ ("that [persuasion]
+    // manipulates", "the [speaker] smiles", "every [popular child]
+    // owns", "continuing local [services] deserve"); gerund chi
+    // phối giả (suggesting that…/continuing + tính từ) che chủ ngữ
+    // mệnh đề that ("suggesting that [happiness] depends"); tân
+    // ngữ phối hợp của gerund bị ghi chủ ngữ ("covering trade,
+    // contracts and intellectual [property] would…"); bổ nghĩa
+    // danh từ bị ghi đầu chủ ngữ ("because [disease] risks and…")
+    // hoặc tính từ bổ nghĩa ("of [fossil] fuels"); đầu cụm bị ghi
+    // tính từ bổ nghĩa ("a client [brief] within…"); cả cụm tân
+    // ngữ bị ghi bổ nghĩa ("make … and [public-service
+    // information] hard to use"); đầu tân ngữ bị ghi bổ nghĩa/sau
+    // giới từ ("spend more [time] outdoors", "interpret private
+    // [information] or…", "[people] with… may…" phối hợp chủ ngữ);
+    // đầu cụm sau giới từ bị ghi bổ nghĩa ("amount of [food]
+    // thrown away"); trạng ngữ/bổ ngữ bị ghi tính từ bổ nghĩa
+    // ("stranded [overnight] may…", "how [long] retirement
+    // savings will…", "needs go [unmet] or…"). Chỉ sửa khi dấu
+    // hiệu ngữ cảnh rõ; nhãn chung chung không sai thì giữ.
+    {
+      const actual42 = alignedActuals
+        ? alignedActuals[slots.length] : null
+      const words42 = complementTokens(actual42 || '')
+      const followTrim42 = following.trimStart()
+      const followWords42 = /^[A-Za-z]/.test(followTrim42)
+        ? complementTokens(followTrim42) : []
+      const follow42 = followWords42[0] || ''
+      const follow2_42 = followWords42[1] || ''
+      const beforeWords42 = complementTokens(
+        fullBefore.replace(/\[[^\]]+\]/g, ' slot '))
+      const prec42 = beforeWords42[beforeWords42.length - 1] || ''
+      const beforePrec42 =
+        beforeWords42[beforeWords42.length - 2] || ''
+      const modal42 = ['can', 'could', 'should', 'will', 'would',
+        'may', 'might', 'must', 'shall', 'cannot']
+      const verbStems42 = w => [w, w.replace(/ies$/, 'y'),
+        w.replace(/es$/, ''), w.replace(/s$/, ''),
+        w.replace(/es$/, 'e'), w.replace(/s$/, 'e')]
+      // Động từ hữu hạn: trợ/modal, dạng -s/-es gốc trong lexicon,
+      // hoặc dạng gốc số nhiều sau chủ ngữ số nhiều (deserve/
+      // differ/remain…). Danh từ số nhiều đồng hình (risks/needs/
+      // causes…) không tính khi đứng sau bổ nghĩa trần (xem guard
+      // đầu cụm ngoài slot ở dưới, prec không phải mạo từ).
+      const finite42 = w => !!w && (AUXILIARY_WORDS.has(w)
+        || modal42.includes(w) || isFiniteVerb(w)
+        || (/(s|es)$/.test(w) && verbStems42(w).some(stem =>
+            BASE_VERBS.has(stem) || FINITE_VERBS.has(stem)
+            || ['own', 'manipulate', 'smile', 'saturate',
+              'depend', 'decline'].includes(stem)))
+        || ['deserve', 'differ', 'remain', 'become', 'exist',
+          'belong', 'outweigh', 'impose', 'depend', 'manipulate',
+          'saturate', 'arise', 'occur', 'emerge', 'persist',
+          'prevail', 'suffice', 'matter'].includes(w))
+      const advFinite42 = finite42(follow42)
+        || ((ADVERB_WORDS.has(follow42) || /ly$/.test(follow42)
+            || ['often', 'alone', 'still', 'also', 'usually',
+              'generally', 'frequently', 'rarely', 'now',
+              'then'].includes(follow42))
+          && finite42(follow2_42))
+      const isAdj42 = w => !!w && ['everyday', 'nearby', 'mobile',
+        'unfamiliar', 'extreme', 'complex', 'poor', 'remote',
+        'busy', 'elite', 'extra', 'diverse', 'teenage', 'wild',
+        'rigid', 'senior', 'heavy', 'core', 'fresh', 'borderline',
+        'top', 'handwritten', 'uneven', 'spare', 'key', 'green',
+        'distinct', 'accurate', 'corporate', 'stolen', 'pure',
+        'quick', 'junior', 'raw', 'standard', 'noisy', 'genuine',
+        'direct', 'separate', 'possible', 'global', 'physical',
+        'adult', 'routine', 'public', 'local', 'private',
+        'social', 'general', 'special', 'main', 'common',
+        'basic', 'central', 'major', 'minor', 'whole', 'full',
+        'open', 'free', 'safe', 'young', 'old', 'new', 'high',
+        'low', 'long', 'short', 'large', 'small', 'big', 'great',
+        'good', 'bad', 'strong', 'weak', 'human', 'urban',
+        'rural', 'national', 'international', 'personal',
+        'mental', 'digital', 'daily', 'weekly', 'annual',
+        'regular', 'normal', 'typical', 'usual', 'certain',
+        'specific', 'particular', 'various', 'numerous',
+        'several', 'other', 'another', 'same', 'different',
+        'similar', 'available', 'necessary', 'important',
+        'essential', 'likely', 'difficult', 'easy', 'hard',
+        'simple', 'clear', 'effective', 'efficient', 'practical',
+        'formal', 'informal', 'professional', 'traditional',
+        'conventional', 'economic', 'political', 'cultural',
+        'natural', 'environmental', 'educational', 'financial',
+        'commercial', 'industrial', 'medical', 'legal', 'moral',
+        'ethical', 'historical', 'modern', 'ancient', 'recent',
+        'current', 'future', 'past', 'early', 'late', 'first',
+        'second', 'third', 'single', 'double', 'multiple',
+        'individual', 'collective', 'mutual', 'joint', 'shared',
+        'combined', 'related', 'relevant', 'appropriate',
+        'suitable', 'adequate', 'sufficient', 'limited',
+        'restricted', 'controlled', 'managed', 'planned',
+        'structured', 'detailed', 'comprehensive', 'extensive',
+        'widespread', 'rare', 'frequent', 'occasional',
+        'constant', 'continuous', 'gradual', 'rapid', 'sudden',
+        'immediate', 'indirect', 'active', 'passive', 'positive',
+        'negative', 'serious', 'severe', 'significant',
+        'substantial', 'considerable', 'remarkable', 'notable',
+        'obvious', 'evident', 'apparent', 'visible', 'hidden',
+        'known', 'unknown', 'familiar', 'popular', 'successful',
+        'productive', 'creative', 'innovative', 'competitive',
+        'attractive', 'appealing', 'valuable', 'useful',
+        'helpful', 'beneficial', 'harmful', 'dangerous', 'risky',
+        'secure', 'stable', 'steady', 'firm', 'solid', 'fragile',
+        'vulnerable', 'sensitive', 'aware', 'conscious',
+        'responsible', 'capable', 'able', 'unable', 'willing',
+        'ready', 'prepared', 'eager', 'keen', 'reluctant',
+        'hesitant', 'confident', 'sure', 'unlikely',
+        'impossible', 'probable', 'inevitable', 'online',
+        'offline', 'overnight', 'unmet', 'unforeseen', 'lower',
+        'higher', 'greater', 'smaller', 'larger', 'stronger',
+        'weaker', 'demanding', 'challenging', 'rewarding',
+        'promising', 'existing',
+        'willing', 'able', 'unable', 'ready', 'likely'].includes(w)
+        || (!!w && !['client', 'student', 'parent',
+        'resident', 'patient', 'president', 'applicant',
+        'participant', 'assistant', 'consultant', 'immigrant',
+        'defendant', 'accountant', 'tenant', 'servant',
+        'merchant', 'infant', 'agent', 'parent'].includes(w)
+        && (KNOWN_ADJECTIVES.has(w)
+        || MAKE_ADJECTIVES.has(w)
+        || (/(ous|ive|al|ic|ical|able|ible|ful|less|ary|ory|ant|ent)$/
+          .test(w) && !/ment$/.test(w))))
+      // Danh từ đầu cụm đồng hình động từ đứng ngay sau slot bổ
+      // nghĩa ("peer influence can…", "university places can…",
+      // "safety measures target…", "community support leaves…",
+      // "labour-market needs"): từ theo sau là đầu cụm, không
+      // phải động từ của slot. Động từ thật sau slot chủ ngữ có
+      // tân ngữ/bổ ngữ theo sau ("persuasion manipulates
+      // vulnerable…", "services deserve a…", "paper belong
+      // in…") hoặc là modal/trợ động từ.
+      const homographHead42 = ['needs', 'places', 'measures',
+        'support', 'influence', 'decline', 'increase', 'benefit',
+        'ties', 'concerns', 'demands', 'costs', 'changes',
+        'results', 'effects', 'works', 'means', 'checks',
+        'controls', 'limits', 'standards', 'rules', 'steps',
+        'ways', 'forms', 'types', 'causes', 'benefits',
+        'gains', 'risks', 'rates', 'levels', 'values', 'views',
+        'claims', 'reports', 'records', 'services', 'systems',
+        'programmes', 'programs', 'policies', 'practices',
+        'resources', 'opportunities', 'conditions', 'factors',
+        'issues', 'problems', 'questions', 'answers', 'reasons',
+        'examples', 'cases', 'points', 'areas', 'groups',
+        'members', 'students', 'workers', 'people', 'children',
+        'purchases', 'shifts', 'expenses', 'tests', 'enforcement']
+      const verbFollow42 = (() => {
+        if (modal42.includes(follow42)
+            || AUXILIARY_WORDS.has(follow42)) return true
+        if ((ADVERB_WORDS.has(follow42) || /ly$/.test(follow42))
+            && finite42(follow2_42)
+            && !homographHead42.includes(follow2_42)) return true
+        if (!finite42(follow42)) return false
+        if (homographHead42.includes(follow42)) return false
+        // Động từ -s/gốc thật: bổ ngữ/tân ngữ/trạng ngữ theo sau,
+        // hoặc phối hợp động từ ("smiles and waits"), hoặc cuối
+        // câu với động từ không đồng hình danh từ ("child owns").
+        return !follow2_42
+          || DETERMINER_WORDS.has(follow2_42)
+          || ['a', 'an', 'the', 'this', 'that', 'these', 'those',
+            'its', 'their', 'his', 'her', 'our', 'your', 'my',
+            'it', 'them', 'him', 'us', 'me', 'each', 'other',
+            'one', 'another', 'more', 'most', 'many', 'much',
+            'few', 'several', 'all', 'both', 'such', 'no', 'any',
+            'some'].includes(follow2_42)
+          || isAdj42(follow2_42) || ADVERB_WORDS.has(follow2_42)
+          || /ly$/.test(follow2_42)
+          || PREPOSITION_WORDS.has(follow2_42)
+          || follow2_42 === 'to'
+          || (['and', 'or'].includes(follow2_42)
+            && finite42(followWords42[2] || ''))
+          || /^[,.;:]/.test(followTrim42.split(/\s+/).slice(1)
+              .join(' '))
+      })()
+
+      const single42 = words42.length === 1
+      const headOrNp42 = role42 => single42
+        ? `danh từ đầu cụm ${role42}` : `cụm danh từ ${role42}`
+      const setHead42 = role42 => {
+        labelVi = headOrNp42(role42)
+        type = single42 ? 'content' : 'noun_phrase'
+      }
+      // Động từ chi phối ngay trước cụm của slot: bỏ qua mạo từ/
+      // tính từ/từ chỉ lượng của chính cụm ("interpret private
+      // [information]", "spend more [time]"). Gerund + mạo từ là
+      // chi phối tân ngữ ("making the [purchase]"); gerund + tính
+      // từ trần trước slot số nhiều + động từ gốc theo sau là phân
+      // từ bổ nghĩa cho chủ ngữ ("continuing local [services]
+      // deserve"), không phải chi phối.
+      const governor42 = (() => {
+        let i = beforeWords42.length - 1
+        let skippedDet42 = false
+        while (i >= 0 && (DETERMINER_WORDS.has(beforeWords42[i])
+            || isAdj42(beforeWords42[i])
+            || ['no', 'some', 'any', 'each', 'every', 'more',
+              'most', 'many', 'much', 'few', 'several', 'other',
+              'another', 'only', 'all', 'both', 'such', 'or',
+              'and', 'little', 'less', 'fewer'].includes(
+                beforeWords42[i]))) {
+          if (DETERMINER_WORDS.has(beforeWords42[i])
+              && !['that'].includes(beforeWords42[i])) {
+            skippedDet42 = true
+          }
+          i--
+        }
+        const w = beforeWords42[i] || ''
+        if (!w) return ''
+        if (/ing$/.test(w) && !['something', 'anything',
+            'nothing', 'everything', 'thing', 'king', 'ring',
+            'string', 'morning', 'evening'].includes(w)
+            && !skippedDet42
+            && !DETERMINER_WORDS.has(prec42)) return ''
+        // Gerund chuyển tác + that chỉ định + slot là tân ngữ
+        // ("maintaining that [routine] makes…", "practising
+        // that [method] gives…"); động từ tường thuật + that
+        // mệnh đề ("suggesting that [happiness] depends…")
+        // thì slot là chủ ngữ mệnh đề that.
+        if (/ing$/.test(w) && prec42 === 'that'
+            && ['suggesting', 'arguing', 'claiming', 'showing',
+              'indicating', 'implying', 'assuming', 'believing',
+              'thinking', 'saying', 'noting', 'recognising',
+              'recognizing', 'acknowledging', 'admitting',
+              'concluding', 'predicting', 'warning', 'hoping',
+              'fearing', 'ensuring', 'meaning'].includes(w)) {
+          return ''
+        }
+        if (AUXILIARY_WORDS.has(w) || modal42.includes(w)) return ''
+        return (isFiniteVerb(w) || BASE_VERBS.has(w)
+          || FINITE_VERBS.has(w)
+          || (/ing$/.test(w) && !['something', 'anything',
+              'nothing', 'everything', 'thing', 'king', 'ring',
+              'string', 'morning', 'evening'].includes(w))
+          || verbStems42(w).some(stem => BASE_VERBS.has(stem)
+            || FINITE_VERBS.has(stem)
+            || ['interpret', 'cover', 'spend', 'make'].includes(stem)))
+          ? w : ''
+      })()
+      const prepGovernor42 = (() => {
+        let i = beforeWords42.length - 1
+        while (i >= 0 && (DETERMINER_WORDS.has(beforeWords42[i])
+            || isAdj42(beforeWords42[i])
+            || ['no', 'some', 'any', 'each', 'every', 'more',
+              'most', 'many', 'much', 'few', 'several', 'other',
+              'another', 'only'].includes(beforeWords42[i]))) i--
+        const w = beforeWords42[i] || ''
+        return PREPOSITION_WORDS.has(w) || w === 'to' ? w : ''
+      })()
+      if (words42.length >= 1 && words42.length <= 3) {
+        if (labelVi === 'tính từ bổ nghĩa' && single42
+            && prec42 === 'how'
+            && ['long', 'far'].includes(words42[0])) {
+          // "how [long] retirement savings will have to last":
+          // thời lượng, không bổ nghĩa cho savings.
+          labelVi = 'trạng ngữ'; type = 'adverbial'
+        } else if (labelVi === 'tính từ bổ nghĩa' && single42
+            && ['overnight', 'outdoors', 'indoors', 'abroad',
+              'overseas', 'home', 'away', 'offline', 'online']
+              .includes(words42[0])
+            && (verbFollow42 || modal42.includes(follow42)
+              || ['and', 'or', 'but', 'with', 'for', 'from', 'in',
+                'on', 'at', 'to', 'by', 'while', 'when', 'if',
+                'because', 'without'].includes(follow42)
+              || !follow42 || /^[,.;:]/.test(followTrim42))) {
+          // "someone stranded [overnight] may…": trạng ngữ; trước
+          // danh từ đầu cụm ("overnight stay") vẫn là tính từ.
+          labelVi = 'trạng ngữ'; type = 'adverbial'
+        } else if (labelVi === 'tính từ bổ nghĩa' && single42
+            && ['go', 'goes', 'went', 'remain', 'remains',
+              'remained', 'become', 'becomes', 'became', 'seem',
+              'seems', 'seemed', 'feel', 'feels', 'stay', 'stays',
+              'grow', 'grows', 'turn', 'turns', 'prove', 'proves',
+              'is', 'are', 'was', 'were', 'be', 'been', 'being',
+              'look', 'looks', 'sound', 'sounds', 'appear',
+              'appears'].includes(prec42)
+            && (isAdj42(words42[0])
+              || /(ed|en)$/.test(words42[0]))
+            && !follow42 || (labelVi === 'tính từ bổ nghĩa'
+              && single42
+              && ['go', 'goes', 'went', 'remain', 'remains',
+                'become', 'becomes', 'seem', 'seems', 'feel',
+                'feels', 'stay', 'stays'].includes(prec42)
+              && (isAdj42(words42[0]) || /(ed|en)$/.test(words42[0]))
+              && (['and', 'or', 'but', 'with', 'for', 'from', 'in',
+                  'on', 'at', 'to', 'by', 'while', 'when', 'if',
+                  'because', 'without', 'than'].includes(follow42)
+                || /^[,.;:]/.test(followTrim42)))) {
+          // "basic needs go [unmet] or…": bổ ngữ vị ngữ, không bổ
+          // nghĩa cho danh từ nào phía sau.
+          labelVi = 'tính từ bổ ngữ'; type = 'adjective_phrase'
+        } else if (labelVi === 'tính từ bổ nghĩa' && single42
+            && !isAdj42(words42[0])
+            && !/(ed|ing|ly)$/.test(words42[0])
+            && !words42[0].includes('-')
+            && follow42 && !finite42(follow42)
+            && !PREPOSITION_WORDS.has(follow42)
+            && !['and', 'or', 'but', 'than', 'that', 'who',
+              'which', 'when', 'where', 'while', 'because', 'if',
+              'such'].includes(follow42)
+            && /s$/.test(follow42) && !/(ss|us|is)$/.test(follow42)
+            && (['such', 'and', 'or', 'with', 'for', 'from', 'in',
+                'on', 'at', 'to', 'by', 'that', 'who', 'which',
+                'while', 'when', 'if', 'because'].includes(follow2_42)
+              || finite42(follow2_42) || !follow2_42
+              || /^[,.;:]/.test(followTrim42.split(/\s+/).slice(1)
+                  .join(' ')))) {
+          // "consumption of [fossil] fuels such as…": danh từ bổ
+          // nghĩa cho đầu cụm số nhiều ngoài slot, không phải
+          // tính từ. Tính từ thật (public/local/routine…) đã bị
+          // loại bởi isAdj42 ở điều kiện trên.
+          labelVi = 'danh từ bổ nghĩa'; type = 'content'
+        } else if (labelVi === 'tính từ bổ nghĩa' && single42
+            && prec42 && !DETERMINER_WORDS.has(prec42)
+            && !isAdj42(prec42) && !PREPOSITION_WORDS.has(prec42)
+            && !AUXILIARY_WORDS.has(prec42)
+            && !modal42.includes(prec42)
+            && !['and', 'or', 'but', 'than', 'that', 'who',
+              'which', 'when', 'where', 'while', 'because', 'if',
+              'how', 'more', 'most', 'very', 'so', 'too', 'as',
+              'not', 'no'].includes(prec42)
+            && DETERMINER_WORDS.has(beforePrec42)
+            && (PREPOSITION_WORDS.has(follow42)
+              || ['and', 'or', 'but', 'while', 'when', 'if',
+                'because', 'that', 'who', 'which'].includes(follow42)
+              || verbFollow42 || !follow42
+              || /^[,.;:]/.test(followTrim42))) {
+          // "in response to a client [brief] within…": brief là
+          // đầu cụm, client mới là bổ nghĩa; vai theo chi phối
+          // trước mạo từ (giới từ to / động từ / đầu mệnh đề).
+          const beforeDet42 = beforeWords42[
+            beforeWords42.length - 3] || ''
+          if (prepGovernor42
+              || PREPOSITION_WORDS.has(beforeDet42)
+              || beforeDet42 === 'to') {
+            setHead42('sau giới từ')
+          } else if (governor42 || isFiniteVerb(beforeDet42)
+              || BASE_VERBS.has(beforeDet42)
+              || FINITE_VERBS.has(beforeDet42)) {
+            setHead42('tân ngữ')
+          } else setHead42('chủ ngữ')
+        } else if (['cụm danh từ bổ nghĩa', 'danh từ bổ nghĩa']
+            .includes(labelVi)
+            && (verbFollow42
+              || ['able', 'willing', 'ready', 'likely', 'unable']
+                .includes(follow42)
+              || ((/(ed|en)$/.test(follow42)
+                  || ['thrown', 'shown', 'known', 'given', 'taken',
+                    'written', 'chosen', 'seen', 'done', 'made',
+                    'built', 'sent', 'spent', 'left', 'kept',
+                    'held', 'brought', 'taught', 'sold', 'bought',
+                    'found', 'grown', 'drawn', 'broken', 'spoken',
+                    'driven', 'hidden', 'forgotten', 'born', 'paid',
+                    'met', 'led', 'read', 'set', 'put', 'cut']
+                    .includes(follow42))
+                && PREPOSITION_WORDS.has(prec42))
+              || (['outdoors', 'indoors', 'home', 'abroad',
+                  'away', 'offline', 'online', 'overnight']
+                  .includes(follow42) && governor42)
+              || (isAdj42(follow42)
+                && /^to\s+[a-z]+/i.test(
+                  followWords42.slice(1).join(' '))
+                && ['make', 'keep', 'leave', 'find', 'render',
+                  'makes', 'keeps', 'leaves', 'finds'].some(v =>
+                    beforeWords42.includes(v)))
+              || ((PREPOSITION_WORDS.has(follow42)
+                  || ['and', 'or', 'but'].includes(follow42)
+                  || !follow42 || /^[,.;:]/.test(followTrim42))
+                && (PREPOSITION_WORDS.has(prec42) || governor42)))) {
+          // Slot không bổ nghĩa cho đầu cụm phía sau (động từ hữu
+          // hạn/phân từ/trạng ngữ/tính từ bổ ngữ của make…): vai
+          // thật theo chi phối — giới từ ngay trước, động từ chi
+          // phối, còn lại là chủ ngữ ("that [persuasion]
+          // manipulates", "when the [speaker] smiles", "every
+          // [popular child] owns", "amount of [food] thrown",
+          // "spend more [time] outdoors", "make … and
+          // [public-service information] hard to use").
+          if (PREPOSITION_WORDS.has(prec42)) {
+            setHead42('sau giới từ')
+          } else if (['and', 'or'].includes(prec42)
+              && beforeWords42.slice(0, -1).some(w =>
+                ['make', 'makes', 'keep', 'keeps', 'leave',
+                  'leaves', 'find', 'finds', 'render', 'renders']
+                  .includes(w))
+              && isAdj42(follow42)) {
+            // "make routine health and [public-service
+            // information] hard to use": tân ngữ phối hợp của
+            // make + bổ ngữ tính từ, không phải chủ ngữ.
+            setHead42('tân ngữ')
+          } else if (governor42
+              && !['and', 'or'].includes(prec42)) {
+            setHead42('tân ngữ')
+          } else if (prepGovernor42
+              && (isAdj42(prec42) || DETERMINER_WORDS.has(prec42)
+                || !verbFollow42)) {
+            // "loss of local [distinctiveness] harms…": động từ
+            // hữu hạn thuộc đầu cụm loss, slot là đầu cụm sau
+            // giới từ of.
+            setHead42('sau giới từ')
+          } else {
+            setHead42('chủ ngữ')
+          }
+        } else if (['danh từ đầu cụm chủ ngữ',
+            'danh từ đầu cụm tân ngữ',
+            'danh từ đầu cụm sau giới từ'].includes(labelVi)
+            && single42 && !isAdj42(words42[0])
+            && prec42 && !DETERMINER_WORDS.has(prec42)
+            && !isAdj42(prec42)
+            && follow42 && (!finite42(follow42)
+              || (['because', 'when', 'while', 'if', 'although',
+                  'since', 'as', 'whereas', 'unless'].includes(prec42)
+                && ['and', 'or'].includes(follow2_42)))
+            && /s$/.test(follow42) && !/(ss|us|is)$/.test(follow42)
+            && (['and', 'or', 'with', 'for', 'from', 'in', 'on',
+                'at', 'to', 'by', 'that', 'who', 'which', 'while',
+                'when', 'if', 'because', 'such'].includes(follow2_42)
+              || finite42(follow2_42))) {
+          // "because [disease] risks and living circumstances
+          // differ": risks mới là đầu cụm chủ ngữ, disease bổ
+          // nghĩa trần (không mạo từ trước slot). Slot sau mạo từ
+          // ("the [speaker] smiles") là đầu cụm, không thuộc lớp.
+          labelVi = 'danh từ bổ nghĩa'; type = 'content'
+        } else if (labelVi === 'danh từ đầu cụm chủ ngữ'
+            && single42
+            && (() => {
+              // Tân ngữ phối hợp của gerund: "system covering
+              // trade, contracts and intellectual [property]
+              // would replace…" — chủ ngữ + gerund bổ nghĩa +
+              // danh sách có dấu phẩy, would thuộc chủ ngữ chính.
+              // Chủ ngữ phối hợp không dấu phẩy ("increasing
+              // business and cultural [contact] should…") và
+              // danh sách chủ ngữ ("wealth, land and public
+              // [revenue] can…", gerund ở đầu mệnh đề) không
+              // thuộc lớp này.
+              const seg42 = fullBefore
+                .replace(/\[[^\]]+\]/g, ' slot ')
+              const gerundList42 = seg42.match(
+                /\b([a-z]+)\s+(covering|including|involving|combining|providing|offering|containing|featuring|comprising|encompassing|spanning|addressing|tackling|handling|managing|supporting|protecting|funding|teaching|training|employing|serving|reaching|affecting|influencing|shaping|guiding)\s+([^,;:]+),\s*([^,;:]+)\band\s+(?:[a-z-]+\s+)?$/i)
+              if (!gerundList42) return false
+              const listWords42 = `${gerundList42[3]} ${gerundList42[4]}`
+                .toLowerCase().match(/[a-z][a-z'-]*/g) || []
+              return !isAdj42(gerundList42[1].toLowerCase())
+                && !DETERMINER_WORDS.has(
+                  gerundList42[1].toLowerCase())
+                && listWords42.length <= 7
+                && !listWords42.some(w => finite42(w)
+                  || modal42.includes(w)
+                  || AUXILIARY_WORDS.has(w)
+                  || PREPOSITION_WORDS.has(w))
+                && (modal42.includes(follow42)
+                  || AUXILIARY_WORDS.has(follow42))
+            })()) {
+          setHead42('tân ngữ')
+        } else if (labelVi === 'danh từ đầu cụm sau giới từ'
+            && single42 && !prepGovernor42 && governor42
+            && !PREPOSITION_WORDS.has(prec42)) {
+          // "to interpret private [information] or…": không giới
+          // từ nào chi phối, động từ interpret chi phối tân ngữ.
+          setHead42('tân ngữ')
+        } else if (labelVi === 'danh từ đầu cụm tân ngữ'
+            && single42
+            && ((prec42 === 'that' && !governor42
+                && finite42(follow42)
+                && !modal42.includes(follow42)
+                && !AUXILIARY_WORDS.has(follow42))
+              || (verbFollow42 && !governor42
+                && !prepGovernor42)
+              || (['and', 'or'].includes(prec42)
+                && (() => {
+                  // Chủ ngữ phối hợp: "[Children] and [people]
+                  // with limited information may…" — không động
+                  // từ chi phối trước and trong mệnh đề, modal/
+                  // động từ hữu hạn sau cụm của slot.
+                  const andAt42 = beforeWords42.lastIndexOf(prec42)
+                  const clauseBefore42 = beforeWords42
+                    .slice(0, andAt42)
+                  const hasGovernor42 = clauseBefore42.some(w =>
+                    (isFiniteVerb(w) || BASE_VERBS.has(w))
+                    && !AUXILIARY_WORDS.has(w)
+                    && !modal42.includes(w))
+                  const followFinite42 = followWords42
+                    .slice(0, 10).some(w => modal42.includes(w)
+                      || AUXILIARY_WORDS.has(w) || finite42(w))
+                  return !hasGovernor42 && followFinite42
+                    && !governor42
+                })()))) {
+          // "suggesting that [happiness] depends…", "continuing
+          // local [services] deserve…", "[Children] and
+          // [people] with… may…": chủ ngữ, không phải tân ngữ.
+          setHead42('chủ ngữ')
+        }
+      }
+      if (/^danh từ (đầu cụm|bổ nghĩa)/.test(labelVi)
+          && type === 'noun_phrase') type = 'content'
+      if (labelVi === 'trạng ngữ' && type === 'noun_phrase') {
+        type = 'adverbial'
+      }
+      if (/^cụm danh từ bổ nghĩa/.test(labelVi)
+          && type === 'noun_phrase') type = 'content'
+      if (labelVi === 'tính từ bổ nghĩa'
+          && type !== 'adjective_phrase') type = 'adjective_phrase'
+      if (labelVi === 'tính từ bổ ngữ'
+          && type !== 'adjective_phrase') type = 'adjective_phrase'
+    }
     // Tiền tố nhãn bị lặp do suy diễn chồng lớp ("cụm danh từ chủ ngữ:
     // cụm danh từ chủ ngữ: tài trợ") chỉ giữ một lần.
     labelVi = labelVi.replace(/^(cụm danh từ chủ ngữ:\s*){2,}/i,
@@ -7500,7 +8004,7 @@ export function assembleChunkText(parts, originalEn = '') {
     // chèn dấu phẩy trước nó làm ghép gốc không khớp câu mẫu
     // (assemblyRenderMissing 13). Chỉ chèn khi câu gốc không có
     // dạng "<từ> overall," cuối mệnh đề đó.
-    .replace(/([A-Za-z][A-Za-z'-]*)\s+(overall|on balance|however|admittedly|nevertheless|by contrast|in contrast|for example|for instance),\s+/gi,
+    .replace(/([A-Za-z][A-Za-z'-]*)\s+(overall|on balance|however|admittedly|nevertheless|more importantly|by contrast|in contrast|for example|for instance),\s+/gi,
       (m, before, word) => before.toLowerCase() === word.toLowerCase()
         || new RegExp(`[A-Za-z] ${word},`, 'i')
           .test(String(originalEn || ''))
@@ -7510,7 +8014,7 @@ export function assembleChunkText(parts, originalEn = '') {
     // offenders as adults however.") phải có dấu phẩy trước nó như
     // dạng final ", however". Trạng ngữ overall cuối câu gốc
     // ("…congestion overall.") giữ nguyên không dấu phẩy.
-    .replace(/([A-Za-z][A-Za-z'-]*)\s+(however|overall|on balance|by contrast|in contrast|for example|for instance),?([.!?])?\s*$/i,
+    .replace(/([A-Za-z][A-Za-z'-]*)\s+(however|overall|on balance|more importantly|by contrast|in contrast|for example|for instance),?([.!?])?\s*$/i,
       (m, before, word, punct) => new RegExp(
           `[A-Za-z] ${word}[.!?]\\s*$`, 'i')
           .test(String(originalEn || ''))
@@ -8742,15 +9246,26 @@ export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 // học viên mất bài đổi vị trí/ràng buộc thứ tự và mục từ trong
 // câu mà không có banner/thử lại. counts khai các trường này
 // cao hơn thì overlay phải đạt số đã khai (max hai nguồn).
-export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 4111 // round-41 recount on synced data: derivation +25 nhóm while-block/once/rather-than (frozen 4118, base 4093), sync re-chunk 56 record EN đổi làm mất 7 nhóm movable không còn sống trong câu mới
-export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 21280 // round-41 recount on synced data: nhóm movable mới gỡ cặp precedence của chính chúng (frozen 21284, base 21316), sync re-chunk net -4
-export const EXPECTED_OVERLAY_RECORD_VOCAB = 7371 // round-41 recount on synced data: record guided dùng vocab guided riêng (frozen 7379, base 7387), EN viết lại làm mất 8 mục vocab trong câu
+export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 4131 // round-42 recount on synced data (frozen base 4111; handoverlay rechunks + sync re-chunks net +20 derived groups)
+export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 21307 // round-42 recount on synced data (frozen base 21280)
+export const EXPECTED_OVERLAY_RECORD_VOCAB = 7381 // round-42 recount on synced data (frozen base 7371; EN rewrites net +10 in-sentence vocab)
 // Round 41 (F): dạng final của movable variants cũng là hợp đồng
 // đếm — tước toàn bộ variants.*.final vẫn đủ nhóm movable/chunks
 // nên từng được nhận là overlay nguyên vẹn, học viên mất dạng cuối
 // câu của mọi adjunct. Ngưỡng recount trên dữ liệu đã sync
 // round-41 (derivation while-block/once/rather-than + sync).
-export const EXPECTED_OVERLAY_FINAL_FORMS = 4148 // round-41 recount on synced data: base 4121 + 33 dạng final của nhóm suy (frozen 4154), sync re-chunk mất 6 dạng final của nhóm không còn sống
+export const EXPECTED_OVERLAY_FINAL_FORMS = 4168 // round-42 recount on synced data (frozen base 4148)
+// Round 42 (F): dạng initial/medial của movable variants và
+// nearSynonym.substitutionTest cũng là hợp đồng đếm như final —
+// tước một dạng (hoặc toàn bộ lớp) vẫn đủ nhóm movable/vocab nên
+// từng được nhận là overlay nguyên vẹn, học viên mất dạng đầu/
+// giữa câu của adjunct hoặc bài kiểm tra thay thế từ gần nghĩa.
+// Ngưỡng recount trên base đóng băng 01bf6a0 (integrator recount
+// lại sau khi data slices hạ cánh).
+export const EXPECTED_OVERLAY_INITIAL_FORMS = 4294 // round-42 recount on synced data (frozen base 4274)
+export const EXPECTED_OVERLAY_MEDIAL_FORMS = 1791 // round-42 recount on synced data (frozen base 1792; sync re-chunk of 24 EN-changed records net -1 medial form)
+export const EXPECTED_OVERLAY_SUBSTITUTION_TESTS = 108 // round-42 recount: topic vocab 33 + topicVocab 7 + record vocab 68, guided 0
+export const EXPECTED_OVERLAY_GUIDED_STANCES = 2 // 2026/de1 guided-positive + guided-negative
 export function isUsableOverlay(overlay) {
   if (!overlay || typeof overlay !== 'object') return false
   // Round 36 (F): đủ số lượng vẫn chưa đủ — overlay "rỗng ruột"
@@ -8881,10 +9396,16 @@ export function isUsableOverlay(overlay) {
             && nonEmpty(item.exampleEn) && nonEmpty(item.exampleVi)
             && nearSynonymOk38(item.nearSynonym))) return false
       // Tab 1 guided bị tước thì paraphrase guided rơi về bản đề
-      // thường (trùng hệt lập trường positive/negative anh em):
-      // đó là dấu hiệu hollow, không phải paraphrase guided thật.
-      const sibling41 = stanceBucket[key.replace(
-        '/guided-', '/')]
+      // thường (trùng hệt lập trường anh em): đó là dấu hiệu
+      // hollow, không phải paraphrase guided thật. Round 42:
+      // anh em của guided-negative là default (de1 không có lập
+      // trường negative), của guided-positive là positive —
+      // tra '/negative' như trước không bao giờ khớp nên
+      // guided-negative trùng default từng qua được.
+      const siblingKey42 = key.endsWith('/guided-negative')
+        ? key.replace('/guided-negative', '/default')
+        : key.replace('/guided-positive', '/positive')
+      const sibling41 = stanceBucket[siblingKey42]
       const siblingEns41 = (sibling41?.paraphrase?.alternatives
         || []).map(a => a?.en).join('\n')
       if (siblingEns41
@@ -8919,6 +9440,7 @@ export function isUsableOverlay(overlay) {
   let clozeTotal = 0, assemblyRecords = 0, assemblyParts = 0
   let movableGroupTotal = 0, precedencePairTotal = 0
   let recordVocabTotal = 0, finalFormTotal = 0
+  let initialFormTotal42 = 0, medialFormTotal42 = 0
   for (const record of Object.values(recordBucket)) {
     if (!record || typeof record !== 'object') return false
     // Round 40 (F): field còn sót sau quét toàn bộ normalized
@@ -9051,6 +9573,8 @@ export function isUsableOverlay(overlay) {
         for (const group of part.movable) {
           for (const form of Object.values(group.variants || {})) {
             if (nonEmpty(form?.final)) finalFormTotal++
+            if (nonEmpty(form?.initial)) initialFormTotal42++
+            if (nonEmpty(form?.medial)) medialFormTotal42++
           }
         }
       }
@@ -9062,7 +9586,33 @@ export function isUsableOverlay(overlay) {
       assemblyParts += parts.length
     }
   }
-  return clozeTotal >= Math.max(EXPECTED_OVERLAY_CLOZE,
+  // Round 42 (F): đếm substitutionTest trên mọi nearSynonym
+  // (topic vocab + topicVocab + guided vocab + record vocab);
+  // tước toàn bộ lớp này là overlay rỗng ruột.
+  let substitutionTestTotal42 = 0
+  const countSub42 = near => {
+    if (near && nonEmpty(near.substitutionTest)) {
+      substitutionTestTotal42++
+    }
+  }
+  for (const topic of Object.values(topicBucket)) {
+    countSub42(topic?.topicVocab?.nearSynonym)
+    for (const item of topic?.vocab || []) {
+      countSub42(item?.nearSynonym)
+    }
+  }
+  for (const stance of Object.values(stanceBucket)) {
+    for (const item of stance?.vocab || []) {
+      countSub42(item?.nearSynonym)
+    }
+  }
+  for (const record of Object.values(recordBucket)) {
+    for (const item of record?.vocab || []) {
+      countSub42(item?.nearSynonym)
+    }
+  }
+  return guidedStanceTotal === EXPECTED_OVERLAY_GUIDED_STANCES
+    && clozeTotal >= Math.max(EXPECTED_OVERLAY_CLOZE,
       Number(counts.cloze) || 0)
     && assemblyRecords >= Math.max(EXPECTED_OVERLAY_RECORDS,
       Number(counts.assembly_records) || 0)
@@ -9080,6 +9630,15 @@ export function isUsableOverlay(overlay) {
     && finalFormTotal >= Math.max(
       EXPECTED_OVERLAY_FINAL_FORMS,
       Number(counts.final_forms) || 0)
+    && initialFormTotal42 >= Math.max(
+      EXPECTED_OVERLAY_INITIAL_FORMS,
+      Number(counts.initial_forms) || 0)
+    && medialFormTotal42 >= Math.max(
+      EXPECTED_OVERLAY_MEDIAL_FORMS,
+      Number(counts.medial_forms) || 0)
+    && substitutionTestTotal42 >= Math.max(
+      EXPECTED_OVERLAY_SUBSTITUTION_TESTS,
+      Number(counts.substitution_tests) || 0)
 }
 // Bank năm dùng được phải chứa đủ mọi đề của năm đó theo
 // lab-topics.js, mỗi đề có ít nhất một lập trường. Bank bị cắt
@@ -11457,19 +12016,32 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
         })()) {
       return false
     }
-    // Round 37 (D minor #14/#54/#60): nevertheless/admittedly
-    // (và more importantly) chen giữa động từ chuyển tác và tân
-    // ngữ danh từ của nó cắt cụm động từ + tân ngữ ("I believe,
-    // nevertheless, every lawbreaker…"; "can influence,
-    // admittedly, brand familiarity"; "can weaken, admittedly,
-    // shared cooking routines"). Sau chủ ngữ ("companies, more
-    // importantly, should…"), sau động từ lập trường + mệnh đề
-    // that, hoặc trước bổ ngữ tính từ vị ngữ vẫn tự nhiên.
+    // Round 37 (D minor #14): nevertheless/more importantly chen
+    // giữa động từ chuyển tác và tân ngữ danh từ của nó cắt cụm
+    // động từ + tân ngữ ("I believe, nevertheless, every
+    // lawbreaker…"). Sau chủ ngữ ("companies, more importantly,
+    // should…"), sau động từ lập trường + mệnh đề that, hoặc
+    // trước bổ ngữ tính từ vị ngữ vẫn tự nhiên. Round 42 (D):
+    // admittedly/for example chen sau động từ trước tân ngữ là
+    // parenthetical tự nhiên ("can influence, admittedly, brand
+    // familiarity"; "may need, for example, months…") nên không
+    // thuộc lớp từ chối này nữa.
     // Nevertheless ngay trước because/since sau mệnh đề chính
     // (#14 "…prison sentence, nevertheless, because the law…")
     // xếp chồng tương phản lên lý do nên cũng bị từ chối;
     // however/on balance trước because giữ nguyên như round 33.
-    if (['nevertheless', 'admittedly', 'more importantly']
+    // Round 42: parenthetical sau động từ không chen trước đại
+    // từ tân ngữ trần hoặc particle của phrasal verb ("can give,
+    // for example, them a chance…"; "could set, for example,
+    // aside shared beds…"); trước cụm danh từ/giới từ đầy đủ
+    // ("may need, for example, months…"; "may rely, for
+    // example, on fees…") vẫn tự nhiên.
+    if (['for example', 'for instance', 'admittedly']
+          .includes(head34)
+        && prev?.role === 'verb_phrase'
+        && /^(them|it|him|her|us|me|aside|up|out|off|down|away)\b/i
+          .test(nextText)) return false
+    if (['nevertheless', 'more importantly']
           .includes(head34)
         && prev?.role === 'verb_phrase'
         && next?.role === 'complement'
@@ -11835,14 +12407,18 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
           && /^[a-z]+ing\b/i.test(String(beforePrev34.text || ''))) {
         return false
       }
-      // Round 35: for example chen giữa động từ và bổ ngữ nguyên
-      // mẫu to V là tự nhiên ("one household may want, for example,
-      // to travel frequently, while another…"), kể cả khi while đưa
-      // lên đầu. For example giữa động từ và tân ngữ danh từ vẫn bị
-      // từ chối như round 34.
+      // Round 35/42: for example chen giữa động từ và bổ ngữ là
+      // parenthetical tự nhiên, cả bổ ngữ nguyên mẫu to V ("one
+      // household may want, for example, to travel frequently…")
+      // lẫn tân ngữ danh từ ("a worker may need, for example,
+      // months to complete training…"). Đại từ tân ngữ trần và
+      // bổ ngữ so sánh vẫn bị guard phía trên từ chối ("can
+      // expand, for example, them" không tự nhiên).
       if (['for example', 'for instance'].includes(head34)) {
-        return /^to\s+[a-z]+\b/i.test(nextText)
-          && ['adverbial', 'complement'].includes(next?.role)
+        return ['adverbial', 'complement', 'main_clause',
+            'that_clause', 'prepositional_phrase']
+            .includes(next?.role)
+          && !/^(them|it|him|her|us|me)\.?$/i.test(nextText)
       }
       // Round 35: từ nối diễn ngôn chen giữa động từ chuyển tác và
       // tân ngữ của nó cắt cụm động từ + tân ngữ ("can outweigh,

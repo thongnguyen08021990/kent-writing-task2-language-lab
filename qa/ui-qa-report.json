@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:45559/index.html",
+  "base": "http://127.0.0.1:44975/index.html",
   "shots": {
     "390-tab1-paraphrase.png": {
       "innerWidth": 390,
@@ -383,11 +383,11 @@
         "revealDisabled": false,
         "exampleDisabled": false
       },
-      "afterReveal": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | ",
+      "afterReveal": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain · claim. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | ",
       "chosenCount": 3,
-      "assemblyFeedback": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | Chưa đúng: mảnh “argue” phải đứng trước mảnh “that teaching international news as a school subject is a waste of academic time.”. Các mảnh cố định giữ nguyên thứ tự tương đối; mảnh đổi vị trí được chỉ chuyển giữa đầu câu và cuối câu.",
+      "assemblyFeedback": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain · claim. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | Chưa đúng: mảnh “argue” phải đứng trước mảnh “that teaching international news as a school subject is a waste of academic time.”. Các mảnh cố định giữ nguyên thứ tự tương đối; mảnh đổi vị trí được chỉ chuyển giữa đầu câu và cuối câu.",
       "afterReset": 0,
-      "afterCorrect": "✓ Đúng với câu mẫu. Đáp án được chấp nhận trong bài nhớ lại này: argue · contend · maintain | ",
+      "afterCorrect": "✓ Đúng với câu mẫu. Đáp án được chấp nhận trong bài nhớ lại này: argue · contend · maintain · claim | ",
       "ok": true
     },
     "1440": {
@@ -404,11 +404,11 @@
         "revealDisabled": false,
         "exampleDisabled": false
       },
-      "afterReveal": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | ",
+      "afterReveal": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain · claim. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | ",
       "chosenCount": 3,
-      "assemblyFeedback": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | Chưa đúng: mảnh “argue” phải đứng trước mảnh “that teaching international news as a school subject is a waste of academic time.”. Các mảnh cố định giữ nguyên thứ tự tương đối; mảnh đổi vị trí được chỉ chuyển giữa đầu câu và cuối câu.",
+      "assemblyFeedback": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain · claim. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | Chưa đúng: mảnh “argue” phải đứng trước mảnh “that teaching international news as a school subject is a waste of academic time.”. Các mảnh cố định giữ nguyên thứ tự tương đối; mảnh đổi vị trí được chỉ chuyển giữa đầu câu và cuối câu.",
       "afterReset": 0,
-      "afterCorrect": "✓ Đúng với câu mẫu. Đáp án được chấp nhận trong bài nhớ lại này: argue · contend · maintain | ",
+      "afterCorrect": "✓ Đúng với câu mẫu. Đáp án được chấp nhận trong bài nhớ lại này: argue · contend · maintain · claim | ",
       "ok": true
     }
   },

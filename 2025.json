@@ -11414,31 +11414,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While I acknowledge that advertising also informs consumers, supports competition and helps fund free media, I largely agree that its main purpose is to stimulate demand, often for products people do not genuinely need.",
-            "vi": "Dù thừa nhận quảng cáo cũng cung cấp thông tin cho người tiêu dùng, hỗ trợ cạnh tranh và góp phần tài trợ truyền thông miễn phí, tôi phần lớn đồng ý rằng mục đích chính của nó là kích thích nhu cầu, thường là đối với những sản phẩm người tiêu dùng không thực sự cần.",
-            "idea": "Lập trường của bài: Dù thừa nhận quảng cáo cũng cung cấp thông tin cho người tiêu dùng, hỗ trợ cạnh tranh và góp phần tài trợ truyền thông miễn phí, tôi phần lớn đồng ý rằng mục đích chính của nó là kích thích nhu cầu, thường là đối với những sản phẩm người tiêu dùng không thực sự cần",
+            "en": "While I acknowledge that advertising also informs consumers, supports competition and helps fund free media, I largely agree that its main purpose is to increase sales of products people do not genuinely need.",
+            "vi": "Dù thừa nhận quảng cáo cũng cung cấp thông tin cho người tiêu dùng, hỗ trợ cạnh tranh và góp phần tài trợ truyền thông miễn phí, tôi phần lớn đồng ý rằng mục đích chính của nó là tăng doanh số của những sản phẩm người ta không thực sự cần.",
+            "idea": "Lập trường của bài: phần lớn đồng ý mục đích chính của quảng cáo là tăng doanh số sản phẩm người ta không thực sự cần",
             "words": [
               "largely agree",
-              "main purpose"
+              "main purpose is to increase sales of products people do not genuinely need"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While I acknowledge that advertising also informs consumers, supports competition and helps fund free [nội dung], I largely agree that its main [nội dung] is to stimulate demand, often for products people do not genuinely need."
+            "structure": "While I acknowledge that advertising also informs [nội dung], supports competition and helps fund free [nội dung], I largely agree that its main purpose is to increase sales of products people do not genuinely need."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Overall, I largely agree that advertising's main purpose is to stimulate demand, often for products people do not genuinely need, even though it also informs consumers, supports competition and helps fund free media.",
-            "vi": "Nhìn chung, tôi phần lớn đồng ý rằng mục đích chính của quảng cáo là kích thích nhu cầu, thường đối với sản phẩm người ta không thực sự cần, dù nó cũng thông tin cho người tiêu dùng, hỗ trợ cạnh tranh và giúp tài trợ truyền thông miễn phí.",
-            "idea": "Khép lập luận: phần lớn đồng ý mục đích chính của quảng cáo là kích thích nhu cầu sản phẩm không thực sự cần",
+            "en": "Overall, I largely agree that advertising's main purpose is to increase sales of products people do not genuinely need, even though it also informs consumers, supports competition and helps fund free media.",
+            "vi": "Nhìn chung, tôi phần lớn đồng ý rằng mục đích chính của quảng cáo là tăng doanh số của những sản phẩm người ta không thực sự cần, dù nó cũng thông tin cho người tiêu dùng, hỗ trợ cạnh tranh và giúp tài trợ truyền thông miễn phí.",
+            "idea": "Khép lập luận: phần lớn đồng ý mục đích chính của quảng cáo là tăng doanh số sản phẩm không thực sự cần",
             "words": [
               "largely agree",
-              "stimulate demand"
+              "increase sales of products people do not genuinely need"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Overall, I largely agree that advertising's main [nội dung] is to stimulate demand, often for products people do not genuinely need, even though it also informs consumers, supports competition and helps fund free media."
+            "structure": "Overall, I largely agree that advertising's main [nội dung] is to increase sales of products people do not genuinely need, even though it also informs consumers, supports competition and helps fund free media."
           }
         },
         "route_labels": {
@@ -16966,16 +16966,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "More importantly, structured online courses with assessed work and teacher feedback can allow many children to study just as effectively at home, provided families ensure guidance and social interaction.",
-              "vi": "Quan trọng hơn, các khóa học trực tuyến có lộ trình, có bài đánh giá và phản hồi của giáo viên, có thể giúp nhiều trẻ học tại nhà hiệu quả không kém, miễn gia đình bảo đảm hướng dẫn và tương tác xã hội.",
-              "idea": "Luận điểm chính: Quan trọng hơn, các khóa học trực tuyến có lộ trình, có bài đánh giá và phản hồi của giáo viên, có thể giúp nhiều trẻ học tại nhà hiệu quả không kém, miễn gia đình bảo đảm hướng dẫn và tương tác xã hội",
+              "en": "More importantly, structured online courses with assessed work and teacher feedback let children study just as effectively at home, which is why schools are no longer necessary as the place where learning must happen.",
+              "vi": "Quan trọng hơn, các khóa học trực tuyến có lộ trình, có bài đánh giá và phản hồi của giáo viên, giúp trẻ học tại nhà hiệu quả không kém, và đó là lý do trường học không còn cần thiết như nơi việc học buộc phải diễn ra.",
+              "idea": "Luận điểm chính: học trực tuyến hiệu quả không kém nên trường học không còn cần thiết",
               "words": [
                 "assessed work and teacher feedback",
-                "just as effectively"
+                "schools are no longer necessary"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "More importantly, structured [nội dung] courses with assessed work and [nội dung] can allow many [nội dung] to study just as effectively at [nội dung], provided families ensure [nội dung] and social [nội dung]."
+              "structure": "More importantly, structured [nội dung] courses with assessed work and teacher feedback let children study just as effectively at [nội dung], which is why schools are no longer necessary as the place where learning must happen."
             },
             "b2s2": {
               "section": "body2",
@@ -17032,16 +17032,16 @@
           "g7_full_online_pacing": {
             "b2s1": {
               "section": "body2",
-              "en": "More importantly, structured online courses with assessed work and teacher feedback can allow many children to study just as effectively at home, provided families ensure guidance and social interaction.",
-              "vi": "Quan trọng hơn, các khóa học trực tuyến có lộ trình, có bài đánh giá và phản hồi của giáo viên, có thể giúp nhiều trẻ học tại nhà hiệu quả không kém, miễn gia đình bảo đảm hướng dẫn và tương tác xã hội.",
-              "idea": "Luận điểm chính: Quan trọng hơn, các khóa học trực tuyến có lộ trình, có bài đánh giá và phản hồi của giáo viên, có thể giúp nhiều trẻ học tại nhà hiệu quả không kém, miễn gia đình bảo đảm hướng dẫn và tương tác xã hội",
+              "en": "More importantly, structured online courses with assessed work and teacher feedback let children study just as effectively at home, which is why schools are no longer necessary as the place where learning must happen.",
+              "vi": "Quan trọng hơn, các khóa học trực tuyến có lộ trình, có bài đánh giá và phản hồi của giáo viên, giúp trẻ học tại nhà hiệu quả không kém, và đó là lý do trường học không còn cần thiết như nơi việc học buộc phải diễn ra.",
+              "idea": "Luận điểm chính: học trực tuyến hiệu quả không kém nên trường học không còn cần thiết",
               "words": [
                 "assessed work and teacher feedback",
-                "just as effectively"
+                "schools are no longer necessary"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "More importantly, structured [nội dung] courses with assessed work and [nội dung] can allow many [nội dung] to study just as effectively at [nội dung], provided families ensure [nội dung] and social [nội dung]."
+              "structure": "More importantly, structured [nội dung] courses with assessed work and teacher feedback let children study just as effectively at [nội dung], which is why schools are no longer necessary as the place where learning must happen."
             },
             "b2s2": {
               "section": "body2",
@@ -17097,16 +17097,16 @@
           "g7_full_online_distance": {
             "b2s1": {
               "section": "body2",
-              "en": "More importantly, structured online courses with assessed work and teacher feedback can allow many children to study just as effectively at home, provided families ensure guidance and social interaction.",
-              "vi": "Quan trọng hơn, các khóa học trực tuyến có lộ trình, có bài đánh giá và phản hồi của giáo viên, có thể giúp nhiều trẻ học tại nhà hiệu quả không kém, miễn gia đình bảo đảm hướng dẫn và tương tác xã hội.",
-              "idea": "Luận điểm chính: Quan trọng hơn, các khóa học trực tuyến có lộ trình, có bài đánh giá và phản hồi của giáo viên, có thể giúp nhiều trẻ học tại nhà hiệu quả không kém, miễn gia đình bảo đảm hướng dẫn và tương tác xã hội",
+              "en": "More importantly, structured online courses with assessed work and teacher feedback let children study just as effectively at home, which is why schools are no longer necessary as the place where learning must happen.",
+              "vi": "Quan trọng hơn, các khóa học trực tuyến có lộ trình, có bài đánh giá và phản hồi của giáo viên, giúp trẻ học tại nhà hiệu quả không kém, và đó là lý do trường học không còn cần thiết như nơi việc học buộc phải diễn ra.",
+              "idea": "Luận điểm chính: học trực tuyến hiệu quả không kém nên trường học không còn cần thiết",
               "words": [
                 "assessed work and teacher feedback",
-                "just as effectively"
+                "schools are no longer necessary"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "More importantly, structured [nội dung] courses with assessed work and [nội dung] can allow many [nội dung] to study just as effectively at [nội dung], provided families ensure [nội dung] and social [nội dung]."
+              "structure": "More importantly, structured [nội dung] courses with assessed work and teacher feedback let children study just as effectively at [nội dung], which is why schools are no longer necessary as the place where learning must happen."
             },
             "b2s2": {
               "section": "body2",
@@ -17175,29 +17175,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While I acknowledge that some children still need direct school-based guidance, I largely agree that the Internet can make traditional school attendance unnecessary for many with suitable home support, because it provides structured lessons and feedback remotely.",
-            "vi": "Dù thừa nhận một số trẻ vẫn cần sự hướng dẫn trực tiếp ở trường, tôi phần lớn đồng ý rằng Internet có thể khiến việc đến trường truyền thống không còn cần thiết đối với nhiều em có hỗ trợ phù hợp tại nhà, vì nó cung cấp bài học và phản hồi có tổ chức từ xa.",
-            "idea": "Lập trường của bài: Dù thừa nhận một số trẻ vẫn cần sự hướng dẫn trực tiếp ở trường, tôi phần lớn đồng ý rằng Internet có thể khiến việc đến trường truyền thống không còn cần thiết đối với nhiều em có hỗ trợ phù hợp tại nhà, vì nó cung cấp bài học và phản hồi có tổ chức từ xa",
+            "en": "While I acknowledge that some children still need direct school-based guidance, I largely agree that schools are no longer necessary, because structured online lessons, assessed work and teacher feedback can now supply schooling itself, not merely information.",
+            "vi": "Dù thừa nhận một số trẻ vẫn cần sự hướng dẫn trực tiếp ở trường, tôi phần lớn đồng ý rằng trường học không còn cần thiết nữa, vì bài học trực tuyến có lộ trình, bài đánh giá và phản hồi của giáo viên nay cung cấp được chính việc học, không chỉ thông tin.",
+            "idea": "Lập trường của bài: phần lớn đồng ý trường học không còn cần thiết; học trực tuyến cung cấp chính việc học",
             "words": [
-              "structured lessons"
+              "largely agree that schools are no longer necessary",
+              "structured online lessons"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While I acknowledge that some children still need direct school-based [nội dung], I largely agree that the [nội dung] can make traditional [nội dung] unnecessary for many with suitable [nội dung] support, because it provides structured lessons and [nội dung] remotely."
+            "structure": "While I acknowledge that some children still need direct school-based [nội dung], I largely agree that schools are no longer necessary, because structured online lessons, assessed work and teacher [nội dung] can now supply schooling itself, not merely information."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I largely support replacing school attendance with Internet-based learning where families can ensure guidance, social interaction and daily support.",
-            "vi": "Tôi phần lớn ủng hộ khả năng thay thế việc đến trường bằng học qua Internet khi gia đình có thể bảo đảm hướng dẫn, tương tác xã hội và hỗ trợ hằng ngày.",
-            "idea": "Khép lập luận: Tôi phần lớn ủng hộ khả năng thay thế việc đến trường bằng học qua Internet khi gia đình có thể bảo đảm hướng dẫn, tương tác xã hội và hỗ trợ hằng ngày",
+            "en": "I largely agree that schools are no longer necessary: Internet-based learning with assessed work and teacher feedback can replace school attendance, even though families must still organise guidance and social interaction.",
+            "vi": "Tôi phần lớn đồng ý rằng trường học không còn cần thiết nữa: học qua Internet với bài đánh giá và phản hồi của giáo viên thay thế được việc đến trường, dù gia đình vẫn phải tổ chức hướng dẫn và tương tác xã hội.",
+            "idea": "Khép lập luận: phần lớn đồng ý trường học không còn cần thiết; học Internet thay thế được việc đến trường",
             "words": [
-              "daily support"
+              "schools are no longer necessary",
+              "replace school attendance"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I largely support replacing [nội dung] with Internet-based learning where families can ensure [nội dung], social [nội dung] and daily support."
+            "structure": "I largely agree that schools are no longer necessary: Internet-based learning with assessed work and teacher [nội dung] can replace school attendance, even though families must still organise guidance and social interaction."
           }
         },
         "route_labels": {
@@ -45998,16 +46000,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, the enormous costs and long-term burdens often outweigh the advantages, even though hosting international sporting events can bring economic and cultural benefits.",
-            "vi": "Xét tổng thể, chi phí lớn và gánh nặng lâu dài thường vượt lợi ích, dù đăng cai sự kiện thể thao quốc tế có thể đem lại lợi ích kinh tế và văn hóa.",
-            "idea": "Chi phí lớn và gánh nặng lâu dài thường vượt lợi ích, dù đăng cai sự kiện thể thao quốc tế có thể đem lại lợi ích kinh tế và văn hóa",
+            "en": "On balance, the enormous costs and long-term burdens outweigh the advantages, even though hosting international sporting events can bring economic and cultural benefits.",
+            "vi": "Xét tổng thể, chi phí lớn và gánh nặng lâu dài vượt lợi ích, dù đăng cai sự kiện thể thao quốc tế có thể đem lại lợi ích kinh tế và văn hóa.",
+            "idea": "Khép lập luận: chi phí và gánh nặng lâu dài vượt lợi ích",
             "words": [
-              "cultural benefits",
-              "sporting events"
+              "costs and long-term burdens outweigh the advantages",
+              "cultural benefits"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, the enormous costs and [nội dung] burdens often outweigh the advantages, even though hosting international sporting events can bring economic and cultural benefits."
+            "structure": "On balance, the enormous costs and [nội dung] burdens outweigh the advantages, even though hosting international sporting events can bring economic and cultural benefits."
           }
         },
         "route_labels": {
@@ -47610,15 +47612,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe that selecting pupils by academic ability allows schools to deliver appropriately challenging lessons to classes with a narrower range of attainment.",
-              "vi": "Tôi cho rằng tuyển chọn học sinh theo năng lực học tập cho phép trường học đưa ra bài học có mức thách thức phù hợp cho lớp có dải thành tích hẹp hơn.",
-              "idea": "Tuyển chọn đầu vào giúp bài học vừa sức thách thức",
+              "en": "I believe selecting pupils by academic ability is the stronger view because appropriately challenging lessons for a narrower range of attainment do more for progress than mixed classes do for equality.",
+              "vi": "Tôi tin tuyển chọn học sinh theo năng lực học tập là quan điểm mạnh hơn vì bài học có mức thách thức phù hợp cho dải thành tích hẹp hơn đóng góp cho tiến bộ nhiều hơn điều lớp nhiều trình độ đóng góp cho bình đẳng.",
+              "idea": "Luận điểm chính: tuyển chọn là quan điểm mạnh hơn; bài học vừa sức đóng góp cho tiến bộ hơn lớp nhiều trình độ cho bình đẳng",
               "words": [
+                "selecting pupils by academic ability is the stronger view",
                 "appropriately challenging lessons"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe that selecting pupils by academic [nội dung] allows schools to deliver appropriately challenging lessons to classes with a narrower range of attainment."
+              "structure": "I believe selecting pupils by academic [nội dung] is the stronger view because appropriately challenging lessons for a narrower range of attainment do more for [nội dung] than mixed classes do for equality."
             },
             "b2s2": {
               "section": "body2",
@@ -47674,16 +47677,16 @@
           "g7_n26_de49_view_a_stronger_body2_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe that selecting students by academic ability allows schools to deliver more appropriately challenging lessons.",
-              "vi": "Tôi tin việc tuyển chọn học sinh theo năng lực học tập giúp trường học đưa ra bài học có độ thử thách phù hợp hơn.",
-              "idea": "Luận điểm chính: tuyển chọn theo năng lực giúp bài học có độ thử thách phù hợp",
+              "en": "I believe selecting students by academic ability is the stronger view because more appropriately challenging lessons outweigh the social benefits of studying in mixed-ability classes.",
+              "vi": "Tôi tin tuyển chọn học sinh theo năng lực học tập là quan điểm mạnh hơn vì bài học có độ thử thách phù hợp hơn vượt trội hơn lợi ích xã hội của việc học trong lớp nhiều trình độ.",
+              "idea": "Luận điểm chính: tuyển chọn là quan điểm mạnh hơn; bài học vừa sức vượt lợi ích xã hội của lớp nhiều trình độ",
               "words": [
-                "selecting students by academic ability",
+                "selecting students by academic ability is the stronger view",
                 "appropriately challenging lessons"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe that selecting students by academic [nội dung] allows schools to deliver more appropriately challenging lessons."
+              "structure": "I believe selecting students by academic [nội dung] is the stronger view because more appropriately challenging lessons outweigh the social [nội dung] of studying in mixed-ability classes."
             },
             "b2s2": {
               "section": "body2",
@@ -47754,31 +47757,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While some argue that non-selective schools, where students of different abilities study together, support equality and prepare students for diverse social environments, I believe selective admission by academic ability can help schools match the level of challenge more closely to learners' needs.",
-            "vi": "Dù một số người cho rằng trường không tuyển chọn, nơi học sinh có năng lực khác nhau học cùng nhau, hỗ trợ bình đẳng và chuẩn bị cho học sinh môi trường xã hội đa dạng, tôi tin tuyển chọn đầu vào theo năng lực học tập có thể giúp trường khớp mức thử thách sát hơn với nhu cầu của người học.",
-            "idea": "Lập trường của bài: tuyển chọn theo năng lực giúp khớp mức thử thách với nhu cầu người học, dù trường không tuyển chọn hỗ trợ bình đẳng",
+            "en": "While mixed-ability schooling supports equality and prepares students for diverse social environments, I believe the case for selective admission by academic ability is stronger overall, because matching the level of challenge to learners' needs matters more for their progress than the social benefits of mixed classes.",
+            "vi": "Dù học chung nhiều trình độ hỗ trợ bình đẳng và chuẩn bị cho học sinh môi trường xã hội đa dạng, tôi tin lập luận ủng hộ tuyển chọn đầu vào theo năng lực học tập mạnh hơn xét tổng thể, vì khớp mức thử thách với nhu cầu của người học quan trọng hơn cho tiến bộ của các em so với lợi ích xã hội của lớp nhiều trình độ.",
+            "idea": "Lập trường của bài: quan điểm tuyển chọn theo năng lực mạnh hơn; khớp thử thách quan trọng hơn lợi ích xã hội của lớp nhiều trình độ",
             "words": [
-              "non-selective schools",
-              "selective admission by academic ability"
+              "case for selective admission by academic ability is stronger overall",
+              "matching the level of challenge"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While some argue that non-selective [nội dung], where students of different abilities study together, support equality and prepare students for diverse social environments, I believe selective admission by academic [nội dung] can help schools match the level of challenge more closely to learners' needs."
+            "structure": "While mixed-ability schooling supports [nội dung] and prepares students for diverse social environments, I believe the case for selective admission by academic ability is stronger overall, because matching the level of [nội dung] to learners' needs matters more for their progress than the social benefits of mixed classes."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, selective admission by academic ability can help schools provide appropriately challenging lessons matched to learners' current attainment.",
-            "vi": "Xét tổng thể, tuyển chọn đầu vào theo năng lực học tập có thể giúp trường đưa ra bài học có độ thử thách phù hợp với trình độ hiện tại của người học.",
-            "idea": "Khép lập luận: tuyển chọn theo năng lực giúp bài học vừa sức thách thức với trình độ hiện tại",
+            "en": "On balance, selective admission by academic ability is the better approach overall: appropriately challenging lessons matched to learners' current attainment outweigh the equality and social-preparation benefits of mixed-ability classes.",
+            "vi": "Xét tổng thể, tuyển chọn đầu vào theo năng lực học tập là cách tiếp cận tốt hơn: bài học có độ thử thách phù hợp với trình độ hiện tại của người học vượt trội hơn lợi ích bình đẳng và chuẩn bị xã hội của lớp nhiều trình độ.",
+            "idea": "Khép lập luận: tuyển chọn theo năng lực tốt hơn xét tổng thể; bài học vừa sức vượt lợi ích bình đẳng của lớp nhiều trình độ",
             "words": [
-              "selective admission by academic ability",
-              "appropriately challenging lessons"
+              "selective admission by academic ability is the better approach overall",
+              "outweigh the equality and social-preparation benefits"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, selective admission by academic [nội dung] can help schools provide appropriately challenging lessons matched to learners' current [nội dung]."
+            "structure": "On balance, selective admission by academic [nội dung] is the better approach overall: appropriately challenging lessons matched to learners' current [nội dung] outweigh the equality and social-preparation benefits of mixed-ability classes."
           }
         },
         "route_labels": {
@@ -47787,8 +47790,8 @@
             "g7_n26_de49_view_a_stronger_body1_alternative": "Thay thế — các nhiệm vụ dành cho lớp nhiều trình độ có thể giúp học sinh luyện giải thích ý tưởng với bạn có thế mạnh khác mình"
           },
           "body2": {
-            "primary": "Chính — tuyển chọn đầu vào giúp bài học vừa sức thách thức",
-            "g7_n26_de49_view_a_stronger_body2_alternative": "Thay thế — tuyển chọn theo năng lực giúp bài học có độ thử thách phù hợp"
+            "primary": "Chính — tuyển chọn mạnh hơn xét tổng thể: bài học vừa sức vượt lợi ích bình đẳng của lớp nhiều trình độ",
+            "g7_n26_de49_view_a_stronger_body2_alternative": "Thay thế — tuyển chọn mạnh hơn: bài học vừa sức vượt lợi ích xã hội của lớp nhiều trình độ"
           }
         }
       },
@@ -67004,15 +67007,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "More importantly, work can combine income with a sense of purpose, identity and social contribution.",
-              "vi": "Quan trọng hơn, công việc có thể kết hợp thu nhập với cảm giác có mục tiêu, bản sắc và đóng góp xã hội.",
-              "idea": "Luận điểm chính: Quan trọng hơn, công việc có thể kết hợp thu nhập với cảm giác có mục tiêu, bản sắc và đóng góp xã hội",
+              "en": "More importantly, work is the most important element in life because it combines income with a sense of purpose, identity and social contribution, whereas health, relationships and values each supply only part of that whole.",
+              "vi": "Quan trọng hơn, công việc là yếu tố quan trọng nhất trong cuộc sống vì nó kết hợp thu nhập với cảm giác có mục tiêu, bản sắc và đóng góp xã hội, trong khi sức khỏe, các mối quan hệ và giá trị mỗi thứ chỉ cung cấp một phần của tổng thể ấy.",
+              "idea": "Luận điểm chính: công việc quan trọng nhất vì kết hợp thu nhập, mục tiêu, bản sắc, đóng góp; yếu tố khác chỉ một phần",
               "words": [
+                "work is the most important element in life",
                 "sense of purpose, identity and social contribution"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "More importantly, work can combine [nội dung] with a sense of [nội dung], [nội dung] and social [nội dung]."
+              "structure": "More importantly, work is the most important element in [nội dung] because it combines income with a sense of [nội dung], [nội dung] and social contribution, whereas health, relationships and values each supply only part of that whole."
             },
             "b2s2": {
               "section": "body2",
@@ -67042,15 +67046,16 @@
             },
             "b2s4": {
               "section": "body2",
-              "en": "Whether through professional achievements or creative contributions to others, meaningful work can reinforce a person's sense of usefulness and purpose.",
-              "vi": "Dù thông qua thành tựu nghề nghiệp hay đóng góp sáng tạo cho người khác, công việc có ý nghĩa đều có thể củng cố cảm giác bản thân hữu ích và có mục đích sống.",
-              "idea": "Hệ quả: Dù thông qua thành tựu nghề nghiệp hay đóng góp sáng tạo cho người khác, công việc có ý nghĩa đều có thể củng cố cảm giác bản thân hữu ích và có mục đích sống",
+              "en": "That combination is why work ranks above the other elements: relationships give belonging and health gives capacity, but work is what turns both into income, achievement and a contribution others can use.",
+              "vi": "Chính sự kết hợp ấy khiến công việc xếp trên các yếu tố khác: quan hệ cho cảm giác thuộc về và sức khỏe cho năng lực, nhưng công việc mới biến cả hai thành thu nhập, thành tựu và đóng góp người khác dùng được.",
+              "idea": "Hệ quả: công việc xếp trên yếu tố khác vì biến quan hệ và sức khỏe thành thu nhập, thành tựu, đóng góp",
               "words": [
-                "through professional achievements"
+                "work ranks above the other elements",
+                "income, achievement and a contribution"
               ],
               "mark": "S4",
               "title": "Hệ quả",
-              "structure": "Whether through professional achievements or creative contributions to others, meaningful work can reinforce a [nội dung] sense of [nội dung] and [nội dung]."
+              "structure": "That combination is why work ranks above the other [nội dung]: relationships give belonging and health gives capacity, but work is what turns both into income, achievement and a contribution others can use."
             },
             "b2s5": {
               "section": "body2",
@@ -67068,15 +67073,16 @@
           "g7_11_alt": {
             "b2s1": {
               "section": "body2",
-              "en": "More importantly, work can combine income with a sense of purpose, identity and social contribution.",
-              "vi": "Quan trọng hơn, công việc có thể kết hợp thu nhập với cảm giác có mục tiêu, bản sắc và đóng góp xã hội.",
-              "idea": "Luận điểm chính: Quan trọng hơn, công việc có thể kết hợp thu nhập với cảm giác có mục tiêu, bản sắc và đóng góp xã hội",
+              "en": "More importantly, work is the most important element in life because it combines income with a sense of purpose, identity and social contribution, whereas health, relationships and values each supply only part of that whole.",
+              "vi": "Quan trọng hơn, công việc là yếu tố quan trọng nhất trong cuộc sống vì nó kết hợp thu nhập với cảm giác có mục tiêu, bản sắc và đóng góp xã hội, trong khi sức khỏe, các mối quan hệ và giá trị mỗi thứ chỉ cung cấp một phần của tổng thể ấy.",
+              "idea": "Luận điểm chính: công việc quan trọng nhất vì kết hợp thu nhập, mục tiêu, bản sắc, đóng góp; yếu tố khác chỉ một phần",
               "words": [
+                "work is the most important element in life",
                 "sense of purpose, identity and social contribution"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "More importantly, work can combine [nội dung] with a sense of [nội dung], [nội dung] and social [nội dung]."
+              "structure": "More importantly, work is the most important element in [nội dung] because it combines income with a sense of [nội dung], [nội dung] and social contribution, whereas health, relationships and values each supply only part of that whole."
             },
             "b2s2": {
               "section": "body2",
@@ -67105,15 +67111,16 @@
             },
             "b2g7_11_de65_largely_agree_body2_alt_s4": {
               "section": "body2",
-              "en": "Seeing a tangible benefit to others can reinforce commitment to a job even when it brings little public recognition.",
-              "vi": "Nhìn thấy lợi ích cụ thể cho người khác có thể củng cố sự gắn bó với công việc ngay cả khi nghề đó ít được xã hội ghi nhận.",
-              "idea": "Cơ chế: Nhìn thấy lợi ích cụ thể cho người khác có thể củng cố sự gắn bó với công việc ngay cả khi nghề đó ít được xã hội ghi nhận (ý chính)",
+              "en": "Seeing a tangible benefit to others is part of why work ranks first: no other element simultaneously pays a person, structures their days and lets them contribute beyond their own household.",
+              "vi": "Nhìn thấy lợi ích cụ thể cho người khác là một phần lý do công việc xếp thứ nhất: không yếu tố nào khác đồng thời trả thu nhập cho một người, tổ chức ngày sống của họ và cho họ đóng góp vượt ra ngoài gia đình mình.",
+              "idea": "Cơ chế: công việc xếp thứ nhất vì đồng thời cho thu nhập, cấu trúc ngày sống và đóng góp ngoài gia đình",
               "words": [
-                "public recognition"
+                "work ranks first",
+                "contribute beyond their own household"
               ],
               "mark": "S4",
               "title": "Cơ chế",
-              "structure": "Seeing a tangible benefit to others can reinforce commitment to a [nội dung] even when it brings little public [nội dung]."
+              "structure": "Seeing a tangible benefit to others is part of why work ranks first: no other [nội dung] simultaneously pays a person, structures their days and lets them contribute beyond their own household."
             },
             "b2p2_de65_largely_agree_body2_g7_11_alt_cons1": {
               "section": "body2",
@@ -67158,29 +67165,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While I acknowledge that relationships and personal values also create meaning, I largely agree that work can be the most important pillar for many adults because it combines income, purpose and social contribution; however, lacking a satisfying career does not make a life worthless.",
-            "vi": "Dù thừa nhận các mối quan hệ và giá trị cá nhân cũng tạo ý nghĩa, tôi phần lớn đồng ý rằng công việc có thể là trụ cột quan trọng nhất đối với nhiều người trưởng thành vì kết hợp thu nhập, mục tiêu và đóng góp xã hội; tuy nhiên, thiếu sự nghiệp thỏa mãn không khiến một cuộc đời mất giá trị.",
-            "idea": "Lập trường của bài: Dù thừa nhận các mối quan hệ và giá trị cá nhân cũng tạo ý nghĩa, tôi phần lớn đồng ý rằng công việc có thể là trụ cột quan trọng nhất đối với nhiều người trưởng thành vì kết hợp thu nhập, mục tiêu và đóng góp xã hội; tuy nhiên, thiếu sự nghiệp thỏa mãn không khiến một cuộc đời mất giá trị",
+            "en": "While I acknowledge that health, relationships and personal values also create meaning, I largely agree that work is the most important element in a person's life because it combines income, purpose and social contribution in a way no other element does; however, lacking a satisfying career does not make a life meaningless.",
+            "vi": "Dù thừa nhận sức khỏe, các mối quan hệ và giá trị cá nhân cũng tạo ý nghĩa, tôi phần lớn đồng ý rằng công việc là yếu tố quan trọng nhất trong cuộc sống của một người vì nó kết hợp thu nhập, mục tiêu và đóng góp xã hội theo cách không yếu tố nào khác làm được; tuy nhiên, không có sự nghiệp thỏa mãn không khiến cuộc sống vô nghĩa.",
+            "idea": "Lập trường của bài: phần lớn đồng ý công việc là yếu tố quan trọng nhất; không có sự nghiệp thỏa mãn không làm cuộc sống vô nghĩa",
             "words": [
-              "social contribution"
+              "largely agree that work is the most important element in a person's life",
+              "does not make a life meaningless"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While I acknowledge that relationships and personal values also create meaning, I largely agree that work can be the most important [nội dung] for many adults because it combines income, [nội dung] and social [nội dung]; however, lacking a satisfying [nội dung] does not make a [nội dung] worthless."
+            "structure": "While I acknowledge that health, relationships and personal [nội dung] also create meaning, I largely agree that work is the most important element in a person's life because it combines income, [nội dung] and social contribution in a way no other element does; however, lacking a satisfying [nội dung] does not make a life meaningless."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I largely agree that work is the most important pillar for many adults because it combines income, purpose and social contribution, but reject the claim that life without a satisfying career is meaningless.",
-            "vi": "Tôi phần lớn đồng ý rằng công việc là trụ cột quan trọng nhất đối với nhiều người trưởng thành nhờ kết hợp thu nhập, mục tiêu và đóng góp xã hội, nhưng bác bỏ ý kiến rằng không có sự nghiệp thỏa mãn thì cuộc sống vô nghĩa.",
-            "idea": "Khép lập luận: Tôi phần lớn đồng ý rằng công việc là trụ cột quan trọng nhất đối với nhiều người trưởng thành nhờ kết hợp thu nhập, mục tiêu và đóng góp xã hội, nhưng bác bỏ ý kiến rằng không có sự nghiệp thỏa mãn thì cuộc sống vô nghĩa",
+            "en": "I largely agree that work is the most important element in a person's life because it alone combines income, purpose and social contribution, but I reject the claim that life without a satisfying career is meaningless.",
+            "vi": "Tôi phần lớn đồng ý rằng công việc là yếu tố quan trọng nhất trong cuộc sống của một người vì chỉ nó kết hợp thu nhập, mục tiêu và đóng góp xã hội, nhưng tôi bác bỏ ý kiến rằng không có sự nghiệp thỏa mãn thì cuộc sống vô nghĩa.",
+            "idea": "Khép lập luận: phần lớn đồng ý công việc là yếu tố quan trọng nhất; bác bỏ cuộc sống vô nghĩa khi thiếu sự nghiệp thỏa mãn",
             "words": [
-              "satisfying career"
+              "work is the most important element in a person's life",
+              "reject the claim"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I largely agree that work is the most important [nội dung] for many adults because it combines income, [nội dung] and social [nội dung], but reject the claim that [nội dung] without a satisfying [nội dung] is meaningless."
+            "structure": "I largely agree that work is the most important element in a person's [nội dung] because it alone combines income, [nội dung] and social contribution, but I reject the claim that life without a satisfying [nội dung] is meaningless."
           }
         },
         "route_labels": {
@@ -67189,8 +67198,8 @@
             "g7_11_alt": "Thay thế — nhiều người tìm thấy ý nghĩa sâu sắc qua tình nguyện, theo đuổi nghệ thuật, đức tin tôn giáo hoặc nuôi dạy con cái, độc lập với sự nghiệp"
           },
           "body2": {
-            "primary": "Chính — thành tựu và công nhận tăng hài lòng sống",
-            "g7_11_alt": "Thay thế — công việc cũng cho phép mọi người đóng góp cho xã hội, thể hiện sáng tạo và để lại di sản lâu dài"
+            "primary": "Chính — công việc quan trọng nhất vì kết hợp thu nhập, mục tiêu, bản sắc và đóng góp; xếp trên sức khỏe và quan hệ",
+            "g7_11_alt": "Thay thế — công việc xếp thứ nhất vì đồng thời cho thu nhập, cấu trúc ngày sống và đóng góp ngoài gia đình"
           }
         }
       },
@@ -67778,7 +67787,7 @@
               "vi": "Chẳng hạn, cha mẹ chăm sóc con hoặc người tình nguyện hướng dẫn nhóm thanh thiếu niên có thể nhìn thấy tác động trực tiếp từ nỗ lực.",
               "idea": "Minh họa: Cha mẹ chăm sóc con hoặc người tình nguyện hướng dẫn nhóm thanh thiếu niên có thể nhìn thấy tác động trực tiếp từ nỗ lực",
               "words": [
-                "parent caring"
+                "a parent caring for a child"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -83469,16 +83478,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe children should be taught recycling and waste avoidance at school, where organised lessons can reach pupils from many backgrounds on equal terms.",
-              "vi": "Tôi tin trẻ em nên được dạy tái chế và tránh lãng phí ở trường, nơi bài học bài bản đến được với học sinh từ nhiều hoàn cảnh trên cơ sở bình đẳng.",
-              "idea": "Luận điểm chính: dạy tái chế, tránh lãng phí ở trường, bài bản và bình đẳng cho mọi hoàn cảnh",
+              "en": "I believe children should be taught recycling and waste avoidance at school, where organised lessons can reach many pupils from different backgrounds, although how far that reach extends depends on implementation and school access.",
+              "vi": "Tôi tin trẻ em nên được dạy tái chế và tránh lãng phí ở trường, nơi bài học bài bản đến được với nhiều học sinh từ các hoàn cảnh khác nhau, dù phạm vi ấy đi xa đến đâu phụ thuộc vào việc triển khai và khả năng tiếp cận trường học.",
+              "idea": "Luận điểm chính: dạy ở trường đến được với nhiều học sinh; phạm vi phụ thuộc triển khai và tiếp cận",
               "words": [
                 "taught recycling and waste avoidance at school",
-                "on equal terms"
+                "depends on implementation and school access"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe children should be taught recycling and waste avoidance at [nội dung], where organised lessons can reach pupils from many backgrounds on equal terms."
+              "structure": "I believe children should be taught recycling and waste avoidance at [nội dung], where organised lessons can reach many pupils from different backgrounds, although how far that reach extends depends on implementation and school access."
             },
             "b2s2": {
               "section": "body2",
@@ -83535,16 +83544,16 @@
           "g7_n27_de82_view_a_stronger_body2_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe children should be taught recycling and waste avoidance at school, where organised lessons can reach pupils from many backgrounds on equal terms.",
-              "vi": "Tôi tin trẻ em nên được dạy tái chế và tránh lãng phí ở trường, nơi bài học bài bản đến được với học sinh từ nhiều hoàn cảnh trên cơ sở bình đẳng.",
-              "idea": "Luận điểm chính: dạy tái chế, tránh lãng phí ở trường, bài bản và bình đẳng cho mọi hoàn cảnh",
+              "en": "I believe children should be taught recycling and waste avoidance at school, where organised lessons can reach many pupils from different backgrounds, although how far that reach extends depends on implementation and school access.",
+              "vi": "Tôi tin trẻ em nên được dạy tái chế và tránh lãng phí ở trường, nơi bài học bài bản đến được với nhiều học sinh từ các hoàn cảnh khác nhau, dù phạm vi ấy đi xa đến đâu phụ thuộc vào việc triển khai và khả năng tiếp cận trường học.",
+              "idea": "Luận điểm chính: dạy ở trường đến được với nhiều học sinh; phạm vi phụ thuộc triển khai và tiếp cận",
               "words": [
                 "taught recycling and waste avoidance at school",
-                "on equal terms"
+                "depends on implementation and school access"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe children should be taught recycling and waste avoidance at [nội dung], where organised lessons can reach pupils from many backgrounds on equal terms."
+              "structure": "I believe children should be taught recycling and waste avoidance at [nội dung], where organised lessons can reach many pupils from different backgrounds, although how far that reach extends depends on implementation and school access."
             },
             "b2s2": {
               "section": "body2",
@@ -83561,15 +83570,16 @@
             },
             "b2g7_n27_de82_view_a_stronger_body2_alt_s3": {
               "section": "body2",
-              "en": "School-wide sorting routines can make recycling knowledge consistent across pupils with very different home environments.",
-              "vi": "Quy trình phân loại toàn trường có thể khiến kiến thức về tái chế đồng đều giữa các học sinh có điều kiện gia đình rất khác nhau.",
-              "idea": "Cơ chế: Quy trình phân loại toàn trường có thể khiến kiến thức về tái chế đồng đều giữa các học sinh có điều kiện gia đình rất khác nhau (ý chính)",
+              "en": "School-wide sorting routines can make recycling knowledge more consistent among pupils with very different home environments, where the routines are actually implemented.",
+              "vi": "Quy trình phân loại toàn trường có thể khiến kiến thức về tái chế nhất quán hơn giữa các học sinh có điều kiện gia đình rất khác nhau, ở nơi quy trình thực sự được triển khai.",
+              "idea": "Cơ chế: quy trình toàn trường làm kiến thức nhất quán hơn nơi thực sự triển khai",
               "words": [
-                "make recycling knowledge consistent"
+                "make recycling knowledge more consistent",
+                "actually implemented"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[nội dung] sorting routines can make recycling [nội dung] consistent across pupils with very different [nội dung] environments."
+              "structure": "[nội dung] sorting routines can make recycling [nội dung] more consistent among pupils with very different home environments, where the routines are actually implemented."
             },
             "b2g7_n27_de82_view_a_stronger_body2_alt_s4": {
               "section": "body2",
@@ -83614,31 +83624,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although families model everyday waste habits, I believe children should be taught recycling and waste avoidance at school, because only schools can give organised lessons to children from a wide range of backgrounds on equal terms.",
-            "vi": "Dù gia đình làm mẫu thói quen rác thải hằng ngày, tôi tin trẻ em nên được dạy tái chế và tránh lãng phí ở trường, vì chỉ trường học mới có thể dạy bài bản cho trẻ từ nhiều hoàn cảnh khác nhau trên cơ sở bình đẳng.",
-            "idea": "Lập trường của bài: dạy tái chế, tránh lãng phí ở trường vì chỉ trường dạy bài bản, bình đẳng cho mọi hoàn cảnh",
+            "en": "Although families model everyday waste habits, I believe children should be taught recycling and waste avoidance at school, because organised lessons can reach pupils from a wide range of backgrounds, even though that reach depends on implementation and school access.",
+            "vi": "Dù gia đình làm mẫu thói quen rác thải hằng ngày, tôi tin trẻ em nên được dạy tái chế và tránh lãng phí ở trường, vì bài học bài bản đến được với học sinh từ nhiều hoàn cảnh khác nhau, dù phạm vi ấy phụ thuộc vào việc triển khai và khả năng tiếp cận trường học.",
+            "idea": "Lập trường của bài: dạy tái chế, tránh lãng phí ở trường; phạm vi rộng nhưng phụ thuộc triển khai và tiếp cận",
             "words": [
               "taught recycling and waste avoidance at school",
-              "on equal terms"
+              "reach depends on implementation and school access"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although families model everyday waste habits, I believe children should be taught recycling and waste avoidance at [nội dung], because only schools can give organised lessons to children from a wide range of backgrounds on equal terms."
+            "structure": "Although families model everyday waste [nội dung], I believe children should be taught recycling and waste avoidance at school, because organised lessons can reach pupils from a wide range of backgrounds, even though that reach depends on implementation and school access."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, children should be taught recycling and waste avoidance at school, where systematic lessons reach every child whatever waste habits they happen to see at home.",
-            "vi": "Xét tổng thể, trẻ em nên được dạy tái chế và tránh lãng phí ở trường, nơi bài học hệ thống đến được với mọi trẻ bất kể thói quen rác thải các em thấy ở nhà.",
-            "idea": "Khép lập luận: dạy tái chế, tránh lãng phí ở trường để bài học hệ thống đến với mọi trẻ",
+            "en": "On balance, children should be taught recycling and waste avoidance at school, where systematic lessons can reach many pupils whatever waste habits they see at home, provided implementation and school access allow it.",
+            "vi": "Xét tổng thể, trẻ em nên được dạy tái chế và tránh lãng phí ở trường, nơi bài học hệ thống đến được với nhiều học sinh bất kể thói quen rác thải các em thấy ở nhà, miễn việc triển khai và khả năng tiếp cận trường học cho phép.",
+            "idea": "Khép lập luận: dạy ở trường đến được với nhiều học sinh, tùy triển khai và tiếp cận",
             "words": [
               "taught recycling and waste avoidance at school",
-              "systematic lessons reach every child"
+              "systematic lessons can reach many pupils"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, children should be taught recycling and waste avoidance at [nội dung], where systematic lessons reach every child whatever waste habits they happen to see at home."
+            "structure": "On balance, children should be taught recycling and waste avoidance at [nội dung], where systematic lessons can reach many pupils whatever waste habits they see at home, provided implementation and school access allow it."
           }
         },
         "route_labels": {
@@ -83647,8 +83657,8 @@
             "g7_n27_de82_view_a_stronger_body1_alternative": "Thay thế — thói quen gia đình có thể biến việc giảm lượng rác từ bài học thỉnh thoảng thành hành vi trẻ thực hành mỗi ngày"
           },
           "body2": {
-            "primary": "Chính — đưa tái chế vào chương trình giúp mọi học sinh nhận hướng dẫn nhất quán, có cơ sở tại trường",
-            "g7_n27_de82_view_a_stronger_body2_alternative": "Thay thế — quy trình phân loại toàn trường có thể khiến kiến thức về tái chế đồng đều giữa các học sinh có điều kiện gia đình rất khác nhau"
+            "primary": "Chính — đưa tái chế vào chương trình giúp nhiều học sinh nhận hướng dẫn nhất quán, phạm vi tùy triển khai và tiếp cận",
+            "g7_n27_de82_view_a_stronger_body2_alternative": "Thay thế — quy trình phân loại toàn trường làm kiến thức nhất quán hơn nơi thực sự triển khai"
           }
         }
       },
@@ -99213,12 +99223,12 @@
             },
             "b2s2": {
               "section": "body2",
-              "en": "Remaining in education provides more time for guided learning before young people enter the labour market without useful qualifications.",
-              "vi": "Tiếp tục học tạo thêm thời gian được hướng dẫn trước khi người trẻ bước vào thị trường lao động mà chưa có bằng cấp hữu ích.",
-              "idea": "Lý do trực tiếp: Tiếp tục học tạo thêm thời gian được hướng dẫn trước khi người trẻ bước vào thị trường lao động mà chưa có bằng cấp hữu ích (ý chính)",
+              "en": "Remaining in school provides more time for guided learning before young people enter the labour market without useful qualifications.",
+              "vi": "Tiếp tục học ở trường tạo thêm thời gian được hướng dẫn trước khi người trẻ bước vào thị trường lao động mà chưa có bằng cấp hữu ích.",
+              "idea": "Lý do trực tiếp: tiếp tục học ở trường tạo thêm thời gian được hướng dẫn trước khi vào thị trường lao động",
               "words": [
-                "guided learning",
-                "market without useful qualifications"
+                "Remaining in school",
+                "guided learning"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -99277,10 +99287,11 @@
             },
             "b2s2": {
               "section": "body2",
-              "en": "Remaining in education provides more time for guided learning before young people enter the labour market without useful qualifications.",
-              "vi": "Tiếp tục học tạo thêm thời gian được hướng dẫn trước khi người trẻ bước vào thị trường lao động mà chưa có bằng cấp hữu ích.",
-              "idea": "Lý do trực tiếp: Tiếp tục học tạo thêm thời gian được hướng dẫn trước khi người trẻ bước vào thị trường lao động mà chưa có bằng cấp hữu ích (ý chính)",
+              "en": "Remaining in school provides more time for guided learning before young people enter the labour market without useful qualifications.",
+              "vi": "Tiếp tục học ở trường tạo thêm thời gian được hướng dẫn trước khi người trẻ bước vào thị trường lao động mà chưa có bằng cấp hữu ích.",
+              "idea": "Lý do trực tiếp: tiếp tục học ở trường tạo thêm thời gian được hướng dẫn trước khi vào thị trường lao động",
               "words": [
+                "Remaining in school",
                 "guided learning"
               ],
               "mark": "S2",
@@ -99339,10 +99350,11 @@
             },
             "b2s2": {
               "section": "body2",
-              "en": "Remaining in education provides more time for guided learning before young people enter the labour market without useful qualifications.",
-              "vi": "Tiếp tục học tạo thêm thời gian được hướng dẫn trước khi người trẻ bước vào thị trường lao động mà chưa có bằng cấp hữu ích.",
-              "idea": "Lý do trực tiếp: Tiếp tục học tạo thêm thời gian được hướng dẫn trước khi người trẻ bước vào thị trường lao động mà chưa có bằng cấp hữu ích (ý chính)",
+              "en": "Remaining in school provides more time for guided learning before young people enter the labour market without useful qualifications.",
+              "vi": "Tiếp tục học ở trường tạo thêm thời gian được hướng dẫn trước khi người trẻ bước vào thị trường lao động mà chưa có bằng cấp hữu ích.",
+              "idea": "Lý do trực tiếp: tiếp tục học ở trường tạo thêm thời gian được hướng dẫn trước khi vào thị trường lao động",
               "words": [
+                "Remaining in school",
                 "guided learning"
               ],
               "mark": "S2",
@@ -99403,16 +99415,16 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While I acknowledge that some teenagers need more practical vocational programmes, I largely agree with remaining in school until 18, with a curriculum flexible enough to keep learners engaged and help them gain useful qualifications.",
-            "vi": "Dù thừa nhận một số thanh thiếu niên cần chương trình nghề thực tiễn hơn, tôi phần lớn đồng ý với việc tiếp tục học ở trường tới 18 tuổi, với chương trình đủ linh hoạt để giữ người học tham gia và giúp họ đạt bằng cấp hữu ích.",
-            "idea": "Lập trường của bài: Dù thừa nhận một số thanh thiếu niên cần chương trình nghề thực tiễn hơn, tôi phần lớn đồng ý với việc tiếp tục học ở trường tới 18 tuổi, với chương trình đủ linh hoạt để giữ người học tham gia và giúp họ đạt bằng cấp hữu ích",
+            "en": "While I acknowledge that some teenagers need more practical vocational programmes, I largely agree that everyone should remain in school until 18; a flexible curriculum is a benefit that makes those years work well, not a condition for supporting them.",
+            "vi": "Dù thừa nhận một số thanh thiếu niên cần chương trình nghề thực tiễn hơn, tôi phần lớn đồng ý rằng mọi người nên tiếp tục học ở trường tới 18 tuổi; chương trình linh hoạt là lợi ích làm những năm ấy hiệu quả, không phải điều kiện để ủng hộ chúng.",
+            "idea": "Lập trường của bài: phần lớn đồng ý ở lại trường tới 18; chương trình linh hoạt là lợi ích, không phải điều kiện",
             "words": [
-              "with a curriculum",
-              "useful qualifications"
+              "largely agree that everyone should remain in school until 18",
+              "not a condition for supporting them"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While I acknowledge that some teenagers need more practical vocational programmes, I largely agree with remaining in [nội dung] until 18, with a [nội dung] flexible [nội dung] to keep learners engaged and help them gain useful qualifications."
+            "structure": "While I acknowledge that some teenagers need more practical vocational [nội dung], I largely agree that everyone should remain in school until 18; a flexible [nội dung] is a benefit that makes those years work well, not a condition for supporting them."
           }
         },
         "conclusion": {
