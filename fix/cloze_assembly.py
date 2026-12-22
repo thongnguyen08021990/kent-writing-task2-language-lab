@@ -630,6 +630,9 @@ def blank_type(en, span):
                     or en[:span["start"]].rstrip().endswith((";", ":")))
     if first == "needs" and prev in PREPOSITIONS:
         return "noun"  # respond to needs that many communities share
+    if first in ("while", "although", "though", "because", "since",
+                 "when", "whenever", "if", "unless", "whereas"):
+        return "conjunction"
 
     if first.endswith("ed") and clause_start and nxt in HEAD_NOUNS \
             and later_finite:
@@ -668,6 +671,17 @@ def blank_type(en, span):
             return "gerund"
         if prev in ("while", "when") or (prev in ADVERBS
                                          and prev2 in ("while", "when")):
+            # "while asking a question helps them…": V-ing phrase is
+            # the while-clause subject (finite verb after its
+            # object), a gerund, not a participle adjunct.
+            segment = [w.lower() for w in words_of(
+                re.split(r"[,;:]", en[span["end"]:], maxsplit=1)[0])]
+            finite_at = next((i for i, w in enumerate(segment)
+                              if _is_finite(w)), None)
+            if finite_at and not any(
+                    w in ("i", "we", "they", "he", "she", "it", "you")
+                    for w in segment[:finite_at]):
+                return "gerund"
             return "participle"  # while still holding offenders...
         # gerund subject/object: building more roads is..., whether
         # growing old is..., maintaining collections may..., support
@@ -804,7 +818,10 @@ def _hint_phrase(en, span, kind, answers):
     """Short context phrase that stops at the clause boundary, so a
     hint never quotes the next clause as if it were the complement
     ("work long shifts can attend", "material is recycled")."""
-    after = words_of(en[span["end"]:])
+    # Verbatim only: stop at the first punctuation boundary after
+    # the blank, never splice across a comma/period.
+    after = words_of(re.split(r"[,;:.]", en[span["end"]:],
+                              maxsplit=1)[0])
     stop = {"because", "while", "when", "which", "that", "although",
             "unless", "if", "but", "so", "yet"}
     out = []
@@ -862,6 +879,11 @@ def collocation_hint(en, span, answers):
             return ("Danh từ làm chủ thể, đứng trước động từ chính "
                     "phía sau trong câu mẫu.")
         return f"Danh từ then chốt đi với {ctx} trong câu mẫu."
+    if kind == "conjunction":
+        if span["text"].lower() == "while":
+            return ("Liên từ đối chiếu/đồng thời, mở đầu mệnh đề rút "
+                    "gọn phía sau trong câu mẫu.")
+        return "Liên từ mở đầu mệnh đề phụ phía sau trong câu mẫu."
     if kind == "gerund":
         return f"Động từ dạng V-ing đi với {ctx} trong câu mẫu."
     if kind == "participle":
@@ -962,9 +984,21 @@ def cloze_candidates(en, cues):
                 span = {"start": m.start(1), "end": m.end(1),
                         "text": en[m.start(1):m.end(1)]}
                 answers = [span["text"]] + [g for g in group if g != verb]
+                # "It is (often/widely) argued that…": past
+                # participle in a passive reporting structure, not
+                # the main finite verb.
+                before = [w.lower() for w in words_of(en[:m.start(1)])]
+                passive = verb.endswith("ed") and before and (
+                    before[-1] in AUX
+                    or (before[-1] in ADVERBS and len(before) > 1
+                        and before[-2] in AUX))
+                hint = ("Phân từ quá khứ trong cấu trúc bị động báo "
+                        "cáo quan điểm, đi với mệnh đề that ngay sau "
+                        "chỗ trống." if passive else
+                        "Động từ chính đi với mệnh đề that ngay sau "
+                        "chỗ trống.")
                 yield (2, {"span": span, "target": "verb_pattern",
-                           "answers": answers,
-                           "hintVi": "Động từ chính đi với mệnh đề that ngay sau chỗ trống."})
+                           "answers": answers, "hintVi": hint})
     # C. fixed multiword patterns with variants
     for phrase, group, target, hint in [
         ("because of", ["because of", "due to", "owing to"], "preposition",
@@ -1515,8 +1549,14 @@ def chunk_sentence(sentence):
             r",\s+(but|and|yet|so)\s+", preceding)) or bool(re.search(
             r"\b(but|and)\s+(I|we|they|he|she|it|this|these|those)\b",
             preceding))
+        # An if/even-if clause nested after a because-clause stays
+        # fixed: fronting it alone reattaches the condition to the
+        # main claim instead of the reason ("…because preserving
+        # heritage matters…, even if engaging presentation helps").
+        if_in_because = starter in ("if", "even if") and bool(
+            re.search(r"\bbecause\b", preceding, re.I))
         if starter and not dangling and not embedded \
-                and not across_boundary:
+                and not across_boundary and not if_in_because:
             chunks[-1] = (last_text, last_role, "final_sub")
     # reconstruction must match the sentence (normalised)
     joined = norm(" ".join(t for t, _, _ in chunks))

@@ -3687,6 +3687,14 @@ year,topic,stance,section,route,tab,method,status
 2025,de52,completely_disagree,body2,g7_13_alt,vocab,overlay-tab2 prompt-level; alt in-sentence systemic only,issue
 2025,de52,completely_disagree,body2,g7_13_alt,structure,systemic function frame only,issue
 2025,de52,completely_disagree,body2,g7_13_alt,linking,no alt-route chain; systemic only,issue
+2025,de52,completely_disagree,body2,round27_overuse_mitigation,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de52,completely_disagree,body2,round27_overuse_mitigation,vocab,overlay-tab2 prompt-level; alt in-sentence systemic only,issue
+2025,de52,completely_disagree,body2,round27_overuse_mitigation,structure,systemic function frame only,issue
+2025,de52,completely_disagree,body2,round27_overuse_mitigation,linking,no alt-route chain; systemic only,issue
+2025,de52,completely_disagree,body2,round27_displacement_mitigation,paraphrase,overlay-tab1 (2 paraphrases),pass
+2025,de52,completely_disagree,body2,round27_displacement_mitigation,vocab,overlay-tab2 prompt-level; alt in-sentence systemic only,issue
+2025,de52,completely_disagree,body2,round27_displacement_mitigation,structure,systemic function frame only,issue
+2025,de52,completely_disagree,body2,round27_displacement_mitigation,linking,no alt-route chain; systemic only,issue
 2025,de52,completely_disagree,conclusion,-,paraphrase,overlay-tab1 (2 paraphrases),pass
 2025,de52,completely_disagree,conclusion,-,vocab,overlay-tab2 (12 vocab),pass
 2025,de52,completely_disagree,conclusion,-,structure,overlay-tab3 primary slots,pass

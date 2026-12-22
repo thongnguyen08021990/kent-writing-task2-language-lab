@@ -2,7 +2,10 @@
 """Round-3 exercise fixes for academic-v2.json (area A).
 
 Transforms ONLY exercise fields of tab3 entries:
-  - cloze.answers   (drop wrong exact-recall variants)
+  - cloze.span      (relocate a span left unsafe by a later sentence
+    edit; expand a span that cuts a tab-2 fixed phrase to that phrase)
+  - cloze.answers   (drop wrong exact-recall variants, incl.
+    instead of/rather than where the following context forbids it)
   - cloze.hintVi    (recompute part-of-speech hint from context)
   - assembly / assemblyReasonVi (generate a fixed-order assembly for
     null records where a safe chunking exists; otherwise an honest,
@@ -393,6 +396,8 @@ def blank_type(en, span):
     before, after, _, prev, prev2, nxt, nxt2, clause_start = context(en, span)
     later_finite = any(w in BE or w in MODALS or w in FINITE_STOP
                        for w in after[:8])
+    if head in CONJUNCTIONS:
+        return "conjunction"  # while/although/because head, not a verb
 
     # ---- -ing heads -------------------------------------------------
     if head.endswith("ing") and head not in ("bring", "string"):
@@ -459,6 +464,18 @@ def blank_type(en, span):
             return "adjective"
         if prev in ("while", "when") or (prev in ADVERBS
                                          and prev2 in ("while", "when")):
+            # "while asking a question helps them…": the V-ing phrase
+            # is the subject of the while-clause (finite verb follows
+            # its object, no other subject), so it is a gerund, not a
+            # participle adjunct ("while funding many media").
+            segment = [w.lower() for w in words_of(
+                re.split(r"[,;:]", en[span["end"]:], maxsplit=1)[0])]
+            finite_at = next((i for i, w in enumerate(segment)
+                              if w in BE or w in MODALS
+                              or w in FINITE_STOP), None)
+            if finite_at and not any(w in PRONOUNS
+                                     for w in segment[:finite_at]):
+                return "gerund"
             return "participle_present"  # while funding many media
         if prev in PREPOSITIONS or (prev in ADVERBS
                                     and prev2 in PREPOSITIONS):
@@ -626,7 +643,14 @@ def blank_type(en, span):
 def hint_phrase(en, span, kind):
     """Short context phrase after the blank; never quotes the next
     clause's finite verb as if it were the complement."""
-    _, after, after_raw, _, _, nxt, _, _ = context(en, span)
+    # Quoted phrase must be verbatim in the sentence: stop at the
+    # first comma/semicolon/colon/period after the blank instead of
+    # splicing words across the boundary ("engaging displays,
+    # storytelling" -> "engaging displays storytelling").
+    segment = re.split(r"[,;:.]", en[span["end"]:], maxsplit=1)[0]
+    after_raw = words_of(segment)
+    after = [w.lower() for w in after_raw]
+    nxt = after[0] if after else ""
     if kind in ("adjective", "noun_modifier"):
         out = []
         for word in after_raw[:2]:
@@ -693,10 +717,130 @@ def hint_phrase(en, span, kind):
     return " ".join(out)
 
 
+def _span_safe(en, span):
+    """Offset matches verbatim with word boundaries on both sides
+    (mirrors spanIsSafe in language-lab.js). A span can match the
+    slice yet be unsafe: "on" at the tail of "discussion" after a
+    later sentence edit shifted the offsets (2026 de135 intro2)."""
+    if not span or not span.get("text"):
+        return False
+    start, end = span.get("start"), span.get("end")
+    if not isinstance(start, int) or not isinstance(end, int):
+        return False
+    if start < 0 or end > len(en) or end <= start:
+        return False
+    if en[start:end] != span["text"]:
+        return False
+    word = r"[A-Za-z0-9'’-]"
+    return not (start and re.match(word, en[start - 1])) \
+        and not (end < len(en) and re.match(word, en[end]))
+
+
+def _occurrences(en, text):
+    if not text:
+        return []
+    return [{"start": m.start(), "end": m.end(),
+             "text": en[m.start():m.end()]}
+            for m in re.finditer(
+                r"(?<![A-Za-z0-9'’-])" + re.escape(text)
+                + r"(?![A-Za-z0-9'’-])", en, re.I)]
+
+
+def repair_cloze_span(en, cloze, vocab=()):
+    """Repair a cloze span invalidated by a later content edit.
+
+    - Unsafe span (offsets drifted / cuts a word): relocate to the
+      word-boundary occurrence of the same text, preferring the one
+      immediately after the phrase quoted in the hint ("depends"
+      -> "on"), else the nearest occurrence.
+    - Span cutting a tab-2 fixed phrase (blanking "disagree" inside
+      the vocab term "largely disagree", 2025 de113 intro2): expand
+      the blank to the whole phrase; variants for the old head no
+      longer substitute, so answers reset to the phrase alone.
+    Returns True when the cloze changed. Idempotent: a safe,
+    non-overlapping span is left untouched."""
+    span = cloze.get("span")
+    if not span or not span.get("text"):
+        return False
+    changed = False
+    if not _span_safe(en, span):
+        candidates = _occurrences(en, span["text"])
+        if candidates:
+            chosen = None
+            quoted = re.search(r"“([^”]+)”", cloze.get("hintVi") or "")
+            if quoted:
+                for q in _occurrences(en, quoted.group(1)):
+                    for cand in candidates:
+                        if cand["start"] > q["end"] and not \
+                                en[q["end"]:cand["start"]].strip():
+                            chosen = cand
+                            break
+                    if chosen:
+                        break
+            if chosen is None:
+                chosen = min(candidates,
+                             key=lambda c: abs(c["start"] - span["start"]))
+            answers = [chosen["text"] if a.lower() == span["text"].lower()
+                       else a for a in cloze.get("answers") or []]
+            if chosen["text"] not in answers:
+                answers.insert(0, chosen["text"])
+            cloze["answers"] = answers
+            cloze["span"] = span = chosen
+            changed = True
+    overlaps = []
+    for item in vocab or ():
+        term = item.get("term") if isinstance(item, dict) else item
+        if not term or term.lower() == span["text"].lower():
+            continue
+        for occ in _occurrences(en, term):
+            if occ["start"] < span["end"] and span["start"] < occ["end"] \
+                    and (occ["start"], occ["end"]) != \
+                    (span["start"], span["end"]):
+                overlaps.append((occ, item))
+    if overlaps:
+        occ, item = max(overlaps,
+                        key=lambda pair: pair[0]["end"] - pair[0]["start"])
+        cloze["span"] = occ
+        cloze["answers"] = [occ["text"]]
+        pos = item.get("pos", "") if isinstance(item, dict) else ""
+        after = [w.lower() for w in words_of(en[occ["end"]:])]
+        if "verb" in pos and after[:1] == ["that"]:
+            cloze["hintVi"] = ("Cụm động từ nêu lập trường, đi với "
+                               "mệnh đề that ngay sau chỗ trống.")
+        elif "noun" in pos:
+            cloze["hintVi"] = ("Cụm danh từ cố định trong câu mẫu, "
+                               "điền nguyên cụm.")
+        else:
+            cloze["hintVi"] = ("Cụm cố định trong câu mẫu, "
+                               "điền nguyên cụm.")
+        changed = True
+    return changed
+
+
 def make_hint(en, cloze):
     span = cloze["span"]
     head = span["text"].lower()
-    _, _, _, prev, _, nxt, nxt2, _ = context(en, span)
+    _, _, _, prev, prev2, nxt, nxt2, _ = context(en, span)
+    old_hint = cloze.get("hintVi") or ""
+    # "rather than on developing…" (2026 de12 b1s1): the blank stands
+    # before a preposition phrase parallel to "spend money on…", not
+    # before a bare -ing verb; a hint claiming the latter is false.
+    if head in ("rather than", "instead of") \
+            and "đứng trước động từ dạng -ing" in old_hint \
+            and not nxt.endswith("ing"):
+        return ("Cụm chỉ lựa chọn được ưu tiên hơn lựa chọn còn lại."
+                if head == "rather than" else
+                "Cụm chỉ sự thay thế, theo sau là danh từ hoặc V-ing.")
+    # A quoted phrase must be verbatim in the sentence (collocation
+    # hints regenerate their phrase below; other targets fall back
+    # to a generic hint instead of quoting a stale phrase).
+    quoted = re.search(r"“([^”]+)”", old_hint)
+    quoted_bad = bool(quoted) \
+        and quoted.group(1).lower() not in en.lower()
+    if quoted_bad and cloze.get("target") == "preposition":
+        return "Giới từ cố định trong cụm của câu mẫu."
+    if quoted_bad and cloze.get("target") == "linker":
+        return "Từ/cụm nối trong câu mẫu, điền theo ngữ cảnh hai vế."
     if cloze.get("target") == "verb_pattern":
         # the claim that... is a noun, not the main verb
         if head == "claim" and prev in DETERMINERS:
@@ -704,11 +848,22 @@ def make_hint(en, cloze):
                     "đi với mệnh đề that phía sau.")
         # find/show that amount/performance: that is a determiner
         # (not that money is...: money is the that-clause subject)
+        # "It is (often/widely) argued that…": argued is a past
+        # participle in a passive reporting structure, not the main
+        # finite verb (that is "is").
+        if head.endswith("ed") and (prev in BE
+                or (prev in ADVERBS and prev2 in BE)):
+            return ("Phân từ quá khứ trong cấu trúc bị động báo cáo "
+                    "quan điểm, đi với mệnh đề that ngay sau chỗ trống.")
         after_words = [w.lower() for w in words_of(en[span["end"]:])]
         if nxt == "that" and nxt2 in ("amount", "performance") \
                 and (len(after_words) < 3
                      or after_words[2] in PREPOSITIONS):
             return f"Động từ kết hợp với “that {nxt2}” trong câu mẫu."
+        if quoted_bad:
+            return ("Động từ chính đi với mệnh đề that ngay sau "
+                    "chỗ trống." if nxt == "that" else
+                    "Động từ chính trong câu mẫu.")
         return cloze.get("hintVi") or (
             "Động từ chính đi với mệnh đề that ngay sau chỗ trống.")
     if cloze.get("target") != "collocation_head":
@@ -733,6 +888,8 @@ def make_hint(en, cloze):
         old_kind = "gerund"
     elif old.startswith("Phân từ"):
         old_kind = "participle"
+    elif old.startswith("Liên từ"):
+        old_kind = "conjunction"
     elif old.startswith("Động từ"):
         old_kind = "verb"
     quoted = re.search(r"“([^”]*)”", old)
@@ -750,17 +907,21 @@ def make_hint(en, cloze):
                and qwords[i - 1] not in PREPOSITIONS
                and not qwords[i - 1].endswith(("ing", "ed", "’s", "'s"))
                for i, w in enumerate(qwords) if i))
+    quoted_not_verbatim = bool(quoted) \
+        and quoted.group(1).lower() not in en.lower()
     if old and old_kind == kind and "làm chủ thể" not in old \
-            and not quoted_finite:
+            and not quoted_finite and not quoted_not_verbatim:
         return old
     if old and kind in ("participle_present", "participle_modifier") \
-            and old_kind == "participle" and not quoted_finite:
+            and old_kind == "participle" and not quoted_finite \
+            and not quoted_not_verbatim:
         return old
     if old and kind == "adjective" and old_kind == "noun_modifier" \
             and head in ("working", "living", "funding", "learning",
                          "training", "teaching", "reading", "writing",
                          "speaking", "listening", "housing", "recycling",
-                         "climbing") and not quoted_finite:
+                         "climbing") and not quoted_finite \
+            and not quoted_not_verbatim:
         return old  # working culture: noun-modifier label is fine
     phrase = hint_phrase(en, span, kind)
     # never leak an accepted answer in the hint
@@ -779,6 +940,11 @@ def make_hint(en, cloze):
         if phrase:
             return f"Danh từ then chốt trong cụm danh từ của câu mẫu, đi với {ctx}."
         return "Danh từ then chốt trong cụm danh từ của câu mẫu."
+    if kind == "conjunction":
+        if head == "while":
+            return ("Liên từ đối chiếu/đồng thời, mở đầu mệnh đề rút "
+                    "gọn phía sau trong câu mẫu.")
+        return "Liên từ mở đầu mệnh đề phụ phía sau trong câu mẫu."
     if kind == "gerund":
         return f"Động từ dạng V-ing đi với {ctx} trong câu mẫu."
     if kind == "participle_present":
@@ -791,12 +957,35 @@ def make_hint(en, cloze):
     if kind == "participle_perfect":
         return (f"Phân từ quá khứ trong cấu trúc hoàn thành, đi với {ctx} "
                 f"trong câu mẫu.")
+    # to + infinitive: nói rõ nguyên mẫu để không điền dạng -s/-ed;
+    # to giới từ + V-ing đi nhánh gerund ở trên, không vào đây.
+    if re.search(r"\bto\s+$", en[:span["start"]], re.I):
+        return (f"Động từ nguyên mẫu sau “to”, kết hợp với {ctx} "
+                f"trong câu mẫu.")
     return f"Động từ kết hợp với {ctx} trong câu mẫu."
 
 
 # ------------------------------------------------------------- variants
 SIGNIFICANT_GROUP = {"significant", "substantial", "considerable"}
 SUGGEST_GROUP = {"suggest", "suggests", "indicate", "indicates"}
+
+
+def instead_of_ok(en, span):
+    """instead of substitutes for rather than ONLY before a noun
+    phrase or V-ing (incl. simply/merely + V-ing). Before a
+    preposition phrase ("rather than on developing technology",
+    parallel to "spend money on…"), a bare verb or a clause it is
+    ungrammatical, so the variant must be dropped. Mirrors
+    _instead_of_ok in cloze_assembly.py / check.js."""
+    after = [w.lower() for w in words_of(en[span["end"]:])]
+    if not after:
+        return False
+    if after[0].endswith("ing"):
+        return True
+    if after[0] in ("simply", "merely"):
+        return len(after) > 1 and after[1].endswith("ing")
+    return after[0] in DETERMINERS or after[0] in (
+        "it", "them", "this", "that", "these", "those", "one")
 
 
 def fix_answers(en, cloze):
@@ -806,8 +995,10 @@ def fix_answers(en, cloze):
     suggest<->indicate (propose/tentative vs evidence shows),
     significant/substantial/considerable (important vs large in
     amount -- "significant artefacts/opportunity" is not
-    "substantial/considerable artefacts/opportunity"), and
-    find<->discover before determiner-that ("find that amount").
+    "substantial/considerable artefacts/opportunity"),
+    find<->discover before determiner-that ("find that amount"),
+    and instead of<->rather than where the following context
+    forbids the substitution (see instead_of_ok).
     The remaining groups were checked in context and substitute
     grammatically without changing stance strength.
     """
@@ -826,6 +1017,9 @@ def fix_answers(en, cloze):
             continue
         if original in ("find", "discover") and low in ("find", "discover") \
                 and re.match(r"\s+that\s+(amount|sum|money)\b", after, re.I):
+            continue
+        if {original, low} == {"instead of", "rather than"} \
+                and not instead_of_ok(en, cloze["span"]):
             continue
         kept.append(answer)
     return kept
@@ -1036,6 +1230,10 @@ def apply(data):
                 stats["records"] += 1
                 cloze = entry.get("cloze")
                 if cloze:
+                    if repair_cloze_span(
+                            en, cloze,
+                            prompt.get("tab2_vocabulary") or ()):
+                        stats["cloze_spans_repaired"] += 1
                     answers = fix_answers(en, cloze)
                     if answers != cloze.get("answers"):
                         stats["variant_records_fixed"] += 1

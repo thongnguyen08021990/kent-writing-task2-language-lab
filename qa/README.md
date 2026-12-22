@@ -2,7 +2,7 @@
 
 Chạy lại: `node qa/ui-qa.mjs` (exit 1 nếu có tràn ngang / notice / console error).
 Kết quả máy đọc: `ui-qa-report.json`. Ảnh full-page trong thư mục này:
-4 tab × {390, 1440}px + tab 3 exercise sau khi thử × {390, 1440}px + đổi stance/route × {390, 1440}px + stress de57 (tiêu đề dài nhất 2025) ở 390px.
+4 tab × {390, 1440}px + tab 3 exercise sau khi thử × {390, 1440}px + đổi stance/route × {390, 1440}px + stress de57 (tiêu đề dài nhất 2025) ở 390px + alt-route pairing guidance 2026 de108 ở 390px (`390-de108-pairing-guidance.png`) = 14 ảnh.
 
 ## Cách chạy / giới hạn môi trường
 
@@ -17,10 +17,18 @@ Kết quả máy đọc: `ui-qa-report.json`. Ảnh full-page trong thư mục n
 
 ## Kết quả
 
-- 13/13 ảnh: không tràn ngang (scrollWidth = innerWidth, 0 phần tử vượt viewport),
-  không notice lỗi, console sạch sau fix favicon.
-- Đổi stance `view_a_stronger → view_b_stronger` + route Body1/Body2
-  `primary → alternative` ở cả 2 bề rộng: hash, select và nội dung đều đổi đúng.
+- Chạy lại 2026-12-21 trên dữ liệu/code hiện tại: `node qa/ui-qa.mjs`
+  exit 0, 14/14 ảnh đã chụp lại (refresh), không tràn ngang
+  (scrollWidth = innerWidth, 0 phần tử vượt viewport), không notice lỗi,
+  console sạch (`consoleErrors: []`).
+- Đổi stance `view_a_stronger → view_b_stronger` ở cả 2 bề rộng (script
+  set select route Body1/Body2 về `primary`/`primary`): hash
+  `#2025/de1/view_b_stronger/primary/primary/vocab/body1`, select và nội
+  dung đều đổi đúng (`contentChanged: true`). Đổi route sang
+  `alternative` chưa được script kiểm — xem mục Chưa phủ.
+- Tab 3 exercise OK ở cả 390/1440px (`exercise.*.ok: true`): đáp án/câu
+  minh họa ẩn trước lần thử đầu, feedback sai/đúng, biến thể được nhận,
+  ghép câu + reset (chi tiết ở mục Chưa phủ / ghi nhận).
 - Tab chọn đúng `aria-selected`; focus outline cam khi click là hành vi a11y dự kiến.
 
 ## Lỗi đã sửa
@@ -32,12 +40,16 @@ Kết quả máy đọc: `ui-qa-report.json`. Ảnh full-page trong thư mục n
 
 ## Chưa phủ / ghi nhận
 
-- Cloze + assembly đã có dữ liệu overlay (`check.js`: clozeCount 5.388,
-  assemblyCount 8.224 phần câu) và được kiểm tương tác ở cả 2 bề rộng:
-  đáp án/câu minh họa ẩn (nút disabled) trước lần thử đầu, hướng dẫn nhớ lại
-  chính xác câu mẫu hiển thị, feedback sai "Chưa khớp câu mẫu"/đúng,
-  biến thể `contend`/`maintain` cho `argue` được nhận, ghép câu kiểm tra +
-  làm lại reset.
-  Chi tiết máy đọc ở `exercise` trong `ui-qa-report.json`.
+- Cloze + assembly đã có dữ liệu overlay (`node check.js` exit 0 ở vòng 32: 2025: 115 topics / 289 profiles / 1,442 branches; 2026: 155 / 339 / 1,380; classifier 16,286 records, unknownFn 0, reviewFn 647, titles 97; cues 2025: 12,035, 2026: 13,756 (invalid 0); overlay 270 topics / 630 stances / 8,294 records, coverage 50.93%, vocabRecords 4,446; cloze 5,255 (variants 1,974, null 3,039); assembly 8,647 sentence parts (movable 3,202, alternative orders 3,137, null 0); tab2 attestation 2,568 in_sentence / 672 expansion; systemic/re-sample/JS-derived/frame-assembly/route-label guards đều 0) và được kiểm tương tác ở cả 2 bề rộng: đáp án/câu minh họa ẩn (nút disabled) trước lần thử đầu, hướng dẫn nhớ lại chính xác câu mẫu hiển thị, feedback sai "Chưa khớp câu mẫu"/đúng, biến thể `contend`/`maintain` cho `argue` được nhận, ghép câu kiểm tra + làm lại reset. Ảnh alt-route de108 kiểm hướng dẫn ghép cặp (pairing guidance) khi chọn nhánh thay thế. Chi tiết máy đọc ở `exercise` trong `ui-qa-report.json`.
+- Vòng fresh-sample sau đó sửa thêm ở tầng render (che đáp án cloze
+  trong mảnh ghép câu/aria/preview trước lần thử đầu, giữ chữ hoa danh
+  từ riêng khi ghép, ẩn idea trùng bản dịch, lọc pitfalls rỗng, quan hệ
+  tab 4 và loại slot khung câu suy ra theo ngữ cảnh) và được guard bằng
+  `node check.js` (JS-derived guards đều 0); ảnh QA + `ui-qa-report.json`
+  trong thư mục này đã được chụp lại 2026-12-21 sau vòng đó
+  (`node qa/ui-qa.mjs` exit 0).
+- Script chưa kiểm đổi route Body1/Body2 sang `alternative` (chỉ set
+  `primary`/`primary` khi đổi stance); ảnh stress de57 có route
+  `g7_n10_intl_monitoring` được chọn qua hash mặc định.
 - Thanh tab sticky ở 390px cao 143px (tiêu đề + lưới tab 2×2) — giữ nguyên thiết kế.
 - Mã route dài (vd `g7_n10_intl_monitoring`) bị cắt trong select hẹp: hành vi native, không tràn.

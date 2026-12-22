@@ -10,11 +10,11 @@ Nothing here is deployed; publish/deploy needs separate Owner approval.
 | `2025.json`, `2026.json` | Merged base data (115 + 155 prompts, IDs preserved). Primary slots + slot patches applied; systemic pass on all routes. |
 | `handwriting.json` | Guided de1 samples, rewritten (positive Body 2 = `b2s1–b2s5` + `conclusion`; negative 15 slots). |
 | `lab-topics.js` | Topic pairs, replaced verbatim from `fragments/lab-topics-fixed.js` (270 entries). |
-| `academic-v2.json` | Overlay: 270 prompts, each with tab 1 (2 paraphrases + analysis/pitfalls), tab 2 (12 vocab), topic-pair correction or pending note, and per-stance primary `slots`, tab 3 sentence structures, tab 4 argument chain. 2026 de1 also carries `guided-positive`/`guided-negative` stances and `guided` tab 1/tab 2. |
+| `academic-v2.json` | Overlay: 270 prompts, each with tab 1 (2 paraphrases + analysis/pitfalls), tab 2 (12 vocab), verified topic-pair correction (270/270, none pending), and per-stance primary `slots`, tab 3 sentence structures (incl. cloze/assembly), tab 4 argument chain; 630 stances / 8,294 records. 2026 de1 also carries `guided-positive`/`guided-negative` stances and `guided` tab 1/tab 2. |
 | `language-lab.js` | Four-tab renderer + pure logic (classifier, cue boundary check, linker detection, cloze/assembly grading, overlay normaliser). No render-time invented phrases/patterns/fallback frames. |
 | `index.html` | Preview shell: year/topic/stance/route selects, hash state incl. tab+section, guided samples injected as `guided-positive`/`guided-negative` stances of 2026 de1. |
 | `check.js` | Validator: structure counts, classifier coverage, systemic asserts (cues/idea/placeholder), overlay validation, logic unit tests. |
-| `resolution.csv` | 1,618 findings with status/resolution/location. |
+| `resolution.csv` | 1,618 findings, all Fixed (0 Pending / 0 Rejected), with status/resolution/location. |
 | `coverage-after.csv` | Per route/tab coverage after merge (pass/issue). |
 | `ipa-sources.csv` | 270 topic-pair IPA rows with verification status. |
 | `fragments/`, `pilot/` | Source fragments (batch A–P, pilot, IPA full set) kept for provenance. |
@@ -45,28 +45,27 @@ Alternative routes have no overlay record: the UI labels them
 “chưa có phân tích” instead of inventing analysis, while their base
 records still carry systemic cues/gists/frames.
 
-Topic-pair display: if a prompt has `topic_pair_correction`, its IPA and
-near-synonym condition are shown; if it has `topic_pair_pending`
-(IPA `url-recorded`), the UI falls back to the `lab-topics.js` pair
-without displaying unverified IPA and warns the related phrase is not a
-direct substitute. Full relation/condition data is in tab 2 and
-`ipa-sources.csv` either way.
+Topic-pair display: all 270 prompts have a verified
+`topic_pair_correction` (237 verified-dictionary, 1 verified
+phrase-entry, 32 composed from verified parts; no `topic_pair_pending`
+remains), so its IPA and near-synonym condition are shown. Full
+relation/condition data is in tab 2 and `ipa-sources.csv`.
 
-## Re-running the merge
+Render-time derivation (`language-lab.js`, guarded by `check.js` JS-derived guards, all 0): tab 3 frame slot types are derived from the pattern + model sentence (because = clause, because of restored, content placeholders not typed as noun phrases, no double prepositions); tab 4 `relationToPrev` is derived from stance structure (intro2 = stance_forecast, discuss b1s1 = concession, b2s1 = weighing); tab 2 `substitutable_in_context` is only claimed with a safe article-correct substitution test from the actual example; ideas duplicating the Vietnamese translation and empty pitfall lines are not rendered; cloze answers stay masked inside assembly pieces/preview until the first attempt. Current counts (round 32, `node check.js` exit 0): 2025: 115 topics / 289 profiles / 1,442 branches; 2026: 155 / 339 / 1,380; classifier 16,286 records, unknownFn 0, reviewFn 647, titles 97; cues 2025: 12,035, 2026: 13,756 (invalid 0); overlay 270 topics / 630 stances / 8,294 records, coverage 50.93%, vocabRecords 4,446; cloze 5,255 (variants 1,974, null 3,039); assembly 8,647 sentence parts (movable 3,202, alternative orders 3,137, null 0); tab2 attestation 2,568 in_sentence / 672 expansion; systemic/re-sample/JS-derived/frame-assembly/route-label guards all 0. UI QA (`node qa/ui-qa.mjs` exit 0, 14 shots at 390/1440 px incl. alt-route de108 pairing guidance, no overflow, console clean; see `qa/README.md`).
 
-From a clean checkout of the base commit plus `fragments/` + `pilot/`:
+## Re-running the merge / canonical pipeline (rounds 7–32)
+
+The canonical pipeline is the ordered fix-round sequence, not `fix/merge.py` alone: base merge (`fix/merge.py`, `fix/cloze_assembly.py`, `fix/resolution.py`) then rounds 7–32 in numeric order — content/vocab rounds 7–22 (`fix/round7_*.py` … `fix/round22_blocking.py`), then the source/overlay/sync triples rounds 23–32 (`fix/round23_source.py`, `fix/round23_overlay.py`, `fix/round23_sync.py`, …, `fix/round31_source2025.py`, `fix/round31_source2026.py`, `fix/round31_overlay.py`, `fix/round31_sync.py`, `fix/round32_source2025.py`, `fix/round32_source2026.py`, `fix/round32_sync.py`, `fix/round32_overlay.py`), with `node check.js` exit 0 as the gate after each round. Each round script is idempotent (set-to-value / detector-merge); re-running a later round after an earlier sync is safe, but do not hand-edit merged JSON and then re-run expecting edits to survive — edit fragments, systemic rules, or the owning round script and re-run in order.
 
 ```sh
-python3 fix/merge.py        # writes 2025/2026/handwriting/lab-topics/academic-v2
-python3 fix/cloze_assembly.py  # tab-3 cloze/assembly overlay into academic-v2
-python3 fix/resolution.py   # writes resolution/coverage-after/ipa-sources
+python3 fix/merge.py        # base: 2025/2026/handwriting/lab-topics/academic-v2
+python3 fix/cloze_assembly.py
+python3 fix/resolution.py   # resolution/coverage-after/ipa-sources
+# then rounds 7..32 in order, node check.js after each
 node check.js
 ```
 
-`fix/merge.py` is deterministic and idempotent on its own output, but the
-canonical input is the base-commit data; do not hand-edit merged JSON and
-then re-run expecting edits to survive — edit fragments (or the systemic
-rules) and re-merge.
+Serving note: `academic-v2.json` is ~27 MB raw and ~2.8 MB gzipped; serve it with gzip/brotli Content-Encoding and a long-lived immutable cache header keyed by a content hash/version in the URL (e.g. `academic-v2.<hash>.json`), so learners download it once per release, not per session. Do not rely on uncompressed transfer or `no-cache` revalidation of the full overlay.
 
 ## Integrating into production (not done here)
 
@@ -77,9 +76,12 @@ rules) and re-merge.
 3. Keep stance/route/slot IDs stable; the two documented exceptions are
    guided-positive Body 2 slot IDs and the inserted de67
    `b2_synthesis_c` slots (see `FIX_REPORT.md`).
-4. Before learner-facing release: clear or explicitly accept the Pending
-   set in `remaining-issues.md` (IPA dictionary verification,
-   alternative-route semantics, missing stances), run UI QA at
-   390/1440 px, and take an independent semantic sample of primary routes.
+4. Before learner-facing release: there is no pending finding set
+   (resolution 1,618 Fixed / 0 Pending; IPA verified, missing stances
+   added, UI QA run at 390/1440 px). What remains is the
+   alternative-route systemic residual in `remaining-issues.md` §2
+   (4,437 `issue` coverage rows outside the 60 reviewed units; 16,320 rows total incl. the 2025 de52 round27 routes) —
+   editorially review it or have the Owner explicitly accept it — and
+   a final fresh independent semantic sample.
 5. Rollback is a plain git revert of the merge commits; no schema
    migration is involved.

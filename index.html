@@ -6,29 +6,41 @@
 <link rel="icon" href="data:,">
 <style>
 body{margin:auto;padding:16px;max-width:980px;color:#142e47;font:16px/1.5 Arial,sans-serif}
-nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-label{display:grid;gap:6px;max-width:100%;font-weight:bold;font-size:14px}
-select{padding:9px 12px;max-width:100%;min-width:0;min-height:44px;border:1px solid #cedae6;border-radius:8px;background:white;color:#17344e;font:bold 14px Arial,sans-serif}
+/* CLS: giữ chỗ cho nav/notice/guidance/lab ngay từ HTML tĩnh, để menu
+   dựng bằng JS, cảnh báo hash, guidance và bản nâng cấp overlay không
+   đẩy nội dung đang đọc. Select chiếm hết cột của nó nên nhãn lập
+   trường đổi khi overlay về không làm nav wrap lại. */
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;min-height:72px}
+label{display:grid;gap:6px;flex:1 1 150px;min-width:0;max-width:100%;font-weight:bold;font-size:14px}
+select{padding:9px 12px;width:100%;max-width:100%;min-width:0;min-height:44px;border:1px solid #cedae6;border-radius:8px;background:white;color:#17344e;font:bold 14px Arial,sans-serif}
 select:focus-visible{outline:3px solid #e14530;outline-offset:2px}
-#lab{border-radius:14px;overflow:hidden}
-#notice{margin:0 0 12px;color:#8f2113;font-weight:bold}
-#notice:empty{display:none}
+#lab{border-radius:14px;overflow:hidden;min-height:calc(100dvh - 260px)}
+.lab-shell{padding:28px 20px;background:#f4f7fa;color:#17344e;border:1px solid #d6e1eb;border-radius:14px;min-height:calc(100dvh - 260px);box-sizing:border-box}
+.lab-shell button{padding:9px 12px;min-height:44px;border:1px solid #cedae6;border-radius:8px;background:white;color:#17344e;font:bold 14px Arial,sans-serif;cursor:pointer}
+select:disabled{opacity:.55}
+#notice{margin:0 0 12px;color:#8f2113;font-weight:bold;min-height:1.5em}
+#notice button{padding:6px 10px;min-height:36px;border:1px solid #cedae6;border-radius:8px;background:white;color:#17344e;font:bold 14px Arial,sans-serif;cursor:pointer}
+#route-guidance{margin:0 0 12px;padding:10px 14px;border-left:4px solid #e14530;border-radius:0 8px 8px 0;background:#fdf1ee;color:#5b2a20;min-height:3em;box-sizing:border-box}
+#route-guidance[hidden]{display:block;visibility:hidden}
 /* Mobile: 5 select xếp dọc chiếm ~430px trước nội dung; ghép cặp
    Năm/Body 1/Body 2 thành 2 cột, Đề + Lập trường (nhãn dài) full hàng. */
 @media(max-width:640px){
-  nav{display:grid;grid-template-columns:1fr 1fr}
+  nav{display:grid;grid-template-columns:1fr 1fr;min-height:216px}
   nav label:nth-child(2),nav label:nth-child(3){grid-column:1/-1}
   nav select{width:100%}
+  #lab,.lab-shell{min-height:calc(100dvh - 420px)}
 }
 </style>
 <h2>Language Lab</h2>
 <nav aria-label="Chọn năm, đề, lập trường và nhánh thân bài"></nav>
 <p id="notice" role="alert"></p>
-<div id="lab" class="gw-lab"></div>
+<p id="route-guidance" aria-label="Hướng dẫn ghép hai thân bài" hidden></p>
+<div id="lab" class="gw-lab" aria-busy="true"><div class="lab-shell" role="status">Đang tải Language Lab…</div></div>
 <script type="module">
-import { languageLab } from './language-lab.js'
+import { languageLab, routeMenuEntries, loadLanguageLabOverlay, fetchJsonWithTimeout } from './language-lab.js'
 
 const notice = document.querySelector('#notice')
+const guidanceEl = document.querySelector('#route-guidance')
 const lab = document.querySelector('#lab')
 const SECTION_LABELS = { intro: 'Introduction', body1: 'Body 1', body2: 'Body 2', conclusion: 'Conclusion' }
 const TAB_NAMES = ['paraphrase', 'vocab', 'structure', 'linking']
@@ -42,55 +54,78 @@ const STANCE_LABELS = {
   positive: 'Tích cực', negative: 'Tiêu cực',
   'guided-positive': 'Mẫu hướng dẫn — tích cực', 'guided-negative': 'Mẫu hướng dẫn — tiêu cực',
 }
-const ROUTE_LABELS = {
-  primary: 'Chính', alternative: 'Thay thế', sample: 'Mẫu hướng dẫn',
-  editorial_2026_alternative: 'Thay thế (biên tập 2026)',
-}
 // Learner menus show Vietnamese labels only — never raw stance/route
 // codes (largely_agree, primary, default). The overlay stance label
 // wins; internal codes stay in the hash/data only.
 const humanizeCode = code => String(code).replace(/[_-]+/g, ' ')
 const stanceLabel = (code, topicId, year) => {
-  const prompt = overlay?.prompts?.find(
-    p => String(p.year) === String(year) && p.id === topicId)
-  const label = prompt?.stances?.[code]?.label
+  // Overlay đã normalize (loadLanguageLabOverlay) hoặc raw prompts.
+  const label = overlay?.stances?.[`${year}/${topicId}/${code}`]?.label
+    || overlay?.prompts?.find(
+      p => String(p.year) === String(year) && p.id === topicId)
+      ?.stances?.[code]?.label
   if (label && !/^Mặc định\b/.test(label)) return label
   return STANCE_LABELS[code] || humanizeCode(code)
 }
-const routeLabel = code => ROUTE_LABELS[code] || (/primary|main/.test(code) ? 'Tuyến chính' : 'Tuyến thay thế')
-
-async function fetchJson(url, required = true) {
-  try {
-    const res = await fetch(url)
-    if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`)
-    return await res.json()
-  } catch (error) {
-    if (required) throw error
-    return null // overlay academic-v2 là tuỳ chọn: chưa có thì suy giảm trung thực
-  }
+// Nhãn nhánh: routeMenuEntries (language-lab.js) giữ nhãn nội dung của
+// dữ liệu, suy nhãn nội dung phân biệt khi nhãn thiếu/chung chung/meta
+// biên tập (editorial_2026_alternative), và bảo đảm primary/*_main không
+// trùng nhãn trong cùng menu. Mã thô không bao giờ hiện cho học viên.
+const routeEntries = routeMenuEntries
+// route_guidance pairing locks (corpus scan: only de108/de112 2025
+// carry route_guidance; de108/de112 completely_* guidance allows
+// every pairing, so only the largely_* stances below are locked).
+// de112: pairing the concession/opposing Body 1 route with the
+// primary Body 2 route argues the same side twice, leaving the
+// stance's core claim unsupported. de108 largely_agree: only
+// Hướng 1 + Hướng 1 and Hướng 2 + Hướng 2 pair; cross pairings
+// repeat collective action (1+2) or institutions/trust (2+1).
+// de108 largely_disagree: the Body 2 alternative pairs with neither
+// Body 1 route (Chính+Thay thế repeats diplomacy deciding peace/
+// conflict; Thay thế+Thay thế drops institutions/national interest),
+// so Body 2 must stay on the primary route. Lock those combos —
+// the forbidden Body 2 option is disabled while such a Body 1 route
+// is chosen, and a forbidden state arriving via hash/stance switch
+// (or picking the Body 1 route) is auto-corrected with a learner
+// notice. Body 1 options are never disabled: that would trap the
+// learner, who could not reach a valid pairing in one move. A stance
+// may carry several rules (de108 cross pairings are two disjoint
+// pairs, not one cartesian product).
+const FORBIDDEN_COMBOS = {
+  '2025/de112/largely_agree': [{
+    body1: ['g7_n15_balance_1', 'g7_n15_balance_2'], body2: ['primary'],
+    reason: 'cả hai đều nói về bảo vệ môn khác, bài sẽ thiếu lập luận vì sao khoa học cần phần ngân sách lớn hơn',
+  }],
+  '2025/de112/largely_disagree': [{
+    body1: ['g7_n15_science_1', 'g7_n15_science_2'], body2: ['primary'],
+    reason: 'cả hai đều nghiêng về phía khoa học, bài sẽ thiếu lập luận cho chương trình cân bằng',
+  }],
+  '2025/de108/largely_agree': [
+    {
+      body1: ['g7_n28_de108_largely_agree_body1_primary'],
+      body2: ['g7_n28_de108_largely_agree_body2_alternative'],
+      reason: 'Hướng 1 ở Body 1 ghép với Hướng 2 ở Body 2 lặp lại ý hành động tập thể; hãy ghép Hướng 1 với Hướng 1 hoặc Hướng 2 với Hướng 2',
+    },
+    {
+      body1: ['g7_n28_de108_largely_agree_body1_alternative'],
+      body2: ['g7_n28_de108_largely_agree_body2_primary'],
+      reason: 'Hướng 2 ở Body 1 ghép với Hướng 1 ở Body 2 lặp lại ý thể chế và lòng tin; hãy ghép Hướng 1 với Hướng 1 hoặc Hướng 2 với Hướng 2',
+    },
+  ],
+  '2025/de108/largely_disagree': [{
+    body1: ['primary', 'g7_n28_de108_largely_disagree_body1_alternative'],
+    body2: ['g7_n28_de108_largely_disagree_body2_alternative'],
+    reason: 'hướng Thay thế ở Body 2 không ghép được với hướng nào ở Body 1, bài sẽ thiếu ý thể chế và lợi ích quốc gia; Body 2 cần hướng Chính',
+  }],
 }
 
-let banks, overlay = null
-try {
-  banks = await Promise.all([2025, 2026].map(y => fetchJson(`${y}.json`)))
-  const samples = await fetchJson('handwriting.json')
-  if (banks[1]?.de1 && samples && typeof samples === 'object') {
-    for (const [name, rows] of Object.entries(samples)) {
-      if (!rows || typeof rows !== 'object') continue
-      const get = k => Object.fromEntries(
-        Object.entries(rows).filter(([, v]) => v && v.section === k))
-      banks[1].de1.stances[`guided-${name}`] = {
-        intro: get('intro'), body1: { sample: get('body1') },
-        body2: { sample: get('body2') }, conclusion: get('conclusion'),
-      }
-    }
-  }
-  overlay = await fetchJson('academic-v2.json', false)
-} catch (error) {
-  notice.textContent = 'Không tải được dữ liệu Language Lab. Hãy kiểm tra kết nối/máy chủ rồi tải lại trang.'
-  lab.replaceChildren()
-  throw error
-}
+// Không chặn render vào bất kỳ fetch nào: shell + menu năm hiện ngay,
+// năm đang chọn tải lười (năm kia chỉ tải khi được chọn, hỏng năm này
+// không chặn năm kia), overlay/handwriting tải nền và nâng cấp tại chỗ.
+let overlay = null
+let overlayPromise = null
+const OVERLAY_URL = new URL('./academic-v2.json', location.href).href
+const YEAR_TIMEOUT_MS = 20000
 
 // Trạng thái đầy đủ: năm/đề/lập trường/route1/route2/tab/đoạn.
 // Hash cũ 5 thành phần vẫn đọc được (tab/đoạn mặc định).
@@ -113,6 +148,9 @@ function parseHash() {
     if (SECTION_LABELS[parts[6]]) state.section = parts[6]
     else warnings.push(`đoạn “${parts[6]}”`)
   }
+  if (parts.length > 7) {
+    warnings.push(`phần thừa “${parts.slice(7).join('/')}”`)
+  }
   return warnings
 }
 const hashWarnings = parseHash()
@@ -126,55 +164,370 @@ const menus = ['Năm', 'Đề', 'Lập trường', 'Body 1', 'Body 2'].map(name 
   return menu
 })
 function fillMenu(menu, entries, wanted) {
-  menu.replaceChildren(...entries.map(([value, label]) => new Option(label, value)))
+  menu.replaceChildren(...entries.map(([value, label, disabled]) => {
+    const option = new Option(label, value)
+    option.disabled = !!disabled
+    option.title = label // nhãn nhánh hoàn chỉnh, dài vẫn đọc đủ khi rê chuột
+    return option
+  }))
   const values = entries.map(([value]) => value)
   menu.value = values.includes(wanted) ? wanted : values[0]
   return { value: menu.value, kept: values.includes(wanted) }
 }
 function writeHash() {
-  const parts = [state.year, state.id, state.stance, state.route1, state.route2,
+  // Lập trường guided đang chờ/tải hỏng: hash giữ nguyên ý định trong
+  // liên kết (lập trường + nhánh guided), không ghi đè bằng lập
+  // trường mặc định tạm hiện — thử lại thành công khôi phục đúng chỗ.
+  const guidedPending = pendingGuidedStance && state.year === '2026'
+    && state.id === 'de1'
+  const parts = [state.year, state.id,
+    guidedPending ? pendingGuidedStance : state.stance,
+    guidedPending && pendingGuidedRoutes
+      ? pendingGuidedRoutes.route1 : state.route1,
+    guidedPending && pendingGuidedRoutes
+      ? pendingGuidedRoutes.route2 : state.route2,
     TAB_NAMES[state.tab], state.section]
   history.replaceState(null, '', `#${parts.map(encodeURIComponent).join('/')}`)
 }
 
-function show() {
+// Cache theo năm: promise đang tải dùng chung cho mọi lần show cùng
+// năm; hỏng/timeout thì xoá promise để chọn lại/thử lại tải lại được,
+// năm còn lại không bị ảnh hưởng.
+const bankCache = new Map()
+const bankPromises = new Map()
+function loadYear(year) {
+  if (bankCache.has(year)) return Promise.resolve(bankCache.get(year))
+  if (!bankPromises.has(year)) {
+    const promise = fetchJsonWithTimeout(`${year}.json`, YEAR_TIMEOUT_MS)
+      .then(bank => {
+        // {} / sai hình là tải hỏng, không phải "năm chưa có đề":
+        // ném lỗi để catch xoá promise (nút thử lại fetch thật) và
+        // không cache bank rỗng cho cả phiên.
+        const valid = bank && typeof bank === 'object'
+          && !Array.isArray(bank)
+          && Object.values(bank).some(topic =>
+            topic && typeof topic === 'object'
+            && topic.stances && typeof topic.stances === 'object'
+            && Object.keys(topic.stances).length)
+        if (!valid) throw new Error(`${year}.json: empty or wrong shape`)
+        bankCache.set(year, bank)
+        applyHandwriting()
+        return bank
+      })
+      .catch(error => {
+        if (bankPromises.get(year) === promise) bankPromises.delete(year)
+        throw error
+      })
+    bankPromises.set(year, promise)
+  }
+  return bankPromises.get(year)
+}
+// handwriting.json chỉ là mẫu guided của de1 (2026): tải nền, thiếu/
+// hỏng/timeout thì bỏ qua hai lập trường guided, không chặn năm 2026.
+let handwritingSamples = null
+let handwritingApplied = false
+let handwritingPromise = null
+let handwritingFailed = false
+let pendingGuidedStance = null
+let pendingGuidedRoutes = null
+function applyHandwriting() {
+  const bank = bankCache.get('2026')
+  if (handwritingApplied || !bank?.de1 || !handwritingSamples
+      || typeof handwritingSamples !== 'object') return false
+  for (const [name, rows] of Object.entries(handwritingSamples)) {
+    if (!rows || typeof rows !== 'object') continue
+    const get = k => Object.fromEntries(
+      Object.entries(rows).filter(([, v]) => v && v.section === k))
+    bank.de1.stances[`guided-${name}`] = {
+      intro: get('intro'), body1: { sample: get('body1') },
+      body2: { sample: get('body2') }, conclusion: get('conclusion'),
+    }
+  }
+  handwritingApplied = true
+  return true
+}
+function ensureHandwriting(force = false) {
+  if (handwritingApplied || handwritingPromise) return
+  // Đã tải hỏng thì không tự thử lại ở mỗi lần show (show cập nhật
+  // thông báo hỏng sẽ kích hoạt vòng tải lại); chỉ nút thử lại (force)
+  // hoặc lần vào 2026 mới sau khi ý định guided đã bỏ mới tải lại.
+  if (handwritingFailed && !force) return
+  handwritingFailed = false
+  handwritingPromise = fetchJsonWithTimeout('handwriting.json', 10000)
+    .catch(() => null)
+    .then(samples => {
+      const valid = samples && typeof samples === 'object'
+        && ['positive', 'negative'].some(name =>
+          samples[name] && typeof samples[name] === 'object'
+          && Object.values(samples[name]).some(row => row?.section))
+      if (!valid) {
+        // 404/hỏng JSON/sai cấu trúc: nói rõ chưa tải được + nút thử
+        // lại trong notice, giữ nguyên ý định guided trong hash.
+        handwritingSamples = null
+        handwritingPromise = null
+        handwritingFailed = true
+        if (pendingGuidedStance && state.year === '2026'
+            && state.id === 'de1') show(null, true)
+        else if (state.year === '2026' && state.id === 'de1'
+            && !notice.textContent.includes('mẫu hướng dẫn (guided)')) {
+          // Vào Đề 1 bình thường (không phải liên kết guided): báo
+          // kín đáo + nút thử lại ngay trong notice, không vẽ lại
+          // Language Lab (giữ trạng thái bài đang làm).
+          const retry = document.createElement('button')
+          retry.type = 'button'
+          retry.textContent = 'Thử tải lại mẫu hướng dẫn'
+          retry.onclick = () => { ensureHandwriting(true); show(null, true) }
+          notice.append(
+            ' Chưa tải được mẫu hướng dẫn (guided) của Đề 1; các lập trường còn lại vẫn học được. ',
+            retry)
+        }
+        return
+      }
+      handwritingSamples = samples
+      handwritingFailed = false
+      if (!applyHandwriting()) return
+      if (pendingGuidedStance && state.year === '2026' && state.id === 'de1') {
+        state.stance = pendingGuidedStance
+        pendingGuidedStance = null
+        // Nhánh trong hash thuộc lập trường guided; lúc chờ, state bị
+        // ghi đè bằng nhánh của lập trường mặc định tạm hiện nên phải
+        // khôi phục, nếu không hash hợp lệ bị báo sai + reset nhánh.
+        if (pendingGuidedRoutes) {
+          state.route1 = pendingGuidedRoutes.route1
+          state.route2 = pendingGuidedRoutes.route2
+          pendingGuidedRoutes = null
+        }
+        show(null, true)
+      } else {
+        refreshStanceMenu()
+      }
+    })
+}
+// Overlay về muộn chỉ cập nhật nhãn lập trường trong menu; bản thân
+// Language Lab tự nâng cấp qua promise dùng chung, giữ trạng thái bài.
+function refreshStanceMenu() {
+  const bank = bankCache.get(state.year)
+  const topic = bank?.[state.id]
+  if (!topic?.stances || menus[2].disabled) return
+  fillMenu(menus[2],
+    Object.keys(topic.stances).map(s => [s, stanceLabel(s, state.id, state.year)]),
+    state.stance)
+}
+// Overlay chỉ bắt đầu tải sau khi dữ liệu năm đã về (show gọi
+// ensureOverlay) và loadLanguageLabOverlay tự hoãn tới lúc idle,
+// nên 25MB overlay không tranh với lần tải năm/đề đầu tiên. Tải
+// hỏng/timeout không khoá cả phiên: overlayPromise được xoá để lần
+// show/mount tiếp theo thử lại, không truyền null vĩnh viễn.
+function ensureOverlay() {
+  if (overlay || overlayPromise) return
+  overlayPromise = loadLanguageLabOverlay(OVERLAY_URL)
+    .then(loaded => {
+      overlayPromise = null
+      if (loaded) {
+        overlay = loaded
+        refreshStanceMenu()
+      }
+    })
+    .catch(() => { overlayPromise = null })
+}
+function renderShell(message, { retryYear = null } = {}) {
+  guidanceEl.hidden = true
+  lab.setAttribute('aria-busy', String(!retryYear))
+  const shell = document.createElement('div')
+  shell.className = 'lab-shell'
+  shell.setAttribute('role', retryYear ? 'alert' : 'status')
+  shell.textContent = message
+  if (retryYear) {
+    const retry = document.createElement('button')
+    retry.type = 'button'
+    retry.textContent = `Thử tải lại năm ${retryYear}`
+    retry.onclick = () => show()
+    shell.append(document.createElement('br'), retry)
+  }
+  lab.replaceChildren(shell)
+  menus[0].disabled = false
+  for (let i = 1; i < menus.length; i++) {
+    fillMenu(menus[i], [['', retryYear
+      ? `Chưa tải được năm ${retryYear}` : 'Đang tải…']], '')
+    menus[i].disabled = true
+  }
+}
+
+let showGeneration = 0
+let lastShownYear = null
+// fromHash: chỉ lựa chọn đến từ liên kết (tải trang/hashchange) mới
+// báo "không hợp lệ" khi phải reset. Đổi menu năm/đề/lập trường làm
+// lập trường/nhánh cũ không còn tồn tại là reset im lặng theo lựa
+// chọn mới của học viên, không phải liên kết sai.
+async function show(trigger, fromHash = false) {
+  // CLS: notice/guidance đã hiện ở chiều cao nào thì giữ min-height
+  // đó cho các lần show sau; đổi menu làm chúng ngắn đi/biến mất
+  // không kéo Language Lab nhảy lên.
+  for (const el of [notice, guidanceEl]) {
+    if (el.offsetHeight) {
+      el.style.minHeight = `${Math.max(el.offsetHeight,
+        parseFloat(el.style.minHeight) || 0)}px`
+    }
+  }
+  const generation = ++showGeneration
+  // Cảnh báo hash chỉ xoá khi đã thật sự hiện trong notice: tải năm
+  // hỏng/trống không được nuốt mất cảnh báo rồi lần thử lại (không
+  // còn fromHash) im lặng reset lựa chọn trong liên kết.
   const warnings = [...hashWarnings]
-  hashWarnings.length = 0
+  const warningText = () => warnings.length
+    ? `Một số lựa chọn trong liên kết không hợp lệ (${warnings.join('; ')}); đã dùng lựa chọn hợp lệ gần nhất. `
+    : ''
   const yearPick = fillMenu(menus[0], [['2025', '2025'], ['2026', '2026']], state.year)
   state.year = yearPick.value
-  const bank = banks[Number(state.year) - 2025] || {}
+  // Quay lại năm 2026 sau khi đã ở năm khác: thử tải lại handwriting
+  // nếu lần trước hỏng (không tự thử lại ở mỗi lần show trong 2026).
+  const reentered2026 = state.year === '2026'
+    && lastShownYear && lastShownYear !== '2026'
+  lastShownYear = state.year
+  if (state.year === '2026') {
+    ensureHandwriting(reentered2026 && handwritingFailed)
+  }
+  let bank = bankCache.get(state.year)
+  if (!bank) {
+    // Shell trước, dữ liệu sau: menu năm vẫn chọn được trong lúc tải,
+    // kết quả về muộn của lần show cũ bị generation guard bỏ qua.
+    notice.textContent = ''
+    renderShell(`Đang tải dữ liệu năm ${state.year}…`)
+    try {
+      bank = await loadYear(state.year)
+    } catch {
+      if (generation !== showGeneration) return
+      notice.textContent = warningText()
+        + `Không tải được dữ liệu năm ${state.year}. `
+        + 'Kiểm tra kết nối/máy chủ rồi thử lại; năm còn lại vẫn chọn được ở menu Năm.'
+      hashWarnings.length = 0
+      renderShell(`Chưa tải được dữ liệu năm ${state.year}.`,
+        { retryYear: state.year })
+      return
+    }
+    if (generation !== showGeneration) return
+  }
+  bank = bank || {}
+  ensureOverlay()
+  menus.forEach(menu => { menu.disabled = false })
   const topicIds = Object.keys(bank)
   if (!topicIds.length) {
-    notice.textContent = `Năm ${state.year} chưa có đề nào trong dữ liệu.`
-    lab.replaceChildren()
+    notice.textContent = warningText()
+      + `Chưa tải được dữ liệu năm ${state.year}. `
+      + 'Kiểm tra kết nối/máy chủ rồi thử lại; năm còn lại vẫn chọn được ở menu Năm.'
+    hashWarnings.length = 0
+    renderShell(`Chưa tải được dữ liệu năm ${state.year}.`,
+      { retryYear: state.year })
     return
   }
   const idPick = fillMenu(menus[1],
     topicIds.map(id => [id, `Đề ${id.replace(/^de/, '')} — ${bank[id]?.title || id}`]), state.id)
-  if (state.id && !idPick.kept) warnings.push(`đề “${state.id}”`)
+  if (fromHash && state.id && !idPick.kept) warnings.push(`đề “${state.id}”`)
   state.id = idPick.value
   const topic = bank[state.id]
   const stanceIds = Object.keys(topic?.stances || {})
   if (!stanceIds.length) {
-    notice.textContent = `Đề ${state.id} chưa có lập trường nào trong dữ liệu.`
+    notice.textContent = warningText()
+      + `Đề ${state.id} chưa có lập trường nào trong dữ liệu.`
+    hashWarnings.length = 0
+    guidanceEl.hidden = true
     lab.replaceChildren()
     return
   }
-  const stancePick = fillMenu(menus[2], stanceIds.map(s => [s, stanceLabel(s, state.id, state.year)]), state.stance)
-  if (state.stance && !stancePick.kept) warnings.push(`lập trường “${state.stance}”`)
+  // Lập trường guided trong hash đến trước handwriting.json: giữ yêu
+  // cầu chờ, hiện lập trường mặc định tạm thời, không báo hash sai.
+  const wantedStance = (pendingGuidedStance && state.year === '2026'
+    && state.id === 'de1') ? pendingGuidedStance : state.stance
+  const guidedPending = state.year === '2026' && state.id === 'de1'
+    && /^guided-/.test(wantedStance || '')
+    && !stanceIds.includes(wantedStance) && !handwritingApplied
+  pendingGuidedStance = guidedPending ? wantedStance : null
+  if (guidedPending && !pendingGuidedRoutes) {
+    pendingGuidedRoutes = { route1: state.route1, route2: state.route2 }
+  }
+  if (!guidedPending && !pendingGuidedStance) pendingGuidedRoutes = null
+  const stancePick = fillMenu(menus[2], stanceIds.map(s => [s, stanceLabel(s, state.id, state.year)]), wantedStance)
+  if (fromHash && wantedStance && !stancePick.kept && !guidedPending) {
+    warnings.push(`lập trường “${wantedStance}”`)
+  }
   state.stance = stancePick.value
   const stance = topic.stances[state.stance]
+  // Every route in the data is selectable, alternatives included.
+  const routeIds = {
+    body1: Object.keys(stance?.body1 || {}),
+    body2: Object.keys(stance?.body2 || {}),
+  }
+  const labelOf = (section, code) =>
+    routeEntries(stance, section, routeIds[section]).find(([r]) => r === code)?.[1] || code
+  const chosen = {
+    body1: routeIds.body1.includes(state.route1) ? state.route1 : routeIds.body1[0],
+    body2: routeIds.body2.includes(state.route2) ? state.route2 : routeIds.body2[0],
+  }
+  const rules = FORBIDDEN_COMBOS[`${state.year}/${state.id}/${state.stance}`] || []
+  const forbiddenRule = (b1, b2) => rules.find(rule =>
+    rule.body1.includes(b1) && rule.body2.includes(b2))
+  const isForbidden = (b1, b2) => !!forbiddenRule(b1, b2)
+  let comboNotice = ''
+  const matchedRule = forbiddenRule(chosen.body1, chosen.body2)
+  if (matchedRule) {
+    // Respect the menu just changed; move the other body to the first
+    // route that pairs validly. Hash/stance entry moves Body 2. If
+    // the preferred body has no valid route (de108 largely_disagree
+    // Body 2 alternative pairs with no Body 1), move the other body
+    // instead so a forbidden state can never be rendered.
+    let move = trigger === 'route2' ? 'body1' : 'body2'
+    let fixed = routeIds[move].find(code =>
+      move === 'body1' ? !isForbidden(code, chosen.body2) : !isForbidden(chosen.body1, code))
+    if (!fixed) {
+      move = move === 'body1' ? 'body2' : 'body1'
+      fixed = routeIds[move].find(code =>
+        move === 'body1' ? !isForbidden(code, chosen.body2) : !isForbidden(chosen.body1, code))
+    }
+    if (fixed) {
+      comboNotice = `Không ghép “${labelOf('body1', chosen.body1)}” ở Body 1 với ` +
+        `“${labelOf('body2', chosen.body2)}” ở Body 2 vì ${matchedRule.reason}. ` +
+        `Đã chuyển ${move === 'body1' ? 'Body 1' : 'Body 2'} sang “${labelOf(move, fixed)}”.`
+      chosen[move] = fixed
+    }
+  }
+  const disabledBody2 = new Set(rules
+    .filter(rule => rule.body1.includes(chosen.body1))
+    .flatMap(rule => rule.body2))
   for (const [index, key, stateKey] of [[3, 'body1', 'route1'], [4, 'body2', 'route2']]) {
-    const routeIds = Object.keys(stance?.[key] || {}).filter(r => /primary|main|sample/.test(r))
-    const pick = fillMenu(menus[index], routeIds.map(r => [r, routeLabel(r)]), state[stateKey])
-    if (state[stateKey] && !pick.kept) {
-      warnings.push(`nhánh ${key === 'body1' ? 'Body 1' : 'Body 2'} “${state[stateKey]}” không còn ở lập trường này, đã chuyển về “${routeLabel(pick.value)}”`)
+    const entries = routeEntries(stance, key, routeIds[key],
+      key === 'body2' ? disabledBody2 : new Set())
+    const pick = fillMenu(menus[index], entries, chosen[key])
+    // Nhánh của lập trường guided đang chờ handwriting.json thuộc về
+    // lập trường đó, không phải lập trường mặc định tạm hiện: không
+    // báo nhánh không hợp lệ trong lúc chờ.
+    if (fromHash && !guidedPending && state[stateKey] && !routeIds[key].includes(state[stateKey])) {
+      warnings.push(`nhánh ${key === 'body1' ? 'Body 1' : 'Body 2'} “${state[stateKey]}” không còn ở lập trường này, đã chuyển về “${labelOf(key, pick.value)}”`)
     }
     state[stateKey] = pick.value
   }
-  notice.textContent = warnings.length
-    ? `Một số lựa chọn trong liên kết không hợp lệ (${warnings.join('; ')}); đã dùng lựa chọn hợp lệ gần nhất.`
-    : ''
+  const guidance = typeof stance?.route_guidance === 'string' ? stance.route_guidance.trim() : ''
+  guidanceEl.textContent = guidance
+  guidanceEl.hidden = !guidance
+  notice.textContent = [
+    warningText().trim(),
+    comboNotice,
+    guidedPending
+      ? handwritingFailed
+        ? 'Chưa tải được mẫu hướng dẫn (guided) của Đề 1; tạm hiện lập trường mặc định. Liên kết vẫn giữ lập trường guided để thử lại.'
+        : 'Đang tải mẫu hướng dẫn (guided) của Đề 1; tạm hiện lập trường mặc định.'
+      : state.year === '2026' && state.id === 'de1' && handwritingFailed
+        ? 'Chưa tải được mẫu hướng dẫn (guided) của Đề 1; các lập trường còn lại vẫn học được.'
+        : '',
+  ].filter(Boolean).join(' ')
+  if (handwritingFailed && state.year === '2026' && state.id === 'de1'
+      && (guidedPending || notice.textContent.includes('mẫu hướng dẫn'))) {
+    const retry = document.createElement('button')
+    retry.type = 'button'
+    retry.textContent = 'Thử tải lại mẫu hướng dẫn'
+    retry.onclick = () => { ensureHandwriting(true); show(null, true) }
+    notice.append(' ', retry)
+  }
+  hashWarnings.length = 0
   writeHash()
   const rows = {
     ...(stance.intro || {}),
@@ -183,9 +536,24 @@ function show() {
     ...(stance.conclusion || {}),
   }
   // Đổi năm/đề/lập trường/nhánh giữ nguyên tab + đoạn đang học.
+  // Overlay chưa về (hoặc lần tải trước hỏng/timeout): truyền
+  // undefined để Language Lab vẽ bản suy giảm ngay rồi tự nâng cấp
+  // qua promise dùng chung; lần mount này cũng là lần thử tải lại
+  // sau thất bại, không khoá null cho cả phiên.
   languageLab(lab, { ...topic, id: state.id }, new Map(Object.entries(rows)),
     SECTION_LABELS, state.section, state.year, {
-      overlay,
+      overlay: overlay ?? undefined,
+      overlayUrl: OVERLAY_URL,
+      // Nút "Thử tải lại phân tích" trong Language Lab tải thành công
+      // thì đồng bộ overlay ở đây để nhãn lập trường/menu cập nhật,
+      // không chờ lần đổi đề tiếp theo. Tải hỏng thì Language Lab tự
+      // hiện thông báo + nút thử lại trong tab.
+      onOverlayLoaded(loaded) {
+        if (loaded && !overlay) {
+          overlay = loaded
+          refreshStanceMenu()
+        }
+      },
       stanceId: state.stance,
       routeIds: { body1: state.route1, body2: state.route2 },
       initialTab: state.tab,
@@ -199,10 +567,17 @@ function show() {
 
 menus[0].onchange = () => { state.year = menus[0].value; show() }
 menus[1].onchange = () => { state.id = menus[1].value; show() }
-menus[2].onchange = () => { state.stance = menus[2].value; show() }
-menus[3].onchange = () => { state.route1 = menus[3].value; show() }
-menus[4].onchange = () => { state.route2 = menus[4].value; show() }
-window.addEventListener('hashchange', () => { hashWarnings.push(...parseHash()); show() })
-show()
+menus[2].onchange = () => {
+  pendingGuidedStance = null
+  state.stance = menus[2].value
+  show()
+}
+menus[3].onchange = () => { state.route1 = menus[3].value; show('route1') }
+menus[4].onchange = () => { state.route2 = menus[4].value; show('route2') }
+window.addEventListener('hashchange', () => { hashWarnings.push(...parseHash()); show(null, true) })
+// Shell + menu năm trước mọi fetch dữ liệu năm/overlay.
+fillMenu(menus[0], [['2025', '2025'], ['2026', '2026']], state.year)
+renderShell(`Đang tải dữ liệu năm ${state.year}…`)
+show(null, true)
 </script>
 </html>

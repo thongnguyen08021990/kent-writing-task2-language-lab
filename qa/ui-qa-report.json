@@ -1,10 +1,10 @@
 {
-  "base": "http://127.0.0.1:37053/index.html",
+  "base": "http://127.0.0.1:43453/index.html",
   "shots": {
     "390-tab1-paraphrase.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 3274,
+      "scrollHeight": 3670,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/paraphrase/body1",
@@ -23,14 +23,14 @@
         "Liên kết lập luận"
       ],
       "selectedTab": 0,
-      "tiles": 6,
+      "tiles": 7,
       "firstEn": "People have different views about whether teaching international news as a subject in secondary schools is worthwhile or",
       "barHeight": 143
     },
     "390-tab2-vocab.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 10288,
+      "scrollHeight": 10332,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/vocab/body1",
@@ -50,13 +50,13 @@
       ],
       "selectedTab": 1,
       "tiles": 18,
-      "firstEn": "international news /ˌɪntəˈnæʃnəl njuːz/",
+      "firstEn": "international news /ˌɪntəˈnæʃənəl ˈnjuːz/",
       "barHeight": 143
     },
     "390-tab3-structure.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 6108,
+      "scrollHeight": 6018,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -82,7 +82,7 @@
     "390-tab4-linking.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 8524,
+      "scrollHeight": 8310,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/linking/body1",
@@ -108,7 +108,7 @@
     "390-tab3-exercise.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 6216,
+      "scrollHeight": 6126,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -134,7 +134,7 @@
     "390-stance-route-switch.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 12402,
+      "scrollHeight": 11934,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_b_stronger/primary/primary/vocab/body1",
@@ -154,14 +154,14 @@
       ],
       "selectedTab": 1,
       "tiles": 21,
-      "firstEn": "international news /ˌɪntəˈnæʃnəl njuːz/",
+      "firstEn": "international news /ˌɪntəˈnæʃənəl ˈnjuːz/",
       "barHeight": 143,
       "contentChanged": true
     },
     "1440-tab1-paraphrase.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 1841,
+      "scrollHeight": 2054,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/paraphrase/body1",
@@ -180,14 +180,14 @@
         "Liên kết lập luận"
       ],
       "selectedTab": 0,
-      "tiles": 6,
+      "tiles": 7,
       "firstEn": "People have different views about whether teaching international news as a subject in secondary schools is worthwhile or",
       "barHeight": 72
     },
     "1440-tab2-vocab.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 5502,
+      "scrollHeight": 5371,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/vocab/body1",
@@ -207,13 +207,13 @@
       ],
       "selectedTab": 1,
       "tiles": 18,
-      "firstEn": "international news /ˌɪntəˈnæʃnəl njuːz/",
+      "firstEn": "international news /ˌɪntəˈnæʃənəl ˈnjuːz/",
       "barHeight": 72
     },
     "1440-tab3-structure.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 4089,
+      "scrollHeight": 4066,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -239,7 +239,7 @@
     "1440-tab4-linking.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 5336,
+      "scrollHeight": 5221,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/linking/body1",
@@ -265,7 +265,7 @@
     "1440-tab3-exercise.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 4147,
+      "scrollHeight": 4125,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -291,7 +291,7 @@
     "1440-stance-route-switch.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 6139,
+      "scrollHeight": 5879,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_b_stronger/primary/primary/vocab/body1",
@@ -311,24 +311,24 @@
       ],
       "selectedTab": 1,
       "tiles": 21,
-      "firstEn": "international news /ˌɪntəˈnæʃnəl njuːz/",
+      "firstEn": "international news /ˌɪntəˈnæʃənəl ˈnjuːz/",
       "barHeight": 72,
       "contentChanged": true
     },
     "390-stress-de57-vocab.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 11196,
+      "scrollHeight": 12672,
       "hOverflow": false,
       "overflowEls": [],
-      "hash": "#2025/de57/agree/primary//vocab/body1",
+      "hash": "#2025/de57/agree/primary/g7_n10_intl_monitoring/vocab/body1",
       "notice": "",
       "selects": [
         "2025",
         "de57",
         "agree",
         "primary",
-        ""
+        "g7_n10_intl_monitoring"
       ],
       "tabLabels": [
         "Diễn đạt lại",
@@ -337,8 +337,34 @@
         "Liên kết lập luận"
       ],
       "selectedTab": 1,
-      "tiles": 19,
+      "tiles": 21,
       "firstEn": "environmental protection /ɪnˌvaɪrənˈmentəl prəˈtekʃən/",
+      "barHeight": 143
+    },
+    "390-de108-pairing-guidance.png": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 4001,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2025/de108/largely_agree/g7_n28_de108_largely_agree_body1_alternative/g7_n28_de108_largely_agree_body2_alternative/paraphrase/body1",
+      "notice": "",
+      "selects": [
+        "2025",
+        "de108",
+        "largely_agree",
+        "g7_n28_de108_largely_agree_body1_alternative",
+        "g7_n28_de108_largely_agree_body2_alternative"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 0,
+      "tiles": 7,
+      "firstEn": "Good relationships between countries are becoming more important than ever as the world faces more problems that affect ",
       "barHeight": 143
     }
   },
@@ -359,7 +385,7 @@
       },
       "afterReveal": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | ",
       "chosenCount": 3,
-      "assemblyFeedback": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | Chưa đúng: mảnh “argue” phải đứng trước mảnh “that teaching international news as a school subject is a waste of academic time”. Các mảnh cố định giữ nguyên thứ tự tương đối; mảnh đổi vị trí được chỉ chuyển giữa đầu câu và cuối câu.",
+      "assemblyFeedback": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | Chưa đúng: mảnh “argue” phải đứng trước mảnh “that teaching international news as a school subject is a waste of academic time.”. Các mảnh cố định giữ nguyên thứ tự tương đối; mảnh đổi vị trí được chỉ chuyển giữa đầu câu và cuối câu.",
       "afterReset": 0,
       "afterCorrect": "✓ Đúng với câu mẫu. Đáp án được chấp nhận trong bài nhớ lại này: argue · contend · maintain | ",
       "ok": true
@@ -380,11 +406,96 @@
       },
       "afterReveal": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | ",
       "chosenCount": 3,
-      "assemblyFeedback": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | Chưa đúng: mảnh “argue” phải đứng trước mảnh “that teaching international news as a school subject is a waste of academic time”. Các mảnh cố định giữ nguyên thứ tự tương đối; mảnh đổi vị trí được chỉ chuyển giữa đầu câu và cuối câu.",
+      "assemblyFeedback": "Đáp án trong câu mẫu: argue. Biến thể cũng được chấp nhận trong bài nhớ lại này: contend · maintain. Động từ chính đi với mệnh đề that ngay sau chỗ trống. | Chưa đúng: mảnh “argue” phải đứng trước mảnh “that teaching international news as a school subject is a waste of academic time.”. Các mảnh cố định giữ nguyên thứ tự tương đối; mảnh đổi vị trí được chỉ chuyển giữa đầu câu và cuối câu.",
       "afterReset": 0,
       "afterCorrect": "✓ Đúng với câu mẫu. Đáp án được chấp nhận trong bài nhớ lại này: argue · contend · maintain | ",
       "ok": true
     }
   },
-  "consoleErrors": []
+  "consoleErrors": [],
+  "de108Pairing": {
+    "largelyAgreeCross12": {
+      "selects": [
+        "2025",
+        "de108",
+        "largely_agree",
+        "g7_n28_de108_largely_agree_body1_primary",
+        "g7_n28_de108_largely_agree_body2_primary"
+      ],
+      "notice": "Không ghép “Hướng 1 — rủi ro lan nhanh và rộng hơn trước” ở Body 1 với “Hướng 2 — dù vậy, quan hệ quốc tế tốt ngày càng trở nên quan trọng vì các vấn đề toàn cầu ngày nay đòi hỏi hành động tập thể” ở Body 2 vì Hướng 1 ở Body 1 ghép với Hướng 2 ở Body 2 lặp lại ý hành động tập thể; hãy ghép Hướng 1 với Hướng 1 hoặc Hướng 2 với Hướng 2. Đã chuyển Body 2 sang “Hướng 1 — thể chế vẫn cần tin cậy lẫn nhau”.",
+      "guidance": "Cách ghép hai thân bài: ghép Hướng 1 ở thân bài 1 (rủi ro xuyên biên giới lan nhanh và rộng) với Hướng 1 ở thân bài 2 (thể chế vẫn cần tin cậy lẫn nhau), hoặc Hướng 2 ở thân bài 1 (quan hệ tốt chỉ là một trong nhiều điều kiện) với Hướng 2 ở thân bài 2 (dù vậy, vấn đề toàn cầu đòi hỏi hành động tập thể). Tránh ghép chéo: Hướng 1 thân bài 1 với Hướng 2 thân bài 2 lặp lại ý hành động tập thể, còn Hướng 2 thân bài 1 với Hướng 1 thân bài 2 lặp lại ý thể chế và lòng tin.",
+      "guidanceHidden": false,
+      "body2Disabled": [
+        "g7_n28_de108_largely_agree_body2_alternative"
+      ],
+      "hash": "#2025/de108/largely_agree/g7_n28_de108_largely_agree_body1_primary/g7_n28_de108_largely_agree_body2_primary/paraphrase/body1",
+      "ok": true
+    },
+    "largelyAgreeValid22": {
+      "selects": [
+        "2025",
+        "de108",
+        "largely_agree",
+        "g7_n28_de108_largely_agree_body1_alternative",
+        "g7_n28_de108_largely_agree_body2_alternative"
+      ],
+      "notice": "",
+      "guidance": "Cách ghép hai thân bài: ghép Hướng 1 ở thân bài 1 (rủi ro xuyên biên giới lan nhanh và rộng) với Hướng 1 ở thân bài 2 (thể chế vẫn cần tin cậy lẫn nhau), hoặc Hướng 2 ở thân bài 1 (quan hệ tốt chỉ là một trong nhiều điều kiện) với Hướng 2 ở thân bài 2 (dù vậy, vấn đề toàn cầu đòi hỏi hành động tập thể). Tránh ghép chéo: Hướng 1 thân bài 1 với Hướng 2 thân bài 2 lặp lại ý hành động tập thể, còn Hướng 2 thân bài 1 với Hướng 1 thân bài 2 lặp lại ý thể chế và lòng tin.",
+      "guidanceHidden": false,
+      "body2Disabled": [
+        "g7_n28_de108_largely_agree_body2_primary"
+      ],
+      "hash": "#2025/de108/largely_agree/g7_n28_de108_largely_agree_body1_alternative/g7_n28_de108_largely_agree_body2_alternative/paraphrase/body1",
+      "ok": true
+    },
+    "menuPickMovesBody1": {
+      "selects": [
+        "2025",
+        "de108",
+        "largely_agree",
+        "g7_n28_de108_largely_agree_body1_alternative",
+        "g7_n28_de108_largely_agree_body2_alternative"
+      ],
+      "notice": "Không ghép “Hướng 1 — rủi ro lan nhanh và rộng hơn trước” ở Body 1 với “Hướng 2 — dù vậy, quan hệ quốc tế tốt ngày càng trở nên quan trọng vì các vấn đề toàn cầu ngày nay đòi hỏi hành động tập thể” ở Body 2 vì Hướng 1 ở Body 1 ghép với Hướng 2 ở Body 2 lặp lại ý hành động tập thể; hãy ghép Hướng 1 với Hướng 1 hoặc Hướng 2 với Hướng 2. Đã chuyển Body 1 sang “Hướng 2 — quan hệ quốc tế tốt chỉ là một trong nhiều điều kiện cần thiết để hành động toàn cầu có hiệu quả”.",
+      "guidance": "Cách ghép hai thân bài: ghép Hướng 1 ở thân bài 1 (rủi ro xuyên biên giới lan nhanh và rộng) với Hướng 1 ở thân bài 2 (thể chế vẫn cần tin cậy lẫn nhau), hoặc Hướng 2 ở thân bài 1 (quan hệ tốt chỉ là một trong nhiều điều kiện) với Hướng 2 ở thân bài 2 (dù vậy, vấn đề toàn cầu đòi hỏi hành động tập thể). Tránh ghép chéo: Hướng 1 thân bài 1 với Hướng 2 thân bài 2 lặp lại ý hành động tập thể, còn Hướng 2 thân bài 1 với Hướng 1 thân bài 2 lặp lại ý thể chế và lòng tin.",
+      "guidanceHidden": false,
+      "body2Disabled": [
+        "g7_n28_de108_largely_agree_body2_primary"
+      ],
+      "hash": "#2025/de108/largely_agree/g7_n28_de108_largely_agree_body1_alternative/g7_n28_de108_largely_agree_body2_alternative/paraphrase/body1",
+      "ok": true
+    },
+    "largelyDisagreeAltBody2": {
+      "selects": [
+        "2025",
+        "de108",
+        "largely_disagree",
+        "primary",
+        "primary"
+      ],
+      "notice": "Không ghép “Chính — quan hệ quốc tế luôn quan trọng từ xưa” ở Body 1 với “Thay thế — tôi cho rằng mức độ quan trọng của hợp tác quốc tế đã từng rất cao khi ngoại giao có thể quyết định hòa bình hoặc xung đột lớn” ở Body 2 vì hướng Thay thế ở Body 2 không ghép được với hướng nào ở Body 1, bài sẽ thiếu ý thể chế và lợi ích quốc gia; Body 2 cần hướng Chính. Đã chuyển Body 2 sang “Chính — thể chế bảo đảm phối hợp khi quan hệ nguội”.",
+      "guidance": "Cách ghép hai thân bài: dùng hướng Chính ở cả hai thân bài (quan hệ quốc tế luôn quan trọng, thể chế bảo đảm phối hợp khi quan hệ nguội), hoặc mở đầu bằng hướng Thay thế nhượng bộ ở thân bài 1 (vấn đề toàn cầu đòi hỏi hành động chung) rồi đáp lại bằng hướng Chính ở thân bài 2. Tránh ghép hướng Chính ở thân bài 1 với hướng Thay thế ở thân bài 2, vì cả hai đều nói ngoại giao xưa nay đã quyết định hòa bình và xung đột; tránh ghép hai hướng Thay thế vì bài sẽ thiếu ý thể chế và lợi ích quốc gia.",
+      "guidanceHidden": false,
+      "body2Disabled": [
+        "g7_n28_de108_largely_disagree_body2_alternative"
+      ],
+      "hash": "#2025/de108/largely_disagree/primary/primary/paraphrase/body1",
+      "ok": true
+    },
+    "completelyAgreeAnyPairing": {
+      "selects": [
+        "2025",
+        "de108",
+        "completely_agree",
+        "g7_n28_de108_completely_agree_body1_alternative",
+        "g7_n28_de108_completely_agree_body2_alternative"
+      ],
+      "notice": "",
+      "guidance": "Cả hai thân bài đều khẳng định quan hệ quốc tế quan trọng hơn bao giờ hết: thân bài 1 chọn một trong hai hướng về rủi ro xuyên biên giới mà không nước nào tự xử lý được, thân bài 2 chọn Hướng 1 (quan hệ tốt làm hiệp ước và thể chế hiệu quả) hoặc Hướng 2 (hợp tác ổn định cho thương mại và chuỗi cung ứng). Mọi cách ghép một hướng mỗi thân bài đều mạch lạc; không dùng cả hai hướng của cùng một thân bài vì chúng nhắc lại cùng một ý.",
+      "guidanceHidden": false,
+      "body2Disabled": [],
+      "hash": "#2025/de108/completely_agree/g7_n28_de108_completely_agree_body1_alternative/g7_n28_de108_completely_agree_body2_alternative/paraphrase/body1",
+      "ok": true
+    }
+  }
 }

@@ -5,9 +5,20 @@
 // được merge tạm để validate sớm đúng schema sẽ render.
 import { topics } from './lab-topics.js'
 import {
-  FUNCTION_TABLE, LINKER_LEXICON, classifyRecord, clozeAccepts, detectLinker, functionForTitle,
-  findCueOccurrences, maskClozeAnswers, normalizeAnswer, normalizeOverlay, shuffleChunks,
-  checkAssemblyOrder, spanIsSafe,
+  FUNCTION_TABLE, LINKER_LEXICON, SLOT_TYPE_LABELS, assembleChunkText,
+  assemblySentenceParts, buildNearSynonym, classifyRecord, clozeAccepts,
+  correctClozeHintVi, deriveByGerundMovable, deriveMovableAdjuncts,
+  deriveRelationToPrev,
+  derivedFunctionTitle, detectLinker, isEmbeddedScopeMovable,
+  deriveRelation, functionForTitle, findCueOccurrences, hasAuthorWeighing,
+  hasAuthorHeadWeighing, hasWeighingEvidence, isAttributedHead,
+  isAuthorSynthesisHead, isFragmentExample, prevIsMixedEffects,
+  isIdeaDuplicate, isMainRouteCode,
+  makeFrame, maskClozeAnswers, normalizeAnswer, normalizeOverlay,
+  numberedFramePattern, slotChipTexts,
+  routeMenuEntries, safeSubstitutionTest, shuffleChunks, weighingFallback,
+  checkAssemblyOrder, spanIsSafe, isGeneralClaimExample,
+  semanticFunctionOverride,
 } from './language-lab.js'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
@@ -17,6 +28,10 @@ const errors = []
 const warnings = []
 const fail = msg => errors.push(msg)
 const warn = msg => warnings.push(msg)
+// Ý (idea) là gist tiếng Việt cho học viên: không để shorthand/meta tiếng
+// Anh (View A, best way, proportionate, personal touch…) lọt vào. Từ vay
+// mượn đã Việt hoá (internet, online, video, carbon…) không thuộc lớp này.
+const IDEA_ENGLISH_META = /\b(view|vs|some|important|way|vertical|horizontal|only|people|main|best|vital|effort|alternatives?|growth|venue|agree|more|short-haul|schooling|should|stopped|sprawl|purpose|anyone|create|safeguards|low-rise|hedge|science|overcrowded|outweigh|leftovers|equal|often|impossible|fully|responsible|responsibility|basic|accessible|proportionate|nothing|public support|expansion|free entitlement|intro|carers|workload|burnout|overtime|importance|health promotion|most|ever|worsen|interest|income-linked payments|personal touch|coaching)\b/i
 
 /* ---------------- Đếm cấu trúc (giữ nguyên assert cũ) ---------------- */
 assert.equal(Object.keys(topics).length, 270)
@@ -27,7 +42,10 @@ const addCanonical = (year, topicId, stanceId, section, routeId, slot, record, t
   canonical.set(`${year}/${topicId}/${stanceId}/${section}/${route}/${slot}`,
     { year, topicId, stanceId, section, routeId: route, slot, record, topic })
 }
-for (const [year, n, p, b] of [[2025, 115, 289, 1440], [2026, 155, 339, 1380]]) {
+// Round-27: 2025 branches 1440 -> 1442 (de52 completely_disagree
+// body2 gained two alternative mitigation routes; profiles 289
+// unchanged, recount verified in round27_sync phase B).
+for (const [year, n, p, b] of [[2025, 115, 289, 1442], [2026, 155, 339, 1380]]) {
   const data = readJson(`${year}.json`)
   banks[year] = data
   assert.equal(Object.keys(data).length, n)
@@ -95,10 +113,11 @@ for (const [pair, count] of titleCounts) {
 }
 // Systemic pass (mọi route): cue nguyên văn biên từ, idea gist != vi,
 // không placeholder/undefined/null trong trường hiển thị.
-let ideaEqualsVi = 0, placeholderRecords = 0
+let ideaEqualsVi = 0, placeholderRecords = 0, ideaEnglishMeta = 0
 for (const entry of canonical.values()) {
   const r = entry.record
   if (String(r.idea || '').trim() === String(r.vi || '').trim()) ideaEqualsVi++
+  if (IDEA_ENGLISH_META.test(String(r.idea || ''))) ideaEnglishMeta++
   if (/(\b(undefined|null|TODO|TBD|placeholder|lorem ipsum)\b|\[NP\])/i.test(
     [r.en, r.vi, r.idea, r.title, r.structure].join(' '))) placeholderRecords++
 }
@@ -108,8 +127,9 @@ const cueTotals = Object.values(cueStats).reduce((a, x) => ({
 if (cueTotals.emptyWords) fail(`words rỗng: ${cueTotals.emptyWords} record (systemic pass phải suy cue attested)`)
 if (cueTotals.invalidCues) fail(`cue không nguyên văn biên từ: ${cueTotals.invalidCues}`)
 if (ideaEqualsVi) fail(`idea trùng vi: ${ideaEqualsVi} record`)
+if (ideaEnglishMeta) fail(`idea còn meta/shorthand tiếng Anh: ${ideaEnglishMeta} record`)
 if (placeholderRecords) fail(`placeholder/undefined/null: ${placeholderRecords} record`)
-console.log('systemic:', { ideaEqualsVi, placeholderRecords, ...cueTotals })
+console.log('systemic:', { ideaEqualsVi, ideaEnglishMeta, placeholderRecords, ...cueTotals })
 console.log('classifier:', { records: canonical.size, unknownFn, reviewFn, titles: titleCounts.size })
 console.log('cue coverage:', cueStats)
 
@@ -143,18 +163,33 @@ const ENUMS = {
   function: ['paraphrase', 'stance', 'topic_sentence', 'reason', 'additional_reason',
     'mechanism', 'specification', 'example', 'evidence', 'consequence', 'comparison',
     'concession', 'weighing', 'limitation', 'additional_aspect', 'wider_significance',
-    'clarification', 'link_back', 'synthesis', 'conclusion'],
+    'clarification', 'link_back', 'synthesis',
+    // Round-29: Khuyến nghị = recommendation (relation solution).
+    'recommendation', 'conclusion'],
   modifiers: ['concession', 'comparison', 'condition', 'contrast', 'addition'],
   relationToPrev: ['restatement', 'stance_forecast', 'reason', 'mechanism', 'specification',
     'example', 'evidence', 'consequence', 'addition', 'contrast', 'concession',
-    'comparison', 'weighing', 'limitation', 'synthesis', 'conclusion', 'sequence'],
+    'comparison', 'weighing', 'limitation', 'synthesis', 'conclusion', 'sequence',
+    // Round-26 JS relations: integrated body1 attributed head opens
+    // the first view (topic_view, 64 heads) and a body2 head titled
+    // (giải pháp) introduces the solution (solution, 3 heads).
+    'topic_view', 'solution'],
   transform: ['lexical_substitution', 'voice_change', 'nominalisation', 'clause_restructure',
     'word_class_change', 'quantifier_preserved', 'attribution_change', 'scope_preserved'],
   nearSynonymRelation: ['substitutable_in_context', 'narrower', 'broader',
     'related_not_substitutable', 'register_variant'],
   clozeTarget: ['linker', 'verb_pattern', 'collocation_head', 'preposition'],
   slotType: ['noun_phrase', 'clause', 'verb_ing', 'bare_infinitive', 'to_infinitive',
-    'adjective_phrase', 'adverbial', 'prepositional_phrase'],
+    'adjective_phrase', 'adverbial', 'prepositional_phrase', 'verb_phrase', 'content',
+    'indirect_question', 'reduced_indirect_question', 'relative_to_infinitive'],
+}
+// Chip loại cụm hiển thị cho học viên phải khớp đúng tập slot type được
+// validator chấp nhận: type mới mà thiếu nhãn chip (hoặc ngược lại) là lỗi.
+if (JSON.stringify([...ENUMS.slotType].sort())
+    !== JSON.stringify(Object.keys(SLOT_TYPE_LABELS).sort())) {
+  fail(`ENUMS.slotType lệch SLOT_TYPE_LABELS (chip): ${
+    ENUMS.slotType.filter(t => !SLOT_TYPE_LABELS[t]).join(',') || '-'} / ${
+    Object.keys(SLOT_TYPE_LABELS).filter(t => !ENUMS.slotType.includes(t)).join(',') || '-'}`)
 }
 const BANNED_IPA = ['ɐ', 'ɛ'] // ký tự hệ eSpeak cũ, không thuộc hệ BrE từ điển đã chốt
 // Overlay schema spec: strict. Overlay chuyển từ fragments pilot: các thiếu
@@ -220,38 +255,63 @@ function checkAssembly(assembly, en, where) {
     const groupIds = Array.isArray(group) ? group : group?.ids || Object.keys(group?.variants || group?.forms || {})
     for (const id of groupIds) if (!ids.includes(id)) fail(`${where}: movable/equivalent tham chiếu id lạ: ${id}`)
   }
-  // Movable chunks may only sit at an end of the sentence (see
-  // checkAssemblyOrder): at most two of them (one initial, one final),
-  // each originally at an end, no duplicates, and the original order
-  // itself must be accepted.
-  const movableIds = (assembly.movable || []).flatMap(g => g?.ids || [])
-  if (movableIds.length > 2) {
-    fail(`${where}: tối đa 2 chunk movable (một ở đầu, một ở cuối), hiện ${movableIds.length}`)
+  // Movable groups may only sit at an end of the sentence (see
+  // checkAssemblyOrder): at most two groups (one initial, one final),
+  // each originally a contiguous block at an end, no duplicate ids,
+  // and the original order itself must be accepted.  Round-27: a
+  // group may span two chunks (split if-clause "If some of them can
+  // switch without losing access" + "to work," derived by
+  // deriveMovableAdjuncts, 5 records), so contiguity is checked per
+  // group, not per chunk id.
+  const movableGroups = assembly.movable || []
+  const movableIds = movableGroups.flatMap(g => g?.ids || [])
+  if (movableGroups.length > 2) {
+    fail(`${where}: tối đa 2 nhóm movable (một ở đầu, một ở cuối), hiện ${movableGroups.length}`)
   }
   if (new Set(movableIds).size !== movableIds.length) {
     fail(`${where}: chunk movable bị trùng id`)
   }
-  for (const id of movableIds) {
-    const pos = ids.indexOf(id)
-    if (pos !== 0 && pos !== ids.length - 1) {
-      fail(`${where}: chunk movable không ở đầu/cuối câu gốc: ${id}`)
+  for (const group of movableGroups) {
+    const gids = group?.ids || []
+    const positions = gids.map(id => ids.indexOf(id))
+    const contiguousAtEnd = positions.length
+      && positions.every((pos, i) => pos === positions[0] + i)
+      && (positions[0] === 0
+        || positions[positions.length - 1] === ids.length - 1)
+    if (!contiguousAtEnd) {
+      fail(`${where}: nhóm movable không ở đầu/cuối câu gốc: ${gids.join('+')}`)
     }
   }
   if (chunks.length && !checkAssemblyOrder(assembly, ids).ok) {
     fail(`${where}: trật tự gốc không được checkAssemblyOrder chấp nhận`)
   }
   // Movable only for frontable subordinate/adverbial chunks: coordinate
-  // but/and/or clauses and when-clauses never move (meaning/attachment
-  // changes), and a final while-contrast clause does not front.
+  // but/and/or/yet/so clauses never move (meaning/attachment changes).
+  // Round-27: when/while adjuncts DO move -- deriveMovableAdjuncts in
+  // language-lab.js derives them conservatively (complete finite
+  // main-clause adjunct at an end, not reduced/embedded/list-cut;
+  // 532 derived adjunct groups integrated, 247 when + 132 final-while
+  // among them), and fronting/trailing such an adjunct is the natural
+  // equivalent order the assembly exercise must accept.  The old
+  // blanket when/final-while ban contradicted that derivation and
+  // failed 382 derived groups; coordinate clauses stay banned.
   for (const group of assembly.movable || []) {
-    for (const id of group?.ids || []) {
+    const gids = group?.ids || []
+    // Round-30: mảnh "and…" là vế thứ hai của mệnh đề because bị
+    // cắt hai mảnh, movable theo nhóm với mảnh because ngay trước
+    // nó ("…because practical services support independence" +
+    // "and modern communication helps them stay connected") thì
+    // hợp lệ; mệnh đề đẳng lập đứng một mình vẫn bị cấm.
+    const becauseSplitGroup = gids.length === 2
+      && /^because\b/i.test(
+        chunks.find(c => c.id === gids[0])?.text || '')
+    for (const id of gids) {
       const chunk = chunks.find(c => c.id === id)
       if (!chunk) continue
-      if (/^(but|and|or|yet|so|when|whenever)\b/i.test(chunk.text)) {
-        fail(`${where}: chunk movable không hợp lệ (mệnh đề đẳng lập/when): “${chunk.text}”`)
-      }
-      if (chunks[chunks.length - 1]?.id === id && /^while\b/i.test(chunk.text)) {
-        fail(`${where}: mệnh đề while cuối câu không được đưa lên đầu: “${chunk.text}”`)
+      if (/^(but|and|or|yet|so)\b/i.test(chunk.text)
+          && !(becauseSplitGroup && id === gids[1]
+            && /^and\b/i.test(chunk.text))) {
+        fail(`${where}: chunk movable không hợp lệ (mệnh đề đẳng lập): “${chunk.text}”`)
       }
     }
   }
@@ -282,7 +342,8 @@ function checkAssembly(assembly, en, where) {
 
 let overlayRecords = 0, unmatchedRecords = 0, vocabRecords = 0, relationRecords = 0, clozeCount = 0, assemblyCount = 0
 let clozeVariants = 0, clozeNull = 0, assemblyNull = 0, assemblyMovable = 0, assemblyAltOrders = 0
-let functionMismatch = 0
+let functionMismatch = 0, weighingFallbackAllowed = 0, weighingChecked = 0
+let derivedOverrideAllowed = 0
 const DEV_META = /(sau vá|lỗi gốc|\bfinding\s+(?:P[012]|\d)|\bP[012]\s+gốc|\bF\d{2,}\b|\bpilot\b|xem position|dữ liệu gốc|không tự thêm|ghi nhận thiếu|eSpeak|IPA cũ|\[NP\]|body[12]\/|forecast_to_body1)/i
 const checkDevMeta = (text, where) => {
   if (text && DEV_META.test(String(text))) {
@@ -363,6 +424,38 @@ if (overlay) {
     }
     return null
   }
+  // Câu ngay trước trong cùng lập trường (ngữ cảnh stanceContext
+  // của normalizeOverlay) cho derivedFunctionTitle: on-the-side
+  // sau câu nêu cả hai mặt là cụ thể hóa, không phải lý do.
+  const prevEnByKey = new Map()
+  if (existsSync('academic-v2.json')) {
+    for (const prompt of readJson('academic-v2.json').prompts || []) {
+      for (const [stanceId, stance] of
+        Object.entries(prompt.stances || {})) {
+        const slots = stance.slots || []
+        const headOf = sec => slots.find(x => x.section === sec
+          && x.slot === (sec === 'body1' ? 'b1s1' : 'b2s1'))
+        for (const slot of slots) {
+          const route = (slot.section === 'body1'
+            || slot.section === 'body2') ? (slot.route || '*') : '-'
+          const sameRoute = slots.filter(x => x.section === slot.section
+            && ((x.route || '*') === route || route === '-'))
+          const idx = sameRoute.findIndex(x => x.slot === slot.slot)
+          let prevEn = ''
+          if (idx > 0) prevEn = sameRoute[idx - 1].en || ''
+          else if (slot.slot === 'b2s1') prevEn = headOf('body1')?.en || ''
+          else if (slot.slot === 'b1s1') {
+            prevEn = slots.find(x => x.slot === 'intro2')?.en || ''
+          } else if (slot.section === 'body2') {
+            prevEn = headOf('body2')?.en || ''
+          }
+          prevEnByKey.set(
+            `${prompt.year}/${prompt.id}/${stanceId}/`
+            + `${slot.section}/${route}/${slot.slot}`, prevEn)
+        }
+      }
+    }
+  }
   for (const [key, ov] of Object.entries(overlay.records)) {
     const entry = resolveEntry(key)
     if (!entry) { failOrWarn(`overlay.records khoá chưa khớp dữ liệu gốc: ${key}`); unmatchedRecords++; continue }
@@ -370,7 +463,33 @@ if (overlay) {
     const record = effectiveRecord(entry, ov)
     if (!ENUMS.function.includes(ov.function)) failOrWarn(`${key}: function bắt buộc và phải hợp lệ: ${ov.function}`)
     const tableFn = functionForTitle(record.section, record.title || '')
-    if (tableFn && ov.function && tableFn !== ov.function) functionMismatch++
+    // Function overlay phải khớp derivation ngữ nghĩa từ chính câu
+    // nguồn (derivedFunctionTitle, cùng logic normalizeOverlay dùng
+    // để dựng record): title "Cân trọng lượng" không bằng chứng cân
+    // hạ xuống fallback của câu; minh họa chen giữa câu là example
+    // dù title ghi lý do/cụ thể hóa/hệ quả; lý do phản bác bằng
+    // however chen giữa là comparison/contrast; cơ chế tự giới hạn
+    // bằng vế but là limitation/comparison; "Tổng hợp hai phía"
+    // ngoài integrated là consequence/limitation; on-the-side sau
+    // câu hai mặt là specification. Round-29: 47 record thuộc các
+    // lớp override có bằng chứng trong câu này (example 24,
+    // synthesis-downgrade 7, mechanism-but 10, however-reason 5,
+    // on-side 1) — khớp derivation thì không phải mismatch, lệch
+    // derivation mới là mismatch. Khai weighing khi câu không có
+    // bằng chứng cân vẫn là mismatch.
+    if (tableFn === 'weighing' || ov.function === 'weighing') weighingChecked++
+    const derived = derivedFunctionTitle(entry.record.section,
+      entry.record.title || '', entry.record.en,
+      entry.record.title || '', key.split('/')[2],
+      prevEnByKey.get(key) || '')
+    if (ov.function === 'weighing' && !hasWeighingEvidence(record.en)) {
+      functionMismatch++
+    } else if (ov.function && derived.fn !== ov.function) {
+      functionMismatch++
+    } else if (tableFn && ov.function && tableFn !== ov.function) {
+      if (tableFn === 'weighing') weighingFallbackAllowed++
+      else derivedOverrideAllowed++
+    }
     for (const m of ov.modifiers || []) {
       if (!ENUMS.modifiers.includes(m)) fail(`${key}: modifier không hợp lệ: ${m}`)
     }
@@ -383,6 +502,11 @@ if (overlay) {
     if ('linker' in ov && ov.linker !== null) {
       if (!ov.linker.span) fail(`${key}: linker thiếu span (không có từ nối thì ghi linker: null)`)
       else checkSpan(record.en, ov.linker.span, `${key}.linker`)
+    }
+    for (const ideaText of [ov.idea, ov.corrected?.idea]) {
+      if (ideaText && IDEA_ENGLISH_META.test(String(ideaText))) {
+        fail(`${key}: idea overlay còn meta/shorthand tiếng Anh: “${String(ideaText).slice(0, 120)}”`)
+      }
     }
     for (const [i, ref] of (ov.reference || []).entries()) {
       if (ref.span) checkSpan(record.en, ref.span, `${key}.reference[${i}]`)
@@ -486,7 +610,11 @@ if (overlay) {
     if (String(r.structure || '').trim() === String(r.en || '').trim()) verbatimFrames++
     const ideaTokens = String(r.idea || '').toLowerCase().match(/[\w']+/g) || []
     const viTokens = String(r.vi || '').toLowerCase().match(/[\w']+/g) || []
-    if (normText(r.vi).startsWith(normText(r.idea))
+    // Cắt cụt = tiền tố THẬT SỰ ngắn hơn vi. Idea bằng nguyên vi (chỉ
+    // khác dấu chấm cuối) là câu hoàn chỉnh trùng bản dịch — UI ẩn
+    // idea trùng vi (isIdeaDuplicate), không phải idea bị cắt giữa câu.
+    if ((normText(r.idea) && normText(r.vi).startsWith(normText(r.idea))
+          && normText(r.idea) !== normText(r.vi))
         || (ideaTokens.length && ideaTokens.length < viTokens.length
             && ideaTokens.every((t, i) => t === viTokens[i]))) truncatedIdeas++
     for (const cue of r.words || []) {
@@ -690,7 +818,11 @@ if (overlay) {
                   || (['and', 'or'].includes(prev)
                     && beforeWords.slice(-8).some(w => BE.includes(w))))
               const nounHomograph =
-                (original === 'claim' && DETERMINERS.has(prev))
+                // 'some claim.' (2025 de105 intro1): quantifier
+                // subject + verb, not determiner + noun.
+                (original === 'claim' && DETERMINERS.has(prev)
+                  && !['some', 'many', 'few', 'several', 'all',
+                    'both', 'more', 'most'].includes(prev))
                 || (original === 'study' && nxt === 'habits')
                 || (original === 'pay' && nxt === 'packet')
                 || (original === 'support'
@@ -773,8 +905,10 @@ if (overlay) {
   }
 
   const indexSource = readFileSync('index.html', 'utf8')
-  if (indexSource.includes('(${code})') || indexSource.includes("default: 'Mặc định'")) {
-    fail('index.html: menu còn hiển thị mã stance/route thô hoặc nhãn Mặc định')
+  if (indexSource.includes('(${code})') || indexSource.includes("default: 'Mặc định'")
+      || indexSource.includes('Thay thế (biên tập')
+      || !indexSource.includes('routeMenuEntries')) {
+    fail('index.html: menu còn mã stance/route thô, nhãn Mặc định hoặc meta biên tập')
   }
   if (readFileSync('language-lab.js', 'utf8').includes('Đã loại')) {
     fail('language-lab.js: Tab 2 còn bookkeeping “Đã loại...”')
@@ -789,8 +923,13 @@ console.log('overlay:', {
   coveragePct: canonical.size ? +(100 * overlayRecords / canonical.size).toFixed(2) : 0,
   vocabRecords, relationRecords, clozeCount, clozeVariants, clozeNull,
   assemblyCount, assemblyMovable, assemblyAltOrders, assemblyNull,
-  functionMismatch, unmatchedRecords,
+  functionMismatch, weighingFallbackAllowed, weighingChecked,
+  derivedOverrideAllowed,
+  unmatchedRecords,
 })
+if (functionMismatch) {
+  fail(`function lệch title ngoài fallback cân-không-bằng-chứng: ${functionMismatch}`)
+}
 
 if (overlay && overlayRecords) {
   if (!clozeCount) fail('clozeCount phải > 0: chưa có overlay cloze nào')
@@ -801,9 +940,4145 @@ if (overlay && overlayRecords) {
 
 /* ---------------- Khẳng định âm: logic cũ đã bị xoá ---------------- */
 const labSource = readFileSync('language-lab.js', 'utf8')
+// 'const phrases'/'const patterns' không còn trong danh sách cấm: đó là
+// biến local chứa regex anchor, không phải bảng logic cũ.
 for (const banned of ['One key point is that', 'has attracted attention', 'public transit',
-  'const equivalents', 'const phrases', 'const patterns']) {
+  'const equivalents']) {
   assert(!labSource.includes(banned), `language-lab.js còn chứa logic cũ: ${banned}`)
+}
+
+/* ------------- Guards: JS-derived invariants (data unchanged) ------------- */
+if (overlay) {
+  let badIntro2 = 0, badDiscussHead = 0, badFrame = 0, badSubstitutable = 0
+  let discussHeadsChecked = 0, integratedHeadsChecked = 0
+  let emptyPitfalls = 0
+  const resolveGuardEntry = key => {
+    if (canonical.has(key)) return canonical.get(key)
+    const parts = key.split('/')
+    if (parts[4] === '*') {
+      for (const route of ['primary', 'sample']) {
+        const candidate = [...parts.slice(0, 4), route, parts[5]].join('/')
+        if (canonical.has(candidate)) return canonical.get(candidate)
+      }
+      const prefix = `${parts.slice(0, 4).join('/')}/`
+      for (const [candidateKey, entry] of canonical) {
+        if (candidateKey.startsWith(prefix)
+            && candidateKey.endsWith(`/${parts[5]}`)) return entry
+      }
+    }
+    return null
+  }
+  for (const stanceOv of Object.values(overlay.stances)) {
+    for (const line of stanceOv.paraphrase?.pitfallsVi || []) {
+      if (!String(line || '').trim()) emptyPitfalls++
+    }
+  }
+  for (const [key, ov] of Object.entries(overlay.records)) {
+    const [, , stanceId, section, , slot] = key.split('/')
+    if (slot === 'intro2' && ov.relationToPrev !== 'stance_forecast') badIntro2++
+    if (/^(view_[ab]_stronger|integrated)$/.test(stanceId)
+        && (slot === 'b1s1' || slot === 'b2s1')) {
+      discussHeadsChecked++
+      const entry = resolveGuardEntry(key)
+      const en = ov.corrected?.en || entry?.record?.en || ''
+      const title = entry?.record?.title || ''
+      const explicitConcession = /nhượng bộ|phía đối lập/i.test(title)
+        || /^\s*(admittedly|it is true that|granted|although|even though)\b/i
+          .test(en)
+      const contrastMark = /^\s*(however|nevertheless|nonetheless|in contrast|by contrast|on the other hand|on the positive side|on the negative side)\b/i
+        .test(en) || /\bnevertheless\b/i.test(en)
+        || /[,;]\s*(however|nonetheless),/i.test(en)
+      const onSide = /^\s*on the (positive|negative) side\b/i.test(en)
+      if (stanceId === 'integrated') {
+        integratedHeadsChecked++
+        // Integrated: hai thân là hai thành phần của tổng hợp, không
+        // mặc định nhượng bộ/cân trọng lượng. Thân 1 quy chiếu phía
+        // thứ nhất (Supporters/Critics/Those who… argue…, title quan
+        // điểm A/phía được nêu tên) = topic_view (mở quan điểm thứ
+        // nhất, round-26: 64 đầu thân), không quy chiếu = thành phần
+        // A (addition); thân 2 = thành phần còn lại (contrast khi quy
+        // chiếu phía kia/từ nối tương phản, addition khi bổ sung,
+        // synthesis khi người viết tự tích hợp hai phía, solution khi
+        // title ghi (giải pháp), specification khi "on the ... side"
+        // cụ thể hoá một mặt đã nêu). Chỉ dấu hiệu nhượng bộ rõ mới
+        // là concession, chỉ người viết tự cân ở đầu đoạn
+        // (hasAuthorHeadWeighing) mới là weighing. Thứ tự khớp
+        // deriveRelationToPrev trong language-lab.js.
+        const intro2En = overlay.records[
+          key.replace(/\/body[12]\/[^/]+\/(b1s1|b2s1)$/,
+            '/intro/-/intro2')]?.corrected?.en || ''
+        const body1En = overlay.records[
+          key.replace(/\/body2\/([^/]+)\/b2s1$/,
+            '/body1/$1/b1s1')]?.corrected?.en || ''
+        const expected = onSide
+          ? (prevIsMixedEffects(slot === 'b1s1' ? intro2En : body1En)
+            ? 'specification' : 'contrast')
+          : slot === 'b2s1' && isAuthorSynthesisHead(en) ? 'synthesis'
+          : slot === 'b2s1' && /\(giải pháp\)/i.test(title) ? 'solution'
+          : slot === 'b1s1' && explicitConcession ? 'concession'
+          : hasAuthorHeadWeighing(en) ? 'weighing'
+          : slot === 'b2s1' && explicitConcession ? 'concession'
+          : slot === 'b1s1' && (isAttributedHead(en)
+              || /quan điểm a|phía được nêu tên/i.test(title))
+            ? 'topic_view'
+          : slot === 'b1s1' ? 'addition'
+          : (contrastMark || isAttributedHead(en)) ? 'contrast'
+          : 'addition'
+        if (ov.relationToPrev !== expected) badDiscussHead++
+      } else {
+        // view_*_stronger: thân 1 phía yếu hơn được nhượng bộ; thân 2
+        // chỉ là weighing khi chính câu đầu đoạn tự cân
+        // (hasAuthorHeadWeighing: outweigh/so sánh hơn + than/on
+        // balance/...), không có bằng chứng thì là contrast với phía
+        // nhượng bộ — cấu trúc lập trường tự nó không phải bằng chứng.
+        if (slot === 'b1s1' && ov.relationToPrev !== 'concession') {
+          badDiscussHead++
+        }
+        if (slot === 'b2s1') {
+          const expected = onSide ? 'contrast'
+            : /\(giải pháp\)/i.test(title) ? 'solution'
+            : hasAuthorHeadWeighing(en) ? 'weighing'
+            : explicitConcession ? 'concession' : 'contrast'
+          if (ov.relationToPrev !== expected) badDiscussHead++
+        }
+      }
+    }
+    const pattern = ov.frame?.pattern || ''
+    // Giới từ kép trong pattern hiển thị và slot content bị gán NP mặc định.
+    if (/\b(of|for|with|from|in|on|by|under|over|against|between|among|through|during|about|into)\s+\[cụm giới từ/i
+        .test(pattern)) badFrame++
+    for (const frameSlot of ov.frame?.slots || []) {
+      if (/^(luận điểm chính của đoạn|lý do trực tiếp của luận điểm|hệ quả trực tiếp của cơ chế đã nêu|trường hợp cụ thể minh họa luận điểm|chi tiết cụ thể hóa ý chung|cơ chế vận hành của luận điểm|tổng hợp hai thân bài.*|phạm vi và lượng từ của đề giữ nguyên|lập trường \+ mức độ)$/
+          .test(frameSlot.labelVi || '') && frameSlot.type === 'noun_phrase') badFrame++
+    }
+    if (/\bbecause\s*\[/i.test(pattern) && !/\bbecause of\s*\[/i.test(pattern)) {
+      const brackets = [...pattern.matchAll(/\[([^\]]+)\]/g)]
+      const becauseAt = brackets.findIndex(m => /\bbecause\s*$/
+        .test(pattern.slice(0, m.index).trimEnd().toLowerCase().slice(-12)))
+      const becauseSlot = (ov.frame?.slots || [])[becauseAt]
+      // because [NP chủ ngữ] + động từ hữu hạn ngay sau slot trong
+      // pattern ("because [thiết bị số] are faster") là cụm danh từ
+      // chủ ngữ, không phải mệnh đề; because [lý do] đứng một mình
+      // mới phải là mệnh đề đầy đủ. Chủ ngữ bị tách khỏi động từ bởi
+      // segment bổ nghĩa ("because [chủ ngữ của mệnh đề lý do] + who
+      // [mệnh đề quan hệ] + [động từ chính + phần còn lại...]",
+      // "... + such as [ví dụ] + [động từ chính...]") vẫn là NP chủ
+      // ngữ của mệnh đề lý do đó, với điều kiện slot động từ chính
+      // của chính mệnh đề ấy đứng sau trong cùng pattern.
+      const followingWord = becauseAt >= 0
+        ? (pattern.slice(brackets[becauseAt].index
+            + brackets[becauseAt][0].length).trim().toLowerCase()
+          .match(/^[a-z']+/) || [''])[0] : ''
+      const splitSubject = becauseSlot?.type === 'noun_phrase'
+        && /^chủ ngữ của mệnh đề/.test(becauseSlot.labelVi || '')
+        && (ov.frame?.slots || []).slice(becauseAt + 1)
+          .some(s => /^động từ chính \+ phần còn lại của mệnh đề/
+            .test(s.labelVi || ''))
+      // Token-aligned [nội dung] after because masks only the first
+      // content run of the because-clause subject ("because
+      // [nội dung] funding supports...", "because [nội dung]
+      // clinical roles require..."): the slot is that subject NP
+      // fragment, and the retained anchor after it carries the rest
+      // of the subject plus the finite verb. That is a correct NP
+      // chip, not a because-clause mislabelled as NP. A because
+      // slot with no finite verb anywhere after it in the pattern
+      // is still flagged.
+      const afterBecause = becauseAt >= 0
+        ? pattern.slice(brackets[becauseAt].index
+            + brackets[becauseAt][0].length) : ''
+      const finiteAfter = /\b(can|could|may|might|must|should|will|would|shall|is|are|was|were|has|have|does|did|cannot)\b/i
+        .test(afterBecause)
+        || /\b[a-z]+(s|es)\b/i.test(afterBecause)
+        || /\b(give|make|create|require|observe|practise|enable|replace|impose|provide|attract|delay|slow|reward|add|leave|help|allow|cause|lead|show|mean|keep|bring|take|need|feel|seem|become|remain|depend|reflect|shape|build|gain|lose|live|use|travel|matter|influence|affect|determine)\b/i
+          .test(afterBecause)
+      // Same subject-NP fragment when makeFrame types the masked
+      // run as its attributive adjective ("because [tính từ bổ
+      // nghĩa] records can provide...", "because [nội dung]
+      // economic gaps create..."): adjective chip + retained
+      // subject head + finite verb is correct.
+      const subjectModifier = ((becauseSlot?.type === 'adjective_phrase'
+          && ['nội dung', 'tính từ bổ nghĩa'].includes(becauseSlot.labelVi))
+        || (becauseSlot?.type === 'content'
+          && ['sở hữu cách bổ nghĩa', 'từ chỉ số lượng bổ nghĩa',
+            'từ chỉ lượng bổ nghĩa', 'chủ ngữ phối hợp: nội dung',
+            // Danh từ bổ nghĩa của đầu cụm chủ ngữ nằm ngoài slot
+            // ("because [university] funding supports…"): cùng
+            // lớp với tính từ/sở hữu/số lượng bổ nghĩa ở trên,
+            // không phải mệnh đề lý do bị gán sai loại. Round-29
+            // chip nhiều token bổ nghĩa ("because [broad car]
+            // restrictions can…", "because [weak community]
+            // support leaves…") mang nhãn cụm danh từ bổ nghĩa,
+            // cùng lớp mảnh chủ ngữ này (badFrame 2 là false
+            // positive của guard, frame đúng).
+            'danh từ bổ nghĩa', 'cụm danh từ bổ nghĩa']
+            .includes(becauseSlot.labelVi)))
+        && finiteAfter
+      // Round-24 chip typing fixed the de73/de135 residuals
+      // ("because children observe..." subject NP, "because
+      // [online] study enables..." attributive adjective); no
+      // per-record exemption remains (round24 guard asserts both).
+      // Nhãn "cụm danh từ chủ ngữ" của makeFrame + động từ hữu hạn
+      // đứng sau trong pattern ("because [rehabilitation] better
+      // reflects…", "because [expansion] based on … destroys…")
+      // cũng là cụm chủ ngữ của mệnh đề lý do, cùng lớp với các
+      // mảnh chủ ngữ ở trên (round-26 badFrame x2 là false
+      // positive của guard, frame đúng).
+      const subjectNp = splitSubject || subjectModifier
+        || (becauseSlot?.type === 'noun_phrase'
+          && (['can', 'could', 'may', 'might', 'must', 'should', 'will',
+            'would', 'shall', 'is', 'are', 'was', 'were', 'has', 'have',
+            'cannot', 'require', 'matter', 'provide', 'need', 'become',
+            'remain', 'attract', 'travel', 'shape', 'build', 'gain',
+            'lose', 'live', 'reflect', 'depend', 'create', 'use']
+            .includes(followingWord) || /(s|es)$/.test(followingWord)
+            || (becauseSlot.labelVi === 'nội dung' && finiteAfter)
+            || (becauseSlot.labelVi === 'cụm danh từ chủ ngữ'
+              && finiteAfter)))
+      if (becauseSlot && becauseSlot.type !== 'clause' && !subjectNp) badFrame++
+    }
+  }
+  const nearSynonyms = []
+  for (const topicOv of Object.values(overlay.topics)) {
+    for (const item of topicOv.vocab || []) {
+      if (item.nearSynonym) nearSynonyms.push([item, item.exampleEn])
+    }
+    if (topicOv.topicVocab?.nearSynonym) nearSynonyms.push([topicOv.topicVocab, ''])
+  }
+  for (const [item, exampleEn] of nearSynonyms) {
+    const ns = item.nearSynonym
+    if (ns.relation !== 'substitutable_in_context') continue
+    if (!ns.substitutionTest
+        || /can replace .* without changing the claim/.test(ns.substitutionTest)
+        || /\ban\s+[bcdfgjklmnpqrstvwxyz]/i.test(ns.substitutionTest)
+        || /\ba\s+[aeiou]/i.test(ns.substitutionTest.replace(/\ba\s+(uni|use|user|eu|one|once)/gi, ''))) {
+      badSubstitutable++
+    }
+    void exampleEn
+  }
+  if (badIntro2) fail(`intro2 relationToPrev phải là stance_forecast: ${badIntro2}`)
+  if (badDiscussHead) fail(`đầu thân discuss/integrated sai quan hệ (view: concession/weighing/solution; integrated: topic_view/addition/contrast trừ nhượng bộ/cân có bằng chứng): ${badDiscussHead}`)
+  if (badFrame) fail(`frame còn giới từ kép/content bị gán noun_phrase/because không phải clause: ${badFrame}`)
+  if (badSubstitutable) fail(`substitutable_in_context thiếu câu thử thay an toàn/mạo từ sai: ${badSubstitutable}`)
+  if (emptyPitfalls) fail(`pitfalls rỗng chưa bị lọc: ${emptyPitfalls}`)
+  console.log('js-derived guards:', { badIntro2, badDiscussHead,
+    discussHeadsChecked, integratedHeadsChecked, badFrame,
+    badSubstitutable, emptyPitfalls })
+  // Frame typing theo complement thật + assembly casing + By-movable +
+  // nhãn route: guard toàn corpus cho các lớp lỗi fresh-sample.
+  let badDoublePrep = 0, atAdjModifierAllowed = 0
+  let badToTyping = 0, badRatherThan = 0, badThan = 0
+  let badWhileBut = 0, badAssembleCase = 0, badByMovable = 0, byMovable = 0
+  let assembleCaseChecked = 0
+  const PROPER_OK = new Set(['I', 'January', 'February', 'March', 'April',
+    'May', 'June', 'July', 'August', 'September', 'October', 'November',
+    'December', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday',
+    'Saturday', 'Sunday', 'English', 'Vietnamese', 'British', 'American',
+    'European', 'Asian', 'African', 'Australian', 'French', 'German',
+    'Spanish', 'Italian', 'Japanese', 'Korean', 'Chinese', 'Indian',
+    'Western', 'Earth', 'Internet', 'Olympic', 'Olympics', 'London',
+    'Paris', 'Shakespeare', 'Picasso', 'Guernica', 'Jamaica', 'Kenya',
+    'Puerto', 'Rico', 'Christmas', 'Easter', 'Ramadan'])
+  const uniqueComplement = (en, phrase) => {
+    const re = new RegExp(`\\b${phrase.replace(/ /g, '\\s+')}\\s+([A-Za-z][A-Za-z'-]*)`, 'gi')
+    const hits = [...String(en || '').matchAll(re)]
+    return hits.length === 1 ? hits[0][1].toLowerCase() : null
+  }
+  for (const ov of Object.values(overlay.records)) {
+    const en = ov.corrected?.en || ''
+    if (ov.frame?.pattern && en) {
+      const frame = makeFrame(ov.frame.pattern, en)
+      if (/\b(of|for|with|from|in|on|at|by|under|over|against|between|among|through|during|about|into|to)\s+\[cụm giới từ/i
+          .test(frame.pattern)) badDoublePrep++
+      ;[...frame.pattern.matchAll(/\[([^\]]+)\]/g)].forEach((m, i) => {
+        const before = frame.pattern.slice(0, m.index).trim().toLowerCase()
+        const type = frame.slots[i]?.type
+        if (/\b(linked|related|connected|contribute|respond|suited|access|according) to$/.test(before)
+            && type === 'to_infinitive') badToTyping++
+        if (/rather than$/.test(before)) {
+          const next = uniqueComplement(en, 'rather than')
+          if (next && /^(in|on|at|for|with|from|by|through|during)$/.test(next)
+              && type !== 'prepositional_phrase') badRatherThan++
+          if (next && next.endsWith('ing') && type !== 'verb_ing') badRatherThan++
+          if (next && /^(a|an|the|this|that|these|those)$/.test(next)
+              && type !== 'noun_phrase') badRatherThan++
+        } else if (/\bthan$/.test(before)) {
+          const next = uniqueComplement(en, 'than')
+          if (next && /^(in|on|at|for|with|from|by|through|during)$/.test(next)
+              && type !== 'prepositional_phrase') badThan++
+          if (next && /^(it|they|we|he|she)$/.test(next)
+              && type !== 'clause') badThan++
+          if (next === 'ever' && type !== 'adverbial') badThan++
+        }
+        if (/\b(while|but)$/.test(before)) {
+          const phrase = before.endsWith('while') ? 'while' : 'but'
+          const next = uniqueComplement(en, phrase)
+          if (phrase === 'but' && next
+              && /^(in|on|at|for|with|from|by)$/.test(next)
+              && type !== 'prepositional_phrase') badWhileBut++
+          // V-ing gerund ("while continuing to use…") không phải mệnh đề;
+          // V-ing bổ nghĩa chủ ngữ ("while struggling learners receive…")
+          // thì mệnh đề là đúng nên guard chỉ xét gerund + to/giới từ.
+          const gerund = next && next.endsWith('ing')
+            && new RegExp(`\\b${phrase}\\s+${next}\\s+(to|for|with|from|in|on|by)\\b`, 'i').test(en)
+          if (gerund && type === 'clause') badWhileBut++
+        }
+        if (/\bat$/.test(before) && type !== 'noun_phrase') {
+          // "at [tính từ bổ nghĩa] rates" (at different rates): slot là
+          // tính từ bổ nghĩa đứng trước danh từ đầu cụm sau at, không
+          // phải giới từ kép — chỉ cho phép đúng dạng này (nhãn tính từ
+          // + danh từ ngay sau slot trong pattern); at + PP/clause/
+          // content… vẫn bị flag.
+          const afterSlot = frame.pattern.slice(m.index + m[0].length)
+            .trim().toLowerCase()
+          const followingNoun = (afterSlot.match(/^[a-z][a-z'-]*/) || [''])[0]
+          const atAdjModifier = ((type === 'adjective_phrase'
+              && /tính từ/.test(m[1]))
+            || (type === 'content'
+              && /^(sở hữu cách|từ chỉ số lượng|từ chỉ lượng) bổ nghĩa$/
+                .test(m[1]))) && followingNoun
+            && !['is', 'are', 'was', 'were', 'can', 'could', 'will',
+              'would', 'should', 'may', 'might', 'must', 'and', 'but',
+              'or', 'to', 'for', 'with', 'from', 'in', 'on', 'by']
+              .includes(followingNoun)
+          if (atAdjModifier) atAdjModifierAllowed++
+          else badDoublePrep++
+        }
+      })
+    }
+    const assemblies = Array.isArray(ov.assembly) ? ov.assembly
+      : ov.assembly ? [ov.assembly] : []
+    for (const assembly of assemblies) {
+      const chunks = assembly.chunks || []
+      for (const chunk of chunks) {
+        const starter = (String(chunk.text || '').trim()
+          .match(/^([A-Z][a-z]+)\b/) || [])[1]
+        if (!starter) continue
+        assembleCaseChecked++
+        const assembled = assembleChunkText(
+          ['Although costs rise,', chunk.text], en)
+        const afterComma = (assembled.match(/,\s+([A-Z][a-z]+)\b/) || [])[1]
+        if (afterComma && !PROPER_OK.has(afterComma)) badAssembleCase++
+      }
+      const movableIds = new Set((assembly.movable || [])
+        .flatMap(g => g.ids || []))
+      const first = chunks[0], last = chunks[chunks.length - 1]
+      const ids = chunks.map(c => c.id)
+      if (first && /^by\s+[a-z]+ing\b/i.test(first.text)
+          && /,\s*$/.test(first.text)) {
+        byMovable++
+        if (!movableIds.has(first.id)
+            || !checkAssemblyOrder(assembly,
+              [...ids.slice(1), first.id]).ok) badByMovable++
+      }
+      if (last && last !== first && /^by\s+[a-z]+ing\b/i.test(last.text)
+          && movableIds.has(last.id)) {
+        const fixed = ids.filter(id => !movableIds.has(id))
+        const others = ids.filter(id => movableIds.has(id) && id !== last.id)
+        if (!checkAssemblyOrder(assembly,
+          [last.id, ...fixed, ...others]).ok) badByMovable++
+      }
+    }
+  }
+  if (badDoublePrep) fail(`frame còn giới từ kép (kể cả At [cụm giới từ…]): ${badDoublePrep}`)
+  if (badToTyping) fail(`linked/related/access… to bị gán to_infinitive: ${badToTyping}`)
+  if (badRatherThan) fail(`rather than + PP/V-ing/NP bị gán sai loại: ${badRatherThan}`)
+  if (badThan) fail(`than + PP/mệnh đề/ever bị gán sai loại: ${badThan}`)
+  if (badWhileBut) fail(`while/but + V-ing/PP bị gán mệnh đề: ${badWhileBut}`)
+  if (badAssembleCase) fail(`assembleChunkText còn chữ hoa từ thông thường sau dấu phẩy: ${badAssembleCase}`)
+  if (!assembleCaseChecked) fail('assembleChunkText corpus guard không kiểm được mảnh nào')
+  if (badByMovable) fail(`By+V-ing hoàn chỉnh chưa movable/trật tự tương đương bị từ chối: ${badByMovable}`)
+  if (!byMovable) fail('không có By+V-ing đầu câu nào trong corpus để guard movable')
+  console.log('frame/assembly guards:', { badDoublePrep,
+    atAdjModifierAllowed, badToTyping,
+    badRatherThan, badThan, badWhileBut, badAssembleCase,
+    assembleCaseChecked, badByMovable, byMovable })
+
+  // Nhãn route mọi menu 2025+2026: phân biệt, có nội dung, không meta
+  // biên tập; primary/*_main trong cùng menu không trùng nhãn.
+  let badRouteLabels = 0, routeMenus = 0, primaryMainMenus = 0
+  for (const bank of Object.values(banks)) {
+    for (const topic of Object.values(bank)) {
+      for (const stance of Object.values(topic.stances || {})) {
+        for (const section of ['body1', 'body2']) {
+          const routeIds = Object.keys(stance[section] || {})
+          if (!routeIds.length) continue
+          routeMenus++
+          const entries = routeMenuEntries(stance, section, routeIds)
+          const labels = entries.map(([, label]) => label)
+          if (new Set(labels).size !== labels.length) badRouteLabels++
+          for (const label of labels) {
+            if (/editorial_2026|biên tập 2026|\(biên tập\)|\bg7_|depth_/i.test(label)) badRouteLabels++
+            if (routeIds.length > 1 && !label.includes(' — ')) badRouteLabels++
+            // Nhãn hoàn chỉnh: không dấu ba chấm cắt cụt, không kết thúc
+            // bằng từ treo giữa cụm, không meta tiếng Anh.
+            if (/(?:…|\.\.\.)\s*$/.test(label)) badRouteLabels++
+            if (IDEA_ENGLISH_META.test(label)) badRouteLabels++
+            const lastWord = label.trim().split(/\s+/).pop()?.toLowerCase()
+            if (['và', 'của', 'cho', 'trong', 'giữa', 'với', 'để', 'là',
+              'mà', 'như', 'khi', 'nếu', 'vì', 'từ', 'ở'].includes(lastWord)) {
+              badRouteLabels++
+            }
+          }
+          const mains = entries.filter(([code]) => isMainRouteCode(code))
+          if (mains.length > 1) {
+            primaryMainMenus++
+            if (new Set(mains.map(([, l]) => l)).size !== mains.length) badRouteLabels++
+          }
+        }
+      }
+    }
+  }
+  if (badRouteLabels) fail(`nhãn route trùng/meta/thiếu nội dung: ${badRouteLabels}`)
+  console.log('route label guards:', { badRouteLabels, routeMenus, primaryMainMenus })
+
+  // Round-7 vocab/hint guards: fragment examples, exact vocab fixes,
+  // quoted hint phrases verbatim, passive "It is argued that…",
+  // while-conjunction hints, [chủ thể] slot typing, movable if nested
+  // in because, substitutable downgrade contradictions, and the
+  // broader/narrower direction for shortened condition subjects.
+  if (existsSync('academic-v2.json')) {
+    const academic = readJson('academic-v2.json')
+    let fragmentVocab = 0, exactVocab = 0, quotedHint = 0, arguedHint = 0
+    let whileHint = 0, subjectClauseSlot = 0, movableIfBecause = 0
+    let topicDowngrade = 0, explicitDowngrade = 0
+    const promptOf = (year, id) => academic.prompts.find(
+      p => p.year === year && p.id === id)
+    const vocabOf = (year, id, idx) => promptOf(year, id)
+      ?.tab2_vocabulary?.[idx]
+    if (vocabOf(2026, 'de128', 1)?.ipa_br !== '/ə ˈdiːkriːs ɪn kraɪm/')
+      exactVocab++  // noun stress, not verb /dɪˈkriːs/
+    if (/can develop/.test(vocabOf(2026, 'de38', 7)?.example_en || ''))
+      exactVocab++
+    if (/a powerful work motivation/.test(
+      vocabOf(2026, 'de80', 3)?.example_en || '')) exactVocab++
+    if (vocabOf(2025, 'de87', 0)?.vi !== 'làm việc từ xa') exactVocab++
+    for (const prompt of academic.prompts) {
+      for (const item of prompt.tab2_vocabulary || []) {
+        if (isFragmentExample(item.example_en)) fragmentVocab++
+      }
+      if (prompt.topic_pair_correction?.relation
+          === 'substitutable_in_context') {
+        const rendered = overlay.topics[`${prompt.year}/${prompt.id}`]
+          ?.topicVocab?.nearSynonym
+        if (rendered?.relation !== 'substitutable_in_context'
+            || !rendered?.substitutionTest) topicDowngrade++
+      }
+      for (const stance of Object.values(prompt.stances || {})) {
+        for (const entry of stance.tab3_sentence_structure || []) {
+          const cloze = entry.cloze
+          if (cloze) {
+            const quoted = String(cloze.hintVi || '')
+              .match(/“([^”]+)”/)
+            if (quoted && !entry.example_en.toLowerCase()
+                .includes(quoted[1].toLowerCase())) quotedHint++
+            if (cloze.span.text.toLowerCase() === 'argued'
+                && String(cloze.hintVi || '')
+                  .startsWith('Động từ chính')) arguedHint++
+            if (cloze.span.text.toLowerCase() === 'while'
+                && String(cloze.hintVi || '')
+                  .startsWith('Động từ')) whileHint++
+          }
+          for (const slot of entry.frame?.slots || []) {
+            if (/^chủ thể/.test(slot.label || '')
+                && slot.type === 'clause') subjectClauseSlot++
+          }
+          const parts = Array.isArray(entry.assembly)
+            ? entry.assembly : entry.assembly ? [entry.assembly] : []
+          for (const part of parts) {
+            const byId = new Map((part.chunks || [])
+              .map(c => [c.id, c]))
+            for (const group of part.movable || []) {
+              const text = (group.ids || [])
+                .map(id => byId.get(id)?.text || '').join(' ')
+              const idxs = (group.ids || []).map(id =>
+                (part.chunks || []).findIndex(c => c.id === id))
+              const before = (part.chunks || [])
+                .slice(0, Math.min(...idxs))
+                .map(c => c.text).join(' ')
+              // Only a plain if-clause nested inside an unclosed
+              // because-clause is rescoped by fronting. An even-if
+              // concessive adjunct after a comma-closed because
+              // clause ("... because skills can be developed,
+              // even if levels differ") fronts without rescope.
+              if (/^\s*if\b/i.test(text)
+                  && /\bbecause\b/i.test(before)
+                  && !/[,;]\s*$/.test(before.trim())) {
+                movableIfBecause++
+              }
+            }
+          }
+        }
+      }
+    }
+    for (const topicOv of Object.values(overlay.topics)) {
+      const items = [...(topicOv.vocab || []),
+        ...(topicOv.topicVocab ? [topicOv.topicVocab] : [])]
+      for (const item of items) {
+        const ns = item.nearSynonym
+        if (!ns || ns.relation !== 'related_not_substitutable') continue
+        const stripped = String(ns.constraintVi || '')
+          .replace(/[^.;]*không thay[^.;]*/gi, '')
+        const explicit = /thay (nhau )?(được|thế được)/i.test(stripped)
+          && !/thay (nhau )?(được|thế được) (khi|trong hầu hết|trong nhiều|phần lớn|ở đa số|trong phần lớn)/i
+            .test(stripped)
+        if (explicit) explicitDowngrade++
+      }
+    }
+    // Shortened condition subjects must not invert broader/narrower.
+    const relationOf = (key, term) => (overlay.topics[key]?.vocab || [])
+      .find(item => item.term === term)?.nearSynonym?.relation
+    if (relationOf('2026/de19', 'cultural exchange') !== 'narrower')
+      exactVocab++
+    if (relationOf('2026/de136', 'the impact of news coverage')
+        !== 'broader') exactVocab++
+    if (fragmentVocab) fail(`ví dụ vocab còn là mảnh câu/mệnh lệnh: ${fragmentVocab}`)
+    if (exactVocab) fail(`vocab exact round7 bị hồi quy (de128/de38/de80/de87/de19/de136): ${exactVocab}`)
+    if (quotedHint) fail(`hint trích cụm không nguyên văn trong câu: ${quotedHint}`)
+    if (arguedHint) fail(`argued bị động bị gán động từ chính: ${arguedHint}`)
+    if (whileHint) fail(`while bị gán động từ: ${whileHint}`)
+    if (subjectClauseSlot) fail(`slot [chủ thể] bị gán clause: ${subjectClauseSlot}`)
+    if (movableIfBecause) fail(`if/even if lồng trong because còn movable: ${movableIfBecause}`)
+    if (topicDowngrade) fail(`topic substitutable bị hạ nhãn mâu thuẫn condition: ${topicDowngrade}`)
+    if (explicitDowngrade) fail(`condition nói thay được nhưng nhãn related: ${explicitDowngrade}`)
+    console.log('round7 vocab/hint guards:', { fragmentVocab, exactVocab,
+      quotedHint, arguedHint, whileHint, subjectClauseSlot,
+      movableIfBecause, topicDowngrade, explicitDowngrade })
+  }
+}
+
+  // Round-8 guards: by-gerund movable chỉ subject-controlled, formula
+  // however/but order + nhãn chip while/think/before, cloze to-infinitive,
+  // fake by+V-ing, vocab de87/de84/de39/de20 + condition wrong phrase,
+  // alt idea fragments, titles de53/de35.
+  if (existsSync('academic-v2.json')) {
+    const academic = readJson('academic-v2.json')
+    let byDerived = 0, badByDerived = 0, fakeByFormula = 0
+    let howeverOrder = 0, badChipLabel = 0, clozeToInf = 0, badClozeTo = 0
+    const promptOf = (year, id) => academic.prompts.find(
+      p => p.year === year && p.id === id)
+    const vocabTerm = (year, id, term) => promptOf(year, id)
+      ?.tab2_vocabulary?.find(v => v.term === term)
+    const checkFormula = (en, structure) => {
+      if (!structure) return
+      if (/by \+ V-ing/.test(structure)
+          && !/\bby\s+[a-z]+ing\b/i.test(en || '')) fakeByFormula++
+      // Học viên thấy frame đã derive (makeFrame), không thấy formula
+      // gốc: guard however quét pattern hiển thị. Formula gốc ghi
+      // "+ however [vế đối lập]" cho cả however đầu câu 2, sau dấu
+      // chấm phẩy và giữa câu sau chủ ngữ; derivation phải viết lại
+      // đúng ba vị trí đó, còn sót "+ however [" ở pattern hiển thị
+      // mới là dạy sai trật tự.
+      const frame = makeFrame(structure, en || '')
+      if (/\+ however \[/.test(frame.pattern)) howeverOrder++
+      ;[...frame.pattern.matchAll(/\[([^\]]+)\]/g)].forEach((m, i) => {
+        const before = frame.pattern.slice(0, m.index).trim().toLowerCase()
+        const type = frame.slots[i]?.type
+        if (/\bhowever$/.test(before) && type === 'content') badChipLabel++
+        // but + VP chung chủ ngữ vẫn là vế đối lập; chỉ NP/AdjP mới
+        // không được gọi là vế.
+        if (/\bbut$/.test(before) && /^vế đối lập/.test(m[1])
+            && ['noun_phrase', 'adjective_phrase'].includes(type))
+          badChipLabel++
+        if (/\bwhile$/.test(before) && /^mệnh đề/.test(m[1])
+            && type === 'verb_ing') badChipLabel++
+        if (/\b(think|believe)$/.test(before) && /^quan điểm/.test(m[1])
+            && type === 'clause') badChipLabel++
+        if (/\bbefore$/.test(before) && /^mốc thời gian/.test(m[1])
+            && type === 'clause') badChipLabel++
+      })
+    }
+    const bankSlotList = []
+    for (const [year, bank] of Object.entries(banks))
+      for (const [id, topic] of Object.entries(bank))
+        for (const stance of Object.values(topic.stances || {}))
+          for (const section of Object.values(stance || {}))
+            for (const route of Object.values(section || {})) {
+              if (route?.en) bankSlotList.push({ year: +year, id, s: route })
+              else for (const s of Object.values(route || {}))
+                if (s?.en) bankSlotList.push({ year: +year, id, s })
+            }
+    for (const { s } of bankSlotList) checkFormula(s.en, s.structure)
+    for (const prompt of academic.prompts)
+      for (const stance of Object.values(prompt.stances || {})) {
+        for (const s of stance.slots || []) checkFormula(s.en, s.structure)
+        for (const e of stance.tab3_sentence_structure || []) {
+          checkFormula(e.example_en, e.formula)
+          const c = e.cloze
+          if (c && /\bto\s+$/i.test(e.example_en.slice(0, c.span.start))) {
+            // Gợi ý học viên thấy là correctClozeHintVi đã derive,
+            // không phải hintVi gốc trong dữ liệu.
+            const hintVi = correctClozeHintVi(c, e.example_en)
+            if (hintVi.startsWith('Động từ nguyên mẫu sau “to”')) clozeToInf++
+            else if (/^Động từ (kết hợp với|chính (kết hợp với|đi với mệnh đề that))/
+                .test(hintVi)) badClozeTo++
+            if (c.span.text.endsWith('ing')
+                && hintVi.includes('nguyên mẫu')) badClozeTo++
+          }
+          const parts = Array.isArray(e.assembly) ? e.assembly
+            : e.assembly ? [e.assembly] : []
+          for (const part of parts) {
+            const before = new Set((part.movable || [])
+              .flatMap(g => g.ids || []))
+            const derived = deriveByGerundMovable(part)
+            for (const g of derived.movable || [])
+              for (const id of g.ids || []) if (!before.has(id)) {
+                byDerived++
+                const idx = part.chunks.findIndex(x => x.id === id)
+                const rest = part.chunks.filter((_, i) => i !== idx)
+                  .map(x => x.text).join(' ')
+                if (/\bthat\s+[^.]*\b(can|could|should|will|would|is|are|was|were|has|have)\b/i
+                    .test(rest)
+                    || /\b(because|even though)\b/i.test(rest)
+                    || /\b(caused|measured|developed|shaped|chosen|made|usable|uninfluenced|manipulation|means)\s*$/i
+                      .test(rest.trim())
+                    // Chủ ngữ trừu tượng purpose/aim… + be + to V không
+                    // kiểm soát gerund; merely/simply/solely cuối phần
+                    // cố định sẽ bị bỏ rơi khi đưa cụm by lên đầu; cụm by
+                    // sau than là bổ ngữ so sánh, không movable.
+                    || /\b(purpose|aim|goal|function|objective|role|intention)\b[^.]*\b(is|are|was|were)\s+to\s+[a-z]+/i
+                      .test(rest)
+                    || /\b(merely|simply|solely)\s*$/i.test(rest.trim())
+                    || /\bthan\s*$/i.test(rest.trim())) badByDerived++
+              }
+          }
+        }
+      }
+    let exactRound8 = 0
+    const pair87 = promptOf(2025, 'de87')?.topic_pair_correction
+    if (pair87?.term !== 'working from home'
+        || pair87?.near_synonym !== 'remote work'
+        || pair87?.vi !== 'làm việc tại nhà') exactRound8++
+    if (topics['2025-de87']?.[0] !== 'working from home'
+        || topics['2025-de87']?.[3] !== 'remote work') exactRound8++
+    if (vocabTerm(2025, 'de87', 'remote work')?.usage_kind !== 'expansion'
+        || vocabTerm(2025, 'de87', 'working from home')?.usage_kind
+          !== 'in_sentence') exactRound8++
+    if (vocabTerm(2026, 'de84', 'viewing duration')?.ipa_br
+        !== '/ˈvjuːɪŋ djʊˈreɪʃən/') exactRound8++
+    if (!/\bproportionate\b/.test(
+      vocabTerm(2025, 'de39', 'proportionate')?.example_en || ''))
+      exactRound8++
+    if ((vocabTerm(2026, 'de20', 'supply chains')?.example_vi || '')
+        .includes('sản xuất trong nước')) exactRound8++
+    for (const [year, id, term, head] of [
+      [2025, 'de5', 'household goods', 'Goods for the home'],
+      [2025, 'de6', 'household waste', 'Waste from homes'],
+      [2025, 'de64', 'charitable aid', 'Aid from charities'],
+      [2025, 'de71', 'non-essential flights', 'Unnecessary flights'],
+    ]) if (!String(vocabTerm(year, id, term)
+        ?.near_synonym_conditions || '').startsWith(head)) exactRound8++
+    if (JSON.stringify(academic).includes('bank BrE')) exactRound8++
+    const OLD_IDEAS = new Set([
+      'Hệ quả: Đối với độc giả thị lực kém',
+      'Minh họa: Chẳng hạn, tại một địa điểm linh thiêng',
+      'Kiểm tra định kỳ có thể nhận diện người lái có kiến thức',
+      'Hệ quả: Vì thế, giấy chứng nhận đạt bài kiểm tra có thể chẳng',
+      'Lý do trực tiếp: Mối quan hệ hoặc bản sắc phù hợp',
+      'Truyền thống lợi: chuẩn mực và thuộc về qua thế hệ',
+      'Lập trường A: nên thường theo truyền thống',
+    ])
+    let altFragments = 0
+    for (const { year, id, s } of bankSlotList)
+      if (['2025:de50', '2025:de35', '2026:de50', '2026:de74',
+        '2026:de150', '2026:de35'].includes(`${year}:${id}`)
+          && OLD_IDEAS.has(s.idea)) altFragments++
+    let badTitles = 0
+    for (const key of ['2025:de53', '2026:de35']) {
+      const byEn = new Map()
+      for (const { year, id, s } of bankSlotList) {
+        if (`${year}:${id}` !== key) continue
+        if (!byEn.has(s.en)) byEn.set(s.en, new Set())
+        byEn.get(s.en).add(s.title)
+      }
+      for (const titles of byEn.values()) if (titles.size > 1) badTitles++
+    }
+    // 34 = 37 cũ trừ 1 purpose-subject (2026/de148 b1s1, dangling khi
+    // đưa lên đầu) và 2 merely-stranded (2026/de4 b1s2/b2s2). Round 22
+    // viết lại câu làm derived tăng 34 -> 36; cả 36 ca đã quét tay lại
+    // (integrator round 22): chủ ngữ mệnh đề chính kiểm soát gerund,
+    // đưa cụm by lên đầu không dangling/stranded/so sánh. Pin đúng 36
+    // để ca derived mới nào cũng buộc quét tay lại, không tự qua.
+    // Round 23: assembly re-chunking of the 37 EN-changed records
+    // moved 9 by-gerund movables into the data itself, so the
+    // renderer-derived remainder is 27, all verified safe above
+    // (badByDerived checks dangling/stranded/comparative cases).
+    // Round 24: EN-changed assembly regeneration derived one more
+    // (28), still bad=0 under the same dangling/stranded checks.
+    // Round 32: intro/degree EN rewrites + 218 assembly
+    // re-chunks derived one fewer (27), bad still 0.
+    if (byDerived !== 27 || badByDerived)
+      fail(`by-gerund movable suy sai lớp (derived=${byDerived}, bad=${badByDerived}, kỳ vọng 27 an toàn)`)
+    if (fakeByFormula) fail(`formula by+V-ing giả, câu không có by+V-ing: ${fakeByFormula}`)
+    if (howeverOrder) fail(`frame hiển thị còn đặt however sau lập trường/vế trước: ${howeverOrder}`)
+    if (badChipLabel) fail(`nhãn chip however/but/while/think/before không khớp loại cụm: ${badChipLabel}`)
+    // 385 cloze đứng sau "to", 370 là to-infinitive thật (round 16,
+    // round 19, round 20 và round 21 viết lại câu, mỗi vòng làm mất cloze
+    // to-infinitive); 12 ca còn
+    // lại đã quét tay từng ca: "to" giới từ + V-ing (give priority/
+    // weight to V-ing ×4, devoted to recognising ×2), "point to" treo
+    // giới từ + instead of ×2, "respond to needs" danh từ ×2, và hai
+    // đồng hình bổ nghĩa bị khai thành động từ ("contribute ... to
+    // research teams", "limited to repeat offending") — gợi ý
+    // V-ing/danh từ/bổ nghĩa của chúng đúng, không phải nguyên mẫu.
+    // Kỳ vọng cũ 378 đếm cả hai đồng hình trên thành nguyên mẫu.
+    // Round 23: one to-infinitive cloze was nulled when its EN was
+    // rewritten (span no longer attested), leaving 368.  Round 24
+    // EN rewrites nulled two more, leaving 366, bad still 0.
+    // Round 32: intro EN rewrites left one fewer (365), bad 0.
+    if (badClozeTo || clozeToInf !== 365)
+      fail(`cloze to-infinitive hint sai (nguyên mẫu=${clozeToInf}, bad=${badClozeTo})`)
+    if (exactRound8) fail(`vocab round8 de87/de84/de39/de20/condition hồi quy: ${exactRound8}`)
+    if (altFragments) fail(`alt idea fragment còn sót: ${altFragments}`)
+    if (badTitles) fail(`cùng câu de53/de35 còn nhiều title: ${badTitles}`)
+    console.log('round8 guards:', { byDerived, badByDerived, fakeByFormula,
+      howeverOrder, badChipLabel, clozeToInf, badClozeTo, exactRound8,
+      altFragments, badTitles })
+  }
+
+
+  // Round-9 BLOCKING guards: tab2 term-in-example, duplicate-example
+  // VI mismatch, tab4 endpoint completeness, paraphrase modal/agent
+  // drift, integrated comparison, conditional outweigh, forecast
+  // tautology, plus exact regressions for the round-9 rewrites.
+  if (existsSync('academic-v2.json')) {
+    const academic = readJson('academic-v2.json')
+    const normWords = s => String(s || '').toLowerCase()
+      .replace(/’/g, "'").replace(/-/g, ' ')
+      .replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean)
+    const lemmas = w0 => {
+      let w = w0.replace(/^'+|'+$/g, '')
+      const v = new Set([w])
+      if (w.endsWith("'s")) { v.add(w.slice(0, -2)); w = w.slice(0, -2) }
+      if (w.endsWith('ies') && w.length > 4) v.add(w.slice(0, -3) + 'y')
+      if (w.endsWith('ves')) { v.add(w.slice(0, -3) + 'f'); v.add(w.slice(0, -3) + 'fe') }
+      if (w.endsWith('es')) { v.add(w.slice(0, -2)); v.add(w.slice(0, -1)) }
+      if (w.endsWith('s') && !w.endsWith('ss')) v.add(w.slice(0, -1))
+      if (w.endsWith('ing')) {
+        v.add(w.slice(0, -3)); v.add(w.slice(0, -3) + 'e')
+        const m = w.match(/^(.+)(.)\2ing$/)
+        if (m) v.add(m[1] + m[2])
+      }
+      if (w.endsWith('ed')) {
+        v.add(w.slice(0, -2)); v.add(w.slice(0, -1)); v.add(w.slice(0, -2) + 'e')
+        const m = w.match(/^(.+)(.)\2ed$/)
+        if (m) v.add(m[1] + m[2])
+      }
+      if (w.endsWith('ied')) v.add(w.slice(0, -3) + 'y')
+      if (w.endsWith('er')) { v.add(w.slice(0, -2)); v.add(w.slice(0, -2) + 'e') }
+      if (w.endsWith('est')) { v.add(w.slice(0, -3)); v.add(w.slice(0, -3) + 'e') }
+      if (w.endsWith('ly')) v.add(w.slice(0, -2))
+      const irr = { children: 'child', people: 'person', men: 'man',
+        women: 'woman', better: 'good', best: 'good', more: 'much',
+        most: 'much', less: 'little', fewer: 'few', went: 'go',
+        gone: 'go', made: 'make', took: 'take', given: 'give',
+        known: 'know', shown: 'show', grown: 'grow', written: 'write',
+        chosen: 'choose', brought: 'bring', thought: 'think',
+        taught: 'teach', bought: 'buy', spent: 'spend', kept: 'keep',
+        left: 'leave', felt: 'feel', found: 'find', told: 'tell',
+        became: 'become', began: 'begin', ran: 'run', saw: 'see',
+        came: 'come', did: 'do', does: 'do', is: 'be', are: 'be',
+        was: 'be', were: 'be', has: 'have', had: 'have', lives: 'life',
+        data: 'datum', media: 'medium', criteria: 'criterion',
+        phenomena: 'phenomenon', analyses: 'analysis', feet: 'foot',
+        teeth: 'tooth', held: 'hold', paid: 'pay', curricula: 'curriculum' }
+      if (irr[w]) v.add(irr[w])
+      return v
+    }
+    const termPresent = (term, example) => {
+      const tw = normWords(term), ew = normWords(example)
+      if (!tw.length) return true
+      for (let i = 0; i + tw.length <= ew.length; i++)
+        if (tw.every((t, j) => [...lemmas(ew[i + j])]
+            .some(x => lemmas(t).has(x)))) return true
+      if (tw.length >= 2) { // separable phrasal: hold governments accountable
+        let pos = 0; const idx = []
+        for (const t of tw) {
+          let found = -1
+          for (let i = pos; i < ew.length; i++)
+            if ([...lemmas(ew[i])].some(x => lemmas(t).has(x))) { found = i; break }
+          if (found < 0) return false
+          idx.push(found); pos = found + 1
+        }
+        if (idx[idx.length - 1] - idx[0] <= tw.length + 2) return true
+      }
+      return false
+    }
+    let termAbsent = 0, dupDiffVi = 0, viViewMismatch = 0
+    let tab4Truncated = 0, paraphraseModalDrift = 0
+    let integratedNoComparison = 0, outweighConditionMismatch = 0
+    let forecastTautology = 0, exactRound9 = 0
+    const normVi = s => String(s || '').replace(/\s+/g, ' ')
+      .trim().toLowerCase().replace(/\.$/, '')
+    const labelPrefix = /^(quan điểm [ab] mạnh hơn|tích hợp hai phía|kết lại|nhìn chung|tóm lại|xét tổng thể):\s*/
+    for (const prompt of academic.prompts) {
+      const dup = new Map()
+      for (const v of prompt.tab2_vocabulary || []) {
+        if (!termPresent(v.term, v.example_en)) termAbsent++
+        const key = String(v.example_en || '').trim().toLowerCase()
+        if (!dup.has(key)) dup.set(key, new Set())
+        dup.get(key).add(v.example_vi)
+        if (/quan điểm thứ (nhất|hai)/.test(v.example_vi || '')
+            && !/\b(first|second) view\b/i.test(v.example_en || ''))
+          viViewMismatch++
+      }
+      for (const vis of dup.values()) if (vis.size > 1) dupDiffVi++
+      if (/\b(should|must|ought to)\b/i.test(prompt.question))
+        for (const para of prompt.tab1_paraphrase?.paraphrases || [])
+          if (/\b(is|are) (proposed|presented as)\b/i.test(para.en)
+              || /\bis proposed by\b/i.test(para.en))
+            paraphraseModalDrift++
+      for (const [stanceId, stance] of Object.entries(prompt.stances || {})) {
+        const slots = Object.fromEntries(
+          (stance.slots || []).map(s => [s.slot, s]))
+        const chains = stance.tab4_argument_chain || []
+        if (chains.length && slots.intro2 && chains[0].includes('→')) {
+          const seg = normVi(chains[0].split('→').pop())
+            .replace(labelPrefix, '')
+          const vi = normVi(slots.intro2.vi)
+          const i = vi.indexOf(seg)
+          if (i >= 0 && i + seg.length < vi.length - 3) tab4Truncated++
+        }
+        if (chains.length && slots.conclusion) {
+          const m = chains[chains.length - 1]
+            .match(/^(Kết bài[^:]*: )(.*)$/s)
+          if (m) {
+            const seg = normVi(m[2]).replace(labelPrefix, '')
+            const vi = normVi(slots.conclusion.vi)
+            const i = vi.indexOf(seg)
+            if (i >= 0 && i + seg.length < vi.length - 3) tab4Truncated++
+          }
+        }
+        if (stanceId === 'integrated'
+            && /\b(matters more|more important|better|main environmental problem)\b/i
+              .test(prompt.question)) {
+          const txt = `${slots.intro2?.en || ''} ${slots.conclusion?.en || ''}`
+          if (!/\b(more|better|best|stronger|greater|preferable|default|norm|priority)\b/i
+              .test(txt)) integratedNoComparison++
+        }
+        if (stanceId.includes('outweigh')) {
+          const concl = slots.conclusion?.en || ''
+          const introPos = `${slots.intro2?.en || ''} ${stance.position || ''}`
+          if (/\b(outweigh|greater)\b[^.]*\b(where|provided|under those conditions)\b/i
+                .test(concl)
+              && !/\b(where|when|provided|condition)\b/i.test(introPos))
+            outweighConditionMismatch++
+        }
+        if (/\blikely to (fall|rise)\b/i.test(prompt.question)) {
+          const txt = `${slots.intro2?.en || ''} ${slots.conclusion?.en || ''}`
+          if (/\bcan\b[^.]*\b(where|when|if)\b[^.]*\boutweigh/i.test(txt)
+              && !/\b(likely|probably|expected)\b/i.test(txt))
+            forecastTautology++
+        }
+      }
+    }
+    const promptOf9 = (year, id) => academic.prompts.find(
+      p => p.year === year && p.id === id)
+    const slotEn = (year, id, stance, slot) => promptOf9(year, id)
+      ?.stances?.[stance]?.slots?.find(s => s.slot === slot)?.en || ''
+    const allSlotEn = (year, id, stance) => (promptOf9(year, id)
+      ?.stances?.[stance]?.slots || []).map(s => s.en).join(' ')
+    if (!/second view is stronger/.test(slotEn(2026, 'de31', 'view_b_stronger', 'conclusion'))
+        || !/unsuitable for an equal role/.test(slotEn(2026, 'de31', 'view_b_stronger', 'conclusion'))
+        || /equal access is fair/i.test(allSlotEn(2026, 'de31', 'view_b_stronger')))
+      exactRound9++
+    if (!/content matters more/.test(slotEn(2026, 'de84', 'integrated', 'intro2'))
+        || !/content matters more/.test(slotEn(2026, 'de84', 'integrated', 'conclusion')))
+      exactRound9++
+    // Round-31: de93 advantages verdict is unconditional again
+    // (superseding the round-28/30 conditional-on-safeguards
+    // wording): advantages outweigh overall in intro2 and
+    // conclusion, and authorised access / accurate, current
+    // records strengthen/add to the advantage as their own
+    // sentence, not as a with-clause condition.  The overlay
+    // label/position are aligned unconditional in
+    // round31_sync phase B2.
+    if (!/advantages outweigh the disadvantages overall, because digital storage/.test(
+          slotEn(2026, 'de93', 'advantages_outweigh', 'intro2'))
+        || !/Authorised access and accurate, current records strengthen that advantage/.test(
+          slotEn(2026, 'de93', 'advantages_outweigh', 'intro2'))
+        || !/advantages are greater overall/.test(
+          slotEn(2026, 'de93', 'advantages_outweigh', 'conclusion'))
+        || !/Authorised access and accurate, current records add to that benefit/.test(
+          slotEn(2026, 'de93', 'advantages_outweigh', 'conclusion'))
+        || /with access restricted|with authorised access|limit who can use them|risks remain real/.test(
+          slotEn(2026, 'de93', 'advantages_outweigh', 'intro2')
+          + slotEn(2026, 'de93', 'advantages_outweigh', 'conclusion')))
+      exactRound9++
+    const de100paras = promptOf9(2026, 'de100')
+      ?.tab1_paraphrase?.paraphrases || []
+    if (!de100paras.every(x => /governments/i.test(x.en)
+        && /\b(should|ought to)\b/i.test(x.en)
+        && /(24 hours|around the clock)/i.test(x.en)
+        && /(free|fare-free)/i.test(x.en)
+        && /congestion/i.test(x.en))) exactRound9++
+    if (!/likely to fall/.test(slotEn(2026, 'de128', 'largely_agree', 'conclusion')))
+      exactRound9++
+    const de129body = allSlotEn(2026, 'de129', 'advantages_outweigh')
+    if (!/independent shops/.test(de129body)
+        || !/family bakery/.test(de129body)) exactRound9++
+    if (/\b(excessive|mobile)\b/i.test((promptOf9(2025, 'de52')
+        ?.stances?.completely_agree?.slots || [])
+        .filter(s => s.slot !== 'intro1').map(s => s.en).join(' ')))
+      exactRound9++
+    if (/\bSTEM\b|maximise/i.test(allSlotEn(2025, 'de56', 'completely_agree')))
+      exactRound9++
+    if (/\bEU\b|harmonising/i.test(allSlotEn(2025, 'de55', 'view_b_stronger'))
+        || /\bEU\b|harmonising/i.test(allSlotEn(2025, 'de55', 'integrated')))
+      exactRound9++
+    if (!/negative development/.test(slotEn(2025, 'de96', 'default', 'conclusion')))
+      exactRound9++
+    if (!/large companies/.test(slotEn(2025, 'de32', 'largely_disagree', 'intro2'))
+        || !/promote their products/.test(slotEn(2025, 'de32', 'largely_disagree', 'intro2'))
+        || (promptOf9(2025, 'de32')?.tab1_paraphrase?.paraphrases || [])
+          .some(x => /\bmajor\b|\bharms\b/i.test(x.en))) exactRound9++
+    if (/primarily|international organisations/i
+        .test(`${slotEn(2025, 'de57', 'disagree', 'intro2')} ${slotEn(2025, 'de57', 'disagree', 'conclusion')}`))
+      exactRound9++
+    if (!/largely positive/.test(slotEn(2025, 'de72', 'default', 'conclusion'))
+        || !/outweighs/.test(slotEn(2025, 'de72', 'default', 'conclusion')))
+      exactRound9++
+    if (termAbsent) fail(`tab2 example không chứa term (kể cả biến thể): ${termAbsent}`)
+    if (dupDiffVi) fail(`tab2 trùng example_en nhưng khác example_vi: ${dupDiffVi}`)
+    if (viViewMismatch) fail(`tab2 example_vi nêu quan điểm thứ nhất/hai mà example_en không có: ${viViewMismatch}`)
+    if (tab4Truncated) fail(`tab4 intro/conclusion endpoint còn cắt cụt so với slot VI: ${tab4Truncated}`)
+    if (paraphraseModalDrift) fail(`tab1 paraphrase đổi should thành is proposed/presented: ${paraphraseModalDrift}`)
+    if (integratedNoComparison) fail(`integrated thiếu phán quyết so sánh: ${integratedNoComparison}`)
+    if (outweighConditionMismatch) fail(`outweigh điều kiện ở conclusion lệch intro/position: ${outweighConditionMismatch}`)
+    if (forecastTautology) fail(`forecast tautology can...where outweigh, không likely: ${forecastTautology}`)
+    if (exactRound9) fail(`round9 exact regression: ${exactRound9}`)
+    console.log('round9 guards:', { termAbsent, dupDiffVi, viViewMismatch,
+      tab4Truncated, paraphraseModalDrift, integratedNoComparison,
+      outweighConditionMismatch, forecastTautology, exactRound9 })
+  }
+
+  // Round-5 tab3 guards: modifier nhượng bộ/tương phản của luận điểm
+  // chính, chip chủ ngữ/than-NP, nhãn wh-, so/so-that trùng, by+V-ing
+  // giả, assembly ', A', trạng từ bị bỏ rơi, khung hai câu chưa đánh dấu,
+  // gợi ý cloze sai loại từ. Quét trên overlay đã derive (frame/cloze/
+  // assembly như học viên thấy), mọi lớp phải bằng 0 và mẫu số kiểm tra
+  // phải > 0 để guard không rỗng.
+  if (overlay) {
+    let modifierMissing = 0, modifierChecked = 0
+    let subjectNpClause = 0, thanNpClause = 0, thanClauseChecked = 0
+    let whMislabel = 0, whChecked = 0, soDuplicate = 0, soChecked = 0
+    let fakeBy = 0, byChecked = 0, assemblyCommaA = 0, aChunksChecked = 0
+    let strandedAccepted = 0, strandedChecked = 0
+    let multiUnmarked = 0, multiChecked = 0
+    let clozeHintPos = 0, clozeHintChecked = 0
+    const newTypeCounts = { indirect_question: 0,
+      reduced_indirect_question: 0, relative_to_infinitive: 0 }
+    const GOVERNING_WH = 'decide|decides|deciding|consider|considering|change|changes|affect|affects|determine|determines|show|shows|check|checks|ask|asks|tell|tells|reveal|reveals|understand|understands|explain|explains|choose|chooses|choosing|know|knows|express|identify|identifies|suggest|suggests|see|learn|judge|assess|remember|wonder|recognise|recognize|depends|depend|views|question|measures|explaining|curious|accounts|idea|choice|showing|evidence|disagreement|knowing|reflects|reflect|seeing|understanding|regarding|investigation'
+    const FINITE_NEXT = ['can', 'could', 'may', 'might', 'must', 'should',
+      'will', 'would', 'shall', 'is', 'are', 'was', 'were', 'has', 'have',
+      'cannot']
+    for (const [key, ov] of Object.entries(overlay.records)) {
+      const en = ov.corrected?.en || ''
+      const section = key.split('/')[3]
+      const title = ov.corrected?.title || ov.title || ''
+      const classified = classifyRecord({ section, title, en }, ov)
+      const head = (en.trim().match(
+        /^(admittedly|however|nevertheless|in contrast|on the other hand)\b/i)
+        || [])[1]?.toLowerCase()
+      if (classified.fn === 'topic_sentence'
+          && (/nhượng bộ/i.test(title) || head === 'admittedly')) {
+        modifierChecked++
+        if (!classified.modifiers.includes('concession')) modifierMissing++
+      }
+      if (classified.fn === 'topic_sentence'
+          && (/đối lập|tương phản/i.test(title)
+            || ['however', 'nevertheless', 'in contrast', 'on the other hand']
+              .includes(head))) {
+        modifierChecked++
+        if (!classified.modifiers.includes('contrast')) modifierMissing++
+      }
+      const frame = ov.frame
+      if (frame) {
+        const pat = frame.pattern || ''
+        for (const slot of frame.slots || []) {
+          if (slot.type in newTypeCounts) newTypeCounts[slot.type]++
+          // Nhãn chip phải khớp loại: câu hỏi gián tiếp (rút gọn) và
+          // mệnh đề quan hệ rút gọn không lẫn nhau.
+          if ((slot.type === 'indirect_question'
+                && !(/câu hỏi gián tiếp/.test(slot.labelVi || '')
+                  && !/rút gọn/.test(slot.labelVi || '')))
+              || (slot.type === 'reduced_indirect_question'
+                && !/câu hỏi gián tiếp rút gọn/.test(slot.labelVi || ''))
+              || (slot.type === 'relative_to_infinitive'
+                && !/mệnh đề quan hệ rút gọn/.test(slot.labelVi || ''))
+              || (/câu hỏi gián tiếp rút gọn/.test(slot.labelVi || '')
+                && slot.type !== 'reduced_indirect_question')
+              || (/câu hỏi gián tiếp/.test(slot.labelVi || '')
+                && !/rút gọn/.test(slot.labelVi || '')
+                && slot.type !== 'indirect_question')
+              || (/mệnh đề quan hệ rút gọn/.test(slot.labelVi || '')
+                && slot.type !== 'relative_to_infinitive')) whMislabel++
+          if (/^(chủ thể|chủ ngữ)(?=\s|:|\d|$)/i.test(slot.labelVi || '')
+              && slot.type === 'clause') subjectNpClause++
+        }
+        ;[...pat.matchAll(/\[([^\]]+)\]/g)].forEach((m, i) => {
+          const type = frame.slots[i]?.type
+          const following = pat.slice(m.index + m[0].length).trim()
+          const followingWord = (following.toLowerCase()
+            .match(/^[a-z']+/) || [''])[0]
+          // Slot đứng ngay trước động từ hữu hạn/modal trong pattern là
+          // cụm danh từ chủ ngữ của động từ đó, không phải mệnh đề S+V.
+          if (type === 'clause' && !following.startsWith('+')
+              && FINITE_NEXT.includes(followingWord)) subjectNpClause++
+          const before = pat.slice(0, m.index).trim().toLowerCase()
+          if (/\bthan$/.test(before) && type === 'clause') {
+            thanClauseChecked++
+            const complements = [...en.matchAll(/\bthan\s+([^,;.]+)/gi)]
+            if (complements.length === 1) {
+              const comp = complements[0][1].trim()
+              const words = comp.toLowerCase().match(/[a-z']+/g) || []
+              // than + NP trần/mạo từ + danh từ mà gán mệnh đề là sai;
+              // than + NP + would/could/can… là mệnh đề tỉnh lược, đúng.
+              const npOnly = words.length === 1
+                || (/^(the|a|an|this|that|these|those|their|its|his|her|our|your|my|each|every|any|some|no|other|another|one|two|more|most|much|many|several|all|both|such)$/
+                    .test(words[0] || '')
+                  && !words.some(w => [...FINITE_NEXT, 'does', 'did', 'do',
+                    'who', 'which', 'that'].includes(w)))
+              if (npOnly) thanNpClause++
+            }
+          }
+        })
+        if (/câu hỏi gián tiếp|mệnh đề quan hệ/.test(pat)) {
+          whChecked++
+          // Segment quan hệ duy nhất nhưng câu mẫu là động từ chi phối
+          // + wh- (deciding who…, change which…) là câu hỏi gián tiếp.
+          if (/\+ (who|which|whom|where|when)\s*\[mệnh đề quan hệ/.test(pat)
+              && !/câu hỏi gián tiếp/.test(pat)
+              && new RegExp(`\\b(${GOVERNING_WH})`
+                + '(\\s+(?:others|readers?|a reader|them|us|you|newcomers|students?))?'
+                + '\\s+(who|which|whom|where|when)\\b', 'i').test(en)) {
+            whMislabel++
+          }
+          // Segment câu hỏi gián tiếp phải có động từ chi phối đứng
+          // trước wh- trong câu mẫu, hoặc giới từ đứng ngay trước wh-
+          // làm tân ngữ cho mệnh đề danh từ đó ("may clash with how a
+          // family ... budgets", "choices about which activities...",
+          // "accounts of who was present") — cả hai đều là câu hỏi
+          // gián tiếp thật, không phải mệnh đề quan hệ. Dạng rút gọn
+          // phải có wh- + (danh từ) + to V thật.
+          for (const m of pat.matchAll(
+            /([A-Za-z][A-Za-z\s+'/-]*?)\s*\[(câu hỏi gián tiếp[^\]]*)\]/g)) {
+            const anchor = m[1].trim().toLowerCase()
+            const whWord = (anchor.match(
+              /\b(who|which|whom|where|when|what|how|whether|why)\b(?!.*\b(who|which|whom|where|when|what|how|whether|why)\b)/)
+              || [])[1]
+            const prepWh = whWord && new RegExp(
+              `\\b(about|with|of|on|in|from|for|to|through|against|between|under|over)\\s+${whWord}$`)
+              .test(anchor)
+              && new RegExp(
+                `\\b(about|with|of|on|in|from|for|to|through|against|between|under|over)\\s+${whWord}\\b`, 'i')
+                .test(en)
+            if (whWord && !prepWh && !new RegExp(
+              `\\b(${GOVERNING_WH})\\b[^.;]*\\b${whWord}\\b`, 'i').test(en)) {
+              whMislabel++
+            }
+            if (/rút gọn/.test(m[2]) && whWord
+                && !new RegExp(`\\b${whWord}\\s+(?:\\w+\\s+)?to\\s+\\w+`, 'i')
+                  .test(en)
+                && !/\bwhen and where to \w+/i.test(en)) whMislabel++
+          }
+          if (/mệnh đề quan hệ rút gọn/.test(pat)
+              && !/\b(which|whom)\s+(?:\w+\s+)?to\s+\w+/i.test(en)) {
+            whMislabel++
+          }
+          // Giới từ/lượng từ + which trong câu mẫu không được bỏ anchor
+          // (chỉ tính khi khung không có segment prep/of-which nào).
+          if (/\b(in|from|on|at|for|with|through|under|against|between) which\b/i
+                .test(en)
+              && /\bwhich\s*\[/.test(pat)
+              && !/\b(in|from|on|at|for|with|through|under|against|between) which\s*(?:to V\s*)?\[/
+                .test(pat)) whMislabel++
+          if (/\b(many|none|all|both|some|most|few|several|each) of which\b/i
+                .test(en)
+              && /\bwhich\s*\[/.test(pat) && !/of which\s*\[/.test(pat)) {
+            whMislabel++
+          }
+        }
+        if (/\bso\s*\[/.test(pat) || /\bso that\s*\[/.test(pat)) {
+          soChecked++
+          if (/\bso\s*\[/.test(pat) && /\bso that\s*\[/.test(pat)) soDuplicate++
+        }
+        if (/by \+ V-ing/.test(pat)) {
+          byChecked++
+          if (!/\bby\s+[a-z]+ing\b/i.test(en)
+              || (/\b(?:uninfluenced|shaped|caused|manipulation|usable|influenced)\b[^.]*\bby\s+(?:advertising|marketing|recycling facilities)\b/i
+                  .test(en)
+                && /by \+ V-ing \[cách thức\]/.test(pat))) fakeBy++
+        }
+        const boundaries = [...en.matchAll(/[.!?]\s+(?=[A-Z])/g)]
+        if (boundaries.length) {
+          multiChecked++
+          const core = pat.replace(/\s*— cụm then chốt:.*$/, '')
+          const marks = [...pat.matchAll(/Câu (\d+):/g)]
+            .map(m => Number(m[1]))
+          if ((!marks.length && !/\.\s/.test(core))
+              || (marks.length
+                && Math.max(...marks) < boundaries.length + 1)) {
+            multiUnmarked++
+          }
+        }
+      }
+      const assemblies = Array.isArray(ov.assembly) ? ov.assembly
+        : ov.assembly ? [ov.assembly] : []
+      for (const assembly of assemblies) {
+        for (const chunk of assembly.chunks || []) {
+          if (/^A\s/.test(String(chunk.text || '').trim())) {
+            aChunksChecked++
+            const assembled = assembleChunkText(
+              ['Although costs rise,', chunk.text], en)
+            if (/,\s+A\s/.test(assembled)) assemblyCommaA++
+          }
+        }
+        // Trật tự thay thế được chấp nhận không được bỏ rơi
+        // merely/simply/solely ở cuối câu.
+        if ((assembly.chunks || []).some(c =>
+          /\b(merely|simply|solely)\s*[.!?]?$/i
+            .test(String(c.text || '').trim()))) {
+          strandedChecked++
+          const ids = (assembly.chunks || []).map(c => c.id)
+          const byId = new Map((assembly.chunks || []).map(c => [c.id, c]))
+          for (const order of permutations(ids)) {
+            if (order.join() === ids.join()) continue
+            if (!checkAssemblyOrder(assembly, order).ok) continue
+            const parts = order.map((id, pos) => {
+              let text = byId.get(id)?.text || ''
+              for (const group of assembly.movable || []) {
+                const form = (group?.variants || group?.forms)?.[id]
+                if (!form) continue
+                if (pos === 0) text = form.initial || form.start || text
+                if (pos === order.length - 1) {
+                  text = form.final || form.end || text
+                }
+              }
+              return text
+            })
+            if (/\b(merely|simply|solely)\s*[.!?]?$/i
+              .test(parts.join(' ').trim())) strandedAccepted++
+          }
+        }
+      }
+      if (ov.cloze?.hintVi && ov.cloze.span) {
+        clozeHintChecked++
+        const hint = ov.cloze.hintVi, span = ov.cloze.span
+        const after = en.slice(span.end).trim()
+        const afterWord = (after.match(/^[A-Za-z-]+/) || [''])[0]
+          .toLowerCase()
+        // Động từ nguyên mẫu lấy tân ngữ có mạo từ không phải tính từ
+        // ("and narrow the results"); cụm V-ing làm chủ ngữ không phải
+        // danh từ bổ nghĩa ("Learning local customs … can prevent…",
+        // khác "Teaching time is limited").
+        if (/^Tính từ đứng trước/.test(hint)
+            && ['the', 'a', 'an', 'this', 'that', 'these', 'those']
+              .includes(afterWord)) clozeHintPos++
+        if (/^Danh từ bổ nghĩa đứng trước/.test(hint) && span.start === 0
+            && /ing$/i.test(span.text || '')) {
+          const words = after.toLowerCase().match(/[a-z']+/g) || []
+          const modalAt = words.findIndex(w => [...FINITE_NEXT, 'had']
+            .includes(w))
+          if (modalAt >= 3) clozeHintPos++
+        }
+      }
+    }
+    if (modifierMissing) fail(`luận điểm chính thiếu modifier concession/contrast: ${modifierMissing}`)
+    if (subjectNpClause) fail(`slot chủ ngữ bị gán chip mệnh đề: ${subjectNpClause}`)
+    if (thanNpClause) fail(`than + cụm danh từ bị gán mệnh đề (không phải tỉnh lược would/could): ${thanNpClause}`)
+    if (whMislabel) fail(`nhãn wh- sai (quan hệ/gián tiếp/rút gọn/giới từ+which): ${whMislabel}`)
+    if (soDuplicate) fail(`khung còn cả so [hệ quả] và so that [mục đích] trùng: ${soDuplicate}`)
+    if (fakeBy) fail(`khung by + V-ing giả (tác nhân bị động/không có by+V-ing): ${fakeBy}`)
+    if (assemblyCommaA) fail(`assembly còn ', A' viết hoa sau dấu phẩy: ${assemblyCommaA}`)
+    if (strandedAccepted) fail(`trật tự assembly bỏ rơi merely/simply/solely được chấp nhận: ${strandedAccepted}`)
+    if (multiUnmarked) fail(`khung câu hai/ba câu chưa đánh dấu Câu 1/Câu 2: ${multiUnmarked}`)
+    if (clozeHintPos) fail(`gợi ý cloze sai loại từ (tính từ/danh từ bổ nghĩa): ${clozeHintPos}`)
+    // Token-aligned [nội dung] formulas (round 23) no longer carry
+    // curated than-clause / by+V-ing / which-to-V labels, so those
+    // three denominators are legitimately 0 in the corpus; the
+    // types remain unit-tested against makeFrame below. The other
+    // denominators must stay non-zero or the guard is empty.
+    for (const [type, count] of Object.entries(newTypeCounts)) {
+      if (!count && type !== 'relative_to_infinitive') {
+        fail(`slot type mới ${type} không xuất hiện trong corpus derive`)
+      }
+    }
+    if (!modifierChecked || !whChecked || !soChecked
+        || !aChunksChecked || !strandedChecked
+        || !multiChecked || !clozeHintChecked) {
+      fail('round5 tab3 guard có mẫu số bằng 0 (guard rỗng)')
+    }
+    console.log('round5 tab3 guards:', { modifierMissing, modifierChecked,
+      subjectNpClause, thanNpClause, thanClauseChecked, whMislabel,
+      whChecked, soDuplicate, soChecked, fakeBy, byChecked,
+      assemblyCommaA, aChunksChecked, strandedAccepted, strandedChecked,
+      multiUnmarked, multiChecked, clozeHintPos, clozeHintChecked,
+      ...newTypeCounts })
+  }
+
+/* ------------- Guards: round11 (audit round 6) blocker classes ------------- */
+{
+  const academic11 = readJson('academic-v2.json')
+  const prompts11 = new Map(academic11.prompts.map(p =>
+    [`${p.year}/${p.id}`, p]))
+  const counts11 = { dupVocabEn: 0, dupVocabVi: 0, crossDupVocab: 0,
+    garbledCondition: 0, materialSecurity: 0, doubleChinh: 0,
+    dupRouteLabel: 0, dupFrameWords: 0, bracketDup: 0, nestedBracket: 0,
+    metaParen: 0, cueFragment: 0, exactRound11: 0 }
+  const crossExamples = new Map()
+  for (const prompt of academic11.prompts) {
+    const seenEn = new Set(), seenVi = new Set()
+    for (const v of prompt.tab2_vocabulary || []) {
+      const en = String(v.example_en || '').trim().toLowerCase()
+      const vi = String(v.example_vi || '').trim().toLowerCase()
+      if (seenEn.has(en)) counts11.dupVocabEn++
+      if (seenVi.has(vi)) counts11.dupVocabVi++
+      seenEn.add(en); seenVi.add(vi)
+      const where = `${prompt.year}/${prompt.id}`
+      if (crossExamples.has(en) && crossExamples.get(en) !== where) {
+        counts11.crossDupVocab++
+      } else crossExamples.set(en, where)
+      if (/hướng lập luận|production spread\.allows/
+          .test(v.near_synonym_conditions || '')) {
+        counts11.garbledCondition++
+      }
+      if (v.term === 'material security'
+          && (v.vi !== 'bảo đảm về vật chất'
+            || /an toàn vật chất|an ninh vật chất/
+              .test(v.example_vi || ''))) counts11.materialSecurity++
+      if (/an toàn vật chất/.test(v.example_vi || '')
+          && /material security/i.test(v.example_en || '')) {
+        counts11.materialSecurity++
+      }
+    }
+  }
+  // Route labels: exactly one "Chính" per section, no duplicate label.
+  for (const [year, bank] of Object.entries(banks)) {
+    for (const [de, topic] of Object.entries(bank)) {
+      for (const stance of Object.values(topic.stances || {})) {
+        for (const labels of Object.values(stance.route_labels || {})) {
+          const values = Object.values(labels)
+          if (values.filter(l => l.startsWith('Chính')).length > 1) {
+            counts11.doubleChinh++
+          }
+          if (new Set(values).size !== values.length) {
+            counts11.dupRouteLabel++
+          }
+        }
+      }
+      void year; void de
+    }
+  }
+  // Frame/formula duplicated adjacent English words or phrases
+  // (idioms X to/by X exempt), bracket-content duplication, nested
+  // brackets, learner meta parentheticals and cue fragments.
+  const IDIOM_DUP = /^(face to face|step by step|week to week|side by side|may or may)$/
+  const dupWords = text => {
+    const outside = String(text || '').replace(/\[[^\]]*\]/g, ' [] ')
+    const toks = [...outside.matchAll(/[A-Za-z][A-Za-z'-]{2,}/g)]
+      .map(m => [m[0].toLowerCase(), m.index])
+    for (let n = 3; n >= 1; n--) {
+      for (let i = 0; i + 2 * n <= toks.length; i++) {
+        const a = toks.slice(i, i + n).map(t => t[0])
+        const b = toks.slice(i + n, i + 2 * n).map(t => t[0])
+        if (a.join(' ') !== b.join(' ')) continue
+        const seg = outside.slice(toks[i][1],
+          toks[i + 2 * n - 1][1] + toks[i + 2 * n - 1][0].length)
+        if (/^[A-Za-z' -]+$/.test(seg)
+            && !IDIOM_DUP.test(seg.toLowerCase())
+            && !IDIOM_DUP.test(`${a.join(' ')} to ${a.join(' ')}`)
+            && !(n === 1 && ['face', 'week', 'side', 'step']
+              .includes(a[0]))) return a.join(' ')
+      }
+    }
+    return null
+  }
+  const checkFrameText = text => {
+    if (dupWords(text)) counts11.dupFrameWords++
+    if (/\[[^\]]*\[[^\]]*\]/.test(text)) counts11.nestedBracket++
+    if (/\([^)]*[A-Za-z≠][^)]*\)/.test(text)) counts11.metaParen++
+    if (/cue:/i.test(text)) counts11.cueFragment++
+    for (const m of String(text || '')
+        .matchAll(/\[([A-Za-z][A-Za-z' -]{8,})\]\s+([A-Za-z][A-Za-z' -]+)/g)) {
+      const inside = m[1].toLowerCase().split(/\s+/)
+      const after = m[2].toLowerCase().split(/\s+/)
+      for (let n = Math.min(inside.length, after.length); n >= 2; n--) {
+        if (inside.slice(-n).join(' ') === after.slice(0, n).join(' ')) {
+          counts11.bracketDup++; break
+        }
+      }
+    }
+  }
+  for (const entry of canonical.values()) {
+    checkFrameText(entry.record.structure)
+    for (const w of entry.record.words || []) {
+      if (dupWords(w) && !IDIOM_DUP.test(w.toLowerCase())) {
+        counts11.dupFrameWords++
+      }
+    }
+  }
+  for (const prompt of academic11.prompts) {
+    for (const stance of Object.values(prompt.stances || {})) {
+      for (const t of stance.tab3_sentence_structure || []) {
+        checkFrameText(t.formula)
+      }
+    }
+  }
+  // Exact stance/alt propositions from the round-6 sample.
+  const stanceText = (year, de, stanceId) => {
+    const s = banks[year][de].stances[stanceId]
+    const parts = []
+    for (const sec of ['intro', 'conclusion']) {
+      for (const r of Object.values(s[sec] || {})) parts.push(r.en)
+    }
+    for (const sec of ['body1', 'body2']) {
+      for (const slots of Object.values(s[sec] || {})) {
+        for (const r of Object.values(slots)) parts.push(r.en)
+      }
+    }
+    return parts.join(' ')
+  }
+  const exact = (cond, msg) => { if (!cond) { counts11.exactRound11++; fail(`round11 exact: ${msg}`) } }
+  for (const [year, de] of [[2025, 'de17'], [2026, 'de27']]) {
+    const text = stanceText(year, de, 'completely_disagree')
+    exact(!/should not be required|uniform requirement|small shop|no law compelled/i.test(text)
+      && /even voluntary provision/i.test(text),
+      `${year}/${de} completely_disagree phải bác should + cung cấp tự nguyện, không dựng required`)
+  }
+  for (const [year, de] of [[2025, 'de43'], [2026, 'de118']]) {
+    const text = stanceText(year, de, 'integrated')
+    exact(!/where infrastructure is limited|where conditions permit|where land and infrastructure allow/i.test(text)
+      && /without long car journeys/i.test(text),
+      `${year}/${de} integrated một quy tắc phân bổ nhất quán`)
+  }
+  {
+    const text = stanceText(2025, 'de78', 'largely_agree')
+    exact(!/some people's skills|use-dependent|universal loss/i.test(text)
+      && /losing the ability to communicate face to face/i.test(text),
+      '2025/de78 largely_agree phải bảo vệ mất khả năng chung')
+    const de101 = stanceText(2025, 'de101', 'default')
+    exact(!/work ethic/i.test(de101)
+      && /financial pressure/i.test(de101)
+      && /family expectations/i.test(de101),
+      '2025/de101 phát triển đủ ba nguyên nhân, giữ hành vi work harder')
+    const p107 = prompts11.get('2025/de107').stances.default
+    const intro107 = p107.slots.find(s => s.slot === 'intro2')
+    exact(/subsidised housing/i.test(intro107.en)
+      && /trợ giá/.test(p107.position)
+      && /trợ giá/.test(p107.tab4_argument_chain.at(-1)),
+      '2025/de107 intro/position/tab4 phải có nửa giải pháp')
+    const de57 = stanceText(2025, 'de57', 'agree')
+    exact(/rather than (with )?each national government/i.test(de57)
+      && !/International organisations are|International environmental bodies/i.test(de57),
+      '2025/de57 một tổ chức quốc tế thay vì từng chính phủ quốc gia')
+    const de24 = stanceText(2025, 'de24', 'default')
+    exact(!/cosmetic procedures|procedural risks/i.test(de24),
+      '2025/de24 giữ phạm vi surgery/operations')
+    const label = (year, de, stanceId, sec, route) =>
+      banks[year][de].stances[stanceId].route_labels[sec][route]
+    // Round-27 label trim: equal protection now worded "bảo vệ mọi
+    // người lái trẻ như nhau" (licence/DOB fragment removed).
+    exact(/như nhau/.test(label(2025, 'de38', 'completely_agree',
+      'body2', 'g7_n14_age_check_1')), 'de38 age_check nhãn như nhau')
+    exact(/trí nhớ thể chế/.test(label(2025, 'de19', 'disagree',
+      'body1', 'g7_full_senior_network')), 'de19 nhãn trí nhớ thể chế')
+    exact(/nhắm mục tiêu/.test(label(2025, 'de102', 'integrated',
+      'body2', 'g7_n30_de102_integrated_body2_alternative')),
+      'de102 nhãn nhắm mục tiêu')
+    exact(/phán đoán/.test(label(2025, 'de3', 'largely_agree',
+      'body1', 'g7_full_judgement')), 'de3 nhãn phán đoán')
+    exact(!/sách|điện tử|thuốc/.test(label(2026, 'de129',
+      'advantages_outweigh', 'body2', 'primary')),
+      '2026/de129 nhãn khớp route')
+  }
+  for (const [key, value] of Object.entries(counts11)) {
+    if (value && key !== 'exactRound11') {
+      fail(`round11 guard ${key}: ${value}`)
+    }
+  }
+  console.log('round11 guards:', counts11)
+}
+
+/* ---------------- Round-12 guards (audit round 7) ---------------- */
+{
+  const academic12 = readJson('academic-v2.json')
+  const prompts12 = new Map(academic12.prompts.map(p =>
+    [`${p.year}/${p.id}`, p]))
+  const counts12 = {
+    requiringDrift: 0, claimedDowngrade: 0, verbatimParaphrase: 0,
+    verbatimIntro1: 0, attributionDrift: 0, mainRespParaphrase: 0,
+    conditionalVerdict: 0, degreeCollapse: 0, tab2Jaccard: 0,
+    tab2FirstPerson: 0, tab2PosVariant: 0, tab2DupGloss: 0,
+    tab2DupNear: 0, tab2DupExampleVi: 0, exactRound12: 0,
+  }
+  const toks12 = s => new Set(String(s).toLowerCase()
+    .match(/[a-z']+/g) || [])
+  const jaccard12 = (a, b) => {
+    const A = toks12(a), B = toks12(b)
+    const inter = [...A].filter(x => B.has(x)).length
+    return inter / (A.size + B.size - inter || 1)
+  }
+  const POS12 = new Set(['noun phrase', 'noun phrase [U]', 'noun [U]', 'verb phrase',
+    'noun phrase [pl.]', 'noun [pl.]', 'adjective', 'verb', 'noun',
+    'noun [C]', 'noun [C/U]', 'adjective phrase',
+    'prepositional phrase', 'phrasal verb', 'adverb phrase', 'adverb',
+    'adverbial phrase', 'preposition', 'gerund phrase',
+    // Round-32 tab2 minors: precise labels for participle
+    // entries (discouraged/modelled) and invariant-plural
+    // species; kept instead of flattening to adjective/noun [C].
+    'past participle', 'past participle (passive adjective)',
+    'noun [C] (plural: species)'])
+  const exampleViSeen = new Map()
+  for (const p of academic12.prompts) {
+    const q = p.question
+    for (const t of p.tab1_paraphrase.paraphrases) {
+      if (/\bshould\b/i.test(q)
+          && !/requir|force|compulsory|must/i.test(q)
+          && /\brequiring\b/i.test(t.en)) counts12.requiringDrift++
+      if (t.en.trim().toLowerCase().replace(/\.$/, '')
+          && q.toLowerCase().includes(
+            t.en.trim().toLowerCase().replace(/\.$/, ''))) {
+        counts12.verbatimParaphrase++
+      }
+      if (/claimed (negative|harm)|said to have harmed|claimed effects/i
+          .test(t.en)) counts12.claimedDowngrade++
+      if (!/\b(main|primary)\b/i.test(q)
+          && /\b(main|primary) responsibility\b/i.test(t.en)) {
+        counts12.mainRespParaphrase++
+      }
+    }
+    for (const [sid, stance] of Object.entries(p.stances)) {
+      for (const s of stance.slots) {
+        if (s.slot === 'intro1'
+            && q.toLowerCase().includes(
+              s.en.trim().toLowerCase().replace(/\.$/, ''))) {
+          counts12.verbatimIntro1++
+        }
+        if (s.slot === 'intro1'
+            && !/\b(widely|often)\b/i.test(q)
+            && /\b(widely|often) (argued|believed)\b/i.test(s.en)) {
+          counts12.attributionDrift++
+        }
+        if (['intro2', 'conclusion'].includes(s.slot)
+            && /\b(mainly|largely) (positive|negative) (when|where)\b/i
+              .test(s.en)) counts12.conditionalVerdict++
+        if (['intro2', 'conclusion'].includes(s.slot)
+            && /\bpositive only when\b/i.test(s.en)) {
+          counts12.conditionalVerdict++
+        }
+      }
+    }
+    for (const [a, b] of [['largely_agree', 'completely_agree'],
+        ['largely_disagree', 'completely_disagree']]) {
+      if (p.stances[a] && p.stances[b]) {
+        const body = sid => p.stances[sid].slots
+          .filter(s => s.section.startsWith('body'))
+          .map(s => s.en).join(' ')
+        if (jaccard12(body(a), body(b)) >= 0.8) {
+          counts12.degreeCollapse++
+        }
+      }
+    }
+    const vocab12 = p.tab2_vocabulary
+    for (let i = 0; i < vocab12.length; i++) {
+      const v = vocab12[i]
+      if (/\bI\b/.test(v.example_en)) counts12.tab2FirstPerson++
+      if (!POS12.has(v.pos)) counts12.tab2PosVariant++
+      const keyVi = v.example_vi.trim().toLowerCase()
+      if (exampleViSeen.has(keyVi)
+          && exampleViSeen.get(keyVi) !== `${p.year}/${p.id}`) {
+        // cross-prompt duplicate only counts for the audited pair
+        // class: identical example_vi with different terms
+        if (exampleViSeen.get(keyVi + '|term') !== v.term) {
+          counts12.tab2DupExampleVi++
+        }
+      } else {
+        exampleViSeen.set(keyVi, `${p.year}/${p.id}`)
+        exampleViSeen.set(keyVi + '|term', v.term)
+      }
+      for (let j = i + 1; j < vocab12.length; j++) {
+        if (jaccard12(v.example_en, vocab12[j].example_en) >= 0.8) {
+          counts12.tab2Jaccard++
+        }
+        if (v.vi.trim().toLowerCase()
+            === vocab12[j].vi.trim().toLowerCase()) {
+          counts12.tab2DupGloss++
+        }
+        if (v.near_synonym.trim().toLowerCase()
+            === vocab12[j].near_synonym.trim().toLowerCase()) {
+          counts12.tab2DupNear++
+        }
+      }
+    }
+  }
+  // Exact round-7 propositions (source text, all routes).
+  const stanceText12 = (year, de, stanceId) => {
+    const s = banks[year][de].stances[stanceId]
+    const parts = []
+    for (const sec of ['intro', 'conclusion']) {
+      for (const r of Object.values(s[sec] || {})) parts.push(r.en)
+    }
+    for (const sec of ['body1', 'body2']) {
+      for (const slots of Object.values(s[sec] || {})) {
+        for (const r of Object.values(slots)) parts.push(r.en)
+      }
+    }
+    return parts.join(' ')
+  }
+  const exact12 = (cond, msg) => {
+    if (!cond) { counts12.exactRound12++; fail(`round12 exact: ${msg}`) }
+  }
+  exact12(!/requiring everyone/i.test(
+    stanceText12(2026, 'de154', 'disadvantages_outweigh')
+    + stanceText12(2026, 'de154', 'advantages_outweigh')),
+    '2026/de154 should own không thành requiring everyone')
+  {
+    const p98 = prompts12.get('2026/de98')
+    exact12(!/claimed negative/i.test(
+      p98.tab1_paraphrase.paraphrases.map(t => t.en).join(' ')),
+      '2026/de98 tab1 không claimed negative effects')
+    const ld = stanceText12(2026, 'de98', 'largely_disagree')
+    exact12(/even where the replacement is frequent/i.test(ld)
+      && !/occasional fast food can sit/i.test(ld),
+      '2026/de98 largely_disagree bác thay thế thường xuyên')
+    const vb = stanceText12(2026, 'de37', 'view_b_stronger')
+      + stanceText12(2026, 'de37', 'integrated')
+    exact12(!/primary responsibility|lifestyle choices/i.test(vb),
+      '2026/de37 view_b/integrated giữ phạm vi diet, không primary')
+    exact12(!/mainly negative when/i.test(
+      stanceText12(2026, 'de136', 'default')),
+      '2026/de136 verdict mainly negative vô điều kiện')
+    const va = stanceText12(2026, 'de66', 'view_a_stronger')
+    exact12(/little or nothing to tell us about the present/i.test(va)
+      && !/little practical guidance/i.test(va),
+      '2026/de66 view_a bảo vệ little/nothing to tell us')
+    const la = stanceText12(2026, 'de82', 'largely_agree')
+    exact12(/best way/i.test(la) && !/provided homes are built/i.test(la)
+      && !/improving an isolated route/i.test(la),
+      '2026/de82 largely best way không điều kiện quy hoạch')
+    const ag = stanceText12(2026, 'de78', 'agree')
+    exact12(/natural aptitude/i.test(ag)
+      && !/basic reading|more urgently/i.test(ag),
+      '2026/de78 agree giữ tiêu chí natural aptitude')
+    exact12(/report more positive stories instead/i.test(
+      stanceText12(2025, 'de27', 'default')),
+      '2025/de27 thân bài phát triển câu hỏi tin tích cực')
+    exact12(/no home-based arrangement can replace school for any child/i
+      .test(stanceText12(2025, 'de18', 'completely_disagree')),
+      '2025/de18 completely khác largely ở thân bài')
+    exact12(!/additional (spending|space programmes)|redirecting part/i
+      .test(stanceText12(2025, 'de93', 'largely_agree')
+        + stanceText12(2025, 'de93', 'completely_agree')),
+      '2025/de93 không thu hẹp thành additional/part')
+    const ca94 = stanceText12(2025, 'de94', 'completely_agree')
+    exact12(/better spent encouraging children/i.test(ca94)
+      && /from an early age/i.test(ca94)
+      && !/greater public investment/i.test(ca94),
+      '2025/de94 completely là so sánh chuyển tiền, from an early age')
+    const cd104 = stanceText12(2025, 'de104', 'completely_disagree')
+    exact12(/interviews in general, not only structured/i.test(cd104),
+      '2025/de104 completely không chỉ structured interviews')
+    exact12(!/basic test|simple test/i.test(
+      stanceText12(2025, 'de39', 'completely_agree')),
+      '2025/de39 completely không điều kiện basic/simple test')
+    exact12(!/simple to enforce|easily checked/i.test(
+      stanceText12(2025, 'de38', 'completely_agree')),
+      '2025/de38 completely best way không dựa dễ thực thi')
+    exact12(!/modern organisations/i.test(
+      stanceText12(2025, 'de19', 'agree')),
+      '2025/de19 agree không thu hẹp modern organisations')
+    const p82 = prompts12.get('2025/de82')
+    exact12(!/main responsibility/i.test(
+      p82.tab1_paraphrase.paraphrases.map(t => t.en).join(' ')),
+      '2025/de82 paraphrase không thêm main responsibility')
+    const tab4va = prompts12.get('2025/de22')
+      .stances.view_a_stronger.tab4_argument_chain.join(' ')
+    exact12(/không bạo lực/.test(tab4va)
+      && !/không thể gây hại cho cộng đồng ngoài nhà tù/.test(tab4va),
+      '2025/de22 view_a tab4 lặp lại không bạo lực, không vòng tròn')
+    const v10 = prompts12.get('2025/de10').tab2_vocabulary[8]
+    exact12(!/contradictory|mâu thuẫn/i.test(
+      v10.example_en + v10.vi + v10.near_synonym_conditions),
+      '2025/de10[8] compulsory electives không mâu thuẫn')
+    exact12(prompts12.get('2026/de13').tab2_vocabulary[5]
+      .near_synonym !== 'public services',
+      '2026/de13[5] socialising near-synonym không nhiễm')
+    exact12(/mọi cấp/.test(
+      prompts12.get('2026/de62').tab2_vocabulary[2].example_vi),
+      '2026/de62[2] widen opportunity VI giữ mọi cấp')
+  }
+  for (const [key, value] of Object.entries(counts12)) {
+    if (value && key !== 'exactRound12') {
+      fail(`round12 guard ${key}: ${value}`)
+    }
+  }
+  console.log('round12 guards:', counts12)
+}
+
+/* ---------------- Round-14 guards (audit round 8) ---------------- */
+{
+  const academic14 = readJson('academic-v2.json')
+  const prompts14 = new Map(academic14.prompts.map(p =>
+    [`${p.year}/${p.id}`, p]))
+  const counts14 = {
+    tab2Rhotic: 0, tab2DoublePrimary: 0, tab2PosHead: 0,
+    tab2ThirdPhrase: 0, tab4Meta: 0, integratedMetaPos: 0,
+    cueFragment14: 0, falseWhichToV: 0, exactRound14: 0,
+  }
+  const THIRD_OK = new Set(['bre teacher', 'saving hay',
+    'alien life thu', 'dilute the impact', 'handwriting decline',
+    'give greater weight to', 'a period of unemployment',
+    'resolve disagreements'])
+  const STOP14 = new Set(['a', 'an', 'the', 'of', 'to', 'for',
+    'in', 'on', 'their', 'its', 'his', 'her', 'our', 'your', 'my'])
+  for (const p of academic14.prompts) {
+    for (const v of p.tab2_vocabulary) {
+      if (/ər(?=[\s/])/.test(v.ipa_br)) counts14.tab2Rhotic++
+      if (!v.term.trim().includes(' ')
+          && (v.ipa_br.match(/ˈ/g) || []).length > 1) {
+        counts14.tab2DoublePrimary++
+      }
+      const term = v.term.toLowerCase()
+      if (v.pos === 'adverb phrase'
+          && /(better|higher|lower|available|compulsory|necessary|important|effective)$/
+            .test(term)) counts14.tab2PosHead++
+      if (v.pos === 'noun phrase'
+          && /^(free|able|willing|likely|ready|eager) to [a-z]+$/
+            .test(term)) counts14.tab2PosHead++
+      const allowed = new Set(`${v.term} ${v.near_synonym}`
+        .toLowerCase().match(/[a-z']+/g) || [])
+      const pat14 = /(?:^|;\s*)([A-Za-z][A-Za-z'-]*(?: [A-Za-z][A-Za-z'-]*){1,4}?)\s+(?:là|làm|gồm|chỉ|nhấn|rộng|hẹp|thường|dễ|khó|mất|đổi|giữ|không)\b/g
+      for (const m of v.near_synonym_conditions.matchAll(pat14)) {
+        const chunk = m[1].toLowerCase()
+        if (THIRD_OK.has(chunk)) continue
+        const extra = chunk.match(/[a-z']+/g).filter(w =>
+          !STOP14.has(w) && !allowed.has(w)
+          && !allowed.has(w.replace(/s$/, '')) && !allowed.has(w + 's'))
+        if (extra.length) counts14.tab2ThirdPhrase++
+      }
+    }
+    const pair14 = p.topic_pair_correction || {}
+    for (const k of ['ipa_br', 'near_synonym_ipa_br']) {
+      if (pair14[k] && /ər(?=[\s/])/.test(pair14[k])) {
+        counts14.tab2Rhotic++
+      }
+    }
+    for (const [sid, stance] of Object.entries(p.stances)) {
+      if (sid === 'integrated'
+          && /\bbody\b|kết luận (điều chỉnh|phân vai)|trình bày hai phía/i
+            .test(stance.position)) counts14.integratedMetaPos++
+      for (const chain of stance.tab4_argument_chain) {
+        for (const seg of chain.split(' → ')) {
+          if (/khớp hệ quả|\bS[1-6]\b|giữ (important|vital)|không vital|luận điểm Thân|quan điểm này:|Hai body|body trình bày|kết luận (điều chỉnh|phân vai)|thay vì chỉ nhắm$|phải trả sưởi$/
+              .test(seg)) counts14.tab4Meta++
+        }
+      }
+    }
+  }
+  // Cue fragments + false which+toV in source records.
+  const ADJ14 = /^(Trong|Ở|Trên|Với|Đối với|Thay vì|Khi|Nếu|Sau|Trước|Do|Nhờ|Giữa|Ngoài|Dưới|Theo|Bằng cách)\b/
+  for (const entry of canonical.values()) {
+    const r = entry.record
+    const core = String(r.idea || '').split(': ').slice(1).join(': ')
+      .trim() || String(r.idea || '')
+    const vi = String(r.vi || '').replace(/\.$/, '')
+    if (vi.toLowerCase().startsWith(core.toLowerCase())
+        && vi.slice(core.length).startsWith(',')) {
+      const bare = core.replace(/^(Ví dụ|Chẳng hạn),\s*/, '')
+      if (ADJ14.test(bare) && !bare.includes(',')
+          && bare.split(/\s+/).length <= 16) {
+        counts14.cueFragment14++
+      }
+    }
+    if (/which \+ danh từ \+ to V/.test(r.structure || '')
+        && !/\bwhich\s+(?:\w+\s+)?to\s+\w+/i.test(r.en)) {
+      counts14.falseWhichToV++
+    }
+  }
+  const stanceText14 = (year, de, stanceId) => {
+    const s = banks[year][de].stances[stanceId]
+    const parts = []
+    for (const sec of ['intro', 'conclusion']) {
+      for (const r of Object.values(s[sec] || {})) parts.push(r.en)
+    }
+    for (const sec of ['body1', 'body2']) {
+      for (const slots of Object.values(s[sec] || {})) {
+        for (const r of Object.values(slots)) parts.push(r.en)
+      }
+    }
+    return parts.join(' ')
+  }
+  const exact14 = (cond, msg) => {
+    if (!cond) { counts14.exactRound14++; fail(`round14 exact: ${msg}`) }
+  }
+  {
+    const ag60 = stanceText14(2025, 'de60', 'agree')
+    exact14(/should not force children/i.test(ag60)
+      && !/not remain compulsory|differentiated support|adapted materials/i
+        .test(ag60), '2025/de60 agree không ép, không lý do hỗ trợ')
+    exact14(!/largely disagree|phần lớn không đồng ý/i.test(
+      stanceText14(2025, 'de60', 'disagree')
+      + prompts14.get('2025/de60').stances.disagree
+        .tab4_argument_chain.join(' ')),
+      '2025/de60 disagree không phần lớn')
+    exact14(!/mainly entertainment|chủ yếu là (trò tiêu khiển|giải trí)/i
+      .test(stanceText14(2025, 'de44', 'view_a_stronger')
+        + prompts14.get('2025/de44').stances.view_a_stronger.position),
+      '2025/de44 nothing more than, không chủ yếu')
+    const d100 = stanceText14(2025, 'de100', 'default')
+    exact14(/Two causes stand out/i.test(d100)
+      && /car-dependent planning/i.test(d100)
+      && !/megacit/i.test(d100), '2025/de100 hai nguyên nhân')
+    const vb89 = stanceText14(2025, 'de89', 'view_b_stronger')
+    exact14(/best way to reduce congestion overall/i.test(vb89)
+      && !/targeted road investment|specific locations|particularly outside/i
+        .test(vb89), '2025/de89 view_b best way, không selective')
+    exact14(!/provided that rules/i.test(
+      stanceText14(2025, 'de4', 'view_a_stronger')),
+      '2025/de4 view_a kết luận không điều kiện safeguards')
+    exact14(!/Olympic|World Cup/i.test(
+      stanceText14(2025, 'de32', 'largely_agree')
+      + stanceText14(2025, 'de32', 'largely_disagree')),
+      '2025/de32 ví dụ địa phương, không mega-event')
+    const adv141 = stanceText14(2026, 'de141', 'advantages_outweigh')
+    exact14(/advantages outweigh/i.test(adv141)
+      && !/where essential access is protected|provided essential access/i
+        .test(adv141), '2026/de141 outweigh vô điều kiện')
+    exact14(!/Hai body/i.test(
+      prompts14.get('2026/de45').stances.integrated.position
+      + prompts14.get('2026/de58').stances.integrated.position),
+      '2026/de45+de58 integrated position không meta')
+    // Round-28 VI: reliably = ổn định (not đáng tin cậy).
+    exact14(/không thể tiếp cận ổn định thông tin/.test(
+      prompts14.get('2025/de40').stances.integrated.position),
+      '2025/de40 integrated phủ định rõ')
+    const alt91 = banks[2026].de91.stances.default.body2
+      .editorial_2026_alternative.b2s2
+    exact14(/Spreading jobs and services/i.test(alt91.en)
+      && alt91.title === 'Lý do trực tiếp',
+      '2026/de91 alt b2s2 là lý do, không lặp biện pháp')
+    const v = (y, de, i) => prompts14.get(`${y}/${de}`)
+      .tab2_vocabulary[i - 1]
+    exact14(v(2025, 'de17', 10).vi === 'sự giám sát của công chúng'
+      && v(2025, 'de65', 6).ipa_br === '/ˌwelˈbiːɪŋ/'
+      && /lack of competence/.test(v(2025, 'de104', 12).example_en)
+      && v(2026, 'de50', 1).pos === 'adjective phrase'
+      // Round-31 tab2: severe accident -> serious accident
+      // (standard collocation; severe goes with injury/pain).
+      && v(2026, 'de50', 3).term === 'serious accident'
+      && v(2026, 'de50', 3).ipa_br === '/ˈsɪəriəs ˈæksɪdənt/'
+      && v(2026, 'de69', 4).pos === 'adjective phrase'
+      && v(2026, 'de105', 10).vi === 'giả định nơi làm việc'
+      && v(2026, 'de134', 8).ipa_br === '/ˈɪnfluənsə ˈædvətaɪzɪŋ/',
+      'tab2 exact 12 hồi quy')
+  }
+  for (const [key, value] of Object.entries(counts14)) {
+    if (value && key !== 'exactRound14') {
+      fail(`round14 guard ${key}: ${value}`)
+    }
+  }
+  console.log('round14 guards:', counts14)
+}
+
+
+/* ---------------- Round-15 guards (audit round 9) ---------------- */
+{
+  const academic15 = readJson('academic-v2.json')
+  const prompts15 = new Map(academic15.prompts.map(p =>
+    [`${p.year}/${p.id}`, p]))
+  const counts15 = {
+    tab2Attestation: 0, tab2ExampleMissingExactTerm: 0,
+    guidedAssembly: 0, tab4NotFull: 0, exactRound15: 0,
+  }
+  // Tab2 attestation corpus-wide (round 23 definition):
+  // in_sentence only when the exact term occurs at a word boundary
+  // (possessive 's allowed) in an academic slot sentence learners
+  // see. A substring inside an inflected form (outpace in
+  // outpaces/outpacing, deliberate transmission in transmissions,
+  // venue in venues) is expansion, as is prompt-only attestation.
+  const exactTermIn = (term, text) => new RegExp(
+    `(?<![A-Za-z’'])${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`
+    + `(?:[’']s)?(?![A-Za-z’'])`, 'i').test(text)
+  let tab2InSentence = 0, tab2Expansion = 0
+  for (const p of academic15.prompts) {
+    const slotTexts = Object.values(p.stances)
+      .flatMap(st => st.slots.map(s => s.en))
+    for (const v of p.tab2_vocabulary) {
+      const want = slotTexts.some(t => exactTermIn(v.term, t))
+        ? 'in_sentence' : 'expansion'
+      if (v.usage_kind !== want) counts15.tab2Attestation++
+      if (want === 'in_sentence') tab2InSentence++
+      else tab2Expansion++
+      // Tab2 example must contain the exact term at a word
+      // boundary, not merely a substring/inflection of it.
+      if (!exactTermIn(v.term, v.example_en || '')) {
+        counts15.tab2ExampleMissingExactTerm++
+      }
+    }
+  }
+  // 2603/637 after the round-23 EN sync: four terms lost exact
+  // attestation when their slot sentences were rewritten, so they
+  // correctly flipped in_sentence -> expansion (pre-sync 2607/633).
+  // Round-24 EN sync flipped two more: 2601/639.  Round-26 EN
+  // sync (86 overlay slots rewritten): 12 terms lost exact
+  // attestation, 1 gained it, net 2590/650 (recomputed
+  // word-boundary both ways in round26_sync; attestationWrong
+  // guard below stays 0).  Round-30 sync (336 EN-changed
+  // overlay slots, intro1 rewrites): 19 terms lost exact
+  // attestation, 3 gained it, net 2574/666 (recomputed
+  // word-boundary both ways in round23_sync via round30_sync;
+  // attestationWrong guard below stays 0).  Round-31 overlay
+  // tab2 edits (42 items, incl. de70 intensive care needs ->
+  // round-the-clock care): net 2570/670, and the round31 sync
+  // of 16 EN-changed slots flipped none (recomputed both ways
+  // in round31_sync phase D).  Round-32: overlay tab2 net
+  // 2567/673 pre-sync; sync of 218 EN-changed slots flipped
+  // 4 terms to in_sentence and 3 to expansion (incl. the
+  // integrator intro paraphrases), net 2568/672 (recomputed
+  // both ways in round32_sync phase D).
+  if (tab2InSentence !== 2568 || tab2Expansion !== 672) {
+    fail(`tab2 attestation counts ${tab2InSentence}/${tab2Expansion}, `
+      + 'kỳ vọng 2568/672')
+  }
+  // Guided de1 intro1 assembly: pen/pencil/brush not split, only
+  // the fronted PP movable.
+  const de1 = prompts15.get('2026/de1')
+  for (const st of Object.values(de1.stances)) {
+    const t = st.tab3_sentence_structure
+      .find(x => x.slot === 'intro1')
+    const texts = (t.assembly?.chunks || []).map(c => c.text)
+    if (!texts.includes('writing by hand with a pen, pencil or brush')
+        || texts.some(x => /with a pen,$/.test(x))
+        || JSON.stringify(t.assembly?.movable?.map(m => m.ids))
+          !== '[["c1"]]') counts15.guidedAssembly++
+  }
+  // Telegraphic tab4 prompts + de24: chains are full slot
+  // sentences, attribution and endings intact.
+  const fullChains = st => {
+    const by = {}
+    for (const s of st.slots) (by[s.section] ||= []).push(s)
+    const chains = []
+    const join = (label, slots) => {
+      if (slots?.length) chains.push(label + slots.map(s =>
+        s.vi.replace(/\.$/, '')).join(' → ') + '.')
+    }
+    join('Mở bài: ', by.intro)
+    join('Thân bài 1: ', by.body1)
+    join('Thân bài 2: ', by.body2)
+    join('Kết bài: ', by.conclusion)
+    return chains
+  }
+  for (const de of ['de24', 'de99', 'de102', 'de111', 'de114',
+    'de153', 'de155']) {
+    for (const st of Object.values(
+      prompts15.get(`2026/${de}`).stances)) {
+      if (JSON.stringify(st.tab4_argument_chain)
+          !== JSON.stringify(fullChains(st))) {
+        counts15.tab4NotFull++
+      }
+    }
+  }
+  const stanceText15 = (year, de, stanceId) => {
+    const s = banks[year][de].stances[stanceId]
+    const parts = []
+    for (const sec of ['intro', 'conclusion']) {
+      for (const r of Object.values(s[sec] || {})) parts.push(r.en)
+    }
+    for (const sec of ['body1', 'body2']) {
+      for (const slots of Object.values(s[sec] || {})) {
+        for (const r of Object.values(slots)) parts.push(r.en)
+      }
+    }
+    return parts.join(' ')
+  }
+  const exact15 = (cond, msg) => {
+    if (!cond) { counts15.exactRound15++; fail(`round15 exact: ${msg}`) }
+  }
+  {
+    exact15(!/digital (services|product|experience)|online booking/
+      .test(stanceText15(2025, 'de19', 'agree')),
+      '2025/de19 agree bằng chứng không hẹp digital')
+    exact15(!/leaving its culture and environment intact|fails the standard/
+      .test(stanceText15(2025, 'de35', 'completely_agree')),
+      '2025/de35 completely không định nghĩa zero-impact')
+    const vb44 = stanceText15(2025, 'de44', 'view_b_stronger')
+    exact15(/does not depend on it/.test(vb44)
+      && !/massive amounts of money|These benefits therefore/
+        .test(vb44),
+      '2025/de44 view_b tiêu chí phụ thuộc/thay thế, không tiền')
+    exact15(!/tăng cả hai phía/.test(
+      prompts15.get('2025/de46').stances.integrated.position),
+      '2025/de46 integrated position không tăng cả hai phía')
+    const lg56 = stanceText15(2025, 'de56', 'largely_agree')
+      + stanceText15(2025, 'de56', 'largely_disagree')
+      + prompts15.get('2025/de56').stances.largely_agree
+        .tab4_argument_chain.join(' ')
+      + prompts15.get('2025/de56').stances.largely_disagree
+        .tab4_argument_chain.join(' ')
+    exact15(!/\bSTEM\b|maximise|dành riêng ngân sách|sản xuất lương thực/
+      .test(lg56),
+      '2025/de56 largely không STEM/maximise/dành riêng/thêm lĩnh vực')
+    const vb67 = stanceText15(2025, 'de67', 'view_b_stronger')
+    exact15(/focus only on/.test(vb67)
+      && !/basic protection/.test(vb67),
+      '2025/de67 view_b chỉ certain species, không basic protection')
+    exact15(!/permanently free/.test(
+      stanceText15(2025, 'de70', 'largely_disagree')),
+      '2025/de70 largely không strawman permanently')
+    exact15(!/hoàn toàn không bị ảnh hưởng/.test(
+      prompts15.get('2025/de83').stances.largely_agree
+        .tab4_argument_chain.join(' ')
+      + prompts15.get('2025/de83').stances.largely_disagree
+        .tab4_argument_chain.join(' ')),
+      '2025/de83 largely tab4 không absolute')
+    exact15(!/memorise the definition of interest rates/.test(
+      stanceText15(2025, 'de84', 'largely_agree')
+      + stanceText15(2025, 'de84', 'largely_disagree')),
+      '2025/de84 largely ví dụ khớp hai phản đối')
+    const d27 = stanceText15(2026, 'de27', 'largely_agree')
+      + stanceText15(2026, 'de27', 'completely_agree')
+    exact15(/provide a sports hall and community rooms/.test(d27)
+      && !/help extend the opening hours|when the benefits to residents/
+        .test(d27),
+      '2026/de27 provide sports+social, kết luận vô điều kiện')
+    exact15(JSON.stringify(prompts15.get('2026/de27')
+      .stances.completely_disagree.tab4_argument_chain)
+      === JSON.stringify(fullChains(prompts15.get('2026/de27')
+        .stances.completely_disagree)),
+      '2026/de27 completely tab4 khớp slots')
+    const cd11 = stanceText15(2026, 'de11', 'completely_disagree')
+    exact15(/Automated feedback/.test(cd11)
+      && !/course gives useful feedback|pause a lesson/.test(cd11),
+      '2026/de11 completely body1 không khen online feedback')
+    exact15(/across the whole network/.test(
+      stanceText15(2026, 'de100', 'largely_agree'))
+      && !/well-chosen overnight route/.test(
+        stanceText15(2026, 'de100', 'largely_agree')),
+      '2026/de100 largely toàn mạng lưới, không một tuyến đêm')
+    exact15(/spend more on facilities for ordinary people/.test(
+      stanceText15(2026, 'de104', 'view_b_stronger')),
+      '2026/de104 view_b intro có phân bổ')
+    exact15(/reasons for this trend and how it can be reversed/
+      .test(prompts15.get('2026/de124').tab1_paraphrase
+        .paraphrases[1].en),
+      '2026/de124 paraphrase giữ why/how')
+    exact15(!/outweigh the disadvantages where|advantages greater where|disadvantages greater where/
+      .test(stanceText15(2026, 'de18', 'advantages_outweigh')
+        + stanceText15(2026, 'de123', 'advantages_outweigh')
+        + stanceText15(2026, 'de123', 'disadvantages_outweigh')),
+      '2026/de18+de123 verdict outweigh vô điều kiện')
+    exact15(!/Mental rộng hơn cognitive|trí tuệ và tâm lý/.test(
+      JSON.stringify(prompts15.get('2026/de16').tab1_paraphrase)
+      + stanceText15(2026, 'de16', 'largely_agree')
+      + prompts15.get('2026/de16').stances.largely_disagree
+        .position),
+      '2026/de16 mental abilities là nhận thức')
+    exact15(/repeated alerts amplify anxiety/.test(
+      stanceText15(2026, 'de136', 'default')),
+      '2026/de136 kết luận phát triển từ thân bài')
+    const gn = de1.stances['guided-negative']
+    const gnConcl = gn.slots.find(s => s.slot === 'conclusion')
+    exact15(/mainly negative because/.test(gnConcl.en)
+      && /chủ yếu tiêu cực vì/.test(gnConcl.vi)
+      && /mainly negative because/.test(gnConcl.structure)
+      && /mainly negative because/.test(handwriting.negative
+        .conclusion.en),
+      'guided-negative kết luận because/vì đồng bộ')
+    const v = (y, de, i) => prompts15.get(`${y}/${de}`)
+      .tab2_vocabulary[i - 1]
+    exact15(prompts15.get('2026/de62').topic_pair_correction.vi
+        === 'giáo dục miễn phí'
+      && /sau thuế/.test(v(2026, 'de115', 2).near_synonym_conditions)
+      && !/chỉ các nước\/vùng lân cận/.test(prompts15.get(
+        '2026/de103').topic_pair_correction
+        .near_synonym_conditions)
+      && /phương tiện cá nhân vào trung tâm/.test(
+        v(2026, 'de141', 1).vi)
+      && v(2025, 'de114', 1).vi === 'yêu cầu và khối lượng học tập'
+      && !/quá dài/.test(v(2026, 'de2', 10).example_vi)
+      && /đội ngũ chuyên môn/.test(v(2026, 'de2', 8).example_vi)
+      && /thực vật/.test(v(2025, 'de67', 1)
+        .near_synonym_conditions),
+      'tab2 semantic exact hồi quy')
+    exact15(!/Một số người cho rằng sự phổ biến/.test(
+      stanceText15(2025, 'de73', 'largely_agree')
+      + prompts15.get('2025/de73').stances.largely_agree.slots
+        .map(s => s.vi).join(' '))
+      && !/for which transparent limits/.test(
+        stanceText15(2025, 'de80', 'integrated'))
+      && !/challenge lạm quyền/.test(prompts15.get('2026/de114')
+        .stances.default.slots.map(s => s.idea).join(' ')),
+      'tab3 exact/minor hồi quy')
+    // Sample attestation flips named in audit round 9.
+    const termKind = (y, de, sub) => prompts15.get(`${y}/${de}`)
+      .tab2_vocabulary.find(x =>
+        x.term.toLowerCase().includes(sub))?.usage_kind
+    exact15(termKind(2025, 'de14', 'seasonal') === 'expansion'
+      && termKind(2025, 'de17', 'sports facilities') === 'expansion'
+      && termKind(2025, 'de67', 'wildlife') === 'expansion'
+      && termKind(2026, 'de37', 'public health') === 'expansion'
+      && termKind(2026, 'de120', 'deter') === 'expansion'
+      && termKind(2025, 'de39', 'predictable') === 'in_sentence'
+      && termKind(2025, 'de100', 'outpace') === 'expansion'
+      && termKind(2026, 'de29', 'deliberate') === 'expansion'
+      && termKind(2026, 'de54', 'outweigh') === 'in_sentence'
+      && termKind(2026, 'de103', 'downstream') === 'in_sentence',
+      'tab2 attestation mẫu hồi quy (outpace/deliberate chỉ có dạng biến đổi)')
+  }
+  for (const [key, value] of Object.entries(counts15)) {
+    if (value && key !== 'exactRound15') {
+      fail(`round15 guard ${key}: ${value}`)
+    }
+  }
+  console.log('round15 guards:', counts15)
+}
+
+/* ---------------- Round-16 guards (audit round 10) ---------------- */
+{
+  const academic16 = readJson('academic-v2.json')
+  const prompts16 = new Map(academic16.prompts.map(p =>
+    [`${p.year}/${p.id}`, p]))
+  const counts16 = {
+    tab2PosNp: 0, tab2AntonymNear: 0, tab2IpaInconsistent: 0,
+    exactRound16: 0,
+  }
+  // POS: adverbial/adjective phrases must not be labelled noun
+  // phrase (nothing more than, free of charge, inherently
+  // damaging, comparative-than, in season, adverb+adjective).
+  const ANTONYM_NEAR = new Map([
+    ['guided online schooling', 'unaided internet access'],
+    ['planned purchase', 'impulse buy'],
+    ['passive attention', 'active learning'],
+    ['paid recommendations', 'independent advice'],
+    ['sustained frustration', 'temporary boredom'],
+    ['social media algorithms', 'social networking platforms'],
+  ])
+  const ipaByTerm = new Map()
+  const ipaByNear = new Map()
+  const noteIpa = (map, term, ipa) => {
+    const key = String(term || '').toLowerCase()
+    if (!map.has(key)) map.set(key, new Set())
+    map.get(key).add(ipa)
+  }
+  for (const p of academic16.prompts) {
+    for (const v of p.tab2_vocabulary) {
+      const t = v.term.toLowerCase()
+      if (v.pos === 'noun phrase'
+          && (t === 'nothing more than' || t === 'free of charge'
+            || t === 'in season'
+            || (/^[a-z]+ly (damaging|harmful|beneficial|advertised|difficult)$/
+              .test(t))
+            || (/\bthan\b/.test(t)
+              && !/\b(influence|importance|priority|weight|demand|access|support|funding|attention|time|money|resources?|opportunities)\b/
+                .test(t)))) counts16.tab2PosNp++
+      if (ANTONYM_NEAR.get(t) === v.near_synonym.toLowerCase()) {
+        counts16.tab2AntonymNear++
+      }
+      noteIpa(ipaByTerm, v.term, v.ipa_br)
+    }
+    const pair = p.topic_pair_correction
+    if (pair) {
+      noteIpa(ipaByTerm, pair.term, pair.ipa_br)
+      noteIpa(ipaByNear, pair.near_synonym,
+        pair.near_synonym_ipa_br)
+    }
+  }
+  for (const set of [...ipaByTerm.values(), ...ipaByNear.values()]) {
+    if (set.size > 1) counts16.tab2IpaInconsistent++
+  }
+  const stanceText16 = (year, de, stanceId) => {
+    const s = banks[year][de].stances[stanceId]
+    const parts = []
+    for (const sec of ['intro', 'conclusion']) {
+      for (const r of Object.values(s[sec] || {})) parts.push(r.en)
+    }
+    for (const sec of ['body1', 'body2']) {
+      for (const slots of Object.values(s[sec] || {})) {
+        for (const r of Object.values(slots)) parts.push(r.en)
+      }
+    }
+    return parts.join(' ')
+  }
+  const stanceVi16 = (year, de, stanceId) => {
+    const s = banks[year][de].stances[stanceId]
+    const parts = []
+    for (const sec of ['intro', 'conclusion']) {
+      for (const r of Object.values(s[sec] || {})) parts.push(r.vi)
+    }
+    for (const sec of ['body1', 'body2']) {
+      for (const slots of Object.values(s[sec] || {})) {
+        for (const r of Object.values(slots)) parts.push(r.vi)
+      }
+    }
+    return parts.join(' ')
+  }
+  const exact16 = (cond, msg) => {
+    if (!cond) { counts16.exactRound16++; fail(`round16 exact: ${msg}`) }
+  }
+  {
+    const para = (y, de, i) => prompts16.get(`${y}/${de}`)
+      .tab1_paraphrase.paraphrases[i].en
+    exact16(!/fast food/i.test(para(2025, 'de98', 1))
+      && /musicians, painters and writers/.test(para(2025, 'de98', 1))
+      && /Advertisements may amuse or annoy people/
+        .test(para(2025, 'de83', 1))
+      && /more than anything else/.test(para(2025, 'de65', 1))
+      && /life is meaningless/.test(para(2025, 'de65', 1))
+      && /little or no outdoor space/.test(para(2025, 'de110', 1)),
+      'tab1 de98/de83/de65/de110 paraphrase đúng đề')
+    const va50 = prompts16.get('2025/de50').stances.view_a_stronger
+    const body1Vi = va50.slots.filter(s => s.section === 'body1')
+      .map(s => s.vi.replace(/\.$/, '')).join(' → ')
+    exact16(va50.tab4_argument_chain[1]
+      === `Thân bài 1: ${body1Vi}.`,
+      '2025/de50 view_a tab4 body1 khớp route primary')
+    exact16(!/supervises them in person|quota|tone-based targets/
+      .test(stanceText16(2025, 'de88', 'largely_disagree')
+        + stanceText16(2025, 'de58', 'largely_agree')
+        + stanceText16(2025, 'de58', 'largely_disagree')),
+      '2025/de88 ví dụ không ngược, de58 largely không quota')
+    exact16(/little or no outdoor space/
+      .test(stanceText16(2025, 'de110', 'default'))
+      && !/homes without outdoor space|having no garden can/
+        .test(stanceText16(2025, 'de110', 'default')),
+      '2025/de110 giữ little or no')
+    const vb125 = prompts16.get('2026/de125')
+      .stances.view_b_stronger.slots.find(s => s.slot === 'b2s1')
+    exact16(/dịch vụ thiết thực/.test(vb125.vi)
+      && !/y tế, lương hưu/.test(vb125.vi)
+      && !/holds institutions to account/
+        .test(stanceText16(2026, 'de147', 'default')
+          + prompts16.get('2026/de147').stances.default.position),
+      '2026/de125 VI khớp EN, de147 không holds institutions')
+    exact16(/không nên làm giảm chính mức phạt/
+      .test(stanceVi16(2025, 'de37', 'agree'))
+      && !/quan trọng hơn một tiết học/
+        .test(stanceVi16(2025, 'de82', 'view_a_stronger')
+          + stanceVi16(2025, 'de82', 'view_b_stronger')
+          + stanceVi16(2025, 'de82', 'integrated'))
+      && /chăm con, nghỉ ngơi hay cam kết xã hội/
+        .test(JSON.stringify(banks[2025].de111))
+      && !/phần lớn quảng cáo được thiết kế/
+        .test(stanceVi16(2026, 'de148', 'largely_agree'))
+      && /được hỗ trợ đầy đủ/
+        .test(stanceVi16(2026, 'de131', 'largely_agree'))
+      && !/extensive|lengthy art course/
+        .test(stanceText16(2026, 'de2', 'largely_agree')
+          + stanceText16(2026, 'de2', 'largely_disagree')),
+      'alt/minor de37/de82/de111/de148/de131/de2 hồi quy')
+    const v = (y, de, i) => prompts16.get(`${y}/${de}`)
+      .tab2_vocabulary[i - 1]
+    exact16(v(2025, 'de44', 3).pos === 'adverb phrase'
+      && v(2026, 'de38', 12).pos === 'adjective phrase'
+      && v(2026, 'de45', 2).pos === 'adverb phrase'
+      && /can harm sleep/.test(v(2026, 'de38', 1).example_en)
+      && /Measures against preventable harms/
+        .test(v(2026, 'de146', 6).example_en)
+      && /must work with limited resources/
+        .test(v(2025, 'de67', 1).example_en)
+      && /mạch lạc qua nhiều đoạn/.test(v(2026, 'de92', 6).vi)
+      && /chi tiêu công thường xuyên/
+        .test(v(2026, 'de127', 6).example_vi)
+      && v(2025, 'de5', 7).vi === 'mua chịu/trả sau'
+      && v(2025, 'de18', 12).near_synonym
+        === 'teacher-led online learning'
+      && v(2026, 'de146', 12).ipa_br
+        === '/ˌɒpəˈtjuːnəti ˈkɒst/',
+      'tab2 POS/example/gloss/near/IPA exact hồi quy')
+    const termKind16 = (y, de, sub) => prompts16.get(`${y}/${de}`)
+      .tab2_vocabulary.find(x =>
+        x.term.toLowerCase().includes(sub))?.usage_kind
+    // Round-30: de5 intro1 rewritten ('widening array of
+    // appliances'), so the term no longer occurs in a slot
+    // sentence and correctly flips to expansion.
+    exact16(termKind16(2025, 'de5', 'increasingly wide range')
+        === 'expansion'
+      && termKind16(2025, 'de24', 'improve their appearance')
+        === 'expansion',
+      'tab2 attestation de5 expansion (round30 intro), de24 expansion')
+  }
+  for (const [key, value] of Object.entries(counts16)) {
+    if (value && key !== 'exactRound16') {
+      fail(`round16 guard ${key}: ${value}`)
+    }
+  }
+  console.log('round16 guards:', counts16)
+}
+
+/* ---------------- Round-17 guards (audit round 11) ---------------- */
+{
+  const academic17 = readJson('academic-v2.json')
+  const prompts17 = new Map(academic17.prompts.map(p =>
+    [`${p.year}/${p.id}`, p]))
+  const counts17 = {
+    tab2PosPhrase: 0, tab2PosSameTerm: 0, metaStructure: 0,
+    truncatedLabel: 0, exactRound17: 0,
+  }
+  const posByTerm17 = new Map()
+  for (const p of academic17.prompts) {
+    for (const v of p.tab2_vocabulary) {
+      const words = v.term.split(' ')
+      const head = words[words.length - 1].toLowerCase()
+      if (words.length > 1 && /^noun( \[|$)/.test(v.pos)
+          && v.pos !== 'noun phrase'
+          && v.pos !== 'noun phrase [pl.]') counts17.tab2PosPhrase++
+      if (words.length > 1 && v.pos === 'adjective') {
+        counts17.tab2PosPhrase++
+      }
+      if (words.length === 1
+          && (v.pos === 'noun phrase' || v.pos === 'verb phrase')) {
+        counts17.tab2PosPhrase++
+      }
+      if (v.pos === 'adverbial phrase') counts17.tab2PosPhrase++
+      if (v.pos === 'noun phrase [pl.]'
+          && /(ss|us|is|ness|status|crisis|analysis|loss|process)$/
+            .test(head)) counts17.tab2PosPhrase++
+      const key = v.term.toLowerCase()
+      if (!posByTerm17.has(key)) posByTerm17.set(key, new Set())
+      posByTerm17.get(key).add(v.pos)
+    }
+  }
+  for (const [term, labels] of posByTerm17) {
+    // Round-32: a parenthetical plural note ("noun [C] (plural:
+    // species)") is the same countability label, not a conflict.
+    const base = new Set([...labels].map(l =>
+      l.replace(/\s*\([^)]*\)$/, '')))
+    if (term !== 'safeguard' && base.size > 1
+        && [...base].every(l => l.startsWith('noun'))) {
+      counts17.tab2PosSameTerm++
+    }
+  }
+  const stanceText17 = (year, de, stanceId) => {
+    const s = banks[year][de].stances[stanceId]
+    const parts = []
+    for (const sec of ['intro', 'conclusion']) {
+      for (const r of Object.values(s[sec] || {})) {
+        parts.push(r.en, r.vi, r.structure || '')
+      }
+    }
+    for (const sec of ['body1', 'body2']) {
+      for (const slots of Object.values(s[sec] || {})) {
+        for (const r of Object.values(slots)) {
+          parts.push(r.en, r.vi, r.structure || '')
+        }
+      }
+    }
+    return parts.join(' ')
+  }
+  const allText17 = (year, de) => Object.keys(
+    banks[year][de].stances)
+    .map(sid => stanceText17(year, de, sid)).join(' ')
+    + JSON.stringify(prompts17.get(`${year}/${de}`).stances)
+  for (const de of ['de42', 'de73']) {
+    if (/\[Cụ thể hóa\] chi tiết của nhánh vừa mở|argue that, \[/
+        .test(allText17(2026, de))) counts17.metaStructure++
+  }
+  for (const de of ['de135', 'de118']) {
+    const labels = Object.values(banks[2026][de].stances)
+      .flatMap(s => Object.values(s.route_labels || {})
+        .flatMap(sec => Object.values(sec))).join(' | ')
+    if (/có thể dừng$|vào tầm đi bộ$|vỉa hè\/vườn chung$|qua cùng ghế$/
+        .test(labels.replace(/ \| /g, '\n'))) {
+      counts17.truncatedLabel++
+    }
+    if (labels.includes('có thể dừng |')
+        || labels.includes('vào tầm đi bộ |')
+        || labels.includes('vỉa hè/vườn chung |')
+        || labels.includes('qua cùng ghế |')) {
+      counts17.truncatedLabel++
+    }
+  }
+  const exact17 = (cond, msg) => {
+    if (!cond) { counts17.exactRound17++; fail(`round17 exact: ${msg}`) }
+  }
+  {
+    exact17(!/as public viewing venues|as viewing venues/
+        .test(stanceText17(2025, 'de105', 'agree'))
+      && /will no longer be needed/.test(
+        stanceText17(2025, 'de105', 'agree'))
+      && !/perceived lack of aptitude|find it especially difficult/
+        .test(allText17(2025, 'de60'))
+      && /natural ability for languages/.test(
+        stanceText17(2025, 'de60', 'disagree'))
+      && !/luận điểm khả năng, không phải cơ hội|nurture creative potential|access to creative opportunities/
+        .test(allText17(2025, 'de42'))
+      && /only government action can solve/.test(
+        stanceText17(2025, 'de77', 'largely_agree'))
+      && !/only governments have the authority|intervention is indispensable/
+        .test(stanceText17(2025, 'de77', 'largely_agree'))
+      && !/unable to harm the public outside prison/
+        .test(allText17(2025, 'de22'))
+      && !/normal conditions|normal supply conditions|normal household/
+        .test(stanceText17(2025, 'de80', 'view_a_stronger'))
+      && !/planned period without work|planned break|indefinite unemployment is not/
+        .test(stanceText17(2025, 'de61', 'largely_agree'))
+      && /one criterion/.test(stanceText17(2025, 'de64', 'integrated'))
+      && !/reserve some resources/.test(
+        stanceText17(2025, 'de64', 'integrated')),
+      '2025 stance de105/de60/de42/de77/de22/de80/de61/de64')
+    const intro47 = Object.values(banks[2025].de47.stances)
+      .map(s => s.intro.intro1.en + s.intro.intro2.en).join(' ')
+    exact17(!/\bmajor\b|outweigh/.test(intro47)
+      && /negative effects/.test(intro47)
+      && /should be taught this at home/.test(
+        stanceText17(2025, 'de82', 'view_b_stronger'))
+      && !/families have greater influence/.test(
+        stanceText17(2025, 'de82', 'view_b_stronger'))
+      && /schools can provide organised lessons/.test(
+        stanceText17(2025, 'de82', 'view_a_stronger'))
+      && !/\[view B/.test(allText17(2025, 'de82'))
+      && /becoming increasingly common in everyday life/.test(
+        stanceText17(2025, 'de51', 'default')),
+      '2025 stance de47/de82/de51')
+    exact17(!/simply for their tone|simply because their tone/
+        .test(allText17(2025, 'de58'))
+      && !/A common argument is that films/.test(allText17(2025, 'de59'))
+      && !/will largely disappear/.test(allText17(2025, 'de88'))
+      && /between students and teachers will disappear by 2050/
+        .test(stanceText17(2025, 'de88', 'largely_agree'))
+      && /online shopping becoming increasingly popular while many local shops close/
+        .test(stanceText17(2025, 'de92', 'default'))
+      && !/each of which is developed below/.test(allText17(2025, 'de28')),
+      '2025 minors de58/de59/de88/de92/de28')
+    const para87 = prompts17.get('2026/de87')
+      .tab1_paraphrase.paraphrases.map(t => t.en).join(' ')
+    exact17(!/Heavy use of portable games can be harmful/
+        .test(stanceText17(2026, 'de38', 'largely_agree'))
+      && !/teacher is better for complex or safety-critical/
+        .test(allText17(2026, 'de75'))
+      && !/\blaw\b|legal limits|new laws/.test(para87)
+      && !/limited by law|limited by new laws|legal limits on crime reporting/
+        .test(allText17(2026, 'de87')),
+      '2026 de38 heavy-use, de75 teacher, de87 law-added')
+    const para13 = prompts17.get('2026/de13')
+      .tab1_paraphrase.paraphrases.map(t => t.en).join(' ')
+    // Round-30 intro1: 'Cycling ... has become less common'.
+    exact17(/Cycling as a means of getting around has become less common/.test(allText17(2026, 'de124'))
+      && /waste of time and money/.test(
+        stanceText17(2026, 'de53', 'largely_agree'))
+      && !/routinely funding large artworks|should normally rely/
+        .test(stanceText17(2026, 'de155', 'largely_disagree'))
+      && !/state has both the power and the duty/.test(
+        banks[2026].de37.stances.view_b_stronger.intro.intro2.en
+        + banks[2026].de37.stances.view_b_stronger.conclusion.conclusion.en)
+      && !/heavy digital communication can weaken|heavy reliance on short messages/
+        .test(stanceText17(2026, 'de92', 'largely_agree'))
+      && !/country-of-origin/.test(allText17(2026, 'de20'))
+      && !/sometimes argued/.test(allText17(2026, 'de78'))
+      && /personal and private information/.test(para13)
+      && /everyday/.test(para13),
+      '2026 minors de124/de53/de155/de37/de92/de20/de78/de13')
+    const v = (y, de, i) => prompts17.get(`${y}/${de}`)
+      .tab2_vocabulary[i - 1]
+    exact17(v(2025, 'de11', 9).vi === 'tính chủ động cá nhân'
+      && /đòi hỏi nhiều thời gian/.test(v(2025, 'de21', 11).vi)
+      && v(2026, 'de28', 5).near_synonym === 'portable knowledge'
+      && /áp dụng được ở bối cảnh khác/.test(v(2026, 'de28', 5).vi)
+      && /phù hợp với nhiệm vụ/.test(v(2026, 'de75', 3).example_vi)
+      && /gây hại cho người tiêu dùng/.test(v(2026, 'de95', 3).example_vi)
+      && /dự đoán trước/.test(v(2026, 'de61', 10).vi)
+      && /nhu cầu địa phương chưa được đáp ứng/
+        .test(v(2026, 'de142', 4).vi)
+      && /không tái chế/.test(v(2026, 'de68', 5).vi)
+      && !/sáng kiến cá nhân|khắt khe|chuyển đổi được|đón trước|tội phạm mạng cho phép/
+        .test(JSON.stringify([
+          v(2025, 'de11', 9), v(2025, 'de21', 11),
+          v(2026, 'de28', 5), v(2026, 'de61', 10),
+          v(2025, 'de46', 3)])),
+      'tab2 de11/de21/de28/de75/de95 + minors gloss')
+    exact17(/greater than the advantages if everyone owned/
+        .test(stanceText17(2026, 'de154', 'disadvantages_outweigh'))
+      && /greater than the disadvantages if everyone owned/
+        .test(stanceText17(2026, 'de154', 'advantages_outweigh'))
+      && !/consider the (dis)?advantages if everyone owned[^.]*greater\./
+        .test(allText17(2026, 'de154'))
+      && /main benefit of international cooperation/
+        .test(allText17(2026, 'de103'))
+      && /main interest of international cooperation/
+        .test(allText17(2026, 'de103'))
+      && !/most important benefit|more important benefit|main practical interest|central benefit/
+        .test(allText17(2026, 'de103'))
+      && /tutor's feedback on submitted work/
+        .test(allText17(2026, 'de97')),
+      'tab3 de154/de103, alt de97 feedback')
+  }
+  for (const [key, value] of Object.entries(counts17)) {
+    if (value && key !== 'exactRound17') {
+      fail(`round17 guard ${key}: ${value}`)
+    }
+  }
+  console.log('round17 guards:', counts17)
+}
+
+/* ---------------- Round-18 guards (audit round 12) ---------------- */
+{
+  const academic18 = readJson('academic-v2.json')
+  const prompts18 = new Map(academic18.prompts.map(p =>
+    [`${p.year}/${p.id}`, p]))
+  const counts18 = {
+    tab4Meta: 0, tab4NotActual: 0, thesisAppend: 0,
+    slotOrder: 0, exactRound18: 0,
+  }
+  for (const p of academic18.prompts) {
+    for (const t of p.tab1_paraphrase.paraphrases) {
+      if (/this essay/i.test(t.en)) counts18.thesisAppend++
+    }
+    for (const st of Object.values(p.stances)) {
+      const bySec = {}
+      for (const s of st.slots) (bySec[s.section] ||= []).push(s)
+      const want = []
+      if (bySec.intro) want.push('Mở bài: ' + bySec.intro
+        .map(s => s.vi.replace(/\.$/, '')).join(' → ') + '.')
+      for (const [i, sec] of [[1, 'body1'], [2, 'body2']]) {
+        if (bySec[sec]) want.push(`Thân bài ${i}: ` + bySec[sec]
+          .map(s => s.vi.replace(/\.$/, '')).join(' → ') + '.')
+      }
+      if (bySec.conclusion) want.push('Kết bài: ' + bySec.conclusion
+        .map(s => s.vi.replace(/\.$/, '')).join(' → ') + '.')
+      if (JSON.stringify(st.tab4_argument_chain)
+          !== JSON.stringify(want)) counts18.tab4NotActual++
+      if (st.tab4_argument_chain.some(c =>
+        /^Kết bài khép|quan điểm [AB] mạnh hơn:|tích hợp hai phía:|diễn đạt lại không/.test(c))) {
+        counts18.tab4Meta++
+      }
+      const marks = st.slots.map(s => `${s.section}:${s.mark}`)
+      const sorted = [...st.slots].sort((a, b) =>
+        ['intro', 'body1', 'body2', 'conclusion'].indexOf(a.section)
+        - ['intro', 'body1', 'body2', 'conclusion'].indexOf(b.section)
+        || a.mark.localeCompare(b.mark))
+        .map(s => `${s.section}:${s.mark}`)
+      if (JSON.stringify(marks) !== JSON.stringify(sorted)) {
+        counts18.slotOrder++
+      }
+    }
+  }
+  for (const year of [2025, 2026]) {
+    for (const p of Object.values(banks[year])) {
+      for (const s of Object.values(p.stances)) {
+        for (const sec of ['body1', 'body2']) {
+          for (const slots of Object.values(s[sec] || {})) {
+            const marks = Object.values(slots).map(r => r.mark)
+            if (JSON.stringify(marks)
+                === JSON.stringify(['S1', 'S2', 'S3', 'S5', 'S4'])) {
+              counts18.slotOrder++
+            }
+          }
+        }
+      }
+    }
+  }
+  const stanceText18 = (year, de, stanceId) => {
+    const s = banks[year][de].stances[stanceId]
+    const parts = []
+    for (const sec of ['intro', 'conclusion']) {
+      for (const r of Object.values(s[sec] || {})) {
+        parts.push(r.en, r.vi, r.idea || '')
+      }
+    }
+    for (const sec of ['body1', 'body2']) {
+      for (const slots of Object.values(s[sec] || {})) {
+        for (const r of Object.values(slots)) {
+          parts.push(r.en, r.vi, r.idea || '')
+        }
+      }
+    }
+    parts.push(JSON.stringify(s.route_labels || {}))
+    return parts.join(' ')
+  }
+  const allText18 = (year, de) => Object.keys(
+    banks[year][de].stances)
+    .map(sid => stanceText18(year, de, sid)).join(' ')
+    + JSON.stringify(prompts18.get(`${year}/${de}`))
+  const exact18 = (cond, msg) => {
+    if (!cond) { counts18.exactRound18++; fail(`round18 exact: ${msg}`) }
+  }
+  {
+    const de18body1 = Object.values(
+      banks[2025].de18.stances.completely_disagree.body1)
+      .flatMap(slots => Object.values(slots).map(r => r.en)).join(' ')
+    exact18(!/work at their own pace and spend more time|make strong academic progress|build a project demonstrating|connect children in remote areas with specialist/.test(de18body1)
+      && /not equal schooling/.test(de18body1)
+      && !/chịu trách nhiệm chính trong việc duy trì sức khỏe/.test(allText18(2025, 'de48'))
+      && !/bear chính|chính responsibility/.test(allText18(2025, 'de48'))
+      && /essential living costs can still be met/.test(stanceText18(2025, 'de61', 'largely_agree'))
+      && !/planned break|khoảng nghỉ có kế hoạch|thời gian không đi làm đã chuẩn bị/.test(stanceText18(2025, 'de61', 'largely_agree'))
+      && !/sponsor/i.test(Object.keys(banks[2025].de32.stances)
+        .map(sid => stanceText18(2025, 'de32', sid)).join(' ')),
+      '2025 de18/de48/de61/de32')
+    const t66 = prompts18.get('2026/de66').tab1_paraphrase
+    const t110 = prompts18.get('2026/de110').tab1_paraphrase
+    const t118 = prompts18.get('2026/de118').tab1_paraphrase
+    exact18(/phía mình bảo vệ trình bày sau/.test(t66.analysis.join(' '))
+      && !/phải khớp thứ tự hai quan điểm/.test(t66.analysis.join(' '))
+      && /chủ yếu tích cực hay chủ yếu tiêu cực/.test(t110.pitfalls.join(' '))
+      && !/Che mất lập trường tích cực/.test(t110.pitfalls.join(' '))
+      && !/mảnh rời|giữ trọn cụm/.test(t118.pitfalls.join(' '))
+      && prompts18.get('2026/de141').stances.advantages_outweigh.label
+        === 'Lợi ích lớn hơn bất lợi'
+      && /rather remain unemployed/.test(stanceText18(2026, 'de46', 'largely_agree'))
+      && !/planned break|temporary period without work|brief pause|budgeted period/.test(stanceText18(2026, 'de46', 'largely_agree')),
+      '2026 de66/de110/de118/de141/de46')
+    exact18(/I largely disagree that it is the best way/.test(stanceText18(2026, 'de117', 'largely_disagree'))
+      && /I largely disagree that most government funding/.test(stanceText18(2026, 'de56', 'largely_disagree'))
+      && /I completely disagree that most government funding/.test(stanceText18(2026, 'de56', 'completely_disagree'))
+      && !/larger share|chi phí lab/.test(JSON.stringify(Object.values(prompts18.get('2025/de112').stances).map(s => s.position)))
+      && /Theo một ý kiến/.test(prompts18.get('2026/de15').tab1_paraphrase.paraphrases[0].vi),
+      'minors extent/de112/de15')
+    const v18 = (y, de, i) => prompts18.get(`${y}/${de}`)
+      .tab2_vocabulary[i - 1]
+    exact18(v18(2026, 'de145', 7).near_synonym === 'the cost of housing'
+      && /reduce housing costs thành reduce the cost of housing/.test(v18(2026, 'de145', 7).near_synonym_conditions)
+      && /Không thay trực tiếp/.test(v18(2025, 'de113', 2).near_synonym_conditions)
+      && !/Health promotion matters most|Health promotion prevents/.test(allText18(2025, 'de113'))
+      // Round-32 tab2 minor: de65 self-esteem gloss is
+      // "lòng tự trọng", explicitly distinguished from
+      // self-confidence (ability) in the condition text.
+      && v18(2025, 'de65', 5).vi === 'lòng tự trọng'
+      && /Self-confidence là tự tin vào khả năng; self-esteem là lòng tự trọng, cảm nhận về giá trị của bản thân/.test(v18(2025, 'de65', 5).near_synonym_conditions)
+      && !/rɪˈkʌrɪŋ/.test(JSON.stringify(academic18.prompts.flatMap(p => p.tab2_vocabulary)))
+      && /crowd out time for play/.test(v18(2026, 'de33', 11).example_en)
+      && /Changes in dietary habits are raising/.test(v18(2025, 'de115', 4).example_en),
+      'tab2 de145/de113/minors')
+    exact18(/cannot be recycled locally/.test(allText18(2025, 'de6'))
+      && /recycling infrastructure is still needed/.test(allText18(2025, 'de6'))
+      && /harmful peer influence can fill the gap/.test(allText18(2025, 'de29'))
+      && /poaching and overfishing continue/.test(allText18(2025, 'de31'))
+      && /Interviews in general, not only structured ones/.test(stanceText18(2025, 'de104', 'completely_disagree'))
+      && !/dangerous individuals/.test(allText18(2026, 'de151'))
+      && /outside that classroom format/.test(stanceText18(2025, 'de88', 'largely_agree'))
+      && /wider distribution and targeted advertising/.test(allText18(2025, 'de76'))
+      && !/overseas training programme/.test(allText18(2026, 'de76')),
+      'alt de6/de29/de31/de104/de151/de88/de76')
+    const de60asm = Object.values(prompts18.get('2025/de60').stances)
+      .flatMap(s => s.tab3_sentence_structure)
+      .filter(t => t.example_en.startsWith('Time freed'))
+    exact18(/Whether art classes such as painting and drawing should be compulsory/.test(allText18(2026, 'de2'))
+      && de60asm.length > 0
+      && de60asm.every(t => t.assembly.chunks[0].text
+        === 'Time freed from a subject a pupil finds demoralising')
+      && !/future current needs/.test(allText18(2025, 'de113'))
+      && /future treatment needs/.test(allText18(2025, 'de113')),
+      'tab3 de2/de60/de113')
+  }
+  for (const [key, value] of Object.entries(counts18)) {
+    if (value && key !== 'exactRound18') {
+      fail(`round18 guard ${key}: ${value}`)
+    }
+  }
+  console.log('round18 guards:', counts18)
+}
+
+
+/* ---------------- Round-19 guards (audit round 13) ---------------- */
+{
+  const academic19 = readJson('academic-v2.json')
+  const prompts19 = new Map(academic19.prompts.map(p =>
+    [`${p.year}/${p.id}`, p]))
+  const counts19 = {
+    truncatedCue: 0, truncatedIdea: 0, exactRound19: 0,
+  }
+  const FUNC_END19 = new Set(('whose the a an of to for with without '
+    + 'and or but than as in on at by from into over under that which '
+    + 'who whom when where while because although if so such more most '
+    + 'less very not no their its his her our your my this these those '
+    + 'is are was were be been being can could may might should would '
+    + 'will do does did have has had both either neither').split(' '))
+  const KEEP_END19 = new Set(['paying for', 'depend on', 'needs to have',
+    'matter more', 'sleep less', 'share less', 'receive less',
+    'flown in'])
+  const checkCueIdea19 = (en, vi, idea, words) => {
+    for (const cue of words || []) {
+      // Numerals are tokens too: "schooling until 18" ends in
+      // its complement 18, not in the preposition "until"
+      // (round-32 integrator; de97 primary cues).
+      const toks = String(cue).toLowerCase()
+        .match(/[a-z][a-z'-]*|\d+(?:\.\d+)?/g) || []
+      if (!toks.length || !FUNC_END19.has(toks[toks.length - 1])) continue
+      if (KEEP_END19.has(String(cue).toLowerCase())) continue
+      const idx = String(en).toLowerCase()
+        .indexOf(String(cue).toLowerCase())
+      if (idx >= 0 && /^\s+[A-Za-z]/.test(
+        String(en).slice(idx + String(cue).length))) {
+        counts19.truncatedCue++
+      }
+    }
+    const ideaText = String(idea || '').trim()
+    const core = ideaText.includes(': ')
+      && ideaText.split(': ')[0].length < 40
+      ? ideaText.split(': ').slice(1).join(': ') : ideaText
+    const norm19 = t => String(t || '').trim().toLowerCase()
+      .replace(/\s+/g, ' ').replace(/\.$/, '')
+    const c = norm19(core), v = norm19(vi)
+    if (v.startsWith(c) && c.length < v.length
+        && !/^[,;:.]/.test(v.slice(c.length))) {
+      counts19.truncatedIdea++
+    }
+    if (/không gì hơn là$/.test(ideaText)) counts19.truncatedIdea++
+  }
+  for (const year of [2025, 2026]) {
+    for (const topic of Object.values(banks[year])) {
+      for (const st of Object.values(topic.stances)) {
+        for (const sec of ['intro', 'conclusion']) {
+          for (const r of Object.values(st[sec] || {})) {
+            checkCueIdea19(r.en, r.vi, r.idea, r.words)
+          }
+        }
+        for (const sec of ['body1', 'body2']) {
+          for (const slots of Object.values(st[sec] || {})) {
+            for (const r of Object.values(slots)) {
+              checkCueIdea19(r.en, r.vi, r.idea, r.words)
+            }
+          }
+        }
+      }
+    }
+  }
+  for (const p of academic19.prompts) {
+    for (const st of Object.values(p.stances)) {
+      for (const slot of st.slots) {
+        checkCueIdea19(slot.en, slot.vi, slot.idea, slot.words)
+      }
+    }
+  }
+  const stanceText19 = (year, de, stanceId) => {
+    const s = banks[year][de].stances[stanceId]
+    const parts = []
+    for (const sec of ['intro', 'conclusion']) {
+      for (const r of Object.values(s[sec] || {})) {
+        parts.push(r.en, r.vi, r.idea || '')
+      }
+    }
+    for (const sec of ['body1', 'body2']) {
+      for (const slots of Object.values(s[sec] || {})) {
+        for (const r of Object.values(slots)) {
+          parts.push(r.en, r.vi, r.idea || '')
+        }
+      }
+    }
+    parts.push(JSON.stringify(s.route_labels || {}))
+    return parts.join(' ')
+  }
+  const allText19 = (year, de) => Object.keys(
+    banks[year][de].stances)
+    .map(sid => stanceText19(year, de, sid)).join(' ')
+    + JSON.stringify(prompts19.get(`${year}/${de}`))
+  const exact19 = (cond, msg) => {
+    if (!cond) { counts19.exactRound19++; fail(`round19 exact: ${msg}`) }
+  }
+  {
+    exact19(/Supporters of more positive coverage argue/
+        .test(stanceText19(2025, 'de58', 'largely_disagree'))
+      && !/should therefore report more positive/
+        .test(stanceText19(2025, 'de58', 'largely_disagree'))
+      && /severity and urgency alone/.test(stanceText19(2025, 'de64', 'integrated'))
+      && !/meet urgent responsibilities at home|dành một phần cho nhu cầu khẩn/
+        .test(allText19(2025, 'de64'))
+      && !/state has both the power and the duty to protect public health|lies mainly with individuals|tend to achieve better long-term outcomes/
+        .test(allText19(2025, 'de48'))
+      && (allText19(2025, 'de48')
+        .match(/ensure that citizens have access/g) || []).length >= 8
+      && /largely disagree both/.test(stanceText19(2025, 'de93', 'largely_disagree'))
+      && /completely disagree both/.test(stanceText19(2025, 'de93', 'completely_disagree'))
+      && !/can be justified/.test(stanceText19(2025, 'de93', 'completely_disagree')),
+      '2025 de58/de64/de48/de93')
+    exact19(!/major (sporting events|events|sport)\b|Olympics or World Cup|Olympics hay World Cup/
+        .test(allText19(2025, 'de47'))
+      // Round-30 tab1 rewrites keep both tasks: de25 why +
+      // positive/negative, de100 causes + remedies, de109 too
+      // little time and care from family and friends.
+      // Round-32 integrator Tab1 rewrite (intro1 took the old
+      // paraphrase text): both tasks kept in the new wording.
+      && /why this is occurring and whether it is positive or negative need examination/
+        .test(prompts19.get('2025/de25').tab1_paraphrase.paraphrases[0].en)
+      && /its causes and possible remedies need to be identified/
+        .test(prompts19.get('2025/de100').tab1_paraphrase.paraphrases[0].en)
+      && /receive too little time and care from family and friends/
+        .test(prompts19.get('2025/de109').tab1_paraphrase.paraphrases[1].en)
+      && !/professional caregivers/.test(allText19(2025, 'de109'))
+      && /Preventing illness by promoting a healthy lifestyle is a more important use of public money/
+        .test(prompts19.get('2025/de113').tab1_paraphrase.paraphrases[1].en)
+      && !/general funding preference for lifestyle|must first meet that present need before funding/
+        .test(allText19(2025, 'de113')),
+      '2025 de47/de25/de100/de109/de113')
+    exact19(/largely negative development/.test(allText19(2025, 'de92'))
+      && /I disagree that younger leaders/.test(stanceText19(2025, 'de19', 'disagree'))
+      && /why this is happening and what solutions/.test(
+        prompts19.get('2025/de31').tab1_paraphrase.paraphrases[0].en)
+      && /I largely disagree that films and recordings are generally better/
+        .test(stanceText19(2025, 'de59', 'largely_disagree'))
+      && /I completely agree that films and video recordings are better/
+        .test(stanceText19(2025, 'de59', 'completely_agree'))
+      && /greater influence on their behaviour/
+        .test(stanceText19(2025, 'de63', 'view_b_stronger')),
+      '2025 minors extent/de92/de19/de31/de59/de63')
+    exact19((allText19(2026, 'de38')
+        .match(/entertainment such as electronic games on handheld devices harms/g) || []).length >= 5
+      && !/every child, without exception|only schools reliably combine/
+        .test(allText19(2026, 'de11'))
+      && /signs of neglect, distress or unsafe circumstances/
+        .test(stanceText19(2026, 'de11', 'completely_disagree'))
+      && !/disadvantages can outweigh|mobile communication technology|does more harm than good/
+        .test(allText19(2026, 'de97'))
+      && /weighed against the advantage/.test(allText19(2026, 'de97'))
+      && /smartphones, tablets and other mobile devices/.test(
+        prompts19.get('2026/de97').tab1_paraphrase.paraphrases[1].en)
+      && !/can outweigh the harm|can outweigh the loss|can harm families/
+        .test(allText19(2026, 'de98'))
+      && !/can impose/.test(stanceText19(2026, 'de21', 'negative'))
+      && /must take immediate action to ensure all nations reduce consumption of fossil fuels such as gas and oil/
+        .test(stanceText19(2026, 'de65', 'largely_agree')),
+      '2026 de38/de11/de97/de98/de21/de65')
+    // Round-30: de6 'provide free basic housing' (free kept),
+    // de52 tab1 P0 'balance of benefits and drawbacks' keeps
+    // the outweigh task (P1 keeps the whether form).
+    exact19(/I completely agree that governments should provide free basic housing/
+        .test(stanceText19(2026, 'de6', 'completely_agree'))
+      && prompts19.get('2026/de46').stances.largely_agree.label
+        === 'Phần lớn đồng ý: thà thất nghiệp còn hơn việc gây hại kéo dài'
+      && /balance of benefits and drawbacks need to be examined/.test(
+        prompts19.get('2026/de52').tab1_paraphrase.paraphrases[0].en)
+      && !/short course|khóa ngắn/.test(allText19(2026, 'de61'))
+      && !/potentially positive|mainly negative unless/.test(allText19(2026, 'de122'))
+      && /large public artworks such as sculptures deserve government funding/.test(
+        prompts19.get('2026/de155').tab1_paraphrase.paraphrases[1].en)
+      && !/excessive television viewing matters more/.test(allText19(2026, 'de84'))
+      && !/where the verified cost|when comparative needs assessments|Some argue that most government education funding/
+        .test(allText19(2026, 'de56'))
+      && !/regarded as a positive quality|seen as a virtue/.test(allText19(2026, 'de89')),
+      '2026 minors de6/de46/de52/de61/de122/de155/de84/de56/de89')
+    const v19 = (y, de, i) => prompts19.get(`${y}/${de}`)
+      .tab2_vocabulary[i - 1]
+    exact19(/Không thay trực tiếp/.test(v19(2026, 'de34', 2).near_synonym_conditions)
+      && /is\/includes phải đổi thành are\/include/.test(
+        prompts19.get('2026/de34').topic_pair_correction.near_synonym_conditions)
+      && v19(2026, 'de5', 2).pos === 'noun phrase [U]'
+      && /cùng làm việc chung/.test(v19(2026, 'de5', 2).near_synonym_conditions)
+      && /Không thay trực tiếp/.test(v19(2025, 'de50', 3).near_synonym_conditions)
+      && /Không thay trực tiếp/.test(v19(2026, 'de67', 10).near_synonym_conditions)
+      && /Không thay trực tiếp/.test(v19(2025, 'de97', 1).near_synonym_conditions)
+      && /Không thay trực tiếp/.test(v19(2026, 'de51', 2).near_synonym_conditions)
+      && /as well as providing formal education/.test(v19(2026, 'de90', 1).example_en)
+      && /global body gợi/.test(v19(2025, 'de57', 2).near_synonym_conditions)
+      // Round-31 tab2 example rewrite drops the stray "same".
+      && /above a fixed upper limit/.test(v19(2026, 'de144', 12).example_en)
+      && /Không thay trực tiếp ở vị trí danh từ/.test(v19(2026, 'de85', 1).near_synonym_conditions)
+      && /Không thay trực tiếp/.test(v19(2025, 'de108', 11).near_synonym_conditions),
+      'tab2 de34/de5/de50/minors')
+    exact19(!Object.values(prompts19.get('2026/de29').stances)
+        .some(st => st.slots.some(s =>
+          /cân trọng lượng|hàm ý meta/.test(s.structure)
+          && ['b1s4', 'b2s4'].includes(s.slot)))
+      && /thẩm quyền chấp nhận rủi ro/.test(allText19(2026, 'de29'))
+      && /promotional fees finance competitions and athlete development and bring sport/
+        .test(allText19(2025, 'de32'))
+      && !/and brings sport/.test(allText19(2025, 'de32')),
+      'alt de29/de32')
+  }
+  for (const [key, value] of Object.entries(counts19)) {
+    if (value) fail(`round19 guard ${key}: ${value}`)
+  }
+  console.log('round19 guards:', counts19)
+}
+
+/* ---------------- Round-20 guards (audit round 14) ---------------- */
+{
+  const academic20 = readJson('academic-v2.json')
+  const prompts20 = new Map(academic20.prompts.map(p =>
+    [`${p.year}/${p.id}`, p]))
+  const counts20 = { metaStructure: 0, bareNounPos: 0, exactRound20: 0 }
+  const META20 = ['luận điểm chính của đoạn',
+    'lý do trực tiếp của luận điểm',
+    'hệ quả trực tiếp của cơ chế đã nêu',
+    'cơ chế vận hành của luận điểm', 'chi tiết cụ thể hóa ý chung',
+    'trường hợp cụ thể minh họa luận điểm',
+    'phạm vi và lượng từ của đề giữ nguyên',
+    'tổng hợp hai thân bài + lập trường giữ nguyên mức độ',
+    'lập trường + mức độ', 'lý do bổ sung độc lập']
+  const scanFrame20 = text => {
+    for (const lab of String(text || '').matchAll(/\[([^\]]+)\]/g)) {
+      if (META20.includes(lab[1])) counts20.metaStructure++
+    }
+  }
+  const stanceText20 = (year, de, stanceId) => {
+    const s = banks[year][de].stances[stanceId]
+    const parts = []
+    for (const sec of ['intro', 'conclusion']) {
+      for (const r of Object.values(s[sec] || {})) {
+        parts.push(r.en, r.vi); scanFrame20(r.structure)
+      }
+    }
+    for (const sec of ['body1', 'body2']) {
+      for (const slots of Object.values(s[sec] || {})) {
+        for (const r of Object.values(slots)) {
+          parts.push(r.en, r.vi); scanFrame20(r.structure)
+        }
+      }
+    }
+    return parts.join(' ')
+  }
+  const allText20 = (year, de) => Object.keys(
+    banks[year][de].stances)
+    .map(sid => stanceText20(year, de, sid)).join(' ')
+  for (const p of academic20.prompts) {
+    for (const v of p.tab2_vocabulary) {
+      if (v.pos === 'noun') counts20.bareNounPos++
+    }
+    for (const st of Object.values(p.stances)) {
+      for (const slot of st.slots) scanFrame20(slot.structure)
+      for (const t of st.tab3_sentence_structure) scanFrame20(t.formula)
+    }
+  }
+  const exact20 = (cond, msg) => {
+    if (!cond) { counts20.exactRound20++; fail(`round20 exact: ${msg}`) }
+  }
+  const tab1en20 = (y, de, i) => prompts20.get(`${y}/${de}`)
+    .tab1_paraphrase.paraphrases[i].en
+  {
+    // 2025 twelve
+    exact20(/make a visit itself enjoyable/
+        .test(stanceText20(2025, 'de41', 'view_a_stronger'))
+      && !/make learning more enjoyable/
+        .test(stanceText20(2025, 'de41', 'view_a_stronger'))
+      // Round-31 de76 P0 near-verbatim rewrite keeps both
+      // tasks: tactics + which works best.
+      && /those tactics and the question of which works best need to be examined/.test(tab1en20(2025, 'de76', 0))
+      && /which of these methods is the most effective/
+        .test(tab1en20(2025, 'de76', 1))
+      // Round-30 de85 P0 keeps both tasks without the question
+      // form: disadvantages + possible government help.
+      && /their disadvantages and possible government help need to be examined/.test(tab1en20(2025, 'de85', 0))
+      && /how can governments help/.test(tab1en20(2025, 'de85', 1))
+      && /skills/.test(tab1en20(2025, 'de3', 0))
+      && /skills and vocational training/.test(tab1en20(2025, 'de3', 1)),
+      '2025 de41 alt enjoyable, de76/de85 tab1 questions, de3 skills')
+    // Round-30 intro1 rewrites: de5 'widening array of
+    // appliances', de11 'keep everything they earn and pay no
+    // tax' (zero-tax proposition kept, attribution kept).
+    exact20(/purchasing a growing variety of items for the home/
+        .test(tab1en20(2025, 'de5', 0))
+      && /own a widening array of appliances/
+        .test(allText20(2025, 'de5'))
+      && !/domestic appliances, from televisions/
+        .test(allText20(2025, 'de5'))
+      && /Some argue that people should keep everything they earn and pay no tax/
+        .test(stanceText20(2025, 'de11', 'disagree'))
+      && !/low taxes on high earners/.test(allText20(2025, 'de11'))
+      && /advertising revenue/.test(allText20(2025, 'de51'))
+      && !/\buplifting\b/.test(allText20(2025, 'de58'))
+      && /space, airtime and/.test(allText20(2025, 'de58')),
+      '2025 de5 household goods, de11 zero tax, de51 revenue, de58')
+    exact20(!/dẫn dắt|người dạy giá trị môi trường chính/
+        .test(allText20(2025, 'de82'))
+      && /không thể đáp ứng/.test(stanceText20(2025, 'de93', 'largely_agree'))
+      && !/safe and lawful/
+        .test(stanceText20(2025, 'de61', 'completely_disagree'))
+      && /completely disagree/.test(
+        stanceText20(2025, 'de61', 'completely_disagree').toLowerCase())
+      && /all lawbreakers/.test(allText20(2025, 'de22'))
+      && /better alternatives to prison/.test(allText20(2025, 'de22')),
+      '2025 de82 vi lead, de93 vi, de61 completely, de22 all/better')
+    // 2026 three
+    exact20(/should be banned/.test(allText20(2026, 'de50'))
+      && /entirely bad/.test(allText20(2026, 'de125'))
+      && /not entirely bad/
+        .test(stanceText20(2026, 'de125', 'integrated'))
+      // Round-31 de101 P0 near-verbatim rewrite keeps both
+      // tasks as causes + remedies, without the question form.
+      && /the causes of the rise and possible remedies need to be considered/i.test(tab1en20(2026, 'de101', 0)),
+      '2026 de50 ban, de125 entirely bad, de101 tab1 note')
+    // Tab2
+    const v20 = (y, de, i) => prompts20.get(`${y}/${de}`)
+      .tab2_vocabulary[i - 1]
+    exact20(/succeed in/.test(v20(2025, 'de74', 3).near_synonym_conditions)
+      && v20(2025, 'de50', 2).vi === 'sách bản giấy cầm được'
+      && v20(2026, 'de63', 1).vi === 'hình phạt chặt/nặng hơn'
+      && !academic20.prompts.some(p => p.tab2_vocabulary
+        .some(v => v.vi.includes('răn đe tội phạm')))
+      && !JSON.stringify(academic20).includes('sách giấy/vật lý'),
+      'tab2 de74 succeed, de50 physical, stricter, deterring')
+    // Alt + tab3
+    const de28 = prompts20.get('2025/de28').stances.default
+    const de28slot = de28.slots.find(s => s.slot === 'b2s3')
+    const de28tab3 = de28.tab3_sentence_structure
+      .find(t => t.slot === 'b2s3')
+    exact20(/pressures outside/.test(allText20(2025, 'de111'))
+      && /Teachers may then avoid/.test(allText20(2025, 'de1'))
+      && de28slot.title === 'So sánh'
+      && de28tab3.function === 'So sánh'
+      && /^However,/.test(de28tab3.formula),
+      'alt de111 pressures, de1 structure, tab3 de28 contrast')
+  }
+  for (const [key, value] of Object.entries(counts20)) {
+    if (value) fail(`round20 guard ${key}: ${value}`)
+  }
+  console.log('round20 guards:', counts20)
+}
+
+
+/* ---------------- Round-21 guards (audit round 15) ---------------- */
+{
+  const academic21 = readJson('academic-v2.json')
+  const prompts21 = new Map(academic21.prompts.map(p =>
+    [`${p.year}/${p.id}`, p]))
+  const counts21 = { severedCue: 0, exactRound21: 0 }
+  const stanceText21 = (year, de, stanceId) => {
+    const s = banks[year][de].stances[stanceId]
+    const parts = []
+    for (const sec of ['intro', 'conclusion']) {
+      for (const r of Object.values(s[sec] || {})) parts.push(r.en, r.vi)
+    }
+    for (const sec of ['body1', 'body2']) {
+      for (const slots of Object.values(s[sec] || {})) {
+        for (const r of Object.values(slots)) parts.push(r.en, r.vi)
+      }
+    }
+    return parts.join(' ')
+  }
+  const allText21 = (year, de) => Object.keys(
+    banks[year][de].stances)
+    .map(sid => stanceText21(year, de, sid)).join(' ')
+  const exact21 = (cond, msg) => {
+    if (!cond) { counts21.exactRound21++; fail(`round21 exact: ${msg}`) }
+  }
+  const tab1en21 = (y, de, i) => prompts21.get(`${y}/${de}`)
+    .tab1_paraphrase.paraphrases[i].en
+  // Corpus cue scan: severed alt/source/academic/handwriting cues.
+  const PREP21 = new Set(['through', 'during', 'before', 'between',
+    'after', 'across', 'beyond', 'near', 'towards', 'toward',
+    'around', 'among', 'within', 'along', 'against', 'upon', 'per',
+    'via', 'of', 'to', 'for', 'with', 'without', 'in', 'on', 'at',
+    'by', 'from', 'into', 'over', 'under', 'about', 'until',
+    'since', 'despite', 'besides', 'except', 'onto', 'as', 'than'])
+  const EXACT11_21 = new Set(['that making international', 'and policy',
+    'or cinema', 'but constant availability can displace',
+    'which cultural sites require', 'which evidence supports each',
+    'which working conditions produced', 'which models',
+    'whose peer', 'who cannot give', 'who face long medical',
+    'links makes international events'])
+  const scanCues21 = (en, words) => {
+    const low = String(en || '').toLowerCase()
+    for (const w of words || []) {
+      const wl = w.toLowerCase()
+      // Numerals are tokens too (see round19 note): a cue
+      // ending "until 18" is complete, not severed at "until".
+      const toks = wl.match(/[a-z][a-z'-]*|\d+(?:\.\d+)?/g) || []
+      if (!toks.length) continue
+      const idx = low.indexOf(wl)
+      const after = idx >= 0 ? en.slice(idx + w.length) : ''
+      if (EXACT11_21.has(w)) counts21.severedCue++
+      if (PREP21.has(toks[toks.length - 1])
+          && /^\s+[A-Za-z]/.test(after)) counts21.severedCue++
+      if (['and', 'or', 'but'].includes(toks[0])
+          || (toks[0] === 'that' && toks[1]
+            && toks[1].endsWith('ing'))) counts21.severedCue++
+      if (['they', 'he', 'she', 'we', 'you'].includes(
+            toks[toks.length - 1])
+          && /^\s+(is|are|was|were|can|could|may|might|should|would|will|has|have|had)\b/.test(after)) {
+        counts21.severedCue++
+      }
+    }
+  }
+  for (const year of [2025, 2026]) {
+    for (const p of Object.values(banks[year])) {
+      for (const st of Object.values(p.stances)) {
+        for (const sec of ['intro', 'conclusion']) {
+          for (const r of Object.values(st[sec] || {})) {
+            scanCues21(r.en, r.words)
+          }
+        }
+        for (const sec of ['body1', 'body2']) {
+          for (const slots of Object.values(st[sec] || {})) {
+            for (const r of Object.values(slots)) {
+              scanCues21(r.en, r.words)
+            }
+          }
+        }
+      }
+    }
+  }
+  for (const p of academic21.prompts) {
+    for (const st of Object.values(p.stances)) {
+      for (const slot of st.slots) scanCues21(slot.en, slot.words)
+    }
+  }
+  {
+    const hand21 = readJson('handwriting.json')
+    for (const side of Object.values(hand21)) {
+      for (const r of Object.values(side)) {
+        if (r && r.words) scanCues21(r.en, r.words)
+      }
+    }
+  }
+  {
+    // 2025 blocking
+    exact21(/right to use fresh water as they like/
+        .test(stanceText21(2025, 'de80', 'view_a_stronger'))
+      && /Supporters of the right to use fresh water as they like/
+        .test(allText21(2025, 'de80'))
+      && !/household choice in water use|unlimited waste/
+        .test(allText21(2025, 'de80'))
+      && /strictly control fresh-water use/
+        .test(stanceText21(2025, 'de80', 'view_b_stronger')),
+      '2025 de80 view A as they like, view B strictly control')
+    exact21(!/fully responsible|extremely difficult|truly impossible/
+        .test(allText21(2025, 'de35'))
+      && /impossible to be a responsible tourist/
+        .test(stanceText21(2025, 'de35', 'largely_agree')),
+      '2025 de35 impossible unsoftened')
+    exact21(!/basic (cycling )?(test|assessment)|short, affordable/
+        .test(allText21(2025, 'de39'))
+      && /pass a test before/.test(allText21(2025, 'de39')),
+      '2025 de39 largely pass a test, no basic condition')
+    // 2026 blocking
+    const de138 = prompts21.get('2026/de138')
+    exact21(/không phải quan điểm của đề/
+        .test(de138.tab1_paraphrase.analysis.join(' '))
+      && /as a subject/.test(
+        stanceText21(2026, 'de138', 'view_a_stronger'))
+      && !/geography/.test(
+        stanceText21(2026, 'de138', 'view_a_stronger'))
+      && /embedding international news within existing subjects/
+        .test(stanceText21(2026, 'de138', 'integrated')),
+      '2026 de138 tab1 integrated vs separate subject')
+    exact21(/more effective overall in addressing crime/
+        .test(stanceText21(2026, 'de108', 'largely_agree'))
+      && /more effective overall in addressing crime/
+        .test(stanceText21(2026, 'de108', 'completely_agree'))
+      && !/non-dangerous/.test(allText21(2026, 'de108')),
+      '2026 de108 education more effective overall')
+    exact21(/urban air pollution|air pollution/.test(
+        stanceText21(2026, 'de5', 'largely_disagree'))
+      || /cleaner air/.test(allText21(2026, 'de5')),
+      '2026 de5 chain aligned')
+    exact21(!/alongside essential services|merely/.test(
+        stanceText21(2026, 'de12', 'completely_disagree'))
+      && /completely disagree/.test(
+        stanceText21(2026, 'de12', 'completely_disagree')
+          .toLowerCase()),
+      '2026 de12 completely unconditional')
+    exact21(/most government funding|most of the government/
+        .test(allText21(2026, 'de56').toLowerCase())
+      && !/largest share|after essential teaching/
+        .test(allText21(2026, 'de56')),
+      '2026 de56 most = more than half, unconditional')
+    exact21(!/help ensure|short course|cannot guarantee/
+        .test(stanceText21(2026, 'de61', 'largely_agree'))
+      && /every year/.test(stanceText21(2026, 'de61', 'largely_agree'))
+      && /happy family life/.test(
+        stanceText21(2026, 'de61', 'largely_disagree')),
+      '2026 de61 every year to ensure happy family life')
+    // Round-30 de95: largely_agree no longer redefines the
+    // premise away; it admits advertising's useful functions
+    // and still argues the ban (functions met non-commercially,
+    // persuasion harms outweigh).  Tab1 keeps both reasons.
+    exact21(/no useful purpose and can be damaging/
+        .test(tab1en21(2026, 'de95', 0))
+      && /advertising performs useful functions/
+        .test(stanceText21(2026, 'de95', 'largely_agree'))
+      && /society would benefit from a ban on all forms of advertising/
+        .test(stanceText21(2026, 'de95', 'largely_agree'))
+      && !/truthful advertisements/
+        .test(stanceText21(2026, 'de95', 'largely_disagree')),
+      '2026 de95 both reasons kept')
+    // 2026 minors
+    exact21(/entitled to time off/.test(allText21(2026, 'de70'))
+      && !/basic right|automatically allowed/
+        .test(allText21(2026, 'de70'))
+      && !/short course|can be as valuable/
+        .test(allText21(2026, 'de2'))
+      && !/well-chosen artwork|affordable upkeep/
+        .test(allText21(2026, 'de155')),
+      '2026 de70 entitled, de2, de155 minors')
+    // Tab2
+    const v21 = (y, de, i) => prompts21.get(`${y}/${de}`)
+      .tab2_vocabulary[i - 1]
+    exact21(/Không thay trực tiếp trong khung just as effectively/
+        .test(v21(2025, 'de18', 3).near_synonym_conditions)
+      && /không nói sales raise/
+        .test(v21(2025, 'de12', 2).near_synonym_conditions)
+      && /không nói sales raise/
+        .test(v21(2026, 'de148', 2).near_synonym_conditions)
+      && /settle after release/.test(v21(2025, 'de68', 8).example_en)
+      && v21(2026, 'de75', 5).vi === 'giảng dạy trong lớp học'
+      && /extinction of a species is an irreversible loss/
+        .test(v21(2026, 'de96', 12).example_en),
+      'tab2 de18/de12/de68/de75/de96')
+    // Idea de86/de11
+    const acadText21 = JSON.stringify(academic21)
+    exact21(!acadText21.includes('Thiết bị hợp cửa hàng')
+      && !acadText21.includes('Lập luận đúng zero tax'),
+      'idea de86/de11 exact minors')
+  }
+  for (const [key, value] of Object.entries(counts21)) {
+    if (value) fail(`round21 guard ${key}: ${value}`)
+  }
+  console.log('round21 guards:', counts21)
+}
+
+
+/* ---------------- Round-22 guards (audit round 16) ---------------- */
+{
+  const academic22 = readJson('academic-v2.json')
+  const prompts22 = new Map(academic22.prompts.map(p =>
+    [`${p.year}/${p.id}`, p]))
+  const counts22 = { ideaFragment: 0, tab2PosHead: 0,
+    structureFuncMissing: 0, assemblyBadEnd: 0,
+    severedCueExact: 0, exactRound22: 0 }
+  const stanceText22 = (year, de, stanceId) => {
+    const s = banks[year][de].stances[stanceId]
+    const parts = []
+    for (const sec of ['intro', 'conclusion']) {
+      for (const r of Object.values(s[sec] || {})) parts.push(r.en, r.vi, r.idea)
+    }
+    for (const sec of ['body1', 'body2']) {
+      for (const slots of Object.values(s[sec] || {})) {
+        for (const r of Object.values(slots)) parts.push(r.en, r.vi, r.idea)
+      }
+    }
+    return parts.join(' ')
+  }
+  const exact22 = (cond, msg) => {
+    if (!cond) { counts22.exactRound22++; fail(`round22 exact: ${msg}`) }
+  }
+  const core22 = idea => String(idea || '').replace(/^[^:]{1,40}:\s*/, '')
+  const BAD_CUES22 = new Set(['supervisors helps',
+    'new water filter actually', 'specific advert comes',
+    'safe make physical activity', 'wind generation use',
+    'difficult to pass', 'argue that it',
+    'distributed according to family',
+    'time required for dangerous', 'arts also convey moral',
+    'influencer content make', 'share part of its harvest',
+    'provided users place reasonable limits'])
+  const FUNC22 = ['rather than', 'instead of', 'together with',
+    'before', 'beyond', 'rather', 'whenever', 'unlike']
+  const scanRec22 = r => {
+    // Full-VI fallback ideas ("<label>: <full VI>") are complete
+    // even when the VI itself starts with Vì/Trong khi...; "Vì vậy"
+    // is a discourse linker, not a subordinate fragment. A fragment
+    // is a subordinate/coordinator start whose core is NOT the full
+    // VI (or the VI minus a short leading linker reaching its end).
+    const core = core22(r.idea).replace(/ \(ý chính\)$/, '')
+      .trim().replace(/\.$/, '')
+    const vi = String(r.vi || '').trim().replace(/\.$/, '')
+    const idx = vi.toLowerCase().indexOf(core.toLowerCase())
+    const complete = core && idx >= 0
+      && idx + core.length >= vi.length - 1 && idx <= 25
+    if (!complete
+        && /^(Vì(?! vậy\b)|Và|Nhưng|Còn|Chứ|Trong khi)(?=\s|$)/.test(core)) {
+      counts22.ideaFragment++
+    }
+    for (const w of r.words || []) {
+      if (BAD_CUES22.has(w)) counts22.severedCueExact++
+    }
+    for (const f of FUNC22) {
+      const re = new RegExp(`\\b${f}\\b`, 'i')
+      if (re.test(r.en || '') && !re.test(r.structure || '')) {
+        counts22.structureFuncMissing++
+      }
+    }
+  }
+  for (const year of [2025, 2026]) {
+    for (const p of Object.values(banks[year])) {
+      for (const st of Object.values(p.stances)) {
+        for (const sec of ['intro', 'conclusion']) {
+          for (const r of Object.values(st[sec] || {})) scanRec22(r)
+        }
+        for (const sec of ['body1', 'body2']) {
+          for (const slots of Object.values(st[sec] || {})) {
+            for (const r of Object.values(slots)) scanRec22(r)
+          }
+        }
+      }
+    }
+  }
+  {
+    const hand22 = readJson('handwriting.json')
+    for (const side of Object.values(hand22)) {
+      for (const r of Object.values(side)) if (r && r.en) scanRec22(r)
+    }
+  }
+  const PREP22 = new Set(('of for to from on in with by at among '
+    + 'between against over under into through without within about '
+    + 'as than towards toward upon per via').split(' '))
+  const UNC22 = new Set(['news', 'integrity', 'ownership', 'bias',
+    'impact', 'influence', 'pressure', 'use', 'leave', 'access',
+    'ethics', 'money', 'range', 'pool', 'opportunity', 'owed'])
+  const VERB22 = new Set(['searching for life on other planets',
+    'sorting waste', 'limiting car use', 'studying the past',
+    'learning a foreign language', 'being rich',
+    'sorting recyclable materials'])
+  for (const p of academic22.prompts) {
+    for (const v of p.tab2_vocabulary) {
+      const toks = v.term.toLowerCase().match(/[a-z][a-z'-]*/g) || []
+      let cut = toks.length
+      for (let i = 1; i < toks.length; i++) {
+        if (PREP22.has(toks[i])) { cut = i; break }
+      }
+      const head = toks[cut - 1] || ''
+      if (v.pos.includes('[pl.]') && UNC22.has(head)) {
+        counts22.tab2PosHead++
+      }
+      if (VERB22.has(v.term.toLowerCase())
+          && !['verb phrase', 'gerund phrase'].includes(v.pos)) {
+        counts22.tab2PosHead++
+      }
+    }
+    for (const st of Object.values(p.stances)) {
+      for (const s of st.slots) scanRec22(s)
+      for (const t of st.tab3_sentence_structure) {
+        const asms = Array.isArray(t.assembly) ? t.assembly
+          : t.assembly ? [t.assembly] : []
+        for (const a of asms) {
+          for (const c of (a.chunks || []).slice(0, -1)) {
+            const toks = c.text.match(/[A-Za-z][A-Za-z'-]*/g) || []
+            const last = (toks[toks.length - 1] || '').toLowerCase()
+            if (['who', 'which', 'whose', 'whom', 'where', 'such',
+              'a', 'an', 'the', 'and', 'or'].includes(last)) {
+              counts22.assemblyBadEnd++
+            }
+          }
+        }
+      }
+    }
+  }
+  exact22(/carry greater weight than that social harm/
+      .test(stanceText22(2025, 'de102', 'view_a_stronger'))
+    && /I completely disagree/.test(
+      stanceText22(2025, 'de94', 'completely_disagree'))
+    && !/reinvested wisely/.test(
+      stanceText22(2025, 'de94', 'completely_disagree'))
+    && !/provided users place/.test(
+      stanceText22(2025, 'de52', 'largely_disagree'))
+    && !/foundation course|optional language lessons/.test(
+      stanceText22(2025, 'de60', 'agree')),
+    '2025 de102/de94/de52/de60 stance exacts')
+  exact22(/binding general rule/.test(
+      stanceText22(2026, 'de87', 'largely_agree'))
+    // Round-30 de87 largely_disagree disagrees with limiting
+    // detail itself: detail reported in full, accuracy/privacy
+    // standards govern how, not how much.
+    && /Detail about crime and policing should still be reported in full/.test(
+      stanceText22(2026, 'de87', 'largely_disagree'))
+    && /without cutting the detail reported/.test(
+      stanceText22(2026, 'de87', 'largely_disagree'))
+    && !/theo luật hiện hành|ban hành giới hạn pháp lý mới/.test(
+      stanceText22(2026, 'de87', 'largely_disagree'))
+    && /housing normally outweighs/.test(
+      stanceText22(2026, 'de143', 'largely_disagree'))
+    && !/automatically take priority/.test(
+      stanceText22(2026, 'de143', 'largely_disagree'))
+    && /more opportunities than problems/.test(
+      prompts22.get('2026/de86').tab1_paraphrase.paraphrases[1].en)
+    && /more opportunities than problems|outweigh the harm/.test(
+      stanceText22(2026, 'de86', 'view_b_stronger'))
+    && !/share part of its harvest/.test(
+      JSON.stringify(banks[2026].de54)),
+    '2026 de87/de143/de86/de54 stance exacts')
+  exact22(!/Nên giam/.test(
+      stanceText22(2026, 'de56', 'completely_disagree'))
+    && prompts22.get('2026/de18').tab2_vocabulary[1].pos
+      === 'noun phrase [U]',
+    'de56 idea polarity, de18 social pressure POS')
+  {
+    const de1 = prompts22.get('2026/de1')
+    const gp = de1.stances['guided-positive']
+    const b2s4 = gp.tab3_sentence_structure.find(t => t.slot === 'b2s4')
+    const chunks = b2s4.assembly.chunks
+    const detail = gp.tab3_sentence_structure
+      .find(t => t.slot === 'b1_six_p_detail')
+    const b2s2 = gp.tab3_sentence_structure.find(t => t.slot === 'b2s2')
+    exact22(chunks.some(c => c.text === 'a handwritten note'
+        && c.role === 'subject_np')
+      && detail.cloze.answers.includes('spot')
+      && b2s2.cloze.answers.includes('edited'),
+      'guided handwritten note chunk, cloze spot/edited')
+  }
+  for (const [key, value] of Object.entries(counts22)) {
+    if (value) fail(`round22 guard ${key}: ${value}`)
+  }
+  console.log('round22 guards:', counts22)
+}
+
+/* ---------------- Round-23 guards (audit round 17) ---------------- */
+{
+  const academic23 = readJson('academic-v2.json')
+  const counts23 = { assemblyJoinMismatch: 0, movableNotAtEnd: 0,
+    originalOrderRejected: 0, formulaVerbatim: 0,
+    formulaStructureMismatch: 0, slotSourceMismatch: 0 }
+  let assemblyRecords23 = 0, assemblyParts23 = 0, cloze23 = 0
+  let vocab23 = 0
+  for (const prompt of academic23.prompts) {
+    vocab23 += (prompt.tab2_vocabulary || []).length
+    for (const [stanceId, stance] of Object.entries(prompt.stances)) {
+      const slots = Object.fromEntries(
+        stance.slots.map(x => [x.slot, x]))
+      for (const slot of stance.slots) {
+        // Overlay slot must equal its source primary/guided record.
+        let rec = null
+        if (stanceId.startsWith('guided-')) {
+          rec = handwriting[stanceId === 'guided-positive'
+            ? 'positive' : 'negative'][slot.slot]
+        } else {
+          const sv = banks[prompt.year][prompt.id].stances[stanceId]
+          rec = (slot.section === 'intro'
+            || slot.section === 'conclusion')
+            ? sv[slot.section][slot.slot]
+            : sv[slot.section][slot.route][slot.slot]
+        }
+        if (!rec || slot.en !== rec.en || slot.vi !== rec.vi
+            || slot.idea !== rec.idea
+            || slot.structure !== rec.structure
+            || slot.title !== rec.title
+            || JSON.stringify(slot.words)
+              !== JSON.stringify(rec.words)) {
+          counts23.slotSourceMismatch++
+        }
+      }
+      for (const t of stance.tab3_sentence_structure) {
+        if (t.cloze) cloze23++
+        if (t.formula.trim() === t.example_en.trim()) {
+          counts23.formulaVerbatim++
+        }
+        if (t.formula !== slots[t.slot]?.structure
+            || t.example_en !== slots[t.slot]?.en) {
+          counts23.formulaStructureMismatch++
+        }
+        const parts = Array.isArray(t.assembly) ? t.assembly
+          : t.assembly ? [t.assembly] : []
+        if (parts.length) assemblyRecords23++
+        assemblyParts23 += parts.length
+        const joined = parts.flatMap(part => part.chunks)
+          .map(c => c.text).join(' ')
+        if (joined !== t.example_en) counts23.assemblyJoinMismatch++
+        for (const part of parts) {
+          const ids = part.chunks.map(c => c.id)
+          for (const group of part.movable || []) {
+            for (const id of group.ids || []) {
+              const pos = ids.indexOf(id)
+              if (pos !== 0 && pos !== ids.length - 1) {
+                counts23.movableNotAtEnd++
+              }
+            }
+          }
+          if (ids.length
+              && !checkAssemblyOrder(part, ids).ok) {
+            counts23.originalOrderRejected++
+          }
+        }
+      }
+    }
+  }
+  for (const [key, value] of Object.entries(counts23)) {
+    if (value) fail(`round23 guard ${key}: ${value}`)
+  }
+  // Verified counts after the round-32 pipeline
+  // (round32_source2025 -> round32_source2026 -> round32_sync ->
+  // round32_overlay): cloze 5255 unchanged (218 EN-changed
+  // overlay slots, 35 cloze spans re-anchored exact, 19 nulled
+  // by the shared sync and restored on a safe structural
+  // element of the new EN, none lost), assembly 8294 records /
+  // 8647 parts (218 records re-chunked generic + 9 exact hand
+  // re-chunks in round32_sync, 4 round-31 exact kept), vocab
+  // 3240, reviewFn 647 recount (topic-sentence heads opening
+  // Admittedly 436 / However 185 / Nevertheless 26; +9 from
+  // the source2025 degree-sustaining body heads), cues
+  // 12035 + 13756 = 25791 recount (strict cue regeneration
+  // 2025 all routes + 2026 alt/guided, dedupe/containment
+  // drops, possessive-boundary cue expansions; every cue
+  // verbatim word-boundary, invalidCues 0, truncated/severed
+  // guards 0).
+  const cueTotal23 = Object.values(cueStats)
+    .reduce((a, x) => a + x.cues, 0)
+  if (cloze23 !== 5255 || assemblyRecords23 !== 8294
+      || assemblyParts23 !== 8647 || vocab23 !== 3240
+      || reviewFn !== 647 || cueTotal23 !== 25791) {
+    fail(`round24 counts cloze=${cloze23} assembly=${assemblyRecords23}/`
+      + `${assemblyParts23} vocab=${vocab23} reviewFn=${reviewFn} `
+      + `cues=${cueTotal23}, kỳ vọng 5255, 8294/8647, 3240, 647, 25791`)
+  }
+  console.log('round23 guards:', { ...counts23, cloze: cloze23,
+    assemblyRecords: assemblyRecords23,
+    assemblyParts: assemblyParts23, vocab: vocab23,
+    reviewFn, cues: cueTotal23 })
+}
+
+
+/* ---------------- Round-24 guards (audit round 18) ---------------- */
+{
+  const academic24 = readJson('academic-v2.json')
+  const counts24 = {
+    assemblyRenderMissing: 0, embeddedMovable: 0,
+    altOrderPunctuation: 0, adjNpChip: 0, clauseSingleToken: 0,
+    ratherThanHintWrong: 0, weighingMislabelled: 0,
+    conclusionDegreeMissing: 0, structureCollapse: 0,
+    structureAdjacentPlaceholder: 0, structureNoPlaceholder: 0,
+    attestationWrong: 0, exampleTermMissing: 0, de72BodyOrder: 0,
+    exactRound24: 0,
+  }
+  let multiRecords24 = 0, multiParts24 = 0, renderParts24 = 0
+  let movableGroups24 = 0, mainAdjunctMovable24 = 0
+  let altOrdersChecked24 = 0, ratherThanTotal24 = 0
+  const headLabels24 = {}
+  let attIn24 = 0, attExp24 = 0, exampleTotal24 = 0
+  const wordBoundary24 = (term, text) => new RegExp(
+    `(?<![A-Za-z’'])${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`
+    + `(?:[’']s)?(?![A-Za-z’'])`, 'i').test(text)
+  for (const prompt of academic24.prompts) {
+    const slotTexts24 = Object.values(prompt.stances)
+      .flatMap(st => st.slots.map(s => s.en))
+    for (const v of prompt.tab2_vocabulary || []) {
+      exampleTotal24++
+      const want = slotTexts24.some(en => wordBoundary24(v.term, en))
+        ? 'in_sentence' : 'expansion'
+      if (v.usage_kind !== want) counts24.attestationWrong++
+      if (want === 'in_sentence') attIn24++; else attExp24++
+      if (!wordBoundary24(v.term, v.example_en)) {
+        counts24.exampleTermMissing++
+      }
+      const ns = buildNearSynonym(v, v.example_en || '')
+      if (ns) headLabels24[ns.headLabel] =
+        (headLabels24[ns.headLabel] || 0) + 1
+    }
+    for (const stance of Object.values(prompt.stances)) {
+      for (const t of stance.tab3_sentence_structure) {
+        const parts = Array.isArray(t.assembly) ? t.assembly
+          : t.assembly ? [t.assembly] : []
+        // Multi-sentence assembly: every part renders against its
+        // own sentence (337 records / 683 parts after the round-24
+        // conclusion degree restatements; 257/517 before sync).
+        const rendered = assemblySentenceParts(t.assembly,
+          t.example_en)
+        renderParts24 += rendered.length
+        if (rendered.length !== parts.length) {
+          counts24.assemblyRenderMissing++
+        }
+        if (parts.length > 1) {
+          multiRecords24++
+          multiParts24 += parts.length
+        }
+        for (const part of parts) {
+          const byId = Object.fromEntries(
+            part.chunks.map(c => [c.id, c]))
+          const ids = part.chunks.map(c => c.id)
+          for (const group of part.movable || []) {
+            movableGroups24++
+            if (group.ids.some(id =>
+              isEmbeddedScopeMovable(part, id))) {
+              counts24.embeddedMovable++
+            }
+            const text = group.ids.map(id => byId[id]?.text || '')
+              .join(' ')
+            if (/^(because|even if)\b/i.test(text)) {
+              mainAdjunctMovable24++
+            }
+            // Alt order (movable group to the other end) must not
+            // produce '.,' / ',.' punctuation.
+            const rest = ids.filter(id => !group.ids.includes(id))
+            for (const order of [[...group.ids, ...rest],
+              [...rest, ...group.ids]]) {
+              if (JSON.stringify(order) === JSON.stringify(ids)) {
+                continue
+              }
+              if (!checkAssemblyOrder(part, order).ok) continue
+              altOrdersChecked24++
+              const texts = order.map(id => {
+                const variant = group.variants?.[id]
+                return variant
+                  ? (order[0] === id ? variant.initial
+                    : variant.final)
+                  : byId[id].text
+              })
+              if (/\.,|,\./.test(
+                assembleChunkText(texts, t.example_en))) {
+                counts24.altOrderPunctuation++
+              }
+            }
+          }
+        }
+        if (t.cloze
+            && /^rather than$/i.test(
+              String(t.cloze.span?.text || '').trim())) {
+          ratherThanTotal24++
+          if (!/bị loại trừ/.test(
+            correctClozeHintVi(t.cloze, t.example_en))) {
+            counts24.ratherThanHintWrong++
+          }
+        }
+      }
+    }
+  }
+  // Chip typing: attributive-adjective chip never typed NP; a
+  // clause chip never spans a single token (aligned span).
+  for (const ov of Object.values(overlay.records)) {
+    const pattern = ov.frame?.pattern || ''
+    const en = ov.corrected?.en || ''
+    const segments = pattern.split(/(\[[^\]]+\])/g)
+    let pos = 0, slotIndex = 0
+    for (let i = 0; i < segments.length; i++) {
+      const segment = segments[i]
+      if (!segment.startsWith('[')) {
+        const literal = segment.trim()
+        if (literal) {
+          const at = en.toLowerCase().indexOf(
+            literal.toLowerCase(), pos)
+          if (at >= 0) pos = at + literal.length
+        }
+        continue
+      }
+      const slot = (ov.frame?.slots || [])[slotIndex++]
+      if (slot?.labelVi === 'tính từ bổ nghĩa'
+          && slot.type === 'noun_phrase') counts24.adjNpChip++
+      const nextLiteral = (segments[i + 1] || '').trim()
+      let span = ''
+      if (nextLiteral) {
+        const at = en.toLowerCase().indexOf(
+          nextLiteral.toLowerCase(), pos)
+        span = at >= 0 ? en.slice(pos, at) : ''
+        if (at >= 0) pos = at
+      } else {
+        span = en.slice(pos)
+      }
+      if (slot?.type === 'clause'
+          && span.trim().split(/\s+/).filter(Boolean).length <= 1) {
+        counts24.clauseSingleToken++
+      }
+    }
+  }
+  const frameOf24 = key => overlay.records[key]?.frame
+  const de73Frame = frameOf24(
+    '2026/de73/view_b_stronger/conclusion/-/conclusion')
+  const de135Frame = frameOf24(
+    '2026/de135/positive/conclusion/-/conclusion')
+  if (!de73Frame?.pattern.includes('because children observe')
+      || !de135Frame?.slots.some(s =>
+        s.labelVi === 'tính từ bổ nghĩa'
+        && s.type === 'adjective_phrase')) {
+    counts24.exactRound24++
+  }
+  // Weighing restriction: 2025 de71 slots titled Cân trọng lượng
+  // without weighing evidence derive comparison/consequence/
+  // synthesis, never weighing; "address both sectors rather than
+  // one" (de71/de3 class) is synthesis, not weighing.
+  for (const [key, ov] of Object.entries(overlay.records)) {
+    if (/^2025\/de71\//.test(key) && ov.function === 'weighing'
+        && !hasWeighingEvidence(ov.corrected?.en || '')) {
+      counts24.weighingMislabelled++
+    }
+  }
+  if (weighingFallback(
+      'A comprehensive environmental strategy should address both '
+      + 'transport sectors rather than singling out one.')?.fn
+      === 'weighing'
+    || overlay.records[
+      '2025/de3/largely_agree/body1/primary/b1s4']?.function
+      === 'weighing') {
+    counts24.weighingMislabelled++
+  }
+  // Conclusion degree: every largely/completely conclusion states
+  // its degree (87 restatements added in round 24: 68 in 2025,
+  // 19 in 2026).
+  let conclusions24 = 0
+  for (const year of [2025, 2026]) {
+    for (const topic of Object.values(banks[year])) {
+      for (const [stanceId, stance] of
+        Object.entries(topic.stances)) {
+        if (!/^(largely|completely)_/.test(stanceId)) continue
+        conclusions24++
+        const degree = stanceId.split('_')[0]
+        if (!new RegExp(`\\b${degree}\\b`, 'i').test(
+          stance.conclusion.conclusion.en)) {
+          counts24.conclusionDegreeMissing++
+        }
+      }
+    }
+  }
+  // Structure collapse detectors (token-aligned masked runs, as in
+  // fix/round24_source.py guards): masked comparative/superlative,
+  // participle, cross-comma clause merge, masked subject.
+  const COMP24 = new Set(('easier harder wider narrower older '
+    + 'younger smaller larger bigger stronger weaker faster slower '
+    + 'broader cheaper safer clearer shorter longer stricter poorer '
+    + 'richer healthier happier busier wealthier lonelier riskier '
+    + 'steadier cleaner closer quieter deeper newer fairer fuller '
+    + 'simpler greater higher lower fewer better worse further '
+    + 'farther earlier later sooner largest smallest nearest '
+    + 'youngest oldest greatest strongest weakest fastest slowest '
+    + 'broadest cheapest safest clearest shortest longest strictest '
+    + 'poorest richest healthiest happiest busiest cleanest closest '
+    + 'quietest deepest newest fairest simplest biggest easiest '
+    + 'hardest widest narrowest best worst most least').split(' '))
+  const PART24 = new Set(('drawn undertaken written given taken '
+    + 'shown known seen done gone chosen broken spoken forgotten '
+    + 'hidden driven ridden risen fallen grown thrown worn born '
+    + 'beaten become begun brought bought caught taught thought '
+    + 'sold told paid sent built spent left kept held stood sat '
+    + 'slept woke eaten flown swum won lost made found heard felt '
+    + 'meant dealt led').split(' '))
+  const SUBJ24 = new Set(('someone everyone anyone somebody '
+    + 'everybody anybody people children').split(' '))
+  const SUBJADV24 = new Set(('now today then often always also '
+    + 'still just even increasingly generally usually sometimes '
+    + 'rarely already').split(' '))
+  const AUX24 = new Set(('am is are was were has have had do does '
+    + 'did can could may might must should would will shall cannot')
+    .split(' '))
+  const tok24 = s => s.match(
+    /[A-Za-z]+(?:['’-][A-Za-z]+)*|\d+(?:\.\d+)?|[^\sA-Za-z\d]/g)
+    || []
+  for (const { record } of canonical.values()) {
+    const en = record.en, structure = record.structure || ''
+    if (/\[nội dung\]\s+\[nội dung\]/.test(structure)) {
+      counts24.structureAdjacentPlaceholder++
+    }
+    if (!/\[[^\]]+\]/.test(structure)) {
+      counts24.structureNoPlaceholder++
+    }
+    const et = tok24(en.trim())
+    const stoks = []
+    for (const part of structure.match(/\[nội dung\]|[^\s]+/g)
+      || []) {
+      if (part === '[nội dung]') stoks.push(part)
+      else stoks.push(...tok24(part))
+    }
+    const runs = [], starts = []
+    let cursor = 0
+    stoks.forEach((token, idx) => {
+      if (token === '[nội dung]') {
+        const next = stoks.slice(idx + 1)
+          .find(u => u !== '[nội dung]')
+        const start = cursor, run = []
+        if (next === undefined) {
+          run.push(...et.slice(cursor))
+          cursor = et.length
+        } else {
+          while (cursor < et.length
+            && et[cursor].toLowerCase() !== next.toLowerCase()) {
+            run.push(et[cursor++])
+          }
+        }
+        runs.push(run)
+        starts.push(start)
+      } else {
+        while (cursor < et.length
+          && et[cursor].toLowerCase() !== token.toLowerCase()) {
+          cursor++
+        }
+        cursor++
+      }
+    })
+    const masked = new Set()
+    starts.forEach((start, i) =>
+      runs[i].forEach((_, j) => masked.add(start + j)))
+    let collapse = false
+    runs.forEach((run, ri) => {
+      const low = run.map(x => x.toLowerCase())
+      if (low.some(x => COMP24.has(x))) collapse = true
+      if (low.some(x => PART24.has(x)
+        || (/^[a-z]/.test(x)
+          && (x.endsWith('ing') || x.endsWith('ed'))))) {
+        collapse = true
+      }
+      const commaAt = run.indexOf(',')
+      if (commaAt >= 0) {
+        const after = run.slice(commaAt + 1)
+          .filter(x => /[A-Za-z0-9]/.test(x[0]))
+        const next = (et[starts[ri] + run.length] || '')
+          .toLowerCase()
+        if (after.length
+          && !after.some(x => ['and', 'or']
+            .includes(x.toLowerCase()))
+          && (AUX24.has(next) || next.endsWith('s'))) {
+          collapse = true
+        }
+      }
+    })
+    et.forEach((token, i) => {
+      if (!masked.has(i) || !/[A-Za-z]/.test(token[0])) return
+      const low = token.toLowerCase()
+      const next = (et[i + 1] || '').toLowerCase()
+      const prev = (et[i - 1] || '').toLowerCase()
+      if (SUBJ24.has(low)
+        && (AUX24.has(next) || SUBJADV24.has(next)
+          || PART24.has(next))) collapse = true
+      if (SUBJADV24.has(low) && SUBJ24.has(prev)) collapse = true
+    })
+    if (collapse) counts24.structureCollapse++
+  }
+  // de72 view_a: body order matches intro (workplace first), slot
+  // keys and section fields remapped to the new body.
+  const de72 = banks[2026].de72.stances.view_a_stronger
+  const de72Body1 = de72.body1.primary
+  const de72Body2 = de72.body2.primary
+  if (!/^Work can provide/.test(de72Body1.b1s1?.en || '')
+      || !/^Supporters of a social life outside work/
+        .test(de72Body2.b2s1?.en || '')
+      || Object.values(de72Body1).some(r => r.section !== 'body1')
+      || Object.values(de72Body2).some(r => r.section !== 'body2')
+      || !Object.keys(de72Body1).every(k => k.startsWith('b1'))
+      || !Object.keys(de72Body2).every(k => k.startsWith('b2'))) {
+    counts24.de72BodyOrder++
+  }
+  for (const [key, value] of Object.entries(counts24)) {
+    if (value) fail(`round24 guard ${key}: ${value}`)
+  }
+  // Verified recount after the round-32 pipeline: multi
+  // 343/696, render 8647 (every assembly part renders against
+  // its sentence; clause-final "overall," no longer gets a
+  // comma inserted by assembleChunkText), movable 2458 raw
+  // groups / 453 main-adjunct (218 re-chunked records
+  // preserved 7 movable groups; 2 because/although adjunct
+  // movables from EN-changed records did not survive
+  // re-chunking), alt 2319 checked (round-31's 2176 + JS
+  // discourse medial/scope/two-fronted movable derivation,
+  // minus 1 alt order lost in re-chunking), ratherThan cloze
+  // 192, attestation 2568/672 (see round-15 note).
+  // altOrderPunctuation stays 0 and every original order is
+  // still accepted.
+  if (multiRecords24 !== 343 || multiParts24 !== 696
+      || renderParts24 !== 8647 || movableGroups24 !== 2458
+      || mainAdjunctMovable24 !== 453
+      || altOrdersChecked24 !== 2319
+      || ratherThanTotal24 !== 192 || conclusions24 !== 308
+      || attIn24 !== 2568 || attExp24 !== 672
+      || exampleTotal24 !== 3240
+      // Round-31 Tab2 minors: net Gần nghĩa 3227 -> 3225
+      // and Tương phản 8 -> 10; Dạng sai 2 / Không nên dùng 1 /
+      // Trái nghĩa 2 (3240 total; headings derived in JS from
+      // condition text).
+      || headLabels24['Gần nghĩa'] !== 3225
+      || headLabels24['Tương phản — không thay thế'] !== 10
+      || headLabels24['Không nên dùng — không thay thế'] !== 1
+      || headLabels24['Trái nghĩa'] !== 2
+      || headLabels24['Dạng sai cần tránh'] !== 2) {
+    fail(`round24 counts multi=${multiRecords24}/${multiParts24} `
+      + `render=${renderParts24} movable=${movableGroups24}/`
+      + `${mainAdjunctMovable24} alt=${altOrdersChecked24} `
+      + `ratherThan=${ratherThanTotal24} `
+      + `conclusions=${conclusions24} attestation=${attIn24}/`
+      + `${attExp24} examples=${exampleTotal24} `
+      + `headLabels=${JSON.stringify(headLabels24)}`)
+  }
+  console.log('round24 guards:', { ...counts24,
+    multiRecords: multiRecords24, multiParts: multiParts24,
+    renderParts: renderParts24, movableGroups: movableGroups24,
+    mainAdjunctMovable: mainAdjunctMovable24,
+    altOrdersChecked: altOrdersChecked24,
+    ratherThan: ratherThanTotal24, conclusions: conclusions24,
+    attestationIn: attIn24, attestationExpansion: attExp24,
+    headLabels: headLabels24 })
+}
+
+
+/* ---------------- Round-31 guards (audit round 24) ---------------- */
+{
+  const academic31 = readJson('academic-v2.json')
+  const counts31 = { subjectObjectChip: 0, headModifierFinite: 0,
+    forExampleTitle: 0, clozePredicativeAttributive: 0,
+    becauseVerdictMovable: 0, insteadMovable: 0, chipTautology: 0,
+    chipUnnumbered: 0, althoughSemiRejected: 0 }
+  const DET31 = ['the', 'a', 'an', 'this', 'these', 'those', 'every',
+    'each', 'any', 'no', 'some', 'all', 'both', 'either', 'neither',
+    'another', 'its', 'their', 'his', 'her', 'our', 'your', 'my']
+  const GOV_PREP31 = ['for', 'in', 'on', 'at', 'with', 'from', 'of',
+    'to', 'by', 'about', 'through', 'during', 'under', 'over',
+    'against', 'between', 'among', 'into', 'across', 'without',
+    'within', 'beyond', 'outside', 'inside', 'around', 'near',
+    'behind', 'upon', 'towards', 'toward', 'per', 'via']
+  const REPORT31 = ['agree', 'disagree', 'argue', 'argues', 'believe',
+    'believes', 'think', 'thinks', 'claim', 'claims', 'acknowledge',
+    'acknowledges', 'consider', 'considers', 'regard', 'regards',
+    'see', 'sees', 'find', 'finds', 'maintain', 'contend', 'assert',
+    'say', 'says', 'stress', 'stresses', 'show', 'shows',
+    'demonstrate', 'prove', 'reveal', 'indicate', 'suggest',
+    'suggests', 'ensure', 'ensures']
+  for (const prompt of academic31.prompts) {
+    for (const stance of Object.values(prompt.stances)) {
+      for (const slot of stance.slots) {
+        if (/^\s*for (example|instance)\b/i.test(slot.en)
+            && derivedFunctionTitle(slot.section, slot.title,
+              slot.en).fn !== 'example') {
+          counts31.forExampleTitle++
+        }
+        const frame = makeFrame(slot.structure, slot.en)
+        const chips = slotChipTexts(frame)
+        chips.forEach(chip => {
+          if (!chip) return
+          const raw = chip.replace(/^Ô \d+ · /, '')
+          if (/^([^:]+): \1$/.test(raw)) counts31.chipTautology++
+          if (frame.slots.length > 1 && !/^Ô \d+ · /.test(chip)) {
+            counts31.chipUnnumbered++
+          }
+        })
+        let slotIndex = 0
+        for (const m of frame.pattern.matchAll(/\[([^\]]+)\]/g)) {
+          const label = m[1]
+          const before = frame.pattern.slice(0, m.index)
+          const after = frame.pattern.slice(m.index + m[0].length)
+          if (label === 'danh từ bổ nghĩa'
+              && /\b(the|a|an)\s*$/i.test(before.trim())
+              && /^\s+(costs|needs|demands|benefits|changes|works|means)\s+(far|more|less)\b/i
+                .test(after)) {
+            counts31.headModifierFinite++
+          }
+          if (/^(cụm danh từ chủ ngữ|chủ ngữ|chủ thể)(?=\s|:|$)/i
+              .test(label)) {
+            const toks = before.replace(/\[[^\]]+\]/g, ' SLOT ')
+              .match(/[A-Za-z][A-Za-z'-]*|[,.;:]/g) || []
+            const low = toks.map(t => t.toLowerCase())
+            let detAt = -1
+            for (let i = low.length - 1;
+              i >= Math.max(0, low.length - 3); i--) {
+              if (DET31.includes(low[i])) { detAt = i; break }
+            }
+            if (detAt > 0) {
+              const beforeDet = low[detAt - 1]
+              const between = low.slice(detAt + 1)
+              const betweenClean = between.every(w =>
+                !GOV_PREP31.includes(w) && w !== ',' && w !== 'slot')
+              if (betweenClean
+                  && (GOV_PREP31.includes(beforeDet)
+                    || beforeDet === 'it'
+                    || (!REPORT31.includes(beforeDet)
+                      && /(ing|ed)$/.test(beforeDet)))) {
+                counts31.subjectObjectChip++
+              }
+            }
+          }
+          slotIndex++
+        }
+        void slotIndex
+      }
+      for (const t of stance.tab3_sentence_structure) {
+        if (t.cloze) {
+          const hint = correctClozeHintVi(t.cloze, t.example_en)
+          const quoted = (hint.match(/“([^”]+)”/) || [])[1] || ''
+          const afterFirst = (t.example_en.slice(t.cloze.span.end)
+            .trim().match(/^[A-Za-z-]+/) || [''])[0].toLowerCase()
+          if (/^Tính từ vị ngữ/.test(hint) && quoted && afterFirst
+              && quoted.toLowerCase().startsWith(afterFirst)
+              && !['to', 'at', 'in', 'on', 'for', 'with', 'from',
+                'of', 'by', 'about', 'through', 'during', 'under',
+                'over', 'against', 'between', 'among', 'into',
+                'across', 'without', 'within', 'beyond', 'and', 'or',
+                'but', 'than', 'that', 'which', 'who', 'when',
+                'while', 'because', 'if', 'enough'].includes(afterFirst)) {
+            counts31.clozePredicativeAttributive++
+          }
+        }
+        const parts = Array.isArray(t.assembly) ? t.assembly
+          : t.assembly ? [t.assembly] : []
+        for (const part of parts) {
+          const derived = deriveMovableAdjuncts(part)
+          const chunks = part.chunks || []
+          for (const group of derived.movable || []) {
+            const text = (group.ids || [])
+              .map(id => chunks.find(c => c.id === id)?.text || '')
+              .join(' ').trim()
+            if (/\binstead[.!?]?$/i.test(text)) {
+              counts31.insteadMovable++
+            }
+            if (/^because\b/i.test(text)) {
+              const idx = chunks.findIndex(c => c.id === group.ids[0])
+              const before = chunks.slice(0, idx)
+                .map(c => c.text || '').join(' ')
+              if (/\band\s+I\b[^.;]*\bmainly\s+(?:a\s+)?(?:positive|negative)\b/i
+                  .test(before)) {
+                counts31.becauseVerdictMovable++
+              }
+            }
+          }
+          const first = chunks[0]
+          const joined = chunks.map(c => c.text).join(' ')
+          // Round 32: although xuống cuối sau mệnh đề while ở cuối
+          // là stack nhượng bộ while+although bị từ chối có chủ ý,
+          // không tính vào guard although-sau-chấm-phẩy này.
+          if (first && /^although\b/i.test(first.text)
+              && joined.includes(';')
+              && !/,\s*while\b[^.!?]*[.!?]?$/i.test(joined)
+              && /\bI\s+(?:largely\s+|firmly\s+|completely\s+)?(?:agree|disagree|believe|consider|regard)\b/i
+                .test(joined.split(';')[0])
+              && !checkAssemblyOrder(part,
+                [...chunks.slice(1).map(c => c.id), first.id]).ok) {
+            counts31.althoughSemiRejected++
+          }
+        }
+      }
+    }
+  }
+  for (const [key, value] of Object.entries(counts31)) {
+    if (value) fail(`round31 guard ${key}: ${value}`)
+  }
+  console.log('round31 guards:', counts31)
+  // Unit round-31: ca được nêu tên trong audit.
+  assert.equal(makeFrame(
+    'Drivers who still need to cross or reach the [nội dung] may divert.',
+    'Drivers who still need to cross or reach the city may divert.')
+    .slots[0].labelVi, 'cụm danh từ tân ngữ')
+  assert.equal(makeFrame(
+    'Automatic punishment for a first [nội dung] may be counterproductive.',
+    'Automatic punishment for a first offence may be counterproductive.')
+    .slots[0].labelVi, 'cụm danh từ sau giới từ')
+  assert.equal(makeFrame(
+    'even though the [nội dung] costs far more.',
+    'even though the operation costs far more.')
+    .slots[0].labelVi, 'danh từ đầu cụm chủ ngữ')
+  assert.equal(makeFrame(
+    'Digital [nội dung] has reduced the practical need.',
+    'Digital communication has reduced the practical need.')
+    .slots[0].labelVi, 'danh từ đầu cụm chủ ngữ')
+  assert.equal(correctClozeHintVi(
+    { span: { start: 35, end: 44, text: 'essential' },
+      hintVi: 'Tính từ vị ngữ sau động từ nối, đi với “household use” trong câu mẫu.' },
+    'The defensible boundary is between essential household use, '
+      + 'which should remain accessible.'),
+    'Tính từ bổ nghĩa đứng trước “household use” trong cụm danh từ của câu mẫu.')
+  assert.deepEqual(derivedFunctionTitle('body2', 'Cụ thể hóa',
+    'For example, a household can plan balanced meals.'),
+    { fn: 'example', title: 'Minh họa' })
+  const asm31 = texts => ({
+    chunks: texts.map((text, i) => ({ id: `c${i + 1}`, text,
+      role: i === 0 && /^(overall|on balance),?$/i.test(text)
+        ? 'linker' : 'main_clause' })),
+    precedence: [], movable: [], equivalent: [] })
+  // Because phán quyết phối hợp không đưa lên đầu; because mệnh đề
+  // chính duy nhất vẫn đưa lên đầu được.
+  assert.equal(checkAssemblyOrder(asm31([
+    'Digital records make research easier,',
+    'and I see the trend as mainly positive',
+    'because it helps relatives understand their shared past.']),
+    ['c3', 'c1', 'c2']).ok, false)
+  assert.equal(checkAssemblyOrder(asm31([
+    'I', 'can see the trend as mainly positive',
+    'because it can help relatives understand their shared past.']),
+    ['c3', 'c1', 'c2']).ok, true)
+  // Without…instead không đưa lên đầu (instead bị bỏ rơi).
+  assert.equal(checkAssemblyOrder(asm31([
+    'After repeated exposure,', 'they may learn',
+    'where messages appear and move past them',
+    'without reading the claim, checking prices independently instead.']),
+    ['c4', 'c2', 'c3', 'c1']).ok, false)
+  // While/as mệnh đề đầy đủ cuối câu đưa lên đầu; serve as không.
+  assert.equal(checkAssemblyOrder(asm31([
+    'Road safety', 'could improve',
+    'as cyclists become more predictable.']),
+    ['c3', 'c1', 'c2']).ok, true)
+  assert.equal(checkAssemblyOrder(asm31([
+    'Parks', 'serve', 'as vital gathering places.']),
+    ['c3', 'c1', 'c2']).ok, false)
+  // Admittedly/However cuối câu sau mệnh đề chính duy nhất; however
+  // sau mệnh đề because vẫn bị từ chối.
+  assert.equal(checkAssemblyOrder(asm31([
+    'However,', 'I believe', 'universities should explore subjects '
+      + 'outside their main discipline.']),
+    ['c2', 'c3', 'c1']).ok, true)
+  assert.equal(checkAssemblyOrder(asm31([
+    'However,', 'I believe the trend is positive',
+    'because it improves living standards.']),
+    ['c2', 'c3', 'c1']).ok, false)
+  // Overall medial sau dấu chấm phẩy và sau chủ ngữ trần.
+  assert.equal(checkAssemblyOrder(asm31([
+    'Overall,', 'education and health', 'reveal',
+    'dimensions of success that economic progress alone misses;',
+    'I place education above economic progress']),
+    ['c2', 'c3', 'c4', 'c1', 'c5']).ok, true)
+  assert.equal(checkAssemblyOrder(asm31([
+    'Overall,', 'I', 'largely agree that costs rise']),
+    ['c2', 'c1', 'c3']).ok, true)
+  // Chip đánh số mọi ô + không tautology trạng ngữ.
+  const chipFrame31 = makeFrame(
+    'they are [nội dung] better than [nội dung] overall.',
+    'they are inherently better than modern games overall.')
+  assert.deepEqual(slotChipTexts(chipFrame31),
+    ['Ô 1 · trạng ngữ', null])
+  assert.equal(numberedFramePattern(chipFrame31),
+    'they are [trạng ngữ · ô 1] better than [cụm danh từ bổ nghĩa · ô 2] overall.')
+}
+
+/* ---------------- Round-32 guards (audit round 31) ---------------- */
+{
+  const counts32 = { exampleOpenerBad: 0, exampleGeneralBad: 0,
+    concessionMechanismBad: 0, medialNeverthelessBad: 0,
+    clozeNounVerbHint: 0, origOrderBad: 0,
+    discourseBeforeSubAccepted: 0, howeverFinalAfterSubAccepted: 0,
+    whileAlthoughFinalAccepted: 0, twoFrontedAccepted: 0,
+    althoughBecauseFinalAccepted: 0, discourseMedialAccepted: 0 }
+  // B: For example/For instance mở đầu là Minh họa ở mọi đường
+  // (canonical nhánh thay thế không overlay + overlay đã chuẩn hoá).
+  for (const entry of canonical.values()) {
+    const en = entry.record.en || ''
+    if (/^\s*for (example|instance)\b/i.test(en)) {
+      const c = classifyRecord(entry.record, null)
+      if (c.fn !== 'example' || c.displayTitle !== 'Minh họa') {
+        counts32.exampleOpenerBad++
+      }
+    }
+    if (/\bnevertheless\b/i.test(en)
+        && !/^\s*nevertheless\b/i.test(en)
+        && !detectLinker(en)) counts32.medialNeverthelessBad++
+  }
+  if (overlay) {
+    for (const rec of Object.values(overlay.records)) {
+      const en = rec.corrected?.en || ''
+      if (/^\s*for (example|instance)\b/i.test(en)
+          && (rec.function !== 'example' || rec.title !== 'Minh họa')) {
+        counts32.exampleOpenerBad++
+      }
+      if (rec.function === 'example' && isGeneralClaimExample(en)) {
+        counts32.exampleGeneralBad++
+      }
+      if (rec.function === 'concession'
+          && semanticFunctionOverride(en, 'concession')?.fn
+            === 'mechanism') counts32.concessionMechanismBad++
+      if (rec.cloze?.span && en) {
+        const hint = correctClozeHintVi(rec.cloze, en)
+        const spanText = rec.cloze.span.text || ''
+        const at = en.indexOf(spanText)
+        if (at >= 0 && /^Động từ/.test(hint)
+            && /\b(requires?|needs?|affects?)\s+$/i
+              .test(en.slice(0, at))
+            && /^\s+(built|chains|plans|requirements)\b/i
+              .test(en.slice(at + spanText.length))) {
+          counts32.clozeNounVerbHint++
+        }
+      }
+    }
+  }
+  // D: quét trật tự thay thế (assembly <= 8 mảnh, hoán vị đầy đủ):
+  // từ nối diễn ngôn trước mệnh đề phụ, however cuối sau mệnh đề
+  // phụ, while+although xếp chồng cuối đều phải 0; hai adjunct
+  // cùng lên đầu / although+because cuối / từ nối medial phải có
+  // ca được nhận; trật tự gốc luôn được nhận.
+  const academic32 = readJson('academic-v2.json')
+  const perms32 = a => a.length <= 1 ? [a]
+    : a.flatMap((x, i) => perms32(
+        [...a.slice(0, i), ...a.slice(i + 1)]).map(r => [x, ...r]))
+  for (const prompt of academic32.prompts) {
+    for (const stance of Object.values(prompt.stances)) {
+      for (const t of stance.tab3_sentence_structure || []) {
+        const parts = Array.isArray(t.assembly) ? t.assembly
+          : t.assembly ? [t.assembly] : []
+        for (const rawPart of parts) {
+          const part = deriveMovableAdjuncts(rawPart, t.example_en)
+          const ids = part.chunks.map(c => c.id)
+          if (!checkAssemblyOrder(part, ids).ok) {
+            counts32.origOrderBad++
+          }
+          if (ids.length > 8) continue
+          for (const order of perms32(ids)) {
+            if (order.join() === ids.join()) continue
+            if (!checkAssemblyOrder(part, order).ok) continue
+            const heads = order.map(id =>
+              (part.chunks.find(c => c.id === id).text.trim()
+                .match(/^(although|even though|while|because|since|however|admittedly|overall|on balance|but)\b/i)
+                || [])[1]?.toLowerCase())
+            const tail = heads.slice(-2)
+            if (tail.includes('although')
+                && tail.some(h => h === 'while')) {
+              counts32.whileAlthoughFinalAccepted++
+            }
+            for (let i = 1; i < heads.length - 1; i++) {
+              if (['however', 'admittedly', 'overall', 'on balance']
+                    .includes(heads[i])
+                  && ['because', 'although', 'even though', 'but',
+                    'while', 'when', 'if'].includes(heads[i + 1])) {
+                counts32.discourseBeforeSubAccepted++
+              }
+            }
+            if (heads.at(-1) === 'however'
+                && heads.some(h => ['because', 'although',
+                    'even though'].includes(h))
+                && heads[0] !== 'because') {
+              counts32.howeverFinalAfterSubAccepted++
+            }
+            if (['although', 'because', 'while', 'when', 'if']
+                  .includes(heads[0])
+                && ['although', 'because', 'while', 'when', 'if']
+                  .includes(heads[1])) counts32.twoFrontedAccepted++
+            if (tail[0] === 'although' && tail[1] === 'because') {
+              counts32.althoughBecauseFinalAccepted++
+            }
+            if (heads.some((h, i) => ['however', 'admittedly',
+                  'overall', 'on balance'].includes(h)
+                && i > 0 && i < heads.length - 1)) {
+              counts32.discourseMedialAccepted++
+            }
+          }
+        }
+      }
+    }
+  }
+  const bad32 = ['exampleOpenerBad', 'exampleGeneralBad',
+    'concessionMechanismBad', 'medialNeverthelessBad',
+    'clozeNounVerbHint', 'origOrderBad',
+    'discourseBeforeSubAccepted', 'howeverFinalAfterSubAccepted',
+    'whileAlthoughFinalAccepted']
+  if (bad32.some(k => counts32[k] !== 0)
+      || counts32.twoFrontedAccepted === 0
+      || counts32.althoughBecauseFinalAccepted === 0
+      || counts32.discourseMedialAccepted === 0) {
+    fail(`round32 guards ${JSON.stringify(counts32)}`)
+  }
+  console.log('round32 guards:', counts32)
+  // Ca đặt tên round 32.
+  assert.equal(deriveRelationToPrev({ section: 'body2', slot: 'b2s1',
+    title: 'Luận điểm chính', fn: 'topic_sentence',
+    en: 'However, I believe this trend is largely negative because it harms students’ mental health and widens educational inequality.',
+    stanceId: 'default', taskType: 'positive_negative',
+    intro2En: 'I regard it as a largely negative development.',
+    body1Relation: 'reason' }), 'weighing', 'de25 however verdict')
+  assert.equal(deriveRelationToPrev({ section: 'body2', slot: 'b2s1',
+    title: 'Luận điểm chính', fn: 'topic_sentence',
+    en: 'However, profit-driven healthcare creates serious health inequality between rich and poor.',
+    stanceId: 'default', taskType: 'outweigh',
+    intro2En: 'While private healthcare offers advantages, I believe its disadvantages clearly outweigh the benefits.',
+    body1Relation: 'concession' }), 'weighing', 'de90 outweigh')
+  assert(classifyRecord({ section: 'body1', title: 'Luận điểm chính',
+    en: 'Some advertising undoubtedly creates artificial desires and promotes products of questionable value, but this does not show that doing so is advertising’s main purpose.' },
+    { function: 'topic_sentence' }).modifiers.includes('concession'),
+    'de12 concession modifier')
+  assert.equal(semanticFunctionOverride(
+    'Minimum training, licensing, weather rules and equipment standards reduce preventable risk and stop inexperienced operators from exposing participants to unreasonable danger.',
+    'concession').fn, 'mechanism', 'de49 concession mechanism')
+  assert.equal(assembleChunkText(
+    ['climate change', 'overall,', 'is a broad economic risk.'],
+    'Overall, climate change is a broad economic risk.'),
+    'Climate change, overall, is a broad economic risk.',
+    'de86 overall medial commas')
+  // Integrator: overall cuối mệnh đề trong câu gốc không bị
+  // chèn dấu phẩy trước (assemblyRenderMissing 13).
+  assert.equal(assembleChunkText(
+    ['If postponing parenthood leads to fewer births overall,',
+     'it', 'can contribute',
+     'to population ageing and a smaller future workforce.'],
+    'If postponing parenthood leads to fewer births overall, '
+    + 'it can contribute to population ageing and a smaller '
+    + 'future workforce.'),
+    'If postponing parenthood leads to fewer births overall, '
+    + 'it can contribute to population ageing and a smaller '
+    + 'future workforce.',
+    'de106 overall clause-final, no comma inserted')
+  const asm32 = (texts, movable = []) => ({
+    chunks: texts.map((text, i) => ({ id: `c${i + 1}`, text,
+      role: i === 1 ? 'subject_np' : 'main_clause' })),
+    precedence: [], movable, equivalent: [] })
+  assert(checkAssemblyOrder(asm32(['Overall,',
+    'for business generally,', 'the opportunities',
+    'outweigh the harm.']), ['c2', 'c1', 'c3', 'c4']).ok,
+    'de86 For business generally, overall, phải được nhận')
+  assert(makeFrame(
+    'day centres provide company, meals and basic [nội dung] checks.',
+    'day centres provide company, meals and basic health checks.')
+    .pattern.includes('[danh từ bổ nghĩa]'), 'de109 health modifier')
+  assert(makeFrame(
+    'Overall, enough security to reduce financial [nội dung] is necessary.',
+    'Overall, enough security to reduce financial anxiety is necessary.')
+    .pattern.includes('[danh từ đầu cụm tân ngữ]'),
+    'de8 anxiety object')
+  assert(correctClozeHintVi({ span: { start: 72, end: 77,
+      text: 'trust' },
+    hintVi: 'Động từ kết hợp với “built” trong câu mẫu.' },
+    'Coordinated action must therefore begin before a crisis, which requires trust built through good relations.')
+    .startsWith('Danh từ làm tân ngữ'), 'de108 trust noun')
 }
 
 /* ---------------- Unit test logic thuần ---------------- */
@@ -829,7 +5104,11 @@ for (const [pair, fn] of Object.entries(FUNCTION_TABLE)) {
 // Linker detection: cụm dài nhất, sau dấu chấm, không bắt giữa mệnh đề.
 assert.equal(detectLinker('On the other hand, costs rise.').text, 'On the other hand')
 assert.equal(detectLinker('Costs rise. However, quality falls.').text, 'However')
-assert.equal(detectLinker('This, however, is different.'), null)
+assert.equal(detectLinker('This, however, is different.').text, 'however',
+  'however chen giữa câu là từ nối tương phản (round 32)')
+assert.equal(detectLinker(
+  'Public museums and galleries nevertheless offer cultural experiences.').text,
+  'nevertheless', 'nevertheless trước động từ phải được nhận (de105)')
 // Biên từ: bốn ca audit §6.1 phải bị loại.
 assert.equal(findCueOccurrences('unaffordable housing is common', 'affordable housing').length, 0)
 assert.equal(findCueOccurrences('pedestrian zones expand', 'pedestrian zone').length, 0)
@@ -837,6 +5116,33 @@ assert.equal(findCueOccurrences('he routinely speeds', 'routinely speed').length
 assert.equal(findCueOccurrences('environmental footprints grow', 'environmental footprint').length, 0)
 assert.equal(findCueOccurrences('Affordable housing matters; affordable housing helps.', 'affordable housing').length, 2)
 assert.equal(spanIsSafe('unaffordable housing', { start: 2, end: 20, text: 'affordable housing' }), false)
+// Fragment vocab examples: NP/AdjP fragments and subjectless
+// imperatives are fragments; full declaratives (incl. noun homographs
+// and -ed modifiers) are not.
+for (const frag of ['Protection through regulation and policy.',
+  'Reduce income and environmental barriers.',
+  'An informal meeting afterwards.',
+  'Distribute public resources by need.',
+  'Greater priority to career preparation.']) {
+  assert.equal(isFragmentExample(frag), true, frag)
+}
+for (const full of ['Access to medical care matters.',
+  'Colleagues may meet only during scheduled calls.',
+  'Employers struggle to retain trained staff between terms.',
+  'Elderly care should be funded as an essential public service.']) {
+  assert.equal(isFragmentExample(full), false, full)
+}
+// Broader/narrower: shortened condition subjects keep direction;
+// third-party comparisons stay related instead of inverting.
+assert.equal(deriveRelation({
+  term: 'cultural exchange', near_synonym: 'sharing cultural traditions',
+  near_synonym_conditions: 'Sharing traditions chỉ chia sẻ truyền thống, hẹp hơn exchange vì exchange còn gồm tiếp xúc hai chiều.',
+}, 'Cultural exchange can build mutual understanding.'), 'narrower')
+assert.equal(deriveRelation({
+  term: 'the impact of news coverage',
+  near_synonym: 'the impact of the media',
+  near_synonym_conditions: 'The media rộng hơn news coverage vì còn gồm giải trí và quảng cáo.',
+}, 'The impact of news coverage can shape public debate.'), 'broader')
 // Cloze: đáp án thay thế, chuẩn hoá, ngoài danh sách bị từ chối.
 {
   const cloze = { span: { start: 0, end: 5, text: 'argue' }, answers: ['argue', 'contend'] }
@@ -869,14 +5175,20 @@ assert.equal(spanIsSafe('unaffordable housing', { start: 2, end: 20, text: 'affo
   assert(!bad.ok && bad.violated.join() === 'subj,verb')
   // Movable chunks never sit in the middle, even when every precedence
   // pair is satisfied (the round-3 blocker).
-  for (const order of [['subj', 'link', 'verb', 'pp'],
-    ['subj', 'verb', 'link', 'pp']]) {
-    const result = checkAssemblyOrder(assembly, order)
+  // Round 32: however ngay sau chủ ngữ ("teams, however, benefit")
+  // là trật tự tự nhiên; however kẹt sau động từ vẫn bị từ chối.
+  assert(checkAssemblyOrder(assembly, ['subj', 'link', 'verb', 'pp']).ok,
+    'however medial sau chủ ngữ phải được nhận')
+  {
+    const result = checkAssemblyOrder(assembly,
+      ['subj', 'verb', 'link', 'pp'])
     assert(!result.ok && result.reason === 'movable_position',
-      `movable ở giữa phải bị từ chối: ${order.join(',')}`)
+      'however sau động từ phải bị từ chối')
   }
   for (const order of permutations(['link', 'subj', 'verb', 'pp'])) {
-    const expected = (order[0] === 'link' || order[order.length - 1] === 'link')
+    const expected = (order[0] === 'link'
+        || order[order.length - 1] === 'link'
+        || order.join() === 'subj,link,verb,pp')
       && order.indexOf('subj') < order.indexOf('verb')
       && order.indexOf('verb') < order.indexOf('pp')
     assert.equal(checkAssemblyOrder(assembly, order).ok, expected, order.join(','))
@@ -887,9 +5199,12 @@ assert.equal(spanIsSafe('unaffordable housing', { start: 2, end: 20, text: 'affo
   const fixedBad = checkAssemblyOrder(noPrecedence, ['link', 'pp', 'subj', 'verb'])
   assert(!fixedBad.ok && fixedBad.reason === 'fixed_order',
     'chunk cố định đảo thứ tự tương đối phải bị từ chối')
-  // Two movable chunks: exactly one fronted, the other final. Stacking
-  // both at the front, both at the end, or parking one in the middle
-  // is rejected; swapping which one fronts is accepted.
+  // Two movable chunks: one fronted + one final, swapping which
+  // one fronts, stacking both at the front, or stacking
+  // because + although / although + because at the end is
+  // accepted (round-32: hai adjunct cùng lên đầu và although
+  // trước because ở cuối đều tự nhiên); parking one in the
+  // middle is rejected.
   const twoMovable = {
     chunks: [
       { id: 'front', role: 'concession_clause', text: 'Although costs rise,' },
@@ -908,18 +5223,25 @@ assert.equal(spanIsSafe('unaffordable housing', { start: 2, end: 20, text: 'affo
     'một mệnh đề ở đầu + một mệnh đề ở cuối phải được nhận')
   assert(checkAssemblyOrder(twoMovable, ['final', 'subj', 'verb', 'front']).ok,
     'đổi mệnh đề nào lên đầu vẫn phải được nhận')
+  assert(checkAssemblyOrder(twoMovable,
+    ['subj', 'verb', 'final', 'front']).ok,
+    'because + although xếp chồng cuối câu phải được nhận')
   for (const order of [['front', 'final', 'subj', 'verb'],
     ['final', 'front', 'subj', 'verb'],
-    ['subj', 'verb', 'front', 'final'],
-    ['subj', 'front', 'verb', 'final'],
+    ['subj', 'verb', 'front', 'final']]) {
+    assert(checkAssemblyOrder(twoMovable, order).ok,
+      `hai adjunct cùng đầu/cuối phải được nhận: ${order.join(',')}`)
+  }
+  for (const order of [['subj', 'front', 'verb', 'final'],
     ['front', 'subj', 'final', 'verb']]) {
     assert(!checkAssemblyOrder(twoMovable, order).ok,
-      `hai movable xếp chồng/ở giữa phải bị từ chối: ${order.join(',')}`)
+      `movable kẹt giữa mệnh đề chính phải bị từ chối: ${order.join(',')}`)
   }
   for (const order of permutations(['front', 'subj', 'verb', 'final'])) {
     const expected = order.indexOf('subj') < order.indexOf('verb')
-      && [0, 3].includes(order.indexOf('front'))
-      && [0, 3].includes(order.indexOf('final'))
+      && !order.slice(order.indexOf('subj') + 1,
+          order.indexOf('verb')).some(id =>
+          id === 'front' || id === 'final')
     assert.equal(checkAssemblyOrder(twoMovable, order).ok, expected, order.join(','))
   }
   const equivalent = {
@@ -948,6 +5270,700 @@ assert.equal(spanIsSafe('unaffordable housing', { start: 2, end: 20, text: 'affo
   assert.deepEqual(Object.keys(merged.records).sort(), ['a', 'b'])
   assert.equal(normalizeOverlay(null), null)
   assert.equal(normalizeOverlay({ version: 'academic-v2' }), null)
+}
+
+// Frame slot typing: ngữ cảnh ép loại, placeholder nội dung không thành NP,
+// giới từ kép được sửa nhãn, because/because of đối chiếu câu mẫu.
+{
+  const types = (pattern, en) => makeFrame(pattern, en).slots.map(x => x.type)
+  assert.deepEqual(types('[luận điểm] + because [lý do]',
+    'Games help because they combine activity.'), ['content', 'clause'])
+  // because [mệnh đề lý do…]; [view B] can…: động từ sau slot kế tiếp
+  // không hạ mệnh đề lý do thành cụm danh từ chủ ngữ (2026 de151).
+  const becauseReason = makeFrame(
+    'On balance, [view A đầy đủ], because [mệnh đề lý do: ba lý do song song]; [view B] can support, but should not replace [án].',
+    'On balance, all lawbreakers should be sent to prison, because certain custody deters crime, treats comparable cases alike and gives victims clear justice; rehabilitation can support prisoners, but it should not replace the sentence.')
+  assert.equal(becauseReason.slots[1].type, 'clause')
+  assert.equal(becauseReason.slots[1].labelVi,
+    'mệnh đề lý do: ba lý do song song')
+  const becauseOf = makeFrame('[luận điểm] + because [lý do]',
+    'I regard it as key because of its role in strategy.')
+  assert(becauseOf.pattern.includes('because of [lý do]'),
+    'frame because phải sửa thành because of theo câu mẫu')
+  assert.deepEqual(becauseOf.slots.map(x => x.type), ['content', 'noun_phrase'])
+  assert.deepEqual(types('[x] because of both [cause 1] and [cause 2]',
+    'x because of both demands and priorities.'),
+    ['content', 'noun_phrase', 'noun_phrase'])
+  assert.deepEqual(types('If [điều kiện], [hệ quả]',
+    'If lessons focus on events, students lose time.'), ['clause', 'content'])
+  assert.deepEqual(types('[a] + so [hệ quả] + but [vế đối lập]',
+    'Costs rise, so families struggle, but support helps.'),
+    ['content', 'clause', 'clause'])
+  assert.deepEqual(types('[a] + therefore [hệ quả]',
+    'Cuts could therefore reduce capacity.'), ['noun_phrase', 'verb_phrase'])
+  assert.deepEqual(types('[a] + without [điều kiện thiếu vắng]',
+    'Schools build awareness without sacrificing core learning.'),
+    ['content', 'verb_ing'])
+  assert.deepEqual(types('[a] + without [điều kiện thiếu vắng]',
+    'Punishment without appropriate support may fail.'),
+    ['content', 'noun_phrase'])
+  assert.deepEqual(types('[a] rather than [lựa chọn bị thay thế]',
+    'Games use common objects rather than specialised devices.'),
+    ['content', 'noun_phrase'])
+  assert.deepEqual(types('[a] rather than [lựa chọn bị thay thế]',
+    'A workshop could recruit graduates rather than wait several years.'),
+    ['content', 'bare_infinitive'])
+  assert.deepEqual(types('[a] + by + V-ing [cách thức]',
+    'by embedding news in subjects'), ['content', 'verb_ing'])
+  const doublePrep = makeFrame('From [cụm giới từ chỉ bối cảnh/phạm vi], [hệ quả]',
+    'From small towns, people move.')
+  assert(!/From \[cụm giới từ/.test(doublePrep.pattern),
+    'pattern không được còn giới từ kép')
+  assert.equal(doublePrep.slots[0].type, 'noun_phrase')
+  const outline = makeFrame('[luận điểm chính của đoạn] — cụm then chốt: games.',
+    'Traditional games help children.')
+  assert.equal(outline.kind, 'outline')
+  assert.equal(outline.slots[0].type, 'content',
+    'placeholder nội dung một khối không bị gán cụm danh từ')
+  assert.deepEqual(types('learn to [kỹ năng]',
+    'children learn to solve problems.'), ['verb_phrase'])
+  assert.deepEqual(types('is linked to [nguyên nhân]',
+    'offending is linked to addiction.'), ['noun_phrase'])
+  assert.deepEqual(types('access to [thông tin]',
+    'access to information matters.'), ['noun_phrase'])
+  assert.deepEqual(types('contribute to [hệ quả]',
+    'contribute to reducing emissions.'), ['verb_ing'])
+  assert.deepEqual(types('the only way to [mục tiêu]',
+    'the only way to end poverty.'), ['verb_phrase'])
+  assert.deepEqual(types('[a] rather than [b]',
+    'learn in workshops rather than in classrooms.'),
+    ['content', 'prepositional_phrase'])
+  assert.deepEqual(types('[a] rather than [b]',
+    'support rather than punishment.'), ['content', 'noun_phrase'])
+  assert.deepEqual(types('[a] rather than [b]',
+    'rather than simply punish offenders, schools help.'),
+    ['content', 'bare_infinitive'])
+  const atFrame = makeFrame('At [cụm giới từ chỉ bối cảnh], [hệ quả]',
+    'At family meals, phones distract.')
+  assert(!/At \[cụm giới từ/.test(atFrame.pattern),
+    'At [cụm giới từ…] phải sửa thành cụm danh từ')
+  assert.equal(atFrame.slots[0].type, 'noun_phrase')
+  // "at [tính từ bổ nghĩa] rates" (at different rates): tính từ bổ
+  // nghĩa cho danh từ sau at, không phải cụm danh từ/giới từ kép.
+  assert.deepEqual(types('learners may develop at [tính từ bổ nghĩa] rates',
+    'learners may develop at different rates.'), ['adjective_phrase'])
+  assert.deepEqual(types('[a] than [b]',
+    'more expensive than in previous generations.'),
+    ['content', 'prepositional_phrase'])
+  assert.deepEqual(types('[a] than [b]', 'better than it was before.'),
+    ['content', 'clause'])
+  assert.deepEqual(types('[a] than [b]',
+    'more important than ever before.'), ['content', 'adverbial'])
+  assert.deepEqual(types('[a] than [b]', 'more effective than prison.'),
+    ['content', 'noun_phrase'])
+  assert.deepEqual(types('while [b], [a]',
+    'while protecting time, schools help.'), ['verb_ing', 'content'])
+  assert.deepEqual(types('while [b], [a]',
+    'while visitors ask questions, residents explain.'),
+    ['clause', 'content'])
+  assert.deepEqual(types('while [b], [a]',
+    'while still young, children learn.'), ['adjective_phrase', 'content'])
+  assert.deepEqual(types('[a] but [b]', 'not punishment but support.'),
+    ['content', 'noun_phrase'])
+  assert.deepEqual(types('[a] but [b]',
+    'can help but also require effort.'), ['content', 'verb_phrase'])
+  assert.deepEqual(types('[a] but [b]',
+    'costs rise, but support helps families.'), ['content', 'clause'])
+  // Chip while/think/before theo complement thật (round8).
+  assert.deepEqual(types('[a] while [mệnh đề đối chiếu]',
+    'Residents explain while visitors inspect the site.'),
+    ['content', 'clause'])
+  assert.deepEqual(types('[a] while [mệnh đề đối chiếu]',
+    'Residents explain while protecting the site.'),
+    ['content', 'verb_ing'])
+  assert.deepEqual(types('Some people think [quan điểm A]',
+    'Some people think traditional games support development.'),
+    ['clause'])
+  assert.deepEqual(types('I believe [chủ thể] should [hành động]',
+    'I believe governments should act.'),
+    ['noun_phrase', 'verb_phrase'])
+  assert.deepEqual(types('[a] before [mốc thời gian]',
+    'Act before shortages become emergencies.'), ['content', 'clause'])
+  assert.deepEqual(types('[a] before [mốc thời gian]',
+    'Save before having a first child.'), ['content', 'verb_ing'])
+  assert.deepEqual(types('[a] before [mốc thời gian]',
+    'Prepare before a crisis.'), ['content', 'noun_phrase'])
+  assert.equal(makeFrame('[could create alone]').slots[0].type, 'verb_phrase')
+  assert.equal(makeFrame('[demand can grow]').slots[0].type, 'clause')
+  assert.equal(makeFrame('[open a new branch]').slots[0].type, 'verb_phrase')
+}
+// Tab 4 relation theo cấu trúc lập trường.
+{
+  const rel = deriveRelationToPrev
+  assert.equal(rel({ section: 'intro', slot: 'intro2', title: 'Lập trường của bài',
+    en: 'Admittedly, costs rise, but I largely agree.', fn: 'stance',
+    stanceId: 'largely_agree' }), 'stance_forecast')
+  for (const stanceId of ['view_a_stronger', 'view_b_stronger']) {
+    assert.equal(rel({ section: 'body1', slot: 'b1s1', title: 'Luận điểm chính',
+      en: 'Supporters argue that X.', fn: 'topic_sentence', stanceId }), 'concession')
+    // Thân 2 view không tự cân chỉ vì lập trường: không bằng chứng
+    // cân trong câu thì contrast; có outweigh/on balance thì weighing.
+    assert.equal(rel({ section: 'body2', slot: 'b2s1', title: 'Luận điểm chính',
+      en: 'I believe Y.', fn: 'topic_sentence', stanceId }), 'contrast')
+    assert.equal(rel({ section: 'body2', slot: 'b2s1', title: 'Luận điểm chính',
+      en: 'I believe the benefits outweigh the costs.',
+      fn: 'topic_sentence', stanceId }), 'weighing')
+    assert.equal(rel({ section: 'body2', slot: 'b2s1', title: 'Luận điểm chính',
+      en: 'On balance, this view is stronger.',
+      fn: 'topic_sentence', stanceId }), 'weighing')
+  }
+  // Integrated: thân 1 quy chiếu phía thứ nhất mở quan điểm đó
+  // (topic_view, round-26), thành phần còn lại quy chiếu phía kia
+  // (contrast), không nhượng bộ/cân mặc định; outweigh nằm trong
+  // mệnh đề quy chiếu không thành weighing của người viết. Thân 1
+  // integrated không quy chiếu vẫn là thành phần A (addition).
+  assert.equal(rel({ section: 'body1', slot: 'b1s1', title: 'Luận điểm chính',
+    en: 'Those who stress hard work argue that effort drives success.',
+    fn: 'topic_sentence', stanceId: 'integrated' }), 'topic_view')
+  assert.equal(rel({ section: 'body1', slot: 'b1s1',
+    title: 'Luận điểm chính (quan điểm A)',
+    en: 'Supporters of the domestic-only view argue that charities '
+      + 'should serve people within their own country first.',
+    fn: 'topic_sentence', stanceId: 'integrated' }), 'topic_view')
+  assert.equal(rel({ section: 'body1', slot: 'b1s1', title: 'Luận điểm chính',
+    en: 'Hard work drives success for most households.',
+    fn: 'topic_sentence', stanceId: 'integrated' }), 'addition')
+  // Đầu thân 2 ghi rõ giải pháp là solution, không phải addition.
+  assert.equal(rel({ section: 'body2', slot: 'b2s1',
+    title: 'Luận điểm chính (giải pháp)',
+    en: 'Quality of life can be protected through planned housing growth.',
+    fn: 'topic_sentence', stanceId: 'default' }), 'solution')
+  // Title round-26: Đối chiếu = comparison, Luận điểm bổ sung =
+  // additional_reason, Luận điểm của phía ủng hộ = topic_sentence
+  // với quan hệ topic_view ở slot không phải đầu thân.
+  assert.equal(functionForTitle('body1', 'Đối chiếu'), 'comparison')
+  assert.equal(functionForTitle('body2', 'Đối chiếu'), 'comparison')
+  assert.equal(functionForTitle('body1', 'Luận điểm bổ sung'),
+    'additional_reason')
+  assert.equal(functionForTitle('body1', 'Luận điểm của phía ủng hộ'),
+    'topic_sentence')
+  // Round-29: Khuyến nghị = recommendation, quan hệ solution.
+  assert.equal(functionForTitle('body1', 'Khuyến nghị'), 'recommendation')
+  assert.equal(functionForTitle('body2', 'Khuyến nghị'), 'recommendation')
+  assert.equal(rel({ section: 'body2', slot: 'b2s4', title: 'Khuyến nghị',
+    en: 'News organisations should therefore report more positive stories.',
+    fn: 'recommendation', stanceId: 'default' }), 'solution')
+  assert.equal(rel({ section: 'body2',
+    slot: 'b2g7_n22_de27_default_body2_distinct_3', title: 'Khuyến nghị',
+    en: 'Editors should instead give credible positive developments '
+      + 'regular prominence.',
+    fn: 'recommendation', stanceId: 'default' }), 'solution')
+  // Round-30: slot typing theo span thật — tính từ vị ngữ, danh từ
+  // đầu cụm, động từ chính/phối hợp và trạng ngữ không bị nhãn/chip
+  // danh từ bổ nghĩa/cụm danh từ.
+  assert.deepEqual(makeFrame(
+    'because people who are already [nội dung] need help now.',
+    'because people who are already ill need help now.').slots,
+    [{ labelVi: 'tính từ bổ ngữ', type: 'adjective_phrase' }])
+  // Round-31: đầu cụm sau tính từ bổ nghĩa là danh từ đầu cụm chủ
+  // ngữ, không phải cả cụm danh từ chủ ngữ.
+  assert.deepEqual(makeFrame('A meaningful [nội dung] encompasses family.',
+    'A meaningful life encompasses family.').slots,
+    [{ labelVi: 'danh từ đầu cụm chủ ngữ', type: 'content' }])
+  assert.deepEqual(makeFrame('Admittedly, medical [nội dung] links '
+    + 'healthy eating.', 'Admittedly, medical evidence links healthy '
+    + 'eating.').slots,
+    [{ labelVi: 'danh từ đầu cụm chủ ngữ', type: 'content' }])
+  assert.deepEqual(makeFrame('movements each [nội dung] distinct values.',
+    'movements each express distinct values.').slots,
+    [{ labelVi: 'cụm động từ chính', type: 'verb_phrase' }])
+  assert.deepEqual(makeFrame('opportunities to practise writing and '
+    + '[nội dung] information actively.',
+    'opportunities to practise writing and process information '
+    + 'actively.').slots,
+    [{ labelVi: 'cụm động từ chính', type: 'verb_phrase' }])
+  assert.deepEqual(makeFrame('than through [nội dung] academic lessons.',
+    'than through predominantly academic lessons.').slots,
+    [{ labelVi: 'trạng ngữ', type: 'adverbial' }])
+  assert.deepEqual(makeFrame('receive help for [nội dung] to address '
+    + 'difficulties.', 'receive help for long enough to address '
+    + 'difficulties.').slots,
+    [{ labelVi: 'trạng ngữ', type: 'adverbial' }])
+  // Đầu cụm danh từ thật vẫn là danh từ bổ nghĩa.
+  assert.deepEqual(makeFrame('because [nội dung] change creates pressure.',
+    'because climate change creates pressure.').slots,
+    [{ labelVi: 'danh từ bổ nghĩa', type: 'content' }])
+  // Cloze hint: limited bổ nghĩa cho đầu cụm budget, không phải
+  // danh từ bổ nghĩa research trong compound phối hợp.
+  assert.equal(correctClozeHintVi(
+    { span: { start: 20, end: 27, text: 'limited' },
+      hintVi: 'Tính từ đứng trước “research” trong cụm danh từ của câu mẫu.' },
+    'A government with a limited research and infrastructure budget '
+    + 'may have to choose.'),
+    'Phân từ quá khứ bổ nghĩa cho “budget” trong cụm danh từ của câu mẫu.')
+  // Movable round-30/31: on balance medial sau although/if và cuối
+  // câu, PP mở đầu xuống cuối, because cắt hai mảnh lên đầu, when
+  // mở đầu xuống cuối; although qua dấu chấm phẩy cụ thể hóa cùng
+  // lập trường xuống cuối được (round-31).
+  const asm30 = (texts, movable = []) => ({
+    chunks: texts.map((text, i) => ({ id: `c${i + 1}`, text,
+      role: i === 0 && /^after\b/i.test(text)
+        ? 'prepositional_phrase'
+        : i === 0 && /^when\b/i.test(text)
+          ? 'subordinate_clause' : 'main_clause' })),
+    precedence: [], movable, equivalent: [] })
+  const althoughMovable30 = [{ ids: ['c5'], variants: { c5: {
+    initial: 'Although taxing unhealthy food can discourage '
+      + 'consumption,',
+    final: 'although taxing unhealthy food can discourage consumption' } } }]
+  assert.equal(checkAssemblyOrder(asm30(
+    ['On balance,', 'making vegetables cheaper', 'is',
+      'the most direct way,',
+      'although taxing unhealthy food can discourage consumption.'],
+    althoughMovable30), ['c5', 'c1', 'c2', 'c3', 'c4']).ok, true)
+  assert.equal(checkAssemblyOrder(asm30(
+    ['On balance,', 'the independence gained', 'outweighs the pressure',
+      'for many students.']), ['c2', 'c3', 'c4', 'c1']).ok, true)
+  assert.equal(checkAssemblyOrder(asm30(
+    ['After a loss,', 'a coach', 'can ask',
+      'young players to identify one decision.']),
+    ['c2', 'c3', 'c4', 'c1']).ok, true)
+  assert.equal(checkAssemblyOrder(asm30(
+    ['Older people today', 'have', 'a better life',
+      'because practical services support independence',
+      'and modern communication helps them stay connected.']),
+    ['c4', 'c5', 'c1', 'c2', 'c3']).ok, true)
+  assert.equal(checkAssemblyOrder(asm30(
+    ['When the worker returns,', 'ordinary living costs',
+      'may still leave', 'little room.']),
+    ['c2', 'c3', 'c4', 'c1']).ok, true)
+  assert.equal(checkAssemblyOrder(asm30(
+    ['Although sharing personal data creates privacy risks,', 'I',
+      'consider the trend mainly positive',
+      'because it makes banking more convenient;',
+      'strong safeguards are limits',
+      'that must be maintained.'],
+    [{ ids: ['c1'], variants: { c1: {
+      initial: 'Although sharing personal data creates privacy risks,',
+      final: ', although sharing personal data creates privacy risks' } } }]),
+    ['c2', 'c3', 'c4', 'c5', 'c6', 'c1']).ok, true)
+  // Title/function/relation round-30 khớp nhau.
+  assert.deepEqual(derivedFunctionTitle('body2', 'Tổng hợp hai phía',
+    'Governments should therefore fund science generously while '
+    + 'protecting a basic level for every other subject.',
+    'Tổng hợp hai phía', 'largely_agree', ''),
+    { fn: 'recommendation', title: 'Khuyến nghị' })
+  assert.deepEqual(derivedFunctionTitle('body1', 'Hệ quả',
+    'Together, education and healthcare show whether economic '
+    + 'progress brings healthier lives.',
+    'Hệ quả', 'default', ''),
+    { fn: 'synthesis', title: 'Tổng hợp hai phía' })
+  assert.deepEqual(derivedFunctionTitle('body1', 'Hệ quả',
+    'Many communities fear that globalisation will erase their '
+    + 'distinctive identities.', 'Hệ quả', 'view_a_stronger', ''),
+    { fn: 'additional_reason', title: 'Lý do bổ sung' })
+  assert.deepEqual(derivedFunctionTitle('body2', 'Hệ quả',
+    'The effect depends more on credible enforcement than on '
+    + 'assuming that longer prison terms always produce stronger '
+    + 'deterrence.', 'Hệ quả', 'completely_disagree', ''),
+    { fn: 'limitation', title: 'Giới hạn/điều kiện' })
+  assert.equal(rel({ section: 'body2', slot: 'b2s3',
+    title: 'Tổng hợp hai phía',
+    en: 'Governments should therefore fund science generously.',
+    fn: 'synthesis', stanceId: 'largely_agree' }), 'solution')
+  assert.equal(rel({ section: 'body1', slot: 'b1_six_p_result',
+    title: 'Luận điểm của phía ủng hộ',
+    en: 'Supporters therefore argue that only a shared commitment '
+      + 'can limit this leakage.',
+    fn: 'topic_sentence', stanceId: 'largely_disagree' }), 'topic_view')
+  assert.equal(rel({ section: 'body2', slot: 'b2s1', title: 'Luận điểm chính',
+    en: 'Those who stress background argue that money shapes success.',
+    fn: 'topic_sentence', stanceId: 'integrated' }), 'contrast')
+  assert.equal(rel({ section: 'body2', slot: 'b2s1', title: 'Luận điểm chính',
+    en: 'Supporters of alternatives argue that they can be better than custody.',
+    fn: 'topic_sentence', stanceId: 'integrated' }), 'contrast')
+  assert.equal(rel({ section: 'body2', slot: 'b2s1', title: 'Luận điểm chính',
+    en: 'By the same criterion, wider access reduces the need for buildings.',
+    fn: 'topic_sentence', stanceId: 'integrated' }), 'addition')
+  // Chỉ nhượng bộ rõ / người viết tự cân mới đổi nhãn integrated.
+  assert.equal(rel({ section: 'body1', slot: 'b1s1', title: 'Luận điểm chính',
+    en: 'Admittedly, costs rise for small towns.',
+    fn: 'topic_sentence', stanceId: 'integrated' }), 'concession')
+  assert.equal(rel({ section: 'body2', slot: 'b2s1', title: 'Luận điểm chính',
+    en: 'On balance, the benefits outweigh the costs.',
+    fn: 'topic_sentence', stanceId: 'integrated' }), 'weighing')
+  // "Cân trọng lượng" không bằng chứng cân -> fallback theo câu; có
+  // bằng chứng thật thì không fallback.
+  assert.equal(weighingFallback(
+    'Over time, poorer sleep can leave users more anxious.')?.fn,
+    'consequence')
+  assert.equal(weighingFallback(
+    'By contrast, a non-essential flight can simply be postponed.')?.fn,
+    'comparison')
+  assert.equal(weighingFallback(
+    'A sound strategy should address both sectors rather than one.')?.fn,
+    'synthesis')
+  assert.equal(weighingFallback(
+    'Some argue that optional languages let students use their strengths.')?.fn,
+    'additional_reason')
+  assert.equal(weighingFallback(
+    'On balance, the benefits outweigh the disadvantages.'), null)
+  assert.equal(rel({ section: 'body1', slot: 'b1s1', title: 'Luận điểm chính',
+    en: 'Admittedly, X.', fn: 'topic_sentence', stanceId: 'largely_disagree' }), 'concession')
+  assert.equal(rel({ section: 'body2', slot: 'b2s1', title: 'Luận điểm chính',
+    en: 'However, Y.', fn: 'topic_sentence', stanceId: 'largely_disagree' }), 'contrast')
+  assert.equal(rel({ section: 'body2', slot: 'b2s1', title: 'Luận điểm chính',
+    en: 'However, the benefits outweigh the costs.',
+    fn: 'topic_sentence', stanceId: 'largely_disagree' }), 'weighing')
+  // Integrated synthesis/specification: người viết tự tích hợp hai
+  // phía là synthesis; "on the ... side" sau câu nêu cả hai mặt là
+  // specification, sau thân một phía là contrast.
+  assert.equal(rel({ section: 'body2', slot: 'b2s1', title: 'Luận điểm chính',
+    en: 'Integrating news into existing lessons captures its benefits '
+      + 'without creating a separate subject.',
+    fn: 'topic_sentence', stanceId: 'integrated' }), 'synthesis')
+  assert.equal(rel({ section: 'body2', slot: 'b2s1', title: 'Luận điểm chính',
+    en: 'On the positive side, costs fall.',
+    fn: 'topic_sentence', stanceId: 'integrated',
+    body1HeadEn: 'The effects are mixed for households.' }), 'specification')
+  assert.equal(rel({ section: 'body2', slot: 'b2s1', title: 'Luận điểm chính',
+    en: 'On the positive side, costs fall.',
+    fn: 'topic_sentence', stanceId: 'integrated',
+    body1HeadEn: 'Costs rise for households.' }), 'contrast')
+  assert.equal(rel({ section: 'body1', slot: 'b1s1', title: 'Luận điểm chính',
+    en: 'X matters.', fn: 'topic_sentence', stanceId: 'completely_agree' }), 'reason')
+  assert.equal(rel({ section: 'body2', slot: 'b2s1', title: 'Luận điểm chính',
+    en: 'Y also matters.', fn: 'topic_sentence', stanceId: 'completely_agree' }), 'addition')
+}
+// Gần nghĩa: false positive bị hạ, mạo từ được sửa, không bịa câu thử thay.
+{
+  const punished = buildNearSynonym({
+    term: 'punished in the same way as adults', near_synonym: 'adult-level penalties',
+    near_synonym_conditions: 'Adult-level penalties yếu hơn: mức phạt tương đương, chưa chắc cùng cách phạt.',
+  }, 'Young people should not be punished in the same way as adults.')
+  assert.notEqual(punished.relation, 'substitutable_in_context')
+  assert.equal(punished.substitutionTest, undefined)
+  const carbon = buildNearSynonym({
+    term: 'carbon footprint', near_synonym: 'carbon emissions',
+    near_synonym_conditions: 'Footprint là tổng tác động quy về CO2 tương đương của người/hoạt động.',
+  }, "Flying can dominate an individual's carbon footprint.")
+  assert.notEqual(carbon.relation, 'substitutable_in_context')
+  const article = buildNearSynonym({
+    term: 'in-person meeting', near_synonym: 'face-to-face meeting',
+    near_synonym_conditions: 'Hai cụm gần như thay thế được.',
+  }, 'Conversation after an in-person meeting matters.')
+  assert.equal(article.relation, 'substitutable_in_context')
+  assert.equal(article.substitutionTest,
+    'Conversation after a face-to-face meeting matters.')
+  assert.equal(safeSubstitutionTest('Physical books need no device.',
+    'physical book', 'printed book'), null,
+    'không thay mảnh trong dạng số nhiều')
+  const hedged = buildNearSynonym({
+    term: 'economic growth', near_synonym: 'economic expansion',
+    near_synonym_conditions: 'Thay được khi nói xu hướng chung.',
+  }, 'Economic growth can create jobs.')
+  assert.notEqual(hedged.relation, 'substitutable_in_context')
+  const noExample = buildNearSynonym({
+    term: 'boost sales', near_synonym: 'increase sales',
+    relation: 'substitutable_in_context',
+    near_synonym_conditions: 'Boost nhấn mạnh đẩy tăng mạnh.',
+  }, '')
+  assert.notEqual(noExample.relation, 'substitutable_in_context')
+  assert.equal(noExample.substitutionTest, undefined)
+  const deadlines = buildNearSynonym({
+    term: 'deadlines', near_synonym: 'due dates',
+    near_synonym_conditions: 'Cùng nghĩa; deadlines nhấn hậu quả trễ hạn.',
+  }, 'Several deadlines may fall in one week.')
+  assert.equal(deadlines.relation, 'substitutable_in_context')
+  assert.equal(deadlines.substitutionTest,
+    'Several due dates may fall in one week.')
+}
+// Idea trùng vi / nhãn+vi bị ẩn; idea khác thật vẫn hiện.
+{
+  assert(isIdeaDuplicate('Trò chơi đồng đội buộc trẻ vận động',
+    'Ví dụ, trò chơi đồng đội buộc trẻ vận động, thương lượng luật chơi.'))
+  assert(isIdeaDuplicate('Minh họa Trò chơi đồng đội buộc trẻ vận động.',
+    'Trò chơi đồng đội buộc trẻ vận động.', 'Minh họa'))
+  assert(!isIdeaDuplicate('Lý do chính là chi phí thấp',
+    'Trò chơi đồng đội buộc trẻ vận động ngoài trời.'))
+}
+// Assembly preview: danh từ riêng giữ chữ hoa, từ thông thường hạ sau phẩy;
+// đáp án cloze bị che trong mảnh/aria/xem trước trước lần thử đầu tiên.
+{
+  assert.equal(assembleChunkText(
+    ['Although costs rise,', 'London families still benefit'],
+    'Although costs rise, London families still benefit.'),
+    'Although costs rise, London families still benefit.')
+  assert.equal(assembleChunkText(
+    ['Although costs rise,', 'The government should act'], 'x.'),
+    'Although costs rise, the government should act.')
+  for (const [chunk, expected] of [
+    ['Children still benefit', 'children still benefit'],
+    ['Parents and teachers act', 'parents and teachers act'],
+    ['Governments should act', 'governments should act'],
+    ['Supporters argue otherwise', 'supporters argue otherwise'],
+    ['Removing barriers helps', 'removing barriers helps'],
+    ['English lessons help', 'English lessons help'],
+    ['January intake grows', 'January intake grows'],
+  ]) {
+    assert.equal(assembleChunkText(['Although costs rise,', chunk], 'x.'),
+      `Although costs rise, ${expected}.`, chunk)
+  }
+  assert.equal(assembleChunkText(
+    ['Costs rise;', 'Supporters argue otherwise'], 'x.'),
+    'Costs rise; supporters argue otherwise.')
+  {
+    const byAssembly = deriveByGerundMovable({
+      chunks: [
+        { id: 'c1', role: 'adverbial', text: 'By studying global issues,' },
+        { id: 'c2', role: 'subject_np', text: 'students' },
+        { id: 'c3', role: 'verb_phrase', text: 'learn' },
+      ],
+      precedence: [['c1', 'c2'], ['c2', 'c3']], movable: [], equivalent: [],
+    })
+    assert(checkAssemblyOrder(byAssembly, ['c1', 'c2', 'c3']).ok)
+    assert(checkAssemblyOrder(byAssembly, ['c2', 'c3', 'c1']).ok,
+      'By+V-ing chuyển xuống cuối câu phải được nhận')
+    assert(!checkAssemblyOrder(byAssembly, ['c2', 'c1', 'c3']).ok,
+      'By+V-ing ở giữa câu vẫn phải bị từ chối')
+    assert.equal(byAssembly.movable[0].variants.c1.final,
+      'by studying global issues')
+    const split = deriveByGerundMovable({
+      chunks: [
+        { id: 'c1', role: 'adverbial', text: 'By combining ideas and' },
+        { id: 'c2', role: 'part', text: 'traditions, contact' },
+        { id: 'c3', role: 'verb_phrase', text: 'drives innovation' },
+      ],
+      precedence: [], movable: [], equivalent: [],
+    })
+    assert.equal(split.movable.length, 0,
+      'mảnh By bị cắt giữa cụm không được suy movable')
+    // Whole coordinated gerund list in one chunk (2025/de48 pattern,
+    // 3 records) is movable as a whole; only a list cut across
+    // chunks is refused.
+    const wholeList = deriveByGerundMovable({
+      chunks: [
+        { id: 'c1', role: 'adverbial',
+          text: 'By taxing unhealthy food, subsidising fresh produce, '
+            + 'and requiring clear nutritional labelling,' },
+        { id: 'c2', role: 'subject_np', text: 'governments' },
+        { id: 'c3', role: 'verb_phrase', text: 'can nudge' },
+        { id: 'c4', role: 'complement',
+          text: 'citizens towards better diets.' },
+      ],
+      precedence: [['c2', 'c3'], ['c3', 'c4']],
+      movable: [{ ids: ['c1'], variants: { c1: {
+        initial: 'By taxing unhealthy food, subsidising fresh produce, '
+          + 'and requiring clear nutritional labelling,',
+        final: ', by taxing unhealthy food, subsidising fresh '
+          + 'produce, and requiring clear nutritional labelling' } } }],
+      equivalent: [],
+    })
+    assert(checkAssemblyOrder(wholeList, ['c1', 'c2', 'c3', 'c4']).ok)
+    assert(checkAssemblyOrder(wholeList, ['c2', 'c3', 'c4', 'c1']).ok,
+      'cụm By chứa trọn danh sách phối hợp chuyển xuống cuối được')
+    const finalBy = (rest, last) => deriveByGerundMovable({
+      chunks: [
+        { id: 'c1', role: 'part', text: rest },
+        { id: 'c2', role: 'part', text: 'can help' },
+        { id: 'c3', role: 'adverbial', text: last },
+      ],
+      precedence: [], movable: [], equivalent: [],
+    }).movable.length
+    assert.equal(finalBy('Tourists', 'by respecting host communities'), 1,
+      'by-gerund subject-controlled phải suy movable')
+    assert.equal(finalBy(
+      'I largely agree that smaller classes offer advantages',
+      'by giving pupils more feedback'), 0,
+      'by-gerund thuộc mệnh đề that không được suy movable')
+    assert.equal(deriveByGerundMovable({ chunks: [
+      { id: 'c1', role: 'part', text: 'The disadvantages' },
+      { id: 'c2', role: 'part', text: 'caused' },
+      { id: 'c3', role: 'adverbial', text: 'by entering work early' },
+    ], precedence: [], movable: [], equivalent: [] }).movable.length, 0,
+      'by-gerund bổ ngữ caused không được suy movable')
+    assert.equal(deriveByGerundMovable({ chunks: [
+      { id: 'c1', role: 'part', text: 'Consumers' },
+      { id: 'c2', role: 'part', text: 'remain uninfluenced' },
+      { id: 'c3', role: 'adverbial', text: 'by advertising' },
+    ], precedence: [], movable: [], equivalent: [] }).movable.length, 0,
+      'by + danh từ -ing không được suy movable')
+  }
+  {
+    const stance = {
+      body1: {
+        primary: { b1s1: { idea: 'Luận điểm chung' },
+          b1s2: { idea: 'Cơ chế chính riêng' } },
+        g7_13_main: { b1s1: { idea: 'Luận điểm chung' },
+          b1s2: { idea: 'Cơ chế main khác' } },
+        editorial_2026_alternative: { b1s1: { idea: 'Luận điểm chung' },
+          b1s2: { idea: 'Hướng thay thế riêng' } },
+      },
+      route_labels: { body1: {
+        editorial_2026_alternative: 'Thay thế (biên tập 2026)' } },
+    }
+    const entries = routeMenuEntries(stance, 'body1',
+      ['primary', 'g7_13_main', 'editorial_2026_alternative'])
+    const labels = entries.map(([, label]) => label)
+    assert.equal(new Set(labels).size, 3, labels.join(' | '))
+    assert(!labels.some(l => /biên tập|editorial/i.test(l)), labels.join(' | '))
+    assert(labels[2].includes('hướng thay thế riêng'), labels[2])
+  }
+  {
+    // Gist dài hơn 100 ký tự không bị cắt giữa cụm; nhãn dữ liệu kết thúc
+    // bằng dấu ba chấm bị suy lại thành nhãn hoàn chỉnh.
+    const longGist = 'học sinh có thể có ít thời gian hơn để phát triển '
+      + 'kỹ năng cốt lõi trong toán và khoa học khi chương trình đã kín'
+    const stance = {
+      body1: {
+        primary: { b1s1: { idea: 'Luận điểm chung' },
+          b1s2: { idea: `Hệ quả: ${longGist}` } },
+        alternative: { b1s1: { idea: 'Luận điểm chung' },
+          b1s2: { idea: 'Hướng thay thế riêng hoàn chỉnh' } },
+      },
+      route_labels: { body1: { primary: 'Chính — học sinh có thể có ít…' } },
+    }
+    const entries = routeMenuEntries(stance, 'body1', ['primary', 'alternative'])
+    assert(entries[0][1].includes(longGist), entries[0][1])
+    assert(!entries.some(([, l]) => l.includes('…')), entries.join(' | '))
+  }
+  const cloze = { span: { start: 11, end: 16, text: 'argue' },
+    answers: ['argue', 'contend'] }
+  for (const shown of ['Supporters argue that costs rise',
+    'Gỡ mảnh: supporters argue that',
+    assembleChunkText(['Supporters argue that', 'costs rise'], 'x.')]) {
+    const masked = maskClozeAnswers(shown, cloze)
+    assert(!/\b(argue|contend)\b/i.test(masked),
+      `đáp án cloze lộ trong assembly: ${masked}`)
+    assert(masked.includes('____'))
+  }
+  // Code invariant: tray/chosen/aria/preview/feedback đều đi qua displayText.
+  const lab = readFileSync('language-lab.js', 'utf8')
+  for (const needle of ['displayText(movableForm(chunkById(id), i))',
+    'displayText(chunk.text)', 'displayText(assembledText())',
+    'displayText(sentenceEn)', 'displayText(a.text)',
+    'assemblySentenceParts(']) {
+    assert(lab.includes(needle), `assembly chưa che đáp án cloze: ${needle}`)
+  }
+}
+
+// Round-5 tab3 derivation: modifier, subject/than NP, wh-, so, fake by,
+// multi-sentence marking, cloze hint POS, assembly casing/stranded.
+{
+  const topic = { function: 'topic_sentence' }
+  assert.deepEqual(classifyRecord(
+    { section: 'body1', title: 'Luận điểm chính (nhượng bộ)', en: 'Costs rise.' },
+    topic).modifiers, ['concession'])
+  assert.deepEqual(classifyRecord(
+    { section: 'body2', title: 'Luận điểm chính', en: 'However, costs rise.' },
+    topic).modifiers, ['contrast'])
+  assert.deepEqual(classifyRecord(
+    { section: 'body2', title: 'Luận điểm chính (đối lập)', en: 'Costs rise.' },
+    topic).modifiers, ['contrast'])
+  const types = (pattern, en) => makeFrame(pattern, en).slots.map(x => x.type)
+  assert.deepEqual(types('while [chủ thể] can [hành động]',
+    'while funding can support schools.'), ['noun_phrase', 'verb_phrase'])
+  assert.deepEqual(types('because [thiết bị số] are faster',
+    'because digital devices are faster.'), ['noun_phrase'])
+  assert.deepEqual(types('[a] + than [đối tượng so sánh]',
+    'more effective than prison.'), ['content', 'noun_phrase'])
+  assert.deepEqual(types('[a] + than [đối tượng so sánh]',
+    'higher than a single diagram would.'), ['content', 'clause'],
+    'than + NP + would là mệnh đề tỉnh lược')
+  assert.deepEqual(types('[a] + who [mệnh đề quan hệ bổ nghĩa]',
+    'deciding who enrols matters.'), ['content', 'indirect_question'])
+  assert.deepEqual(types('[a] + which [mệnh đề quan hệ bổ nghĩa]',
+    'change which qualities they value.'), ['content', 'indirect_question'])
+  assert.deepEqual(types('[a] + which to V [mệnh đề quan hệ rút gọn]',
+    'a period in which to rebuild.'), ['content', 'relative_to_infinitive'])
+  assert.deepEqual(types('[a] + which to V [mệnh đề quan hệ rút gọn]',
+    'a base from which to rebuild.'), ['content', 'relative_to_infinitive'])
+  assert.equal(makeFrame('[a] + so [hệ quả] + so that [mục đích]',
+    'costs rise so that families can save.').pattern,
+    '[a] + so that [mục đích]')
+  assert.equal(makeFrame('[a] + so [hệ quả] + so that [mục đích]',
+    'taxes rise, so that part of the revenue funds schools.').pattern,
+    '[a] + so [hệ quả]')
+  assert.equal(makeFrame('[a] + by + V-ing [cách thức]',
+    'consumers remain uninfluenced by advertising.').pattern,
+    '[a] + by [tác nhân/cụm danh từ sau by]')
+  assert.equal(makeFrame('[a] + because [lý do]',
+    'Costs rise. However, families adapt because support helps.').pattern,
+    'Câu 1: [a]. Câu 2: [mệnh đề chính] + because [lý do]')
+  assert.equal(correctClozeHintVi(
+    { hintVi: 'Tính từ đứng trước “the”', span: { start: 4, end: 10, text: 'narrow' } },
+    'and narrow the results.'),
+    'Động từ nguyên mẫu kết hợp với “the” trong câu mẫu.')
+  assert.equal(correctClozeHintVi(
+    { hintVi: 'Danh từ bổ nghĩa đứng trước “local”',
+      span: { start: 0, end: 8, text: 'Learning' } },
+    'Learning local customs and traditions can prevent misunderstandings.'),
+    'Động từ dạng V-ing làm chủ ngữ, đi với “local” trong câu mẫu.')
+  assert.equal(correctClozeHintVi(
+    { hintVi: 'Danh từ bổ nghĩa đứng trước “time”',
+      span: { start: 0, end: 8, text: 'Teaching' } },
+    'Teaching time is limited.'),
+    'Danh từ bổ nghĩa đứng trước “time”')
+  // however ba vị trí + cloze sau "to": frame/gợi ý hiển thị phải
+  // khớp trật tự và loại cụm thật, không theo formula/hint gốc.
+  assert.equal(makeFrame(
+    '[lập trường + mức độ] + however [vế đối lập] + where [mệnh đề bối cảnh] + who [mệnh đề quan hệ bổ nghĩa]',
+    'It is true that databases create risks. However, I believe the advantages outweigh the disadvantages where organisations keep records and limit who can use them, because storage makes services faster.').pattern,
+    'Câu 1: [câu riêng, không gộp vào khung câu 2]. Câu 2: However, [lập trường + mức độ] + where [mệnh đề bối cảnh] + who [mệnh đề quan hệ bổ nghĩa] + because [lý do]')
+  assert.equal(makeFrame(
+    'Admittedly, [lập trường + mức độ] + however [vế đối lập] + because [lý do]',
+    'Admittedly, some advertising encourages purchases. However, I largely disagree because advertising informs consumers.').pattern,
+    'Câu 1: Admittedly, [mệnh đề nhượng bộ]. Câu 2: However, [lập trường + mức độ] + because [lý do]')
+  assert.equal(makeFrame(
+    '[lập trường + mức độ] + because [lý do] + however [vế đối lập] + since [mệnh đề đi kèm]',
+    'I largely disagree because damage can be reduced; however, growth is not the only way, since people need services.').pattern,
+    '[lập trường + mức độ] + because [lý do]; however, [mệnh đề đối lập] + since [mệnh đề đi kèm]')
+  const medialFrame = makeFrame(
+    '[lý do trực tiếp của luận điểm] + however [vế đối lập] + when [mệnh đề thời gian/điều kiện]',
+    'Unchecked ambition, however, can lead to harm when pursued without limits.')
+  assert.equal(medialFrame.pattern,
+    '[chủ ngữ: lý do trực tiếp của luận điểm], however, [cụm động từ chính đối lập] + when [mệnh đề thời gian/điều kiện]')
+  assert.deepEqual(medialFrame.slots.map(x => x.type),
+    ['noun_phrase', 'verb_phrase', 'clause'])
+  assert.equal(makeFrame(
+    '[tổng hợp hai thân bài + lập trường giữ nguyên mức độ] + when [mệnh đề thời gian/điều kiện] + however [vế đối lập]',
+    'I largely agree when assessments show gaps. Its importance alone, however, is not enough.').pattern,
+    'Câu 1: [tổng hợp hai thân bài + lập trường giữ nguyên mức độ] + when [mệnh đề thời gian/điều kiện]. Câu 2: [chủ ngữ], however, [cụm động từ chính đối lập]')
+  const clozeAt = (en, text, hintVi) => correctClozeHintVi(
+    { hintVi, span: { start: en.indexOf(text), end: en.indexOf(text) + text.length, text } }, en)
+  assert.equal(clozeAt('Developers would need to show that it can solve a problem.',
+    'show', 'Động từ chính đi với mệnh đề that ngay sau chỗ trống.'),
+    'Động từ nguyên mẫu sau “to”, đi với mệnh đề that ngay sau chỗ trống.')
+  assert.equal(clozeAt('Money mainly decides who gets the opportunity to demonstrate that capability.',
+    'demonstrate', 'Động từ chính đi với mệnh đề that ngay sau chỗ trống.'),
+    'Động từ nguyên mẫu sau “to”, kết hợp với “that capability” trong câu mẫu.')
+  assert.equal(clozeAt('Graduates can contribute more effectively to research teams working on problems.',
+    'research', 'Động từ kết hợp với “teams working” trong câu mẫu.'),
+    'Danh từ bổ nghĩa đứng trước “teams” trong cụm danh từ của câu mẫu.')
+  assert.equal(clozeAt('Any penalty should be limited to repeat offending where supervision failed.',
+    'repeat', 'Động từ kết hợp với “offending where supervision” trong câu mẫu.'),
+    'Tính từ đứng trước “offending” trong cụm danh từ của câu mẫu.')
+  assert.equal(clozeAt('I give priority to developing relationships outside work.',
+    'developing', 'Động từ dạng V-ing đi với “relationships outside work” trong câu mẫu.'),
+    'Động từ dạng V-ing đi với “relationships outside work” trong câu mẫu.')
+  assert.equal(assembleChunkText(
+    ['Although costs rise,', 'A higher minimum age protects drivers'], 'x.'),
+    'Although costs rise, a higher minimum age protects drivers.')
+  const stranded = {
+    chunks: [
+      { id: 'subj', role: 'subject_np', text: 'The scheme' },
+      { id: 'verb', role: 'verb_phrase', text: 'seems desirable simply' },
+      { id: 'cause', role: 'subordinate_clause', text: 'because costs are low' },
+    ],
+    precedence: [['subj', 'verb']],
+    movable: [{ ids: ['cause'], variants: { cause: {
+      initial: 'Because costs are low,', final: 'because costs are low' } } }],
+    equivalent: [],
+  }
+  assert(checkAssemblyOrder(stranded, ['subj', 'verb', 'cause']).ok)
+  const strandedResult = checkAssemblyOrder(stranded, ['cause', 'subj', 'verb'])
+  assert(!strandedResult.ok && strandedResult.reason === 'stranded_adverb',
+    'đưa because lên đầu bỏ rơi simply ở cuối phải bị từ chối')
 }
 
 for (const message of warnings.slice(0, 20)) console.log('warning:', message)

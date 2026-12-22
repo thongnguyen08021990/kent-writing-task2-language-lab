@@ -10,7 +10,7 @@
 // the exact bytes from disk that the local server below would serve.
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:http'
-import { readFile, writeFile, mkdir, symlink } from 'node:fs/promises'
+import { readFile, writeFile, mkdir, symlink, rm } from 'node:fs/promises'
 import { extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -33,16 +33,20 @@ const server = createServer(async (req, res) => {
 await new Promise(r => server.listen(0, '127.0.0.1', r))
 const base = `http://127.0.0.1:${server.address().port}/index.html`
 
-const profile = `/tmp/ll-qa-${process.pid}`
+// Scratch (Chromium profile + chrome symlink) under the workspace,
+// not /tmp: /tmp is a small tmpfs that fills during long sessions.
+const scratch = join(ROOT, 'qa', '.tmp-qa')
+const profile = join(scratch, `profile-${process.pid}`)
+const binDir = join(scratch, 'bin')
 await mkdir(profile, { recursive: true }) // wrapper requires existing profile dir
-await mkdir('/tmp/ll-qa-bin', { recursive: true })
-await symlink('/opt/meta-chromium/chrome', '/tmp/ll-qa-bin/chrome').catch(() => {})
+await mkdir(binDir, { recursive: true })
+await symlink('/opt/meta-chromium/chrome', join(binDir, 'chrome')).catch(() => {})
 const chrome = spawn(CHROME, [
   '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
   '--remote-debugging-pipe', `--user-data-dir=${profile}`,
   'about:blank',
 ], { stdio: ['ignore', 'pipe', 'pipe', 'pipe', 'pipe'],
-     env: { ...process.env, PATH: `/tmp/ll-qa-bin:${process.env.PATH}` } })
+     env: { ...process.env, PATH: `${binDir}:${process.env.PATH}` } })
 chrome.stderr.on('data', () => {}) // drain dbus/fontconfig noise
 
 // CDP over pipe: fd3 = commands in, fd4 = messages out, NUL-delimited JSON.
@@ -164,6 +168,10 @@ for (const width of [390, 1440]) {
   })
   await page('Page.navigate', { url: `${base}#2025/de1/view_a_stronger/primary/primary/paraphrase/body1` })
   await waitFor(`document.querySelectorAll('.t2lab .tile').length > 0`, 'initial render')
+  // Overlay normalization is async (timer-yielded); shots/exercise
+  // must wait until the analysis replaces the loading placeholder,
+  // not just until degraded tiles appear.
+  await waitFor(`!document.body.textContent.includes('Đang tải phân tích')`, 'overlay analysis loaded')
   for (let i = 0; i < 4; i++) {
     await evaluate(`document.querySelectorAll('.t2lab .tabs button')[${i}].click()`)
     await waitFor(`document.querySelectorAll('.t2lab .tabs button')[${i}].getAttribute('aria-selected') === 'true'`, `tab ${i}`)
@@ -172,7 +180,7 @@ for (const width of [390, 1440]) {
   }
   // Tab 3 exercises: answer hidden until first attempt, then feedback.
   await evaluate(`document.querySelectorAll('.t2lab .tabs button')[2].click()`)
-  await sleep(150)
+  await waitFor(`document.querySelector('.t2lab .tile .cloze-input')`, 'tab3 cloze exercise')
   const exercise = await evaluate(`(() => {
     const card = document.querySelector('.t2lab .tile')
     const btns = [...card.querySelectorAll('button')]
@@ -183,7 +191,7 @@ for (const width of [390, 1440]) {
       assemblyPieces: document.querySelectorAll('.t2lab .pieces button').length,
       revealDisabled: byText('Xem đáp án')[0]?.disabled,
       exampleDisabled: byText('Xem câu minh họa')[0]?.disabled,
-      exampleVisible: card.textContent.includes('Supporters of the opposing view argue that teaching'),
+      exampleVisible: card.textContent.includes('Critics of teaching international news as a school subject argue that teaching international news as a school subject is a waste of academic time.'),
       exactRecall: card.textContent.includes('nhớ lại chính xác từ/cụm trong câu mẫu'),
     }
     input.value = 'zzz-not-the-answer'
@@ -244,9 +252,106 @@ for (const width of [390, 1440]) {
 await page('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
 await page('Page.navigate', { url: `${base}#2025/de57` })
 await waitFor(`document.querySelectorAll('.t2lab .tile').length > 0`, 'de57 render')
+await waitFor(`!document.body.textContent.includes('Đang tải phân tích')`, 'de57 analysis loaded')
 await evaluate(`document.querySelectorAll('.t2lab .tabs button')[1].click()`)
 await sleep(150)
 report.shots['390-stress-de57-vocab.png'] = await shot('390-stress-de57-vocab.png')
+
+// de108 route_guidance pairing locks (round 28): forbidden combos
+// arriving via hash are auto-corrected with a learner notice, the
+// forbidden Body 2 option is disabled, valid pairings (incl.
+// completely_* any-pairing) are left alone, and guidance shows.
+const DE108_STATE = `(() => {
+  const s = document.querySelectorAll('nav select')
+  const guidance = document.querySelector('#route-guidance')
+  return {
+    selects: [...s].map(x => x.value),
+    notice: document.querySelector('#notice')?.textContent || '',
+    guidance: guidance?.textContent || '',
+    guidanceHidden: guidance?.hidden,
+    body2Disabled: [...s[4].options].filter(o => o.disabled).map(o => o.value),
+    hash: location.hash,
+  }
+})()`
+const de108 = {}
+const de108Go = async (name, hash, waitExpr) => {
+  await page('Page.navigate', { url: `${base}#${hash}` })
+  await waitFor(waitExpr, `de108 ${name}`)
+  await waitFor(`!document.body.textContent.includes('Đang tải phân tích')`, `de108 ${name} analysis`)
+  await sleep(150)
+  de108[name] = await evaluate(DE108_STATE)
+  console.log(`de108 ${name}`, JSON.stringify(de108[name]))
+}
+const LA1 = 'g7_n28_de108_largely_agree_body1_primary'
+const LA1A = 'g7_n28_de108_largely_agree_body1_alternative'
+const LA2 = 'g7_n28_de108_largely_agree_body2_primary'
+const LA2A = 'g7_n28_de108_largely_agree_body2_alternative'
+const LD2A = 'g7_n28_de108_largely_disagree_body2_alternative'
+// Cross pairing 1+2 via hash: Body 2 auto-corrected to Hướng 1.
+await de108Go('largelyAgreeCross12',
+  `2025/de108/largely_agree/${LA1}/${LA2A}/paraphrase/body1`,
+  `document.querySelectorAll('nav select')[4].value === '${LA2}'`)
+de108.largelyAgreeCross12.ok =
+  de108.largelyAgreeCross12.selects[3] === LA1
+  && de108.largelyAgreeCross12.selects[4] === LA2
+  && de108.largelyAgreeCross12.notice.includes('lặp lại ý hành động tập thể')
+  && de108.largelyAgreeCross12.guidance.includes('ghép Hướng 1')
+  && de108.largelyAgreeCross12.guidanceHidden === false
+  && de108.largelyAgreeCross12.body2Disabled.includes(LA2A)
+// Valid pairing 2+2: untouched, no notice, guidance visible; shot.
+await de108Go('largelyAgreeValid22',
+  `2025/de108/largely_agree/${LA1A}/${LA2A}/paraphrase/body1`,
+  `document.querySelectorAll('nav select')[4].value === '${LA2A}'`)
+de108.largelyAgreeValid22.ok =
+  de108.largelyAgreeValid22.selects[3] === LA1A
+  && de108.largelyAgreeValid22.selects[4] === LA2A
+  && de108.largelyAgreeValid22.notice === ''
+  && de108.largelyAgreeValid22.guidanceHidden === false
+report.shots['390-de108-pairing-guidance.png'] =
+  await shot('390-de108-pairing-guidance.png')
+// Picking forbidden Body 2 via the menu respects that menu and
+// moves Body 1 instead (1+2 -> 2+2).
+await evaluate(`(() => {
+  const s = document.querySelectorAll('nav select')
+  const set = (el, v) => { el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })) }
+  set(s[3], '${LA1}')
+})()`)
+await waitFor(`document.querySelectorAll('nav select')[3].value === '${LA1}'`, 'de108 body1 reset')
+await sleep(150)
+await evaluate(`(() => {
+  const s = document.querySelectorAll('nav select')
+  s[4].value = '${LA2A}'
+  s[4].dispatchEvent(new Event('change', { bubbles: true }))
+})()`)
+await waitFor(`document.querySelectorAll('nav select')[3].value === '${LA1A}'`, 'de108 route2 move body1')
+await sleep(150)
+de108.menuPickMovesBody1 = await evaluate(DE108_STATE)
+de108.menuPickMovesBody1.ok =
+  de108.menuPickMovesBody1.selects[3] === LA1A
+  && de108.menuPickMovesBody1.selects[4] === LA2A
+  && de108.menuPickMovesBody1.notice.includes('Đã chuyển Body 1')
+console.log('de108 menuPickMovesBody1', JSON.stringify(de108.menuPickMovesBody1))
+// largely_disagree: Body 2 alternative pairs with neither Body 1
+// route; hash entry corrected to primary, option disabled.
+await de108Go('largelyDisagreeAltBody2',
+  `2025/de108/largely_disagree/primary/${LD2A}/paraphrase/body1`,
+  `document.querySelectorAll('nav select')[4].value === 'primary'`)
+de108.largelyDisagreeAltBody2.ok =
+  de108.largelyDisagreeAltBody2.selects[4] === 'primary'
+  && de108.largelyDisagreeAltBody2.notice.includes('thiếu ý thể chế và lợi ích quốc gia')
+  && de108.largelyDisagreeAltBody2.guidance.includes('hướng Chính ở cả hai thân bài')
+  && de108.largelyDisagreeAltBody2.body2Disabled.includes(LD2A)
+// completely_agree: guidance allows every pairing, no lock.
+await de108Go('completelyAgreeAnyPairing',
+  '2025/de108/completely_agree/g7_n28_de108_completely_agree_body1_alternative/'
+  + 'g7_n28_de108_completely_agree_body2_alternative/paraphrase/body1',
+  `document.querySelectorAll('nav select')[4].value === 'g7_n28_de108_completely_agree_body2_alternative'`)
+de108.completelyAgreeAnyPairing.ok =
+  de108.completelyAgreeAnyPairing.notice === ''
+  && de108.completelyAgreeAnyPairing.guidanceHidden === false
+  && de108.completelyAgreeAnyPairing.body2Disabled.length === 0
+report.de108Pairing = de108
+const de108Bad = Object.entries(de108).filter(([, v]) => !v.ok).map(([n]) => n)
 
 report.consoleErrors = consoleErrors
 await writeFile(join(OUT, 'ui-qa-report.json'), JSON.stringify(report, null, 2))
@@ -255,5 +360,7 @@ const bad = Object.entries(report.shots).filter(([, m]) => m.hOverflow || m.over
 const exerciseBad = Object.entries(report.exercise).filter(([, e]) => !e.ok).map(([w]) => w)
 console.log(bad.length ? `LAYOUT ISSUES in: ${bad.map(([n]) => n).join(', ')}` : 'no horizontal overflow / notice in any shot')
 console.log(exerciseBad.length ? `EXERCISE ISSUES at widths: ${exerciseBad.join(', ')}` : 'tab3 exercise hide-until-attempt + feedback OK at 390/1440')
+console.log(de108Bad.length ? `DE108 PAIRING ISSUES in: ${de108Bad.join(', ')}` : 'de108 pairing locks + guidance OK (cross corrected, valid kept, menu pick moves Body 1, largely_disagree alt blocked, completely any-pairing)')
 chrome.kill(); server.close()
-process.exit(bad.length || exerciseBad.length || consoleErrors.length ? 1 : 0) // wrapper child keeps pipes open; force exit
+await rm(scratch, { recursive: true, force: true }).catch(() => {})
+process.exit(bad.length || exerciseBad.length || de108Bad.length || consoleErrors.length ? 1 : 0) // wrapper child keeps pipes open; force exit

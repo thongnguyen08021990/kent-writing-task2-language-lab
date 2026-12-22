@@ -85,7 +85,7 @@ export const topics = {
 "2025-de84": ["financial literacy", "faɪˈnænʃəl ˈlɪtərəsi", "hiểu biết tài chính", "money management skills", "ˈmʌni ˈmænɪdʒmənt ˈskɪlz"],
 "2025-de85": ["adult illiteracy", "ˈædʌlt ɪˈlɪtərəsi", "mù chữ ở người lớn", "inability to read and write in adulthood", "ˌɪnəˈbɪləti tə ˈriːd ənd ˈraɪt ɪn ˈædʌlthʊd"],
 "2025-de86": ["tuition fees", "tjuˈɪʃən ˈfiːz", "học phí", "course fees", "ˈkɔːs ˈfiːz"],
-"2025-de87": ["remote work", "rɪˈməʊt ˈwɜːk", "làm việc từ xa", "working away from the office", "ˈwɜːkɪŋ əˈweɪ frəm ði ˈɒfɪs"],
+"2025-de87": ["working from home", "ˈwɜːkɪŋ frəm həʊm", "làm việc tại nhà", "remote work", "rɪˈməʊt ˈwɜːk"],
 "2025-de88": ["classroom teaching", "ˈklɑːsruːm ˈtiːtʃɪŋ", "dạy học trên lớp", "in-person instruction", "ˌɪn ˈpɜːsən ɪnˈstrʌkʃən"],
 "2025-de89": ["road construction", "ˈrəʊd kənˈstrʌkʃən", "xây dựng đường sá", "building new roads", "ˈbɪldɪŋ ˈnjuː ˈrəʊdz"],
 "2025-de90": ["private healthcare", "ˈpraɪvət ˈhelθkeə", "y tế tư nhân", "privately provided medical care", "ˈpraɪvətli prəˈvaɪdɪd ˈmedɪkəl ˈkeə"],
