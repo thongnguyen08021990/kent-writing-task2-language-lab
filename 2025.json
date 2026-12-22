@@ -4298,7 +4298,7 @@
               "idea": "Lý do trực tiếp: Chúng tập trung vào kỹ năng dành cho công việc cụ thể và thường cần ít thời gian hơn trước khi người học có thể bước vào một nghề thủ công hoặc kỹ thuật (ý chính)",
               "words": [
                 "job-specific skills",
-                "technical occupation"
+                "a trade or technical occupation"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -4364,7 +4364,7 @@
               "idea": "Lý do trực tiếp: Chúng tập trung vào kỹ năng dành cho công việc cụ thể và thường cần ít thời gian hơn trước khi người học có thể bước vào một nghề thủ công hoặc kỹ thuật (ý chính)",
               "words": [
                 "job-specific skills",
-                "technical occupation"
+                "a trade or technical occupation"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -4443,7 +4443,7 @@
               "idea": "Lý do trực tiếp: Chúng tập trung vào kỹ năng dành cho công việc cụ thể và thường cần ít thời gian hơn trước khi người học có thể bước vào một nghề thủ công hoặc kỹ thuật (ý chính)",
               "words": [
                 "job-specific skills",
-                "technical occupation"
+                "a trade or technical occupation"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -4456,7 +4456,7 @@
               "idea": "Cơ chế: Các khóa học ngắn hơn với chứng chỉ được công nhận có thể khả thi hơn với người không thể kham nổi vài năm không có thu nhập từ việc làm (ý chính)",
               "words": [
                 "recognised qualifications",
-                "afford several years"
+                "afford several years without paid employment"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -4508,7 +4508,7 @@
               "idea": "Lý do trực tiếp: Chúng tập trung vào kỹ năng dành cho công việc cụ thể và thường cần ít thời gian hơn trước khi người học có thể bước vào một nghề thủ công hoặc kỹ thuật (ý chính)",
               "words": [
                 "job-specific skills",
-                "technical occupation"
+                "a trade or technical occupation"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -6910,7 +6910,7 @@
               "vi": "Chẳng hạn, người có kỹ năng đọc hiểu và tính toán tốt có thể so sánh các đề xuất chi tiêu công và chất vấn những nhận định gây hiểu lầm.",
               "idea": "Minh họa: Người có kỹ năng đọc hiểu và tính toán tốt có thể so sánh các đề xuất chi tiêu công và chất vấn những nhận định gây hiểu lầm",
               "words": [
-                "literacy and numeracy skills"
+                "strong literacy and numeracy skills"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -9614,7 +9614,7 @@
               "vi": "Các nghề như y khoa, luật và kỹ thuật đòi hỏi nhiều năm học tập tập trung và đào tạo nghiêm ngặt để đạt năng lực chuyên môn, nhưng một chương trình đại học chỉ có số học kỳ cố định và các buổi hướng dẫn không thể đơn giản tăng thêm.",
               "idea": "Lý do trực tiếp: Các nghề như y khoa, luật và kỹ thuật đòi hỏi nhiều năm học tập tập trung và đào tạo nghiêm ngặt để đạt được năng lực chuyên môn",
               "words": [
-                "focused study",
+                "focused study and rigorous training",
                 "a fixed number of terms",
                 "advising appointments"
               ],
@@ -9682,7 +9682,7 @@
               "vi": "Các nghề như y khoa, luật và kỹ thuật đòi hỏi nhiều năm học tập tập trung và đào tạo nghiêm ngặt để đạt năng lực chuyên môn, nhưng một chương trình đại học chỉ có số học kỳ cố định và các buổi hướng dẫn không thể đơn giản tăng thêm.",
               "idea": "Lý do trực tiếp: Các nghề như y khoa, luật và kỹ thuật đòi hỏi nhiều năm học tập tập trung và đào tạo nghiêm ngặt để đạt được năng lực chuyên môn",
               "words": [
-                "focused study",
+                "focused study and rigorous training",
                 "a fixed number of terms",
                 "advising appointments"
               ],
@@ -10530,7 +10530,7 @@
               "vi": "Giữ toàn bộ thu nhập có thể giúp người lao động chủ động hơn trong việc hỗ trợ người phụ thuộc và lên kế hoạch dài hạn.",
               "idea": "Cơ chế: Giữ toàn bộ thu nhập có thể giúp người lao động chủ động hơn trong việc hỗ trợ người phụ thuộc và lên kế hoạch dài hạn (ý chính)",
               "words": [
-                "give workers clearer control"
+                "give workers clearer control over how to support dependants"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -11436,16 +11436,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Advertising is primarily designed to stimulate demand, often for non-essential purchases, even though it also informs consumers, supports competition and helps fund free media. I largely agree that advertising's main purpose is to stimulate demand, often for products people do not genuinely need.",
-            "vi": "Quảng cáo chủ yếu được thiết kế để kích thích nhu cầu, thường gồm những khoản mua sắm không thiết yếu, dù nó cũng cung cấp thông tin, hỗ trợ cạnh tranh và tài trợ truyền thông miễn phí. Tôi phần lớn đồng ý rằng mục đích chính của quảng cáo là kích thích nhu cầu, thường là đối với những sản phẩm người tiêu dùng không thực sự cần.",
-            "idea": "Khép lập luận: Quảng cáo chủ yếu được thiết kế để kích thích nhu cầu, thường gồm những khoản mua sắm không thiết yếu, dù nó cũng cung cấp thông tin, hỗ trợ cạnh tranh và tài trợ truyền thông miễn phí. Tôi phần lớn đồng ý rằng mục đích chính của quảng cáo là kích thích nhu cầu, thường là đối với những sản phẩm người tiêu dùng không thực sự cần",
+            "en": "Overall, I largely agree that advertising's main purpose is to stimulate demand, often for products people do not genuinely need, even though it also informs consumers, supports competition and helps fund free media.",
+            "vi": "Nhìn chung, tôi phần lớn đồng ý rằng mục đích chính của quảng cáo là kích thích nhu cầu, thường đối với sản phẩm người ta không thực sự cần, dù nó cũng thông tin cho người tiêu dùng, hỗ trợ cạnh tranh và giúp tài trợ truyền thông miễn phí.",
+            "idea": "Khép lập luận: phần lớn đồng ý mục đích chính của quảng cáo là kích thích nhu cầu sản phẩm không thực sự cần",
             "words": [
               "largely agree",
               "stimulate demand"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Advertising is primarily designed to stimulate demand, often for non-essential purchases, even though it also informs consumers, supports competition and helps fund free [nội dung]. I largely agree that advertising's main [nội dung] is to stimulate demand, often for products people do not genuinely need."
+            "structure": "Overall, I largely agree that advertising's main [nội dung] is to stimulate demand, often for products people do not genuinely need, even though it also informs consumers, supports competition and helps fund free media."
           }
         },
         "route_labels": {
@@ -11667,7 +11667,7 @@
               "idea": "Luận điểm chính: Tuy nhiên, tôi tin quan điểm này quá đơn giản, vì quảng cáo phục vụ một số chức năng chính đáng và cần thiết trong xã hội hiện đại",
               "words": [
                 "too simplistic",
-                "legitimate and necessary functions"
+                "several legitimate and necessary functions"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -11734,7 +11734,7 @@
               "idea": "Luận điểm chính: Tuy nhiên, tôi tin quan điểm này quá đơn giản, vì quảng cáo phục vụ một số chức năng chính đáng và cần thiết trong xã hội hiện đại",
               "words": [
                 "too simplistic",
-                "legitimate and necessary functions"
+                "several legitimate and necessary functions"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -11822,16 +11822,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I reject the description of advertising's main purpose as creating unnecessary demand, because many campaigns provide information that helps buyers meet existing needs. I largely disagree that advertising's main purpose is to sell unnecessary products.",
-            "vi": "Tôi phản đối việc mô tả mục đích chính của quảng cáo là tạo nhu cầu không cần thiết, vì nhiều chiến dịch cung cấp thông tin giúp người mua giải quyết những nhu cầu vốn đã có. Tôi phần lớn không đồng ý rằng mục đích chính của quảng cáo là bán sản phẩm không cần thiết.",
-            "idea": "Khép lập luận: Tôi phản đối việc mô tả mục đích chính của quảng cáo là tạo nhu cầu không cần thiết, vì nhiều chiến dịch cung cấp thông tin giúp người mua giải quyết những nhu cầu vốn đã có. Tôi phần lớn không đồng ý rằng mục đích chính của quảng cáo là bán sản phẩm không cần thiết",
+            "en": "Overall, I largely disagree that advertising's main purpose is to sell unnecessary products, because many campaigns provide information that helps buyers meet existing, genuine needs.",
+            "vi": "Nhìn chung, tôi phần lớn không đồng ý rằng mục đích chính của quảng cáo là bán sản phẩm không cần thiết, vì nhiều chiến dịch cung cấp thông tin giúp người mua đáp ứng nhu cầu có sẵn, thực sự.",
+            "idea": "Khép lập luận: phần lớn không đồng ý mục đích chính của quảng cáo là bán đồ không cần; quảng cáo giúp đáp ứng nhu cầu thực sự",
             "words": [
               "largely disagree",
-              "existing needs"
+              "existing, genuine needs"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I reject the [nội dung] of advertising's main [nội dung] as creating unnecessary demand, because many campaigns provide [nội dung] that helps buyers meet existing needs. I largely disagree that advertising's main [nội dung] is to sell unnecessary products."
+            "structure": "Overall, I largely disagree that advertising's main [nội dung] is to sell unnecessary products, because many campaigns provide information that helps buyers meet existing, genuine needs."
           }
         },
         "route_labels": {
@@ -12133,16 +12133,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Advertising mainly increases sales of non-essential products by cultivating perceived emotional needs and creating incentives to buy more than originally planned. I completely agree that advertising mainly seeks to sell more non-essential products by giving optional goods emotional significance and using promotions to encourage extra purchases.",
-            "vi": "Quảng cáo chủ yếu tăng doanh số hàng không thiết yếu bằng cách nuôi dưỡng nhu cầu cảm xúc trong cảm nhận và tạo động lực để mua nhiều hơn dự định ban đầu. Tôi hoàn toàn đồng ý rằng quảng cáo chủ yếu nhằm bán thêm hàng không thiết yếu bằng cách gắn ý nghĩa cảm xúc với những món có thể không cần mua và dùng khuyến mãi để thúc đẩy mua sắm thêm.",
-            "idea": "Khép lập luận: Quảng cáo chủ yếu tăng doanh số hàng không thiết yếu bằng cách nuôi dưỡng nhu cầu cảm xúc trong cảm nhận và tạo động lực để mua nhiều hơn dự định ban đầu. Tôi hoàn toàn đồng ý rằng quảng cáo chủ yếu nhằm bán thêm hàng không thiết yếu bằng cách gắn ý nghĩa cảm xúc với những món có thể không cần mua và dùng khuyến mãi để thúc đẩy mua sắm thêm (ý chính)",
+            "en": "Overall, I completely agree that advertising mainly seeks to sell more non-essential products, by giving optional goods emotional significance and using promotions to encourage purchases beyond what people originally planned.",
+            "vi": "Nhìn chung, tôi hoàn toàn đồng ý rằng quảng cáo chủ yếu tìm cách bán thêm sản phẩm không thiết yếu, bằng cách gán ý nghĩa cảm xúc cho hàng hoá tuỳ chọn và dùng khuyến mãi để khuyến khích mua vượt kế hoạch ban đầu.",
+            "idea": "Khép lập luận: hoàn toàn đồng ý quảng cáo chủ yếu bán thêm đồ không thiết yếu qua ý nghĩa cảm xúc và khuyến mãi",
             "words": [
-              "sales of non-essential products",
-              "completely agree"
+              "completely agree",
+              "sell more non-essential products"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Advertising mainly increases sales of non-essential products by cultivating perceived emotional needs and creating incentives to buy more than originally planned. I completely agree that advertising mainly seeks to sell more non-essential products by giving optional goods emotional [nội dung] and using promotions to encourage [nội dung] purchases."
+            "structure": "Overall, I completely agree that advertising mainly seeks to sell more non-essential [nội dung], by giving optional goods emotional significance and using promotions to encourage purchases beyond what people originally planned."
           }
         },
         "route_labels": {
@@ -16501,7 +16501,7 @@
               "vi": "Quy hoạch công có thể áp dụng tiêu chí nhất quán về vị trí, giờ mở cửa và khả năng tiếp cận giữa các khu dân cư.",
               "idea": "Hệ quả: Quy hoạch công có thể áp dụng tiêu chí nhất quán về vị trí, giờ mở cửa và khả năng tiếp cận giữa các khu dân cư",
               "words": [
-                "opening hours and accessibility"
+                "location, opening hours and accessibility"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -16962,7 +16962,7 @@
               "vi": "Ví dụ, học sinh làm mô hình khoa học có thể phải giải quyết các đề xuất trái ngược trước khi trình bày một kết quả thống nhất.",
               "idea": "Minh họa: Học sinh làm mô hình khoa học có thể phải giải quyết các đề xuất trái ngược trước khi trình bày một kết quả thống nhất",
               "words": [
-                "preparing a science"
+                "preparing a science display"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -17606,7 +17606,7 @@
               "vi": "Ví dụ, học sinh làm mô hình khoa học có thể phải giải quyết các đề xuất trái ngược trước khi trình bày một kết quả thống nhất.",
               "idea": "Minh họa: Học sinh làm mô hình khoa học có thể phải giải quyết các đề xuất trái ngược trước khi trình bày một kết quả thống nhất",
               "words": [
-                "preparing a science"
+                "preparing a science display"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -17639,7 +17639,7 @@
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While I acknowledge that [nội dung] resources and [nội dung] study can replace some [nội dung] functions for motivated learners, I largely disagree that schools are no longer necessary, because most children still need the [nội dung], [nội dung] and [nội dung] schools provide."
+            "structure": "While I acknowledge that [nội dung] resources and [nội dung] study can replace some [nội dung] functions for motivated learners, I largely disagree that schools are no longer necessary, because most children still need the guidance, socialisation and supervision schools provide."
           }
         },
         "conclusion": {
@@ -18062,7 +18062,7 @@
               "vi": "Ví dụ, học sinh làm mô hình khoa học có thể phải giải quyết các đề xuất trái ngược trước khi trình bày một kết quả thống nhất.",
               "idea": "Minh họa: Học sinh làm mô hình khoa học có thể phải giải quyết các đề xuất trái ngược trước khi trình bày một kết quả thống nhất",
               "words": [
-                "preparing a science"
+                "preparing a science display"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -20740,7 +20740,7 @@
               "idea": "Lý do trực tiếp: Nhân viên phải làm ca muộn thường bị rối loạn giấc ngủ và giảm thời gian dành cho gia đình (ý chính)",
               "words": [
                 "disrupted sleep patterns",
-                "reduced family"
+                "reduced family time"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -22775,7 +22775,7 @@
               "vi": "Các gia đình giàu có có thể chi trả cho dạy kèm tư nhân và trường học ưu tú, cho con họ lợi thế không công bằng trong cuộc đua tuyển sinh.",
               "idea": "Lý do bổ sung: Các gia đình giàu có có thể chi trả cho dạy kèm tư nhân và trường học ưu tú, cho con họ lợi thế không công bằng trong cuộc đua tuyển sinh",
               "words": [
-                "tutoring and elite schools"
+                "private tutoring and elite schools"
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
@@ -23975,7 +23975,7 @@
               "idea": "Luận điểm chính: Tội phạm ở trẻ em và thanh thiếu niên thường phản ánh sự thiếu hướng dẫn và giám sát nhất quán từ người lớn",
               "words": [
                 "Youth crime",
-                "adult guidance and supervision"
+                "consistent adult guidance and supervision"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -30893,7 +30893,7 @@
               "words": [
                 "Air travel",
                 "carbon emissions",
-                "fragile ecosystems"
+                "fragile ecosystems and local communities"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -30961,7 +30961,7 @@
               "words": [
                 "Air travel",
                 "carbon emissions",
-                "fragile ecosystems"
+                "fragile ecosystems and local communities"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -31028,7 +31028,7 @@
               "words": [
                 "Air travel",
                 "carbon emissions",
-                "fragile ecosystems"
+                "fragile ecosystems and local communities"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -31067,7 +31067,7 @@
               "idea": "Thiếu thông tin, khách tốt vẫn tài trợ thực hành hại",
               "words": [
                 "conscientious customer",
-                "pressure on residents"
+                "pressure on residents or ecosystems"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -31798,7 +31798,7 @@
               "vi": "Thuật toán mạng xã hội thường ưu tiên nội dung giật gân hoặc gây nhầm lẫn, khuyến khích người dùng chia sẻ thông tin chưa được xác minh.",
               "idea": "Lý do trực tiếp: Thuật toán mạng xã hội thường ưu tiên nội dung giật gân hoặc gây nhầm lẫn, khuyến khích người dùng chia sẻ thông tin chưa được xác minh",
               "words": [
-                "Social media",
+                "Social media algorithms",
                 "share unverified information"
               ],
               "mark": "S2",
@@ -31864,7 +31864,7 @@
               "vi": "Thuật toán mạng xã hội thường ưu tiên nội dung giật gân hoặc gây nhầm lẫn, khuyến khích người dùng chia sẻ thông tin chưa được xác minh.",
               "idea": "Lý do trực tiếp: Thuật toán mạng xã hội thường ưu tiên nội dung giật gân hoặc gây nhầm lẫn, khuyến khích người dùng chia sẻ thông tin chưa được xác minh",
               "words": [
-                "Social media",
+                "Social media algorithms",
                 "share unverified information"
               ],
               "mark": "S2",
@@ -31929,7 +31929,7 @@
               "vi": "Thuật toán mạng xã hội thường ưu tiên nội dung giật gân hoặc gây nhầm lẫn, khuyến khích người dùng chia sẻ thông tin chưa được xác minh.",
               "idea": "Lý do trực tiếp: Thuật toán mạng xã hội thường ưu tiên nội dung giật gân hoặc gây nhầm lẫn, khuyến khích người dùng chia sẻ thông tin chưa được xác minh",
               "words": [
-                "Social media",
+                "Social media algorithms",
                 "share unverified information"
               ],
               "mark": "S2",
@@ -32197,16 +32197,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, online news is a positive development because faster, broader access to information outweighs the risks created by misinformation.",
-            "vi": "Xét tổng thể, tin tức trực tuyến là thay đổi tích cực vì khả năng tiếp cận thông tin nhanh và rộng hơn vượt những rủi ro do thông tin sai lệch gây ra.",
-            "idea": "Tin tức trực tuyến là thay đổi tích cực vì khả năng tiếp cận thông tin nhanh và rộng hơn vượt những rủi ro do thông tin sai lệch gây ra",
+            "en": "On balance, online news is largely a positive development, because faster, broader access to information outweighs the risks created by misinformation.",
+            "vi": "Xét tổng thể, tin tức trực tuyến phần lớn là thay đổi tích cực, vì khả năng tiếp cận thông tin nhanh và rộng hơn vượt những rủi ro do thông tin sai lệch gây ra.",
+            "idea": "Khép lập luận: tin tức trực tuyến phần lớn tích cực vì tiếp cận nhanh, rộng vượt rủi ro thông tin sai lệch",
             "words": [
-              "positive development",
-              "On balance"
+              "largely a positive development",
+              "faster, broader access to information"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, [nội dung] news is a positive development because faster, broader [nội dung] to information outweighs the risks created by [nội dung]."
+            "structure": "On balance, online [nội dung] is largely a positive development, because faster, broader access to information outweighs the risks created by misinformation."
           }
         },
         "route_labels": {
@@ -33269,31 +33269,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While I acknowledge that training and safer infrastructure remain necessary, I largely agree that a higher minimum age is the best single measure for improving road safety, because it delays independent driving while experience and self-control are limited.",
-            "vi": "Dù thừa nhận đào tạo và hạ tầng an toàn vẫn cần thiết, tôi phần lớn đồng ý rằng nâng tuổi tối thiểu là biện pháp đơn lẻ tốt nhất để cải thiện an toàn giao thông, vì nó trì hoãn việc tự lái khi kinh nghiệm và khả năng kiểm soát còn hạn chế.",
-            "idea": "Lập trường của bài: Dù thừa nhận đào tạo và hạ tầng an toàn vẫn cần thiết, tôi phần lớn đồng ý rằng nâng tuổi tối thiểu là biện pháp đơn lẻ tốt nhất để cải thiện an toàn giao thông, vì nó trì hoãn việc tự lái khi kinh nghiệm và khả năng kiểm soát còn hạn chế",
+            "en": "While I acknowledge that training and safer infrastructure remain necessary, I largely agree that increasing the minimum legal driving age is the best way to improve road safety, because it delays independent driving while experience and self-control are limited.",
+            "vi": "Dù thừa nhận đào tạo và hạ tầng an toàn vẫn cần thiết, tôi phần lớn đồng ý rằng nâng độ tuổi lái xe hợp pháp tối thiểu là cách tốt nhất để cải thiện an toàn giao thông, vì nó trì hoãn việc tự lái khi kinh nghiệm và khả năng kiểm soát còn hạn chế.",
+            "idea": "Lập trường của bài: phần lớn đồng ý nâng tuổi lái xe tối thiểu là cách tốt nhất cải thiện an toàn giao thông, dù đào tạo và hạ tầng vẫn cần",
             "words": [
               "largely agree",
-              "single measure for improving road safety"
+              "best way to improve road safety"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While I acknowledge that training and safer [nội dung] remain necessary, I largely agree that a higher [nội dung] is the best single measure for improving [nội dung], because it delays independent driving while experience and [nội dung] are limited."
+            "structure": "While I acknowledge that training and safer [nội dung] remain necessary, I largely agree that increasing the minimum legal driving [nội dung] is the best way to improve road safety, because it delays independent driving while experience and self-control are limited."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Overall, I largely agree that a higher minimum age is the best single measure for improving road safety, while training and safer infrastructure remain necessary supporting measures.",
-            "vi": "Nhìn chung, tôi phần lớn đồng ý rằng nâng tuổi tối thiểu là biện pháp đơn lẻ tốt nhất để cải thiện an toàn giao thông, trong khi đào tạo và hạ tầng an toàn vẫn là biện pháp hỗ trợ cần thiết.",
-            "idea": "Khép lập luận: Nhìn chung, tôi phần lớn đồng ý rằng nâng tuổi tối thiểu là biện pháp đơn lẻ tốt nhất để cải thiện an toàn giao thông, trong khi đào tạo và hạ tầng an toàn vẫn là biện pháp hỗ trợ cần thiết",
+            "en": "Overall, I largely agree that increasing the minimum legal driving age is the best way to improve road safety, while training and safer infrastructure remain necessary supporting measures.",
+            "vi": "Nhìn chung, tôi phần lớn đồng ý rằng nâng độ tuổi lái xe hợp pháp tối thiểu là cách tốt nhất để cải thiện an toàn giao thông, trong khi đào tạo và hạ tầng an toàn vẫn là biện pháp hỗ trợ cần thiết.",
+            "idea": "Khép lập luận: phần lớn đồng ý nâng tuổi lái xe tối thiểu là cách tốt nhất; đào tạo, hạ tầng là biện pháp hỗ trợ",
             "words": [
               "largely agree",
-              "best single measure"
+              "best way to improve road safety"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Overall, I largely agree that a higher [nội dung] is the best single measure for improving [nội dung], while training and safer [nội dung] remain necessary supporting measures."
+            "structure": "Overall, I largely agree that increasing the minimum legal driving [nội dung] is the best way to improve road safety, while training and safer [nội dung] remain necessary supporting measures."
           }
         },
         "route_labels": {
@@ -34149,16 +34149,16 @@
           "alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "Delaying independent driving until drivers are older reduces crashes caused by impulsivity as well as inexperience, which no other single measure achieves.",
-              "vi": "Trì hoãn việc tự lái đến khi người lái lớn tuổi hơn giảm tai nạn do bốc đồng cũng như thiếu kinh nghiệm, điều không biện pháp đơn lẻ nào khác đạt được.",
-              "idea": "Luận điểm chính: Trì hoãn việc tự lái đến khi người lái lớn tuổi hơn giảm tai nạn do bốc đồng cũng như thiếu kinh nghiệm, điều không biện pháp đơn lẻ nào khác đạt được",
+              "en": "Delaying independent driving until drivers are older reduces crashes caused by impulsivity as well as inexperience, which is why it improves safety more than any other change.",
+              "vi": "Trì hoãn việc tự lái đến khi người lái lớn tuổi hơn giảm tai nạn do bốc đồng cũng như thiếu kinh nghiệm, và đó là lý do nó cải thiện an toàn hơn bất kỳ thay đổi nào khác.",
+              "idea": "Luận điểm chính: trì hoãn tự lái giảm tai nạn do bốc đồng và thiếu kinh nghiệm, cải thiện an toàn hơn mọi thay đổi khác",
               "words": [
                 "Delaying independent driving",
-                "no other single measure achieves"
+                "more than any other change"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Delaying independent driving until drivers are older reduces crashes caused by [nội dung] as well as [nội dung], which no other single measure achieves."
+              "structure": "Delaying independent driving until drivers are older reduces crashes caused by [nội dung] as well as inexperience, which is why it improves safety more than any other change."
             },
             "b2s2": {
               "section": "body2",
@@ -34213,16 +34213,16 @@
           "g7_full_development": {
             "b2s1": {
               "section": "body2",
-              "en": "Delaying independent driving until drivers are older reduces crashes caused by impulsivity as well as inexperience, which no other single measure achieves.",
-              "vi": "Trì hoãn việc tự lái đến khi người lái lớn tuổi hơn giảm tai nạn do bốc đồng cũng như thiếu kinh nghiệm, điều không biện pháp đơn lẻ nào khác đạt được.",
-              "idea": "Luận điểm chính: Trì hoãn việc tự lái đến khi người lái lớn tuổi hơn giảm tai nạn do bốc đồng cũng như thiếu kinh nghiệm, điều không biện pháp đơn lẻ nào khác đạt được",
+              "en": "Delaying independent driving until drivers are older reduces crashes caused by impulsivity as well as inexperience, which is why it improves safety more than any other change.",
+              "vi": "Trì hoãn việc tự lái đến khi người lái lớn tuổi hơn giảm tai nạn do bốc đồng cũng như thiếu kinh nghiệm, và đó là lý do nó cải thiện an toàn hơn bất kỳ thay đổi nào khác.",
+              "idea": "Luận điểm chính: trì hoãn tự lái giảm tai nạn do bốc đồng và thiếu kinh nghiệm, cải thiện an toàn hơn mọi thay đổi khác",
               "words": [
                 "Delaying independent driving",
-                "no other single measure achieves"
+                "more than any other change"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Delaying independent driving until drivers are older reduces crashes caused by [nội dung] as well as [nội dung], which no other single measure achieves."
+              "structure": "Delaying independent driving until drivers are older reduces crashes caused by [nội dung] as well as inexperience, which is why it improves safety more than any other change."
             },
             "b2s2": {
               "section": "body2",
@@ -34279,16 +34279,16 @@
           "g7_full_verifiable_rule": {
             "b2s1": {
               "section": "body2",
-              "en": "Delaying independent driving until drivers are older reduces crashes caused by impulsivity as well as inexperience, which no other single measure achieves.",
-              "vi": "Trì hoãn việc tự lái đến khi người lái lớn tuổi hơn giảm tai nạn do bốc đồng cũng như thiếu kinh nghiệm, điều không biện pháp đơn lẻ nào khác đạt được.",
-              "idea": "Luận điểm chính: Trì hoãn việc tự lái đến khi người lái lớn tuổi hơn giảm tai nạn do bốc đồng cũng như thiếu kinh nghiệm, điều không biện pháp đơn lẻ nào khác đạt được",
+              "en": "Delaying independent driving until drivers are older reduces crashes caused by impulsivity as well as inexperience, which is why it improves safety more than any other change.",
+              "vi": "Trì hoãn việc tự lái đến khi người lái lớn tuổi hơn giảm tai nạn do bốc đồng cũng như thiếu kinh nghiệm, và đó là lý do nó cải thiện an toàn hơn bất kỳ thay đổi nào khác.",
+              "idea": "Luận điểm chính: trì hoãn tự lái giảm tai nạn do bốc đồng và thiếu kinh nghiệm, cải thiện an toàn hơn mọi thay đổi khác",
               "words": [
                 "Delaying independent driving",
-                "no other single measure achieves"
+                "more than any other change"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Delaying independent driving until drivers are older reduces crashes caused by [nội dung] as well as [nội dung], which no other single measure achieves."
+              "structure": "Delaying independent driving until drivers are older reduces crashes caused by [nội dung] as well as inexperience, which is why it improves safety more than any other change."
             },
             "b2s2": {
               "section": "body2",
@@ -34346,16 +34346,16 @@
           "g7_n14_age_check_1": {
             "b2s1": {
               "section": "body2",
-              "en": "Delaying independent driving until drivers are older reduces crashes caused by impulsivity as well as inexperience, which no other single measure achieves.",
-              "vi": "Trì hoãn việc tự lái đến khi người lái lớn tuổi hơn giảm tai nạn do bốc đồng cũng như thiếu kinh nghiệm, điều không biện pháp đơn lẻ nào khác đạt được.",
-              "idea": "Luận điểm chính: Trì hoãn việc tự lái đến khi người lái lớn tuổi hơn giảm tai nạn do bốc đồng cũng như thiếu kinh nghiệm, điều không biện pháp đơn lẻ nào khác đạt được",
+              "en": "Delaying independent driving until drivers are older reduces crashes caused by impulsivity as well as inexperience, which is why it improves safety more than any other change.",
+              "vi": "Trì hoãn việc tự lái đến khi người lái lớn tuổi hơn giảm tai nạn do bốc đồng cũng như thiếu kinh nghiệm, và đó là lý do nó cải thiện an toàn hơn bất kỳ thay đổi nào khác.",
+              "idea": "Luận điểm chính: trì hoãn tự lái giảm tai nạn do bốc đồng và thiếu kinh nghiệm, cải thiện an toàn hơn mọi thay đổi khác",
               "words": [
                 "Delaying independent driving",
-                "no other single measure achieves"
+                "more than any other change"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Delaying independent driving until drivers are older reduces crashes caused by [nội dung] as well as [nội dung], which no other single measure achieves."
+              "structure": "Delaying independent driving until drivers are older reduces crashes caused by [nội dung] as well as inexperience, which is why it improves safety more than any other change."
             },
             "b2s2": {
               "section": "body2",
@@ -34413,16 +34413,16 @@
           "g7_n14_age_check_2": {
             "b2s1": {
               "section": "body2",
-              "en": "Delaying independent driving until drivers are older reduces crashes caused by impulsivity as well as inexperience, which no other single measure achieves.",
-              "vi": "Trì hoãn việc tự lái đến khi người lái lớn tuổi hơn giảm tai nạn do bốc đồng cũng như thiếu kinh nghiệm, điều không biện pháp đơn lẻ nào khác đạt được.",
-              "idea": "Luận điểm chính: Trì hoãn việc tự lái đến khi người lái lớn tuổi hơn giảm tai nạn do bốc đồng cũng như thiếu kinh nghiệm, điều không biện pháp đơn lẻ nào khác đạt được",
+              "en": "Delaying independent driving until drivers are older reduces crashes caused by impulsivity as well as inexperience, which is why it improves safety more than any other change.",
+              "vi": "Trì hoãn việc tự lái đến khi người lái lớn tuổi hơn giảm tai nạn do bốc đồng cũng như thiếu kinh nghiệm, và đó là lý do nó cải thiện an toàn hơn bất kỳ thay đổi nào khác.",
+              "idea": "Luận điểm chính: trì hoãn tự lái giảm tai nạn do bốc đồng và thiếu kinh nghiệm, cải thiện an toàn hơn mọi thay đổi khác",
               "words": [
                 "Delaying independent driving",
-                "no other single measure achieves"
+                "more than any other change"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Delaying independent driving until drivers are older reduces crashes caused by [nội dung] as well as [nội dung], which no other single measure achieves."
+              "structure": "Delaying independent driving until drivers are older reduces crashes caused by [nội dung] as well as inexperience, which is why it improves safety more than any other change."
             },
             "b2s2": {
               "section": "body2",
@@ -34941,7 +34941,7 @@
               "vi": "Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia.",
               "idea": "Lý do trực tiếp: Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia",
               "words": [
-                "health and environmental benefits"
+                "significant health and environmental benefits"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -34953,7 +34953,7 @@
               "vi": "Làn xe đạp riêng, biển báo tốt hơn và giáo dục người lái xe cũng cần thiết, nhưng chúng không kiểm tra một người đi xe đạp cụ thể có biết luật trước khi dùng đường công cộng hay không.",
               "idea": "Nhượng bộ có giới hạn: hạ tầng không thay thế kiểm tra kiến thức",
               "words": [
-                "signage and driver education",
+                "Dedicated bike lanes, better signage and driver education",
                 "individual cyclist"
               ],
               "mark": "S3",
@@ -35006,7 +35006,7 @@
               "vi": "Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia.",
               "idea": "Lý do trực tiếp: Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia",
               "words": [
-                "health and environmental benefits"
+                "significant health and environmental benefits"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -35068,7 +35068,7 @@
               "vi": "Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia.",
               "idea": "Lý do trực tiếp: Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia",
               "words": [
-                "health and environmental benefits"
+                "significant health and environmental benefits"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -35269,7 +35269,7 @@
               "vi": "Bộ câu hỏi tiêu chuẩn có thể thiết lập mức hiểu biết tối thiểu chung về tín hiệu và vị trí di chuyển an toàn.",
               "idea": "Cơ chế: Bộ câu hỏi tiêu chuẩn có thể thiết lập mức hiểu biết tối thiểu chung về tín hiệu và vị trí di chuyển an toàn (ý chính)",
               "words": [
-                "signals and safe road"
+                "signals and safe road positioning"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -35515,7 +35515,7 @@
               "vi": "Bộ câu hỏi tiêu chuẩn có thể thiết lập mức hiểu biết tối thiểu chung về tín hiệu và vị trí di chuyển an toàn.",
               "idea": "Cơ chế: Bộ câu hỏi tiêu chuẩn có thể thiết lập mức hiểu biết tối thiểu chung về tín hiệu và vị trí di chuyển an toàn (ý chính)",
               "words": [
-                "signals and safe road"
+                "signals and safe road positioning"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -35567,7 +35567,7 @@
               "vi": "Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia.",
               "idea": "Lý do trực tiếp: Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia",
               "words": [
-                "health and environmental benefits"
+                "significant health and environmental benefits"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -35632,7 +35632,7 @@
               "vi": "Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia.",
               "idea": "Lý do trực tiếp: Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia",
               "words": [
-                "health and environmental benefits"
+                "significant health and environmental benefits"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -35694,7 +35694,7 @@
               "vi": "Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia.",
               "idea": "Lý do trực tiếp: Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia",
               "words": [
-                "health and environmental benefits"
+                "significant health and environmental benefits"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -35949,7 +35949,7 @@
               "vi": "Bộ câu hỏi tiêu chuẩn có thể thiết lập mức hiểu biết tối thiểu chung về tín hiệu và vị trí di chuyển an toàn.",
               "idea": "Cơ chế: Bộ câu hỏi tiêu chuẩn có thể thiết lập mức hiểu biết tối thiểu chung về tín hiệu và vị trí di chuyển an toàn (ý chính)",
               "words": [
-                "signals and safe road"
+                "signals and safe road positioning"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -36325,7 +36325,7 @@
               "vi": "Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia.",
               "idea": "Lý do trực tiếp: Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia",
               "words": [
-                "health and environmental benefits"
+                "significant health and environmental benefits"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -36389,7 +36389,7 @@
               "vi": "Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia.",
               "idea": "Lý do trực tiếp: Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia",
               "words": [
-                "health and environmental benefits"
+                "significant health and environmental benefits"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -36451,7 +36451,7 @@
               "vi": "Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia.",
               "idea": "Lý do trực tiếp: Đi xe đạp mang lại lợi ích sức khỏe và môi trường đáng kể, và việc thêm rào cản quan liêu có thể làm giảm sự tham gia",
               "words": [
-                "health and environmental benefits"
+                "significant health and environmental benefits"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -36657,7 +36657,7 @@
             "idea": "Khép lập luận: Nhìn chung, tôi hoàn toàn không đồng ý rằng người đi xe đạp nên phải vượt qua bài kiểm tra, vì hạ tầng an toàn và giáo dục chung xử lý rủi ro mà không thêm điều kiện tham gia đi xe đạp",
             "words": [
               "completely disagree",
-              "infrastructure and shared education"
+              "safer infrastructure and shared education"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
@@ -38784,7 +38784,7 @@
             "vi": "Bảo tàng nên giữ giáo dục là mục tiêu cốt lõi, đồng thời dùng cách trưng bày hấp dẫn, kể chuyện và trải nghiệm tương tác để việc học dễ tiếp cận và đáng nhớ hơn.",
             "idea": "Lập trường của bài: Bảo tàng nên giữ giáo dục là mục tiêu cốt lõi, đồng thời dùng cách trưng bày hấp dẫn, kể chuyện và trải nghiệm tương tác để việc học dễ tiếp cận và đáng nhớ hơn",
             "words": [
-              "storytelling and interactive experiences"
+              "engaging displays, storytelling and interactive experiences"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -39010,7 +39010,7 @@
               "vi": "Nếu trẻ sớm nhận ra nhịp điệu phức tạp hoặc cấu trúc không gian, năng khiếu ấy có thể giúp học nhanh hơn khi có hướng dẫn phù hợp.",
               "idea": "Cơ chế: Nếu trẻ sớm nhận ra nhịp điệu phức tạp hoặc cấu trúc không gian, năng khiếu ấy có thể giúp học nhanh hơn khi có hướng dẫn phù hợp",
               "words": [
-                "rhythms or spatial patterns"
+                "complex rhythms or spatial patterns"
               ],
               "mark": "S4",
               "title": "Cơ chế",
@@ -39573,7 +39573,7 @@
               "vi": "Nếu trẻ sớm nhận ra nhịp điệu phức tạp hoặc cấu trúc không gian, năng khiếu ấy có thể giúp học nhanh hơn khi có hướng dẫn phù hợp.",
               "idea": "Cơ chế: Nếu trẻ sớm nhận ra nhịp điệu phức tạp hoặc cấu trúc không gian, năng khiếu ấy có thể giúp học nhanh hơn khi có hướng dẫn phù hợp",
               "words": [
-                "rhythms or spatial patterns"
+                "complex rhythms or spatial patterns"
               ],
               "mark": "S4",
               "title": "Cơ chế",
@@ -40017,7 +40017,7 @@
               "vi": "Nếu trẻ sớm nhận ra nhịp điệu phức tạp hoặc cấu trúc không gian, năng khiếu ấy có thể giúp học nhanh hơn khi có hướng dẫn phù hợp.",
               "idea": "Cơ chế: Nếu trẻ sớm nhận ra nhịp điệu phức tạp hoặc cấu trúc không gian, năng khiếu ấy có thể giúp học nhanh hơn khi có hướng dẫn phù hợp",
               "words": [
-                "rhythms or spatial patterns"
+                "complex rhythms or spatial patterns"
               ],
               "mark": "S4",
               "title": "Cơ chế",
@@ -41636,7 +41636,7 @@
             "idea": "Lập trường của bài: Dù một số người cho rằng thể thao chỉ là hoạt động giải trí đối với một số người, tôi tin nó có vai trò quan trọng trong xã hội vì thúc đẩy sức khỏe thể chất, gắn kết xã hội và phát triển thanh thiếu niên",
             "words": [
               "important role in society",
-              "promotes physical health, social cohesion"
+              "promotes physical health, social cohesion and youth development"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -41646,16 +41646,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, sport has an important social role because its health, community and youth-development benefits extend beyond leisure. On balance, those wider benefits outweigh the view that sport is merely a leisure activity.",
-            "vi": "Xét tổng thể, thể thao có vai trò xã hội quan trọng vì lợi ích sức khỏe, cộng đồng và phát triển thanh thiếu niên vượt ra ngoài giải trí. Xét tổng thể, những lợi ích rộng hơn đó lớn hơn quan điểm cho rằng thể thao chỉ là hoạt động giải trí.",
-            "idea": "Khép lập luận: Lợi ích xã hội rộng hơn của thể thao lớn hơn quan điểm chỉ coi nó là giải trí",
+            "en": "On balance, sport has an important role in society because it promotes physical health, social cohesion and youth development, benefits that extend well beyond leisure.",
+            "vi": "Xét tổng thể, thể thao có vai trò quan trọng trong xã hội vì nó thúc đẩy sức khỏe thể chất, gắn kết xã hội và phát triển thanh niên, những lợi ích vượt xa giải trí.",
+            "idea": "Khép lập luận: thể thao có vai trò quan trọng trong xã hội nhờ sức khỏe, gắn kết, phát triển thanh niên",
             "words": [
-              "important social role",
-              "outweigh the view"
+              "important role in society",
+              "physical health, social cohesion and youth development"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, [nội dung] has an important social [nội dung] because its [nội dung], [nội dung] and youth-development benefits extend beyond [nội dung]. On balance, those wider benefits outweigh the view that [nội dung] is merely a [nội dung]."
+            "structure": "On balance, sport has an important role in [nội dung] because it promotes physical health, social cohesion and youth development, benefits that extend well beyond leisure."
           }
         },
         "route_labels": {
@@ -41681,7 +41681,7 @@
               "idea": "Luận điểm chính: thể thao có vai trò quan trọng vì thúc đẩy sức khỏe thể chất, gắn kết xã hội và phát triển thanh thiếu niên",
               "words": [
                 "important role in society",
-                "promotes physical health, social cohesion"
+                "promotes physical health, social cohesion and youth development"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -41745,7 +41745,7 @@
               "idea": "Luận điểm chính: thể thao có vai trò quan trọng vì thúc đẩy sức khỏe thể chất, gắn kết xã hội và phát triển thanh thiếu niên",
               "words": [
                 "important role in society",
-                "promotes physical health, social cohesion"
+                "promotes physical health, social cohesion and youth development"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -41808,7 +41808,7 @@
               "idea": "Luận điểm chính: thể thao có vai trò quan trọng vì thúc đẩy sức khỏe thể chất, gắn kết xã hội và phát triển thanh thiếu niên",
               "words": [
                 "important role in society",
-                "promotes physical health, social cohesion"
+                "promotes physical health, social cohesion and youth development"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -42918,7 +42918,7 @@
               "vi": "Xe buýt do chính quyền tổ chức có thể giúp trẻ từ gia đình không có ô tô đi học đều đặn, đồng thời giảm nhu cầu đưa đón riêng.",
               "idea": "Khía cạnh bổ sung: Xe buýt do chính quyền tổ chức có thể giúp trẻ từ gia đình không có ô tô đi học đều đặn, đồng thời giảm nhu cầu đưa đón riêng",
               "words": [
-                "give children"
+                "give children without a family car a regular journey"
               ],
               "mark": "S3",
               "title": "Khía cạnh bổ sung",
@@ -42943,7 +42943,7 @@
               "vi": "Xe buýt dùng chung có thể thay thế nhiều chuyến ô tô riêng nếu có đủ gia đình sử dụng và giờ chạy phù hợp.",
               "idea": "Cơ chế: Xe buýt dùng chung có thể thay thế nhiều chuyến ô tô riêng nếu có đủ gia đình sử dụng và giờ chạy phù hợp (ý chính)",
               "words": [
-                "replace several separate car"
+                "replace several separate car journeys"
               ],
               "mark": "S5",
               "title": "Cơ chế",
@@ -43125,7 +43125,7 @@
               "vi": "Xe buýt do chính quyền tổ chức có thể giúp trẻ từ gia đình không có ô tô đi học đều đặn, đồng thời giảm nhu cầu đưa đón riêng.",
               "idea": "Khía cạnh bổ sung: Xe buýt do chính quyền tổ chức có thể giúp trẻ từ gia đình không có ô tô đi học đều đặn, đồng thời giảm nhu cầu đưa đón riêng",
               "words": [
-                "give children"
+                "give children without a family car a regular journey"
               ],
               "mark": "S3",
               "title": "Khía cạnh bổ sung",
@@ -43137,7 +43137,7 @@
               "vi": "Xe buýt dùng chung có thể thay thế nhiều chuyến ô tô riêng nếu có đủ gia đình sử dụng và giờ chạy phù hợp.",
               "idea": "Cơ chế: Xe buýt dùng chung có thể thay thế nhiều chuyến ô tô riêng nếu có đủ gia đình sử dụng và giờ chạy phù hợp (ý chính)",
               "words": [
-                "replace several separate car"
+                "replace several separate car journeys"
               ],
               "mark": "S4",
               "title": "Cơ chế",
@@ -43463,7 +43463,7 @@
               "vi": "Xe buýt do chính quyền tổ chức có thể giúp trẻ từ gia đình không có ô tô đi học đều đặn, đồng thời giảm nhu cầu đưa đón riêng.",
               "idea": "Khía cạnh bổ sung: Xe buýt do chính quyền tổ chức có thể giúp trẻ từ gia đình không có ô tô đi học đều đặn, đồng thời giảm nhu cầu đưa đón riêng",
               "words": [
-                "give children"
+                "give children without a family car a regular journey"
               ],
               "mark": "S3",
               "title": "Khía cạnh bổ sung",
@@ -43475,7 +43475,7 @@
               "vi": "Xe buýt dùng chung có thể thay thế nhiều chuyến ô tô riêng nếu có đủ gia đình sử dụng và giờ chạy phù hợp.",
               "idea": "Cơ chế: Xe buýt dùng chung có thể thay thế nhiều chuyến ô tô riêng nếu có đủ gia đình sử dụng và giờ chạy phù hợp (ý chính)",
               "words": [
-                "replace several separate car"
+                "replace several separate car journeys"
               ],
               "mark": "S4",
               "title": "Cơ chế",
@@ -43590,7 +43590,7 @@
               "vi": "Cách phân chia trách nhiệm hợp lý nhất tùy thuộc từng hành trình: xe đưa đón công cộng có cơ sở khi an toàn, khoảng cách hoặc chi phí tạo ra rào cản, chứ không cần thay thế mọi chuyến đưa đón mà gia đình vẫn đảm đương được.",
               "idea": "Tổng hợp hai phía: Cách phân chia trách nhiệm hợp lý nhất tùy thuộc từng hành trình: xe đưa đón công cộng có cơ sở khi an toàn, khoảng cách hoặc chi phí tạo ra rào cản, chứ không cần thay thế mọi chuyến đưa đón mà gia đình vẫn đảm đương được",
               "words": [
-                "replacing every manageable family"
+                "replacing every manageable family school run"
               ],
               "mark": "S6",
               "title": "Tổng hợp hai phía",
@@ -43678,7 +43678,7 @@
               "vi": "Cách phân chia trách nhiệm hợp lý nhất tùy thuộc từng hành trình: xe đưa đón công cộng có cơ sở khi an toàn, khoảng cách hoặc chi phí tạo ra rào cản, chứ không cần thay thế mọi chuyến đưa đón mà gia đình vẫn đảm đương được.",
               "idea": "Tổng hợp hai phía: Cách phân chia trách nhiệm hợp lý nhất tùy thuộc từng hành trình: xe đưa đón công cộng có cơ sở khi an toàn, khoảng cách hoặc chi phí tạo ra rào cản, chứ không cần thay thế mọi chuyến đưa đón mà gia đình vẫn đảm đương được",
               "words": [
-                "replacing every manageable family"
+                "replacing every manageable family school run"
               ],
               "mark": "S7",
               "title": "Tổng hợp hai phía",
@@ -43766,7 +43766,7 @@
               "vi": "Tội phạm mạng, đánh cắp danh tính và gian lận trực tuyến đã phát triển nhanh chóng, cho phép tội phạm nhắm mục tiêu nạn nhân xuyên biên giới một cách ẩn danh.",
               "idea": "Tội phạm mạng tăng nhanh, nhắm nạn nhân xuyên biên giới ẩn danh",
               "words": [
-                "identity theft, and online fraud",
+                "Cybercrime, identity theft, and online fraud",
                 "online fraud",
                 "target victims across borders"
               ],
@@ -43918,7 +43918,7 @@
               "vi": "Điều tra viên có thể phải thu thập hồ sơ từ nhiều nhà cung cấp và hệ thống pháp luật trước khi liên kết tài khoản với một cá nhân.",
               "idea": "Hệ quả: Điều tra viên có thể phải thu thập hồ sơ từ nhiều nhà cung cấp và hệ thống pháp luật trước khi liên kết tài khoản với một cá nhân (ý chính)",
               "words": [
-                "several providers"
+                "several providers and jurisdictions"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -44034,7 +44034,7 @@
               "vi": "Hồ sơ số được chia sẻ có thể cho thấy khiếu nại ở các địa điểm khác nhau liên quan đến cùng tài khoản thanh toán hoặc thiết bị.",
               "idea": "Cơ chế: Hồ sơ số được chia sẻ có thể cho thấy khiếu nại ở các địa điểm khác nhau liên quan đến cùng tài khoản thanh toán hoặc thiết bị (ý chính)",
               "words": [
-                "same payment account"
+                "same payment account or device"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -44176,7 +44176,7 @@
             "vi": "Xét tổng thể, công cụ công nghệ có thể tăng hiệu quả giám sát, phát hiện và phòng ngừa; tôi coi lợi ích này là quan trọng hơn khi có biện pháp bảo vệ trước những hình thức phạm tội mới.",
             "idea": "Công cụ công nghệ có thể tăng hiệu quả giám sát, phát hiện và phòng ngừa; tôi coi lợi ích này là quan trọng hơn khi có biện pháp bảo vệ trước những hình thức phạm tội mới",
             "words": [
-              "detection and prevention"
+              "monitoring, detection and prevention"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
@@ -44291,7 +44291,7 @@
               "vi": "Hồ sơ số được chia sẻ có thể cho thấy khiếu nại ở các địa điểm khác nhau liên quan đến cùng tài khoản thanh toán hoặc thiết bị.",
               "idea": "Cơ chế: Hồ sơ số được chia sẻ có thể cho thấy khiếu nại ở các địa điểm khác nhau liên quan đến cùng tài khoản thanh toán hoặc thiết bị (ý chính)",
               "words": [
-                "same payment account"
+                "same payment account or device"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -44568,7 +44568,7 @@
               "vi": "Điều tra viên có thể phải thu thập hồ sơ từ nhiều nhà cung cấp và hệ thống pháp luật trước khi liên kết tài khoản với một cá nhân.",
               "idea": "Hệ quả: Điều tra viên có thể phải thu thập hồ sơ từ nhiều nhà cung cấp và hệ thống pháp luật trước khi liên kết tài khoản với một cá nhân (ý chính)",
               "words": [
-                "several providers"
+                "several providers and jurisdictions"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -44741,7 +44741,7 @@
               "vi": "Hồ sơ số được chia sẻ có thể cho thấy khiếu nại ở các địa điểm khác nhau liên quan đến cùng tài khoản thanh toán hoặc thiết bị.",
               "idea": "Cơ chế: Hồ sơ số được chia sẻ có thể cho thấy khiếu nại ở các địa điểm khác nhau liên quan đến cùng tài khoản thanh toán hoặc thiết bị (ý chính)",
               "words": [
-                "same payment account"
+                "same payment account or device"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -44869,7 +44869,7 @@
               "vi": "Tội phạm mạng, đánh cắp danh tính và gian lận trực tuyến đã phát triển nhanh chóng, cho phép tội phạm nhắm mục tiêu nạn nhân xuyên biên giới một cách ẩn danh.",
               "idea": "Tội phạm mạng tăng nhanh, nhắm nạn nhân xuyên biên giới ẩn danh",
               "words": [
-                "identity theft, and online fraud",
+                "Cybercrime, identity theft, and online fraud",
                 "online fraud",
                 "target victims across borders"
               ],
@@ -45049,7 +45049,7 @@
               "vi": "Điều tra viên có thể phải thu thập hồ sơ từ nhiều nhà cung cấp và hệ thống pháp luật trước khi liên kết tài khoản với một cá nhân.",
               "idea": "Hệ quả: Điều tra viên có thể phải thu thập hồ sơ từ nhiều nhà cung cấp và hệ thống pháp luật trước khi liên kết tài khoản với một cá nhân (ý chính)",
               "words": [
-                "several providers"
+                "several providers and jurisdictions"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -45997,7 +45997,7 @@
             "vi": "Dù một số người cho rằng đăng cai một sự kiện thể thao quốc tế mang lại lợi ích kinh tế và văn hoá đáng kể cho nước chủ nhà, tôi tin chắc rằng tác động tiêu cực của việc đăng cai một sự kiện thể thao quốc tế đáng kể hơn lợi ích của nó.",
             "idea": "Lập trường của bài: Dù một số người cho rằng đăng cai một sự kiện thể thao quốc tế mang lại lợi ích kinh tế và văn hoá đáng kể cho nước chủ nhà, tôi tin chắc rằng tác động tiêu cực của việc đăng cai một sự kiện thể thao quốc tế đáng kể hơn lợi ích của nó",
             "words": [
-              "economic and cultural advantages"
+              "significant economic and cultural advantages"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -47120,16 +47120,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, governments bear the main responsibility: they should ensure citizens have access to healthy food and lifestyles by changing the conditions that make healthy choices possible at scale, because individual effort cannot overcome unaffordable food or unsafe environments.",
-            "vi": "Xét tổng thể, chính phủ chịu trách nhiệm chính: họ nên bảo đảm công dân tiếp cận thực phẩm và lối sống lành mạnh bằng cách thay đổi điều kiện để lựa chọn lành mạnh khả thi ở quy mô lớn, vì nỗ lực cá nhân không thể vượt qua thực phẩm quá đắt hay môi trường không an toàn.",
-            "idea": "Khép lập luận: chính phủ chịu trách nhiệm chính vì nỗ lực cá nhân không vượt được thực phẩm đắt, môi trường không an toàn",
+            "en": "On balance, governments should ensure that citizens have access to healthy food and lifestyles, because individuals cannot take responsibility for daily choices when healthy food is unaffordable or their environment is unsafe; once that access is secured, everyday diet and activity remain each person's own responsibility.",
+            "vi": "Xét tổng thể, chính phủ nên bảo đảm công dân tiếp cận được thực phẩm và lối sống lành mạnh, vì cá nhân không thể chịu trách nhiệm về lựa chọn hằng ngày khi thực phẩm lành mạnh quá đắt hoặc môi trường của họ không an toàn; khi khả năng tiếp cận ấy đã được bảo đảm, ăn uống và vận động hằng ngày vẫn là trách nhiệm của chính mỗi người.",
+            "idea": "Khép lập luận: chính phủ bảo đảm tiếp cận thực phẩm và lối sống lành mạnh; cá nhân vẫn chịu trách nhiệm lựa chọn ăn uống, vận động hằng ngày",
             "words": [
-              "governments bear the main responsibility",
-              "cannot overcome unaffordable food"
+              "ensure that citizens have access to healthy food and lifestyles",
+              "remain each person's own responsibility"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, governments bear the main responsibility: they should ensure citizens have access to healthy [nội dung] and lifestyles by changing the conditions that make healthy choices possible at scale, because individual effort cannot overcome unaffordable food or unsafe environments."
+            "structure": "On balance, governments should ensure that citizens have access to healthy [nội dung] and lifestyles, because individuals cannot take responsibility for daily choices when healthy food is unaffordable or their environment is unsafe; once that access is secured, everyday diet and activity remain each person's own responsibility."
           }
         },
         "route_labels": {
@@ -48466,7 +48466,7 @@
               "vi": "Người ủng hộ sách in cho rằng sách in vẫn đóng vai trò quan trọng nhờ trải nghiệm đọc trực tiếp, khả năng dùng không cần thiết bị và ý nghĩa văn hóa.",
               "idea": "Luận điểm chính: Người ủng hộ sách in cho rằng sách in vẫn đóng vai trò quan trọng nhờ trải nghiệm đọc trực tiếp, khả năng dùng không cần thiết bị và ý nghĩa văn hóa",
               "words": [
-                "device-free access and cultural significance"
+                "physical reading experience, device-free access and cultural significance"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -48530,7 +48530,7 @@
               "vi": "Người ủng hộ sách in cho rằng sách in vẫn đóng vai trò quan trọng nhờ trải nghiệm đọc trực tiếp, khả năng dùng không cần thiết bị và ý nghĩa văn hóa.",
               "idea": "Luận điểm chính: Người ủng hộ sách in cho rằng sách in vẫn đóng vai trò quan trọng nhờ trải nghiệm đọc trực tiếp, khả năng dùng không cần thiết bị và ý nghĩa văn hóa",
               "words": [
-                "device-free access and cultural significance"
+                "physical reading experience, device-free access and cultural significance"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -48605,16 +48605,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe electronic books make printed copies unnecessary for most purposes because readers can store and search large collections at lower distribution costs.",
-              "vi": "Tôi cho rằng sách điện tử khiến bản in không còn cần thiết cho hầu hết mục đích, vì độc giả có thể lưu trữ và tìm kiếm bộ sưu tập lớn với chi phí phân phối thấp hơn.",
-              "idea": "Sách điện tử mạnh ở lưu trữ, truy cập và chi phí phân phối",
+              "en": "I believe electronic books make printed copies unnecessary, because readers can store and search large collections at lower distribution costs.",
+              "vi": "Tôi tin sách điện tử khiến bản in trở nên không cần thiết, vì người đọc có thể lưu trữ và tìm kiếm bộ sưu tập lớn với chi phí phân phối thấp hơn.",
+              "idea": "Luận điểm chính: sách điện tử khiến bản in không cần thiết nhờ lưu trữ, tìm kiếm rẻ hơn",
               "words": [
-                "store and search large collections",
+                "make printed copies unnecessary",
                 "lower distribution costs"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe electronic books make printed copies unnecessary for most purposes because readers can store and search [tính từ bổ nghĩa] collections at lower [nội dung] costs."
+              "structure": "I believe electronic [nội dung] make printed copies unnecessary, because readers can store and search large collections at lower distribution costs."
             },
             "b2s2": {
               "section": "body2",
@@ -48748,30 +48748,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While some value printed books for their physical reading experience and device-free access, I believe electronic storage makes printed books unnecessary for most purposes because writing can be stored, searched and distributed electronically.",
-            "vi": "Dù một số người coi trọng sách in vì trải nghiệm đọc trực tiếp và khả năng dùng không cần thiết bị, tôi tin lưu trữ điện tử khiến sách in không còn cần thiết cho hầu hết mục đích, vì văn bản có thể được lưu trữ, tìm kiếm và phân phối bằng phương tiện điện tử.",
-            "idea": "Lập trường của bài: Dù một số người coi trọng sách in vì trải nghiệm đọc trực tiếp và khả năng dùng không cần thiết bị, tôi tin lưu trữ điện tử khiến sách in không còn cần thiết cho hầu hết mục đích, vì văn bản có thể được lưu trữ, tìm kiếm và phân phối bằng phương tiện điện tử",
+            "en": "While some value printed books for their physical reading experience and device-free access, I believe printed books are not necessary in the digital era, because all writing can be stored, searched and distributed electronically.",
+            "vi": "Dù một số người coi trọng sách in vì trải nghiệm đọc vật lý và khả năng tiếp cận không cần thiết bị, tôi tin sách in không còn cần thiết trong kỷ nguyên số, vì mọi văn bản đều có thể được lưu trữ, tìm kiếm và phân phối điện tử.",
+            "idea": "Lập trường của bài: sách in không còn cần thiết trong kỷ nguyên số vì văn bản lưu trữ, tìm kiếm, phân phối điện tử được",
             "words": [
-              "device-free access"
+              "printed books are not necessary in the digital era",
+              "stored, searched and distributed electronically"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While some value printed books for their physical reading experience and [nội dung], I believe electronic [nội dung] makes printed books unnecessary for most purposes because writing can be stored, searched and distributed electronically."
+            "structure": "While some value printed [nội dung] for their physical reading experience and device-free access, I believe printed books are not necessary in the digital era, because all writing can be stored, searched and distributed electronically."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, electronic formats make printed copies unnecessary for most purposes because storage, search and distribution are cheaper and faster, even though printed books still serve important educational and cultural functions.",
-            "vi": "Xét tổng thể, định dạng điện tử khiến bản in không còn cần thiết cho hầu hết mục đích vì lưu trữ, tìm kiếm và phân phối rẻ và nhanh hơn, dù sách in vẫn phục vụ những chức năng giáo dục và văn hoá quan trọng.",
-            "idea": "Bản in không còn cần cho hầu hết mục đích, nhưng còn chức năng giáo dục/văn hoá",
+            "en": "On balance, printed books are not necessary in the digital era: electronic storage, search and distribution do everything print once did, faster and more cheaply, so keeping printed copies is now a preference rather than a need.",
+            "vi": "Xét tổng thể, sách in không còn cần thiết trong kỷ nguyên số: lưu trữ, tìm kiếm và phân phối điện tử làm được mọi điều sách in từng làm, nhanh và rẻ hơn, nên giữ bản in nay là sở thích chứ không phải nhu cầu.",
+            "idea": "Khép lập luận: sách in không còn cần thiết; giữ bản in là sở thích, không phải nhu cầu",
             "words": [
-              "unnecessary for most purposes",
-              "educational and cultural functions"
+              "not necessary in the digital era",
+              "a preference rather than a need"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, electronic formats make printed copies unnecessary for most purposes because [nội dung], search and [nội dung] are cheaper and faster, even though printed books still serve important educational and cultural functions."
+            "structure": "On balance, printed [nội dung] are not necessary in the digital era: electronic storage, search and distribution do everything print once did, faster and more cheaply, so keeping printed copies is now a preference rather than a need."
           }
         },
         "route_labels": {
@@ -49249,7 +49250,7 @@
               "vi": "Người ủng hộ sách in cho rằng sách in vẫn đóng vai trò quan trọng nhờ trải nghiệm đọc trực tiếp, khả năng dùng không cần thiết bị và ý nghĩa văn hóa.",
               "idea": "Luận điểm chính: Người ủng hộ sách in cho rằng sách in vẫn đóng vai trò quan trọng nhờ trải nghiệm đọc trực tiếp, khả năng dùng không cần thiết bị và ý nghĩa văn hóa",
               "words": [
-                "device-free access and cultural significance"
+                "physical reading experience, device-free access and cultural significance"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -49338,7 +49339,7 @@
               "vi": "Người ủng hộ sách in cho rằng sách in vẫn đóng vai trò quan trọng nhờ trải nghiệm đọc trực tiếp, khả năng dùng không cần thiết bị và ý nghĩa văn hóa.",
               "idea": "Luận điểm chính: Người ủng hộ sách in cho rằng sách in vẫn đóng vai trò quan trọng nhờ trải nghiệm đọc trực tiếp, khả năng dùng không cần thiết bị và ý nghĩa văn hóa",
               "words": [
-                "device-free access and cultural significance"
+                "physical reading experience, device-free access and cultural significance"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -49415,7 +49416,7 @@
               "vi": "Người ủng hộ sách in cho rằng sách in vẫn đóng vai trò quan trọng nhờ trải nghiệm đọc trực tiếp, khả năng dùng không cần thiết bị và ý nghĩa văn hóa.",
               "idea": "Luận điểm chính: Người ủng hộ sách in cho rằng sách in vẫn đóng vai trò quan trọng nhờ trải nghiệm đọc trực tiếp, khả năng dùng không cần thiết bị và ý nghĩa văn hóa",
               "words": [
-                "device-free access and cultural significance"
+                "physical reading experience, device-free access and cultural significance"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -49919,7 +49920,7 @@
               "vi": "Người có thiết bị, kết nối và kỹ năng phù hợp có thể tiếp cận thêm cơ hội kinh tế, quan hệ xã hội và kiến thức.",
               "idea": "Hệ quả: Người có thiết bị, kết nối và kỹ năng phù hợp có thể tiếp cận thêm cơ hội kinh tế, quan hệ xã hội và kiến thức",
               "words": [
-                "connectivity and skills"
+                "suitable devices, connectivity and skills"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -50617,7 +50618,7 @@
               "vi": "Người có thiết bị, kết nối và kỹ năng phù hợp có thể tiếp cận thêm cơ hội kinh tế, quan hệ xã hội và kiến thức.",
               "idea": "Hệ quả: Người có thiết bị, kết nối và kỹ năng phù hợp có thể tiếp cận thêm cơ hội kinh tế, quan hệ xã hội và kiến thức",
               "words": [
-                "connectivity and skills"
+                "suitable devices, connectivity and skills"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -51444,7 +51445,7 @@
               "vi": "Người có thiết bị, kết nối và kỹ năng phù hợp có thể tiếp cận thêm cơ hội kinh tế, quan hệ xã hội và kiến thức.",
               "idea": "Hệ quả: Người có thiết bị, kết nối và kỹ năng phù hợp có thể tiếp cận thêm cơ hội kinh tế, quan hệ xã hội và kiến thức",
               "words": [
-                "connectivity and skills"
+                "suitable devices, connectivity and skills"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -53483,7 +53484,7 @@
               "vi": "Hoạt động kinh tế bổ sung có thể mở rộng cơ sở thuế mà từ đó chính phủ tài trợ trường học, phòng khám và hạ tầng cơ bản.",
               "idea": "Hoạt động thêm mở cơ sở thuế cho trường/phòng khám",
               "words": [
-                "the tax",
+                "the tax base",
                 "basic infrastructure"
               ],
               "mark": "S3",
@@ -58580,8 +58581,8 @@
           "intro1": {
             "section": "intro",
             "en": "Environmental problems, it is argued, should be tackled by an international body rather than by individual national governments.",
-            "vi": "Các vấn đề môi trường, theo một quan điểm, nên được xử lý bởi một cơ quan quốc tế thay vì từng chính phủ quốc gia.",
-            "idea": "Diễn đạt lại đề: Các vấn đề môi trường, theo một quan điểm, nên được xử lý bởi một cơ quan quốc tế thay vì từng chính phủ quốc gia",
+            "vi": "Có ý kiến cho rằng các vấn đề môi trường nên được xử lý bởi một cơ quan quốc tế thay vì từng chính phủ quốc gia.",
+            "idea": "Diễn đạt lại đề: có ý kiến cho rằng vấn đề môi trường nên do cơ quan quốc tế xử lý thay vì từng chính phủ quốc gia",
             "words": [
               "Environmental problems",
               "international body"
@@ -59018,8 +59019,8 @@
           "intro1": {
             "section": "intro",
             "en": "Environmental problems, it is argued, should be tackled by an international body rather than by individual national governments.",
-            "vi": "Các vấn đề môi trường, theo một quan điểm, nên được xử lý bởi một cơ quan quốc tế thay vì từng chính phủ quốc gia.",
-            "idea": "Diễn đạt lại đề: Các vấn đề môi trường, theo một quan điểm, nên được xử lý bởi một cơ quan quốc tế thay vì từng chính phủ quốc gia",
+            "vi": "Có ý kiến cho rằng các vấn đề môi trường nên được xử lý bởi một cơ quan quốc tế thay vì từng chính phủ quốc gia.",
+            "idea": "Diễn đạt lại đề: có ý kiến cho rằng vấn đề môi trường nên do cơ quan quốc tế xử lý thay vì từng chính phủ quốc gia",
             "words": [
               "Environmental problems",
               "international body"
@@ -59736,7 +59737,7 @@
               "vi": "Khi không gian, thời lượng phát sóng và nhân lực hạn chế, ưu tiên tin vì tính tích cực có thể làm giảm nguồn lực dành cho những vấn đề nghiêm trọng nhưng khó chịu cần được điều tra.",
               "idea": "Lý do trực tiếp: Khi không gian, thời lượng phát sóng và nhân lực hạn chế, ưu tiên tin vì tính tích cực có thể làm giảm nguồn lực dành cho những vấn đề nghiêm trọng nhưng khó chịu cần được điều tra",
               "words": [
-                "airtime and staffing",
+                "space, airtime and staffing",
                 "problems requiring investigation"
               ],
               "mark": "S2",
@@ -60565,7 +60566,7 @@
               "vi": "Chẳng hạn, điều tra việc dùng sai ngân sách trường học có thể khiến phụ huynh và kiểm toán viên độc lập chú ý đến các khoản bất thường.",
               "idea": "Minh họa: Điều tra việc dùng sai ngân sách trường học có thể khiến phụ huynh và kiểm toán viên độc lập chú ý đến các khoản bất thường",
               "words": [
-                "investigation into misuse of school"
+                "investigation into misuse of school funds"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -60682,7 +60683,7 @@
             "idea": "Hoàn toàn không đồng ý tăng tin tích cực như mục tiêu biên tập",
             "words": [
               "completely disagree",
-              "accuracy and scrutiny of power"
+              "public importance, accuracy and scrutiny of power"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
@@ -60906,7 +60907,7 @@
               "idea": "Phim/bản ghi làm bối cảnh và sinh hoạt quá khứ hiện rõ để học",
               "words": [
                 "make settings, activities and social interaction visible",
-                "activities and social interaction"
+                "settings, activities and social interaction"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -60972,7 +60973,7 @@
               "idea": "Phim/bản ghi làm bối cảnh và sinh hoạt quá khứ hiện rõ để học",
               "words": [
                 "make settings, activities and social interaction visible",
-                "activities and social interaction"
+                "settings, activities and social interaction"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -61035,7 +61036,7 @@
               "idea": "Phim/bản ghi làm bối cảnh và sinh hoạt quá khứ hiện rõ để học",
               "words": [
                 "make settings, activities and social interaction visible",
-                "activities and social interaction"
+                "settings, activities and social interaction"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -62885,7 +62886,7 @@
               "vi": "Các lớp ngoại ngữ bắt buộc cũng tiêu tốn thời gian có thể dành cho các môn học mà học sinh thể hiện khả năng và hứng thú mạnh hơn.",
               "idea": "Lý do bổ sung: Các lớp ngoại ngữ bắt buộc cũng tiêu tốn thời gian có thể dành cho các môn học mà học sinh thể hiện khả năng và hứng thú mạnh hơn (ý chính)",
               "words": [
-                "Compulsory language",
+                "Compulsory language classes",
                 "stronger abilities"
               ],
               "mark": "S3",
@@ -65498,7 +65499,7 @@
             "vi": "Dù một số người nhấn mạnh ảnh hưởng trực tiếp của nội dung đối với hành vi, tôi tin thời lượng có ảnh hưởng lớn hơn vì xem quá lâu có thể lấn át ngủ, vận động và giao tiếp ngay cả khi chương trình phù hợp độ tuổi.",
             "idea": "Lập trường của bài: Dù một số người nhấn mạnh ảnh hưởng trực tiếp của nội dung đối với hành vi, tôi tin thời lượng có ảnh hưởng lớn hơn vì xem quá lâu có thể lấn át ngủ, vận động và giao tiếp ngay cả khi chương trình phù hợp độ tuổi",
             "words": [
-              "exercise and social contact"
+              "sleep, exercise and social contact"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -66965,7 +66966,7 @@
               "vi": "Những cam kết này đem lại quan hệ, trách nhiệm và thành tựu vẫn có giá trị ngay cả khi công việc được trả lương kết thúc.",
               "idea": "Cơ chế: Những cam kết này đem lại quan hệ, trách nhiệm và thành tựu vẫn có giá trị ngay cả khi công việc được trả lương kết thúc",
               "words": [
-                "give people relationships"
+                "give people relationships, responsibilities and achievements"
               ],
               "mark": "S4",
               "title": "Cơ chế",
@@ -67450,7 +67451,7 @@
               "vi": "Những cam kết này đem lại quan hệ, trách nhiệm và thành tựu vẫn có giá trị ngay cả khi công việc được trả lương kết thúc.",
               "idea": "Cơ chế: Những cam kết này đem lại quan hệ, trách nhiệm và thành tựu vẫn có giá trị ngay cả khi công việc được trả lương kết thúc",
               "words": [
-                "give people relationships"
+                "give people relationships, responsibilities and achievements"
               ],
               "mark": "S4",
               "title": "Cơ chế",
@@ -67883,7 +67884,7 @@
               "vi": "Các nghề kỹ thuật, nghề số và khởi nghiệp quả thực có thể cho khởi đầu nhanh hơn một tấm bằng.",
               "idea": "Lựa chọn thay thế khởi đầu nhanh hơn",
               "words": [
-                "offer a quicker"
+                "offer a quicker start than a degree"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -70037,7 +70038,7 @@
               "idea": "Cơ chế: Bằng cách cung cấp dịch vụ giới thiệu việc làm, tư vấn và nhà ở chuyển tiếp, chính phủ có thể giúp cựu tù nhân xây dựng lại cuộc sống",
               "words": [
                 "transitional housing",
-                "offering job"
+                "offering job placement services"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -70216,7 +70217,7 @@
             "vi": "Tái phạm do cả kỳ thị, loại trừ và thiếu nhà ở hoặc việc làm sau khi ra tù, lẫn phục hồi chưa đủ trong tù; vì vậy chính phủ nên kết hợp giáo dục và điều trị trong tù với hỗ trợ việc làm, nhà ở và tái hòa nhập sau khi thả.",
             "idea": "Hai nguyên nhân, giải pháp tương ứng",
             "words": [
-              "stigma, exclusion",
+              "stigma, exclusion and lack of housing or work after release",
               "inadequate rehabilitation",
               "reintegration support"
             ],
@@ -71767,7 +71768,7 @@
               "vi": "Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung.",
               "idea": "Lý do trực tiếp: Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung",
               "words": [
-                "crime, and social instability",
+                "severe health problems, crime, and social instability",
                 "linked to severe health problems"
               ],
               "mark": "S2",
@@ -71833,7 +71834,7 @@
               "vi": "Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung.",
               "idea": "Lý do trực tiếp: Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung",
               "words": [
-                "crime, and social instability",
+                "severe health problems, crime, and social instability",
                 "linked to severe health problems"
               ],
               "mark": "S2",
@@ -71896,7 +71897,7 @@
               "vi": "Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung.",
               "idea": "Lý do trực tiếp: Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung",
               "words": [
-                "crime, and social instability",
+                "severe health problems, crime, and social instability",
                 "linked to severe health problems"
               ],
               "mark": "S2",
@@ -72018,7 +72019,7 @@
               "vi": "Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung.",
               "idea": "Lý do trực tiếp: Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung",
               "words": [
-                "crime, and social instability",
+                "severe health problems, crime, and social instability",
                 "linked to severe health problems"
               ],
               "mark": "S2",
@@ -72085,7 +72086,7 @@
               "vi": "Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung.",
               "idea": "Lý do trực tiếp: Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung",
               "words": [
-                "crime, and social instability",
+                "severe health problems, crime, and social instability",
                 "linked to severe health problems"
               ],
               "mark": "S2",
@@ -72149,7 +72150,7 @@
               "vi": "Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung.",
               "idea": "Lý do trực tiếp: Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung",
               "words": [
-                "crime, and social instability",
+                "severe health problems, crime, and social instability",
                 "linked to severe health problems"
               ],
               "mark": "S2",
@@ -72477,7 +72478,7 @@
               "vi": "Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung.",
               "idea": "Lý do trực tiếp: Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung",
               "words": [
-                "crime, and social instability",
+                "severe health problems, crime, and social instability",
                 "linked to severe health problems"
               ],
               "mark": "S2",
@@ -72543,7 +72544,7 @@
               "vi": "Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung.",
               "idea": "Lý do trực tiếp: Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung",
               "words": [
-                "crime, and social instability",
+                "severe health problems, crime, and social instability",
                 "linked to severe health problems"
               ],
               "mark": "S2",
@@ -72606,7 +72607,7 @@
               "vi": "Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung.",
               "idea": "Lý do trực tiếp: Vô gia cư có liên quan đến các vấn đề sức khỏe nghiêm trọng, tội phạm và bất ổn xã hội, ảnh hưởng không chỉ cá nhân mà cả xã hội nói chung",
               "words": [
-                "crime, and social instability",
+                "severe health problems, crime, and social instability",
                 "linked to severe health problems"
               ],
               "mark": "S2",
@@ -73872,7 +73873,7 @@
               "vi": "Giao thông đường bộ cũng là nguồn phát thải lớn vì phục vụ khối lượng đi lại và vận chuyển rộng, nên không thể bỏ qua khi thiết kế chính sách môi trường.",
               "idea": "Lý do trực tiếp: Giao thông đường bộ cũng là nguồn phát thải lớn vì phục vụ khối lượng đi lại và vận chuyển rộng, nên không thể bỏ qua khi thiết kế chính sách môi trường",
               "words": [
-                "freight demand"
+                "travel and freight demand"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -73949,7 +73950,7 @@
               "vi": "Giao thông đường bộ cũng là nguồn phát thải lớn vì phục vụ khối lượng đi lại và vận chuyển rộng, nên không thể bỏ qua khi thiết kế chính sách môi trường.",
               "idea": "Lý do trực tiếp: Giao thông đường bộ cũng là nguồn phát thải lớn vì phục vụ khối lượng đi lại và vận chuyển rộng, nên không thể bỏ qua khi thiết kế chính sách môi trường",
               "words": [
-                "freight demand"
+                "travel and freight demand"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -74012,7 +74013,7 @@
               "vi": "Giao thông đường bộ cũng là nguồn phát thải lớn vì phục vụ khối lượng đi lại và vận chuyển rộng, nên không thể bỏ qua khi thiết kế chính sách môi trường.",
               "idea": "Lý do trực tiếp: Giao thông đường bộ cũng là nguồn phát thải lớn vì phục vụ khối lượng đi lại và vận chuyển rộng, nên không thể bỏ qua khi thiết kế chính sách môi trường",
               "words": [
-                "freight demand"
+                "travel and freight demand"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -74024,7 +74025,7 @@
               "vi": "Tiêu chuẩn xe sạch hơn và hạ tầng sạc có thể giảm phát thải từ những hành trình người dân khó tránh.",
               "idea": "Cơ chế: Tiêu chuẩn xe sạch hơn và hạ tầng sạc có thể giảm phát thải từ những hành trình người dân khó tránh (ý chính)",
               "words": [
-                "reduce emissions from journeys"
+                "reduce emissions from journeys that people cannot reasonably avoid"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -74414,7 +74415,7 @@
               "vi": "Việc chuyển nhu cầu ổn định từ chuyến bay ngắn sang tàu có thể giúp đơn vị vận hành có cơ sở tăng chuyến và năng lực phục vụ.",
               "idea": "Cơ chế: Việc chuyển nhu cầu ổn định từ chuyến bay ngắn sang tàu có thể giúp đơn vị vận hành có cơ sở tăng chuyến và năng lực phục vụ (ý chính)",
               "words": [
-                "give operators"
+                "give operators stronger grounds to improve rail frequency and capacity"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -74587,7 +74588,7 @@
               "vi": "Giao thông đường bộ cũng là nguồn phát thải lớn vì phục vụ khối lượng đi lại và vận chuyển rộng, nên không thể bỏ qua khi thiết kế chính sách môi trường.",
               "idea": "Lý do trực tiếp: Giao thông đường bộ cũng là nguồn phát thải lớn vì phục vụ khối lượng đi lại và vận chuyển rộng, nên không thể bỏ qua khi thiết kế chính sách môi trường",
               "words": [
-                "freight demand"
+                "travel and freight demand"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -74663,7 +74664,7 @@
               "vi": "Giao thông đường bộ cũng là nguồn phát thải lớn vì phục vụ khối lượng đi lại và vận chuyển rộng, nên không thể bỏ qua khi thiết kế chính sách môi trường.",
               "idea": "Lý do trực tiếp: Giao thông đường bộ cũng là nguồn phát thải lớn vì phục vụ khối lượng đi lại và vận chuyển rộng, nên không thể bỏ qua khi thiết kế chính sách môi trường",
               "words": [
-                "freight demand"
+                "travel and freight demand"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -74725,7 +74726,7 @@
               "vi": "Giao thông đường bộ cũng là nguồn phát thải lớn vì phục vụ khối lượng đi lại và vận chuyển rộng, nên không thể bỏ qua khi thiết kế chính sách môi trường.",
               "idea": "Lý do trực tiếp: Giao thông đường bộ cũng là nguồn phát thải lớn vì phục vụ khối lượng đi lại và vận chuyển rộng, nên không thể bỏ qua khi thiết kế chính sách môi trường",
               "words": [
-                "freight demand"
+                "travel and freight demand"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -74737,7 +74738,7 @@
               "vi": "Tiêu chuẩn xe sạch hơn và hạ tầng sạc có thể giảm phát thải từ những hành trình người dân khó tránh.",
               "idea": "Cơ chế: Tiêu chuẩn xe sạch hơn và hạ tầng sạc có thể giảm phát thải từ những hành trình người dân khó tránh (ý chính)",
               "words": [
-                "reduce emissions from journeys"
+                "reduce emissions from journeys that people cannot reasonably avoid"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -75150,7 +75151,7 @@
               "vi": "Một vận động viên trẻ có thể trở nên kỷ luật hơn khi theo dõi một nhân vật thể thao nổi tiếng với việc luyện tập đều đặn và sự kiên trì.",
               "idea": "Minh họa: Một vận động viên trẻ có thể trở nên kỷ luật hơn khi theo dõi một nhân vật thể thao nổi tiếng với việc luyện tập đều đặn và sự kiên trì (ý chính)",
               "words": [
-                "training and resilience",
+                "consistent training and resilience",
                 "young athlete"
               ],
               "mark": "S5",
@@ -79007,7 +79008,7 @@
               "vi": "Khu nhà ở khó tiếp nhận đông cư dân an toàn nếu đường sá, nước và giao thông công cộng không đáp ứng.",
               "idea": "Cơ chế: Khu nhà ở khó tiếp nhận đông cư dân an toàn nếu đường sá, nước và giao thông công cộng không đáp ứng",
               "words": [
-                "water services and public transport"
+                "roads, water services and public transport"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -79256,7 +79257,7 @@
               "vi": "Khu nhà ở khó tiếp nhận đông cư dân an toàn nếu đường sá, nước và giao thông công cộng không đáp ứng.",
               "idea": "Cơ chế: Khu nhà ở khó tiếp nhận đông cư dân an toàn nếu đường sá, nước và giao thông công cộng không đáp ứng",
               "words": [
-                "water services and public transport"
+                "roads, water services and public transport"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -79511,17 +79512,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Government action is essential, but it cannot solve city housing shortages alone; private and community providers are also necessary contributors. I largely disagree that only government action can solve housing shortages.",
-            "vi": "Hành động của chính phủ thiết yếu, nhưng không thể một mình giải quyết thiếu nhà đô thị; nhà cung cấp tư nhân và cộng đồng cũng là bên đóng góp cần thiết. Tôi phần lớn không đồng ý rằng chỉ hành động của chính phủ mới giải quyết được tình trạng thiếu nhà ở.",
-            "idea": "Không chỉ chính phủ: cần tư nhân và cộng đồng",
+            "en": "Overall, I largely disagree that only government action can solve housing shortages: government action is essential, but private developers and community providers are also necessary contributors.",
+            "vi": "Nhìn chung, tôi phần lớn không đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu nhà ở: hành động của chính phủ thiết yếu, nhưng nhà phát triển tư nhân và nhà cung cấp cộng đồng cũng là bên đóng góp cần thiết.",
+            "idea": "Khép lập luận: phần lớn không đồng ý chỉ chính phủ giải quyết được thiếu nhà; tư nhân và cộng đồng cũng cần thiết",
             "words": [
-              "cannot solve city housing shortages",
               "largely disagree",
-              "can solve housing shortages"
+              "also necessary contributors"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Government [nội dung] is essential, but it cannot solve [nội dung] housing shortages alone; private and [nội dung] providers are also necessary contributors. I largely disagree that only government [nội dung] can solve housing shortages."
+            "structure": "Overall, I largely disagree that only government [nội dung] can solve housing shortages: government action is essential, but private developers and community providers are also necessary contributors."
           }
         },
         "route_labels": {
@@ -79747,7 +79747,7 @@
               "vi": "Hợp tác xã nhà ở và các tổ chức phi lợi nhuận có thể tổ chức mô hình sở hữu chung hoặc cho thuê dưới giá thị trường cho hộ thu nhập hạn chế.",
               "idea": "Lý do trực tiếp: Hợp tác xã nhà ở và các tổ chức phi lợi nhuận có thể tổ chức mô hình sở hữu chung hoặc cho thuê dưới giá thị trường cho hộ thu nhập hạn chế (ý chính)",
               "words": [
-                "organise shared ownership"
+                "organise shared ownership or below-market rentals"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -79811,7 +79811,7 @@
               "vi": "Hợp tác xã nhà ở và các tổ chức phi lợi nhuận có thể tổ chức mô hình sở hữu chung hoặc cho thuê dưới giá thị trường cho hộ thu nhập hạn chế.",
               "idea": "Lý do trực tiếp: Hợp tác xã nhà ở và các tổ chức phi lợi nhuận có thể tổ chức mô hình sở hữu chung hoặc cho thuê dưới giá thị trường cho hộ thu nhập hạn chế (ý chính)",
               "words": [
-                "organise shared ownership"
+                "organise shared ownership or below-market rentals"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -79885,16 +79885,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I oppose relying on governments alone because private supply and community initiatives can complement public programmes; solving housing shortages requires collaboration among several contributors. I completely disagree that only governments can solve housing shortages.",
-            "vi": "Tôi phản đối việc chỉ dựa vào chính phủ vì nguồn cung tư nhân và các sáng kiến cộng đồng có thể bổ sung cho chương trình công; giải quyết thiếu nhà cần sự hợp tác giữa nhiều bên. Tôi hoàn toàn không đồng ý rằng chỉ chính phủ có thể giải quyết thiếu nhà.",
-            "idea": "Khép lập luận: Tôi phản đối việc chỉ dựa vào chính phủ vì nguồn cung tư nhân và các sáng kiến cộng đồng có thể bổ sung cho chương trình công; giải quyết thiếu nhà cần sự hợp tác giữa nhiều bên. Tôi hoàn toàn không đồng ý rằng chỉ chính phủ có thể giải quyết thiếu nhà",
+            "en": "Overall, I completely disagree that only governments can solve housing shortages, because private supply and community initiatives can complement public programmes and an effective strategy needs several contributors.",
+            "vi": "Nhìn chung, tôi hoàn toàn không đồng ý rằng chỉ chính phủ mới giải quyết được thiếu nhà ở, vì nguồn cung tư nhân và sáng kiến cộng đồng có thể bổ sung chương trình công và một chiến lược hiệu quả cần nhiều bên đóng góp.",
+            "idea": "Khép lập luận: hoàn toàn không đồng ý chỉ chính phủ giải quyết được thiếu nhà; cần nhiều bên đóng góp",
             "words": [
               "completely disagree",
-              "community initiatives"
+              "needs several contributors"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I oppose relying on governments alone because private supply and [nội dung] initiatives can complement public programmes; solving housing shortages requires collaboration among several contributors. I completely disagree that only governments can solve housing shortages."
+            "structure": "Overall, I completely disagree that only governments can solve housing [nội dung], because private supply and community initiatives can complement public programmes and an effective strategy needs several contributors."
           }
         },
         "route_labels": {
@@ -80278,7 +80278,7 @@
               "vi": "Tin nhắn văn bản loại bỏ giọng điệu, nét mặt và khoảng lặng, vì vậy những người phụ thuộc vào chúng ít có cơ hội luyện tập việc đọc các tín hiệu dẫn dắt một cuộc trò chuyện thực sự.",
               "idea": "Cơ chế: Tin nhắn văn bản loại bỏ giọng điệu, nét mặt và khoảng lặng, vì vậy những người phụ thuộc vào chúng ít có cơ hội luyện tập việc đọc các tín hiệu dẫn dắt một cuộc trò chuyện thực sự",
               "words": [
-                "facial expression and pauses",
+                "tone of voice, facial expression and pauses",
                 "guide a real conversation"
               ],
               "mark": "S3",
@@ -80550,16 +80550,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I do not consider people generally to be losing face-to-face ability because many work and relationship settings still provide regular practice, although excessive device use can reduce these opportunities. I largely disagree that people are generally losing this ability.",
-            "vi": "Tôi không cho rằng con người nói chung đang mất khả năng giao tiếp trực tiếp vì nhiều tình huống công việc và quan hệ vẫn tạo sự luyện tập thường xuyên, dù dùng thiết bị quá nhiều có thể giảm cơ hội này. Tôi phần lớn không đồng ý rằng mọi người nói chung đang mất khả năng này.",
-            "idea": "Khép lập luận: Tôi không cho rằng con người nói chung đang mất khả năng giao tiếp trực tiếp vì nhiều tình huống công việc và quan hệ vẫn tạo sự luyện tập thường xuyên, dù dùng thiết bị quá nhiều có thể giảm cơ hội này. Tôi phần lớn không đồng ý rằng mọi người nói chung đang mất khả năng này",
+            "en": "Overall, I largely disagree that people are generally losing the ability to communicate face to face, because work, education and personal relationships still provide regular in-person practice, even though excessive device use can reduce those opportunities.",
+            "vi": "Nhìn chung, tôi phần lớn không đồng ý rằng con người nói chung đang mất khả năng giao tiếp trực tiếp, vì công việc, giáo dục và quan hệ cá nhân vẫn tạo cơ hội thực hành trực tiếp thường xuyên, dù dùng thiết bị quá mức có thể giảm những cơ hội ấy.",
+            "idea": "Khép lập luận: phần lớn không đồng ý con người đang mất khả năng giao tiếp trực tiếp; công việc, học tập, quan hệ vẫn cho thực hành trực tiếp",
             "words": [
               "largely disagree",
-              "regular practice"
+              "regular in-person practice"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I do not consider people generally to be losing [nội dung] because many work and [nội dung] settings still provide regular practice, although excessive [nội dung] use can reduce these opportunities. I largely disagree that people are generally losing this [nội dung]."
+            "structure": "Overall, I largely disagree that people are generally losing the ability to communicate face to face, because work, education and personal relationships still provide regular in-person [nội dung], even though excessive device use can reduce those opportunities."
           }
         },
         "route_labels": {
@@ -80873,16 +80873,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I reject the claim that people are generally losing face-to-face ability because devices can facilitate meetings and important situations still require live interpersonal skills. I completely disagree that digital devices generally make people lose face-to-face skills.",
-            "vi": "Tôi bác bỏ ý kiến rằng con người nhìn chung đang mất khả năng giao tiếp trực tiếp, vì thiết bị có thể hỗ trợ gặp mặt và những tình huống quan trọng vẫn cần kỹ năng tương tác trực tiếp. Tôi hoàn toàn không đồng ý rằng thiết bị số nhìn chung khiến con người mất kỹ năng giao tiếp trực tiếp.",
-            "idea": "Khép lập luận: Tôi bác bỏ ý kiến rằng con người nhìn chung đang mất khả năng giao tiếp trực tiếp, vì thiết bị có thể hỗ trợ gặp mặt và những tình huống quan trọng vẫn cần kỹ năng tương tác trực tiếp. Tôi hoàn toàn không đồng ý rằng thiết bị số nhìn chung khiến con người mất kỹ năng giao tiếp trực tiếp",
+            "en": "Overall, I completely disagree that digital devices generally make people lose face-to-face skills, because devices can help arrange real meetings and important situations still require live interpersonal skills.",
+            "vi": "Nhìn chung, tôi hoàn toàn không đồng ý rằng thiết bị số nói chung khiến con người mất kỹ năng giao tiếp trực tiếp, vì thiết bị có thể giúp sắp xếp gặp gỡ thật và những tình huống quan trọng vẫn đòi hỏi kỹ năng giao tiếp trực tiếp.",
+            "idea": "Khép lập luận: hoàn toàn không đồng ý thiết bị số làm mất kỹ năng trực tiếp; thiết bị giúp hẹn gặp, tình huống quan trọng vẫn cần giao tiếp trực tiếp",
             "words": [
               "completely disagree",
-              "generally losing face-to-face ability"
+              "live interpersonal skills"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I reject the claim that people are generally losing [nội dung] because devices can facilitate meetings and important situations still require live interpersonal skills. I completely disagree that digital devices generally make people lose [nội dung] skills."
+            "structure": "Overall, I completely disagree that digital [nội dung] generally make people lose face-to-face skills, because devices can help arrange real meetings and important situations still require live interpersonal skills."
           }
         },
         "route_labels": {
@@ -83468,15 +83468,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe children should be taught recycling and waste avoidance at school, where organised lessons can reach pupils from many backgrounds, reinforced by practice at home.",
-              "vi": "Tôi tin trẻ nên được dạy tái chế và tránh lãng phí ở trường, nơi các bài học có hệ thống có thể đến với học sinh từ nhiều hoàn cảnh khác nhau, được củng cố qua thực hành ở nhà.",
-              "idea": "Luận điểm chính: Tôi tin trẻ nên được dạy tái chế và tránh lãng phí ở trường, nơi các bài học có hệ thống có thể đến với học sinh từ nhiều hoàn cảnh khác nhau, được củng cố qua thực hành ở nhà",
+              "en": "I believe children should be taught recycling and waste avoidance at school, where organised lessons can reach pupils from many backgrounds on equal terms.",
+              "vi": "Tôi tin trẻ em nên được dạy tái chế và tránh lãng phí ở trường, nơi bài học bài bản đến được với học sinh từ nhiều hoàn cảnh trên cơ sở bình đẳng.",
+              "idea": "Luận điểm chính: dạy tái chế, tránh lãng phí ở trường, bài bản và bình đẳng cho mọi hoàn cảnh",
               "words": [
-                "organised lessons"
+                "taught recycling and waste avoidance at school",
+                "on equal terms"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe children should be taught recycling and waste [nội dung] at [nội dung], where organised lessons can reach pupils from many backgrounds, reinforced by practice at [nội dung]."
+              "structure": "I believe children should be taught recycling and waste avoidance at [nội dung], where organised lessons can reach pupils from many backgrounds on equal terms."
             },
             "b2s2": {
               "section": "body2",
@@ -83523,7 +83524,7 @@
               "idea": "Thùng có nhãn → tách rác hằng ngày ở trường",
               "words": [
                 "labelled bins",
-                "plastic and food waste"
+                "paper, plastic and food waste"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -83533,15 +83534,16 @@
           "g7_n27_de82_view_a_stronger_body2_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe children should be taught recycling and waste avoidance at school, where organised lessons can reach pupils from many backgrounds, reinforced by practice at home.",
-              "vi": "Tôi tin trẻ nên được dạy tái chế và tránh lãng phí ở trường, nơi các bài học có hệ thống có thể đến với học sinh từ nhiều hoàn cảnh khác nhau, được củng cố qua thực hành ở nhà.",
-              "idea": "Luận điểm chính: Tôi tin trẻ nên được dạy tái chế và tránh lãng phí ở trường, nơi các bài học có hệ thống có thể đến với học sinh từ nhiều hoàn cảnh khác nhau, được củng cố qua thực hành ở nhà",
+              "en": "I believe children should be taught recycling and waste avoidance at school, where organised lessons can reach pupils from many backgrounds on equal terms.",
+              "vi": "Tôi tin trẻ em nên được dạy tái chế và tránh lãng phí ở trường, nơi bài học bài bản đến được với học sinh từ nhiều hoàn cảnh trên cơ sở bình đẳng.",
+              "idea": "Luận điểm chính: dạy tái chế, tránh lãng phí ở trường, bài bản và bình đẳng cho mọi hoàn cảnh",
               "words": [
-                "organised lessons"
+                "taught recycling and waste avoidance at school",
+                "on equal terms"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe children should be taught recycling and waste [nội dung] at [nội dung], where organised lessons can reach pupils from many backgrounds, reinforced by practice at [nội dung]."
+              "structure": "I believe children should be taught recycling and waste avoidance at [nội dung], where organised lessons can reach pupils from many backgrounds on equal terms."
             },
             "b2s2": {
               "section": "body2",
@@ -83611,30 +83613,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although families model everyday waste habits, I believe children should be taught recycling and waste avoidance at school because schools can provide organised lessons to children from a wide range of backgrounds, reinforced by practice at home.",
-            "vi": "Dù gia đình làm gương qua thói quen xử lý rác hằng ngày, tôi tin trẻ nên được dạy tái chế và tránh lãng phí ở trường vì trường học có thể tổ chức bài học có hệ thống cho trẻ từ nhiều hoàn cảnh, được củng cố bằng thực hành ở nhà.",
-            "idea": "Lập trường của bài: Trẻ nên được dạy tái chế và tránh lãng phí ở trường vì trường học tổ chức bài học có hệ thống",
+            "en": "Although families model everyday waste habits, I believe children should be taught recycling and waste avoidance at school, because only schools can give organised lessons to children from a wide range of backgrounds on equal terms.",
+            "vi": "Dù gia đình làm mẫu thói quen rác thải hằng ngày, tôi tin trẻ em nên được dạy tái chế và tránh lãng phí ở trường, vì chỉ trường học mới có thể dạy bài bản cho trẻ từ nhiều hoàn cảnh khác nhau trên cơ sở bình đẳng.",
+            "idea": "Lập trường của bài: dạy tái chế, tránh lãng phí ở trường vì chỉ trường dạy bài bản, bình đẳng cho mọi hoàn cảnh",
             "words": [
-              "should be taught recycling",
-              "can provide organised lessons"
+              "taught recycling and waste avoidance at school",
+              "on equal terms"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although families model [nội dung] waste habits, I believe children should be taught recycling and waste [nội dung] at [nội dung] because schools can provide organised lessons to children from a [nội dung] range of backgrounds, reinforced by practice at [nội dung]."
+            "structure": "Although families model everyday waste habits, I believe children should be taught recycling and waste avoidance at [nội dung], because only schools can give organised lessons to children from a wide range of backgrounds on equal terms."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, schools are well placed to teach recycling systematically to children from varied backgrounds, although families help form and reinforce everyday waste habits.",
-            "vi": "Xét tổng thể, trường học có ưu thế trong việc dạy tái chế có hệ thống cho trẻ từ nhiều hoàn cảnh, dù gia đình giúp hình thành và củng cố thói quen xử lý rác hằng ngày.",
-            "idea": "Khép lập luận: Xét tổng thể, trường học có ưu thế trong việc dạy tái chế có hệ thống cho trẻ từ nhiều hoàn cảnh, dù gia đình giúp hình thành và củng cố thói quen xử lý rác hằng ngày",
+            "en": "On balance, children should be taught recycling and waste avoidance at school, where systematic lessons reach every child whatever waste habits they happen to see at home.",
+            "vi": "Xét tổng thể, trẻ em nên được dạy tái chế và tránh lãng phí ở trường, nơi bài học hệ thống đến được với mọi trẻ bất kể thói quen rác thải các em thấy ở nhà.",
+            "idea": "Khép lập luận: dạy tái chế, tránh lãng phí ở trường để bài học hệ thống đến với mọi trẻ",
             "words": [
-              "varied backgrounds"
+              "taught recycling and waste avoidance at school",
+              "systematic lessons reach every child"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, schools are well placed to teach recycling systematically to children from varied backgrounds, although families help form and reinforce [nội dung] waste habits."
+            "structure": "On balance, children should be taught recycling and waste avoidance at [nội dung], where systematic lessons reach every child whatever waste habits they happen to see at home."
           }
         },
         "route_labels": {
@@ -85957,16 +85960,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Schools should teach financial literacy so every student has an opportunity to develop practical money skills, although curriculum time is limited and families also shape habits. I largely agree that schools should teach financial literacy so every student can develop practical money skills.",
-            "vi": "Trường học nên dạy kiến thức tài chính để mọi học sinh có cơ hội xây dựng kỹ năng dùng tiền thực tế, dù thời lượng chương trình có hạn và gia đình cũng định hình thói quen. Tôi phần lớn đồng ý trường nên dạy hiểu biết tài chính để mọi học sinh phát triển kỹ năng tiền bạc thực tế.",
-            "idea": "Khép lập luận: Trường học nên dạy kiến thức tài chính để mọi học sinh có cơ hội xây dựng kỹ năng dùng tiền thực tế, dù thời lượng chương trình có hạn và gia đình cũng định hình thói quen. Tôi phần lớn đồng ý trường nên dạy hiểu biết tài chính để mọi học sinh phát triển kỹ năng tiền bạc thực tế",
+            "en": "Overall, I largely agree that schools should teach financial literacy so every student can develop practical money skills, although curriculum time is limited and families also shape money habits.",
+            "vi": "Nhìn chung, tôi phần lớn đồng ý rằng trường học nên dạy hiểu biết tài chính để mọi học sinh phát triển kỹ năng tiền bạc thực tế, dù thời lượng chương trình hạn chế và gia đình cũng định hình thói quen tiền bạc.",
+            "idea": "Khép lập luận: phần lớn đồng ý trường dạy hiểu biết tài chính cho mọi học sinh, dù thời lượng hạn chế",
             "words": [
               "largely agree",
-              "financial literacy"
+              "practical money skills"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Schools should teach financial [nội dung] so every student has an [nội dung] to develop practical [nội dung] skills, although [nội dung] is limited and families also shape habits. I largely agree that schools should teach financial [nội dung] so every student can develop practical [nội dung] skills."
+            "structure": "Overall, I largely agree that schools should teach financial [nội dung] so every student can develop practical money skills, although curriculum time is limited and families also shape money habits."
           }
         },
         "route_labels": {
@@ -86716,17 +86719,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Practical financial education belongs in school because it prepares all students to manage money independently, and curriculum time must be found for it. I completely agree that schools should teach practical financial education to all students.",
-            "vi": "Giáo dục tài chính thực tiễn nên có trong trường học vì nó chuẩn bị cho mọi học sinh quản lý tiền một cách độc lập, và phải dành thời gian trong chương trình cho môn này. Tôi hoàn toàn đồng ý rằng trường học nên dạy giáo dục tài chính thực tế cho mọi học sinh.",
-            "idea": "Khép lập luận: Giáo dục tài chính thực tiễn nên có trong trường học vì nó chuẩn bị cho mọi học sinh quản lý tiền một cách độc lập, và phải dành thời gian trong chương trình cho môn này. Tôi hoàn toàn đồng ý rằng trường học nên dạy giáo dục tài chính thực tế cho mọi học sinh",
+            "en": "Overall, I completely agree that schools should teach practical financial education to all students, because it prepares them to manage money independently and curriculum time must be found for it.",
+            "vi": "Nhìn chung, tôi hoàn toàn đồng ý rằng trường học nên dạy giáo dục tài chính thực tế cho mọi học sinh, vì nó chuẩn bị cho các em quản lý tiền độc lập và phải tìm được thời lượng chương trình cho nó.",
+            "idea": "Khép lập luận: hoàn toàn đồng ý dạy giáo dục tài chính thực tế cho mọi học sinh",
             "words": [
               "completely agree",
-              "financial education",
-              "manage money"
+              "manage money independently"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Practical financial [nội dung] belongs in [nội dung] because it prepares all students to manage [nội dung] independently, and [nội dung] must be found for it. I completely agree that schools should teach practical financial [nội dung] to all students."
+            "structure": "Overall, I completely agree that schools should teach practical financial [nội dung] to all students, because it prepares them to manage money independently and curriculum time must be found for it."
           }
         },
         "route_labels": {
@@ -87437,7 +87439,7 @@
               "vi": "Tài trợ học phí ở ngành thiếu nhân lực có thể tạo lộ trình khả thi vào đào tạo nghề chuyên môn tốn kém cho sinh viên đủ năng lực từ gia đình thu nhập thấp.",
               "idea": "Khía cạnh bổ sung: Tài trợ học phí ở ngành thiếu nhân lực có thể tạo lộ trình khả thi vào đào tạo nghề chuyên môn tốn kém cho sinh viên đủ năng lực từ gia đình thu nhập thấp (ý chính)",
               "words": [
-                "give qualified students"
+                "give qualified students from lower-income homes a viable route into costly professional training"
               ],
               "mark": "S3",
               "title": "Khía cạnh bổ sung",
@@ -87632,7 +87634,7 @@
               "vi": "Tài trợ học phí ở ngành thiếu nhân lực có thể tạo lộ trình khả thi vào đào tạo nghề chuyên môn tốn kém cho sinh viên đủ năng lực từ gia đình thu nhập thấp.",
               "idea": "Khía cạnh bổ sung: Tài trợ học phí ở ngành thiếu nhân lực có thể tạo lộ trình khả thi vào đào tạo nghề chuyên môn tốn kém cho sinh viên đủ năng lực từ gia đình thu nhập thấp (ý chính)",
               "words": [
-                "give qualified students"
+                "give qualified students from lower-income homes a viable route into costly professional training"
               ],
               "mark": "S3",
               "title": "Khía cạnh bổ sung",
@@ -89230,7 +89232,7 @@
               "vi": "Công cụ số có thể tạo bài học linh hoạt và tiết kiệm chi phí cho người có thiết bị, kết nối cùng sự hỗ trợ phù hợp, dù mức tiếp cận không giống nhau.",
               "idea": "Lý do trực tiếp: Công cụ số có thể tạo bài học linh hoạt và tiết kiệm chi phí cho người có thiết bị, kết nối cùng sự hỗ trợ phù hợp, dù mức tiếp cận không giống nhau",
               "words": [
-                "devices, connectivity and support"
+                "suitable devices, connectivity and support"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -89293,7 +89295,7 @@
               "vi": "Công cụ số có thể tạo bài học linh hoạt và tiết kiệm chi phí cho người có thiết bị, kết nối cùng sự hỗ trợ phù hợp, dù mức tiếp cận không giống nhau.",
               "idea": "Lý do trực tiếp: Công cụ số có thể tạo bài học linh hoạt và tiết kiệm chi phí cho người có thiết bị, kết nối cùng sự hỗ trợ phù hợp, dù mức tiếp cận không giống nhau",
               "words": [
-                "devices, connectivity and support"
+                "suitable devices, connectivity and support"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -89355,7 +89357,7 @@
               "vi": "Công cụ số có thể tạo bài học linh hoạt và tiết kiệm chi phí cho người có thiết bị, kết nối cùng sự hỗ trợ phù hợp, dù mức tiếp cận không giống nhau.",
               "idea": "Lý do trực tiếp: Công cụ số có thể tạo bài học linh hoạt và tiết kiệm chi phí cho người có thiết bị, kết nối cùng sự hỗ trợ phù hợp, dù mức tiếp cận không giống nhau",
               "words": [
-                "devices, connectivity and support"
+                "suitable devices, connectivity and support"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -89476,7 +89478,7 @@
               "vi": "Công cụ số có thể tạo bài học linh hoạt và tiết kiệm chi phí cho người có thiết bị, kết nối cùng sự hỗ trợ phù hợp, dù mức tiếp cận không giống nhau.",
               "idea": "Lý do trực tiếp: Công cụ số có thể tạo bài học linh hoạt và tiết kiệm chi phí cho người có thiết bị, kết nối cùng sự hỗ trợ phù hợp, dù mức tiếp cận không giống nhau",
               "words": [
-                "devices, connectivity and support"
+                "suitable devices, connectivity and support"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -89541,7 +89543,7 @@
               "vi": "Công cụ số có thể tạo bài học linh hoạt và tiết kiệm chi phí cho người có thiết bị, kết nối cùng sự hỗ trợ phù hợp, dù mức tiếp cận không giống nhau.",
               "idea": "Lý do trực tiếp: Công cụ số có thể tạo bài học linh hoạt và tiết kiệm chi phí cho người có thiết bị, kết nối cùng sự hỗ trợ phù hợp, dù mức tiếp cận không giống nhau",
               "words": [
-                "devices, connectivity and support"
+                "suitable devices, connectivity and support"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -89604,7 +89606,7 @@
               "vi": "Công cụ số có thể tạo bài học linh hoạt và tiết kiệm chi phí cho người có thiết bị, kết nối cùng sự hỗ trợ phù hợp, dù mức tiếp cận không giống nhau.",
               "idea": "Lý do trực tiếp: Công cụ số có thể tạo bài học linh hoạt và tiết kiệm chi phí cho người có thiết bị, kết nối cùng sự hỗ trợ phù hợp, dù mức tiếp cận không giống nhau",
               "words": [
-                "devices, connectivity and support"
+                "suitable devices, connectivity and support"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -89884,16 +89886,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I do not expect face-to-face classes to disappear by 2050 because they retain a role in supervised practice and personal support, although technology will continue to change education. I largely disagree that face-to-face classroom teaching will disappear by 2050.",
-            "vi": "Tôi không cho rằng lớp học trực tiếp sẽ biến mất vào năm 2050 vì nó vẫn có vai trò trong thực hành có giám sát và hỗ trợ cá nhân, dù công nghệ sẽ tiếp tục thay đổi giáo dục. Tôi phần lớn không đồng ý dạy học trực tiếp trên lớp sẽ biến mất vào 2050.",
-            "idea": "Khép lập luận: Tôi không cho rằng lớp học trực tiếp sẽ biến mất vào năm 2050 vì nó vẫn có vai trò trong thực hành có giám sát và hỗ trợ cá nhân, dù công nghệ sẽ tiếp tục thay đổi giáo dục. Tôi phần lớn không đồng ý dạy học trực tiếp trên lớp sẽ biến mất vào 2050",
+            "en": "Overall, I largely disagree that face-to-face classroom teaching will disappear by 2050, because it retains a role in supervised practice, social learning and personal support, although technology will continue to change education.",
+            "vi": "Nhìn chung, tôi phần lớn không đồng ý rằng dạy học trực tiếp trong lớp sẽ biến mất vào năm 2050, vì nó vẫn giữ vai trò trong thực hành có giám sát, học tập xã hội và hỗ trợ cá nhân, dù công nghệ sẽ tiếp tục thay đổi giáo dục.",
+            "idea": "Khép lập luận: phần lớn không đồng ý lớp trực tiếp biến mất năm 2050; vẫn cần thực hành giám sát, học xã hội, hỗ trợ cá nhân",
             "words": [
               "largely disagree",
-              "supervised practice"
+              "supervised practice, social learning and personal support"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I do not expect [nội dung] classes to disappear by 2050 because they retain a [nội dung] in supervised practice and personal support, although [nội dung] will continue to change [nội dung]. I largely disagree that [nội dung] teaching will disappear by 2050."
+            "structure": "Overall, I largely disagree that face-to-face classroom teaching will disappear by 2050, because it retains a role in supervised practice, social learning and personal support, although technology will continue to change [nội dung]."
           }
         },
         "route_labels": {
@@ -90030,7 +90032,7 @@
               "vi": "Giáo viên khi đó có thể kịp thời động viên và giải thích theo nhu cầu của học sinh trước khi khó khăn nhỏ trở thành trở ngại kéo dài.",
               "idea": "Hệ quả: Giáo viên khi đó có thể kịp thời động viên và giải thích theo nhu cầu của học sinh trước khi khó khăn nhỏ trở thành trở ngại kéo dài (ý chính)",
               "words": [
-                "offer timely reassurance"
+                "offer timely reassurance and tailored explanations"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -90332,16 +90334,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Face-to-face classes will not disappear by 2050 because on-site support, equipment-based practice and social interaction still give them a lasting role. I completely disagree that face-to-face classes will disappear by 2050.",
-            "vi": "Lớp học trực tiếp sẽ không biến mất vào năm 2050 vì hỗ trợ tại chỗ, thực hành dùng thiết bị và tương tác xã hội vẫn tạo vai trò lâu dài cho nó. Tôi hoàn toàn không đồng ý rằng lớp học trực tiếp sẽ biến mất vào năm 2050.",
-            "idea": "Khép lập luận: Lớp học trực tiếp sẽ không biến mất vào năm 2050 vì hỗ trợ tại chỗ, thực hành dùng thiết bị và tương tác xã hội vẫn tạo vai trò lâu dài cho nó. Tôi hoàn toàn không đồng ý rằng lớp học trực tiếp sẽ biến mất vào năm 2050",
+            "en": "Overall, I completely disagree that face-to-face classes will disappear by 2050, because on-site support, equipment-based practice and social interaction still give them a lasting role.",
+            "vi": "Nhìn chung, tôi hoàn toàn không đồng ý rằng lớp học trực tiếp sẽ biến mất vào năm 2050, vì hỗ trợ tại chỗ, thực hành với thiết bị và tương tác xã hội vẫn cho chúng vai trò lâu dài.",
+            "idea": "Khép lập luận: hoàn toàn không đồng ý lớp trực tiếp biến mất năm 2050; hỗ trợ tại chỗ, thực hành thiết bị, tương tác xã hội còn vai trò lâu dài",
             "words": [
               "completely disagree",
-              "equipment-based practice"
+              "a lasting role"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "[nội dung] classes will not disappear by 2050 because [nội dung] support, equipment-based practice and social [nội dung] still give them a lasting [nội dung]. I completely disagree that [nội dung] classes will disappear by 2050."
+            "structure": "Overall, I completely disagree that face-to-face [nội dung] will disappear by 2050, because on-site support, equipment-based practice and social interaction still give them a lasting role."
           }
         },
         "route_labels": {
@@ -92100,7 +92102,7 @@
             "vi": "Với các ngoại lệ hợp lý và giao thông công cộng tốt, trung tâm thành phố phần lớn không có ô tô vì vậy có thể mang lại không khí sạch hơn, đường phố an toàn hơn và chất lượng cuộc sống tốt hơn.",
             "idea": "Khép lập luận: Với các ngoại lệ hợp lý và giao thông công cộng tốt, trung tâm thành phố phần lớn không có ô tô vì vậy có thể mang lại không khí sạch hơn, đường phố an toàn hơn và chất lượng cuộc sống tốt hơn",
             "words": [
-              "cleaner air, safer streets",
+              "cleaner air, safer streets and a better quality of life",
               "largely car-free centres",
               "public transport"
             ],
@@ -92713,7 +92715,7 @@
             "vi": "Tôi hoàn toàn đồng ý rằng trung tâm phần lớn không ô tô có thể mang lại lợi ích môi trường và xã hội lớn, đồng thời lượng người đi bộ tăng còn có thể hỗ trợ cửa hàng và quán cà phê địa phương.",
             "idea": "Lập trường của bài: Tôi hoàn toàn đồng ý rằng trung tâm phần lớn không ô tô có thể mang lại lợi ích môi trường và xã hội lớn, đồng thời lượng người đi bộ tăng còn có thể hỗ trợ cửa hàng và quán cà phê địa phương",
             "words": [
-              "environmental and social benefits",
+              "substantial environmental and social benefits",
               "largely car-free"
             ],
             "mark": "S2",
@@ -94006,7 +94008,7 @@
               "vi": "Ví dụ, phòng khám huyện có đủ điều dưỡng có thể đo huyết áp định kỳ cho người hiện phải đi nhiều giờ mới được tư vấn.",
               "idea": "Minh họa: Phòng khám huyện có đủ điều dưỡng có thể đo huyết áp định kỳ cho người hiện phải đi nhiều giờ mới được tư vấn",
               "words": [
-                "offer regular blood-pressure"
+                "offer regular blood-pressure screening"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -94266,7 +94268,7 @@
               "vi": "Ví dụ, phòng khám huyện có đủ điều dưỡng có thể đo huyết áp định kỳ cho người hiện phải đi nhiều giờ mới được tư vấn.",
               "idea": "Minh họa: Phòng khám huyện có đủ điều dưỡng có thể đo huyết áp định kỳ cho người hiện phải đi nhiều giờ mới được tư vấn",
               "words": [
-                "offer regular blood-pressure"
+                "offer regular blood-pressure screening"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -96359,7 +96361,7 @@
               "vi": "Ngân sách cho câu lạc bộ trong trường, sân chơi địa phương và huấn luyện giá rẻ có thể gỡ bớt những rào cản thực tế đối với gia đình không đủ khả năng chi trả dịch vụ tư.",
               "idea": "Cơ chế: Ngân sách cho câu lạc bộ trong trường, sân chơi địa phương và huấn luyện giá rẻ có thể gỡ bớt những rào cản thực tế đối với gia đình không đủ khả năng chi trả dịch vụ tư",
               "words": [
-                "pitches and low-cost coaching"
+                "school clubs, local pitches and low-cost coaching"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -97886,7 +97888,7 @@
               "vi": "Tuổi thọ chủ yếu phụ thuộc di truyền, điều kiện sống và tiếp cận chăm sóc y tế, nên chế độ ăn và tập luyện không thể thiết yếu đối với nó.",
               "idea": "Tuổi thọ do di truyền/hoàn cảnh/y tế",
               "words": [
-                "genetics, living conditions",
+                "genetics, living conditions and access to medical care",
                 "access to medical care"
               ],
               "mark": "S1",
@@ -97953,7 +97955,7 @@
               "vi": "Tuổi thọ chủ yếu phụ thuộc di truyền, điều kiện sống và tiếp cận chăm sóc y tế, nên chế độ ăn và tập luyện không thể thiết yếu đối với nó.",
               "idea": "Tuổi thọ do di truyền/hoàn cảnh/y tế",
               "words": [
-                "genetics, living conditions",
+                "genetics, living conditions and access to medical care",
                 "access to medical care"
               ],
               "mark": "S1",
@@ -98021,7 +98023,7 @@
               "vi": "Tuổi thọ chủ yếu phụ thuộc di truyền, điều kiện sống và tiếp cận chăm sóc y tế, nên chế độ ăn và tập luyện không thể thiết yếu đối với nó.",
               "idea": "Tuổi thọ do di truyền/hoàn cảnh/y tế",
               "words": [
-                "genetics, living conditions",
+                "genetics, living conditions and access to medical care",
                 "access to medical care"
               ],
               "mark": "S1",
@@ -99250,7 +99252,7 @@
               "vi": "Khi chương trình có chất lượng và phù hợp, thêm thời gian học có thể giúp người trẻ phát triển kỹ năng đọc viết, chuyên môn và khả năng tìm việc.",
               "idea": "Hệ quả: Khi chương trình có chất lượng và phù hợp, thêm thời gian học có thể giúp người trẻ phát triển kỹ năng đọc viết, chuyên môn và khả năng tìm việc",
               "words": [
-                "occupational skills and employability"
+                "literacy, occupational skills and employability"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -99499,7 +99501,7 @@
               "vi": "Khi chương trình có chất lượng và phù hợp, thêm thời gian học có thể giúp người trẻ phát triển kỹ năng đọc viết, chuyên môn và khả năng tìm việc.",
               "idea": "Hệ quả: Khi chương trình có chất lượng và phù hợp, thêm thời gian học có thể giúp người trẻ phát triển kỹ năng đọc viết, chuyên môn và khả năng tìm việc",
               "words": [
-                "occupational skills and employability"
+                "literacy, occupational skills and employability"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -99951,7 +99953,7 @@
               "vi": "Khi chương trình có chất lượng và phù hợp, thêm thời gian học có thể giúp người trẻ phát triển kỹ năng đọc viết, chuyên môn và khả năng tìm việc.",
               "idea": "Hệ quả: Khi chương trình có chất lượng và phù hợp, thêm thời gian học có thể giúp người trẻ phát triển kỹ năng đọc viết, chuyên môn và khả năng tìm việc",
               "words": [
-                "occupational skills and employability"
+                "literacy, occupational skills and employability"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -100130,7 +100132,7 @@
               "vi": "Giữ chỗ học ở trường tới 18 tuổi giúp duy trì việc học khi thu nhập gia đình bấp bênh, để một khủng hoảng tạm thời không chấm dứt việc học của học sinh.",
               "idea": "Cơ chế: giữ chỗ học tới 18 tuổi giúp duy trì việc học khi thu nhập bấp bênh",
               "words": [
-                "Keeping a school",
+                "Keeping a school place",
                 "continued study"
               ],
               "mark": "S3",
@@ -101077,7 +101079,7 @@
             "vi": "Nhạc sĩ, họa sĩ và nhà văn vẫn được trân trọng cao dù khoa học và công nghệ tiến bộ, đặt ra câu hỏi nghệ thuật cho thấy điều gì về cuộc sống mà các lĩnh vực ấy không thể.",
             "idea": "Diễn đạt lại đề: Nhạc sĩ, họa sĩ và nhà văn vẫn được trân trọng cao dù khoa học và công nghệ tiến bộ, đặt ra câu hỏi nghệ thuật cho thấy điều gì về cuộc sống mà các lĩnh vực ấy không thể",
             "words": [
-              "painters and writers",
+              "Musicians, painters and writers",
               "advances in science"
             ],
             "mark": "S1",
@@ -103763,7 +103765,7 @@
               "vi": "Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân.",
               "idea": "Lý do trực tiếp: Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân",
               "words": [
-                "feeling and first impressions",
+                "gut feeling and first impressions",
                 "unconscious bias"
               ],
               "mark": "S2",
@@ -103827,7 +103829,7 @@
               "vi": "Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân.",
               "idea": "Lý do trực tiếp: Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân",
               "words": [
-                "feeling and first impressions",
+                "gut feeling and first impressions",
                 "unconscious bias"
               ],
               "mark": "S2",
@@ -103890,7 +103892,7 @@
               "vi": "Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân.",
               "idea": "Lý do trực tiếp: Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân",
               "words": [
-                "feeling and first impressions",
+                "gut feeling and first impressions",
                 "unconscious bias"
               ],
               "mark": "S2",
@@ -104013,7 +104015,7 @@
               "vi": "Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân.",
               "idea": "Lý do trực tiếp: Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân",
               "words": [
-                "feeling and first impressions",
+                "gut feeling and first impressions",
                 "unconscious bias"
               ],
               "mark": "S2",
@@ -104077,7 +104079,7 @@
               "vi": "Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân.",
               "idea": "Lý do trực tiếp: Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân",
               "words": [
-                "feeling and first impressions",
+                "gut feeling and first impressions",
                 "unconscious bias"
               ],
               "mark": "S2",
@@ -104140,7 +104142,7 @@
               "vi": "Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân.",
               "idea": "Lý do trực tiếp: Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân",
               "words": [
-                "feeling and first impressions",
+                "gut feeling and first impressions",
                 "unconscious bias"
               ],
               "mark": "S2",
@@ -104459,7 +104461,7 @@
               "vi": "Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân.",
               "idea": "Lý do trực tiếp: Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân",
               "words": [
-                "feeling and first impressions",
+                "gut feeling and first impressions",
                 "unconscious bias"
               ],
               "mark": "S2",
@@ -104523,7 +104525,7 @@
               "vi": "Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân.",
               "idea": "Lý do trực tiếp: Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân",
               "words": [
-                "feeling and first impressions",
+                "gut feeling and first impressions",
                 "unconscious bias"
               ],
               "mark": "S2",
@@ -104586,7 +104588,7 @@
               "vi": "Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân.",
               "idea": "Lý do trực tiếp: Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân",
               "words": [
-                "feeling and first impressions",
+                "gut feeling and first impressions",
                 "unconscious bias"
               ],
               "mark": "S2",
@@ -106389,7 +106391,7 @@
               "vi": "Sự chuyển dịch có thể ảnh hưởng kế hoạch dịch vụ, nhưng còn phụ thuộc tổng số ca sinh, di cư và tuổi thọ chứ không chỉ thời điểm sinh.",
               "idea": "Hệ quả: Sự chuyển dịch có thể ảnh hưởng kế hoạch dịch vụ, nhưng còn phụ thuộc tổng số ca sinh, di cư và tuổi thọ chứ không chỉ thời điểm sinh",
               "words": [
-                "migration and longevity"
+                "overall births, migration and longevity"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -107835,7 +107837,7 @@
               "idea": "Ví dụ đàm phán sau chiến tranh quyết biên giới/bồi thường",
               "words": [
                 "Negotiations after a major war",
-                "borders, reparations"
+                "determined borders, reparations and whether former enemies would fight again"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -108271,7 +108273,7 @@
               "words": [
                 "Professional carers",
                 "day centres",
-                "meals and basic health"
+                "company, meals and basic health checks"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -109389,7 +109391,7 @@
               "vi": "Các ngành kỹ thuật và nghiên cứu cần người hiểu phương pháp khoa học để thử nghiệm, đánh giá bằng chứng và phát triển công nghệ.",
               "idea": "Lý do trực tiếp: Các ngành kỹ thuật và nghiên cứu cần người hiểu phương pháp khoa học để thử nghiệm, đánh giá bằng chứng và phát triển công nghệ",
               "words": [
-                "scientific methods to test ideas"
+                "scientific methods to test ideas, evaluate evidence and develop technologies"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -109451,7 +109453,7 @@
               "vi": "Các ngành kỹ thuật và nghiên cứu cần người hiểu phương pháp khoa học để thử nghiệm, đánh giá bằng chứng và phát triển công nghệ.",
               "idea": "Lý do trực tiếp: Các ngành kỹ thuật và nghiên cứu cần người hiểu phương pháp khoa học để thử nghiệm, đánh giá bằng chứng và phát triển công nghệ",
               "words": [
-                "scientific methods to test ideas"
+                "scientific methods to test ideas, evaluate evidence and develop technologies"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -109475,7 +109477,7 @@
               "vi": "Phòng thí nghiệm trường có thể giúp học sinh so sánh mẫu nước và thiết kế nghiên cứu nhỏ về ô nhiễm gần cộng đồng.",
               "idea": "Minh họa: Phòng thí nghiệm trường có thể giúp học sinh so sánh mẫu nước và thiết kế nghiên cứu nhỏ về ô nhiễm gần cộng đồng (ý chính)",
               "words": [
-                "might help pupils compare water samples"
+                "help pupils compare water samples and design a small study"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -109640,7 +109642,7 @@
               "vi": "Các ngành kỹ thuật và nghiên cứu cần người hiểu phương pháp khoa học để thử nghiệm, đánh giá bằng chứng và phát triển công nghệ.",
               "idea": "Lý do trực tiếp: Các ngành kỹ thuật và nghiên cứu cần người hiểu phương pháp khoa học để thử nghiệm, đánh giá bằng chứng và phát triển công nghệ",
               "words": [
-                "scientific methods to test ideas"
+                "scientific methods to test ideas, evaluate evidence and develop technologies"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -109703,7 +109705,7 @@
               "vi": "Các ngành kỹ thuật và nghiên cứu cần người hiểu phương pháp khoa học để thử nghiệm, đánh giá bằng chứng và phát triển công nghệ.",
               "idea": "Lý do trực tiếp: Các ngành kỹ thuật và nghiên cứu cần người hiểu phương pháp khoa học để thử nghiệm, đánh giá bằng chứng và phát triển công nghệ",
               "words": [
-                "scientific methods to test ideas"
+                "scientific methods to test ideas, evaluate evidence and develop technologies"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -109727,7 +109729,7 @@
               "vi": "Phòng thí nghiệm trường có thể giúp học sinh so sánh mẫu nước và thiết kế nghiên cứu nhỏ về ô nhiễm gần cộng đồng.",
               "idea": "Minh họa: Phòng thí nghiệm trường có thể giúp học sinh so sánh mẫu nước và thiết kế nghiên cứu nhỏ về ô nhiễm gần cộng đồng (ý chính)",
               "words": [
-                "might help pupils compare water samples"
+                "help pupils compare water samples and design a small study"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -110087,7 +110089,7 @@
               "vi": "Các ngành kỹ thuật và nghiên cứu cần người hiểu phương pháp khoa học để thử nghiệm, đánh giá bằng chứng và phát triển công nghệ.",
               "idea": "Lý do trực tiếp: Các ngành kỹ thuật và nghiên cứu cần người hiểu phương pháp khoa học để thử nghiệm, đánh giá bằng chứng và phát triển công nghệ",
               "words": [
-                "scientific methods to test ideas"
+                "scientific methods to test ideas, evaluate evidence and develop technologies"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -110149,7 +110151,7 @@
               "vi": "Các ngành kỹ thuật và nghiên cứu cần người hiểu phương pháp khoa học để thử nghiệm, đánh giá bằng chứng và phát triển công nghệ.",
               "idea": "Lý do trực tiếp: Các ngành kỹ thuật và nghiên cứu cần người hiểu phương pháp khoa học để thử nghiệm, đánh giá bằng chứng và phát triển công nghệ",
               "words": [
-                "scientific methods to test ideas"
+                "scientific methods to test ideas, evaluate evidence and develop technologies"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -110173,7 +110175,7 @@
               "vi": "Phòng thí nghiệm trường có thể giúp học sinh so sánh mẫu nước và thiết kế nghiên cứu nhỏ về ô nhiễm gần cộng đồng.",
               "idea": "Minh họa: Phòng thí nghiệm trường có thể giúp học sinh so sánh mẫu nước và thiết kế nghiên cứu nhỏ về ô nhiễm gần cộng đồng (ý chính)",
               "words": [
-                "might help pupils compare water samples"
+                "help pupils compare water samples and design a small study"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -110406,7 +110408,7 @@
               "words": [
                 "The humanities",
                 "critical thinking",
-                "creativity and communication"
+                "critical thinking, creativity and communication"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -110612,7 +110614,7 @@
               "vi": "Đổi mới cũng phụ thuộc nhà thiết kế, doanh nhân và người truyền thông, không chỉ nhà khoa học.",
               "idea": "Đổi mới cần nhiều nghề",
               "words": [
-                "entrepreneurs and communicators",
+                "designers, entrepreneurs and communicators",
                 "not only on scientists"
               ],
               "mark": "S3",
@@ -111066,17 +111068,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "In conclusion, I largely agree that spending public money on promoting a healthy lifestyle to prevent illness is more important than spending it on treating people who are already ill. People who are already ill must still receive proper care, but prevention remains the higher priority.",
-            "vi": "Kết lại, tôi phần lớn đồng ý rằng chi tiền công để khuyến khích lối sống lành mạnh nhằm phòng bệnh quan trọng hơn chi để điều trị người đã bệnh. Người đã bệnh vẫn phải nhận chăm sóc tử tế, nhưng phòng bệnh vẫn là ưu tiên cao hơn.",
-            "idea": "Khép lập luận: Phần lớn đồng ý phòng bệnh quan trọng hơn điều trị; chăm sóc người bệnh vẫn cần nhưng không đảo ưu tiên",
+            "en": "In conclusion, I largely agree that spending public money on promoting a healthy lifestyle to prevent illness is more important than spending it on treating people who are already ill, although people who are already ill must still receive proper care.",
+            "vi": "Kết lại, tôi phần lớn đồng ý rằng chi tiền công để khuyến khích lối sống lành mạnh nhằm phòng bệnh quan trọng hơn chi tiền đó để điều trị người đã bệnh, mặc dù người đã bệnh vẫn phải nhận chăm sóc tử tế.",
+            "idea": "Khép lập luận: phần lớn đồng ý phòng bệnh quan trọng hơn điều trị; người đã bệnh vẫn phải được chăm sóc tử tế",
             "words": [
-              "spending public money",
-              "promoting a healthy lifestyle",
-              "proper care"
+              "more important than spending it on treating",
+              "must still receive proper care"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "In conclusion, I largely agree that spending public [nội dung] on promoting a [nội dung] to prevent [nội dung] is more important than spending it on treating [nội dung] who are already ill. [nội dung] who are already [nội dung] must still receive [nội dung], but [nội dung] remains the higher [nội dung]."
+            "structure": "In conclusion, I largely agree that spending public money on promoting a healthy [nội dung] to prevent illness is more important than spending it on treating people who are already ill, although people who are already ill must still receive proper care."
           }
         },
         "route_labels": {
@@ -111517,7 +111518,7 @@
               "vi": "Một địa phương có thể mở nhóm đi bộ an toàn và lớp vận động cơ bản ở nơi thiếu không gian thể thao.",
               "idea": "Minh họa: Một địa phương có thể mở nhóm đi bộ an toàn và lớp vận động cơ bản ở nơi thiếu không gian thể thao (ý chính)",
               "words": [
-                "offer safe walking groups"
+                "offer safe walking groups and beginner exercise sessions"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -112191,7 +112192,7 @@
               "idea": "Tự lập kế hoạch, ít chỉ dẫn hằng ngày",
               "words": [
                 "Independent learning",
-                "coursework and revision themselves",
+                "reading, coursework and revision",
                 "less daily direction"
               ],
               "mark": "S2",

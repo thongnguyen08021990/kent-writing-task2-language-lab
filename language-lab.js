@@ -3142,6 +3142,64 @@ function dropEmptyAlignedSlots(display, en) {
   return out.join('').replace(/\s+([.,;:!?])/g, '$1')
     .replace(/([A-Za-z])\s{2,}([A-Za-z])/g, '$1 $2')
 }
+// Round 36 (D): trạng từ mức độ far bị slot nuốt trước so sánh
+// ("give [people far] greater access"): far bổ nghĩa cho greater,
+// không thuộc cụm danh từ tân ngữ gián tiếp. Khôi phục far thành
+// chữ in sẵn sau slot, slot chỉ còn tân ngữ thật. Tương tự
+// "worth far more" trong slot nội dung dài.
+function restoreDegreeFar(display, en) {
+  const actuals = alignedSlotTexts(display, en)
+  if (!actuals) return display
+  const parts = String(display).split(/\[([^\]]*)\]/)
+  let changed = false
+  const out = []
+  for (let i = 0; i < parts.length; i++) {
+    if (i % 2 === 0) { out.push(parts[i]); continue }
+    const actual = String(actuals[(i - 1) / 2] || '').trim()
+    const words = complementTokens(actual)
+    const after = parts[i + 1] || ''
+    if (words.length >= 2 && words[words.length - 1] === 'far'
+        && !actual.includes(',')
+        && /^\s*(greater|more|less|better|worse|higher|lower|stronger|weaker|faster|slower|bigger|smaller)\b/i
+          .test(after)) {
+      out.push(`[${parts[i]}] far`)
+      changed = true
+    } else {
+      out.push(`[${parts[i]}]`)
+    }
+  }
+  return changed ? out.join('') : display
+}
+// Round 36 (D): đại từ tương hỗ bị cắt đôi bởi slot
+// ("depend on [one] another"): one không phải cụm danh từ, cả
+// cụm one another/each other mới là một đơn vị. Gộp thành một
+// slot đại từ tương hỗ, bỏ another/other in sẵn sau slot.
+function mergeReciprocalSlot(display, en) {
+  const actuals = alignedSlotTexts(display, en)
+  if (!actuals) return display
+  const parts = String(display).split(/\[([^\]]*)\]/)
+  let changed = false
+  const out = []
+  for (let i = 0; i < parts.length; i++) {
+    if (i % 2 === 0) { out.push(parts[i]); continue }
+    const actual = String(actuals[(i - 1) / 2] || '').trim()
+      .toLowerCase()
+    const after = parts[i + 1] || ''
+    const pair = (actual === 'one' && /^\s+another\b/i.test(after))
+      ? 'another'
+      : (actual === 'each' && /^\s+other\b/i.test(after)) ? 'other'
+      : null
+    if (pair) {
+      out.push('[đại từ tương hỗ]')
+      parts[i + 1] = after.replace(
+        new RegExp(`^\\s+${pair}\\b`, 'i'), '')
+      changed = true
+    } else {
+      out.push(`[${parts[i]}]`)
+    }
+  }
+  return changed ? out.join('') : display
+}
 // Tính từ bổ nghĩa đơn đứng trong cụm danh từ (đầu cụm nằm ngoài
 // slot): "[large] companies", "in [nearby] cafes", "[Safer]
 // junctions", "of [suburban] areas", "[accurate] warnings". Chip
@@ -3282,6 +3340,10 @@ export function makeFrame(pattern, en = '') {
   // nuốt, slot ma căn chỉnh rỗng (xem từng helper).
   display = restoreEssentialParticles(display, sentence)
   display = restoreListItem(display, sentence)
+  // Round 36 (D): far trước so sánh và đại từ tương hỗ bị slot
+  // nuốt/cắt đôi (xem từng helper).
+  display = restoreDegreeFar(display, sentence)
+  display = mergeReciprocalSlot(display, sentence)
   display = dropEmptyAlignedSlots(display, sentence)
   let alignedActuals = alignedSlotTexts(display, sentence)
   if (alignedActuals
@@ -5281,6 +5343,142 @@ export function makeFrame(pattern, en = '') {
                 ? 'danh từ đầu cụm sau giới từ'
                 : 'danh từ đầu cụm tân ngữ'
         }
+      }
+    }
+    // Round 36 (D): chip/nhãn slot theo span thật, các lớp mẫu
+    // #5/#8/#15/#18/#21/#23/#24/#26/#31/#36/#38/#40/#57:
+    // - Mạo từ/từ hạn định nằm NGOÀI slot mà chip ghi cả cụm danh
+    //   từ ("Once a [cụm danh từ chủ ngữ]=message", "to the [cụm
+    //   danh từ sau giới từ]=countryside", "help the [nội
+    //   dung]=team"): điền cả cụm danh từ sẽ trùng mạo từ. Slot
+    //   một token chỉ là danh từ đầu cụm; vai trò lấy từ nhãn cũ
+    //   hoặc từ chi phối trước mạo từ (giới từ/động từ) và động
+    //   từ theo sau. Slot nhiều token là phần còn lại của cụm.
+    // - Nhãn chủ ngữ nằm trong cụm giới từ ("with high cognitive
+    //   [cụm danh từ chủ ngữ]=ability", "with strong domestic
+    //   [..]=production"): slot là đầu cụm sau giới từ, bổ nghĩa
+    //   nằm ngoài slot (một phần là slot khác nên modifierChain
+    //   round 34 không nhận).
+    // - Danh từ đầu cụm bị ghi bổ nghĩa ("need the guidance,
+    //   socialisation and [danh từ bổ nghĩa]=supervision schools
+    //   provide"): supervision là mục cuối của danh sách tân ngữ,
+    //   schools provide là mệnh đề quan hệ rút gọn bổ nghĩa cho
+    //   nó, không phải đầu cụm của nó.
+    // - Danh từ ghép self-study làm chủ ngữ bị ghi tính từ bổ
+    //   nghĩa ("Overall, [tính từ bổ nghĩa]=self-study suits…"):
+    //   động từ hữu hạn theo sau và không có đầu cụm nào sau nó.
+    // - Tân ngữ gián tiếp sau give ("give [people] far greater
+    //   access") và đại từ tương hỗ gộp ở mergeReciprocalSlot.
+    {
+      const actual36 = alignedActuals ? alignedActuals[slots.length] : null
+      const actualTrim36 = String(actual36 || '').trim()
+      const words36 = complementTokens(actualTrim36)
+      const single36 = words36.length === 1 ? words36[0] : ''
+      const follow36 = complementTokens(following.trimStart())[0] || ''
+      const follow2_36 = complementTokens(following.trimStart())[1] || ''
+      const toks36 = fullBefore.replace(/\[[^\]]+\]/g, ' SLOT ')
+        .match(/[A-Za-z][A-Za-z'-]*|[,.;:]/g) || []
+      const low36 = toks36.map(t => t.toLowerCase())
+      const beforePrec36 = low36[low36.length - 2] || ''
+      const demonstrativeThat36 = precWord === 'that'
+        && (low36.length <= 1
+          || [',', ';', '.', 'but', 'and', 'along', 'on', 'in',
+            'at', 'by', 'for', 'with', 'from', 'to', 'of', 'how',
+            'under', 'over', 'through'].includes(beforePrec36))
+      const determiner36 = ['a', 'an', 'the', 'this', 'these',
+        'those'].includes(precWord) || demonstrativeThat36
+      const followFinite36 = AUXILIARY_WORDS.has(follow36)
+        || ['can', 'could', 'should', 'will', 'would', 'may',
+          'might', 'must', 'cannot'].includes(follow36)
+        || isFiniteVerb(follow36)
+        || ['leaves', 'makes', 'suits', 'does', 'has', 'is', 'are']
+          .includes(follow36)
+      if (labelVi === 'đại từ tương hỗ') {
+        type = 'content'
+      } else if (single36 === 'self-study'
+          && labelVi === 'tính từ bổ nghĩa' && followFinite36) {
+        type = 'noun_phrase'
+        labelVi = 'cụm danh từ chủ ngữ'
+      } else if (single36 && labelVi === 'danh từ bổ nghĩa'
+          && precWord === 'and'
+          && /(tion|sion|ness|ment|ity|ance|ence)$/.test(single36)
+          && /^[a-z]+s\s+(provide|provides|offer|offers|give|gives|make|makes|need|needs|require|requires|deliver|delivers)\b/i
+            .test(following.trimStart())
+          && /,/.test(fullBefore)
+          && /\b(need|needs|require|requires|provide|provides|offer|offers|give|gives)\b/i
+            .test(fullBefore)) {
+        type = 'content'
+        labelVi = 'danh từ đầu cụm tân ngữ'
+      } else if (single36 && labelVi === 'cụm danh từ chủ ngữ'
+          && followFinite36
+          && (() => {
+            // with/for/in/… + (slot bổ nghĩa | tính từ) + tính từ
+            // ngay trước slot: đầu cụm của cụm giới từ đó.
+            const tail = low36.slice(-4)
+            const prepAt = tail.findIndex(w =>
+              ['with', 'for', 'in', 'on', 'at', 'from', 'of', 'to',
+                'by', 'without', 'through', 'during'].includes(w))
+            if (prepAt < 0 || prepAt === tail.length - 1) return false
+            return tail.slice(prepAt + 1).every(w => w === 'slot'
+              || KNOWN_ADJECTIVES.has(w) || MODIFIER_ADJECTIVES.has(w)
+              || MAKE_ADJECTIVES.has(w)
+              || /(al|ic|ical|ous|ive|ful|less|able|ible|ant|ent|ary|ory)$/
+                .test(w))
+          })()) {
+        type = 'content'
+        labelVi = 'danh từ đầu cụm sau giới từ'
+      } else if (determiner36 && type === 'noun_phrase'
+          && actualTrim36
+          && !DETERMINER_WORDS.has(words36[0])) {
+        if (words36.length >= 2) {
+          type = 'content'
+          labelVi = 'phần còn lại của cụm danh từ sau từ hạn định'
+        } else if (labelVi === 'cụm danh từ chỉ thời gian') {
+          type = 'content'
+          labelVi = 'danh từ đầu cụm chỉ thời gian'
+        } else {
+          type = 'content'
+          const govPrep36 = ['for', 'in', 'on', 'at', 'with',
+            'from', 'of', 'to', 'by', 'about', 'through', 'during',
+            'under', 'over', 'against', 'between', 'among', 'into',
+            'across', 'without', 'within', 'beyond', 'outside',
+            'inside', 'around', 'near', 'behind', 'upon', 'towards',
+            'toward', 'per', 'via'].includes(beforePrec36)
+          const govVerb36 = !!beforePrec36
+            && !['because', 'although', 'while', 'when', 'if',
+              'that', 'which', 'who', 'and', 'or', 'but', 'so',
+              'yet', 'than', 'as', 'once', 'where', 'since',
+              'unless', 'whereas', 'slot', ',', ';', '.', ':']
+              .includes(beforePrec36)
+            && !AUXILIARY_WORDS.has(beforePrec36)
+            && (BASE_VERBS.has(beforePrec36)
+              || isFiniteVerb(beforePrec36)
+              || /ing$/.test(beforePrec36)
+              || ['help', 'helps', 'reduce', 'reduces', 'testing',
+                'weakening', 'changing', 'enter', 'enters']
+                .includes(beforePrec36))
+          labelVi = labelVi === 'cụm danh từ sau giới từ'
+              || govPrep36
+            ? 'danh từ đầu cụm sau giới từ'
+            : labelVi === 'cụm danh từ tân ngữ' || govVerb36
+              ? 'danh từ đầu cụm tân ngữ'
+              : labelVi === 'cụm danh từ chủ ngữ' || followFinite36
+                ? 'danh từ đầu cụm chủ ngữ'
+                : 'danh từ đầu cụm tân ngữ'
+        }
+      } else if (single36
+          && ['give', 'gives', 'gave', 'offer', 'offers', 'provide',
+            'provides'].includes(precWord)
+          && ['people', 'students', 'children', 'teachers',
+            'parents', 'families', 'workers', 'residents',
+            'users', 'customers', 'patients', 'pupils',
+            'individuals', 'adults', 'teenagers', 'employees',
+            'consumers', 'citizens'].includes(single36)
+          && follow36 === 'far'
+          && ['greater', 'more', 'less', 'better', 'worse']
+            .includes(follow2_36)) {
+        type = 'noun_phrase'
+        labelVi = 'cụm danh từ tân ngữ gián tiếp'
       }
     }
     // Tiền tố nhãn bị lặp do suy diễn chồng lớp ("cụm danh từ chủ ngữ:
@@ -7343,17 +7541,31 @@ export const EXPECTED_OVERLAY_RECORDS = 8294
 // từng được nhận là đã tải, học viên thấy tab trống như dữ liệu
 // thật sự thiếu, không banner/thử lại. Hợp đồng đầy đủ: Tab 1 đủ
 // 2 paraphrase/đề (540), Tab 2 đủ 12 mục/đề (3240), cloze/assembly
-// records/assembly parts khớp counts metadata (5160/8294/8613),
+// records/assembly parts khớp counts metadata (5154/8294/8600),
 // chuỗi lập luận Tab 4 đủ 4 bước/lập trường (2520). counts khai
 // thấp hơn hợp đồng không hạ ngưỡng (max hai nguồn); counts khai
 // cao hơn thì overlay phải đạt số đã khai.
 export const EXPECTED_OVERLAY_PARAPHRASES = 540
 export const EXPECTED_OVERLAY_VOCAB = 3240
-export const EXPECTED_OVERLAY_CLOZE = 5160 // round-35 recount: 85 cloze honestly nulled on EN rewrite, net -85
-export const EXPECTED_OVERLAY_ASSEMBLY_PARTS = 8613 // round-35 recount
+export const EXPECTED_OVERLAY_CLOZE = 5154 // round-36 recount: 6 cloze honestly nulled on EN rewrite, net -6
+export const EXPECTED_OVERLAY_ASSEMBLY_PARTS = 8600 // round-36 recount: hand conclusions merged sentences, -13 parts
 export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 export function isUsableOverlay(overlay) {
   if (!overlay || typeof overlay !== 'object') return false
+  // Round 36 (F): đủ số lượng vẫn chưa đủ — overlay "rỗng ruột"
+  // (vocab {}, paraphrase en có vi trống, chain bước là object/
+  // chuỗi rỗng, cloze span/answers hỏng) từng qua được mọi
+  // ngưỡng đếm của round 35, rồi render tab trống hoặc
+  // "[object Object]" (bước chain object gán vào textContent)
+  // như dữ liệu thật, không banner/thử lại. Kiểm nội dung thật
+  // từng mục: chuỗi không rỗng đúng kiểu, span cloze khớp câu
+  // mẫu và answers không rỗng, chunk assembly có id/text.
+  // Rỗng ruột ở bất kỳ mục nào là tải hỏng: đường tải trả null,
+  // xoá cache promise và hiện banner + thử lại như 404.
+  const nonEmpty = value => typeof value === 'string'
+    && value.trim().length > 0
+  const stringList = value => Array.isArray(value)
+    && value.length > 0 && value.every(nonEmpty)
   const counts = overlay.counts && typeof overlay.counts === 'object'
     ? overlay.counts : {}
   const expectedTopics = Math.max(Object.keys(topics).length,
@@ -7370,12 +7582,20 @@ export function isUsableOverlay(overlay) {
       || Object.keys(recordBucket).length
         < Math.max(EXPECTED_OVERLAY_RECORDS,
           Number(counts.assembly_records) || 0)) return false
-  // Tab 2: mỗi đề đủ 12 mục từ vựng, tổng khớp counts.vocab_items.
+  // Tab 2: mỗi đề đủ 12 mục từ vựng có nội dung thật
+  // (term/vi/exampleEn không rỗng), tổng khớp counts.vocab_items.
   let vocabTotal = 0
   for (const topic of Object.values(topicBucket)) {
-    const vocab = Array.isArray(topic?.vocab) ? topic.vocab.length : 0
-    if (vocab < 12) return false
-    vocabTotal += vocab
+    if (!topic || typeof topic !== 'object'
+        || !Array.isArray(topic.vocab) || topic.vocab.length < 12) {
+      return false
+    }
+    for (const item of topic.vocab) {
+      if (!item || typeof item !== 'object'
+          || !nonEmpty(item.term) || !nonEmpty(item.vi)
+          || !nonEmpty(item.exampleEn)) return false
+    }
+    vocabTotal += topic.vocab.length
   }
   if (vocabTotal < Math.max(EXPECTED_OVERLAY_VOCAB,
       Number(counts.vocab_items) || 0)) return false
@@ -7386,16 +7606,27 @@ export function isUsableOverlay(overlay) {
   const paraphraseByTopic = new Map()
   let chainTotal = 0
   for (const [key, stance] of Object.entries(stanceBucket)) {
-    const alternatives = Array.isArray(stance?.paraphrase?.alternatives)
-      ? stance.paraphrase.alternatives.filter(a => a?.en).length : 0
-    if (alternatives < 2) return false
+    // Paraphrase: mỗi bản đủ en + vi không rỗng; analysis và
+    // pitfalls phải hiện diện với dòng chuỗi không rỗng (thiếu
+    // một trong hai là Tab 1 bị tước một nửa).
+    const para = stance?.paraphrase
+    const alternatives = Array.isArray(para?.alternatives)
+      ? para.alternatives : []
+    if (alternatives.length < 2
+        || !alternatives.every(a => a && typeof a === 'object'
+          && nonEmpty(a.en) && nonEmpty(a.vi))
+        || !stringList(para?.analysisVi)
+        || !stringList(para?.pitfallsVi)) return false
     const topicKey = key.split('/').slice(0, 2).join('/')
     paraphraseByTopic.set(topicKey,
-      Math.max(paraphraseByTopic.get(topicKey) || 0, alternatives))
-    const chain = Array.isArray(stance?.argumentChain)
-      ? stance.argumentChain.length : 0
-    if (chain < 4) return false
-    chainTotal += chain
+      Math.max(paraphraseByTopic.get(topicKey) || 0,
+        alternatives.length))
+    // Chuỗi Tab 4: mỗi bước là chuỗi không rỗng — bước object
+    // render thành "[object Object]", bước rỗng là tab trống.
+    const chain = stance?.argumentChain
+    if (!Array.isArray(chain) || chain.length < 4
+        || !chain.every(nonEmpty)) return false
+    chainTotal += chain.length
   }
   const paraphraseTotal = [...paraphraseByTopic.values()]
     .reduce((sum, n) => sum + n, 0)
@@ -7406,14 +7637,46 @@ export function isUsableOverlay(overlay) {
         Number(counts.argument_chain) || Number(counts.chain) || 0)) {
     return false
   }
-  // Tab 3: cloze/assembly khớp counts metadata.
+  // Tab 3: cloze/assembly khớp counts metadata và có nội dung
+  // thật: cloze span nguyên (start/end/text khớp câu mẫu khi
+  // biết câu) + answers không rỗng; assembly part có chunks
+  // id/text không rỗng. Cloze/assembly rỗng ruột đếm đủ số
+  // lượng vẫn là tải hỏng.
   let clozeTotal = 0, assemblyRecords = 0, assemblyParts = 0
   for (const record of Object.values(recordBucket)) {
-    if (record?.cloze) clozeTotal++
-    if (record?.assembly) {
+    if (!record || typeof record !== 'object') return false
+    if (record.cloze) {
+      const cloze = record.cloze
+      const span = cloze?.span
+      const en = nonEmpty(record.corrected?.en)
+        ? record.corrected.en
+        : nonEmpty(cloze?.en) ? cloze.en : ''
+      if (!cloze || typeof cloze !== 'object'
+          || !span || typeof span !== 'object'
+          || !Number.isInteger(span.start)
+          || !Number.isInteger(span.end)
+          || span.start < 0 || span.end <= span.start
+          || !nonEmpty(span.text)
+          || span.end - span.start !== span.text.length
+          || (en && en.slice(span.start, span.end) !== span.text)
+          || !stringList(cloze.answers)) return false
+      clozeTotal++
+    }
+    if (record.assembly) {
+      const parts = Array.isArray(record.assembly)
+        ? record.assembly : [record.assembly]
+      if (!parts.length) return false
+      for (const part of parts) {
+        if (!part || typeof part !== 'object'
+            || !Array.isArray(part.chunks) || !part.chunks.length
+            || !part.chunks.every(chunk => chunk
+              && typeof chunk === 'object'
+              && nonEmpty(chunk.id) && nonEmpty(chunk.text))) {
+          return false
+        }
+      }
       assemblyRecords++
-      assemblyParts += Array.isArray(record.assembly)
-        ? record.assembly.length : 1
+      assemblyParts += parts.length
     }
   }
   return clozeTotal >= Math.max(EXPECTED_OVERLAY_CLOZE,
@@ -8705,17 +8968,188 @@ function deriveMovableAdjunctsUncached(rawAssembly) {
       addFinalAdjunct35()
     }
   }
+  // --- Round 36 (D): adjunct bị cắt mảnh / xếp chồng derivation
+  // cũ bỏ sót, chỉ suy theo mẫu đã kiểm tay, không blanket ---
+  // - Because bị cắt hai mảnh ở cuối (because + especially/when/
+  //   where/who…) sau nhượng bộ mở đầu + lập trường ngôi một
+  //   ("While…, I believe … essential because they…,
+  //   especially for…"; "Although…, I consider … positive
+  //   because … especially / when…"; "While I acknowledge…, I
+  //   largely oppose … because … even / where…"; "Although…, I
+  //   believe … disadvantages, because … for people / who…")
+  //   và because một mảnh cùng mẫu ("Although…, I largely
+  //   disagree that…, because family needs vary…"): cả khối
+  //   because đưa lên xếp chồng sau nhượng bộ được, như ca khai
+  //   sẵn hai nhóm movable. Because lồng trong mệnh đề that của
+  //   phía quy chiếu (isEmbeddedScopeMovable) không suy.
+  // - Because + when/where ở cuối mệnh đề chính duy nhất
+  //   ("Parents should not be punished … because adolescents …
+  //   seeking help / when a teenager…"; "That predictability
+  //   makes … easier because a setback … change / where the
+  //   household…"): khối because+when/where đưa lên đầu được.
+  // - If + and ở cuối ("Limited flexibility can accommodate …
+  //   if the hours … are recorded / and the exception stays
+  //   temporary"): khối if+and đưa lên đầu được.
+  // - Without … particularly + when ("can consume attention
+  //   without improving understanding, particularly / when new
+  //   information…"): without+particularly+when là một khối;
+  //   when đưa đi một mình bỏ rơi particularly (checker từ chối).
+  // - When ở cuối bổ ngữ lập trường ("I largely agree that
+  //   fathers should be entitled to time off work when a child
+  //   is born"): when đưa lên đầu giữ nguyên phạm vi thời gian.
+  // - While I acknowledge mở đầu mà phần còn lại có mệnh đề độc
+  //   lập sau dấu chấm phẩy ("While I acknowledge…, I largely
+  //   disagree … provision; I favour targeted support … where…"):
+  //   while đứng giữa ngay sau dấu chấm phẩy, trước mệnh đề độc
+  //   lập thứ hai, là nhượng bộ cho cả lập trường (checker vẫn
+  //   từ chối while xuống cuối sau dấu chấm phẩy).
+  // - If đứng sau for example, trước chủ ngữ ("For example, if
+  //   shipping is disrupted, a country … can continue supplying
+  //   … while imports are delayed"): if medial sau mệnh đề
+  //   chính, trước while, là điều kiện của mệnh đề chính.
+  {
+    const head36 = text => (String(text || '').trim()
+      .match(/^(although|even though|while|when|where|who|which|because|if|especially|without|and)\b/i)
+      || [])[1]?.toLowerCase() || ''
+    const blockVariants36 = ids => {
+      const variants = {}
+      ids.forEach((id, i) => {
+        const text = textOf(chunks.find(c => c.id === id))
+        const bare = text.replace(/[.\s]+$/, '')
+        const lower = lowerFirst(bare)
+        variants[id] = {
+          initial: i === 0
+            ? `${upperFirst(bare)}${bare.endsWith(',') ? '' : ','}`
+            : `${bare}${i === ids.length - 1 && !bare.endsWith(',')
+              ? ',' : ''}`,
+          medial: `${lower}${lower.endsWith(',') ? '' : ','}`,
+          final: i === 0 ? lower : bare,
+        }
+      })
+      return variants
+    }
+    const mainClean36 = text => hasFinite30(text)
+      && !/[;:]/.test(text)
+      && !/\bbut\s+(?!also\b|only\b|rather\b)[a-z]/i.test(text)
+    const last36 = chunks[chunks.length - 1]
+    const prev36 = chunks[chunks.length - 2]
+    // Without … particularly + when/where/if: thay nhóm when
+    // một mảnh đã suy/khai bằng khối without+when.
+    if (last36 && prev36
+        && ['when', 'where', 'if'].includes(head36(textOf(last36)))
+        && /^without\b/i.test(textOf(prev36))
+        && /\b(particularly|especially)\s*,?$/i.test(textOf(prev36))
+        && !movableIds30().includes(prev36.id)
+        && mainClean36(chunks.slice(0, -2)
+          .map(c => c.text || '').join(' '))) {
+      assembly = { ...assembly,
+        movable: (assembly.movable || []).filter(group =>
+          !(group?.ids || []).includes(last36.id)) }
+      addGroup30([prev36.id, last36.id],
+        blockVariants36([prev36.id, last36.id]))
+    }
+    // Khối because ở cuối câu (một mảnh hoặc because + mảnh
+    // tiếp nối especially/when/where/who/which).
+    const becauseAt36 = chunks.findIndex((c, i) =>
+      head36(textOf(c)) === 'because'
+      && i >= 2 && i >= chunks.length - 2)
+    if (becauseAt36 >= 2) {
+      const blockIds36 = chunks.slice(becauseAt36).map(c => c.id)
+      const continuation36 = chunks[becauseAt36 + 1]
+        ? head36(textOf(chunks[becauseAt36 + 1])) : ''
+      const main36 = chunks.slice(0, becauseAt36)
+        .map(c => c.text || '').join(' ')
+      const concessionFirst36 = ['although', 'even though', 'while']
+          .includes(head36(firstText))
+        && movableIds30().includes(first.id)
+      const stanceMain36 = /\bI\s+(?:largely\s+|completely\s+|firmly\s+)?(believe|consider|agree|disagree|oppose|support|regard|favour|favor)\b/i
+        .test(main36)
+      const stacked36 = concessionFirst36 && stanceMain36
+        && mainClean36(main36)
+        && ['', 'especially', 'when', 'where', 'who', 'which']
+          .includes(continuation36)
+      const becauseWhenWhere36 = ['when', 'where']
+          .includes(continuation36)
+        && mainClean36(main36)
+        && !/\b(although|even though|while|if|unless|whereas)\b/i
+          .test(main36)
+        && !/\b(believe|believes|agree|agrees|disagree|disagrees|argue|argues|claim|claims|think|thinks|consider|considers|regard|regards)\s+that\b/i
+          .test(main36)
+      if ((stacked36 || becauseWhenWhere36)
+          && !blockIds36.some(id => movableIds30().includes(id))
+          && hasFinite30(textOf(chunks[becauseAt36]))
+          && !isEmbeddedScopeMovable(assembly,
+            chunks[becauseAt36].id)) {
+        addGroup30(blockIds36, blockVariants36(blockIds36))
+      }
+    }
+    // If + and ở cuối câu.
+    if (prev36 && last36 && head36(textOf(prev36)) === 'if'
+        && /^and\b/i.test(textOf(last36))
+        && last36.role === 'main_clause'
+        && !movableIds30().includes(prev36.id)
+        && !movableIds30().includes(last36.id)
+        && mainClean36(chunks.slice(0, -2)
+          .map(c => c.text || '').join(' '))
+        && hasFinite30(textOf(prev36))
+        && hasFinite30(textOf(last36))) {
+      addGroup30([prev36.id, last36.id],
+        blockVariants36([prev36.id, last36.id]))
+    }
+    // When ở cuối bổ ngữ lập trường agree/disagree that…
+    if (last36 && head36(textOf(last36)) === 'when'
+        && !movableIds30().includes(last36.id)
+        && /^\s*I\s+(?:largely\s+|completely\s+|firmly\s+)?(agree|disagree)\s+that\b/i
+          .test(restBeforeLast35)
+        && mainClean36(restBeforeLast35)
+        && !/\b(even|especially)\s*,?$/i
+          .test(textOf(prev36 || {}))
+        && hasFinite30(textOf(last36))) {
+      addGroup30([last36.id], blockVariants36([last36.id]))
+    }
+    // While I acknowledge mở đầu, mệnh đề độc lập sau dấu chấm
+    // phẩy ở phần còn lại.
+    if (/^while\s+I\s+acknowledge\s+that\b/i.test(firstText)
+        && /,\s*$/.test(firstText)
+        && !movableIds30().includes(first.id)
+        && chunks.slice(1).some(c => /;\s*$/.test(textOf(c)))
+        && chunks.slice(1).some(c => c.role === 'main_clause')
+        && hasFinite30(restAfterFirst)) {
+      addGroup30([first.id], blockVariants36([first.id]))
+    }
+    // If sau for example/however/overall, trước chủ ngữ mệnh đề
+    // chính, mệnh đề while/although ở cuối câu.
+    const ifChunk36 = chunks[1]
+    if (ifChunk36 && head36(textOf(ifChunk36)) === 'if'
+        && /^(for example|for instance|however|overall|on balance),?$/i
+          .test(firstText)
+        && /,\s*$/.test(textOf(ifChunk36))
+        && !movableIds30().includes(ifChunk36.id)
+        && chunks[2]?.role === 'subject_np'
+        && ['while', 'although', 'even though']
+          .includes(head36(textOf(last36)))
+        && mainClean36(chunks.slice(2)
+          .map(c => c.text || '').join(' '))
+        && hasFinite30(textOf(ifChunk36))) {
+      addGroup30([ifChunk36.id], blockVariants36([ifChunk36.id]))
+    }
+  }
   // Although/even though medial trước because ("I regard the trend
   // as mainly positive, although … needs careful handling, because
   // the search connects generations") cần dạng medial có dấu phẩy
   // đóng; dạng final/chunk gốc mang dấu chấm kết câu ở giữa câu.
+  // Round 36: while nhượng bộ medial trước because, while sau
+  // dấu chấm phẩy và when/if medial (mẫu #12/#46/#50/#57) cũng
+  // cần dạng medial hạ chữ hoa + dấu phẩy đóng như vậy.
   if ((assembly.movable || []).length) {
     assembly = { ...assembly, movable: assembly.movable.map(group => {
       const ids = group?.ids || []
       if (ids.length !== 1) return group
       const text = String(chunks.find(c => c.id === ids[0])?.text || '')
         .trim()
-      if (!/^(although|even though)\b/i.test(text)) return group
+      if (!/^(although|even though|while|when|if)\b/i.test(text)) {
+        return group
+      }
       const form = (group.variants || group.forms)?.[ids[0]]
       if (!form || form.medial || !(form.final || form.end)) return group
       const medial = `${String(form.final || form.end)
@@ -9056,6 +9490,46 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
     const head34 = (String(byId(order[pos])?.text || '').trim()
       .match(/^(overall|on balance|all things considered|however|admittedly|nevertheless|for example|for instance)\b/i)
       || [])[1]?.toLowerCase() || ''
+    // Round 36 (D): từ nối chen cắt cấu trúc cố định của mảnh
+    // kề bên là không tự nhiên dù vị trí medial nói chung được
+    // nhận: (a) giữa động từ cụm và particle/giới từ của nó
+    // ("should not take, on balance, on a duty…", #48; focus on,
+    // rely on, carry out… cùng lớp — agree/disagree with là
+    // parenthetical chuẩn nên không thuộc lớp này); (b) giữa
+    // danh từ đầu cụm trong mệnh đề as/because chưa đóng và cụm
+    // giới từ bổ nghĩa cho nó ("…as it drives scientific
+    // innovation, however, with far-reaching benefits", #3).
+    const prevWord36 = (prevText.replace(/[,;:]+$/, '')
+      .match(/[a-z][a-z'-]*$/i) || [''])[0].toLowerCase()
+    const nextHead36 = (nextText.match(/^[a-z][a-z'-]*/i)
+      || [''])[0].toLowerCase()
+    // Chỉ particle của phrasal verb thật (take on, carry out…):
+    // động từ + giới từ bổ ngữ (benefit from, focus on, rely on)
+    // chen however/on balance vào giữa vẫn là parenthetical tự
+    // nhiên ("teams benefit, however, from speed").
+    const phrasal36 = {
+      take: ['on', 'off', 'over', 'up'], put: ['on', 'off', 'up', 'down'],
+      carry: ['out', 'on'], bring: ['about', 'up'],
+      set: ['up', 'off'], give: ['up'],
+      look: ['after', 'into'],
+    }
+    if (prev?.role === 'verb_phrase'
+        && next?.role === 'prepositional_phrase'
+        && (phrasal36[prevWord36] || []).includes(nextHead36)) {
+      return false
+    }
+    if (next?.role === 'prepositional_phrase'
+        && ['main_clause', 'complement', 'that_clause']
+          .includes(prev?.role)
+        && !/[,;]\s*$/.test(prevText)
+        && ids.indexOf(order[pos + 1])
+          === ids.indexOf(order[pos - 1]) + 1
+        && /,\s*(as|because|although|while|when|if)\b[^.;]*$/i
+          .test(prevText)
+        && ['with', 'for', 'of', 'in', 'on', 'at', 'from', 'to']
+          .includes(nextHead36)) {
+      return false
+    }
     // Round 35: từ nối diễn ngôn nằm trong mệnh đề because chưa
     // đóng của mệnh đề chính ("I largely disagree because, when
     // rights are managed, however, the fees… can provide, however,
@@ -9403,7 +9877,46 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
             .trim())
         && ['complement', 'main_clause', 'that_clause']
           .includes(byId(order[positions[0] - 1])?.role)
-      if (althoughMedial35) {
+      // Round 36 (D): nhượng bộ while medial trước because như
+      // although ("I largely oppose …, while I acknowledge …,
+      // because broad restrictions…", #50); while mở đầu đứng
+      // ngay sau dấu chấm phẩy trước mệnh đề độc lập thứ hai
+      // ("…uniform provision; while I acknowledge…, I favour
+      // targeted support…", #12); when/if medial sau mệnh đề
+      // chính đã hoàn chỉnh, trước vế and/so hoặc while nhượng
+      // bộ ("…commute into one congested centre when employees
+      // move…, and housing demand shifts…", "…shifts with them,
+      // when employees move…, so…", #46; "…supplying most
+      // staple foods … if shipping is disrupted, while imports
+      // are delayed", #57). When/if gốc phải ở đầu câu hoặc ngay
+      // sau từ nối mở đầu; when/if lồng cuối câu dời vào giữa
+      // không thuộc mẫu này.
+      const groupText36 = String(byId(group[0])?.text || '').trim()
+      const prevChunk36 = byId(order[positions[0] - 1])
+      const nextChunk36 = byId(order[positions[0] + 1])
+      const medial36 = group.length === 1
+        && positions[0] > 0 && positions[0] < order.length - 1
+        && ((/^while\b/i.test(groupText36)
+            && /^(because|since)\b/i
+              .test(String(nextChunk36?.text || '').trim())
+            && ['complement', 'main_clause', 'that_clause']
+              .includes(prevChunk36?.role))
+          || (/^while\s+I\s+acknowledge\b/i.test(groupText36)
+            && ids.indexOf(group[0]) === 0
+            && /;\s*$/.test(String(prevChunk36?.text || '').trim())
+            && nextChunk36?.role === 'main_clause')
+          || (/^(when|if)\b/i.test(groupText36)
+            && ids.indexOf(group[0]) <= 1
+            && ['complement', 'main_clause', 'that_clause',
+              'prepositional_phrase'].includes(prevChunk36?.role)
+            && !/^(although|even though|while|when|if|because|since|unless|whereas)\b/i
+              .test(String(prevChunk36?.text || '').trim())
+            && ((nextChunk36?.role === 'main_clause'
+                && /^(and|so|but)\b/i
+                  .test(String(nextChunk36?.text || '').trim()))
+              || /^(while|although|even though)\b/i
+                .test(String(nextChunk36?.text || '').trim()))))
+      if (althoughMedial35 || medial36) {
         // Nhượng bộ medial tự nhiên: không tính quota đầu/cuối.
       } else if (isDiscourseGroup(group)
           && balanceMedialOk(order, positions[0])) {
@@ -9493,17 +10006,26 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
         if (atStart && (form.initial || form.start)) {
           return form.initial || form.start
         }
-        if (atEnd && (form.final || form.end)) {
-          return form.final || form.end
-        }
+        // Round 36: although/while/when/if medial trước
+        // because/while/vế and-so dùng dạng medial có dấu phẩy
+        // đóng kể cả khi mảnh theo sau cũng movable (atEnd theo
+        // stack cuối): dạng final ở đó thiếu dấu phẩy sau mệnh
+        // đề medial ("…car-free, while I acknowledge… because…",
+        // "…staple foods if shipping is disrupted while…").
         if (form.medial && position > 0
             && position < order.length - 1
-            && /^(although|even though)\b/i
+            && /^(although|even though|while|when|if)\b/i
               .test(String(chunk?.text || '').trim())
-            && /^(because|since)\b/i
-              .test(String(byId(order[position + 1])?.text || '')
-                .trim())) {
+            && (/^(because|since|while|although|even though|and|so|but)\b/i
+                .test(String(byId(order[position + 1])?.text || '')
+                  .trim())
+              || byId(order[position + 1])?.role === 'main_clause'
+              || /;\s*$/.test(String(
+                byId(order[position - 1])?.text || '').trim()))) {
           return form.medial
+        }
+        if (atEnd && (form.final || form.end)) {
+          return form.final || form.end
         }
         if (balanceMedialOk(order, position)) {
           if (form.medial) return form.medial
@@ -9614,11 +10136,24 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
       const hi = Math.max(originalPos, pos === 0 ? 0 : ids.length - 1)
       const crossed = chunks.slice(lo, hi + 1)
         .filter(c => c.id !== id)
-        .some(c => /^\s*(while|although|because|when|if|whereas|unless|since|but|and)\b/i
-          .test(c.text || '')
-          || /[,;]\s*(while|although|because|whereas|but)\b/i
-            .test(c.text || '')
-          || /;\s*[A-Z]/.test(c.text || ''))
+        .some(c => {
+          // Round 36 (D #13): cụm động từ phối hợp "and + động
+          // từ nguyên mẫu" dùng chung chủ ngữ mệnh đề chính
+          // ("a student can pause a recording and return to a
+          // previous explanation while working through…") không
+          // đổi chủ thể điều khiển mệnh đề rút gọn khi đưa
+          // while-working lên đầu câu.
+          const andVp36 = c.role === 'verb_phrase'
+            && /^\s*and\s+[a-z][a-z'-]*\b/i.test(c.text || '')
+            && !/[,;]\s*(while|although|because|whereas|but)\b/i
+              .test(c.text || '')
+          if (andVp36) return false
+          return /^\s*(while|although|because|when|if|whereas|unless|since|but|and)\b/i
+              .test(c.text || '')
+            || /[,;]\s*(while|although|because|whereas|but)\b/i
+              .test(c.text || '')
+            || /;\s*[A-Z]/.test(c.text || '')
+        })
       if (crossed) return true
     }
     return false
@@ -9740,11 +10275,134 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
     const rest = assembleChunkText(
       renderedTextParts(restOrder), chunks.map(c => c.text).join(' '))
       .replace(/,\s*however\s*[.!?]?$/i, '')
-    return !discourseFinalSafe(rest)
+    if (discourseFinalSafe(rest)) return false
+    // Round 36 (D #59): however cuối câu sau phán quyết
+    // mainly positive/negative + because lý do của phán quyết
+    // đó ("I consider living without a private car to be
+    // mainly positive because it can reduce emissions…,
+    // however") tương phản cả phán quyết kèm lý do, nhất quán
+    // với trật tự because đưa lên đầu đã được nhận. Mẫu chặt:
+    // because là nhóm movable đứng ngay trước however, phần
+    // cố định là mệnh đề phán quyết ngôi một có mainly
+    // positive/negative và tự nó discourse-final-safe.
+    const becauseGroup36 = movableGroups.find(g =>
+      /^(because|since)\b/i
+        .test(String(byId(g[0])?.text || '').trim())
+      && order[order.length - 1 - g.length] === g[0]
+      && g.every((id, i) =>
+        order[order.length - 1 - g.length + i] === id))
+    if (becauseGroup36) {
+      const fixedText36 = chunks
+        .filter(c => !movable.has(c.id))
+        .map(c => c.text || '').join(' ')
+      if (/\bI\s+(consider|regard|see|believe)\b[^.;]*\bmainly\s+(positive|negative)\b/i
+            .test(fixedText36)
+          && discourseFinalSafe(fixedText36)) {
+        return false
+      }
+    }
+    return true
   }
   const discourseScopeBad = order => {
     if (!isAltOrder(order)) return false
     if (howeverFinalComplement(order)) return true
+    // --- Round 36 (D): phạm vi adjunct bị mở rộng/dính sai ---
+    {
+      const groupAt36 = pos => movableGroups.find(g =>
+        g.every((id, i) => order[pos + i] === id))
+      const textOf36 = id => String(byId(id)?.text || '').trim()
+      const groupText36 = g => g.map(textOf36).join(' ')
+      const fixedText36 = chunks.filter(c => !movable.has(c.id))
+        .map(c => c.text || '').join(' ')
+      // #19: although + because they… đưa lên đầu, they dính vào
+      // chủ ngữ số nhiều của mệnh đề nhượng bộ (families) trong
+      // khi tiền lệ gốc là chủ ngữ số nhiều trong mệnh đề that
+      // của lập trường (teachers). Mẫu chặt: stack đầu câu
+      // nhượng bộ rồi because they/them/their, mệnh đề chính cố
+      // định là I agree/disagree/believe/consider that <danh từ
+      // số nhiều khác>…
+      const firstGroup36 = groupAt36(0)
+      if (firstGroup36
+          && /^(although|even though|while)\b/i
+            .test(groupText36(firstGroup36))) {
+        const secondGroup36 = groupAt36(firstGroup36.length)
+        const concessionSubject36 = (groupText36(firstGroup36)
+          .match(/^(?:although|even though|while)\s+([a-z][a-z'-]*s)\b/i)
+          || [])[1]?.toLowerCase()
+        const thatSubject36 = (fixedText36
+          .match(/\bI\s+(?:largely\s+|completely\s+|firmly\s+)?(agree|disagree|believe|consider)\s+that\s+([a-z][a-z'-]*s)\b/i)
+          || [])[2]?.toLowerCase()
+        if (secondGroup36
+            && /^(because|since)\s+(they|them|their)\b/i
+              .test(groupText36(secondGroup36))
+            && concessionSubject36 && thatSubject36
+            && concessionSubject36 !== thatSubject36) {
+          return true
+        }
+      }
+      for (const group of movableGroups) {
+        const positions = group.map(id => order.indexOf(id))
+        if (!positions.every((pos, i) => pos === positions[0] + i)) {
+          continue
+        }
+        const gText36 = groupText36(group)
+        const originalPos36 = ids.indexOf(group[0])
+        const atFront36 = order.slice(0, positions[0])
+          .every(id => movable.has(id))
+        const atEnd36 = order.slice(positions[positions.length - 1] + 1)
+          .every(id => movable.has(id))
+        // #29: if gốc chỉ bổ nghĩa cho vế but thứ hai
+        // ("…can support literacy…, but these benefits are
+        // limited if rapid replies…") đưa lên đầu câu mở rộng
+        // phạm vi điều kiện ra cả câu.
+        if (/^if\b/i.test(gText36) && atFront36 && originalPos36 > 0
+            && chunks.slice(0, originalPos36).some(c =>
+              /^\s*but\b/i.test(c.text || '')
+              || /,\s*but\b/i.test(c.text || ''))) {
+          return true
+        }
+        // #42: rather than + V-ing đưa lên đầu, chủ thể ngầm
+        // thành I trong khi gốc nó bổ nghĩa cho chủ ngữ trong
+        // mệnh đề that ("Rather than sending aid abroad, I
+        // believe that charitable organisations should help…").
+        if (/^rather than\s+[a-z]+ing\b/i.test(gText36)
+            && atFront36 && originalPos36 > 0
+            && /\bI\s+(believe|agree|disagree|consider|think)\s+that\s+(?!I\b|we\b)[a-z]/i
+              .test(fixedText36)) {
+          return true
+        }
+        // #24: cụm thời gian during… gốc mở đầu câu bị xếp ngay
+        // trước rather than ở cuối câu, phạm vi during/rather
+        // than chồng nhau và thiếu dấu phẩy đóng
+        // ("…avoiding mistakes, during a match rather than
+        // making decisions…").
+        if (/^(during|after|before)\b/i.test(gText36)
+            && originalPos36 === 0 && atEnd36) {
+          const nextGroup36 = groupAt36(
+            positions[positions.length - 1] + 1)
+          if (nextGroup36
+              && /^rather than\s+[a-z]+ing\b/i
+                .test(groupText36(nextGroup36))) {
+            return true
+          }
+        }
+        // #45: particularly/especially ở cuối mảnh cố định gốc
+        // bổ nghĩa cho mệnh đề when/where/if movable ngay sau
+        // nó; dời mệnh đề đó đi nơi khác để lại particularly
+        // treo ("…without improving understanding,
+        // particularly.").
+        if (/^(when|where|if)\b/i.test(gText36)
+            && originalPos36 > 0) {
+          const prevOriginal36 = chunks[originalPos36 - 1]
+          if (!movable.has(prevOriginal36.id)
+              && /\b(particularly|especially)\s*,?$/i
+                .test(String(prevOriginal36.text || '').trim())
+              && order[positions[0] - 1] !== prevOriginal36.id) {
+            return true
+          }
+        }
+      }
+    }
     // Round 35: while ở cuối vế giải thích sau dấu hai chấm đưa lên
     // đầu câu thành nhượng bộ cho lập trường chính ("While society
     // would be spared the damage…, I largely agree that society
@@ -9829,7 +10487,40 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
       || (a === 'if' && b === 'even though')
       || (a === 'even though' && b === 'if')
       || (a === 'when' && b === 'although')
+    // Round 36: nhượng bộ medial sau lập trường ngôi một, trước
+    // because lý do của lập trường đó ("I largely oppose making
+    // centres mostly car-free, while I acknowledge that fewer
+    // cars can reduce pollution, because broad restrictions can
+    // still hinder essential journeys…", #50) không phải stack
+    // cuối although+because của round 34: because giải thích
+    // cho oppose, không lồng vào mệnh đề nhượng bộ. Mẫu chặt:
+    // mảnh cố định ngay trước nhượng bộ thuộc mệnh đề lập trường
+    // I believe/oppose/agree/disagree/consider… và nhượng bộ
+    // gốc mở đầu câu.
+    const medialConcessionStance36 = movableGroups.some(group => {
+      const positions = group.map(id => order.indexOf(id))
+      if (group.length !== 1 || positions[0] <= 0
+          || ids.indexOf(group[0]) !== 0) return false
+      if (!/^(although|even though|while)\b/i
+          .test(String(byId(group[0])?.text || '').trim())) {
+        return false
+      }
+      if (!/^(because|since)\b/i.test(String(
+          byId(order[positions[0] + 1])?.text || '').trim())) {
+        return false
+      }
+      const beforeText36 = order.slice(0, positions[0])
+        .map(id => byId(id)?.text || '').join(' ')
+      return /\bI\s+(?:largely\s+|completely\s+|firmly\s+)?(believe|consider|agree|disagree|oppose|support|regard|favour|favor)\b/i
+        .test(beforeText36)
+    })
     for (let i = 0; i + 1 < finalHeads34.length; i++) {
+      if (medialConcessionStance36
+          && ['although', 'even though', 'while']
+            .includes(finalHeads34[i])
+          && ['because', 'since'].includes(finalHeads34[i + 1])) {
+        continue
+      }
       if (badFinalPair34(finalHeads34[i], finalHeads34[i + 1])) {
         return true
       }
@@ -9837,9 +10528,11 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
     // Round 34: although/even though ở stack cuối sau dấu chấm
     // phẩy dính vào mệnh đề độc lập sau dấu chấm phẩy thay vì
     // lập trường trước nó (de26 intro2) nên bị từ chối kể cả khi
-    // data khai movable.
+    // data khai movable. Round 36: while I acknowledge xuống
+    // cuối sau dấu chấm phẩy cũng vậy; vị trí medial ngay sau
+    // dấu chấm phẩy (trước mệnh đề độc lập thứ hai) mới tự nhiên.
     for (const group of movableGroups) {
-      if (!/^(although|even though)\b/i
+      if (!/^(although|even though|while\s+I\s+acknowledge)\b/i
           .test(String(byId(group[0])?.text || '').trim())) continue
       const positions = group.map(id => order.indexOf(id))
       const after = order.slice(positions[positions.length - 1] + 1)

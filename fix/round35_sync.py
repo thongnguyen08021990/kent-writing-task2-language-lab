@@ -49,7 +49,13 @@ B. Shared sync (round23_sync, as round24-34 wrapped it):
    EN-unchanged records are preserved (verified in phase D).
    Integrator overlay literals in B2: 12 cloze spans expanded
    to the full Tab2 term phrase, 4 stale hints rewritten,
-   3 Tab2 IPA/example consistency fields.
+   3 Tab2 IPA/example consistency fields.  Round-36 flip-flop
+   fix: the round35_handoverlay spec now carries those final
+   cloze/IPA/example values itself, so on a from-base pipeline
+   run these B2 literals are set-to-value guards (0 changes
+   where the handoverlay already set the final value) and
+   each script alone re-run on the synced tree is
+   zero-hash-change.
 B2. The overlay-owned 2026 de51 prompt title (round31_overlay
    TITLE_EDITS) is restored after the shared sync reverts it
    to the source title, so the output is stable across reruns.
@@ -506,7 +512,9 @@ b2["overlay_hand_pins_ok"] = 4
 # the full term (same-span, not cutting a fixed phrase);
 # stale quoted hints and the de62 predicative hint rewritten;
 # Tab2 IPA/example consistency (outweigh, access to education,
-# looting fragment example).
+# looting fragment example).  Since the round-36 flip-flop
+# fix the handoverlay spec carries the same final cloze/IPA/
+# example values, so these are guards, not a second truth.
 CLOZE_EXPANSIONS = {
  (2025, "de28", "default", "intro2"): (
   "career mobility",
@@ -1233,9 +1241,8 @@ for year, pid, term, fields in _hov.TAB2_EDITS:
         e["handoverlay_tab2_not_preserved"] += 1
         continue
     for field, value in fields.items():
-        # Integrator TAB2_LITERALS intentionally supersede the
-        # handoverlay value for the same field (IPA/example
-        # consistency); those are asserted in phase B2 instead.
+        # TAB2_LITERALS fields are asserted in phase B2; the
+        # handoverlay spec carries the same final values.
         if any((year, pid, term) == (y2, p2, t2)
                and field in f2
                for y2, p2, t2, f2 in TAB2_LITERALS):

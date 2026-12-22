@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:45527/index.html",
+  "base": "http://127.0.0.1:45599/index.html",
   "shots": {
     "390-tab1-paraphrase.png": {
       "innerWidth": 390,
