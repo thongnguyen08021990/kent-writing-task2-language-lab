@@ -1526,7 +1526,7 @@
        "title": "Luận điểm chính (nhượng bộ)",
        "en": "Admittedly, simply moving more people into cities can worsen congestion and housing pressure if transport and land use are not redesigned.",
        "vi": "Phải thừa nhận rằng chỉ chuyển thêm người vào thành phố có thể làm ùn tắc và áp lực nhà ở tệ hơn nếu giao thông và sử dụng đất không được thiết kế lại.",
-       "idea": "Nhượng bộ phía đồng ý: thêm người không quy hoạch",
+       "idea": "Nhượng bộ phía đồng ý: thêm người không quy hoạch làm ùn tắc, áp lực nhà ở tệ hơn",
        "words": [
         "simply moving more people",
         "worsen congestion"
@@ -4299,7 +4299,7 @@
        "title": "Lý do trực tiếp",
        "en": "Demand can grow for renewable energy, energy-efficient buildings, resilient agriculture, cooling systems and climate-risk analysis.",
        "vi": "Nhu cầu có thể tăng đối với năng lượng tái tạo, công trình tiết kiệm năng lượng, nông nghiệp chống chịu, hệ thống làm mát và phân tích rủi ro khí hậu.",
-       "idea": "Nhu cầu năng lượng tái tạo, công trình tiết kiệm, nông nghiệp chống chịu",
+       "idea": "Nhu cầu có thể tăng với năng lượng tái tạo, công trình tiết kiệm năng lượng, nông nghiệp chống chịu",
        "words": [
         "renewable energy",
         "climate-risk analysis"
@@ -4504,7 +4504,7 @@
        "title": "Lý do trực tiếp",
        "en": "Demand can grow for renewable energy, energy-efficient buildings, resilient agriculture, cooling systems and climate-risk analysis.",
        "vi": "Nhu cầu có thể tăng đối với năng lượng tái tạo, công trình tiết kiệm năng lượng, nông nghiệp chống chịu, hệ thống làm mát và phân tích rủi ro khí hậu.",
-       "idea": "Nhu cầu năng lượng tái tạo, công trình tiết kiệm, nông nghiệp chống chịu",
+       "idea": "Nhu cầu có thể tăng với năng lượng tái tạo, công trình tiết kiệm năng lượng, nông nghiệp chống chịu",
        "words": [
         "renewable energy",
         "climate-risk analysis"
@@ -4849,7 +4849,7 @@
        "title": "Lý do trực tiếp",
        "en": "Demand can grow for renewable energy, energy-efficient buildings, resilient agriculture, cooling systems and climate-risk analysis.",
        "vi": "Nhu cầu có thể tăng đối với năng lượng tái tạo, công trình tiết kiệm năng lượng, nông nghiệp chống chịu, hệ thống làm mát và phân tích rủi ro khí hậu.",
-       "idea": "Nhu cầu năng lượng tái tạo, công trình tiết kiệm, nông nghiệp chống chịu",
+       "idea": "Nhu cầu có thể tăng với năng lượng tái tạo, công trình tiết kiệm năng lượng, nông nghiệp chống chịu",
        "words": [
         "renewable energy",
         "climate-risk analysis"
@@ -8111,7 +8111,7 @@
        "title": "Luận điểm chính (nhượng bộ)",
        "en": "Admittedly, digital technology can also strengthen reading and writing by dramatically increasing how much text people encounter and produce.",
        "vi": "Phải thừa nhận rằng công nghệ số cũng có thể tăng kỹ năng đọc viết bằng cách làm lượng văn bản con người tiếp xúc và tạo ra tăng mạnh.",
-       "idea": "Nhượng bộ: công nghệ tăng văn bản tiếp xúc, tạo ra",
+       "idea": "Nhượng bộ: công nghệ số củng cố đọc viết nhờ tăng văn bản tiếp xúc và tạo ra",
        "words": [
         "strengthen reading and writing",
         "encounter and produce"
@@ -8456,7 +8456,7 @@
        "title": "Luận điểm chính",
        "en": "Digital technology can also strengthen reading and writing by dramatically increasing how much text people encounter and produce.",
        "vi": "Công nghệ số cũng có thể tăng kỹ năng đọc viết bằng cách làm lượng văn bản con người tiếp xúc và tạo ra tăng mạnh.",
-       "idea": "Công nghệ tăng văn bản tiếp xúc, tạo ra",
+       "idea": "Công nghệ số củng cố đọc viết nhờ tăng văn bản tiếp xúc và tạo ra",
        "words": [
         "strengthen reading and writing",
         "encounter and produce"
@@ -8922,7 +8922,7 @@
        "title": "Luận điểm chính",
        "en": "Large databases create privacy, surveillance and security risks that individuals cannot easily control.",
        "vi": "Các cơ sở dữ liệu lớn tạo ra rủi ro về quyền riêng tư, giám sát và an ninh mà cá nhân khó có thể kiểm soát.",
-       "idea": "Cơ sở dữ liệu lớn: rủi ro riêng tư, giám sát, bảo mật",
+       "idea": "Cơ sở dữ liệu lớn tạo rủi ro riêng tư, giám sát, bảo mật khó kiểm soát",
        "words": [
         "privacy, surveillance and security risks",
         "cannot easily control"
@@ -15414,7 +15414,7 @@
        "title": "Luận điểm chính (nhượng bộ)",
        "en": "Admittedly, fare-free transport needs a sustainable funding source, and low-demand night services must be planned carefully.",
        "vi": "Phải thừa nhận rằng giao thông miễn phí cần nguồn tài trợ bền vững và dịch vụ đêm ít nhu cầu phải được quy hoạch cẩn thận.",
-       "idea": "Nhượng bộ phía đồng ý: tài trợ bền vững, tuyến đêm quy hoạch",
+       "idea": "Nhượng bộ phía đồng ý: miễn phí vé cần tài trợ bền vững, tuyến đêm ít khách phải quy hoạch kỹ",
        "words": [
         "sustainable funding source",
         "planned carefully"

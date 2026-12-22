@@ -8,7 +8,8 @@ import {
   FUNCTION_TABLE, LINKER_LEXICON, SLOT_TYPE_LABELS, alignedSlotTexts,
   assembleChunkText,
   assemblySentenceParts, buildNearSynonym, classifyRecord, clozeAccepts,
-  correctClozeHintVi, deriveByGerundMovable, deriveMovableAdjuncts,
+  clozeAnswers, clozeVariantFrameOk, correctClozeHintVi,
+  deriveByGerundMovable, deriveMovableAdjuncts,
   deriveRelationToPrev,
   derivedFunctionTitle, detectLinker, isEmbeddedScopeMovable,
   deriveRelation, functionForTitle, findCueOccurrences, hasAuthorWeighing,
@@ -305,7 +306,7 @@ function checkAssembly(assembly, en, where) {
       && chunks[positions[1] + 1]?.role === 'main_clause'
     const reopenMedial44 = positions.length
       && positions.every((pos, i) => pos === positions[0] + i)
-      && /^(because|although|even though|even when|even if|whereas|when|while|since|unless|so that|before|after|rather than|if|it is (argued|claimed|believed|suggested|said))\b/i
+      && /^(because|although|even though|even when|even if|whereas|when|while|since|unless|where|so that|before|after|rather than|if|it is (argued|claimed|believed|suggested|said))\b/i
         .test(String(chunks[positions[0]]?.text || '').trim())
       && gids.every(id => {
         const form = (group?.variants || group?.forms)?.[id]
@@ -5012,7 +5013,7 @@ if (overlay) {
   if (multiRecords24 !== 289 || multiParts24 !== 587
       || renderParts24 !== 8592 || movableGroups24 !== 2375
       || mainAdjunctMovable24 !== 416
-      || altOrdersChecked24 !== 2294 // REOPEN2 C25 checker rejects 8 scope-wrong alt orders // REOPEN C26: checker nhận thêm trật tự tự nhiên cho nhóm movable thô
+      || altOrdersChecked24 !== 2292 // REOPEN3 C26: although cuối sau because+while tách nhóm bị từ chối (2 trật tự xếp chồng nhượng bộ)
       || ratherThanTotal24 !== 184 || conclusions24 !== 308
       || attIn24 !== 2534 || attExp24 !== 706
       || exampleTotal24 !== 3240
@@ -10464,14 +10465,22 @@ assert.equal(deriveRelation({
                 counts40.adjModifierGood++
               }
             }
-            // home/offline/online trạng ngữ trần.
+            // home/offline/online trạng ngữ trần. REOPEN3
+            // C18/C20: home sau at/from là bổ ngữ của giới từ
+            // đứng ngoài slot ("stay at [school]", "work from
+            // [home]") — nhãn đầu cụm sau giới từ, không chip
+            // trạng ngữ; home trần sau động từ chuyển động
+            // ("walk home") và offline/online mới là trạng ngữ.
             if (['home', 'offline', 'online'].includes(actLow)
                 && /\b(at|from|while|sent|walk|walks|walking|arriving|leaving|returning|opened|open|stay|staying|work|working|go|going|come|coming)$/i
                   .test(before)
                 && (!afterWord || /^(and|or|but|with|for|from|in|on|at|to|by|while|when|if|because)$/
                     .test(afterWord)
                   || /^[,.;:]/.test(after))) {
-              if (slot.labelVi !== 'trạng ngữ') {
+              const expected40 = actLow === 'home'
+                  && /\b(at|from)$/i.test(before)
+                ? 'danh từ đầu cụm sau giới từ' : 'trạng ngữ'
+              if (slot.labelVi !== expected40) {
                 counts40.homeOfflineAdverbialBad++
               } else counts40.homeOfflineAdverbialGood++
             }
@@ -10866,12 +10875,12 @@ assert.equal(deriveRelation({
       // REOPEN C32/C26: pin exact sau derivation (precedence
       // thực base 21310, pin cũ 21308 làm mutation -1 lọt;
       // derivation C26 lọc cặp chạm nhóm movable mới).
-      || counts40.movableGroups40 !== 4687
-      || counts40.precedencePairs40 !== 20500
+      || counts40.movableGroups40 !== 4741
+      || counts40.precedencePairs40 !== 20466 // REOPEN3 integrator recount synced (JS slice 20456 base + C22 rechunk net +10)
       || counts40.recordVocab40 < 7376
-      || counts40.finalForms41 !== 4945
-      || counts40.initialForms42 !== 5006
-      || counts40.medialForms42 !== 2475
+      || counts40.finalForms41 !== 4989
+      || counts40.initialForms42 !== 5050
+      || counts40.medialForms42 !== 2519
       || counts40.substitutionTests42 < 108
       || counts40.guidedStances42 !== 2
       || counts40.severedCoord41 !== 0
@@ -11375,15 +11384,18 @@ assert.equal(deriveRelation({
   assert.equal(slot43(
     'A pupil may arrive at [cụm danh từ sau giới từ] too tired.',
     'A pupil may arrive at school too tired.').labelVi,
-    'trạng ngữ', 'C18 at school là trạng ngữ')
+    'danh từ đầu cụm sau giới từ',
+    'REOPEN3 C18/C20 at school là bổ ngữ của at (D #60), không trạng ngữ/chip')
   assert.equal(slot43(
     'I support remaining in [cụm danh từ sau giới từ] until 18.',
     'I support remaining in school until 18.').labelVi,
-    'trạng ngữ', 'C18 in school là trạng ngữ')
+    'danh từ đầu cụm sau giới từ',
+    'REOPEN3 C18/C20 in school là bổ ngữ của in')
   assert.equal(slot43(
     'Children organise ideas on [nội dung].',
     'Children organise ideas on paper.').labelVi,
-    'trạng ngữ', 'C18 on paper là trạng ngữ')
+    'danh từ đầu cụm sau giới từ',
+    'REOPEN3 C18/C20 on paper là bổ ngữ của on')
   const everyMonth43 = slot43(
     'Costs rise every [cụm danh từ chủ ngữ].',
     'Costs rise every month.')
@@ -11966,6 +11978,196 @@ assert.equal(deriveRelation({
     console.log('reopen2 C32 masking mutations rejected:',
       c32.filter(v => v === false).length, '/', c32.length)
   }
+
+  // REOPEN3 guards: C18/C19/C20 label/chip, C23 cloze frame,
+  // C25/C27 semicolon medial, C26 movable named orders,
+  // C32 năm mutation còn lại của F (seed3906).
+  {
+    const r3 = { labelBad: 0, clozeBadFrame: 0, clozeAnswers46: 0,
+      semiChunks: 0, semiMedialBad: 0, namedOrdersBad: 0 }
+    // Nhãn vai đặt tên D #13/#43/#52/#54/#60.
+    const label46 = (pattern, en, index = 0) =>
+      makeFrame(pattern, en).slots[index]?.labelVi
+    const namedLabels46 = [
+      [label46('forcing all students to study a foreign [nội dung] can be frustrating.',
+        'forcing all students to study a foreign language can be frustrating.'),
+        'danh từ đầu cụm tân ngữ'],
+      [label46('who carefully compares costs and [nội dung] needs before launching a product.',
+        'who carefully compares costs and customer needs before launching a product.'),
+        'danh từ bổ nghĩa'],
+      [label46('[nội dung] contend that funding work on Mars could do more [nội dung] elsewhere.',
+        'Critics contend that funding work on Mars could do more good elsewhere.', 0),
+        'danh từ đầu cụm chủ ngữ'],
+      [label46('[nội dung] contend that funding work on Mars could do more [nội dung] elsewhere.',
+        'Critics contend that funding work on Mars could do more good elsewhere.', 1),
+        'danh từ đầu cụm tân ngữ'],
+      [label46('students will no longer meet for in-person [nội dung] teaching.',
+        'students will no longer meet for in-person classroom teaching.'),
+        'danh từ bổ nghĩa'],
+      [label46('children should stay at [nội dung] longer.',
+        'children should stay at school longer.'),
+        'danh từ đầu cụm sau giới từ'],
+    ]
+    for (const [got46, want46] of namedLabels46) {
+      if (got46 !== want46) r3.labelBad++
+    }
+    // Pin số nhãn theo vai sau REOPEN3 (quét toàn corpus, đọc
+    // tay 270 diff): trạng ngữ 322->174, chủ ngữ 2470->2396,
+    // tân ngữ 2488->2529, bổ nghĩa 1510->1562, sau giới từ
+    // 3096->3229, tính từ bổ ngữ 47->38, tính từ bổ nghĩa
+    // 1818->1823.
+    const labelCounts46 = {}
+    for (const record46 of Object.values(overlay.records)) {
+      for (const slot46 of record46.frame?.slots || []) {
+        labelCounts46[slot46.labelVi] =
+          (labelCounts46[slot46.labelVi] || 0) + 1
+      }
+      if (record46.cloze) {
+        const answers46 = clozeAnswers(record46.cloze,
+          record46.corrected?.en || '')
+        r3.clozeAnswers46 += answers46.length
+        for (const answer46 of answers46) {
+          if (!clozeVariantFrameOk(record46.cloze, answer46,
+              record46.corrected?.en || '')) r3.clozeBadFrame++
+        }
+      }
+      const parts46 = Array.isArray(record46.assembly)
+        ? record46.assembly : [record46.assembly]
+      for (const part46 of parts46) {
+        for (const group46 of part46?.movable || []) {
+          for (const id46 of group46.ids || []) {
+            const chunk46 = part46.chunks.find(c => c.id === id46)
+            if (chunk46 && /[;:]\s*$/.test(chunk46.text.trim())) {
+              r3.semiChunks++
+              const medial46 = group46.variants?.[id46]?.medial || ''
+              if (!medial46.trim().endsWith(
+                  chunk46.text.trim().slice(-1))) {
+                r3.semiMedialBad++
+              }
+            }
+          }
+        }
+      }
+    }
+    const expectedLabels46 = {
+      'trạng ngữ': 174, 'danh từ đầu cụm chủ ngữ': 2396,
+      'danh từ đầu cụm tân ngữ': 2529, 'danh từ bổ nghĩa': 1562,
+      'danh từ đầu cụm sau giới từ': 3229,
+      'tính từ bổ ngữ': 38, 'tính từ bổ nghĩa': 1823,
+    }
+    for (const [labelName46, count46]
+        of Object.entries(expectedLabels46)) {
+      if (labelCounts46[labelName46] !== count46) r3.labelBad++
+    }
+    // Trật tự đặt tên D #30/#34/#44/#49/#56 phải được nhận.
+    const order46 = (key46, partIndex46, orderIds46) => {
+      const record46 = overlay.records[key46]
+      const parts46 = assemblySentenceParts(record46.assembly,
+        record46.corrected.en)
+      return checkAssemblyOrder(parts46[partIndex46].assembly,
+        orderIds46).ok
+    }
+    const namedOrders46 = [
+      order46('2025/de17/completely_disagree/body2/g7_n24_de17_completely_disagree_body2_primary_bridge/b2s1', 0, ['c4', 'c1', 'c2', 'c3', 'c5']),
+      order46('2025/de17/completely_disagree/body2/g7_n24_de17_completely_disagree_body2_primary_bridge/b2s1', 0, ['c5', 'c1', 'c2', 'c3', 'c4']),
+      order46('2025/de54/integrated/body2/primary/b2s5', 0, ['c1', 'c3', 'c4', 'c5', 'c2']),
+      order46('2026/de106/largely_agree/conclusion/-/conclusion', 0, ['c1', 'c5', 'c2', 'c3', 'c4']),
+      order46('2026/de106/largely_agree/conclusion/-/conclusion', 1, ['c3', 'c1', 'c2']),
+      order46('2026/de106/largely_agree/conclusion/-/conclusion', 2, ['c4', 'c1', 'c2', 'c3']),
+      order46('2025/de47/view_b_stronger/intro/-/intro1', 0, ['c4', 'c1', 'c2', 'c3']),
+      order46('2026/de84/integrated/body2/primary/b2_six_p_result', 0, ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']),
+    ]
+    r3.namedOrdersBad = namedOrders46.filter(ok46 => !ok46).length
+    // Integrator hand-sample C27: dấu chấm của mảnh chính trước
+    // từ nối medial/adjunct final phải thành dấu phẩy khi ghép.
+    if (assembleChunkText(['A broadcaster', 'could also cover',
+          'the reopening of local schools and homes.',
+          'for example,', 'after reporting a destructive storm'],
+          'x.')
+        !== 'A broadcaster could also cover the reopening of '
+          + 'local schools and homes, for example, after '
+          + 'reporting a destructive storm.'
+        || assembleChunkText(['Parents can devote more '
+          + 'resources, attention, and patience to their '
+          + 'children.', 'by waiting until they are more '
+          + 'established.'], 'x.')
+        !== 'Parents can devote more resources, attention, and '
+          + 'patience to their children, by waiting until they '
+          + 'are more established.') r3.namedOrdersBad++
+    if (r3.labelBad !== 0 || r3.clozeBadFrame !== 0
+        || r3.clozeAnswers46 !== 9421 || r3.semiChunks !== 30
+        || r3.semiMedialBad !== 0 || r3.namedOrdersBad !== 0) {
+      fail(`reopen3 guards ${JSON.stringify(r3)}`)
+    }
+    console.log('reopen3 corpus guards:', r3)
+  }
+
+  // REOPEN3 C32: năm mutation F còn lại (-1 + trùng/đảo cặp,
+  // pin đếm không đổi) phải bị isUsableOverlay từ chối.
+  {
+    const mutate46 = fn => {
+      const ov = structuredClone(overlay)
+      return fn(ov) ? isUsableOverlay(ov) : null
+    }
+    const dup46 = list46 => {
+      list46.splice(0, 1)
+      list46.push(structuredClone(list46[0]))
+      return true
+    }
+    const c32r3 = [
+      // topic vocab 12/đề: xoá 1 + dup 1 term.
+      mutate46(ov => dup46(Object.values(ov.topics)[0].vocab)),
+      // guided vocab: xoá 1 + dup 1 term.
+      mutate46(ov => {
+        const guided46 = Object.entries(ov.stances)
+          .find(([key46]) => /\/guided-(positive|negative)$/
+            .test(key46))?.[1]
+        return guided46 ? dup46(guided46.vocab) : false
+      }),
+      // chain 4 bước/stance: xoá 1 + dup 1 bước.
+      mutate46(ov => dup46(
+        Object.values(ov.stances)[0].argumentChain)),
+      // paraphrase alternatives 2/đề: xoá 1 + dup 1 bản ở mọi
+      // lập trường của đề (như mutation F).
+      mutate46(ov => {
+        const topicKey46 = Object.keys(ov.stances)[0]
+          .split('/').slice(0, 2).join('/')
+        let done46 = false
+        for (const [key46, stance46]
+            of Object.entries(ov.stances)) {
+          if (key46.split('/').slice(0, 2).join('/')
+              === topicKey46) {
+            done46 = dup46(stance46.paraphrase.alternatives)
+              || done46
+          }
+        }
+        return done46
+      }),
+      // precedence cycle: xoá 1 cặp + thêm cặp đảo của cặp
+      // còn lại ([x>y]+[y>x]), pin cặp không đổi.
+      mutate46(ov => {
+        for (const record46 of Object.values(ov.records)) {
+          const parts46 = Array.isArray(record46.assembly)
+            ? record46.assembly : [record46.assembly]
+          for (const part46 of parts46) {
+            if ((part46.precedence || []).length >= 2) {
+              part46.precedence.splice(0, 1)
+              const pair46 = part46.precedence[0]
+              part46.precedence.push([pair46[1], pair46[0]])
+              return true
+            }
+          }
+        }
+        return false
+      }),
+    ]
+    if (!isUsableOverlay(overlay)
+        || c32r3.some(v => v !== false)) {
+      fail(`reopen3 C32 mutations: ${JSON.stringify(c32r3)}`)
+    }
+    console.log('reopen3 C32 mutations rejected:',
+      c32r3.filter(v => v === false).length, '/', c32r3.length)
+  }
 }
 
 
@@ -11994,6 +12196,13 @@ for (const [script, args] of [
   ['fix/reopen2_source.py', ['--check']],
   ['fix/reopen2_ovb.py', ['--check', 'academic-v2.json']],
   ['fix/reopen2_sync.py', ['--check']],
+  // REOPEN3 guards: C28/C29 alt cue/idea old strings + exact
+  // copy counts + reject-pool pins (reopen3_source --check),
+  // C22 severed signatures (reopen3_ovb --check), overlay +
+  // fragment cue/idea mirror parity (reopen3_sync --check).
+  ['fix/reopen3_source.py', ['--check']],
+  ['fix/reopen3_ovb.py', ['--check', 'academic-v2.json']],
+  ['fix/reopen3_sync.py', ['--check']],
 ]) {
   try {
     const out = execFileSync('python3', [script, ...args],

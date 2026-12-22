@@ -1,5 +1,7 @@
 # Remaining issues — Language Lab academic-v2
 
+Status at reopen3 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `2f9aaee` (reopen2); confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen3 table"), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen3 corpus guards 0, C32 mutations 5/5 + reopen2 7/7, reopen3 python guards 0; pins exact on synced data: movable 4,741 / precedence 20,466 / record vocab 7,376 / forms 4,989+5,050+2,519 / frame slots 23,643 / cue words 14,607 / cloze answers 9,421); pipeline `reopen3_source -> reopen3_ovb -> reopen3_sync` from the `2f9aaee` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0. Minor residuals §0.3 below; a confirmation sample (D/E/F) of the reopened classes gates merge/deploy.
+
 Status at reopen2 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `00b4d0c` (reopen-classes); confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen2 table"), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen2 corpus guards 0, C32 mutations 7/7, reopen2 python guards 0; pins exact on synced data: movable 4,687 / precedence 20,500 / record vocab 7,376 / forms 4,945+5,006+2,475 / frame slots 23,643); pipeline `reopen2_source -> reopen2_ovb -> reopen2_sync` from the `00b4d0c` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0 (15 shots). Minor residuals §0.2 below; a confirmation sample of the reopened classes gates merge/deploy.
 
 Status at reopen-classes integration (2026-12-22) on `fix/language-lab-academic-v2`: base `3eb747f` (class closure); final samples A–F reopened C03/C07, C18–C20, C22, C25, C26, C28–C30, C32 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen table"), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen corpus guards 0; pins exact on synced data: movable 4,386 / precedence 20,961 / record vocab 7,376 / forms 4,520+4,581+2,078 / frame slots 23,643); pipeline `reopen_source -> reopen_ovb -> reopen_sync` from the `3eb747f` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash exit 0. Minor residuals §0.1 below; a confirmation sample of the reopened classes gates merge/deploy.
@@ -17,6 +19,35 @@ Status at class closure (2026-12-22) on `fix/language-lab-academic-v2`: round 42
 - **C24 cloze nulls**: 120/3,169 null records demonstrably contain a safe element; stored reason is now the honest rendered constant, no cloze added (5,125 pin kept).
 - **C25/C27 assembly**: final comma before by/when/if remains stylistic/scope-soft in some accepted orders; fronted without/by abstract-agent cases heuristic.
 - **C01/C06/C07/C08 kept pools**: nearest stance pair jac 0.33 distinct on hand-read; can→được implicit VI; 30 factual-premise intro1; de127 short conclusion restatement.
+
+## 0.3 Reopen3 minor residuals (record, do not chase)
+
+- **C26 where-final**: 57 final where-clauses remain not
+  movable (not opened in this slice's scope); natural
+  fronting there stays unavailable, minor.
+- **C26 although-final lost**: 2 although-final orders
+  (2026 de4/de63 intro2) no longer accepted after the
+  because+when/while group split — the rendered form was a
+  sentence fragment ("… . Although …"), rejection is
+  correct, recorded as lost-order minor.
+- **C22 de110 rechunk data**: 2025 de110 conclusion
+  although-chunk still carries the main-clause subject
+  fragment ("although homes …, the loss of fresh air,");
+  needs a data rechunk, not a JS derivation change. Same
+  class: possessive severed de133 "their | lives treated…".
+- **C32 fake-valid**: fake-but-valid contract entries
+  (content indistinguishable from real entries) cannot be
+  rejected by counting/uniqueness guards; equivalent
+  stripped-all hole remains (corpus equivalent legitimately
+  0 groups, a >0 pin would be wrong).
+- **Confirmation2 B/D/E minor**: B stance-2026, D Tab3 and
+  E alt minor residuals below the blocking bar remain
+  recorded, not chased (Owner rule: blocking only); the
+  D/E/F confirmation sample after this integration decides
+  whether any of them reopens a class.
+- **Integrator sample**: labels 25/270, accepted orders
+  25/215 and cue/idea edits 25/54 hand-read clean after the
+  C27 render fix; not a completeness claim.
 
 ## 0.2 Reopen2 minor residuals (record, do not chase)
 

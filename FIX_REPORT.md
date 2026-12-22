@@ -1,7 +1,69 @@
 # Language Lab academic-v2 — fix report
 
 Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
-Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+
+## Reopen3 integration (2026-12-23, base `2f9aaee`)
+
+Confirmation2 samples on `2f9aaee` reopened C18–C20 (slot
+labels/chips), C22 (severed chunk), C23 (cloze instead-of
+frame), C25/C27 (semicolon medial forms), C26 (rejected-natural
+movable), C28/C29 (alt cue/idea) and C32 (uniqueness/cycle
+masking). Owner confirmation verbatim: "Xác nhận, cứ xử lý repo
+Language Lab tiếp đi" — authorised. Blocking only per the 39
+frozen classes; minor residuals in `remaining-issues.md` §0.3.
+Slices: JS patch (labels 270 diffs hand-read, C23 frame guard,
+C25/C27 semicolon medial 30/30, C26 movable +54 net, C32
+uniqueness topic/guided vocab + chain + paraphrase +
+precedence cycle, mutations 5/5), OV-B `fix/reopen3_ovb.py`
+(56 specs / 83 records rechunked, chunks 34,237 -> 34,247,
+parts 8,592, raw movable groups 2,375 unchanged), source
+`fix/reopen3_source.py` (54 unique cue/idea edits, 112 source
+fields), integrator `fix/reopen3_sync.py` (overlay 32 fields,
+fragments 24 fields) plus integrator fixes: 7 OV-B specs
+amended so every part stays within the 3–6 chunk assembly
+contract and round38 severed-B stays 0 (de49 that-clause whole,
+de134 relative+VP whole, de50 relative split, de57 such-as PP,
+de29/de139 VP+complement split; guard not loosened), and
+`assembleChunkText` period-before-medial-linker/final-adjunct
+render fix from the hand-sample (19 accepted orders rendered
+". for example, …" / ". by …", now comma; 3 p.m. legit remain).
+Pins recounted exact on synced data: movable groups 4,741 /
+precedence pairs 20,466 (JS slice 20,456 on base data, C22
+rechunk net +10) / record vocab 7,376 / final+initial+medial
+forms 4,989+5,050+2,519 / frame slots 23,643 / cue words
+14,607 / cloze answers 9,421 / analysis 1,854 / pitfalls
+1,943 / substitutionTest 108 / chain 2,520 / guided 2;
+altOrdersChecked 2,292, cloze 5,125 (variants 2,177, null
+3,169), assembly 8,592 parts (movable parts 4,021, alt-order
+parts 3,940, chunks 34,247), attestation 2,534/706.
+Pipeline `reopen3_source -> reopen3_ovb academic-v2.json
+academic-v2.json -> reopen3_sync` from the `2f9aaee` archive
+reproduces 2025/2026/academic-v2/fragments byte-exact; re-run
+zero-hash. Integrator hand-sample on synced data (seed 4601):
+25 changed labels of 270, 25/25 correct; 25 newly accepted
+orders of 215, natural after the C27 render fix above (lost
+orders 3, hand-read correct rejections: 2 although-final
+fragments + 1 stacked because-front); 25 cue/idea edits of 54,
+25/25 faithful to EN. `node check.js` exit 0 (reopen3 corpus
+guards 0, C32 mutations 5/5 + reopen2 7/7, reopen3 python
+guards wired in and 0); UI QA exit 0 at 390/1440 incl. guided
++ bad-hash + de113 pairing locks. Not complete/merge-ready: a
+confirmation sample (D/E/F) of the reopened classes gates
+merge/deploy. No merge/deploy/main.
+
+### Per-class reopen3 table
+
+| Class | Candidates hand-read (corpus scan) | Fixed (hand-edited) | Guard | Residual |
+|---|---|---|---|---|
+| C18/C19/C20 slot labels/chips | 23,643 slots; label diffs 270 hand-read (trạng ngữ 322->174, chủ ngữ 2,470->2,396, tân ngữ 2,488->2,529, bổ nghĩa 1,510->1,562, sau giới từ 3,096->3,229, tính từ bổ ngữ 47->38, tính từ bổ nghĩa 1,818->1,823) | 270 labels (bare home/school/paper/stake after preposition -> head noun, subject/object/modifier heads corrected) | reopen3 label counts pinned + named units D #13/#43/#52/#54/#60 in check.js; integrator sample 25/270 correct | heuristic labels / generic nội dung outside candidate classes (minor) |
+| C22 severed chunk | ~700 unique chunk sequences hand-read (detectors overlap) over 8,592 parts / 34,237 chunks | 56 specs / 83 records rechunked, join byte-exact, chunks 34,247, raw movable 2,375 unchanged; integrator 7-spec 3–6-chunk amendment | reopen3_ovb `--check` signatures 0 in check.js; round38 severed A–E 0/0 | possessive severed de133 "their \| lives treated…" + de110-2025 conclusion although-chunk subject fragment (minor, data rechunk) |
+| C23 cloze instead-of frame | instead-of variant frames corpus scan | variant removed from 3 wrong frames (de24/de33-2025, de128-2026); cloze answers 9,424->9,421, variant records 2,180->2,177 | clozeVariantFrameOk corpus guard 0 + answers pin 9,421 in check.js | exact-recall synonym rejection by design |
+| C25/C27 accepted-wrong / punctuation | semicolon/colon movable chunks 30; integrator render scan 19 accepted orders ". <lowercase>" | medial forms keep ;/: 30/30; assembleChunkText period->comma before medial linker/final adjunct (19 orders, 3 p.m. legit kept) | semiChunks 30 / semiMedialBad 0 + named render units in check.js | final comma before by/when/if stylistic (minor) |
+| C26 rejected-natural | opener+subordinate, where-predicate, unless, while-point, because+when/while split, trailing-where classes | movable groups +54 net (4,687->4,741), forms +44 each; newly accepted orders 215, lost 3 | named orders D #30/#34/#44/#49/#56 + altOrdersChecked 2,292 pin in check.js; integrator sample 25/215 natural | 57 where-final clauses not opened (scope), 2 although-final orders lost (minor) |
+| C28 alt cue fragment | alt routes 1,631 / cues 11,809; pools a 27+3+81+103, b 8+20+22+13+27+11+14+114 hand-read | 32 unique cues (a 8 + b 24) / 57 source copies completed verbatim; overlay 6 + fragment 2 mirrors | reopen3_source `--check` old absent / new exact counts / reject pools pinned + reopen3_sync `--check`, in check.js | nested cues minor |
+| C29 alt idea NP-only | idea comma-list 237 + short 82 unique hand-read | 22 unique ideas / 55 source copies rewritten with predicate; overlay 26 + fragment 22 mirrors | reopen3_source/sync `--check` as C28 | terse-but-complete shorthand kept (declared) |
+| C32 uniqueness/cycle masking | masking mutations -1+duplicate/fake per field class | isUsableOverlay rejects duplicate topic vocab / guided vocab / chain step / paraphrase alternative + precedence cycle; pins exact synced (above) | mutations 5/5 + reopen2 7/7 reject in check.js | fake-but-valid entries indistinguishable by contract; equivalent stripped-all hole (corpus equivalent 0, declared) |
 
 ## Reopen2 integration (2026-12-23, base `00b4d0c`)
 
