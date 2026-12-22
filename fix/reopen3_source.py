@@ -261,7 +261,7 @@ POOL_PINS = {
     "a_noun_baseverb": 24,
     "a_adverb_final": 2,
     "a_noun_baseverb_anywhere": 75,
-    "a_before_coordination": 103,
+    "a_before_coordination": 104,  # REOPEN5: agree to report catches >> and allow
     "b_as_frame": 2,
     "b_as_frame_broad": 10,
     "b_complement_adjacent": 13,

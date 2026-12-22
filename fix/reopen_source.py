@@ -479,7 +479,10 @@ def guards(data_by_year):
                     # REOPEN4 C28: "leaving slower learners
                     # behind" is complete (behind = adverb
                     # particle), not a severed preposition.
-                    assert cue == "leaving slower learners behind" \
+                    # REOPEN5 C28: "starts to fall behind"
+                    # likewise (fall behind = lag, completed).
+                    assert cue in ("leaving slower learners behind",
+                                   "starts to fall behind") \
                         or words[-1].strip(",.;:") not in bad_end, \
                         f"C28 guard {year}/{de}/{sid}/{slot}: {cue!r}"
                     assert not (len(words) >= 2

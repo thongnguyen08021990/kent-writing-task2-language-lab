@@ -1,7 +1,69 @@
 # Language Lab academic-v2 — fix report
 
 Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
-Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+
+## Reopen5 integration (2026-12-23, base `24cf57c`)
+
+Confirmation4 samples on `24cf57c` reopened C22 (Tab3 severed/
+merged chunks), C28 (alt cue fragment) and C32 (invisible-format
+normalisation + stance/record key-set + equivalent). Owner
+confirmation verbatim: "Xác nhận, cứ xử lý repo Language Lab
+tiếp đi" — authorised. Blocking only per the 39 frozen classes;
+minor residuals in `remaining-issues.md` §0.5. Slices: JS patch
+(C32 normalize NFKC + Cf/default-ignorable strip, stance/record
+key-set digest pins 630/8,294, equivalent groups pin exact 0,
+mutations 17/17), OV-B `fix/reopen5_ovb.py` (94 specs / 129
+record instances, chunks 34,150 -> 34,173, raw movable groups
+2,375 unchanged; integrator extended the de115 spec to split
+the following object+coordinated-VP complement grain safely /
+and irrigate, linker kept inside the subject chunk so the part
+stays within 6 chunks), source `fix/reopen5_source.py` (34
+unique cues / 58 source fields: 29 slice cues / 50 fields
+(a) modifier-head cut 24, (b) turn-into cut 1, (c) particle cut
+1, (d) give/offer/show recipient cut 3 — plus 5 integrator
+(e) transitive-verb-final object-cut cues / 8 fields, corpus
+scan same shape 48 unique hand-read; recipient-only young
+adults / slower player hand-checked not blocking, complete NPs
+with the verb outside the cue), integrator `fix/reopen5_sync.py`
+(overlay 10 fields, fragments 0 changed / 1 pre-existing
+completed copy pinned). Pins recounted exact on synced data:
+movable groups 4,768 (reopen4 pin 4,756, C22 rechunk derivation
+net +12) / precedence pairs 20,410 (20,399, rechunk net +11) /
+record vocab 7,376 / final+initial+medial forms
+4,956+5,017+2,524 / frame slots 23,643 / cue words 14,607 /
+cloze answers 9,421 / analysis 1,854 / pitfalls 1,943 /
+substitutionTest 108 / chain 2,520 / guided 2 / equivalent
+groups 0; altOrdersChecked 2,297, chips 3,998, cloze 5,125
+(variants 2,177, null 3,169), assembly 8,592 parts (movable
+4,032, alt orders 3,956, chunks 34,173), attestation 2,534/706,
+classifier 16,286 records unknownFn 0 reviewFn 0, cues
+12,085+13,855. Older guards reconciled narrowly, each
+hand-verified, none loosened: severed-A noun homograph travel+
+costs (de145 housing and travel costs is noun coordination),
+reopen C28 bad-end exact-cue exception "starts to fall behind",
+reopen3_source a_before_coordination pool 103 -> 104 (agree to
+report catches >> and allow), reopen4_ovb chunks pin 34,150 ->
+34,173. Pipeline `reopen5_source -> reopen5_ovb academic-v2.json
+academic-v2.json -> reopen5_sync` from the `24cf57c` archive
+reproduces 2025/2026/academic-v2/fragments byte-exact; re-run
+zero-hash. Integrator hand-sample on synced data (seeds
+5005/5006): 25 rechunk specs, 25 edited cues faithful to EN;
+mutation spot outside check.js: stance rename and Cf-disguised
+duplicate cue rejected by isUsableOverlay on derived data.
+`node check.js` exit 0 (C32 mutations 17/17, reopen5 python
+guards wired in and 0); UI QA exit 0 at 390/1440 incl. guided +
+bad-hash + de108/de113 pairing locks, shots byte-identical.
+Not complete/merge-ready: a confirmation sample of the reopened
+classes gates merge/deploy. No merge/deploy/main.
+
+### Per-class reopen5 table
+
+| Class | Candidates hand-read (corpus scan) | Fixed (hand-edited) | Guard | Residual |
+|---|---|---|---|---|
+| C22 severed/merged chunks | ~476 unique chunk sequences hand-read over 8,592 parts / 34,150 chunks | 94 specs / 129 records rechunked/relabelled, join byte-exact, chunks 34,173, raw movable 2,375 | reopen5_ovb `--check` signatures 0 in check.js; severed A–E 0/0 | other severed shapes may remain (declared) |
+| C28 alt cue fragment | alt routes 8,318 records / 11,809 cues; pools a 479+97+56, b 18, c 11+67+2, d 77, e 32 hand-read | 34 unique cues / 58 source copies completed verbatim; overlay 10 mirrors | reopen5_source `--check` old absent / exact counts / reject pools pinned + reopen5_sync `--check`, in check.js | recipient-only / intransitive-final cues legit (reject pools pinned) |
+| C32 normalisation/key-set/equivalent | invisible-format disguises (NFKC/Cf/VS), stance/record rename, fake equivalent groups | normalize NFKC+NFC+Cf/default-ignorable strip; stance/record key-set digest pins; equivalent pin exact 0 | mutations 17/17 rejected in check.js; pins exact synced (above) | fake-but-valid entries indistinguishable by contract (declared) |
 
 ## Reopen4 integration (2026-12-23, base `be07042`)
 

@@ -22,6 +22,9 @@ import {
   routeMenuEntries, safeSubstitutionTest, shuffleChunks, weighingFallback,
   checkAssemblyOrder, spanIsSafe, isGeneralClaimExample,
   isUsableOverlay, isUsableYearBank, parseOverlayJsonTextChunked,
+  EXPECTED_OVERLAY_EQUIVALENT_GROUPS,
+  EXPECTED_OVERLAY_RECORD_KEY_DIGEST,
+  EXPECTED_OVERLAY_STANCE_KEY_DIGEST, overlayKeySetDigest,
   semanticFunctionOverride, isInfinitiveToCloze,
 } from './language-lab.js'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
@@ -6385,10 +6388,18 @@ if (overlay) {
             exampleEn: `Example ${vi}.`,
             exampleVi: `Ví dụ ${vi}.`,
             nearSynonym: { ...near38 } })) }])),
-    stances: Object.fromEntries(Object.keys(topics)
-      .flatMap((key, ti) => [0, 1, 2].slice(0, ti < 90 ? 3 : 2)
-        .map(si => [`${key.replace('-', '/')}/stance-${si}`, {
-          label: `Lập trường ${key} ${si}`,
+    // REOPEN5 C32: fixture đủ hợp đồng phải mang key-set thật
+    // (stance suy từ banks 289+339 + 2 guided, record đúng
+    // 8294 khoá của overlay) vì isUsableOverlay ghim digest
+    // key-set exact — khoá giả stance-*/record-* bị reject.
+    stances: Object.fromEntries([
+      ...Object.entries(banks).flatMap(([year, data]) =>
+        Object.entries(data).flatMap(([id, t]) =>
+          Object.keys(t.stances).map(stanceId =>
+            `${year}/${id}/${stanceId}`))),
+      '2026/de1/guided-positive', '2026/de1/guided-negative',
+    ].map(key => [key, {
+          label: `Lập trường ${key}`,
           positionVi: 'Vị trí lập trường.',
           paraphrase: { alternatives: [
             { en: 'A.', vi: 'Câu A.', noteVi: 'Ghi chú A.' },
@@ -6398,10 +6409,12 @@ if (overlay) {
             pitfallsVi: ['Bẫy 1.', 'Bẫy 2.', 'Bẫy 3.',
               'Bẫy 4.'] },
           argumentChain: ['Mở bài: a', 'Thân bài 1: b',
-            'Thân bài 2: c', 'Kết bài: d'] }]))
-      .slice(0, 630)),
-    records: Object.fromEntries(Array.from({ length: 8294 },
-      (_, i) => [`record-${i}`, {
+            'Thân bài 2: c', 'Kết bài: d'] }])),
+    records: Object.fromEntries(
+      (Object.keys(overlay?.records || {}).length === 8294
+        ? Object.keys(overlay.records)
+        : Array.from({ length: 8294 }, (_, i) => `record-${i}`))
+      .map((key, i) => [key, {
         // Round 40 (F): fixture đủ hợp đồng gồm cả
         // function/relation/mark/title, corrected
         // title/mark/words, vocab trong record và assembly
@@ -6463,8 +6476,9 @@ if (overlay) {
   // Round 42 (F): fixture đủ hợp đồng gồm đúng 2 lập trường
   // guided (guided-positive/guided-negative của de1-2026) với
   // Tab 1/Tab 2 riêng, paraphrase khác anh em positive/default.
+  // REOPEN5: key-set thật đã chứa sẵn cả 4 khoá này nên chỉ ghi
+  // đè nội dung, không xoá khoá nào (tổng giữ nguyên 630).
   {
-    const stanceKeys42 = Object.keys(fullOverlay34.stances)
     const guidedVocab42 = Object.values(fullOverlay34.topics)[0]
       .vocab.map(v => ({ ...v, nearSynonym: { ...v.nearSynonym } }))
     const mkStance42 = (ens, vocab) => ({
@@ -6485,10 +6499,6 @@ if (overlay) {
       mkStance42(['GP1.', 'GP2.'], true)
     fullOverlay34.stances['2026/de1/guided-negative'] =
       mkStance42(['GN1.', 'GN2.'], true)
-    for (const k of stanceKeys42
-        .filter(key => key.endsWith('/stance-2')).slice(0, 4)) {
-      delete fullOverlay34.stances[k]
-    }
   }
   assert(isUsableOverlay(fullOverlay34), 'overlay đủ hợp đồng dùng được')
   // Round 36 (F): overlay rỗng ruột đủ counts nhưng hỏng nội
@@ -6520,17 +6530,17 @@ if (overlay) {
     ['chain bước rỗng',
       o => { firstStance36(o).argumentChain[1] = '  ' }],
     ['cloze span thiếu start',
-      o => { delete o.records['record-0'].cloze.span.start }],
+      o => { delete Object.values(o.records)[0].cloze.span.start }],
     ['cloze span lệch text',
-      o => { o.records['record-0'].cloze.span.text = 'words' }],
+      o => { Object.values(o.records)[0].cloze.span.text = 'words' }],
     ['cloze answers rỗng',
-      o => { o.records['record-0'].cloze.answers = [] }],
+      o => { Object.values(o.records)[0].cloze.answers = [] }],
     ['cloze answer không phải chuỗi',
-      o => { o.records['record-0'].cloze.answers = [42] }],
+      o => { Object.values(o.records)[0].cloze.answers = [42] }],
     ['assembly part rỗng',
-      o => { o.records['record-0'].assembly = [{}] }],
+      o => { Object.values(o.records)[0].assembly = [{}] }],
     ['assembly chunk thiếu text',
-      o => { delete o.records['record-0'].assembly[0]
+      o => { delete Object.values(o.records)[0].assembly[0]
         .chunks[0].text }],
   ]
   for (const [name36, mutate36] of hollowCases36) {
@@ -6545,7 +6555,7 @@ if (overlay) {
     'Chưa có điều kiện thay thế đã kiểm chứng — không thay trực tiếp vào câu.'
   const vocab38 = o => firstTopic36(o).vocab[0]
   const topicVocab38 = o => firstTopic36(o).topicVocab
-  const record38 = o => o.records['record-0']
+  const record38 = o => Object.values(o.records)[0]
   const hollowCases38 = [
     ['vocab ipa_br bị tước', o => { delete vocab38(o).ipa }],
     ['vocab pos rỗng', o => { vocab38(o).pos = ' ' }],
@@ -6609,7 +6619,8 @@ if (overlay) {
       o => { delete record38(o).cloze.hintVi }],
     ['cloze target rỗng', o => { record38(o).cloze.target = '' }],
     ['cloze-null thiếu lý do',
-      o => { delete o.records['record-6000'].clozeReasonVi }],
+      o => { delete Object.values(o.records)[6000]
+        .clozeReasonVi }],
     ['assembly bị tước', o => { delete record38(o).assembly }],
     ['assembly chunk role bị tước',
       o => { delete record38(o).assembly[0].chunks[0].role }],
@@ -6869,7 +6880,8 @@ if (overlay) {
     'overlay cắt còn 1/270 đề là tải hỏng')
   const missingRecord34 = { ...fullOverlay34,
     records: { ...fullOverlay34.records } }
-  delete missingRecord34.records['record-0']
+  delete missingRecord34.records[
+    Object.keys(missingRecord34.records)[0]]
   assert(!isUsableOverlay(missingRecord34),
     'overlay thiếu record so với counts là tải hỏng')
   assert(!isUsableOverlay({ ...fullOverlay34,
@@ -9669,6 +9681,9 @@ assert.equal(deriveRelation({
                 const nounHomograph = ['staff', 'supply',
                     'needs', 'records'].includes(verb)
                   || (verb === 'support' && afterW === 'services')
+                  // REOPEN5 de145: housing and travel costs is
+                  // noun coordination, travel is not a VP head.
+                  || (verb === 'travel' && afterW === 'costs')
                   || (verb === 'exercise' && ['optional',
                     'available', 'necessary', 'essential',
                     'important', 'possible', 'effective']
@@ -10895,12 +10910,12 @@ assert.equal(deriveRelation({
       // REOPEN C32/C26: pin exact sau derivation (precedence
       // thực base 21310, pin cũ 21308 làm mutation -1 lọt;
       // derivation C26 lọc cặp chạm nhóm movable mới).
-      || counts40.movableGroups40 !== 4756
-      || counts40.precedencePairs40 !== 20399 // REOPEN4 integrator recount synced (JS slice 20446 base, C22 rechunk net -47)
+      || counts40.movableGroups40 !== 4768
+      || counts40.precedencePairs40 !== 20410 // REOPEN5 integrator recount synced (reopen4 pin 20399, C22 rechunk net +11)
       || counts40.recordVocab40 < 7376
-      || counts40.finalForms41 !== 4943
-      || counts40.initialForms42 !== 5004
-      || counts40.medialForms42 !== 2514
+      || counts40.finalForms41 !== 4956
+      || counts40.initialForms42 !== 5017
+      || counts40.medialForms42 !== 2524
       || counts40.substitutionTests42 < 108
       || counts40.guidedStances42 !== 2
       || counts40.severedCoord41 !== 0
@@ -12421,6 +12436,303 @@ assert.equal(deriveRelation({
       c32r4.filter(v47 => v47 === false).length, '/',
       c32r4.length)
   }
+
+  // REOPEN5 guards C32: (1) uniqueness chuẩn hoá nuốt mọi
+  // invisible/format/variation-selector/fullwidth/space-trước-
+  // dấu-câu; (2) stance key-set exact 630 suy từ banks
+  // (289+339+2 guided) + record key-set exact 8294 theo cấu
+  // trúc banks/handwriting, cả hai khớp digest pin runtime;
+  // (3) equivalent pin exact 0, nhóm giả không nới precedence.
+  {
+    const stanceKeys48 = [
+      ...Object.entries(banks).flatMap(([year, data]) =>
+        Object.entries(data).flatMap(([id, t]) =>
+          Object.keys(t.stances).map(stanceId =>
+            `${year}/${id}/${stanceId}`))),
+      '2026/de1/guided-positive', '2026/de1/guided-negative',
+    ]
+    const recordKeys48 = Object.keys(overlay.records)
+    let keyBad48 = 0
+    if (stanceKeys48.length !== 630
+        || new Set(stanceKeys48).size !== 630
+        || stanceKeys48.some(key48 => !overlay.stances[key48])
+        || overlayKeySetDigest(stanceKeys48)
+          !== EXPECTED_OVERLAY_STANCE_KEY_DIGEST
+        || overlayKeySetDigest(Object.keys(overlay.stances))
+          !== EXPECTED_OVERLAY_STANCE_KEY_DIGEST
+        || recordKeys48.length !== 8294
+        || overlayKeySetDigest(recordKeys48)
+          !== EXPECTED_OVERLAY_RECORD_KEY_DIGEST) keyBad48++
+    // Record key theo banks: intro/conclusion đúng slot của
+    // bank, mỗi body đúng một route và slot-set khớp route đó
+    // trong bank; guided khớp handwriting. Route được chọn là
+    // dữ kiện biên tập, digest pin chốt exact route đó.
+    const rowsByStance48 = new Map()
+    for (const key48 of recordKeys48) {
+      const parts48 = key48.split('/')
+      const stanceKey48 = parts48.slice(0, 3).join('/')
+      if (!rowsByStance48.has(stanceKey48)) {
+        rowsByStance48.set(stanceKey48, [])
+      }
+      rowsByStance48.get(stanceKey48).push(parts48)
+    }
+    if (rowsByStance48.size !== 630) keyBad48++
+    for (const stanceKey48 of stanceKeys48) {
+      const rows48 = rowsByStance48.get(stanceKey48)
+      if (!rows48) { keyBad48++; continue }
+      const [year48, id48, stanceId48] = stanceKey48.split('/')
+      const slots48 = section48 => rows48
+        .filter(p48 => p48[3] === section48)
+        .map(p48 => p48[5]).sort().join(',')
+      const guided48 = /^guided-(positive|negative)$/
+        .exec(stanceId48)
+      if (guided48) {
+        const expected48 = {}
+        for (const [slot48, r48]
+            of Object.entries(handwriting[guided48[1]])) {
+          (expected48[r48.section] ||= []).push(slot48)
+        }
+        for (const section48 of Object.keys(expected48)) {
+          if (slots48(section48)
+              !== expected48[section48].sort().join(',')) {
+            keyBad48++
+          }
+        }
+        continue
+      }
+      const bankStance48 = banks[year48][id48].stances[stanceId48]
+      if (slots48('intro')
+            !== Object.keys(bankStance48.intro).sort().join(',')
+          || slots48('conclusion') !== Object.keys(
+            bankStance48.conclusion).sort().join(',')) {
+        keyBad48++
+      }
+      for (const section48 of ['body1', 'body2']) {
+        const routes48 = [...new Set(rows48
+          .filter(p48 => p48[3] === section48)
+          .map(p48 => p48[4]))]
+        if (routes48.length !== 1
+            || !bankStance48[section48][routes48[0]]
+            || slots48(section48) !== Object.keys(
+              bankStance48[section48][routes48[0]])
+              .sort().join(',')) keyBad48++
+      }
+    }
+    let equivalentGroups48 = 0, assemblyParts48 = 0
+    for (const record48 of Object.values(overlay.records)) {
+      const parts48 = Array.isArray(record48.assembly)
+        ? record48.assembly : [record48.assembly]
+      assemblyParts48 += parts48.length
+      for (const part48 of parts48) {
+        equivalentGroups48 += part48.equivalent?.length || 0
+      }
+    }
+    if (equivalentGroups48
+        !== EXPECTED_OVERLAY_EQUIVALENT_GROUPS) keyBad48++
+    if (keyBad48) fail(`reopen5 C32 key-set guards: ${keyBad48}`)
+    console.log('reopen5 C32 key-sets:', {
+      stances: stanceKeys48.length, records: recordKeys48.length,
+      equivalentGroups: equivalentGroups48,
+      assemblyParts: assemblyParts48 })
+
+    const mutate48 = fn48 => {
+      const ov48 = structuredClone(overlay)
+      return fn48(ov48) ? isUsableOverlay(ov48) : null
+    }
+    const insert48 = ch48 => text48 =>
+      `${String(text48).slice(0, 2)}${ch48}`
+      + String(text48).slice(2)
+    const append48 = ch48 => text48 => `${text48}${ch48}`
+    const fullwidth48 = text48 => String(text48)
+      .replace(/[!-~]/g, c48 =>
+        String.fromCharCode(c48.charCodeAt(0) + 0xFEE0))
+      .replace(/ /g, '\u3000')
+    const spacePunct48 = text48 =>
+      String(text48).replace(/([.,;:!?])/, ' $1')
+    const dup48 = (list48, transform48, field48) => {
+      if (!Array.isArray(list48) || list48.length < 2) {
+        return false
+      }
+      list48.splice(0, 1)
+      const copy48 = structuredClone(list48[0])
+      if (field48) {
+        copy48[field48] = transform48(copy48[field48])
+      } else if (typeof copy48 === 'string') {
+        list48.push(transform48(copy48)); return true
+      }
+      list48.push(copy48); return true
+    }
+    const firstPart48 = ov48 => {
+      const record48 = Object.values(ov48.records)[0]
+      return Array.isArray(record48.assembly)
+        ? record48.assembly[0] : record48.assembly
+    }
+    const c32r5 = [
+      // Fullwidth fold: topic vocab term.
+      mutate48(ov48 => dup48(
+        Object.values(ov48.topics)[0].vocab,
+        fullwidth48, 'term')),
+      // U+2060 word joiner: analysis; U+00AD soft hyphen:
+      // chain (append để giữ tiền tố đoạn); U+180E: pitfalls.
+      mutate48(ov48 => dup48(
+        Object.values(ov48.stances)[0]
+          .paraphrase.analysisVi, insert48('\u2060'))),
+      mutate48(ov48 => dup48(
+        Object.values(ov48.stances)[0].argumentChain,
+        append48('\u00AD'))),
+      mutate48(ov48 => dup48(
+        Object.values(ov48.stances)[0]
+          .paraphrase.pitfallsVi, insert48('\u180E'))),
+      // Variation selector supplement U+E0101: guided vocab;
+      // U+FE0F: cloze answers (normalizeAnswer cùng chuẩn hoá).
+      mutate48(ov48 => {
+        const guided48 = Object.entries(ov48.stances)
+          .find(([key48]) => /\/guided-(positive|negative)$/
+            .test(key48))?.[1]
+        return guided48
+          ? dup48(guided48.vocab, append48('\u{E0101}'), 'term')
+          : false
+      }),
+      mutate48(ov48 => {
+        for (const record48 of Object.values(ov48.records)) {
+          if (record48.cloze?.answers?.length >= 2) {
+            return dup48(record48.cloze.answers,
+              append48('\uFE0F'))
+          }
+        }
+        return false
+      }),
+      // Space trước dấu câu (en) + U+2060 (vi): paraphrase.
+      mutate48(ov48 => {
+        const alternatives48 = Object.values(ov48.stances)[0]
+          .paraphrase.alternatives
+        alternatives48.splice(0, 1)
+        const copy48 = structuredClone(alternatives48[0])
+        copy48.en = spacePunct48(copy48.en)
+        copy48.vi = insert48('\u2060')(copy48.vi)
+        alternatives48.push(copy48); return true
+      }),
+      // U+180E: cue words; U+2060: record vocab lemma|span.
+      mutate48(ov48 => {
+        for (const record48 of Object.values(ov48.records)) {
+          const words48 = record48.corrected?.words
+          if (words48?.length >= 2) {
+            words48.splice(1, 1, `${words48[0]}\u180E`)
+            return true
+          }
+        }
+        return false
+      }),
+      mutate48(ov48 => {
+        for (const record48 of Object.values(ov48.records)) {
+          if (record48.vocab?.length >= 2) {
+            const copy48 = structuredClone(record48.vocab[0])
+            copy48.lemma = `${copy48.lemma}\u2060`
+            record48.vocab.splice(1, 1, copy48); return true
+          }
+        }
+        return false
+      }),
+      // Toàn-object trùng trá hình: topic fullwidth
+      // taskNoteVi, stance U+00AD trong analysis.
+      mutate48(ov48 => {
+        const keys48 = Object.keys(ov48.topics)
+        const copy48 = structuredClone(ov48.topics[keys48[0]])
+        copy48.taskNoteVi = fullwidth48(copy48.taskNoteVi)
+        ov48.topics[keys48[1]] = copy48; return true
+      }),
+      mutate48(ov48 => {
+        const keys48 = Object.keys(ov48.stances)
+          .filter(key48 => !key48.includes('guided'))
+        const copy48 = structuredClone(ov48.stances[keys48[0]])
+        copy48.paraphrase.analysisVi[0] += '\u00AD'
+        ov48.stances[keys48[1]] = copy48; return true
+      }),
+      // Key-set exact: stance/record đổi sang khoá giả (cùng
+      // tiền tố topic / cùng stance) + xoá khoá thật, số lượng
+      // giữ nguyên 630/8294.
+      mutate48(ov48 => {
+        const key48 = Object.keys(ov48.stances)[0]
+        const fake48 = `${key48.split('/').slice(0, 2)
+          .join('/')}/fake-stance-48`
+        ov48.stances[fake48] = ov48.stances[key48]
+        delete ov48.stances[key48]; return true
+      }),
+      mutate48(ov48 => {
+        const key48 = Object.keys(ov48.records)[0]
+        const fake48 = `${key48.split('/').slice(0, 5)
+          .join('/')}/fake-slot-48`
+        ov48.records[fake48] = ov48.records[key48]
+        delete ov48.records[key48]; return true
+      }),
+      mutate48(ov48 => {
+        const key48 = Object.keys(ov48.records)[0]
+        ov48.records[`2099/de999/${key48.split('/')
+          .slice(2).join('/')}`] = ov48.records[key48]
+        delete ov48.records[key48]; return true
+      }),
+      // Equivalent giả: id thật khác text, id lạ, và bất kỳ
+      // nhóm nào (pin exact 0) đều reject.
+      mutate48(ov48 => {
+        const part48 = firstPart48(ov48)
+        part48.equivalent = [[part48.chunks[0].id,
+          part48.chunks[1].id]]
+        return true
+      }),
+      mutate48(ov48 => {
+        const part48 = firstPart48(ov48)
+        part48.equivalent = [[part48.chunks[0].id, 'c9-fake']]
+        return true
+      }),
+      mutate48(ov48 => {
+        const part48 = firstPart48(ov48)
+        part48.equivalent = [[part48.chunks[0].id,
+          part48.chunks[0].id]]
+        return true
+      }),
+    ]
+    // Equivalent giả không nới precedence/thứ tự: swap chunk
+    // khác text vẫn false; chunk giống hệt sau chuẩn hoá
+    // (the / the+U+2060) hoán đổi vẫn true. normalizeAnswer
+    // nuốt fullwidth/invisible/space-trước-dấu-câu.
+    const fakeEquivalent48 = {
+      chunks: [
+        { id: 'a', role: 'subject_np', text: 'Cats' },
+        { id: 'b', role: 'verb_phrase', text: 'sleep' },
+        { id: 'c', role: 'adverbial', text: 'well.' },
+      ],
+      precedence: [['a', 'b']], movable: [],
+      equivalent: [['a', 'b']],
+    }
+    const realEquivalent48 = {
+      chunks: [
+        { id: 'a1', role: 'subject_np', text: 'the' },
+        { id: 'v', role: 'verb_phrase', text: 'works' },
+        { id: 'a2', role: 'object_np', text: 'the\u2060' },
+      ],
+      precedence: [['a1', 'v']], movable: [],
+      equivalent: [['a1', 'a2']],
+    }
+    const directBad48 = [
+      checkAssemblyOrder(fakeEquivalent48, ['b', 'a', 'c']).ok
+        !== false,
+      checkAssemblyOrder(fakeEquivalent48, ['a', 'b', 'c']).ok
+        !== true,
+      checkAssemblyOrder(realEquivalent48, ['a2', 'v', 'a1']).ok
+        !== true,
+      normalizeAnswer('Ｗｏｒｄ\u2060 .') !== 'word',
+      normalizeAnswer('word\uFE0F') !== 'word',
+      normalizeAnswer('wo\u00ADrd\u180E') !== 'word',
+    ].filter(Boolean).length
+    if (!isUsableOverlay(overlay)
+        || c32r5.some(v48 => v48 !== false) || directBad48) {
+      fail(`reopen5 C32 mutations: ${JSON.stringify(c32r5)}`
+        + ` directBad=${directBad48}`)
+    }
+    console.log('reopen5 C32 mutations rejected:',
+      c32r5.filter(v48 => v48 === false).length, '/',
+      c32r5.length, 'directBad', directBad48)
+  }
 }
 
 
@@ -12464,6 +12776,14 @@ for (const [script, args] of [
   ['fix/reopen4_source.py', ['--check']],
   ['fix/reopen4_ovb.py', ['--check', 'academic-v2.json']],
   ['fix/reopen4_sync.py', ['--check']],
+  // REOPEN5 guards: C28 alt cue old strings + exact copy
+  // counts + reject-pool pins incl. transitive_final
+  // (reopen5_source --check), C22 severed signatures
+  // (reopen5_ovb --check), overlay + fragment cue mirror
+  // parity (reopen5_sync --check).
+  ['fix/reopen5_source.py', ['--check']],
+  ['fix/reopen5_ovb.py', ['--check', 'academic-v2.json']],
+  ['fix/reopen5_sync.py', ['--check']],
 ]) {
   try {
     const out = execFileSync('python3', [script, ...args],

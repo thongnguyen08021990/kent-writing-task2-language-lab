@@ -10087,15 +10087,15 @@ export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 // học viên mất bài đổi vị trí/ràng buộc thứ tự và mục từ trong
 // câu mà không có banner/thử lại. counts khai các trường này
 // cao hơn thì overlay phải đạt số đã khai (max hai nguồn).
-export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 4756 // REOPEN4 integrator recount exact on synced data: JS slice 4743 on base data, C22 rechunk (chunks 34247->34150) derivation net +13
-export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 20399 // REOPEN4 integrator recount exact on synced data: JS slice 20446 on base data, C22 rechunk net -47 pairs; precedence counted AFTER derivation; -1 mutation must reject
+export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 4768 // REOPEN5 integrator recount exact on synced data: reopen4 pin 4756, C22 rechunk (chunks 34150->34173) derivation net +12
+export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 20410 // REOPEN5 integrator recount exact on synced data: reopen4 pin 20399, C22 rechunk net +11 pairs; precedence counted AFTER derivation; -1 mutation must reject
 export const EXPECTED_OVERLAY_RECORD_VOCAB = 7376 // REOPEN integrator recount exact on synced data (de86 EN rewrite net +5 in-sentence vocab occurrences)
 // Round 41 (F): dạng final của movable variants cũng là hợp đồng
 // đếm — tước toàn bộ variants.*.final vẫn đủ nhóm movable/chunks
 // nên từng được nhận là overlay nguyên vẹn, học viên mất dạng cuối
 // câu của mọi adjunct. Ngưỡng recount trên dữ liệu đã sync
 // round-41 (derivation while-block/once/rather-than + sync).
-export const EXPECTED_OVERLAY_FINAL_FORMS = 4943 // REOPEN4 integrator recount exact on synced data: JS slice 4991 on base, C22 rechunk net -48
+export const EXPECTED_OVERLAY_FINAL_FORMS = 4956 // REOPEN5 integrator recount exact on synced data: reopen4 pin 4943, C22 rechunk net +13
 // Round 42 (F): dạng initial/medial của movable variants và
 // nearSynonym.substitutionTest cũng là hợp đồng đếm như final —
 // tước một dạng (hoặc toàn bộ lớp) vẫn đủ nhóm movable/vocab nên
@@ -10103,8 +10103,8 @@ export const EXPECTED_OVERLAY_FINAL_FORMS = 4943 // REOPEN4 integrator recount e
 // giữa câu của adjunct hoặc bài kiểm tra thay thế từ gần nghĩa.
 // Ngưỡng recount trên base đóng băng 01bf6a0 (integrator recount
 // lại sau khi data slices hạ cánh).
-export const EXPECTED_OVERLAY_INITIAL_FORMS = 5004 // REOPEN4 integrator recount exact on synced data: JS slice 5052 on base, C22 rechunk net -48
-export const EXPECTED_OVERLAY_MEDIAL_FORMS = 2514 // REOPEN4 integrator recount exact on synced data: JS slice 2526 on base, C22 rechunk net -12
+export const EXPECTED_OVERLAY_INITIAL_FORMS = 5017 // REOPEN5 integrator recount exact on synced data: reopen4 pin 5004, C22 rechunk net +13
+export const EXPECTED_OVERLAY_MEDIAL_FORMS = 2524 // REOPEN5 integrator recount exact on synced data: reopen4 pin 2514, C22 rechunk net +10
 export const EXPECTED_OVERLAY_SUBSTITUTION_TESTS = 108 // round-42 recount: topic vocab 33 + topicVocab 7 + record vocab 68, guided 0
 export const EXPECTED_OVERLAY_GUIDED_STANCES = 2 // 2026/de1 guided-positive + guided-negative
 // Class-closure C32: danh sách nội dung học viên (analysis/
@@ -10118,6 +10118,57 @@ export const EXPECTED_OVERLAY_PITFALL_LINES = 1943
 export const EXPECTED_OVERLAY_CUE_WORDS = 14607
 export const EXPECTED_OVERLAY_FRAME_SLOTS = 23643 // REOPEN integrator recount exact on synced data (de86 structure rewrites net -3 slots)
 export const EXPECTED_OVERLAY_CLOZE_ANSWERS = 9421 // REOPEN3 integrator recount exact on synced data, C23: instead-of variant removed from 3 wrong frames (de24/de33-2025, de128-2026)
+// REOPEN5 C32: chuẩn hoá khoá uniqueness/đáp án phải nuốt mọi
+// trá hình vô hình/format mà mắt học viên không phân biệt được:
+// NFKC (gập fullwidth/ligature/superscript về dạng thường) rồi
+// NFC (NFD tiếng Việt về composed), bỏ toàn bộ ký tự format
+// \p{Cf} (U+00AD soft hyphen, U+180E, U+2060 word joiner,
+// U+200B-200D, U+FEFF, bidi controls…), variation selectors
+// U+FE00-FE0F (gồm U+FE0F) + supplement U+E0100-E01EF và các
+// default-ignorable còn lại, gộp khoảng trắng và bỏ khoảng
+// trắng trước dấu câu. Baseline recount trên base 24cf57c:
+// 22620 scope uniqueness, dup 0 dưới chuẩn hoá mới (dup 0 cả
+// dưới chuẩn hoá cũ) nên không phá dữ liệu hợp lệ hiện tại.
+const INVISIBLE_FORMAT48 =
+  /[\p{Cf}\u034F\u115F\u1160\u17B4\u17B5\u180B-\u180F\uFE00-\uFE0F\uFFF0-\uFFF8\u{1BCA0}-\u{1BCA3}\u{1D173}-\u{1D17A}\u{E0000}-\u{E0FFF}]/gu
+const normalizeKey48 = value => String(value ?? '')
+  .normalize('NFKC').normalize('NFC')
+  .replace(INVISIBLE_FORMAT48, '')
+  .replace(/\s+/g, ' ')
+  .replace(/ ([,.;:!?%…)}\]])/g, '$1')
+  .trim().toLowerCase()
+// REOPEN5 C32: key-set stance/record là hợp đồng exact, không
+// chỉ đủ số lượng — đổi tên một stance/record thật sang khoá
+// giả (giữ nguyên 630/8294, tiền tố topic vẫn hợp lệ) từng qua
+// được. Runtime không có banks để suy key-set (chỉ lab-topics)
+// và nhúng 8294 khoá nguyên văn phình file học viên tải, nên
+// ghim digest 4 lane 32-bit của key-set đã sort; check.js suy
+// stance key-set từ banks (289 + 339 + 2 guided), kiểm cấu
+// trúc record key theo banks/handwriting và đối chiếu cả hai
+// digest với pin này, nên pin lệch dữ liệu thật là check đỏ.
+// Đổi key-set hợp lệ thì recount + cập nhật pin như mọi pin đếm.
+export const EXPECTED_OVERLAY_STANCE_KEY_DIGEST =
+  '637c14fa-909e4116-3f470606-509072e6' // 630 stance keys
+export const EXPECTED_OVERLAY_RECORD_KEY_DIGEST =
+  '8be71f89-1d08fd15-4d21724b-bfb52907' // 8294 record keys
+export function overlayKeySetDigest(keys) {
+  const text = [...keys].sort().join('\n')
+  return [[0x811c9dc5, 0x01000193], [0x9e3779b1, 0x85ebca6b],
+    [0x85ebca6b, 0xc2b2ae35], [0x27d4eb2f, 0x165667b1]]
+    .map(([seed, mul]) => {
+      let hash = seed | 0
+      for (let i = 0; i < text.length; i++) {
+        hash = Math.imul(hash ^ text.charCodeAt(i), mul)
+      }
+      return (hash >>> 0).toString(16).padStart(8, '0')
+    }).join('-')
+}
+// REOPEN5 C32: equivalent baseline 0 nhóm trên 8592 part —
+// ghim exact 0. Nhóm equivalent giả từng không bị validate id
+// và nới precedence trong checkAssemblyOrder (chunk khác text
+// hoán đổi vẫn được nhận); dữ liệu hợp lệ hiện tại không dùng
+// equivalent nên bất kỳ nhóm nào cũng là tải hỏng/giả mạo.
+export const EXPECTED_OVERLAY_EQUIVALENT_GROUPS = 0
 export function isUsableOverlay(overlay) {
   if (!overlay || typeof overlay !== 'object') return false
   // Round 36 (F): đủ số lượng vẫn chưa đủ — overlay "rỗng ruột"
@@ -10134,21 +10185,18 @@ export function isUsableOverlay(overlay) {
     && value.trim().length > 0
   const stringList = value => Array.isArray(value)
     && value.length > 0 && value.every(nonEmpty)
-  // REOPEN4 C32: mọi khoá uniqueness chuẩn hoá NFC, bỏ
-  // zero-width, gộp khoảng trắng, trim/lowercase từng thành
-  // phần — dup trá hình double-space/zero-width/NFD không che
-  // được mục bị xoá khỏi ngưỡng đếm.
-  const normKey47 = value => String(value ?? '').normalize('NFC')
-    .replace(/[\u200B-\u200D\uFEFF]/g, '')
-    .replace(/\s+/g, ' ').trim().toLowerCase()
+  // REOPEN4+5 C32: mọi khoá uniqueness qua normalizeKey48
+  // (NFKC+NFC, bỏ invisible/format/variation selector, gộp
+  // khoảng trắng, bỏ space trước dấu câu, lowercase) — dup trá
+  // hình không che được mục bị xoá khỏi ngưỡng đếm.
   const canonical47 = value => Array.isArray(value)
     ? `[${value.map(canonical47).join(',')}]`
     : value && typeof value === 'object'
       ? `{${Object.keys(value).sort().map(key47 =>
-          `${JSON.stringify(normKey47(key47))}:`
+          `${JSON.stringify(normalizeKey48(key47))}:`
           + canonical47(value[key47])).join(',')}}`
       : typeof value === 'string'
-        ? JSON.stringify(normKey47(value))
+        ? JSON.stringify(normalizeKey48(value))
         : JSON.stringify(value) ?? 'null'
   // Round 38 (F): trường bị tước/rỗng ruột ở Tab 2/3 và lập
   // trường phải bị reject trung thực (degraded + retry), không
@@ -10184,6 +10232,9 @@ export function isUsableOverlay(overlay) {
   // khác giữ nguyên số lượng từng qua được); stance đúng 630,
   // tiền tố topic thuộc key-set, và toàn-object topic/stance
   // không trùng (copy stance đè stance khác bị reject).
+  // REOPEN5 C32: stance/record key-set khớp digest pin exact
+  // (đổi tên khoá thật sang khoá giả + xoá khoá thật, giữ
+  // nguyên số lượng, bị reject ở cả hai bucket).
   const expectedTopicKeys47 = new Set(Object.keys(topics)
     .map(key47 => key47.replace('-', '/')))
   if (expectedTopics !== expectedTopicKeys47.size
@@ -10196,6 +10247,10 @@ export function isUsableOverlay(overlay) {
       || !Object.keys(stanceBucket).every(key47 =>
         expectedTopicKeys47.has(
           key47.split('/').slice(0, 2).join('/')))
+      || overlayKeySetDigest(Object.keys(stanceBucket))
+        !== EXPECTED_OVERLAY_STANCE_KEY_DIGEST
+      || overlayKeySetDigest(Object.keys(recordBucket))
+        !== EXPECTED_OVERLAY_RECORD_KEY_DIGEST
       || new Set(Object.values(topicBucket)
           .map(canonical47)).size
         !== Object.keys(topicBucket).length
@@ -10233,7 +10288,7 @@ export function isUsableOverlay(overlay) {
     // REOPEN3 C32 (F): term trùng trong 12 mục vocab của đề
     // không được che một mục bị xoá khỏi ngưỡng đếm.
     if (new Set(topic.vocab.map(item45 =>
-          normKey47(item45?.term))).size
+          normalizeKey48(item45?.term))).size
         !== topic.vocab.length) return false
     for (const item of topic.vocab) {
       // Tab 2 từng mục: ipa_br/pos/near_synonym(+conditions)/
@@ -10277,10 +10332,10 @@ export function isUsableOverlay(overlay) {
     // REOPEN3 C32 (F): paraphrase alternative trùng en/vi
     // không được che một bản bị xoá khỏi ngưỡng 2/đề.
     if (new Set(alternatives.map(a45 =>
-          normKey47(a45?.en))).size
+          normalizeKey48(a45?.en))).size
         !== alternatives.length
         || new Set(alternatives.map(a45 =>
-          normKey47(a45?.vi))).size
+          normalizeKey48(a45?.vi))).size
           !== alternatives.length) return false
     if (alternatives.length < 2
         || !alternatives.every(a => a && typeof a === 'object'
@@ -10292,10 +10347,10 @@ export function isUsableOverlay(overlay) {
         // được che một dòng bị xoá khỏi ngưỡng đếm (masking
         // mutation -1 + duplicate từng qua được).
         || new Set(para.analysisVi.map(line45 =>
-            normKey47(line45))).size
+            normalizeKey48(line45))).size
           !== para.analysisVi.length
         || new Set(para.pitfallsVi.map(line45 =>
-            normKey47(line45))).size
+            normalizeKey48(line45))).size
           !== para.pitfallsVi.length) return false
     // Round 41 (F): lập trường guided phải mang Tab 1/Tab 2 riêng
     // (paraphrase guided + vocab guided đủ 12 mục nội dung thật);
@@ -10307,7 +10362,7 @@ export function isUsableOverlay(overlay) {
       // được che một mục bị xoá khỏi ngưỡng 12.
       if (Array.isArray(stance.vocab)
           && new Set(stance.vocab.map(item45 =>
-            normKey47(item45?.term))).size
+            normalizeKey48(item45?.term))).size
             !== stance.vocab.length) return false
       if (!Array.isArray(stance.vocab) || stance.vocab.length < 12
           || !stance.vocab.every(item => item
@@ -10347,7 +10402,7 @@ export function isUsableOverlay(overlay) {
     // bước bị xoá khỏi ngưỡng 4/stance.
     if (Array.isArray(chain)
         && new Set(chain.map(step45 =>
-          normKey47(step45))).size
+          normalizeKey48(step45))).size
           !== chain.length) return false
     if (!Array.isArray(chain) || chain.length < 4
         || !chain.every(step43 => nonEmpty(step43)
@@ -10371,6 +10426,7 @@ export function isUsableOverlay(overlay) {
   // lượng vẫn là tải hỏng.
   let clozeTotal = 0, assemblyRecords = 0, assemblyParts = 0
   let movableGroupTotal = 0, precedencePairTotal = 0
+  let equivalentGroupTotal48 = 0
   let recordVocabTotal = 0, finalFormTotal = 0
   let cueWordTotal43 = 0, frameSlotTotal43 = 0
   let clozeAnswerTotal43 = 0
@@ -10442,12 +10498,12 @@ export function isUsableOverlay(overlay) {
     // số slot khớp số ngoặc trong pattern và type thuộc enum
     // — tước/garble một phần không còn qua được.
     if (new Set(record.corrected.words.map(word45 =>
-          normKey47(word45))).size
+          normalizeKey48(word45))).size
           !== record.corrected.words.length
         || (record.vocab
           && new Set(record.vocab.map(item45 =>
-            `${normKey47(item45.lemma)}|${item45.span.start}|`
-            + `${item45.span.end}|${normKey47(item45.span.text)}`)).size
+            `${normalizeKey48(item45.lemma)}|${item45.span.start}|`
+            + `${item45.span.end}|${normalizeKey48(item45.span.text)}`)).size
             !== record.vocab.length)
         || !record.corrected.words.every(word43 =>
           findCueOccurrences(record.corrected.en, word43).length)
@@ -10456,9 +10512,9 @@ export function isUsableOverlay(overlay) {
         || !record.frame.slots.every(slot43 =>
           SLOT_TYPE_LABELS[slot43.type])
         || [...record.frame.pattern.matchAll(/\[([^\]]+)\]/g)]
-          .map(match43 => normKey47(match43[1])).join('\u0001')
+          .map(match43 => normalizeKey48(match43[1])).join('\u0001')
           !== record.frame.slots.map(slot43 =>
-            normKey47(slot43.labelVi)).join('\u0001')) return false
+            normalizeKey48(slot43.labelVi)).join('\u0001')) return false
     cueWordTotal43 += record.corrected.words.length
     frameSlotTotal43 += record.frame.slots.length
     if (!record.cloze && !nonEmpty(record.clozeReasonVi)) {
@@ -10531,7 +10587,7 @@ export function isUsableOverlay(overlay) {
         // ids của nhóm, không theo mọi key trong variants.
         if (new Set(part.precedence.map(pair45 =>
               Array.isArray(pair45)
-                ? pair45.map(normKey47).join('>') : '')).size
+                ? pair45.map(normalizeKey48).join('>') : '')).size
             !== part.precedence.length
             || new Set(part.movable.map(canonical47)).size
               !== part.movable.length
@@ -10597,6 +10653,9 @@ export function isUsableOverlay(overlay) {
           }
         }
         movableGroupTotal += part.movable.length
+        // REOPEN5 C32: đếm mọi nhóm equivalent (kể cả nhóm giả
+        // id lạ/malformed) để đối chiếu pin exact 0 ở cuối.
+        equivalentGroupTotal48 += part.equivalent.length
         precedencePairTotal += part.precedence.length
         for (const group of part.movable) {
           for (const id45 of group.ids) {
@@ -10640,7 +10699,9 @@ export function isUsableOverlay(overlay) {
       countSub42(item?.nearSynonym)
     }
   }
-  return guidedStanceTotal === EXPECTED_OVERLAY_GUIDED_STANCES
+  return equivalentGroupTotal48
+      === EXPECTED_OVERLAY_EQUIVALENT_GROUPS
+    && guidedStanceTotal === EXPECTED_OVERLAY_GUIDED_STANCES
     && clozeTotal >= Math.max(EXPECTED_OVERLAY_CLOZE,
       Number(counts.cloze) || 0)
     && assemblyRecords >= Math.max(EXPECTED_OVERLAY_RECORDS,
@@ -13353,11 +13414,12 @@ function deriveMovableAdjunctsUncached(rawAssembly) {
 /* Cloze + assembly: chấm thuần, dùng chung cho UI và check.js        */
 /* ------------------------------------------------------------------ */
 export function normalizeAnswer(value) {
-  // REOPEN4 C32: chuẩn hoá NFC + bỏ zero-width + gộp khoảng
-  // trắng để đáp án/khoá trùng trá hình không qua được.
-  return String(value ?? '').normalize('NFC')
-    .replace(/[\u200B-\u200D\uFEFF]/g, '')
-    .trim().replace(/\s+/g, ' ').replace(/\.+$/, '').toLowerCase()
+  // REOPEN4+5 C32: cùng normalizeKey48 với khoá uniqueness
+  // (NFKC+NFC, bỏ invisible/format/variation selector, gộp
+  // khoảng trắng, bỏ space trước dấu câu) để đáp án trùng trá
+  // hình không qua được và đáp án fullwidth/vô hình của học
+  // viên vẫn được nhận như dạng thường.
+  return normalizeKey48(value).replace(/\.+$/, '')
 }
 // Che đáp án cloze khỏi văn bản hiển thị trước lần thử đầu tiên:
 // che MỌI lần xuất hiện của đáp án được chấp nhận trong cùng thẻ
@@ -13519,10 +13581,21 @@ export function clozeAccepts(cloze, value, en = '') {
 }
 
 function equivalentClasses(assembly) {
-  const parent = new Map((assembly?.chunks || []).map(c => [c.id, c.id]))
+  const chunks = assembly?.chunks || []
+  const parent = new Map(chunks.map(c => [c.id, c.id]))
   const find = x => { while (parent.get(x) !== x) { parent.set(x, parent.get(parent.get(x))); x = parent.get(x) } return x }
+  const textOf = new Map(chunks.map(c =>
+    [c.id, normalizeKey48(c.text)]))
   for (const group of assembly?.equivalent || []) {
     const ids = (Array.isArray(group) ? group : group?.ids || []).filter(id => parent.has(id))
+    // REOPEN5 C32: equivalent chỉ có nghĩa khi các chunk giống
+    // hệt nhau sau chuẩn hoá (hai "the" hoán đổi không đổi câu).
+    // Nhóm giả nối chunk khác text không được nới precedence
+    // hay thứ tự cố định: bỏ qua nhóm, swap sai vẫn bị từ chối.
+    if (ids.length < 2 || !textOf.get(ids[0])
+        || !ids.every(id => textOf.get(id) === textOf.get(ids[0]))) {
+      continue
+    }
     for (let i = 1; i < ids.length; i++) parent.set(find(ids[i]), find(ids[0]))
   }
   return id => find(id)

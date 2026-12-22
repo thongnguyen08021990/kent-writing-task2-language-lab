@@ -1,5 +1,7 @@
 # Remaining issues — Language Lab academic-v2
 
+Status at reopen5 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `24cf57c` (reopen4); confirmation4 samples reopened C22, C28, C32 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen5 table"), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (C32 mutations 17/17, reopen5 python guards 0; pins exact on synced data: movable 4,768 / precedence 20,410 / record vocab 7,376 / forms 4,956+5,017+2,524 / frame slots 23,643 / cue words 14,607 / cloze answers 9,421 / chips 3,998 / altOrdersChecked 2,297 / chunks 34,173 / equivalent groups 0); pipeline `reopen5_source -> reopen5_ovb -> reopen5_sync` from the `24cf57c` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0. Minor residuals §0.5 below; a confirmation sample of the reopened classes gates merge/deploy.
+
 Status at reopen4 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `be07042` (reopen3); confirmation3 samples reopened C18–C22, C25–C28, C32 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen4 table"), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen4 corpus guards 0, C32 mutations 13/13, reopen4 python guards 0; pins exact on synced data: movable 4,756 / precedence 20,399 / record vocab 7,376 / forms 4,943+5,004+2,514 / frame slots 23,643 / cue words 14,607 / cloze answers 9,421 / chips 3,998 / altOrdersChecked 2,297 / chunks 34,150); pipeline `reopen4_source -> reopen4_ovb -> reopen4_sync` from the `be07042` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0. Minor residuals §0.4 below; a confirmation sample of the reopened classes gates merge/deploy.
 
 Status at reopen3 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `2f9aaee` (reopen2); confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen3 table"), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen3 corpus guards 0, C32 mutations 5/5 + reopen2 7/7, reopen3 python guards 0; pins exact on synced data: movable 4,741 / precedence 20,466 / record vocab 7,376 / forms 4,989+5,050+2,519 / frame slots 23,643 / cue words 14,607 / cloze answers 9,421); pipeline `reopen3_source -> reopen3_ovb -> reopen3_sync` from the `2f9aaee` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0. Minor residuals §0.3 below; a confirmation sample (D/E/F) of the reopened classes gates merge/deploy.
@@ -21,6 +23,24 @@ Status at class closure (2026-12-22) on `fix/language-lab-academic-v2`: round 42
 - **C24 cloze nulls**: 120/3,169 null records demonstrably contain a safe element; stored reason is now the honest rendered constant, no cloze added (5,125 pin kept).
 - **C25/C27 assembly**: final comma before by/when/if remains stylistic/scope-soft in some accepted orders; fronted without/by abstract-agent cases heuristic.
 - **C01/C06/C07/C08 kept pools**: nearest stance pair jac 0.33 distinct on hand-read; can→được implicit VI; 30 factual-premise intro1; de127 short conclusion restatement.
+
+## 0.5 Reopen5 minor residuals (record, do not chase)
+
+- **C22 other severed shapes**: reopen5_ovb guard pins the
+  confirmed signatures + narrowed detectors; other severed
+  shapes may remain (slice-declared).
+- **C28 reject pools**: recipient-only NPs (young adults >>
+  early experience, slower player >> enough time) and
+  intransitive-final cues hand-read complete standalone;
+  primary-route control pace, annotate kept (annotate
+  intransitive-able, object shared with revisit).
+- **C32 fake-valid**: fake-but-valid contract entries remain
+  indistinguishable by counting/uniqueness guards (§0.3);
+  raw fake equivalent groups are dropped by derivation, the
+  derived equivalent pin is exact 0.
+- **Integrator sample**: 25 rechunk specs + 25 edited cues
+  hand-read (seeds 5005/5006), de115 object+VP complement
+  split in-integration; not a completeness claim.
 
 ## 0.4 Reopen4 minor residuals (record, do not chase)
 
