@@ -1,10 +1,10 @@
 {
-  "base": "http://127.0.0.1:46181/index.html",
+  "base": "http://127.0.0.1:45653/index.html",
   "shots": {
     "390-tab1-paraphrase.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 3670,
+      "scrollHeight": 3720,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/paraphrase/body1",
@@ -82,7 +82,7 @@
     "390-tab4-linking.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 8310,
+      "scrollHeight": 8461,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/linking/body1",
@@ -161,7 +161,7 @@
     "1440-tab1-paraphrase.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 2054,
+      "scrollHeight": 2080,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/paraphrase/body1",
@@ -239,7 +239,7 @@
     "1440-tab4-linking.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 5221,
+      "scrollHeight": 5303,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/linking/body1",

@@ -765,7 +765,7 @@
               "idea": "Cụ thể hóa: Trường trong hoàn cảnh đó có thể phải dạy nhóm đông trong lớp thông thường, nơi giáo viên khó góp ý chi tiết cho từng học sinh",
               "words": [
                 "detailed feedback",
-                "ordinary classrooms"
+                "teach large groups in ordinary classrooms"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
@@ -778,7 +778,7 @@
               "idea": "Hệ quả: Khi không được góp ý thường xuyên về bài vẽ, học sinh có ít cơ hội hiểu vì sao một lựa chọn thể hiện có hiệu quả và cách cải thiện nó",
               "words": [
                 "regular feedback on their drawings",
-                "visual choice"
+                "why a visual choice works"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -1215,7 +1215,7 @@
               "idea": "Cụ thể hóa: Trường trong hoàn cảnh đó có thể phải dạy nhóm đông trong lớp thông thường, nơi giáo viên khó góp ý chi tiết cho từng học sinh",
               "words": [
                 "detailed feedback",
-                "ordinary classrooms"
+                "teach large groups in ordinary classrooms"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
@@ -1228,7 +1228,7 @@
               "idea": "Hệ quả: Khi không được góp ý thường xuyên về bài vẽ, học sinh có ít cơ hội hiểu vì sao một lựa chọn thể hiện có hiệu quả và cách cải thiện nó",
               "words": [
                 "regular feedback on their drawings",
-                "visual choice"
+                "why a visual choice works"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -1745,7 +1745,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[nội dung] can help a licensed [nội dung] explain or coordinate the work, but it cannot give an unlicensed [nội dung] to do it."
+              "structure": "[nội dung] can help a licensed [nội dung] explain or coordinate the work, but it cannot give an unlicensed person permission to do it."
             }
           }
         },
@@ -2191,7 +2191,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[nội dung] can help a licensed [nội dung] explain or coordinate the work, but it cannot give an unlicensed [nội dung] to do it."
+              "structure": "[nội dung] can help a licensed [nội dung] explain or coordinate the work, but it cannot give an unlicensed person permission to do it."
             }
           }
         },
@@ -3779,7 +3779,7 @@
               "vi": "Chỗ ở ổn định giúp họ tính giờ đi làm và sắp xếp việc chăm con hoặc các trách nhiệm khác quanh lịch làm việc.",
               "idea": "Cụ thể hóa: Chỗ ở ổn định giúp họ tính giờ đi làm và sắp xếp việc chăm con hoặc các trách nhiệm khác quanh lịch làm việc (ý chính)",
               "words": [
-                "fit childcare",
+                "fit childcare or other responsibilities around work",
                 "secure place"
               ],
               "mark": "S4",
@@ -4636,16 +4636,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "On the same measures of what people buy, how often they shop and where they shop, age group usually predicts recurring habits more reliably than income alone, because life stages set needs, routines and preferred channels together.",
-              "vi": "Trên cùng các thước đo họ mua gì, mua sắm thường xuyên đến đâu và mua ở đâu, nhóm tuổi thường dự đoán thói quen lặp lại đáng tin cậy hơn thu nhập đơn thuần, vì các giai đoạn cuộc đời cùng đặt ra nhu cầu, nếp sinh hoạt và kênh ưa thích.",
-              "idea": "Thân chính: trên cùng thước đo mua gì, tần suất và nơi mua, nhóm tuổi dự đoán tốt hơn thu nhập đơn thuần",
+              "en": "On the same measures of what people buy, how often they shop and where they shop, age group usually predicts recurring habits more reliably than any other single factor, including income and household responsibilities, because life stages set needs, routines and preferred channels together.",
+              "vi": "Trên cùng các thước đo họ mua gì, mua sắm thường xuyên đến đâu và mua ở đâu, nhóm tuổi thường dự đoán thói quen lặp lại đáng tin cậy hơn bất kỳ yếu tố đơn lẻ nào khác, kể cả thu nhập và trách nhiệm gia đình, vì các giai đoạn cuộc đời cùng đặt ra nhu cầu, nếp sinh hoạt và kênh ưa thích.",
+              "idea": "Thân chính: trên cùng thước đo mua gì, tần suất và nơi mua, nhóm tuổi dự đoán tốt hơn mọi yếu tố đơn lẻ khác",
               "words": [
                 "On the same measures of what people buy",
-                "more reliably than income alone"
+                "more reliably than any other single factor"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "On the same measures of what [nội dung] buy, how often they shop and where they shop, [nội dung] usually predicts recurring habits more reliably than [nội dung] alone, because [nội dung] stages set needs, routines and preferred channels together."
+              "structure": "On the same measures of what [nội dung] buy, how often they shop and where they shop, [nội dung] usually predicts recurring habits more reliably than any other single [nội dung], including income and household responsibilities, because [nội dung] stages set needs, routines and preferred channels together."
             },
             "b2s2": {
               "section": "body2",
@@ -4702,16 +4702,16 @@
           "editorial_2026_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "On the same measures of what people buy, how often they shop and where they shop, age group usually predicts recurring habits more reliably than income alone, because life stages set needs, routines and preferred channels together.",
-              "vi": "Trên cùng các thước đo họ mua gì, mua sắm thường xuyên đến đâu và mua ở đâu, nhóm tuổi thường dự đoán thói quen lặp lại đáng tin cậy hơn thu nhập đơn thuần, vì các giai đoạn cuộc đời cùng đặt ra nhu cầu, nếp sinh hoạt và kênh ưa thích.",
-              "idea": "Thân chính: trên cùng thước đo mua gì, tần suất và nơi mua, nhóm tuổi dự đoán tốt hơn thu nhập đơn thuần",
+              "en": "On the same measures of what people buy, how often they shop and where they shop, age group usually predicts recurring habits more reliably than any other single factor, including income and household responsibilities, because life stages set needs, routines and preferred channels together.",
+              "vi": "Trên cùng các thước đo họ mua gì, mua sắm thường xuyên đến đâu và mua ở đâu, nhóm tuổi thường dự đoán thói quen lặp lại đáng tin cậy hơn bất kỳ yếu tố đơn lẻ nào khác, kể cả thu nhập và trách nhiệm gia đình, vì các giai đoạn cuộc đời cùng đặt ra nhu cầu, nếp sinh hoạt và kênh ưa thích.",
+              "idea": "Thân chính: trên cùng thước đo mua gì, tần suất và nơi mua, nhóm tuổi dự đoán tốt hơn mọi yếu tố đơn lẻ khác",
               "words": [
-                "the same measures",
-                "more reliably than income alone"
+                "On the same measures of what people buy",
+                "more reliably than any other single factor"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "On the same measures of what [nội dung] buy, how often they shop and where they shop, [nội dung] usually predicts recurring habits more reliably than [nội dung] alone, because [nội dung] stages set needs, routines and preferred channels together."
+              "structure": "On the same measures of what [nội dung] buy, how often they shop and where they shop, [nội dung] usually predicts recurring habits more reliably than any other single [nội dung], including income and household responsibilities, because [nội dung] stages set needs, routines and preferred channels together."
             },
             "b2s2": {
               "section": "body2",
@@ -4797,16 +4797,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Age group is not the only influence, but I largely agree that it is often the strongest influence on shopping habits: judged by what people buy, how often they shop and where they shop, it predicts recurring habits more reliably than income alone because it shapes needs and preferred channels across life stages.",
-            "vi": "Nhóm tuổi không phải yếu tố duy nhất, nhưng tôi phần lớn đồng ý rằng nó thường là yếu tố ảnh hưởng mạnh nhất đến thói quen mua sắm: xét theo họ mua gì, mua sắm thường xuyên đến đâu và mua ở đâu, nó dự đoán thói quen lặp lại đáng tin cậy hơn thu nhập đơn thuần vì nó định hình nhu cầu và kênh ưa thích qua các giai đoạn cuộc đời.",
-            "idea": "Kết đồng ý phần lớn: xét mua gì, tần suất và nơi mua, nhóm tuổi mạnh nhất và dự đoán tốt hơn thu nhập",
+            "en": "Age group is not the only influence, but I largely agree that it is often the strongest influence on shopping habits: judged by what people buy, how often they shop and where they shop, it predicts recurring habits more reliably than any other single factor, including income and household responsibilities, because it shapes needs and preferred channels across life stages.",
+            "vi": "Nhóm tuổi không phải yếu tố duy nhất, nhưng tôi phần lớn đồng ý rằng nó thường là yếu tố ảnh hưởng mạnh nhất đến thói quen mua sắm: xét theo họ mua gì, mua sắm thường xuyên đến đâu và mua ở đâu, nó dự đoán thói quen lặp lại đáng tin cậy hơn bất kỳ yếu tố đơn lẻ nào khác, kể cả thu nhập và trách nhiệm gia đình, vì nó định hình nhu cầu và kênh ưa thích qua các giai đoạn cuộc đời.",
+            "idea": "Kết đồng ý phần lớn: xét mua gì, tần suất và nơi mua, nhóm tuổi mạnh nhất, hơn mọi yếu tố đơn lẻ khác",
             "words": [
               "strongest influence on shopping habits",
-              "predicts recurring habits more reliably"
+              "more reliably than any other single factor"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "[nội dung] is not the only influence, but I largely agree that it is often the strongest influence on shopping habits: judged by what [nội dung] buy, how often they shop and where they shop, it predicts recurring habits more reliably than [nội dung] alone because it shapes needs and preferred channels across [nội dung] stages."
+            "structure": "[nội dung] is not the only influence, but I largely agree that it is often the strongest influence on shopping habits: judged by what [nội dung] buy, how often they shop and where they shop, it predicts recurring habits more reliably than any other single [nội dung], including income and household responsibilities, because it shapes needs and preferred channels across [nội dung] stages."
           }
         },
         "route_labels": {
@@ -6148,31 +6148,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although enjoyable work supports motivation, I give greater weight to job security for workers with financial dependants or few alternative opportunities, because a reliable income protects essential living needs.",
-            "vi": "Dù công việc thú vị hỗ trợ động lực, tôi coi sự ổn định việc làm quan trọng hơn đối với người phải nuôi người phụ thuộc hoặc có ít cơ hội thay thế, vì thu nhập đáng tin cậy bảo vệ các nhu cầu sống thiết yếu.",
-            "idea": "Lập trường của bài: Dù công việc thú vị hỗ trợ động lực, tôi coi sự ổn định việc làm quan trọng hơn đối với người phải nuôi người phụ thuộc hoặc có ít cơ hội thay thế, vì thu nhập đáng tin cậy bảo vệ các nhu cầu sống thiết yếu",
+            "en": "Although enjoyable work supports motivation, I give greater weight to job security in general, because a reliable income protects essential living needs, whereas satisfaction can be rebuilt by changing tasks or employers without first losing that income.",
+            "vi": "Dù công việc thú vị hỗ trợ động lực, tôi coi sự ổn định việc làm quan trọng hơn nói chung, vì thu nhập đáng tin cậy bảo vệ các nhu cầu sống thiết yếu, trong khi sự hài lòng có thể được xây lại bằng cách đổi nhiệm vụ hoặc nơi làm mà không phải mất thu nhập đó trước.",
+            "idea": "Lập trường B: an ninh việc làm quan trọng hơn nói chung",
             "words": [
-              "give greater weight to job security",
-              "enjoyable work supports motivation"
+              "give greater weight to job security in general",
+              "a reliable income protects essential living needs"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although enjoyable work supports motivation, I give greater [nội dung] to job [nội dung] for workers with financial dependants or few alternative opportunities, because a reliable [nội dung] protects essential living needs."
+            "structure": "Although enjoyable work supports motivation, I give greater [nội dung] to job [nội dung] in general, because a reliable income protects essential living needs, whereas satisfaction can be rebuilt by changing tasks or employers without first losing that [nội dung]."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Job satisfaction is valuable, but job security deserves priority for workers whose dependants rely on their income or whose prospects of finding comparable work are limited.",
-            "vi": "Sự hài lòng trong công việc có giá trị, nhưng sự ổn định việc làm cần được ưu tiên với người có người phụ thuộc vào thu nhập của họ hoặc khó tìm được công việc tương đương.",
-            "idea": "Khép lập luận: Sự hài lòng trong công việc có giá trị, nhưng sự ổn định việc làm cần được ưu tiên với người có người phụ thuộc vào thu nhập của họ hoặc khó tìm được công việc tương đương",
+            "en": "Job satisfaction is valuable, but job security deserves priority in general: a permanent job protects essential living needs and gives workers a stable base from which to seek more satisfying work.",
+            "vi": "Sự hài lòng trong công việc có giá trị, nhưng sự ổn định việc làm cần được ưu tiên nói chung: việc làm lâu dài bảo vệ nhu cầu sống thiết yếu và cho người lao động nền tảng ổn định để tìm công việc thỏa mãn hơn.",
+            "idea": "Khép lập luận B: an ninh việc làm ưu tiên nói chung, nền tảng tìm việc thỏa mãn hơn",
             "words": [
-              "finding comparable work",
-              "priority for workers"
+              "job security deserves priority in general",
+              "a stable base from which to seek more satisfying work"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "[nội dung] is valuable, but [nội dung] deserves priority for workers whose dependants rely on their [nội dung] or whose prospects of finding comparable work are limited."
+            "structure": "Job satisfaction is valuable, but job [nội dung] deserves priority in general: a permanent [nội dung] protects essential living needs and gives workers a stable base from which to seek more satisfying work."
           }
         },
         "route_labels": {
@@ -6204,7 +6204,7 @@
               "idea": "Nhượng bộ: Xã hội hiện đại cũng tạo áp lực mới làm giảm thời gian và tự do để tận hưởng đời sống hằng ngày",
               "words": [
                 "create new pressures",
-                "time and freedom people"
+                "reduce the time and freedom people have to enjoy daily life"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -6270,7 +6270,7 @@
               "idea": "Nhượng bộ: Xã hội hiện đại cũng tạo áp lực mới làm giảm thời gian và tự do để tận hưởng đời sống hằng ngày",
               "words": [
                 "create new pressures",
-                "time and freedom people"
+                "reduce the time and freedom people have to enjoy daily life"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -6320,7 +6320,7 @@
               "vi": "Việc đi lại lâu hơn lấy đi thời gian nghỉ ngơi hoặc chăm sóc các mối quan hệ dù điều kiện trong nhà đã tốt hơn.",
               "idea": "Hệ quả: Việc đi lại lâu hơn lấy đi thời gian nghỉ ngơi hoặc chăm sóc các mối quan hệ dù điều kiện trong nhà đã tốt hơn (ý chính)",
               "words": [
-                "takes time away"
+                "takes time away from rest or relationships"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -6772,7 +6772,7 @@
               "vi": "Việc đi lại lâu hơn lấy đi thời gian nghỉ ngơi hoặc chăm sóc các mối quan hệ dù điều kiện trong nhà đã tốt hơn.",
               "idea": "Hệ quả: Việc đi lại lâu hơn lấy đi thời gian nghỉ ngơi hoặc chăm sóc các mối quan hệ dù điều kiện trong nhà đã tốt hơn (ý chính)",
               "words": [
-                "takes time away"
+                "takes time away from rest or relationships"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -14805,10 +14805,10 @@
             "b2s1": {
               "section": "body2",
               "en": "I believe that increased business and cultural contact is largely positive because it enriches societies and creates new opportunities.",
-              "vi": "Tuy nhiên, tôi tin tăng cường tiếp xúc thương mại và văn hóa phần lớn là tích cực vì nó làm phong phú xã hội và tạo cơ hội mới.",
+              "vi": "Tôi tin tăng cường tiếp xúc thương mại và văn hóa phần lớn là tích cực vì nó làm phong phú xã hội và tạo cơ hội mới.",
               "idea": "Luận điểm chính: Tôi tin tăng cường tiếp xúc thương mại và văn hóa phần lớn là tích cực vì nó làm phong phú xã hội và tạo cơ hội mới",
               "words": [
-                "cultural contact is largely"
+                "increased business and cultural contact"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -14869,7 +14869,7 @@
             "b2s1": {
               "section": "body2",
               "en": "I believe that increased business and cultural contact is largely positive because it enriches societies and creates new opportunities.",
-              "vi": "Tuy nhiên, tôi tin tăng cường tiếp xúc thương mại và văn hóa phần lớn là tích cực vì nó làm phong phú xã hội và tạo cơ hội mới.",
+              "vi": "Tôi tin tăng cường tiếp xúc thương mại và văn hóa phần lớn là tích cực vì nó làm phong phú xã hội và tạo cơ hội mới.",
               "idea": "Luận điểm chính: Tôi tin tăng cường tiếp xúc thương mại và văn hóa phần lớn là tích cực vì nó làm phong phú xã hội và tạo cơ hội mới",
               "words": [
                 "increased business and cultural contact"
@@ -14901,7 +14901,7 @@
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[nội dung] can give a local [nội dung] to customers beyond a [tính từ bổ nghĩa] domestic market."
+              "structure": "[nội dung] can give a local producer access to customers beyond a [tính từ bổ nghĩa] domestic market."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -14994,7 +14994,7 @@
               "vi": "Người ủng hộ tăng tiếp xúc thương mại và văn hóa cho rằng tăng cường tiếp xúc thương mại và văn hóa phần lớn là tích cực vì nó làm phong phú xã hội và tạo cơ hội mới.",
               "idea": "Luận điểm chính: Người ủng hộ tăng tiếp xúc thương mại và văn hóa cho rằng tăng cường tiếp xúc thương mại và văn hóa phần lớn là tích cực vì nó làm phong phú xã hội và tạo cơ hội mới (ý chính)",
               "words": [
-                "cultural contact is largely"
+                "increased business and cultural contact"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -15087,7 +15087,7 @@
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[nội dung] can give a local [nội dung] to customers beyond a [tính từ bổ nghĩa] domestic market."
+              "structure": "[nội dung] can give a local producer access to customers beyond a [tính từ bổ nghĩa] domestic market."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -15312,7 +15312,7 @@
               "vi": "Người ủng hộ tăng tiếp xúc thương mại và văn hóa cho rằng tăng cường tiếp xúc thương mại và văn hóa phần lớn là tích cực vì nó làm phong phú xã hội và tạo cơ hội mới.",
               "idea": "Luận điểm chính: Người ủng hộ tăng tiếp xúc thương mại và văn hóa cho rằng tăng cường tiếp xúc thương mại và văn hóa phần lớn là tích cực vì nó làm phong phú xã hội và tạo cơ hội mới (ý chính)",
               "words": [
-                "cultural contact is largely"
+                "increased business and cultural contact"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -15405,7 +15405,7 @@
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[nội dung] can give a local [nội dung] to customers beyond a [tính từ bổ nghĩa] domestic market."
+              "structure": "[nội dung] can give a local producer access to customers beyond a [tính từ bổ nghĩa] domestic market."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -15895,16 +15895,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Shoppers increasingly pick food brought in from abroad over produce grown nearby.",
-            "vi": "Người mua sắm ngày càng chọn thực phẩm đưa từ nước ngoài về thay vì nông sản trồng gần nơi ở.",
-            "idea": "Diễn đạt lại đề: Người mua sắm ngày càng chọn thực phẩm đưa từ nước ngoài về thay vì nông sản trồng gần nơi ở.",
+            "en": "Food brought in from abroad is increasingly chosen over food produced locally.",
+            "vi": "Thực phẩm đưa từ nước ngoài về ngày càng được chọn thay vì thực phẩm sản xuất tại địa phương.",
+            "idea": "Diễn đạt lại đề: Thực phẩm đưa từ nước ngoài về ngày càng được chọn thay vì thực phẩm sản xuất tại địa phương.",
             "words": [
-              "food brought in from abroad",
-              "produce grown nearby"
+              "Food brought in from abroad",
+              "chosen over food produced locally"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Shoppers increasingly pick [nội dung] brought in from [nội dung] over produce grown nearby."
+            "structure": "Food brought in from [nội dung] is increasingly chosen over food produced [nội dung]."
           },
           "intro2": {
             "section": "intro",
@@ -17688,7 +17688,7 @@
             "idea": "Lập trường của bài: Thư viện nên được duy trì, nhưng ngân sách công cần tập trung vào truy cập số hữu ích và loại hỗ trợ trực tiếp mà người dân cần nhất, như hướng dẫn, thiết bị dùng chung hoặc không gian học tập",
             "words": [
               "useful digital access",
-              "in-person support residents"
+              "in-person support residents need most"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -21765,7 +21765,7 @@
               "vi": "Doanh nghiệp có thể cung cấp không gian thể thao và họp mặt dùng chung cho các nhóm địa phương không đủ tiền có chỗ riêng.",
               "idea": "Lý do bổ sung: Doanh nghiệp có thể cung cấp không gian thể thao và họp mặt dùng chung cho các nhóm địa phương không đủ tiền có chỗ riêng (ý chính)",
               "words": [
-                "provide shared sports",
+                "provide shared sports and meeting space for local groups",
                 "meeting space"
               ],
               "mark": "S3",
@@ -23413,16 +23413,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Transmitting signals towards possible intelligent beings elsewhere in the universe attracts some researchers, while others regard making contact as far too risky.",
-            "vi": "Việc gửi tín hiệu tới những sinh vật thông minh có thể tồn tại ở nơi khác trong vũ trụ thu hút một số nhà nghiên cứu, trong khi người khác coi việc liên lạc là quá rủi ro.",
-            "idea": "Diễn đạt lại đề: Việc gửi tín hiệu tới những sinh vật thông minh có thể tồn tại ở nơi khác trong vũ trụ thu hút một số nhà nghiên cứu, trong khi người khác coi việc liên lạc là quá rủi ro.",
+            "en": "Sending messages to intelligent life on other planets attracts some scientists, while others regard making contact as too dangerous.",
+            "vi": "Việc gửi thông điệp tới sự sống thông minh trên các hành tinh khác thu hút một số nhà khoa học, trong khi người khác coi việc liên lạc là quá nguy hiểm.",
+            "idea": "Diễn đạt lại đề: Việc gửi thông điệp tới sự sống thông minh trên các hành tinh khác thu hút một số nhà khoa học, trong khi người khác coi việc liên lạc là quá nguy hiểm.",
             "words": [
-              "Transmitting signals",
-              "possible intelligent beings elsewhere in the universe"
+              "Sending messages to intelligent life on other planets",
+              "regard making contact as too dangerous"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Transmitting signals towards possible intelligent beings [nội dung] in the [nội dung] attracts some researchers, while others regard making [nội dung] as far too [nội dung]."
+            "structure": "Sending messages to intelligent life on other [nội dung] attracts some scientists, while others regard making [nội dung] as too dangerous."
           },
           "intro2": {
             "section": "intro",
@@ -23912,16 +23912,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Transmitting signals towards possible intelligent beings elsewhere in the universe attracts some researchers, while others regard making contact as far too risky.",
-            "vi": "Việc gửi tín hiệu tới những sinh vật thông minh có thể tồn tại ở nơi khác trong vũ trụ thu hút một số nhà nghiên cứu, trong khi người khác coi việc liên lạc là quá rủi ro.",
-            "idea": "Diễn đạt lại đề: Việc gửi tín hiệu tới những sinh vật thông minh có thể tồn tại ở nơi khác trong vũ trụ thu hút một số nhà nghiên cứu, trong khi người khác coi việc liên lạc là quá rủi ro.",
+            "en": "Sending messages to intelligent life on other planets attracts some scientists, while others regard making contact as too dangerous.",
+            "vi": "Việc gửi thông điệp tới sự sống thông minh trên các hành tinh khác thu hút một số nhà khoa học, trong khi người khác coi việc liên lạc là quá nguy hiểm.",
+            "idea": "Diễn đạt lại đề: Việc gửi thông điệp tới sự sống thông minh trên các hành tinh khác thu hút một số nhà khoa học, trong khi người khác coi việc liên lạc là quá nguy hiểm.",
             "words": [
-              "Transmitting signals",
-              "possible intelligent beings elsewhere in the universe"
+              "Sending messages to intelligent life on other planets",
+              "regard making contact as too dangerous"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Transmitting signals towards possible intelligent beings [nội dung] in the [nội dung] attracts some researchers, while others regard making [nội dung] as far too [nội dung]."
+            "structure": "Sending messages to intelligent life on other [nội dung] attracts some scientists, while others regard making [nội dung] as too dangerous."
           },
           "intro2": {
             "section": "intro",
@@ -24412,16 +24412,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Transmitting signals towards possible intelligent beings elsewhere in the universe attracts some researchers, while others regard making contact as far too risky.",
-            "vi": "Việc gửi tín hiệu tới những sinh vật thông minh có thể tồn tại ở nơi khác trong vũ trụ thu hút một số nhà nghiên cứu, trong khi người khác coi việc liên lạc là quá rủi ro.",
-            "idea": "Diễn đạt lại đề: Việc gửi tín hiệu tới những sinh vật thông minh có thể tồn tại ở nơi khác trong vũ trụ thu hút một số nhà nghiên cứu, trong khi người khác coi việc liên lạc là quá rủi ro.",
+            "en": "Sending messages to intelligent life on other planets attracts some scientists, while others regard making contact as too dangerous.",
+            "vi": "Việc gửi thông điệp tới sự sống thông minh trên các hành tinh khác thu hút một số nhà khoa học, trong khi người khác coi việc liên lạc là quá nguy hiểm.",
+            "idea": "Diễn đạt lại đề: Việc gửi thông điệp tới sự sống thông minh trên các hành tinh khác thu hút một số nhà khoa học, trong khi người khác coi việc liên lạc là quá nguy hiểm.",
             "words": [
-              "Transmitting signals",
-              "possible intelligent beings elsewhere in the universe"
+              "Sending messages to intelligent life on other planets",
+              "regard making contact as too dangerous"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Transmitting signals towards possible intelligent beings [nội dung] in the [nội dung] attracts some researchers, while others regard making [nội dung] as far too [nội dung]."
+            "structure": "Sending messages to intelligent life on other [nội dung] attracts some scientists, while others regard making [nội dung] as too dangerous."
           },
           "intro2": {
             "section": "intro",
@@ -25299,7 +25299,7 @@
               ],
               "mark": "S3",
               "title": "Cụ thể hóa",
-              "structure": "A physical [nội dung] is justified when it represents something a [nội dung] must be able to do in the [nội dung]."
+              "structure": "A physical [nội dung] is justified when it represents something a person must be able to do in the [nội dung]."
             },
             "b2_six_p_detail": {
               "section": "body2",
@@ -25487,7 +25487,7 @@
               ],
               "mark": "S3",
               "title": "Cụ thể hóa",
-              "structure": "A physical [nội dung] is justified when it represents something a [nội dung] must be able to do in the [nội dung]."
+              "structure": "A physical [nội dung] is justified when it represents something a person must be able to do in the [nội dung]."
             },
             "b1_six_p_detail": {
               "section": "body1",
@@ -31076,7 +31076,7 @@
               "vi": "Trang phục kiểu phương Tây lan rộng vì thương hiệu toàn cầu, truyền thông và nơi làm việc thúc đẩy một quan niệm chung về cách ăn mặc hiện đại và tiện dụng.",
               "idea": "Luận điểm chính: Trang phục kiểu phương Tây lan rộng vì thương hiệu toàn cầu, truyền thông và nơi làm việc thúc đẩy một quan niệm chung về cách ăn mặc hiện đại và tiện dụng",
               "words": [
-                "common idea of modern",
+                "common idea of modern and practical dress",
                 "Western-style clothing has spread"
               ],
               "mark": "S1",
@@ -31143,7 +31143,7 @@
               "vi": "Trang phục kiểu phương Tây lan rộng vì thương hiệu toàn cầu, truyền thông và nơi làm việc thúc đẩy một quan niệm chung về cách ăn mặc hiện đại và tiện dụng.",
               "idea": "Luận điểm chính: Trang phục kiểu phương Tây lan rộng vì thương hiệu toàn cầu, truyền thông và nơi làm việc thúc đẩy một quan niệm chung về cách ăn mặc hiện đại và tiện dụng",
               "words": [
-                "common idea of modern"
+                "common idea of modern and practical dress"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -33034,7 +33034,7 @@
               "section": "body1",
               "en": "Limited literacy severely restricts access to jobs that require workers to read instructions, record information or use basic digital tools, and it also makes everyday forms, signs, bills and health instructions hard to use without help.",
               "vi": "Khả năng đọc viết hạn chế làm thu hẹp nghiêm trọng cơ hội vào những công việc đòi hỏi đọc hướng dẫn, ghi lại thông tin hoặc sử dụng công cụ số cơ bản, đồng thời khiến biểu mẫu, biển báo, hóa đơn và hướng dẫn sức khỏe hằng ngày khó sử dụng nếu không có trợ giúp.",
-              "idea": "Lý do trực tiếp: Khả năng đọc viết hạn chế làm thu hẹp cơ hội vào những công việc đòi hỏi đọc hướng dẫn",
+              "idea": "Lý do trực tiếp: Khả năng đọc viết hạn chế làm thu hẹp cơ hội việc làm và khiến biểu mẫu, biển báo, hóa đơn và hướng dẫn sức khỏe hằng ngày khó sử dụng nếu không có trợ giúp.",
               "words": [
                 "Limited literacy",
                 "basic digital tools",
@@ -33101,7 +33101,7 @@
               "section": "body1",
               "en": "Limited literacy severely restricts access to jobs that require workers to read instructions, record information or use basic digital tools, and it also makes everyday forms, signs, bills and health instructions hard to use without help.",
               "vi": "Khả năng đọc viết hạn chế làm thu hẹp nghiêm trọng cơ hội vào những công việc đòi hỏi đọc hướng dẫn, ghi lại thông tin hoặc sử dụng công cụ số cơ bản, đồng thời khiến biểu mẫu, biển báo, hóa đơn và hướng dẫn sức khỏe hằng ngày khó sử dụng nếu không có trợ giúp.",
-              "idea": "Khả năng đọc viết hạn chế làm thu hẹp cơ hội việc làm vì nhiều vị trí cần đọc hướng dẫn, viết thông tin và dùng công cụ số cơ bản.",
+              "idea": "Lý do trực tiếp: Khả năng đọc viết hạn chế làm thu hẹp cơ hội việc làm và khiến biểu mẫu, biển báo, hóa đơn và hướng dẫn sức khỏe hằng ngày khó sử dụng nếu không có trợ giúp.",
               "words": [
                 "Limited literacy",
                 "basic digital tools",
@@ -33148,7 +33148,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "This can make [nội dung] depend on another [nội dung] availability and force the applicant to disclose details they would prefer to keep private."
+              "structure": "This can make [nội dung] depend on another person's availability and force the applicant to disclose details they would prefer to keep private."
             }
           }
         },
@@ -34127,7 +34127,7 @@
               "vi": "Quảng cáo còn có thể ảnh hưởng liên tưởng và tiêu chí người ta dùng để đánh giá sản phẩm.",
               "idea": "Luận điểm chính: Quảng cáo còn có thể ảnh hưởng liên tưởng và tiêu chí người ta dùng để đánh giá sản phẩm (ý chính)",
               "words": [
-                "associations and criteria people"
+                "associations and criteria people use when they judge a product"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -34192,7 +34192,7 @@
               "vi": "Quảng cáo còn có thể ảnh hưởng liên tưởng và tiêu chí người ta dùng để đánh giá sản phẩm.",
               "idea": "Luận điểm chính: Quảng cáo còn có thể ảnh hưởng liên tưởng và tiêu chí người ta dùng để đánh giá sản phẩm (ý chính)",
               "words": [
-                "associations and criteria people"
+                "associations and criteria people use when they judge a product"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -35709,7 +35709,7 @@
               "idea": "Hệ quả: Khoảng nghỉ đã dự trù tài chính có thể giúp thực hiện những việc đó nếu người lao động đã tìm được lộ trình thực tế vào vị trí khác (ý chính)",
               "words": [
                 "identified a practical route",
-                "budgeted period away"
+                "budgeted period away from work"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -36180,31 +36180,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "I completely disagree with the idea that dissatisfaction alone would make many workers prefer unemployment, since a tolerable job preserves income and professional contacts while they look for another role.",
-            "vi": "Tôi hoàn toàn không đồng ý rằng chỉ vì thiếu hài lòng mà nhiều người sẽ chọn thất nghiệp, vì một công việc còn có thể chấp nhận được giúp họ giữ thu nhập và các mối quan hệ nghề nghiệp trong lúc tìm việc khác.",
-            "idea": "Lập trường của bài: Tôi hoàn toàn không đồng ý rằng chỉ vì thiếu hài lòng mà nhiều người sẽ chọn thất nghiệp, vì một công việc còn có thể chấp nhận được giúp họ giữ thu nhập và các mối quan hệ nghề nghiệp trong lúc tìm việc khác",
+            "en": "I completely disagree that many people would rather remain unemployed than do a job they do not enjoy, because even a job they dislike preserves income, routine and professional contacts while they look for another role.",
+            "vi": "Tôi hoàn toàn không đồng ý rằng nhiều người thà thất nghiệp còn hơn làm công việc họ không thích, vì ngay cả công việc họ không thích vẫn giữ thu nhập, nếp sinh hoạt và quan hệ nghề nghiệp trong khi họ tìm vai trò khác.",
+            "idea": "Lập trường hoàn toàn không đồng ý: bác bỏ toàn bộ mệnh đề thà thất nghiệp",
             "words": [
-              "professional contacts",
-              "prefer unemployment"
+              "completely disagree that many people would rather remain unemployed",
+              "even a job they dislike preserves income"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "I completely disagree with the [nội dung] that [nội dung] alone would make many workers prefer unemployment, since a tolerable [nội dung] preserves income and professional contacts while they look for another [nội dung]."
+            "structure": "I completely disagree that many people would rather remain unemployed than do a job they do not enjoy, because even a job they dislike preserves income, routine and professional contacts while they look for another [nội dung]."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I completely disagree that disliking a job is enough to make unemployment the preferable choice for many workers. Even an unsatisfying role can provide income, routine and social contact while the worker looks for a better fit.",
-            "vi": "Tôi hoàn toàn không đồng ý rằng chỉ vì không thích công việc mà nhiều người sẽ thấy thất nghiệp là lựa chọn tốt hơn. Ngay cả công việc thiếu hấp dẫn vẫn có thể đem lại thu nhập, nếp sinh hoạt và cơ hội tiếp xúc với đồng nghiệp trong lúc họ tìm việc phù hợp hơn.",
-            "idea": "Khép lập luận: Tôi hoàn toàn không đồng ý rằng chỉ vì không thích công việc mà nhiều người sẽ thấy thất nghiệp là lựa chọn tốt hơn. Ngay cả công việc thiếu hấp dẫn vẫn có thể đem lại thu nhập, nếp sinh hoạt và cơ hội tiếp xúc với đồng nghiệp trong lúc họ tìm việc phù hợp hơn",
+            "en": "I completely disagree that many workers would rather remain unemployed than stay in a job they do not enjoy. Even an unsatisfying role can provide income, routine and social contact while the worker looks for a better fit.",
+            "vi": "Tôi hoàn toàn không đồng ý rằng nhiều người lao động thà thất nghiệp còn hơn ở lại công việc họ không thích. Ngay cả vai trò không thỏa mãn vẫn có thể cho thu nhập, nếp sinh hoạt và tiếp xúc xã hội trong khi người lao động tìm công việc phù hợp hơn.",
+            "idea": "Khép hoàn toàn không đồng ý: bác bỏ thà thất nghiệp, việc không thỏa mãn vẫn cho thu nhập/nếp/tiếp xúc",
             "words": [
-              "social contact",
-              "disliking a job"
+              "completely disagree that many workers would rather remain unemployed",
+              "Even an unsatisfying role can provide income"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I completely disagree that disliking a [nội dung] is enough to make unemployment the preferable [nội dung] for many workers. Even an unsatisfying [nội dung] can provide [nội dung], [nội dung] and social [nội dung] while the [nội dung] looks for a better fit."
+            "structure": "I completely disagree that many workers would rather remain unemployed than stay in a job they do not enjoy. Even an unsatisfying [nội dung] can provide income, routine and social contact while the worker looks for a better fit."
           }
         },
         "route_labels": {
@@ -40656,7 +40656,7 @@
               "vi": "Người dùng chung dụng cụ, tưới luống vào các ngày khác nhau và thống nhất cách chia nông sản có lý do cụ thể để trao đổi.",
               "idea": "Cụ thể hóa: Người dùng chung dụng cụ, tưới luống vào các ngày khác nhau và thống nhất cách chia nông sản có lý do cụ thể để trao đổi",
               "words": [
-                "share tools",
+                "share tools, water the beds on different days",
                 "distribute produce"
               ],
               "mark": "S4",
@@ -40669,12 +40669,12 @@
               "vi": "Theo thời gian, các việc lặp lại có thể xây dựng quan hệ mà sự kiện một lần khó duy trì.",
               "idea": "Hệ quả: Các việc lặp lại có thể xây dựng quan hệ mà sự kiện một lần khó duy trì",
               "words": [
-                "build relationships",
+                "build relationships that a one-off community event would be less likely to sustain",
                 "one-off community event"
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "Over [nội dung], those repeated tasks may build relationships that a [nội dung] event would be less likely to sustain."
+              "structure": "Over time, those repeated tasks may build relationships that a [nội dung] event would be less likely to sustain."
             }
           }
         },
@@ -40845,7 +40845,7 @@
               "vi": "Người dùng chung dụng cụ, tưới luống vào các ngày khác nhau và thống nhất cách chia nông sản có lý do cụ thể để trao đổi.",
               "idea": "Cụ thể hóa: Người dùng chung dụng cụ, tưới luống vào các ngày khác nhau và thống nhất cách chia nông sản có lý do cụ thể để trao đổi",
               "words": [
-                "share tools",
+                "share tools, water the beds on different days",
                 "distribute produce"
               ],
               "mark": "S4",
@@ -40858,12 +40858,12 @@
               "vi": "Theo thời gian, các việc lặp lại có thể xây dựng quan hệ mà sự kiện một lần khó duy trì.",
               "idea": "Hệ quả: Các việc lặp lại có thể xây dựng quan hệ mà sự kiện một lần khó duy trì",
               "words": [
-                "build relationships",
+                "build relationships that a one-off community event would be less likely to sustain",
                 "one-off community event"
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "Over [nội dung], those repeated tasks may build relationships that a [nội dung] event would be less likely to sustain."
+              "structure": "Over time, those repeated tasks may build relationships that a [nội dung] event would be less likely to sustain."
             }
           }
         },
@@ -41359,7 +41359,7 @@
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "[nội dung] matters greatly for [nội dung] because demanding goals can give [nội dung] and help [nội dung] persist through setbacks. It remains a mainly positive [nội dung], because personal progress usually respects the interests and contributions of others."
+            "structure": "[nội dung] matters greatly for [nội dung] because demanding goals can give [nội dung] direction and help [nội dung] persist through setbacks. It remains a mainly positive [nội dung], because personal progress usually respects the interests and contributions of others."
           }
         },
         "route_labels": {
@@ -46207,7 +46207,7 @@
               "vi": "Những người ủng hộ sinh viên đóng góp cho rằng sinh viên đại học có thể hợp lý khi chịu một phần chi phí vì giáo dục đại học cũng mang lại lợi ích tài chính cá nhân đáng kể.",
               "idea": "Luận điểm chính: Những người ủng hộ sinh viên đóng góp cho rằng sinh viên đại học có thể hợp lý khi chịu một phần chi phí vì giáo dục đại học cũng mang lại lợi ích tài chính cá nhân đáng kể (ý chính)",
               "words": [
-                "argue that university students",
+                "university students can reasonably pay part of the cost",
                 "delivers substantial private financial benefits"
               ],
               "mark": "S1",
@@ -48901,7 +48901,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "When a [nội dung] moves some teaching [nội dung], records of [nội dung] in physical classrooms give [nội dung] of who can study effectively at [nội dung]."
+              "structure": "When a [nội dung] moves some teaching [nội dung], records of [nội dung] in physical classrooms give little indication of who can study effectively at [nội dung]."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -49055,7 +49055,7 @@
               "vi": "Phát hiện đó cho nhà hoạch định hiện nay lý do cụ thể để kiểm tra ai sẽ khó cung cấp loại giấy tờ đó.",
               "idea": "Hệ quả: Phát hiện đó cho nhà hoạch định hiện nay lý do cụ thể để kiểm tra ai sẽ khó cung cấp loại giấy tờ đó (ý chính)",
               "words": [
-                "policy makers",
+                "gives today's policy makers a concrete reason",
                 "provide the same document"
               ],
               "mark": "S5",
@@ -49241,7 +49241,7 @@
               "vi": "Phát hiện đó cho nhà hoạch định hiện nay lý do cụ thể để kiểm tra ai sẽ khó cung cấp loại giấy tờ đó.",
               "idea": "Hệ quả: Phát hiện đó cho nhà hoạch định hiện nay lý do cụ thể để kiểm tra ai sẽ khó cung cấp loại giấy tờ đó (ý chính)",
               "words": [
-                "policy makers",
+                "gives today's policy makers a concrete reason",
                 "provide the same document"
               ],
               "mark": "S5",
@@ -49355,7 +49355,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "When a [nội dung] moves some teaching [nội dung], records of [nội dung] in physical classrooms give [nội dung] of who can study effectively at [nội dung]."
+              "structure": "When a [nội dung] moves some teaching [nội dung], records of [nội dung] in physical classrooms give little indication of who can study effectively at [nội dung]."
             },
             "b2_six_a_detail": {
               "section": "body2",
@@ -49544,7 +49544,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "When a [nội dung] moves some teaching [nội dung], records of [nội dung] in physical classrooms give [nội dung] of who can study effectively at [nội dung]."
+              "structure": "When a [nội dung] moves some teaching [nội dung], records of [nội dung] in physical classrooms give little indication of who can study effectively at [nội dung]."
             },
             "b1_six_a_detail": {
               "section": "body1",
@@ -49660,7 +49660,7 @@
               "section": "body2",
               "en": "Understanding how policies, borders and social attitudes developed helps people explain why current conditions differ across societies.",
               "vi": "Hiểu cách chính sách, biên giới và thái độ xã hội hình thành giúp con người giải thích vì sao điều kiện hiện tại khác nhau giữa các xã hội.",
-              "idea": "Lý do trực tiếp: Biên giới và thái độ xã hội hình thành giúp con người giải thích vì sao điều kiện hiện tại khác nhau giữa các xã hội",
+              "idea": "Lý do trực tiếp: Chính sách, biên giới và thái độ xã hội hình thành giúp con người giải thích vì sao điều kiện hiện tại khác nhau giữa các xã hội",
               "words": [
                 "helps people explain why current conditions differ across societies"
               ],
@@ -49698,7 +49698,7 @@
               "vi": "Phát hiện đó cho nhà hoạch định hiện nay lý do cụ thể để kiểm tra ai sẽ khó cung cấp loại giấy tờ đó.",
               "idea": "Hệ quả: Phát hiện đó cho nhà hoạch định hiện nay lý do cụ thể để kiểm tra ai sẽ khó cung cấp loại giấy tờ đó (ý chính)",
               "words": [
-                "policy makers",
+                "gives today's policy makers a concrete reason",
                 "provide the same document"
               ],
               "mark": "S5",
@@ -52943,7 +52943,7 @@
               "vi": "Người bạn ngoài tổ chức có thể lắng nghe mà không phải cân nhắc sự trung thành với nhóm hoặc quyết định công việc sau này.",
               "idea": "Cụ thể hóa: Người bạn ngoài tổ chức có thể lắng nghe mà không phải cân nhắc sự trung thành với nhóm hoặc quyết định công việc sau này (ý chính)",
               "words": [
-                "team loyalties",
+                "consider team loyalties or future decisions at work",
                 "outside the organisation"
               ],
               "mark": "S4",
@@ -52957,7 +52957,7 @@
               "idea": "Hệ quả: Người lao động có thể nói cởi mở hơn và nghe được một góc nhìn ít chịu ảnh hưởng của cấp bậc trong công ty (ý chính)",
               "words": [
                 "speak more freely",
-                "office hierarchy"
+                "shaped by the office hierarchy"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -53264,7 +53264,7 @@
               "vi": "Người bạn ngoài tổ chức có thể lắng nghe mà không phải cân nhắc sự trung thành với nhóm hoặc quyết định công việc sau này.",
               "idea": "Cụ thể hóa: Người bạn ngoài tổ chức có thể lắng nghe mà không phải cân nhắc sự trung thành với nhóm hoặc quyết định công việc sau này (ý chính)",
               "words": [
-                "team loyalties",
+                "consider team loyalties or future decisions at work",
                 "outside the organisation"
               ],
               "mark": "S4",
@@ -53278,7 +53278,7 @@
               "idea": "Hệ quả: Người lao động có thể nói cởi mở hơn và nghe được một góc nhìn ít chịu ảnh hưởng của cấp bậc trong công ty (ý chính)",
               "words": [
                 "speak more freely",
-                "office hierarchy"
+                "shaped by the office hierarchy"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -53487,7 +53487,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "A social [nội dung] outside work is important because relying mainly on colleagues can blur professional boundaries and narrow a [nội dung] identity."
+              "structure": "A social [nội dung] outside work is important because relying mainly on colleagues can blur professional boundaries and narrow a person's identity."
             },
             "b2s2": {
               "section": "body2",
@@ -53552,7 +53552,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "A social [nội dung] outside work is important because relying mainly on colleagues can blur professional boundaries and narrow a [nội dung] identity."
+              "structure": "A social [nội dung] outside work is important because relying mainly on colleagues can blur professional boundaries and narrow a person's identity."
             },
             "b2s2": {
               "section": "body2",
@@ -53585,7 +53585,7 @@
               "vi": "Người bạn ngoài tổ chức có thể lắng nghe mà không phải cân nhắc sự trung thành với nhóm hoặc quyết định công việc sau này.",
               "idea": "Cụ thể hóa: Người bạn ngoài tổ chức có thể lắng nghe mà không phải cân nhắc sự trung thành với nhóm hoặc quyết định công việc sau này (ý chính)",
               "words": [
-                "team loyalties",
+                "consider team loyalties or future decisions at work",
                 "outside the organisation"
               ],
               "mark": "S4",
@@ -53599,7 +53599,7 @@
               "idea": "Hệ quả: Người lao động có thể nói cởi mở hơn và nghe được một góc nhìn ít chịu ảnh hưởng của cấp bậc trong công ty (ý chính)",
               "words": [
                 "speak more freely",
-                "office hierarchy"
+                "shaped by the office hierarchy"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -54726,7 +54726,7 @@
               "vi": "Điều này đặc biệt liên quan với người đã rất lâu từ khi được cấp bằng hoặc có tình trạng sức khỏe ảnh hưởng phản xạ và phán đoán.",
               "idea": "Lý do trực tiếp: Điều này đặc biệt liên quan với người đã rất lâu từ khi được cấp bằng hoặc có tình trạng sức khỏe ảnh hưởng phản xạ và phán đoán (ý chính)",
               "words": [
-                "long gaps"
+                "long gaps since licensing"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -55165,7 +55165,7 @@
               "vi": "Kiểm tra hằng năm mọi người lái là cách tốt nhất để giao thông đường bộ an toàn hơn vì kiểm tra định kỳ có thể phát hiện người lái suy giảm kiến thức, thị lực hoặc kỹ năng thực hành và làm mới nhận thức về quy tắc giao thông đang thay đổi.",
               "idea": "Luận điểm chính: Kiểm tra hằng năm mọi người lái là cách tốt nhất để giao thông đường bộ an toàn hơn vì kiểm tra định kỳ có thể phát hiện người lái suy giảm kiến thức, thị lực hoặc kỹ năng thực hành và làm mới nhận thức về quy tắc giao thông đang thay đổi.",
               "words": [
-                "way to make road transport safer",
+                "best way to make road transport safer",
                 "changing road rules"
               ],
               "mark": "S1",
@@ -55178,7 +55178,7 @@
               "vi": "Điều này đặc biệt liên quan với người đã rất lâu từ khi được cấp bằng hoặc có tình trạng sức khỏe ảnh hưởng phản xạ và phán đoán.",
               "idea": "Lý do trực tiếp: Điều này đặc biệt liên quan với người đã rất lâu từ khi được cấp bằng hoặc có tình trạng sức khỏe ảnh hưởng phản xạ và phán đoán (ý chính)",
               "words": [
-                "long gaps"
+                "long gaps since licensing"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -56546,17 +56546,17 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "I largely agree that the benefits of a shared international language will continue to outweigh the disadvantages because English can keep reducing communication costs across borders. Local languages still matter and should be learned and used alongside it.",
-            "vi": "Tôi phần lớn đồng ý rằng lợi ích của một ngôn ngữ quốc tế chung sẽ tiếp tục lớn hơn bất lợi vì tiếng Anh vẫn có thể giảm chi phí giao tiếp xuyên biên giới. Ngôn ngữ địa phương vẫn quan trọng và nên được học, sử dụng song song với nó.",
-            "idea": "Lập trường của bài: Phần lớn đồng ý lợi ích ngôn ngữ chung lớn hơn bất lợi; ngôn ngữ địa phương vẫn được giữ song song",
+            "en": "I largely agree that the advantages of English spreading as a global language will continue to outweigh its disadvantages, because a shared language can keep reducing communication costs across borders, even though local languages should still be learned and used alongside English.",
+            "vi": "Tôi phần lớn đồng ý rằng lợi ích của việc tiếng Anh lan rộng như một ngôn ngữ toàn cầu sẽ tiếp tục lớn hơn bất lợi của nó, vì một ngôn ngữ chung vẫn có thể giảm chi phí giao tiếp xuyên biên giới, dù ngôn ngữ địa phương vẫn nên được học và sử dụng song song với tiếng Anh.",
+            "idea": "Lập trường của bài: Phần lớn đồng ý lợi ích tiếng Anh toàn cầu tiếp tục lớn hơn bất lợi; ngôn ngữ địa phương vẫn được giữ song song",
             "words": [
-              "shared international language",
-              "outweigh the disadvantages",
+              "advantages of English spreading as a global language",
+              "continue to outweigh its disadvantages",
               "communication costs"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "I largely agree that the benefits of a shared international [nội dung] will continue to outweigh the disadvantages because English can keep reducing [nội dung] costs across borders. Local languages still matter and should be learned and used alongside it."
+            "structure": "I largely agree that the advantages of English spreading as a global [nội dung] will continue to outweigh its disadvantages, because a shared language can keep reducing [nội dung] costs across borders, even though local languages should still be learned and used alongside English."
           }
         },
         "conclusion": {
@@ -56742,7 +56742,7 @@
               "idea": "Lý do trực tiếp: bỏ ngôn ngữ thiểu số, trẻ thiếu dạy tiếng Anh tốt bị khóa ngoài cơ hội",
               "words": [
                 "stop using minority languages",
-                "without good English teaching are locked out"
+                "without good English teaching are locked out of opportunities"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -65330,7 +65330,7 @@
               "vi": "Nếu chỉ nhân viên bán hàng đứng đầu được thưởng, đồng nghiệp có thể giữ riêng đầu mối hoặc lời khuyên hữu ích.",
               "idea": "Cơ chế: Nếu chỉ nhân viên bán hàng đứng đầu được thưởng, đồng nghiệp có thể giữ riêng đầu mối hoặc lời khuyên hữu ích",
               "words": [
-                "keep useful leads",
+                "keep useful leads or advice to themselves",
                 "highest-ranked salesperson"
               ],
               "mark": "S3",
@@ -65721,7 +65721,7 @@
           "conclusion": {
             "section": "conclusion",
             "en": "I largely agree that schools share responsibility for teaching good behaviour. Families provide repeated examples, while schools can teach and practise the conduct children need to learn with others in a shared classroom.",
-            "vi": "Tôi phần lớn đồng ý trường cùng chịu trách nhiệm dạy ứng xử tốt. Gia đình cho ví dụ lặp, còn trường dạy và luyện hành vi trẻ cần để học cùng người khác trong lớp chung.",
+            "vi": "Tôi phần lớn đồng ý trường cùng chịu trách nhiệm dạy ứng xử tốt. Gia đình đưa ra những ví dụ lặp đi lặp lại, còn trường dạy và luyện hành vi trẻ cần để học cùng người khác trong lớp chung.",
             "idea": "Kết đồng ý: cùng trách nhiệm, gia đình gương, trường luyện",
             "words": [
               "share responsibility for teaching good behaviour",
@@ -69378,7 +69378,7 @@
               ],
               "mark": "S3",
               "title": "Minh họa",
-              "structure": "If a plant depends on [nội dung] locally abundant [nội dung] for [nội dung], a decline in that [nội dung] can reduce the [nội dung] of seeds the plant produces."
+              "structure": "If a plant depends on one locally abundant [nội dung] for [nội dung], a decline in that [nội dung] can reduce the [nội dung] of seeds the plant produces."
             },
             "b1_six_p_detail": {
               "section": "body1",
@@ -69846,7 +69846,7 @@
               ],
               "mark": "S3",
               "title": "Minh họa",
-              "structure": "If a plant depends on [nội dung] locally abundant [nội dung] for [nội dung], a decline in that [nội dung] can reduce the [nội dung] of seeds the plant produces."
+              "structure": "If a plant depends on one locally abundant [nội dung] for [nội dung], a decline in that [nội dung] can reduce the [nội dung] of seeds the plant produces."
             },
             "b2_six_p_detail": {
               "section": "body2",
@@ -70048,7 +70048,7 @@
               ],
               "mark": "S3",
               "title": "Minh họa",
-              "structure": "If a plant depends on [nội dung] locally abundant [nội dung] for [nội dung], a decline in that [nội dung] can reduce the [nội dung] of seeds the plant produces."
+              "structure": "If a plant depends on one locally abundant [nội dung] for [nội dung], a decline in that [nội dung] can reduce the [nội dung] of seeds the plant produces."
             },
             "b1_six_p_detail": {
               "section": "body1",
@@ -71950,16 +71950,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Across numerous nations, home-grown dishes are giving way to fast food from abroad, a shift said to hurt both households and the wider community.",
-            "vi": "Ở nhiều quốc gia, món ăn quê nhà đang nhường chỗ cho đồ ăn nhanh từ nước ngoài, một thay đổi được cho là gây hại cho cả hộ gia đình lẫn cộng đồng rộng hơn.",
-            "idea": "Diễn đạt lại đề: Ở nhiều quốc gia, món ăn quê nhà đang nhường chỗ cho đồ ăn nhanh từ nước ngoài, một thay đổi được cho là gây hại cho cả hộ gia đình lẫn cộng đồng rộng hơn.",
+            "en": "Across numerous nations, traditional dishes are giving way to international fast food, a change that is said to harm both families and the wider community.",
+            "vi": "Ở nhiều quốc gia, món ăn truyền thống đang nhường chỗ cho đồ ăn nhanh quốc tế, một thay đổi được cho là gây hại cho cả gia đình lẫn cộng đồng rộng hơn.",
+            "idea": "Diễn đạt lại đề: Ở nhiều quốc gia, món ăn truyền thống đang nhường chỗ cho đồ ăn nhanh quốc tế, một thay đổi được cho là gây hại cho cả gia đình lẫn cộng đồng rộng hơn.",
             "words": [
-              "home-grown dishes are giving way to fast food from abroad",
-              "hurt both households and the wider community"
+              "traditional dishes are giving way to international fast food",
+              "said to harm both families and the wider community"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Across numerous nations, [nội dung] dishes are giving [nội dung] to fast [nội dung] from [nội dung], a shift said to hurt both households and the wider [nội dung]."
+            "structure": "Across numerous nations, [nội dung] dishes are giving way to international fast [nội dung], a change that is said to harm both families and the wider [nội dung]."
           },
           "intro2": {
             "section": "intro",
@@ -72276,16 +72276,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Across numerous nations, home-grown dishes are giving way to fast food from abroad, a shift said to hurt both households and the wider community.",
-            "vi": "Ở nhiều quốc gia, món ăn quê nhà đang nhường chỗ cho đồ ăn nhanh từ nước ngoài, một thay đổi được cho là gây hại cho cả hộ gia đình lẫn cộng đồng rộng hơn.",
-            "idea": "Diễn đạt lại đề: Ở nhiều quốc gia, món ăn quê nhà đang nhường chỗ cho đồ ăn nhanh từ nước ngoài, một thay đổi được cho là gây hại cho cả hộ gia đình lẫn cộng đồng rộng hơn.",
+            "en": "Across numerous nations, traditional dishes are giving way to international fast food, a change that is said to harm both families and the wider community.",
+            "vi": "Ở nhiều quốc gia, món ăn truyền thống đang nhường chỗ cho đồ ăn nhanh quốc tế, một thay đổi được cho là gây hại cho cả gia đình lẫn cộng đồng rộng hơn.",
+            "idea": "Diễn đạt lại đề: Ở nhiều quốc gia, món ăn truyền thống đang nhường chỗ cho đồ ăn nhanh quốc tế, một thay đổi được cho là gây hại cho cả gia đình lẫn cộng đồng rộng hơn.",
             "words": [
-              "home-grown dishes are giving way to fast food from abroad",
-              "hurt both households and the wider community"
+              "traditional dishes are giving way to international fast food",
+              "said to harm both families and the wider community"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Across numerous nations, [nội dung] dishes are giving [nội dung] to fast [nội dung] from [nội dung], a shift said to hurt both households and the wider [nội dung]."
+            "structure": "Across numerous nations, [nội dung] dishes are giving way to international fast [nội dung], a change that is said to harm both families and the wider [nội dung]."
           },
           "intro2": {
             "section": "intro",
@@ -74369,12 +74369,12 @@
             },
             "b1_six_p_result": {
               "section": "body1",
-              "en": "Those lessons are real, but cooperative training and non-competitive games can teach the same responses without ranking children against each other.",
-              "vi": "Bài học ấy là thật, nhưng tập luyện hợp tác và trò chơi không thi đấu dạy cùng cách ứng phó mà không xếp hạng trẻ với nhau.",
+              "en": "Those lessons are real, but cooperative training and non-competitive games can teach the same responses without ranking young people against each other.",
+              "vi": "Bài học ấy là thật, nhưng tập luyện hợp tác và trò chơi không thi đấu dạy cùng cách ứng phó mà không xếp hạng người trẻ với nhau.",
               "idea": "Bài học thật nhưng tập hợp tác thay được, không xếp hạng",
               "words": [
                 "cooperative training",
-                "without ranking children"
+                "without ranking young people"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -74466,9 +74466,9 @@
             },
             "b2s2": {
               "section": "body2",
-              "en": "Intense schedules and hostile coaching can intensify that stress, making some children anxious, afraid of failure or unwilling to continue physical activity.",
-              "vi": "Lịch trình dày đặc và huấn luyện thù địch có thể làm căng thẳng đó nặng thêm, khiến một số trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
-              "idea": "Lý do trực tiếp: Lịch trình dày đặc và huấn luyện thù địch có thể làm căng thẳng đó nặng thêm, khiến một số trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
+              "en": "Intense schedules and hostile coaching can intensify that stress, making some young people anxious, afraid of failure or unwilling to continue physical activity.",
+              "vi": "Lịch trình dày đặc và huấn luyện thù địch có thể làm căng thẳng đó nặng thêm, khiến một số người trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
+              "idea": "Lý do trực tiếp: Lịch trình dày đặc và huấn luyện thù địch có thể làm căng thẳng đó nặng thêm, khiến một số người trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
               "words": [
                 "can intensify that stress",
                 "afraid of failure"
@@ -74533,9 +74533,9 @@
             },
             "b2s2": {
               "section": "body2",
-              "en": "Intense schedules and hostile coaching can intensify that stress, making some children anxious, afraid of failure or unwilling to continue physical activity.",
-              "vi": "Lịch trình dày đặc và huấn luyện thù địch có thể làm căng thẳng đó nặng thêm, khiến một số trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
-              "idea": "Lý do trực tiếp: Lịch trình dày đặc và huấn luyện thù địch có thể làm căng thẳng đó nặng thêm, khiến một số trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
+              "en": "Intense schedules and hostile coaching can intensify that stress, making some young people anxious, afraid of failure or unwilling to continue physical activity.",
+              "vi": "Lịch trình dày đặc và huấn luyện thù địch có thể làm căng thẳng đó nặng thêm, khiến một số người trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
+              "idea": "Lý do trực tiếp: Lịch trình dày đặc và huấn luyện thù địch có thể làm căng thẳng đó nặng thêm, khiến một số người trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
               "words": [
                 "can intensify that stress",
                 "afraid of failure"
@@ -74657,11 +74657,11 @@
             },
             "b1s2": {
               "section": "body1",
-              "en": "Intense schedules and hostile coaching can make some children anxious, afraid of failure or unwilling to continue physical activity.",
-              "vi": "Lịch trình dày đặc và huấn luyện thù địch có thể khiến một số trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
-              "idea": "Lý do trực tiếp: Lịch trình dày đặc và huấn luyện thù địch có thể khiến một số trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
+              "en": "Intense schedules and hostile coaching can make some young people anxious, afraid of failure or unwilling to continue physical activity.",
+              "vi": "Lịch trình dày đặc và huấn luyện thù địch có thể khiến một số người trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
+              "idea": "Lý do trực tiếp: Lịch trình dày đặc và huấn luyện thù địch có thể khiến một số người trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
               "words": [
-                "hostile coaching can make some children anxious",
+                "hostile coaching can make some young people anxious",
                 "afraid of failure"
               ],
               "mark": "S2",
@@ -74723,11 +74723,11 @@
             },
             "b1s2": {
               "section": "body1",
-              "en": "Intense schedules and hostile coaching can make some children anxious, afraid of failure or unwilling to continue physical activity.",
-              "vi": "Lịch trình dày đặc và huấn luyện thù địch có thể khiến một số trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
-              "idea": "Lý do trực tiếp: Lịch trình dày đặc và huấn luyện thù địch có thể khiến một số trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
+              "en": "Intense schedules and hostile coaching can make some young people anxious, afraid of failure or unwilling to continue physical activity.",
+              "vi": "Lịch trình dày đặc và huấn luyện thù địch có thể khiến một số người trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
+              "idea": "Lý do trực tiếp: Lịch trình dày đặc và huấn luyện thù địch có thể khiến một số người trẻ lo âu, sợ thất bại hoặc không muốn tiếp tục vận động.",
               "words": [
-                "can make some children anxious",
+                "can make some young people anxious",
                 "afraid of failure"
               ],
               "mark": "S2",
@@ -74922,8 +74922,8 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although competition can expose young people to unhealthy pressure, I largely oppose a ban because supportive coaching can address that pressure while allowing children to learn constructive responses through sport.",
-            "vi": "Dù thi đấu có thể khiến người trẻ chịu áp lực không lành mạnh, tôi phần lớn phản đối lệnh cấm vì huấn luyện mang tính hỗ trợ có thể xử lý áp lực đó đồng thời cho trẻ học phản ứng mang tính xây dựng qua thể thao.",
+            "en": "Although competition can expose young people to unhealthy pressure, I largely oppose a ban because supportive coaching can address that pressure while allowing young people to learn constructive responses through sport.",
+            "vi": "Dù thi đấu có thể khiến người trẻ chịu áp lực không lành mạnh, tôi phần lớn phản đối lệnh cấm vì huấn luyện mang tính hỗ trợ có thể xử lý áp lực đó đồng thời cho người trẻ học phản ứng mang tính xây dựng qua thể thao.",
             "idea": "Nhượng bộ áp lực, bác bỏ cấm nhờ huấn luyện hỗ trợ",
             "words": [
               "largely oppose a ban",
@@ -82091,7 +82091,7 @@
           "intro2": {
             "section": "intro",
             "en": "Low prices and barriers to repairs encourage people to replace broken items rather than fix them. Over time, this convenience can create unnecessary costs for households or the environment.",
-            "vi": "Giá thấp và rào cản sửa chữa khuyến khích mọi người thay đồ hỏng thay vì sửa chúng. Theo thời gian, sự tiện lợi này có thể tạo chi phí không cần thiết cho hộ gia đình và môi trường.",
+            "vi": "Giá thấp và rào cản sửa chữa khuyến khích mọi người thay đồ hỏng thay vì sửa chúng. Theo thời gian, sự tiện lợi này có thể tạo chi phí không cần thiết cho hộ gia đình hoặc môi trường.",
             "idea": "Nguyên nhân giá/rào cản sửa; vấn đề chi phí",
             "words": [
               "barriers to repairs",
@@ -87336,16 +87336,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Because a degree chiefly rewards the graduate personally rather than the wider community, undergraduates ought to meet the entire expense themselves.",
-            "vi": "Vì tấm bằng chủ yếu mang lại lợi ích cho chính người tốt nghiệp hơn là cộng đồng rộng hơn, sinh viên nên tự trả toàn bộ chi phí.",
-            "idea": "Diễn đạt lại đề: Vì tấm bằng chủ yếu mang lại lợi ích cho chính người tốt nghiệp hơn là cộng đồng rộng hơn, sinh viên nên tự trả toàn bộ chi phí.",
+            "en": "Because university education benefits the individual graduate rather than society as a whole, students should pay the full cost of their degree themselves.",
+            "vi": "Vì giáo dục đại học mang lại lợi ích cho cá nhân người tốt nghiệp chứ không phải cho xã hội nói chung, sinh viên nên tự trả toàn bộ chi phí tấm bằng của mình.",
+            "idea": "Diễn đạt lại đề: Vì giáo dục đại học mang lại lợi ích cho cá nhân người tốt nghiệp chứ không phải cho xã hội nói chung, sinh viên nên tự trả toàn bộ chi phí tấm bằng của mình.",
             "words": [
-              "degree chiefly rewards the graduate personally",
-              "meet the entire expense themselves"
+              "benefits the individual graduate rather than society as a whole",
+              "pay the full cost of their degree"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Because a [nội dung] chiefly rewards the graduate personally rather than the wider [nội dung], undergraduates [nội dung] to meet the entire [nội dung] themselves."
+            "structure": "Because university education benefits the individual [nội dung] rather than society as a whole, students should pay the full [nội dung] of their degree themselves."
           },
           "intro2": {
             "section": "intro",
@@ -87662,16 +87662,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Because a degree chiefly rewards the graduate personally rather than the wider community, undergraduates ought to meet the entire expense themselves.",
-            "vi": "Vì tấm bằng chủ yếu mang lại lợi ích cho chính người tốt nghiệp hơn là cộng đồng rộng hơn, sinh viên nên tự trả toàn bộ chi phí.",
-            "idea": "Diễn đạt lại đề: Vì tấm bằng chủ yếu mang lại lợi ích cho chính người tốt nghiệp hơn là cộng đồng rộng hơn, sinh viên nên tự trả toàn bộ chi phí.",
+            "en": "Because university education benefits the individual graduate rather than society as a whole, students should pay the full cost of their degree themselves.",
+            "vi": "Vì giáo dục đại học mang lại lợi ích cho cá nhân người tốt nghiệp chứ không phải cho xã hội nói chung, sinh viên nên tự trả toàn bộ chi phí tấm bằng của mình.",
+            "idea": "Diễn đạt lại đề: Vì giáo dục đại học mang lại lợi ích cho cá nhân người tốt nghiệp chứ không phải cho xã hội nói chung, sinh viên nên tự trả toàn bộ chi phí tấm bằng của mình.",
             "words": [
-              "degree chiefly rewards the graduate personally",
-              "meet the entire expense themselves"
+              "benefits the individual graduate rather than society as a whole",
+              "pay the full cost of their degree"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Because a [nội dung] chiefly rewards the graduate personally rather than the wider [nội dung], undergraduates [nội dung] to meet the entire [nội dung] themselves."
+            "structure": "Because university education benefits the individual [nội dung] rather than society as a whole, students should pay the full [nội dung] of their degree themselves."
           },
           "intro2": {
             "section": "intro",
@@ -87746,7 +87746,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Animations, [nội dung] demonstrations, educational games and [nội dung] can make [nội dung] material more [nội dung] and give [nội dung]."
+              "structure": "Animations, [nội dung] demonstrations, educational games and [nội dung] can make [nội dung] material more [nội dung] and give immediate feedback."
             },
             "b1_six_p_branch": {
               "section": "body1",
@@ -87813,7 +87813,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Animations, [nội dung] demonstrations, educational games and [nội dung] can make [nội dung] material more [nội dung] and give [nội dung]."
+              "structure": "Animations, [nội dung] demonstrations, educational games and [nội dung] can make [nội dung] material more [nội dung] and give immediate feedback."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -93788,31 +93788,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Although treating existing illness remains essential, I largely agree that most additional public money should promote healthy lifestyles, because prevention can reduce avoidable disease and future demand for care.",
-            "vi": "Dù điều trị bệnh hiện có vẫn thiết yếu, tôi phần lớn đồng ý rằng phần lớn tiền công tăng thêm nên thúc đẩy lối sống lành mạnh, vì phòng ngừa có thể giảm bệnh tránh được và nhu cầu chăm sóc tương lai.",
-            "idea": "Lập trường phần lớn đồng ý: phần lớn tiền tăng thêm cho phòng ngừa, điều trị vẫn thiết yếu",
+            "en": "Although treating existing illness remains essential, I largely agree that promoting healthy lifestyles is more important than treatment in public spending, because prevention can reduce avoidable disease and future demand for care across the whole population.",
+            "vi": "Dù điều trị bệnh hiện có vẫn thiết yếu, tôi phần lớn đồng ý rằng thúc đẩy lối sống lành mạnh quan trọng hơn điều trị trong chi tiêu công, vì phòng ngừa có thể giảm bệnh tránh được và nhu cầu chăm sóc tương lai trên toàn dân số.",
+            "idea": "Lập trường phần lớn đồng ý: phòng ngừa quan trọng hơn điều trị, điều trị vẫn thiết yếu",
             "words": [
-              "most additional public money should promote healthy lifestyles",
+              "promoting healthy lifestyles is more important than treatment",
               "reduce avoidable disease and future demand for care"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although treating existing illness remains [nội dung], I largely agree that most additional public money should promote healthy lifestyles, because prevention can reduce avoidable disease and future demand for [nội dung]."
+            "structure": "Although treating existing illness remains [nội dung], I largely agree that promoting healthy lifestyles is more important than treatment in public spending, because prevention can reduce avoidable disease and future demand for [nội dung]."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I largely favour directing additional investment to healthy-lifestyle promotion while protecting the existing treatment baseline for people already ill.",
-            "vi": "Tôi phần lớn ủng hộ hướng đầu tư tăng thêm vào thúc đẩy lối sống lành mạnh đồng thời bảo vệ mức điều trị hiện có cho người đã mắc bệnh.",
-            "idea": "Khép phần lớn đồng ý: đầu tư tăng thêm cho phòng ngừa, bảo vệ mức điều trị hiện có",
+            "en": "I largely agree that prevention is more important than treatment in public spending: promoting healthy lifestyles should receive the larger share, because each illness prevented also removes the treatment that illness would have required.",
+            "vi": "Tôi phần lớn đồng ý rằng phòng ngừa quan trọng hơn điều trị trong chi tiêu công: thúc đẩy lối sống lành mạnh nên nhận phần lớn hơn, vì mỗi bệnh được phòng tránh cũng loại bỏ việc điều trị mà bệnh đó lẽ ra cần.",
+            "idea": "Khép phần lớn đồng ý: phòng ngừa quan trọng hơn, nhận phần lớn hơn",
             "words": [
-              "directing additional investment to healthy-lifestyle promotion",
-              "protecting the existing treatment baseline"
+              "prevention is more important than treatment",
+              "should receive the larger share"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I largely favour directing additional [nội dung] to healthy-lifestyle promotion while protecting the existing treatment baseline for people already [nội dung]."
+            "structure": "I largely agree that prevention is more important than [nội dung] in public spending: promoting healthy lifestyles should receive the larger [nội dung], because each illness prevented also removes the treatment that illness would have required."
           }
         },
         "route_labels": {
@@ -94340,7 +94340,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[nội dung] can therefore benefit [nội dung] who never took [nội dung] in the [nội dung] themselves."
+              "structure": "[nội dung] can therefore benefit [nội dung] who never took [nội dung] in the programme themselves."
             }
           },
           "alternative": {
@@ -95045,12 +95045,12 @@
               "vi": "Chi phí thêm không nhất thiết xuất hiện trong sổ sách nhà máy hoặc giá hàng.",
               "idea": "Cụ thể hóa: Chi phí thêm không nhất thiết xuất hiện trong sổ sách nhà máy hoặc giá hàng (ý chính)",
               "words": [
-                "extra expenses",
+                "extra expenses do not necessarily appear in the factory's accounts",
                 "the price of the goods"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "Those [tính từ bổ nghĩa] expenses do not necessarily appear in the [nội dung] accounts or in the [nội dung] of the goods."
+              "structure": "Those [tính từ bổ nghĩa] expenses do not necessarily appear in the factory's accounts or in the [nội dung] of the goods."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -95058,7 +95058,7 @@
               "vi": "Sản lượng ghi nhận có thể tăng trong khi những người ít được hưởng doanh thu lại phải gánh thiệt hại.",
               "idea": "Hệ quả: Sản lượng ghi nhận có thể tăng trong khi những người ít được hưởng doanh thu lại phải gánh thiệt hại (ý chính)",
               "words": [
-                "recorded production",
+                "increase in recorded production",
                 "receive little of the revenue"
               ],
               "mark": "S5",
@@ -95234,12 +95234,12 @@
               "vi": "Chi phí thêm không nhất thiết xuất hiện trong sổ sách nhà máy hoặc giá hàng.",
               "idea": "Cụ thể hóa: Chi phí thêm không nhất thiết xuất hiện trong sổ sách nhà máy hoặc giá hàng (ý chính)",
               "words": [
-                "extra expenses",
+                "extra expenses do not necessarily appear in the factory's accounts",
                 "the price of the goods"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "Those [tính từ bổ nghĩa] expenses do not necessarily appear in the [nội dung] accounts or in the [nội dung] of the goods."
+              "structure": "Those [tính từ bổ nghĩa] expenses do not necessarily appear in the factory's accounts or in the [nội dung] of the goods."
             },
             "b1_six_a_result": {
               "section": "body1",
@@ -95247,7 +95247,7 @@
               "vi": "Sản lượng ghi nhận có thể tăng trong khi những người ít được hưởng doanh thu lại phải gánh thiệt hại.",
               "idea": "Hệ quả: Sản lượng ghi nhận có thể tăng trong khi những người ít được hưởng doanh thu lại phải gánh thiệt hại (ý chính)",
               "words": [
-                "recorded production",
+                "increase in recorded production",
                 "receive little of the revenue"
               ],
               "mark": "S5",
@@ -95689,12 +95689,12 @@
               "vi": "Chi phí thêm không nhất thiết xuất hiện trong sổ sách nhà máy hoặc giá hàng.",
               "idea": "Cụ thể hóa: Chi phí thêm không nhất thiết xuất hiện trong sổ sách nhà máy hoặc giá hàng (ý chính)",
               "words": [
-                "extra expenses",
+                "extra expenses do not necessarily appear in the factory's accounts",
                 "the price of the goods"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "Those [tính từ bổ nghĩa] expenses do not necessarily appear in the [nội dung] accounts or in the [nội dung] of the goods."
+              "structure": "Those [tính từ bổ nghĩa] expenses do not necessarily appear in the factory's accounts or in the [nội dung] of the goods."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -95702,7 +95702,7 @@
               "vi": "Sản lượng ghi nhận có thể tăng trong khi những người ít được hưởng doanh thu lại phải gánh thiệt hại.",
               "idea": "Hệ quả: Sản lượng ghi nhận có thể tăng trong khi những người ít được hưởng doanh thu lại phải gánh thiệt hại (ý chính)",
               "words": [
-                "recorded production",
+                "increase in recorded production",
                 "receive little of the revenue"
               ],
               "mark": "S5",
@@ -98022,7 +98022,7 @@
             "b1s1": {
               "section": "body1",
               "en": "Supporters of the positive view argue that the same shops and products can benefit consumers because international competition expands access to reliable goods and services.",
-              "vi": "Người ủng hộ quan điểm tích cực cho rằng cùng các cửa hàng và sản phẩm giống hệt nhau có thể có lợi cho người tiêu dùng vì cạnh tranh quốc tế mở rộng khả năng tiếp cận hàng hóa, dịch vụ đáng tin cậy.",
+              "vi": "Người ủng hộ quan điểm tích cực cho rằng các cửa hàng và sản phẩm giống nhau có thể có lợi cho người tiêu dùng vì cạnh tranh quốc tế mở rộng khả năng tiếp cận hàng hóa, dịch vụ đáng tin cậy.",
               "idea": "Luận điểm chính: Người ủng hộ quan điểm tích cực cho rằng cùng các cửa hàng và sản phẩm giống hệt nhau có thể có lợi cho người tiêu dùng vì cạnh tranh quốc tế mở rộng khả năng tiếp cận hàng hóa, dịch vụ đáng tin cậy",
               "words": [
                 "international competition expands access to reliable goods"
@@ -98087,10 +98087,10 @@
             "b1s1": {
               "section": "body1",
               "en": "Supporters of the positive view argue that the same shops and products can benefit consumers because international competition expands access to reliable goods and services.",
-              "vi": "Người ủng hộ quan điểm tích cực cho rằng cùng các cửa hàng và sản phẩm giống hệt nhau có thể có lợi cho người tiêu dùng vì cạnh tranh quốc tế mở rộng khả năng tiếp cận hàng hóa, dịch vụ đáng tin cậy.",
+              "vi": "Người ủng hộ quan điểm tích cực cho rằng các cửa hàng và sản phẩm giống nhau có thể có lợi cho người tiêu dùng vì cạnh tranh quốc tế mở rộng khả năng tiếp cận hàng hóa, dịch vụ đáng tin cậy.",
               "idea": "Luận điểm chính: Người ủng hộ quan điểm tích cực cho rằng cùng các cửa hàng và sản phẩm giống hệt nhau có thể có lợi cho người tiêu dùng vì cạnh tranh quốc tế mở rộng khả năng tiếp cận hàng hóa, dịch vụ đáng tin cậy",
               "words": [
-                "expands access to reliable goods"
+                "expands access to reliable goods and services"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -98539,7 +98539,7 @@
               "vi": "Cùng các cửa hàng và sản phẩm giống hệt nhau có thể có lợi cho người tiêu dùng vì cạnh tranh quốc tế mở rộng khả năng tiếp cận hàng hóa, dịch vụ đáng tin cậy.",
               "idea": "Luận điểm chính: Cùng các cửa hàng và sản phẩm giống hệt nhau có thể có lợi cho người tiêu dùng vì cạnh tranh quốc tế mở rộng khả năng tiếp cận hàng hóa, dịch vụ đáng tin cậy",
               "words": [
-                "expands access to reliable goods"
+                "expands access to reliable goods and services"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -98615,7 +98615,7 @@
           "intro2": {
             "section": "intro",
             "en": "Although global sameness can weaken local economies and culture, I believe the same shops and products can benefit consumers by widening access to reliable goods at lower prices.",
-            "vi": "Dù sự giống nhau toàn cầu có thể làm suy yếu kinh tế và văn hóa địa phương, tôi tin rằng cùng các cửa hàng và sản phẩm giống hệt nhau có thể mang lại lợi ích cho người tiêu dùng nhờ mở rộng khả năng tiếp cận hàng hóa đáng tin cậy với giá thấp hơn.",
+            "vi": "Dù sự giống nhau toàn cầu có thể làm suy yếu kinh tế và văn hóa địa phương, tôi tin rằng các cửa hàng và sản phẩm giống nhau có thể mang lại lợi ích cho người tiêu dùng nhờ mở rộng khả năng tiếp cận hàng hóa đáng tin cậy với giá thấp hơn.",
             "idea": "Lập trường của bài: Dù sự giống nhau toàn cầu có thể làm suy yếu kinh tế và văn hóa địa phương, tôi tin rằng cùng các cửa hàng và sản phẩm giống hệt nhau có thể mang lại lợi ích cho người tiêu dùng nhờ mở rộng khả năng tiếp cận hàng hóa đáng tin cậy với giá thấp hơn",
             "words": [
               "global sameness can weaken local economies",
@@ -98658,7 +98658,7 @@
             "b1s1": {
               "section": "body1",
               "en": "Supporters of the positive view argue that the same shops and products can benefit consumers because international competition expands access to reliable goods and services.",
-              "vi": "Người ủng hộ quan điểm tích cực cho rằng cùng các cửa hàng và sản phẩm giống hệt nhau có thể có lợi cho người tiêu dùng vì cạnh tranh quốc tế mở rộng khả năng tiếp cận hàng hóa, dịch vụ đáng tin cậy.",
+              "vi": "Người ủng hộ quan điểm tích cực cho rằng các cửa hàng và sản phẩm giống nhau có thể có lợi cho người tiêu dùng vì cạnh tranh quốc tế mở rộng khả năng tiếp cận hàng hóa, dịch vụ đáng tin cậy.",
               "idea": "Luận điểm chính: Người ủng hộ quan điểm tích cực cho rằng cùng các cửa hàng và sản phẩm giống hệt nhau có thể có lợi cho người tiêu dùng vì cạnh tranh quốc tế mở rộng khả năng tiếp cận hàng hóa, dịch vụ đáng tin cậy",
               "words": [
                 "international competition expands access to reliable goods"
@@ -98723,10 +98723,10 @@
             "b1s1": {
               "section": "body1",
               "en": "Supporters of the positive view argue that the same shops and products can benefit consumers because international competition expands access to reliable goods and services.",
-              "vi": "Người ủng hộ quan điểm tích cực cho rằng cùng các cửa hàng và sản phẩm giống hệt nhau có thể có lợi cho người tiêu dùng vì cạnh tranh quốc tế mở rộng khả năng tiếp cận hàng hóa, dịch vụ đáng tin cậy.",
+              "vi": "Người ủng hộ quan điểm tích cực cho rằng các cửa hàng và sản phẩm giống nhau có thể có lợi cho người tiêu dùng vì cạnh tranh quốc tế mở rộng khả năng tiếp cận hàng hóa, dịch vụ đáng tin cậy.",
               "idea": "Luận điểm chính: Người ủng hộ quan điểm tích cực cho rằng cùng các cửa hàng và sản phẩm giống hệt nhau có thể có lợi cho người tiêu dùng vì cạnh tranh quốc tế mở rộng khả năng tiếp cận hàng hóa, dịch vụ đáng tin cậy",
               "words": [
-                "expands access to reliable goods"
+                "expands access to reliable goods and services"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -98933,7 +98933,7 @@
           "intro2": {
             "section": "intro",
             "en": "Although the same shops and products can benefit consumers, I believe global sameness can weaken local economies and culture by displacing the small businesses that sell distinctive local products.",
-            "vi": "Dù cùng các cửa hàng và sản phẩm giống hệt nhau có thể mang lại lợi ích cho người tiêu dùng, tôi tin rằng sự giống nhau toàn cầu có thể làm suy yếu kinh tế và văn hóa địa phương khi thay thế các cửa hàng nhỏ bán những sản phẩm đặc trưng của địa phương.",
+            "vi": "Dù các cửa hàng và sản phẩm giống nhau có thể mang lại lợi ích cho người tiêu dùng, tôi tin rằng sự giống nhau toàn cầu có thể làm suy yếu kinh tế và văn hóa địa phương khi thay thế các cửa hàng nhỏ bán những sản phẩm đặc trưng của địa phương.",
             "idea": "Lập trường của bài: Dù cùng các cửa hàng và sản phẩm giống hệt nhau có thể mang lại lợi ích cho người tiêu dùng, tôi tin rằng sự giống nhau toàn cầu có thể làm suy yếu kinh tế và văn hóa địa phương khi thay thế các cửa hàng nhỏ bán những sản phẩm đặc trưng của địa phương",
             "words": [
               "products can benefit consumers",
@@ -99775,7 +99775,7 @@
               "vi": "Giáo viên có thể chọn bản tin khớp khái niệm đang dạy, để sự kiện thay đổi nhanh được tiếp cận với hướng dẫn học sinh cần.",
               "idea": "Tích hợp: chọn tin khớp khái niệm đang dạy",
               "words": [
-                "select reports that fit",
+                "select reports that fit the concepts already being taught",
                 "concepts already being taught"
               ],
               "mark": "S2",
@@ -99842,7 +99842,7 @@
               "vi": "Giáo viên có thể chọn bản tin khớp khái niệm đang dạy, để sự kiện thay đổi nhanh được tiếp cận với hướng dẫn học sinh cần.",
               "idea": "Tích hợp: chọn tin khớp khái niệm đang dạy",
               "words": [
-                "select reports that fit",
+                "select reports that fit the concepts already being taught",
                 "being taught"
               ],
               "mark": "S2",
@@ -102997,7 +102997,7 @@
               "idea": "Hệ quả: Việc đó cho mạng thoát nước đang chịu tải thêm thời gian dẫn nước ra khỏi phố gần đó (ý chính)",
               "words": [
                 "drainage network",
-                "carry water away"
+                "carry water away from nearby streets"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -103459,7 +103459,7 @@
               "idea": "Hệ quả: Việc đó cho mạng thoát nước đang chịu tải thêm thời gian dẫn nước ra khỏi phố gần đó (ý chính)",
               "words": [
                 "drainage network",
-                "carry water away"
+                "carry water away from nearby streets"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -104849,16 +104849,16 @@
           "primary": {
             "b1s1": {
               "section": "body1",
-              "en": "A modest search can carry a limited share of spending because it addresses fundamental scientific questions and advances useful technology.",
-              "vi": "Một tìm kiếm khiêm tốn có thể gánh phần chi tiêu giới hạn vì nó xử lý câu hỏi khoa học cơ bản và thúc đẩy công nghệ hữu ích.",
-              "idea": "Tích hợp phía A: tìm kiếm khiêm tốn gánh phần chi giới hạn",
+              "en": "The search for life beyond Earth deserves a substantial share of public spending because it addresses fundamental scientific questions and advances useful technology.",
+              "vi": "Việc tìm kiếm sự sống ngoài Trái Đất xứng đáng một phần đáng kể trong chi tiêu công vì nó xử lý câu hỏi khoa học cơ bản và thúc đẩy công nghệ hữu ích.",
+              "idea": "Tích hợp phía A: tìm kiếm xứng đáng phần đáng kể",
               "words": [
-                "modest search can carry a limited share of spending",
+                "deserves a substantial share of public spending",
                 "advances useful technology"
               ],
               "mark": "S1",
               "title": "Luận điểm chính (quan điểm A)",
-              "structure": "A modest search can carry a limited [nội dung] of spending because it addresses fundamental scientific questions and advances useful [nội dung]."
+              "structure": "The search for life beyond Earth deserves a substantial [nội dung] of public spending because it addresses fundamental scientific questions and advances useful [nội dung]."
             },
             "b1s2": {
               "section": "body1",
@@ -104916,16 +104916,16 @@
           "editorial_2026_alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "A modest search can carry a limited share of spending because it addresses fundamental scientific questions and advances useful technology.",
-              "vi": "Một tìm kiếm khiêm tốn có thể gánh phần chi tiêu giới hạn vì nó xử lý câu hỏi khoa học cơ bản và thúc đẩy công nghệ hữu ích.",
-              "idea": "Tích hợp phía A: tìm kiếm khiêm tốn gánh phần chi giới hạn",
+              "en": "The search for life beyond Earth deserves a substantial share of public spending because it addresses fundamental scientific questions and advances useful technology.",
+              "vi": "Việc tìm kiếm sự sống ngoài Trái Đất xứng đáng một phần đáng kể trong chi tiêu công vì nó xử lý câu hỏi khoa học cơ bản và thúc đẩy công nghệ hữu ích.",
+              "idea": "Tích hợp phía A: tìm kiếm xứng đáng phần đáng kể",
               "words": [
-                "modest search can carry a limited share of spending",
+                "deserves a substantial share of public spending",
                 "advances useful technology"
               ],
               "mark": "S1",
               "title": "Luận điểm chính (quan điểm A)",
-              "structure": "A modest search can carry a limited [nội dung] of spending because it addresses fundamental scientific questions and advances useful [nội dung]."
+              "structure": "The search for life beyond Earth deserves a substantial [nội dung] of public spending because it addresses fundamental scientific questions and advances useful [nội dung]."
             },
             "b1s2": {
               "section": "body1",
@@ -104984,16 +104984,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "Supporters of prioritising Earth-based problems argue that public spending should prioritise urgent Earth-based problems when basic needs and preventable harms remain underfunded.",
-              "vi": "Người ủng hộ ưu tiên vấn đề trên Trái Đất cho rằng chi tiêu công nên ưu tiên vấn đề cấp bách trên Trái Đất khi nhu cầu cơ bản và tổn hại có thể phòng tránh vẫn thiếu ngân sách.",
-              "idea": "Quan điểm B: ưu tiên vấn đề Trái Đất khi nhu cầu thiếu vốn",
+              "en": "Urgent Earth-based problems likewise deserve a substantial share of public spending because basic needs and preventable harms remain underfunded.",
+              "vi": "Vấn đề cấp thiết trên Trái Đất cũng xứng đáng một phần đáng kể trong chi tiêu công vì nhu cầu cơ bản và tổn hại có thể phòng tránh vẫn thiếu ngân sách.",
+              "idea": "Tích hợp phía B: vấn đề Trái Đất xứng đáng phần đáng kể",
               "words": [
-                "prioritise urgent Earth-based problems",
+                "likewise deserve a substantial share of public spending",
                 "remain underfunded"
               ],
               "mark": "S1",
               "title": "Luận điểm chính (quan điểm B)",
-              "structure": "Supporters of prioritising Earth-based problems argue that public spending should prioritise urgent Earth-based problems when basic needs and [nội dung] harms remain underfunded."
+              "structure": "Urgent Earth-based [nội dung] likewise deserve a substantial share of public spending because basic needs and preventable harms remain underfunded."
             },
             "b2s2": {
               "section": "body2",
@@ -105051,15 +105051,16 @@
           "editorial_2026_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "Supporters of prioritising Earth-based problems argue that public spending should prioritise urgent Earth-based problems when basic needs and preventable harms remain underfunded.",
-              "vi": "Người ủng hộ ưu tiên vấn đề trên Trái Đất cho rằng chi tiêu công nên ưu tiên vấn đề cấp bách trên Trái Đất khi nhu cầu cơ bản và tổn hại có thể phòng tránh vẫn thiếu ngân sách.",
-              "idea": "Quan điểm B: ưu tiên vấn đề Trái Đất khi nhu cầu thiếu vốn",
+              "en": "Urgent Earth-based problems likewise deserve a substantial share of public spending because basic needs and preventable harms remain underfunded.",
+              "vi": "Vấn đề cấp thiết trên Trái Đất cũng xứng đáng một phần đáng kể trong chi tiêu công vì nhu cầu cơ bản và tổn hại có thể phòng tránh vẫn thiếu ngân sách.",
+              "idea": "Tích hợp phía B: vấn đề Trái Đất xứng đáng phần đáng kể",
               "words": [
-                "needs and preventable harms"
+                "likewise deserve a substantial share of public spending",
+                "remain underfunded"
               ],
               "mark": "S1",
               "title": "Luận điểm chính (quan điểm B)",
-              "structure": "Supporters of prioritising Earth-based problems argue that public spending should prioritise urgent Earth-based problems when basic needs and [nội dung] harms remain underfunded."
+              "structure": "Urgent Earth-based [nội dung] likewise deserve a substantial share of public spending because basic needs and preventable harms remain underfunded."
             },
             "b2s2": {
               "section": "body2",
@@ -105101,15 +105102,16 @@
             },
             "b2_six_a_result": {
               "section": "body2",
-              "en": "When the same budget cannot support both, the water programme offers a clearer basis for judging what public money will achieve.",
-              "vi": "Khi cùng ngân sách không đủ cho cả hai, chương trình nước cho cơ sở rõ hơn để đánh giá tiền công sẽ đạt gì.",
-              "idea": "Hệ quả: Khi cùng ngân sách không đủ cho cả hai, chương trình nước cho cơ sở rõ hơn để đánh giá tiền công sẽ đạt gì",
+              "en": "That measurability is how the Earth-based share should be judged, just as the search share should be judged by the evidence its missions produce.",
+              "vi": "Khả năng đo lường đó là cách phần dành cho Trái Đất nên được đánh giá, cũng như phần tìm kiếm nên được đánh giá bằng chứng cứ các sứ mệnh tạo ra.",
+              "idea": "Hệ quả: mỗi phần đánh giá theo thước đo riêng, đo lường được và chứng cứ sứ mệnh",
               "words": [
-                "a clearer basis for judging"
+                "how the Earth-based share should be judged",
+                "judged by the evidence its missions produce"
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "When the same budget cannot support both, the [nội dung] offers a clearer [nội dung] for judging what public [nội dung] will achieve."
+              "structure": "That measurability is how the Earth-based [nội dung] should be judged, just as the search share should be judged by the [nội dung] its missions produce."
             }
           }
         },
@@ -105129,31 +105131,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Spending should split by urgency: essential Earth-based services take the first claim, while a modest search for life beyond Earth continues only where it does not delay them.",
-            "vi": "Chi tiêu nên chia theo mức cấp thiết: dịch vụ thiết yếu trên Trái Đất có quyền ưu tiên đầu tiên, còn tìm kiếm sự sống ngoài Trái Đất ở mức khiêm tốn chỉ tiếp tục nơi nó không làm chậm dịch vụ đó.",
-            "idea": "Tích hợp: chia theo cấp thiết, Trái Đất ưu tiên đầu, tìm kiếm khiêm tốn không làm chậm",
+            "en": "Neither claim should swallow the other: urgent Earth-based services and the search for life beyond Earth should each hold a substantial share of public spending, judged by what each share achieves rather than by which claim comes first.",
+            "vi": "Không phía nào nên nuốt phía kia: dịch vụ cấp thiết trên Trái Đất và việc tìm kiếm sự sống ngoài Trái Đất mỗi bên nên giữ một phần đáng kể trong chi tiêu công, được đánh giá theo điều mỗi phần đạt được chứ không theo phía nào đến trước.",
+            "idea": "Tích hợp: hai phía mỗi bên một phần đáng kể, đánh giá theo kết quả, không xếp trước/sau",
             "words": [
-              "Spending should split by urgency",
-              "modest search for life beyond Earth"
+              "Neither claim should swallow the other",
+              "each hold a substantial share of public spending"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Spending should split by [nội dung]: essential Earth-based services take the first claim, while a modest search for life beyond Earth continues only where it does not delay [nội dung]."
+            "structure": "Neither claim should swallow the other: urgent Earth-based services and the search for life beyond Earth should each hold a substantial [nội dung] of public spending, judged by what each share achieves rather than by which claim comes [nội dung]."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Earth-based needs and the search each receive a share, but the shares are unequal by design: urgent protection first, limited exploration second.",
-            "vi": "Nhu cầu trên Trái Đất và tìm kiếm mỗi bên nhận một phần, nhưng phần chia không bằng nhau theo thiết kế: bảo vệ cấp thiết trước, khám phá giới hạn sau.",
-            "idea": "Khép tích hợp: mỗi bên một phần nhưng không bằng nhau, cấp thiết trước, khám phá giới hạn sau",
+            "en": "Overall, Earth-based needs and the search for life each deserve a substantial, separately justified share: protecting people from preventable harm and answering fundamental scientific questions are distinct public purposes, and neither is merely what remains after the other is funded.",
+            "vi": "Nhìn chung, nhu cầu trên Trái Đất và việc tìm kiếm sự sống mỗi bên xứng đáng một phần đáng kể, được biện minh riêng: bảo vệ con người khỏi tổn hại có thể phòng tránh và trả lời câu hỏi khoa học cơ bản là những mục đích công khác nhau, và không bên nào chỉ là phần còn lại sau khi bên kia được cấp vốn.",
+            "idea": "Khép tích hợp: mỗi bên một phần đáng kể biện minh riêng, không bên nào là phần còn lại",
             "words": [
-              "shares are unequal by design",
-              "urgent protection first, limited exploration second"
+              "each deserve a substantial, separately justified share",
+              "neither is merely what remains after the other is funded"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Earth-based needs and the search each receive a [nội dung], but the shares are unequal by design: urgent protection first, limited exploration [nội dung]."
+            "structure": "Overall, Earth-based needs and the search for life each deserve a substantial, separately justified share: protecting people from preventable harm and answering fundamental scientific questions are distinct public [nội dung], and neither is merely what remains after the other is funded."
           }
         },
         "route_labels": {
@@ -110816,7 +110818,7 @@
               "vi": "Những hàng hóa này tiết kiệm thời gian trong đời sống và có thể tăng sự tiện nghi, đặc biệt nơi giao thông công cộng, dịch vụ địa phương hoặc phân phối thực phẩm còn hạn chế.",
               "idea": "Tiết kiệm thời gian, tăng tiện nghi nơi dịch vụ hạn chế",
               "words": [
-                "transport, local services or food distribution"
+                "public transport, local services or food distribution"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -110859,7 +110861,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "Each [nội dung] serves a practical [nội dung] that a [nội dung] with better local connections might meet another [nội dung]."
+              "structure": "Each [nội dung] then serves a practical [nội dung] that a [nội dung] with better local connections might meet another [nội dung]."
             }
           }
         },
@@ -111295,7 +111297,7 @@
               "vi": "Những hàng hóa này tiết kiệm thời gian trong đời sống và có thể tăng sự tiện nghi, đặc biệt nơi giao thông công cộng, dịch vụ địa phương hoặc phân phối thực phẩm còn hạn chế.",
               "idea": "Tiết kiệm thời gian, tăng tiện nghi nơi dịch vụ hạn chế",
               "words": [
-                "transport, local services or food distribution"
+                "public transport, local services or food distribution"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -111338,7 +111340,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "Each [nội dung] serves a practical [nội dung] that a [nội dung] with better local connections might meet another [nội dung]."
+              "structure": "Each [nội dung] then serves a practical [nội dung] that a [nội dung] with better local connections might meet another [nội dung]."
             }
           }
         },

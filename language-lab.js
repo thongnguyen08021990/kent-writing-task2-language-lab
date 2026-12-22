@@ -5548,6 +5548,128 @@ export function makeFrame(pattern, en = '') {
         labelVi = 'danh từ làm đối tượng so sánh'
       }
     }
+    // Round 38 (D): vai trò đầu cụm theo span thật, ba lớp mẫu
+    // #9/#30/#23 (de31/de96/de131):
+    // - "something a [person] must be able to do": person là chủ
+    //   ngữ của mệnh đề quan hệ lược đại từ quan hệ sau something
+    //   (opportunities a person can… cùng lớp), không phải đầu cụm
+    //   tân ngữ của represents. Mẫu: danh từ/đại từ bất định đứng
+    //   ngay trước mạo từ + slot một token + modal/động từ hữu hạn
+    //   ngay sau slot; từ trước mạo từ là động từ/giới từ chi phối
+    //   ("reach the [city] may divert…") thì slot vẫn là tân ngữ
+    //   của từ chi phối đó, modal thuộc chủ ngữ thật ở trước.
+    // - "depends on [one] locally abundant [insect]": slot chỉ là
+    //   từ chỉ số lượng bổ nghĩa cho đầu cụm insect nằm ngoài
+    //   slot, chip cụm danh từ dạy điền cả cụm sẽ trùng đầu cụm.
+    //   Mẫu: slot một token lượng từ (one/two/each/every/any/
+    //   some/no/all/both/several/many/much/more/most/first…) mà
+    //   từ in sẵn ngay sau slot là trạng từ/tính từ/danh từ bổ
+    //   nghĩa hoặc đầu cụm, không phải động từ/giới từ/dấu câu
+    //   (one làm đại từ tân ngữ/chủ ngữ: "depends on one for…",
+    //   "one can…" không thuộc lớp này).
+    // - "in the [programme] themselves": programme là đầu cụm
+    //   sau giới từ, themselves là đại từ phản thân nhấn mạnh,
+    //   không có đầu cụm nào sau slot để programme bổ nghĩa.
+    //   Mẫu: nhãn danh từ bổ nghĩa + mạo từ ngay trước slot một
+    //   token + đại từ phản thân/giới từ/modal/dấu câu/hết câu
+    //   ngay sau slot; vai trò lấy từ từ chi phối trước mạo từ.
+    {
+      const actual38 = alignedActuals ? alignedActuals[slots.length] : null
+      const words38 = complementTokens(actual38)
+      const single38 = words38.length === 1 ? words38[0] : ''
+      const followWords38 = complementTokens(following.trimStart())
+      const follow38 = followWords38[0] || ''
+      const toks38 = fullBefore.replace(/\[[^\]]+\]/g, ' SLOT ')
+        .match(/[A-Za-z][A-Za-z'-]*|[,.;:]/g) || []
+      const low38 = toks38.map(t => t.toLowerCase())
+      const beforePrec38 = low38[low38.length - 2] || ''
+      const modalFollow38 = ['can', 'could', 'should', 'will',
+        'would', 'may', 'might', 'must', 'shall', 'cannot', 'is',
+        'are', 'was', 'were', 'has', 'have', 'had', 'does', 'did']
+        .includes(follow38) || isFiniteVerb(follow38)
+      const indefiniteHead38 = ['something', 'anything', 'nothing',
+        'everything', 'someone', 'anyone', 'everyone', 'nobody',
+        'somebody', 'anybody', 'everybody'].includes(beforePrec38)
+      const nounHeadBeforeDet38 = !!beforePrec38
+        && !PREPOSITION_WORDS.has(beforePrec38)
+        && !AUXILIARY_WORDS.has(beforePrec38)
+        && !BASE_VERBS.has(beforePrec38)
+        && !isFiniteVerb(beforePrec38)
+        && !['because', 'although', 'while', 'when', 'if', 'that',
+          'which', 'who', 'and', 'or', 'but', 'so', 'yet', 'than',
+          'as', 'once', 'where', 'since', 'unless', 'whereas',
+          'slot', ',', ';', '.', ':', 'the', 'a', 'an', 'this',
+          'that', 'these', 'those'].includes(beforePrec38)
+        && !/ing$/.test(beforePrec38)
+      // Cùng lớp chủ ngữ bị gắn tân ngữ: mệnh đề before/after
+      // ("before the [system] can deliver…", "after the [site]
+      // has changed…") — slot là chủ ngữ của modal/aux ngay sau
+      // nó khi động từ đứng ngay sau modal/aux. "after a
+      // [demonstration] may still struggle…" không thuộc lớp:
+      // demonstration là tân ngữ của after, may thuộc chủ ngữ
+      // chính ở trước (trạng từ chen giữa modal và động từ).
+      const subordinateSubject38 =
+        ['before', 'after'].includes(beforePrec38)
+        && modalFollow38
+        && !!followWords38[1]
+        && !/ly$/.test(followWords38[1])
+        && !['still', 'also', 'then', 'now', 'often', 'already',
+          'just', 'even', 'only', 'not', 'never'].includes(
+            followWords38[1])
+        && (BASE_VERBS.has(followWords38[1])
+          || /(ed|en)$/.test(followWords38[1]))
+      if (single38 && labelVi === 'danh từ đầu cụm tân ngữ'
+          && ['a', 'an', 'the', 'this', 'that'].includes(precWord)
+          && modalFollow38
+          && (indefiniteHead38 || nounHeadBeforeDet38
+            || subordinateSubject38)) {
+        type = 'content'
+        labelVi = 'danh từ đầu cụm chủ ngữ'
+      } else if (single38 && type === 'noun_phrase'
+          && ['one', 'two', 'three', 'four', 'five', 'six', 'seven',
+            'eight', 'nine', 'ten', 'each', 'every', 'any', 'some',
+            'no', 'all', 'both', 'several', 'many', 'much', 'more',
+            'most', 'few', 'little', 'first', 'second', 'third',
+            'only'].includes(single38)
+          && follow38
+          && !PREPOSITION_WORDS.has(follow38)
+          && !AUXILIARY_WORDS.has(follow38)
+          && !['can', 'could', 'should', 'will', 'would', 'may',
+            'might', 'must', 'shall', 'cannot', 'and', 'or', 'but',
+            'than', 'that', 'which', 'who', 'when', 'where', 'while',
+            'because', 'if', 'to', 'for', 'with', 'from', 'in', 'on',
+            'at', 'by', 'of'].includes(follow38)
+          && !isFiniteVerb(follow38)
+          && !/^\s*\[/.test(following)
+          && !/^\s*[,.;:]/.test(following)) {
+        type = 'content'
+        labelVi = 'từ chỉ số lượng bổ nghĩa'
+      } else if (single38 && labelVi === 'danh từ bổ nghĩa'
+          && ['a', 'an', 'the', 'this', 'that', 'these', 'those']
+            .includes(precWord)
+          && (['themselves', 'himself', 'herself', 'itself',
+              'myself', 'yourself', 'yourselves', 'ourselves']
+              .includes(follow38)
+            || PREPOSITION_WORDS.has(follow38)
+            || ['can', 'could', 'should', 'will', 'would', 'may',
+              'might', 'must', 'shall', 'cannot', 'is', 'are',
+              'was', 'were', 'has', 'have', 'had'].includes(follow38)
+            || !follow38
+            || /^\s*[,.;:]/.test(following))) {
+        type = 'content'
+        labelVi = PREPOSITION_WORDS.has(beforePrec38)
+          || ['in', 'on', 'at', 'for', 'with', 'from', 'of', 'to',
+            'by', 'about', 'through', 'during', 'under', 'over',
+            'against', 'between', 'among', 'into', 'across',
+            'without', 'within', 'beyond', 'outside', 'inside',
+            'around', 'near', 'behind', 'upon', 'towards', 'toward',
+            'per', 'via'].includes(beforePrec38)
+          ? 'danh từ đầu cụm sau giới từ'
+          : modalFollow38
+            ? 'danh từ đầu cụm chủ ngữ'
+            : 'danh từ đầu cụm tân ngữ'
+      }
+    }
     // Tiền tố nhãn bị lặp do suy diễn chồng lớp ("cụm danh từ chủ ngữ:
     // cụm danh từ chủ ngữ: tài trợ") chỉ giữ một lần.
     labelVi = labelVi.replace(/^(cụm danh từ chủ ngữ:\s*){2,}/i,
@@ -7644,14 +7766,14 @@ export const EXPECTED_OVERLAY_RECORDS = 8294
 // từng được nhận là đã tải, học viên thấy tab trống như dữ liệu
 // thật sự thiếu, không banner/thử lại. Hợp đồng đầy đủ: Tab 1 đủ
 // 2 paraphrase/đề (540), Tab 2 đủ 12 mục/đề (3240), cloze/assembly
-// records/assembly parts khớp counts metadata (5152/8294/8600),
+// records/assembly parts khớp counts metadata (5143/8294/8597),
 // chuỗi lập luận Tab 4 đủ 4 bước/lập trường (2520). counts khai
 // thấp hơn hợp đồng không hạ ngưỡng (max hai nguồn); counts khai
 // cao hơn thì overlay phải đạt số đã khai.
 export const EXPECTED_OVERLAY_PARAPHRASES = 540
 export const EXPECTED_OVERLAY_VOCAB = 3240
-export const EXPECTED_OVERLAY_CLOZE = 5152 // round-37 recount: 2 more cloze honestly nulled on EN rewrite (de142 argue spans), net -2 from 5154
-export const EXPECTED_OVERLAY_ASSEMBLY_PARTS = 8600 // round-36 recount: hand conclusions merged sentences, -13 parts
+export const EXPECTED_OVERLAY_CLOZE = 5143 // round-38 recount: 9 more cloze honestly nulled on EN rewrite (span removed, 8 re-anchored), net -9 from 5152
+export const EXPECTED_OVERLAY_ASSEMBLY_PARTS = 8597 // round-38 recount: hand rewrites merged 3 sentence parts, net -3 from 8600
 export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 export function isUsableOverlay(overlay) {
   if (!overlay || typeof overlay !== 'object') return false
@@ -7669,6 +7791,20 @@ export function isUsableOverlay(overlay) {
     && value.trim().length > 0
   const stringList = value => Array.isArray(value)
     && value.length > 0 && value.every(nonEmpty)
+  // Round 38 (F): trường bị tước/rỗng ruột ở Tab 2/3 và lập
+  // trường phải bị reject trung thực (degraded + retry), không
+  // render tab trống như dữ liệu thật. near_synonym_conditions
+  // bị tước được buildNearSynonym lấp bằng câu mặc định dưới
+  // đây; overlay hợp lệ hiện tại có 0 lần xuất hiện câu đó nên
+  // câu mặc định là dấu hiệu hollow, không phải nội dung thật.
+  const DEFAULT_NEAR_CONSTRAINT38 =
+    'Chưa có điều kiện thay thế đã kiểm chứng — không thay trực tiếp vào câu.'
+  const nearSynonymOk38 = (near, requireIpa = false) => !!near
+    && typeof near === 'object' && !Array.isArray(near)
+    && nonEmpty(near.term) && nonEmpty(near.constraintVi)
+    && near.constraintVi.trim() !== DEFAULT_NEAR_CONSTRAINT38
+    && nonEmpty(near.relation) && nonEmpty(near.headLabel)
+    && (!requireIpa || nonEmpty(near.ipa))
   const counts = overlay.counts && typeof overlay.counts === 'object'
     ? overlay.counts : {}
   const expectedTopics = Math.max(Object.keys(topics).length,
@@ -7693,10 +7829,30 @@ export function isUsableOverlay(overlay) {
         || !Array.isArray(topic.vocab) || topic.vocab.length < 12) {
       return false
     }
+    // topic_pair_correction (topicVocab): cặp từ của đề + near
+    // synonym kèm IPA của nó. pos của cặp này hợp lệ trống trong
+    // dữ liệu gốc nên không yêu cầu; các trường còn lại đủ
+    // 270/270 ở overlay hiện tại.
+    const topicVocab38 = topic.topicVocab
+    if (!topicVocab38 || typeof topicVocab38 !== 'object'
+        || Array.isArray(topicVocab38)
+        || !nonEmpty(topicVocab38.term)
+        || !nonEmpty(topicVocab38.ipa)
+        || !nonEmpty(topicVocab38.vi)
+        || !nearSynonymOk38(topicVocab38.nearSynonym, true)) {
+      return false
+    }
     for (const item of topic.vocab) {
+      // Tab 2 từng mục: ipa_br/pos/near_synonym(+conditions)/
+      // example_vi/usage_kind bị tước đều là hollow. usageKind
+      // chỉ nhận hai giá trị hợp lệ của hợp đồng hiện tại.
       if (!item || typeof item !== 'object'
-          || !nonEmpty(item.term) || !nonEmpty(item.vi)
-          || !nonEmpty(item.exampleEn)) return false
+          || !nonEmpty(item.term) || !nonEmpty(item.ipa)
+          || !nonEmpty(item.pos) || !nonEmpty(item.vi)
+          || !['in_sentence', 'expansion'].includes(item.usageKind)
+          || !nonEmpty(item.exampleEn)
+          || !nonEmpty(item.exampleVi)
+          || !nearSynonymOk38(item.nearSynonym)) return false
     }
     vocabTotal += topic.vocab.length
   }
@@ -7709,6 +7865,11 @@ export function isUsableOverlay(overlay) {
   const paraphraseByTopic = new Map()
   let chainTotal = 0
   for (const [key, stance] of Object.entries(stanceBucket)) {
+    // Nhãn + vị trí lập trường (label/position) bị tước là tab
+    // lập trường rỗng ruột dù paraphrase/chain còn đủ số.
+    if (!stance || typeof stance !== 'object'
+        || !nonEmpty(stance.label)
+        || !nonEmpty(stance.positionVi)) return false
     // Paraphrase: mỗi bản đủ en + vi không rỗng; analysis và
     // pitfalls phải hiện diện với dòng chuỗi không rỗng (thiếu
     // một trong hai là Tab 1 bị tước một nửa).
@@ -7748,6 +7909,27 @@ export function isUsableOverlay(overlay) {
   let clozeTotal = 0, assemblyRecords = 0, assemblyParts = 0
   for (const record of Object.values(recordBucket)) {
     if (!record || typeof record !== 'object') return false
+    // Tab 3: câu mẫu đã sửa + formula/structure (frame.pattern
+    // + frame.slots có nhãn/loại) là nội dung học viên thấy;
+    // thiếu một trong hai là record rỗng ruột. Assembly bắt
+    // buộc hiện diện và ghép chunk phải khớp đúng các câu của
+    // corrected.en (mỗi part khớp một câu, record nhiều câu
+    // không yêu cầu part khớp toàn bộ en).
+    if (!nonEmpty(record.corrected?.en)
+        || !nonEmpty(record.corrected?.vi)
+        || !nonEmpty(record.corrected?.idea)
+        || !record.frame || typeof record.frame !== 'object'
+        || Array.isArray(record.frame)
+        || !nonEmpty(record.frame.pattern)
+        || !Array.isArray(record.frame.slots)
+        || !record.frame.slots.length
+        || !record.frame.slots.every(slot => slot
+          && typeof slot === 'object'
+          && nonEmpty(slot.labelVi) && nonEmpty(slot.type))
+        || !record.assembly) return false
+    if (!record.cloze && !nonEmpty(record.clozeReasonVi)) {
+      return false
+    }
     if (record.cloze) {
       const cloze = record.cloze
       const span = cloze?.span
@@ -7762,6 +7944,7 @@ export function isUsableOverlay(overlay) {
           || !nonEmpty(span.text)
           || span.end - span.start !== span.text.length
           || (en && en.slice(span.start, span.end) !== span.text)
+          || !nonEmpty(cloze.hintVi) || !nonEmpty(cloze.target)
           || !stringList(cloze.answers)) return false
       clozeTotal++
     }
@@ -7774,9 +7957,14 @@ export function isUsableOverlay(overlay) {
             || !Array.isArray(part.chunks) || !part.chunks.length
             || !part.chunks.every(chunk => chunk
               && typeof chunk === 'object'
-              && nonEmpty(chunk.id) && nonEmpty(chunk.text))) {
+              && nonEmpty(chunk.id) && nonEmpty(chunk.role)
+              && nonEmpty(chunk.text))) {
           return false
         }
+      }
+      if (assemblySentenceParts(record.assembly,
+            record.corrected.en).length !== parts.length) {
+        return false
       }
       assemblyRecords++
       assemblyParts += parts.length
@@ -8222,6 +8410,33 @@ export function rejectListCutMovable(assembly) {
     // không movable (xem ghi chú ở discourseFinalSafe).
     if (/^(although|even though)\b/i.test(text) && rest.includes(';')) {
       return true
+    }
+    // Round 38 (D #18 de98): mảnh while/because/although/if/when
+    // gộp cả vế and là mệnh đề chính độc lập ("while continuing
+    // to cook traditional dishes, and restaurants may adapt…",
+    // "because a teacher … can create practice, and much further
+    // practice can happen…") không movable: đưa cả mảnh lên đầu
+    // câu để vế and + mệnh đề chính đứng trước mệnh đề chính
+    // gốc, phạm vi/thứ tự lập luận vỡ. Mẫu chặt: phần trước
+    // ", and" là mệnh đề phụ đã trọn (có động từ hữu hạn/modal
+    // hoặc cụm V-ing rút gọn + tân ngữ), vế and có chủ ngữ riêng
+    // + modal/trợ động từ. Danh sách phối hợp trong mệnh đề phụ
+    // ("when forests, wetlands, and coral reefs are destroyed")
+    // không thuộc lớp này vì trước ", and" chưa có động từ.
+    if (/^(while|because|although|even though|if|when|since|unless|whereas)\b/i
+          .test(text)) {
+      const andMain38 = text.match(
+        /^(.+?),\s+and\s+((?:[a-z][a-z'-]*\s+){0,3}?)(can|could|should|will|would|may|might|must|shall|cannot|is|are|was|were|has|have|had)\b/i)
+      if (andMain38
+          && (/\b(can|could|should|will|would|may|might|must|shall|cannot|is|are|was|were|has|have|had)\b/i
+              .test(andMain38[1])
+            || /^(while|when|although|though)\s+(?:still\s+|not\s+|only\s+)?[a-z]+ing\b/i
+              .test(andMain38[1].trim()))
+          && andMain38[2].trim().split(/\s+/).filter(Boolean).length >= 1
+          && !/^(also|then|therefore|thus|consequently|however|nevertheless)\b/i
+            .test(andMain38[2].trim())) {
+        return true
+      }
     }
     return false
   }
@@ -9386,6 +9601,111 @@ function deriveMovableAdjunctsUncached(rawAssembly) {
       break
     }
   }
+  // --- Round 38 (D #13 de22): adjunct phân từ V-ing kết quả ở
+  // cuối câu đưa lên đầu được theo mẫu đã kiểm tay, không
+  // blanket mọi cụm V-ing cuối câu: "Effective rehabilitation
+  // can provide a more realistic lawful pathway after a
+  // sentence, reducing some pressures that contribute to
+  // reoffending" -> "Reducing some pressures…, effective
+  // rehabilitation can provide…". Chỉ suy khi phần còn lại là
+  // một mệnh đề chính duy nhất có modal + động từ từ vựng, chủ
+  // ngữ mệnh đề chính kiểm soát gerund (không bị động, không
+  // động từ kiểm soát tân ngữ allow/help/enable/leave/force/
+  // make/let/require/encourage, không mệnh đề that của phía
+  // quy chiếu, không vế but/chấm phẩy/mệnh đề phụ để adjunct
+  // dính vào đó), mảnh adjunct là động từ phân từ chuyển tác
+  // kết quả có tân ngữ (reducing/improving/giving/making/
+  // leaving/helping/creating/turning/taking…), không phải
+  // including/rather than/by + V-ing, danh từ V-ing trong danh
+  // sách (coaching and travel, pricing and customer service)
+  // hay adjunct nuốt mệnh đề phụ ở đuôi (", even while…").
+  {
+    const last38 = chunks[chunks.length - 1]
+    const lastText38 = textOf(last38)
+    const prev38 = chunks[chunks.length - 2]
+    const rest38 = chunks.slice(0, -1).map(c => c.text || '').join(' ')
+    const adjunctVerb38 = (lastText38.match(/^([a-z]+ing)\b/i)
+      || [])[1]?.toLowerCase() || ''
+    const RESULTATIVE_ING38 = new Set(['reducing', 'improving',
+      'increasing', 'lowering', 'raising', 'giving', 'allowing',
+      'making', 'leaving', 'helping', 'building', 'delaying',
+      'gaining', 'creating', 'turning', 'sharing', 'reaching',
+      'pushing', 'taking', 'stopping', 'using', 'developing',
+      'facilitating', 'preventing', 'encouraging', 'promoting',
+      'ensuring', 'supporting', 'protecting', 'strengthening',
+      'weakening', 'expanding', 'extending', 'broadening',
+      'deepening', 'widening', 'narrowing', 'sharpening',
+      'saving', 'spending', 'paying', 'buying', 'selling',
+      'using', 'working', 'living', 'studying', 'learning',
+      'teaching', 'attending', 'joining', 'moving', 'changing',
+      'growing', 'falling', 'rising', 'becoming', 'remaining',
+      'staying', 'continuing', 'starting', 'finishing',
+      'completing', 'following', 'leading', 'bringing',
+      'sending', 'receiving', 'expecting', 'preferring',
+      'wanting', 'needing', 'requiring', 'involving',
+      'including', 'containing', 'covering', 'serving',
+      'showing', 'proving', 'revealing', 'indicating',
+      'suggesting', 'arguing', 'believing', 'considering',
+      'regarding', 'seeing', 'finding', 'thinking', 'claiming',
+      'asserting', 'saying', 'stressing', 'demonstrating',
+      'reflecting', 'representing', 'forming', 'playing',
+      'performing', 'carrying', 'conducting', 'pursuing',
+      'seeking', 'searching', 'deserving', 'fearing',
+      'respecting', 'advancing', 'recording', 'highlighting',
+      'rescuing', 'relaying', 'withdrawing', 'navigating',
+      'amplifying', 'annoying', 'acknowledging', 'observing',
+      'noticing', 'spotting', 'endangering', 'refining',
+      'restoring', 'deterring', 'combining', 'negotiating',
+      'sponsoring', 'driving', 'suiting', 'justifying',
+      'allocating', 'drawing', 'repeating', 'speaking',
+      'awaiting', 'writing', 'arriving', 'inspecting',
+      'coming', 'looking', 'outweighing', 'lacking',
+      'exposing', 'differing', 'forcing', 'damaging',
+      'concerning', 'showcasing', 'triggering', 'obscuring',
+      'testing', 'rewarding', 'engaging', 'emerging',
+      'occurring', 'persisting', 'coordinating', 'enforcing',
+      'reviewing', 'resolving', 'restricting', 'retaining',
+      'retiring', 'visiting', 'volunteering', 'wasting',
+      'watching', 'wearing', 'weighing', 'widening',
+      'punishing', 'banning', 'tightening', 'avoiding',
+      'addressing', 'meeting', 'facing', 'handling',
+      'managing', 'offering', 'delivering', 'achieving',
+      'losing', 'keeping', 'holding', 'cutting', 'checking',
+      'verifying', 'identifying'])
+    // Danh từ V-ing/danh sách và adjunct không chuyển tác bị loại
+    // khỏi tập trên ở bước kiểm tra tân ngữ dưới đây; including
+    // luôn bị loại vì phạm vi bao hàm không đưa lên đầu được.
+    if (last38 && prev38 && !movableIds30().includes(last38.id)
+        && last38.role === 'adverbial'
+        && RESULTATIVE_ING38.has(adjunctVerb38)
+        && adjunctVerb38 !== 'including'
+        && /,\s*$/.test(textOf(prev38))
+        && complementTokens(lastText38).length >= 3
+        && !['and', 'or'].includes(complementTokens(lastText38)[1] || '')
+        && !/^(including|rather|by|being|having)\b/i.test(lastText38)
+        && !/,\s*(even while|while|although|because|when|if|since|whereas|so|but)\b/i
+          .test(lastText38)
+        && !/\binstead[.!?]?$/i.test(lastText38)
+        && hasFinite30(rest38)
+        && !/[;:]/.test(rest38)
+        && !/\b(because|although|even though|while|when|if|since|unless|whereas)\b/i
+          .test(rest38)
+        && !/\bbut\s+(?!also\b|only\b|rather\b)[a-z]/i.test(rest38)
+        && chunks.slice(0, -1).some(c => c.role === 'subject_np')
+        && !chunks.slice(0, -1).some(c => c.role === 'that_clause')
+        && /\b(can|could|may|might|should|will|would|must)\s+(?:\w+ly\s+)?[a-z]+\b/i
+          .test(rest38)
+        && !/\b(is|are|was|were|be|been|being)\s+(?:\w+ly\s+)?[a-z]+(ed|en)\b/i
+          .test(rest38)
+        && !/\b(allow|allows|allowed|help|helps|helped|enable|enables|enabled|leave|leaves|left|force|forces|forced|make|makes|made|let|lets|require|requires|required|encourage|encourages|encouraged)\b/i
+          .test(rest38)
+        && !/\b(argue|argues|believe|believes|think|thinks|claim|claims|maintain|contend|assert|say|says|see|sees|regard|regards|stress|stresses)\s+that\b/i
+          .test(rest38)) {
+      const final38 = lowerFirst(lastText38.replace(/[.\s]+$/, ''))
+      addGroup30([last38.id], { [last38.id]: {
+        initial: `${upperFirst(final38)},`, final: final38 } })
+    }
+  }
   // Although/even though medial trước because ("I regard the trend
   // as mainly positive, although … needs careful handling, because
   // the search connects generations") cần dạng medial có dấu phẩy
@@ -9445,6 +9765,35 @@ function deriveMovableAdjunctsUncached(rawAssembly) {
     })
     if (kept34.length !== assembly.movable.length) {
       assembly = { ...assembly, movable: kept34 }
+    }
+  }
+  // Round 38 (D #18): lọc cuối cùng lớp mệnh đề phụ gộp vế and
+  // là mệnh đề chính (xem deadMovable) trên cả nhóm suy diễn ở
+  // các bước trên — derivation while/because cuối câu từng suy
+  // lại đúng mảnh vừa bị rejectListCutMovable loại (de98 while
+  // continuing…, and restaurants may adapt…).
+  if ((assembly.movable || []).length) {
+    const kept38 = assembly.movable.filter(group => {
+      const text = (group?.ids || [])
+        .map(id => chunks.find(c => c.id === id)?.text || '')
+        .join(' ').trim()
+      if (!/^(while|because|although|even though|if|when|since|unless|whereas)\b/i
+            .test(text)) return true
+      const andMain38 = text.match(
+        /^(.+?),\s+and\s+((?:[a-z][a-z'-]*\s+){0,3}?)(can|could|should|will|would|may|might|must|shall|cannot|is|are|was|were|has|have|had)\b/i)
+      if (!andMain38) return true
+      const completeSub38 =
+        /\b(can|could|should|will|would|may|might|must|shall|cannot|is|are|was|were|has|have|had)\b/i
+          .test(andMain38[1])
+        || /^(while|when|although|though)\s+(?:still\s+|not\s+|only\s+)?[a-z]+ing\b/i
+          .test(andMain38[1].trim())
+      return !(completeSub38
+        && andMain38[2].trim().split(/\s+/).filter(Boolean).length >= 1
+        && !/^(also|then|therefore|thus|consequently|however|nevertheless)\b/i
+          .test(andMain38[2].trim()))
+    })
+    if (kept38.length !== assembly.movable.length) {
+      assembly = { ...assembly, movable: kept38 }
     }
   }
   return assembly
@@ -10011,7 +10360,33 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
       }
       const tail = prevText.match(
         /\b(that|who|which|than)\s+([^,;]+)$/i)
-      if (tail && tail.index > 0
+      // Round 38 (D de10): mệnh đề quan hệ đã trọn trong mảnh chủ
+      // ngữ ("a graduate who combines computing with business or
+      // design, for example, can move…") thì for example medial
+      // sau chủ ngữ là tự nhiên. isFiniteVerb chỉ tra BASE_VERBS
+      // nên "combines" (gốc combine nằm ở FINITE_VERBS) từng bị
+      // coi là đuôi quan hệ chưa có động từ và trật tự medial bị
+      // từ chối. Bằng chứng hữu hạn cục bộ ở đuôi quan hệ: từ đầu
+      // sau who/which/that là dạng -s/-es/-ed mà gốc có trong
+      // FINITE_VERBS, hoặc chủ ngữ + động từ hữu hạn trong đuôi.
+      // Danh từ số nhiều sau who ("who students…") không có gốc
+      // động từ trong lexicon nên vẫn bị coi là chưa trọn.
+      const tailWords38 = tail
+        ? tail[2].toLowerCase().match(/[a-z][a-z'-]*/g) || [] : []
+      const stem38 = w => [w, w.replace(/ies$/, 'y'),
+        w.replace(/es$/, ''), w.replace(/s$/, ''),
+        w.replace(/es$/, 'e'), w.replace(/s$/, 'e'),
+        w.replace(/ied$/, 'y'), w.replace(/ed$/, ''),
+        w.replace(/ed$/, 'e')]
+      const relativeFinite38 = !!tail && (
+        (tailWords38.length >= 2
+          && /(s|es|ed)$/.test(tailWords38[0])
+          && stem38(tailWords38[0]).some(stem => FINITE_VERBS.has(stem)))
+        || tailWords38.some((w, i) => i > 0
+          && (AUXILIARY_WORDS.has(w) || isFiniteVerb(w)
+            || (/(s|es|ed)$/.test(w)
+              && stem38(w).some(stem => FINITE_VERBS.has(stem))))))
+      if (tail && tail.index > 0 && !relativeFinite38
           && !/^(for|in|on|at|with|from|of|to|by)\b/i
             .test(tail[2].trim())
           && !/\b(is|are|was|were|can|could|should|will|would|may|might|must|has|have|cannot)\b/i

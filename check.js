@@ -2825,9 +2825,11 @@ if (overlay) {
   // language now exact in slot ENs) and de29 deliberate
   // transmission now exact in the integrated EN; 2 gained
   // in_sentence, none lost, net 2541/699 (round36_sync phase D).
-  if (tab2InSentence !== 2541 || tab2Expansion !== 699) {
+  // Round-38 recount: EN rewrites moved 3 terms to in_sentence
+  // and 2 to expansion, net 2542/698 (round38_sync phase D).
+  if (tab2InSentence !== 2542 || tab2Expansion !== 698) {
     fail(`tab2 attestation counts ${tab2InSentence}/${tab2Expansion}, `
-      + 'kỳ vọng 2541/699')
+      + 'kỳ vọng 2542/698')
   }
   // Guided de1 intro1 assembly: pen/pencil/brush not split, only
   // the fronted PP movable.
@@ -3305,8 +3307,13 @@ if (overlay) {
         .test(stanceText17(2025, 'de80', 'view_a_stronger'))
       && !/planned period without work|planned break|indefinite unemployment is not/
         .test(stanceText17(2025, 'de61', 'largely_agree'))
-      && /one criterion/.test(stanceText17(2025, 'de64', 'integrated'))
-      && !/reserve some resources/.test(
+      // Round-38 de64 integrated rewritten as two funds:
+      // protected domestic share + separate cross-border
+      // emergency fund (no longer one-criterion ranking).
+      && /protected share/.test(stanceText17(2025, 'de64', 'integrated'))
+      && /separate emergency fund/.test(
+        stanceText17(2025, 'de64', 'integrated'))
+      && !/one criterion/.test(
         stanceText17(2025, 'de64', 'integrated')),
       '2025 stance de105/de60/de42/de77/de22/de80/de61/de64')
     const intro47 = Object.values(banks[2025].de47.stances)
@@ -3670,9 +3677,12 @@ if (overlay) {
         .test(stanceText19(2025, 'de58', 'largely_disagree'))
       && !/should therefore report more positive/
         .test(stanceText19(2025, 'de58', 'largely_disagree'))
-      && /severity and urgency alone/.test(stanceText19(2025, 'de64', 'integrated'))
-      && !/meet urgent responsibilities at home|dành một phần cho nhu cầu khẩn/
-        .test(allText19(2025, 'de64'))
+      // Round-38 de64 two-fund integration supersedes the
+      // round-19 severity-alone ranking.
+      && /protected domestic share/.test(stanceText19(2025, 'de64', 'integrated'))
+      && /cross-border fund allocated by severity/
+        .test(stanceText19(2025, 'de64', 'integrated'))
+      && !/severity and urgency alone/.test(allText19(2025, 'de64'))
       && !/state has both the power and the duty to protect public health|tend to achieve better long-term outcomes/
         .test(allText19(2025, 'de48'))
       // Round-35 de48 differentiation: view A responsibility
@@ -4441,12 +4451,17 @@ if (overlay) {
   // re-anchored, 17 EN-changed slots), assembly 8294/8600,
   // cues 12105 + 13844 = 25949, reviewFn 649 (classifier
   // needsReview on the hand-rewritten records; unknownFn 0).
-  if (cloze23 !== 5152 || assemblyRecords23 !== 8294
-      || assemblyParts23 !== 8600 || vocab23 !== 3240
-      || reviewFn !== 649 || cueTotal23 !== 25949) {
+  // Round-38 recount (integrator, post data-merge + sync):
+  // cloze 5143 (9 honestly nulled on EN rewrite, 8 re-anchored,
+  // 61 EN-changed slots), assembly 8294/8597 (3 sentence parts
+  // merged by hand rewrites), cues 12128 + 13846 = 25974 (hand
+  // cue completions + de13 degree-restored conclusions).
+  if (cloze23 !== 5143 || assemblyRecords23 !== 8294
+      || assemblyParts23 !== 8597 || vocab23 !== 3240
+      || reviewFn !== 649 || cueTotal23 !== 25974) {
     fail(`round24 counts cloze=${cloze23} assembly=${assemblyRecords23}/`
       + `${assemblyParts23} vocab=${vocab23} reviewFn=${reviewFn} `
-      + `cues=${cueTotal23}, kỳ vọng 5152, 8294/8600, 3240, 649, 25949`)
+      + `cues=${cueTotal23}, kỳ vọng 5143, 8294/8597, 3240, 649, 25974`)
   }
   console.log('round23 guards:', { ...counts23, cloze: cloze23,
     assemblyRecords: assemblyRecords23,
@@ -4831,12 +4846,17 @@ if (overlay) {
   // rewrites), alt 2285 -> 2284 checked, head labels Gần
   // nghĩa 3216 -> 3214 / Tương phản 21 -> 23 (handoverlay
   // contrast markers family bonds + provocation).
-  if (multiRecords24 !== 297 || multiParts24 !== 603
-      || renderParts24 !== 8600 || movableGroups24 !== 2402
-      || mainAdjunctMovable24 !== 424
-      || altOrdersChecked24 !== 2284
+  // Round-38 recount (post-sync): multi 294/597, render 8597,
+  // movable 2396 raw / 422 main-adjunct (61 sync re-chunks of
+  // EN-changed records + 191 rechunk hand specs; movable texts
+  // that did not survive hand rewrites are honestly gone),
+  // alt 2279 checked, ratherThan 185, attestation 2542/698.
+  if (multiRecords24 !== 294 || multiParts24 !== 597
+      || renderParts24 !== 8597 || movableGroups24 !== 2396
+      || mainAdjunctMovable24 !== 422
+      || altOrdersChecked24 !== 2279
       || ratherThanTotal24 !== 185 || conclusions24 !== 308
-      || attIn24 !== 2541 || attExp24 !== 699
+      || attIn24 !== 2542 || attExp24 !== 698
       || exampleTotal24 !== 3240
       // Round-31 Tab2 minors: net Gần nghĩa 3227 -> 3225
       // and Tương phản 8 -> 10; Dạng sai 2 / Không nên dùng 1 /
@@ -6123,15 +6143,31 @@ if (overlay) {
   // (vocab term/vi/example, paraphrase en+vi, analysis/pitfalls,
   // chain bước chuỗi, cloze span/answers, assembly chunk id/text),
   // không chỉ đủ số lượng như fixture rỗng trước đây.
+  // Round 38 (F): fixture đủ hợp đồng gồm cả Tab 2
+  // ipa/pos/nearSynonym(+conditions)/exampleVi/usageKind,
+  // topicVocab (topic_pair_correction), stance label/position,
+  // Tab 3 frame formula/structure, cloze hint/target và
+  // assembly chunk role + join khớp corrected.en.
+  const near38 = { term: 'near term', headLabel: 'Gần nghĩa',
+    relation: 'related_not_substitutable',
+    constraintVi: 'Chỉ liên quan, không thay trực tiếp.' }
   const fullOverlay34 = {
     topics: Object.fromEntries(Object.keys(topics)
       .map(key => [key.replace('-', '/'),
-        { vocab: Array.from({ length: 12 }, (_, vi) => ({
-          term: `term ${vi}`, vi: `nghĩa ${vi}`,
-          exampleEn: `Example ${vi}.` })) }])),
+        { topicVocab: { term: 'topic term', ipa: 'tɒpɪk',
+            vi: 'nghĩa đề', nearSynonym: { ...near38,
+              ipa: 'nɪə tɜːm' } },
+          vocab: Array.from({ length: 12 }, (_, vi) => ({
+            term: `term ${vi}`, ipa: 'tɜːm', pos: 'noun',
+            vi: `nghĩa ${vi}`, usageKind: 'in_sentence',
+            exampleEn: `Example ${vi}.`,
+            exampleVi: `Ví dụ ${vi}.`,
+            nearSynonym: { ...near38 } })) }])),
     stances: Object.fromEntries(Object.keys(topics)
       .flatMap((key, ti) => [0, 1, 2].slice(0, ti < 90 ? 3 : 2)
         .map(si => [`${key.replace('-', '/')}/stance-${si}`, {
+          label: `Lập trường ${si}`,
+          positionVi: 'Vị trí lập trường.',
           paraphrase: { alternatives: [
             { en: 'A.', vi: 'Câu A.' }, { en: 'B.', vi: 'Câu B.' }],
             analysisVi: ['Phân tích.'], pitfallsVi: ['Bẫy.'] },
@@ -6139,14 +6175,23 @@ if (overlay) {
       .slice(0, 630)),
     records: Object.fromEntries(Array.from({ length: 8294 },
       (_, i) => [`record-${i}`, {
-        corrected: { en: 'A word here.' },
+        corrected: { en: 'A word here.', vi: 'Một từ ở đây.',
+          idea: 'Ý chính.' },
+        frame: { pattern: 'A [nội dung] here.',
+          slots: [{ labelVi: 'nội dung', type: 'content' }],
+          kind: 'frame' },
         ...(i < 5152 ? { cloze: {
           span: { start: 2, end: 6, text: 'word' },
-          answers: ['word'], en: 'A word here.' } } : {}),
+          target: 'noun', hintVi: 'Gợi ý danh từ.',
+          answers: ['word'], en: 'A word here.' } }
+          : { clozeReasonVi: 'Không có yếu tố an toàn để che.' }),
         assembly: i < 306
-          ? [{ chunks: [{ id: 'c1', text: 'A word here.' }] },
-             { chunks: [{ id: 'c1', text: 'A word here.' }] }]
-          : { chunks: [{ id: 'c1', text: 'A word here.' }] } }])),
+          ? [{ chunks: [{ id: 'c1', role: 'main_clause',
+                text: 'A word here.' }] },
+             { chunks: [{ id: 'c1', role: 'main_clause',
+                text: 'A word here.' }] }]
+          : { chunks: [{ id: 'c1', role: 'main_clause',
+              text: 'A word here.' }] } }])),
     counts: { prompts: 270, vocab_items: 3240, paraphrases: 540,
       cloze: 5152, assembly_records: 8294, assembly_parts: 8600 } }
   assert(isUsableOverlay(fullOverlay34), 'overlay đủ hợp đồng dùng được')
@@ -6195,6 +6240,90 @@ if (overlay) {
   for (const [name36, mutate36] of hollowCases36) {
     assert(!isUsableOverlay(hollow36(mutate36)),
       `overlay rỗng ruột (${name36}) phải bị từ chối`)
+  }
+  // Round 38 (F): từng trường bị tước của Tab 2/3 + lập trường
+  // phải bị reject trung thực (degraded + retry). Câu điều kiện
+  // mặc định của buildNearSynonym là dấu hiệu
+  // near_synonym_conditions bị tước, không phải nội dung thật.
+  const DEFAULT_NEAR38 =
+    'Chưa có điều kiện thay thế đã kiểm chứng — không thay trực tiếp vào câu.'
+  const vocab38 = o => firstTopic36(o).vocab[0]
+  const topicVocab38 = o => firstTopic36(o).topicVocab
+  const record38 = o => o.records['record-0']
+  const hollowCases38 = [
+    ['vocab ipa_br bị tước', o => { delete vocab38(o).ipa }],
+    ['vocab pos rỗng', o => { vocab38(o).pos = ' ' }],
+    ['vocab near_synonym bị tước',
+      o => { vocab38(o).nearSynonym = null }],
+    ['vocab near_synonym term rỗng',
+      o => { vocab38(o).nearSynonym.term = '' }],
+    ['vocab near_synonym_conditions mặc định',
+      o => { vocab38(o).nearSynonym.constraintVi = DEFAULT_NEAR38 }],
+    ['vocab near_synonym_conditions rỗng',
+      o => { vocab38(o).nearSynonym.constraintVi = '' }],
+    ['vocab near_synonym relation rỗng',
+      o => { vocab38(o).nearSynonym.relation = '' }],
+    ['vocab near_synonym headLabel rỗng',
+      o => { vocab38(o).nearSynonym.headLabel = '' }],
+    ['vocab example_vi bị tước',
+      o => { delete vocab38(o).exampleVi }],
+    ['vocab usage_kind bị tước',
+      o => { delete vocab38(o).usageKind }],
+    ['vocab usage_kind sai enum',
+      o => { vocab38(o).usageKind = 'bogus' }],
+    ['topic_pair_correction bị tước',
+      o => { delete firstTopic36(o).topicVocab }],
+    ['topicVocab term rỗng', o => { topicVocab38(o).term = '' }],
+    ['topicVocab ipa rỗng', o => { topicVocab38(o).ipa = '' }],
+    ['topicVocab vi rỗng', o => { topicVocab38(o).vi = '' }],
+    ['topicVocab near_synonym bị tước',
+      o => { topicVocab38(o).nearSynonym = null }],
+    ['topicVocab near term rỗng',
+      o => { topicVocab38(o).nearSynonym.term = '' }],
+    ['topicVocab near ipa rỗng',
+      o => { topicVocab38(o).nearSynonym.ipa = '' }],
+    ['topicVocab near conditions mặc định',
+      o => { topicVocab38(o).nearSynonym.constraintVi =
+        DEFAULT_NEAR38 }],
+    ['topicVocab near relation rỗng',
+      o => { topicVocab38(o).nearSynonym.relation = '' }],
+    ['topicVocab near headLabel rỗng',
+      o => { topicVocab38(o).nearSynonym.headLabel = '' }],
+    ['stance label bị tước',
+      o => { delete firstStance36(o).label }],
+    ['stance position bị tước',
+      o => { firstStance36(o).positionVi = ' ' }],
+    ['record corrected.en rỗng',
+      o => { record38(o).corrected.en = '' }],
+    ['record corrected.vi rỗng',
+      o => { record38(o).corrected.vi = '' }],
+    ['record corrected.idea rỗng',
+      o => { record38(o).corrected.idea = '' }],
+    ['Tab3 formula/structure bị tước (frame)',
+      o => { delete record38(o).frame }],
+    ['Tab3 formula rỗng',
+      o => { record38(o).frame.pattern = '' }],
+    ['Tab3 structure slots rỗng',
+      o => { record38(o).frame.slots = [] }],
+    ['Tab3 slot labelVi rỗng',
+      o => { record38(o).frame.slots[0].labelVi = '' }],
+    ['Tab3 slot type rỗng',
+      o => { record38(o).frame.slots[0].type = '' }],
+    ['cloze hint bị tước',
+      o => { delete record38(o).cloze.hintVi }],
+    ['cloze target rỗng', o => { record38(o).cloze.target = '' }],
+    ['cloze-null thiếu lý do',
+      o => { delete o.records['record-6000'].clozeReasonVi }],
+    ['assembly bị tước', o => { delete record38(o).assembly }],
+    ['assembly chunk role bị tước',
+      o => { delete record38(o).assembly[0].chunks[0].role }],
+    ['assembly join lệch câu mẫu',
+      o => { record38(o).assembly[0].chunks[0].text =
+        'A different sentence.' }],
+  ]
+  for (const [name38, mutate38] of hollowCases38) {
+    assert(!isUsableOverlay(hollow36(mutate38)),
+      `overlay rỗng ruột round38 (${name38}) phải bị từ chối`)
   }
   const truncatedOverlay34 = normalizeOverlay({
     version: 'academic-v2',
@@ -8445,11 +8574,16 @@ assert.equal(deriveRelation({
     'ifFinalAfterRelativeAccepted',
     'whenMedialFinalAndSoAccepted',
     'moreImportantlyFinalAccepted']
+  // Round-38 recount: whenSplitFrontAccepted 1 -> 0 (the sole
+  // when-split movable was a severed fragment the round-38
+  // movable derivation now rejects; no valid when-split front
+  // order remains in the corpus), so it leaves the must-exist
+  // list; the other accepted classes recount 182/184/60/253/4.
   const good37 = ['frontedConcessionBecauseAccepted',
     'becauseConcessionFinalAccepted',
     'moreImportantlyMedialAccepted',
     'evenWhenWhereasWhereFrontAccepted',
-    'evenThoughSplitFrontAccepted', 'whenSplitFrontAccepted']
+    'evenThoughSplitFrontAccepted']
   if (bad37.some(k => counts37[k] !== 0)
       || good37.some(k => counts37[k] === 0)) {
     fail(`round37 guards ${JSON.stringify(counts37)}`)
@@ -8670,6 +8804,592 @@ assert.equal(deriveRelation({
       span: { start: 20, end: 22, text: 'to' } },
     'Consumers have access to further education.'),
     '#56 access to NP là giới từ thật')
+}
+
+/* ---------------- Round-38 guards (audit D/F) ---------------- */
+{
+  // D chip/vai trò + movable lớp mới, F đã assert ở fixture
+  // overlay trên; guard severed dưới đây bắt chunk bị cắt/gộp
+  // sai lớp trong overlay: complement gộp object+coordinated
+  // VP, PP/subject chunk chứa main verb, cắt modal/aux+adverb/
+  // phrasal verb, cắt giữa relative clause/main VP, coordinator
+  // + adjunct/NP fragment. Guard chỉ quét/báo: record bị bắt
+  // phải được overlay/integrator rechunk tay, không nới guard
+  // để check xanh trên data chưa rechunk.
+  const counts38 = { personObjectBad: 0, personSubjectGood: 0,
+    quantifierNpChipBad: 0, quantifierModifierGood: 0,
+    programmeModifierBad: 0, programmeHeadGood: 0,
+    subordinateAndMainMovableBad: 0,
+    reducingFrontAccepted: 0,
+    forExampleMedialRelativeAccepted: 0,
+    severedA: 0, severedB: 0, severedC: 0, severedD: 0,
+    severedE: 0 }
+  const severedRecords38 = { A: new Set(), B: new Set(),
+    C: new Set(), D: new Set(), E: new Set() }
+  const severedSeen38 = new Set()
+  const severedHits38 = []
+  const VERBS38 = new Set(('abandon accelerate accept achieve acknowledge act adapt add address adjust admire admit adopt advance affect afford aid aim allocate allow amplify analyse analyze annoy apologise apologize appear apply argue arise arrive ask assess attach attempt attend attest attract avoid await balance ban be bear beat became become begin benefit bring broaden build built buy calibrate call cannot carry catch cause change check choose chosen collaborate combine come commute compare compete complete concentrate concern conduct confirm connect consider consume continue contribute control convey cooperate coordinate cope copy cover create cross cut damage decide deepen delay deliver demand demonstrate denied deny depart depend depict describe deserve design detain deter determine develop diagnose differ direct disappear discipline discourage discover discuss displace dispose distinguish distribute diversify divert divide do dominate draw drawn drink drive dry earn ease eat educate eliminate emphasise emphasize employ enable encompass encounter encourage end endanger enforce engage enhance enjoy enrich ensure enter equate equip erode establish evaluate examine exceed exclude exert expand expect experience explain exploit explore expose exposed express extend face fail fall favor favour fear feel fill find fine fit fix focus follow force form free fund gain generate get give given go grow grown guarantee guide handle harden harm have hear help highlight hold house identify imitate implement impose imprison improve include increase incur influence inform inspect instil instill intensify internalise internalize interrupt introduce invest involve join justify keep kept know known lack last lead learn leave lengthen let limit link list listen live look lose lower maintain make manage master match matter maximise mean measure meet mention minimise misunderstand motivate move navigate need negotiate normalise normalize notice obscure observe obtain occur offer omitted open operate organise organize outpace outweigh overwhelm participate pass pay peak perform persist place plan play pollute pose post practice practise prefer prejudice prepare preserve prevent prioritise prioritize proceed process produce prohibit promote protect provide punish purchase pursue push put raise reach read realise realize rebuild receive recognise recognize recommend reconnect record recover recruit recycle redesign reduce refer refine reflect reformulate refuse regard regulate rehabilitate reinforce reject relate relay release rely remain remove reoffend repatriate repeat replace represent require rescue resolve respect respond restore restrict retain retire return reveal review revise reward rise risk run save say search secure see seek seem select sell send sentence separate serve served set shape share shift shorten show showcase shown sit slow solve speak specialise specialize spend sponsor spot spread staff stand start stay stimulate stop store strain strengthen stress struggle study submit subsidise subsidize succeed suffer suggest suit supplement supply support survive sustain switch tackle tailor take taken target teach tell tend test think threaten throw tie tighten trace train transfer transform transmit travel traveled travelled treat trigger trust try undermine understand undertake update use utilise utilize value vary view visit volunteer wait want waste watch weaken wear weigh widen win withdraw witness work write written distinguish collaborate anticipate communicate respond rely import compete adapt connect evaluate judge bridge foster participate enhance promote establish prepare protect monitor discover inspire retain correct adjust revise interpret analyse analyze summarise summarize organise organize prioritise prioritize specialise specialize concentrate negotiate coordinate facilitate accommodate demonstrate illustrate calculate estimate predict fund ensure enable amuse annoy fuel collect upload restrain invite behave sound weaken deteriorate scrutinise scrutinize normalise normalize lengthen broaden deepen strengthen shorten sharpen soften harden loosen brighten darken lighten diversify discipline enrich incur rebuild equip staff store undertake constitute agree disagree mediate prejudice transmit inform highlight operate erode diminish redesign irrigate stabilise stabilize unpick commit talk narrow belong finance turn borrow').split(' '))
+  const stem38 = w => [w, w.replace(/ies$/, 'y'),
+    w.replace(/es$/, ''), w.replace(/s$/, ''),
+    w.replace(/es$/, 'e'), w.replace(/s$/, 'e')]
+  const isVerb38 = w => !!w && (VERBS38.has(w)
+    || (/(ise|ize|ify|ate|ish)$/.test(w) && w.length > 4)
+    || (/(s|es)$/.test(w)
+      && stem38(w).some(z => VERBS38.has(z))))
+  const isVerbLex38 = w => !!w && (VERBS38.has(w)
+    || (/(s|es)$/.test(w)
+      && stem38(w).some(z => VERBS38.has(z))))
+  const txt38 = c => String(c?.text || '').trim()
+  const words38 = t => String(t || '').toLowerCase()
+    .match(/[a-z][a-z'-]*/g) || []
+  const MODAL38 = /\b(can|could|should|will|would|may|might|must|shall|cannot)\b/i
+  const AUX38 = ['can', 'could', 'should', 'will', 'would',
+    'may', 'might', 'must', 'shall', 'cannot', 'is', 'are',
+    'was', 'were', 'has', 'have', 'had', 'does', 'did', 'do']
+  const NOUN_HEAD38 = new Set(('access travel needs test tests '
+    + 'rules support work change use form design plan hope help '
+    + 'move approach process report view practice experience '
+    + 'influence control cost risk value demand supply benefit '
+    + 'spent').split(' '))
+  const addSevered38 = (cls, key, en, chunks, idx, why) => {
+    severedRecords38[cls].add(key)
+    const sig = `${cls}|${en}|${idx}|`
+      + chunks.map(z => `${z.role}:${z.text}`).join('|')
+    if (severedSeen38.has(sig)) return
+    severedSeen38.add(sig)
+    counts38[`severed${cls}`]++
+    severedHits38.push(`${cls} ${key} :: ${why} :: `
+      + chunks.map((c, j) => `${j === idx ? '>>' : ''}`
+        + `${c.id}[${c.role}]="${c.text}"`).join(' | '))
+  }
+  const academic38 = readJson('academic-v2.json')
+  for (const prompt of academic38.prompts) {
+    for (const [stanceId38, stance] of
+        Object.entries(prompt.stances)) {
+      const slotById38 = new Map((stance.slots || [])
+        .map(x => [x.slot, x]))
+      for (const t of stance.tab3_sentence_structure || []) {
+        const en38 = slotById38.get(t.slot)?.en || ''
+        const key38 = `${prompt.year}/${prompt.id}/${stanceId38}/${t.slot}`
+        if (en38 && t.formula) {
+          const frame38 = normalizeFrame(
+            makeFrame(t.formula, en38), en38)
+          const aligned38 = alignedSlotTexts(frame38.pattern,
+            en38) || []
+          const parts38 = frame38.pattern.split(/\[([^\]]*)\]/)
+          frame38.slots.forEach((sl, i) => {
+            const before38 = (parts38[i * 2] || '').trim()
+            const after38 = (parts38[i * 2 + 2] || '').trim()
+            const actual38 = String(aligned38[i] || '').trim()
+              .toLowerCase()
+            const single38 = /^[a-z][a-z'-]*$/.test(actual38)
+            const beforeWords38 = words38(
+              before38.replace(/\[[^\]]*\]/g, ' '))
+            const det38 = beforeWords38[beforeWords38.length - 1]
+            const beforeDet38 =
+              beforeWords38[beforeWords38.length - 2] || ''
+            const afterWord38 = words38(after38)[0] || ''
+            // de31: something a [person] must… là chủ ngữ mệnh
+            // đề quan hệ lược, không phải đầu cụm tân ngữ.
+            const afterWords38 = words38(after38)
+            const subordinateSubject38 =
+              ['before', 'after'].includes(beforeDet38)
+              && !!afterWords38[1]
+              && !/ly$/.test(afterWords38[1])
+              && !['still', 'also', 'then', 'now', 'often',
+                'already', 'just', 'even', 'only', 'not', 'never']
+                .includes(afterWords38[1])
+              && (isVerbLex38(afterWords38[1])
+                || /(ed|en)$/.test(afterWords38[1]))
+            if (single38
+                && ['a', 'an', 'the', 'this', 'that'].includes(det38)
+                && AUX38.includes(afterWord38)
+                && beforeDet38
+                && (subordinateSubject38
+                  || (!['before', 'after', 'off'].includes(beforeDet38)
+                    && !isVerbLex38(beforeDet38)))
+                && !['in', 'on', 'at', 'for', 'with', 'from',
+                  'of', 'to', 'by', 'about', 'through', 'during',
+                  'under', 'over', 'against', 'between', 'among',
+                  'into', 'across', 'without', 'within', 'beyond',
+                  'because', 'although', 'while', 'when', 'if',
+                  'that', 'which', 'who', 'and', 'or', 'but', 'so',
+                  'than', 'as', 'once', 'where', 'since', 'unless',
+                  'whereas'].includes(beforeDet38)
+                && !/ing$/.test(beforeDet38)) {
+              if (sl.labelVi === 'danh từ đầu cụm tân ngữ') {
+                counts38.personObjectBad++
+              }
+              if (sl.labelVi === 'danh từ đầu cụm chủ ngữ') {
+                counts38.personSubjectGood++
+              }
+            }
+            // de96: slot lượng từ một token + bổ nghĩa/đầu cụm
+            // in sẵn sau slot không được mang chip cụm danh từ.
+            if (single38 && sl.type === 'noun_phrase'
+                && ['one', 'two', 'three', 'four', 'five', 'six',
+                  'seven', 'eight', 'nine', 'ten', 'each', 'every',
+                  'any', 'some', 'no', 'all', 'both', 'several',
+                  'many', 'much', 'more', 'most', 'few', 'little',
+                  'first', 'second', 'third', 'only']
+                  .includes(actual38)
+                && afterWord38 && !isVerb38(afterWord38)
+                && !/^[,.;:]/.test(after38)
+                && !['in', 'on', 'at', 'for', 'with', 'from',
+                  'of', 'to', 'by', 'and', 'or', 'but', 'than',
+                  'that', 'which', 'who', 'when', 'where', 'while',
+                  'because', 'if', 'without', 'within', 'into',
+                  'against', 'between', 'among', 'through',
+                  'during', 'under', 'over', 'about', 'across',
+                  'beyond'].includes(afterWord38)
+                && !AUX38.includes(afterWord38)) {
+              counts38.quantifierNpChipBad++
+            }
+            if (sl.labelVi === 'từ chỉ số lượng bổ nghĩa') {
+              counts38.quantifierModifierGood++
+            }
+            // de131: the [programme] themselves — đầu cụm sau
+            // giới từ, không phải danh từ bổ nghĩa.
+            if (single38
+                && ['a', 'an', 'the', 'this', 'that', 'these',
+                  'those'].includes(det38)
+                && (['themselves', 'himself', 'herself',
+                    'itself', 'myself', 'yourself', 'yourselves',
+                    'ourselves'].includes(afterWord38)
+                  || AUX38.includes(afterWord38))) {
+              if (sl.labelVi === 'danh từ bổ nghĩa') {
+                counts38.programmeModifierBad++
+              }
+              if (['danh từ đầu cụm sau giới từ',
+                  'danh từ đầu cụm chủ ngữ',
+                  'danh từ đầu cụm tân ngữ'].includes(sl.labelVi)) {
+                counts38.programmeHeadGood++
+              }
+            }
+          })
+        }
+        const rawParts38 = Array.isArray(t.assembly)
+          ? t.assembly : t.assembly ? [t.assembly] : []
+        rawParts38.forEach((rawPart, partIdx38) => {
+          const part = deriveMovableAdjuncts(rawPart)
+          const chunks = part.chunks || []
+          const ids = chunks.map(c => c.id)
+          // de98: mệnh đề phụ gộp vế and-main không movable.
+          for (const group of part.movable || []) {
+            const gText = (group.ids || []).map(id =>
+              chunks.find(c => c.id === id)?.text || '')
+              .join(' ').trim()
+            if (/^(while|because|although|even though|if|when|since|unless|whereas)\b/i
+                  .test(gText)) {
+              const m = gText.match(/^(.+?),\s+and\s+((?:[a-z][a-z'-]*\s+){0,3}?)(can|could|should|will|would|may|might|must|shall|cannot|is|are|was|were|has|have|had)\b/i)
+              if (m && (MODAL38.test(m[1])
+                    || /\b(is|are|was|were|has|have|had)\b/i
+                      .test(m[1])
+                    || /^(while|when|although|though)\s+(?:still\s+|not\s+|only\s+)?[a-z]+ing\b/i
+                      .test(m[1].trim()))
+                  && m[2].trim()
+                  && !/^(also|then|therefore|thus|consequently|however|nevertheless)\b/i
+                    .test(m[2].trim())) {
+                counts38.subordinateAndMainMovableBad++
+              }
+            }
+          }
+          // de22: adjunct V-ing kết quả cuối câu đưa lên đầu.
+          const last38 = chunks[chunks.length - 1]
+          if (last38?.role === 'adverbial'
+              && /^[a-z]+ing\b/i.test(txt38(last38))
+              && (part.movable || []).some(g =>
+                (g.ids || []).includes(last38.id))
+              && checkAssemblyOrder(part,
+                [last38.id, ...ids.filter(id => id !== last38.id)])
+                .ok) {
+            counts38.reducingFrontAccepted++
+          }
+          // de10: for example medial sau chủ ngữ có mệnh đề
+          // quan hệ đã trọn.
+          const linker38 = chunks.find(c =>
+            /^for (example|instance),?$/i.test(txt38(c)))
+          if (linker38) {
+            const at38 = ids.indexOf(linker38.id)
+            const subj38 = chunks[at38 + 1]
+            if (subj38?.role === 'subject_np'
+                && /\b(who|which|that)\b/i.test(txt38(subj38))) {
+              const medial38 = ids.filter(id => id !== linker38.id)
+              medial38.splice(at38 + 1, 0, linker38.id)
+              if (checkAssemblyOrder(part, medial38).ok) {
+                counts38.forExampleMedialRelativeAccepted++
+              }
+            }
+          }
+          // Severed classes A–E trên chunk gốc của overlay.
+          const rawChunks = rawPart.chunks || []
+          const partKey38 = `${key38}#${partIdx38}`
+          rawChunks.forEach((c, i) => {
+            const text = txt38(c)
+            const prev = rawChunks[i - 1]
+            const next = rawChunks[i + 1]
+            const w = words38(text)
+            // A: complement gộp object + coordinated VP.
+            if (c.role === 'complement'
+                && prev?.role === 'verb_phrase') {
+              const m = text.match(/^(.*?)(?:,\s*|\s+)(and|or)\s+([a-z]+)(-?)(.*)$/i)
+              const verb = (m?.[3] || '').toLowerCase()
+              if (m && isVerbLex38(verb) && m[4] !== '-') {
+                const before = m[1]
+                const bw = words38(before)
+                const after = m[5] || ''
+                const afterW = words38(after)[0] || ''
+                const prevT = txt38(prev)
+                const badBefore = /\b(to|that|who|which|whose|whether|how|when|where|because|although|while|if|since|unless|whereas)\b/i.test(before)
+                  || MODAL38.test(before)
+                  || /\b(is|are|was|were|has|have|had)\b/i.test(before)
+                const passivePrev = /\b(is|are|was|were|be|been|being)\s+(?:\w+ly\s+)?[a-z]+(ed|en)\b/i.test(prevT)
+                  || /\b(is|are|was|were|be|been|being)\s+(?:\w+ly\s+)?(taught|made|given|taken|shown|known|built|written|chosen|seen|done|left|kept|held|brought|sold|bought|sent|spent|lost|won|grown|drawn|broken|spoken|driven|hidden|forgotten|born|paid|met|led|read|found|set|put)\b/i.test(prevT)
+                  || /^(is|are|was|were)\b/i.test(prevT)
+                const helpPrev = /\b(help|helps|helped|allow|allows|allowed|enable|enables|enabled|let|lets|make|makes|made|force|forces|forced|require|requires|required|encourage|encourages|encouraged)\b/i.test(prevT)
+                  && bw.slice(1).some(isVerb38)
+                const reportPrev = /\b(say|says|said|argue|argues|believe|believes|claim|claims|think|thinks|maintain|maintains|contend|assert|asserts)\b/i.test(prevT)
+                  && bw.slice(1).some(isVerb38)
+                const haveList = /\b(have|has|had)\b/i.test(prevT)
+                  && /^\s+(for|with|from|in|on|at|by|of|to)\b/i.test(after)
+                  && before.includes(',')
+                const prepPrev = /\b(on|in|at|for|with|from|to|by|of|into|against|over|under|through|between|among|about|towards|toward)\s*$/i.test(prevT)
+                const asClause = /,\s*as\s+\w+\s+\w+/i.test(before)
+                  && bw.some(isVerb38)
+                const nounHomograph = ['staff', 'supply',
+                    'needs', 'records'].includes(verb)
+                  || (verb === 'support' && afterW === 'services')
+                  || (verb === 'exercise' && ['optional',
+                    'available', 'necessary', 'essential',
+                    'important', 'possible', 'effective']
+                    .includes(afterW))
+                const helpBeforeChunk = rawChunks.slice(0, i - 1)
+                  .some(z => /\b(help|helps|helped|allow|allows|allowed|enable|enables|enabled)\s+\w+\s*$/i.test(txt38(z)))
+                if (!badBefore && !passivePrev && !helpPrev
+                    && !reportPrev && !haveList && !prepPrev
+                    && !asClause && !nounHomograph
+                    && !helpBeforeChunk && afterW !== 'of'
+                    && !(verb === 'control'
+                      && /(ed|en)$/.test(afterW))
+                    && bw.length >= 1
+                    && words38(after).length >= 1) {
+                  addSevered38('A', partKey38, en38, rawChunks, i,
+                    `complement gộp object+coordinated VP: and ${verb}`)
+                }
+              }
+            }
+            // B: PP/subject chunk chứa main verb.
+            if (c.role === 'subject_np' && MODAL38.test(text)
+                && !/^\s*(whether|how)\b/i.test(text)) {
+              let nextFinite = false
+              if (next?.role === 'verb_phrase') {
+                const nw = words38(txt38(next))
+                if (AUX38.includes(nw[0])) nextFinite = true
+                else if (nw.length >= 2
+                    && (/ly$/.test(nw[0]) || ['also', 'now',
+                      'still', 'then', 'often', 'already', 'just',
+                      'even', 'only'].includes(nw[0]))
+                    && (isVerb38(nw[1])
+                      || AUX38.includes(nw[1]))) {
+                  nextFinite = true
+                } else if (isVerb38(nw[0])
+                    && !NOUN_HEAD38.has(nw[0])) {
+                  nextFinite = true
+                }
+              }
+              if (!nextFinite) {
+                addSevered38('B', partKey38, en38, rawChunks, i,
+                  'subject chunk chứa modal/main verb, mảnh kế không phải finite VP')
+              }
+            }
+            if (c.role === 'prepositional_phrase'
+                && MODAL38.test(text)) {
+              const beforeModal = text.split(/\b(?:can|could|should|will|would|may|might|must|shall|cannot)\b/i)[0]
+              if (!/\b(that|who|which|whose|when|where|whether|how)\b/i.test(beforeModal)) {
+                addSevered38('B', partKey38, en38, rawChunks, i,
+                  'PP chunk chứa modal/main verb')
+              }
+            }
+            if (c.role === 'subject_np'
+                && /\b(is|are|was|were)\b/i.test(text)
+                && !/^\s*(whether|how)\b/i.test(text)
+                && (!next || next.role !== 'verb_phrase')) {
+              addSevered38('B', partKey38, en38, rawChunks, i,
+                'subject chunk chứa is/are, mảnh kế không phải VP')
+            }
+            // C: cắt modal/aux+adverb / phrasal verb.
+            if (c.role === 'verb_phrase' && next) {
+              const nw = words38(txt38(next))[0] || ''
+              const bare = text.replace(/[,.;]+$/, '')
+              if (/^(can|could|should|will|would|may|might|must|shall|cannot)(\s+(then|thereby|also|still|only|even|just|simply|merely|often|sometimes|usually|generally|typically|frequently|rarely|always|actually|mainly|further|now|later|earlier|previously|increasingly|actively|not|never|ever|rather|instead|together|alone|far|much|more|less|most|therefore|thus|consequently|however|nevertheless|admittedly|overall|gradually|directly|effectively))*$/i.test(bare)
+                  && (isVerb38(nw) || nw === 'be')) {
+                addSevered38('C', partKey38, en38, rawChunks, i,
+                  'cắt modal(+adverb) | lexical verb')
+              }
+              if (/^(has|have|had)$/i.test(bare)
+                  && (/(ed|en)$/.test(nw) || ['become', 'gone',
+                    'done', 'seen', 'known', 'given', 'taken',
+                    'made', 'built', 'written', 'chosen', 'shown',
+                    'left', 'kept', 'held', 'brought', 'taught',
+                    'sold', 'bought', 'sent', 'spent', 'lost',
+                    'won', 'grown', 'drawn', 'broken', 'spoken',
+                    'driven', 'hidden', 'forgotten', 'born',
+                    'paid', 'met', 'led', 'read', 'found', 'set',
+                    'put'].includes(nw))) {
+                addSevered38('C', partKey38, en38, rawChunks, i,
+                  'cắt has/have | past participle')
+              }
+              const PHRASAL38 = { take: ['on', 'off', 'over', 'up'],
+                put: ['on', 'off', 'up', 'down', 'into'],
+                carry: ['out', 'on'], bring: ['about', 'up'],
+                set: ['up', 'off'], give: ['up'],
+                look: ['after', 'into'],
+                turn: ['on', 'off', 'into', 'out'], go: ['on'],
+                break: ['down', 'up', 'into'],
+                cut: ['down', 'off'], come: ['up', 'back'],
+                get: ['over', 'into'], keep: ['up', 'on'],
+                hold: ['back', 'on'], make: ['up', 'out'],
+                find: ['out'], figure: ['out'], sort: ['out'],
+                clear: ['up', 'out'], fill: ['in', 'out'],
+                pay: ['off', 'back'], run: ['out', 'into'],
+                send: ['back'], show: ['up'],
+                stand: ['up', 'out'], tear: ['down'],
+                throw: ['away'], wear: ['out'], write: ['down'],
+                point: ['out'] }
+              const lastW = w[w.length - 1] || ''
+              if (PHRASAL38[lastW]?.includes(nw)) {
+                addSevered38('C', partKey38, en38, rawChunks, i,
+                  `cắt phrasal verb ${lastW} | ${nw}`)
+              }
+            }
+            // D: cắt giữa relative clause/main VP.
+            if (/^that,?$/i.test(text)
+                && ['complement', 'main_clause'].includes(c.role)
+                && next?.role === 'subordinate_clause') {
+              addSevered38('D', partKey38, en38, rawChunks, i,
+                'that complementizer đứng một mình trước subordinate clause')
+            }
+            if (c.role === 'relative_clause') {
+              if (/\b(can|could|should|will|would|may|might|must|cannot|is|are|was|were|has|have|had)\s*,?$/i.test(text)) {
+                addSevered38('D', partKey38, en38, rawChunks, i,
+                  'relative clause cắt ở modal/aux')
+              } else {
+                const hasVerb = w.some(isVerb38)
+                  || w.some(v => AUX38.includes(v))
+                if (!hasVerb && next) {
+                  addSevered38('D', partKey38, en38, rawChunks, i,
+                    'relative clause không động từ, mảnh kế tiếp nối')
+                } else if (w.length <= 3
+                    && ['who', 'which'].includes(w[0])
+                    && isVerb38(w[1]) && next
+                    && !/^(and|or)\b/i.test(txt38(next))
+                    && /^(?:[a-z][a-z'-]*\s+){1,4}(can|could|should|will|would|may|might|must|cannot|is|are|was|were)\b/i.test(txt38(next))) {
+                  addSevered38('D', partKey38, en38, rawChunks, i,
+                    'relative who/which+verb cắt trước object+main modal')
+                }
+              }
+            }
+            if (c.role === 'subject_np'
+                && next?.role === 'verb_phrase') {
+              const nw = words38(txt38(next))
+              const after = rawChunks[i + 2]
+              if (nw.length === 1
+                  && (NOUN_HEAD38.has(nw[0]) || !isVerb38(nw[0]))
+                  && after
+                  && /^(can|could|should|will|would|may|might|must|cannot|is|are|was|were|has|have|had)\b/i.test(txt38(after))) {
+                addSevered38('D', partKey38, en38, rawChunks, i,
+                  'subject | head noun gắn nhãn VP | modal')
+              }
+            }
+            // E: coordinator + adjunct/NP fragment.
+            if (['verb_phrase', 'main_clause', 'complement']
+                  .includes(c.role)
+                && /^(and|or)\b/i.test(text)) {
+              const cw = w.slice(1)
+              if (cw.length >= 1 && cw.length <= 8
+                  && !MODAL38.test(text)
+                  && !/\b(is|are|was|were|has|have|had)\b/i.test(text)) {
+                let j = 0
+                while (j < cw.length && (/ly$/.test(cw[j])
+                    || ['also', 'then', 'therefore', 'thus',
+                      'however', 'nevertheless', 'often', 'still',
+                      'only', 'even', 'just', 'not', 'never',
+                      'rather', 'instead', 'together', 'alone',
+                      'far', 'much', 'more', 'less', 'most',
+                      'further', 'now', 'later', 'earlier',
+                      'previously', 'increasingly', 'actively',
+                      'undoubtedly', 'clearly'].includes(cw[j]))) {
+                  j++
+                }
+                const first = cw[j] || ''
+                const participleVerb = /(ed|en)$/.test(first)
+                    && stem38(first.replace(/(ed|en)$/, ''))
+                      .some(z => VERBS38.has(z))
+                  || ['weakened', 'used', 'taught'].includes(first)
+                if (first && !isVerb38(first) && !participleVerb) {
+                  const core = cw.slice(j)
+                  const toAt = core.indexOf('to')
+                  const beforeTo = toAt >= 0
+                    ? core.slice(0, toAt) : core
+                  if (!beforeTo.some(isVerb38)
+                      && !(toAt >= 0 && !(toAt >= 1
+                        && isVerb38(core[toAt + 1] || '')))) {
+                    addSevered38('E', partKey38, en38, rawChunks,
+                      i, 'coordinator + NP/PP fragment gắn nhãn VP/main/complement')
+                  }
+                }
+              }
+              if (prev && /\bhow\s+[^,;]+$/i.test(txt38(prev))
+                  && cw.length >= 2 && cw.length <= 4
+                  && isVerb38(cw[cw.length - 1])
+                  && !MODAL38.test(text)
+                  && !cw.slice(0, -1).some(isVerb38)) {
+                addSevered38('E', partKey38, en38, rawChunks, i,
+                  'coordinator + subject+verb fragment của how-clause')
+              }
+            }
+          })
+        })
+      }
+    }
+  }
+  const bad38 = ['personObjectBad', 'quantifierNpChipBad',
+    'programmeModifierBad', 'subordinateAndMainMovableBad']
+  const good38 = ['personSubjectGood', 'quantifierModifierGood',
+    'programmeHeadGood', 'reducingFrontAccepted',
+    'forExampleMedialRelativeAccepted']
+  if (bad38.some(k => counts38[k] !== 0)
+      || good38.some(k => counts38[k] === 0)) {
+    fail(`round38 guards ${JSON.stringify(counts38)}`)
+  }
+  console.log('round38 guards:', counts38)
+  const severedTotal38 = ['A', 'B', 'C', 'D', 'E']
+    .reduce((sum, cls) => sum + counts38[`severed${cls}`], 0)
+  console.log('round38 severed unique/records:',
+    Object.fromEntries(['A', 'B', 'C', 'D', 'E'].map(cls =>
+      [cls, `${counts38[`severed${cls}`]}/${severedRecords38[cls].size}`])))
+  for (const hit38 of severedHits38) {
+    console.log('round38 severed:', hit38)
+  }
+  if (severedTotal38 > 0) {
+    fail(`round38 severed guard bắt ${severedTotal38} chunk `
+      + 'unique chưa rechunk (xem round38 severed ở trên): '
+      + JSON.stringify(counts38))
+  }
+
+  // Ca đặt tên round 38 (D de31/de96/de131/de98/de22/de10)
+  // + negative controls cùng lớp.
+  const frame38 = (formula, en) => normalizeFrame(
+    makeFrame(formula, en), en)
+  assert.equal(frame38(
+    'A physical [nội dung] is justified when it represents something a [nội dung] must be able to do in the [nội dung].',
+    'A physical standard is justified when it represents something a person must be able to do in the role.')
+    .slots[1].labelVi, 'danh từ đầu cụm chủ ngữ',
+    'de31 person là chủ ngữ mệnh đề quan hệ lược')
+  const de96Frame38 = frame38(
+    'If a plant depends on [nội dung] locally abundant [nội dung] for [nội dung], a decline in that [nội dung] can reduce the [nội dung] of seeds the plant produces.',
+    'If a plant depends on one locally abundant insect for pollination, a decline in that insect can reduce the number of seeds the plant produces.')
+  assert.deepEqual(de96Frame38.slots[0],
+    { labelVi: 'từ chỉ số lượng bổ nghĩa', type: 'content' },
+    'de96 one là lượng từ bổ nghĩa, không phải cụm danh từ')
+  assert.equal(slotChipTexts(de96Frame38)[0], null,
+    'de96 không chip cụm danh từ cho one')
+  assert.equal(frame38(
+    '[nội dung] can therefore benefit [nội dung] who never took [nội dung] in the [nội dung] themselves.',
+    'Prevention can therefore benefit people who never took part in the programme themselves.')
+    .slots[3].labelVi, 'danh từ đầu cụm sau giới từ',
+    'de131 programme là đầu cụm sau giới từ')
+  assert.notEqual(frame38(
+    'Workers can reach the [nội dung] and may divert traffic around it.',
+    'Workers can reach the city and may divert traffic around it.')
+    .slots[0].labelVi, 'danh từ đầu cụm chủ ngữ',
+    'negative: reach the city không phải chủ ngữ quan hệ lược')
+  assert.equal(frame38(
+    'A plant depends on [nội dung] for pollination.',
+    'A plant depends on one for pollination.').slots[0].type,
+    'noun_phrase', 'negative: one đại từ giữ cụm danh từ')
+  assert.equal(frame38(
+    'The [nội dung] programme can help families.',
+    'The health programme can help families.')
+    .slots[0].labelVi, 'danh từ bổ nghĩa',
+    'negative: health bổ nghĩa programme thật')
+  const asm38 = (chunks, movable = []) => ({
+    chunks: chunks.map(([id, role, text]) =>
+      ({ id, role, text })),
+    precedence: [], movable, equivalent: [] })
+  const mov38 = (id, text) => ({ ids: [id], variants: { [id]: {
+    initial: text.endsWith(',') ? text
+      : `${text.replace(/\.$/, '')},`,
+    final: text.replace(/,$/, '').replace(/\.$/, '') } } })
+  const de98Asm38 = deriveMovableAdjuncts(asm38([
+    ['c1', 'subject_np', 'Families'],
+    ['c2', 'verb_phrase', 'can consume'],
+    ['c3', 'complement', 'fast food occasionally'],
+    ['c4', 'adverbial',
+      'while continuing to cook traditional dishes, and restaurants may adapt global products to local tastes.']],
+    [mov38('c4',
+      'while continuing to cook traditional dishes, and restaurants may adapt global products to local tastes.')]))
+  assert(!checkAssemblyOrder(de98Asm38,
+    ['c4', 'c1', 'c2', 'c3']).ok,
+    'de98 while+and-main không đưa lên đầu')
+  assert(checkAssemblyOrder(de98Asm38,
+    ['c1', 'c2', 'c3', 'c4']).ok, 'de98 trật tự gốc')
+  const de22Asm38 = deriveMovableAdjuncts(asm38([
+    ['c1', 'subject_np', 'Effective rehabilitation'],
+    ['c2', 'verb_phrase', 'can provide'],
+    ['c3', 'complement',
+      'a more realistic lawful pathway after a sentence,'],
+    ['c4', 'adverbial',
+      'reducing some pressures that contribute to reoffending.']]))
+  assert(checkAssemblyOrder(de22Asm38,
+    ['c4', 'c1', 'c2', 'c3']).ok,
+    'de22 reducing adjunct đưa lên đầu')
+  assert(checkAssemblyOrder(de22Asm38,
+    ['c1', 'c2', 'c3', 'c4']).ok, 'de22 trật tự gốc')
+  const de10Asm38 = deriveMovableAdjuncts(asm38([
+    ['c1', 'linker', 'For example,'],
+    ['c2', 'subject_np',
+      'a graduate who combines computing with business or design'],
+    ['c3', 'verb_phrase',
+      'can move between technical, product, and management roles more easily than someone trained for only one narrow task.']],
+    [mov38('c1', 'For example,')]))
+  assert(checkAssemblyOrder(de10Asm38, ['c2', 'c1', 'c3']).ok,
+    'de10 for example medial sau relative clause')
+  assert(checkAssemblyOrder(de10Asm38, ['c1', 'c2', 'c3']).ok,
+    'de10 trật tự gốc')
+  assert(checkAssemblyOrder(de10Asm38, ['c2', 'c3', 'c1']).ok,
+    'de10 for example cuối câu')
+  const whenList38 = deriveMovableAdjuncts(asm38([
+    ['c1', 'subordinate_clause',
+      'When forests, wetlands, and coral reefs are destroyed,'],
+    ['c2', 'subject_np', 'wildlife'],
+    ['c3', 'verb_phrase', 'can lose'],
+    ['c4', 'complement', 'essential habitats.']],
+    [mov38('c1',
+      'When forests, wetlands, and coral reefs are destroyed,')]))
+  assert((whenList38.movable || []).some(g =>
+    (g.ids || []).includes('c1')),
+    'negative: danh sách phối hợp trong when vẫn movable')
+  assert(checkAssemblyOrder(whenList38,
+    ['c2', 'c3', 'c4', 'c1']).ok,
+    'negative: when-list xuống cuối')
+  const including38 = deriveMovableAdjuncts(asm38([
+    ['c1', 'subject_np', 'The programme'],
+    ['c2', 'verb_phrase', 'can support'],
+    ['c3', 'complement', 'local families,'],
+    ['c4', 'adverbial', 'including single parents and carers.']]))
+  assert(!checkAssemblyOrder(including38,
+    ['c4', 'c1', 'c2', 'c3']).ok,
+    'negative: including adjunct không đưa lên đầu')
+  const forexIncomplete38 = deriveMovableAdjuncts(asm38([
+    ['c1', 'linker', 'For example,'],
+    ['c2', 'subject_np', 'a teacher who students'],
+    ['c3', 'verb_phrase', 'can help'],
+    ['c4', 'complement', 'them.']],
+    [mov38('c1', 'For example,')]))
+  assert(!checkAssemblyOrder(forexIncomplete38,
+    ['c2', 'c1', 'c3', 'c4']).ok,
+    'negative: for example medial sau chủ ngữ chưa trọn bị từ chối')
 }
 
 for (const message of warnings.slice(0, 20)) console.log('warning:', message)

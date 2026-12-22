@@ -261,15 +261,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe that learning about international news can bring significant benefits and broaden students' horizons.",
-              "vi": "Tôi cho rằng tìm hiểu tin tức quốc tế có thể mang lại lợi ích đáng kể và mở rộng tầm nhìn của học sinh.",
-              "idea": "Tìm hiểu tin tức quốc tế có thể mang lại lợi ích đáng kể và mở rộng tầm nhìn của học sinh",
+              "en": "I believe that teaching international news as a school subject can bring significant benefits and broaden students' horizons.",
+              "vi": "Tôi tin rằng dạy tin tức quốc tế thành một môn học có thể mang lại lợi ích đáng kể và mở rộng tầm nhìn của học sinh.",
+              "idea": "Luận điểm chính: dạy tin quốc tế thành môn học mang lợi ích đáng kể, mở rộng tầm nhìn",
               "words": [
-                "broaden students' horizons"
+                "teaching international news as a school subject",
+                "significant benefits"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe that learning about international news can bring significant benefits and broaden [nội dung] horizons."
+              "structure": "I believe that teaching international news as a school subject can bring significant benefits and broaden [nội dung] horizons."
             },
             "b2s2": {
               "section": "body2",
@@ -326,15 +327,16 @@
           "alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe that learning about international news can bring significant benefits and broaden students' horizons.",
-              "vi": "Tôi cho rằng tìm hiểu tin tức quốc tế có thể mang lại lợi ích đáng kể và mở rộng tầm nhìn của học sinh.",
-              "idea": "Tìm hiểu tin tức quốc tế có thể mang lại lợi ích đáng kể và mở rộng tầm nhìn của học sinh",
+              "en": "I believe that teaching international news as a school subject can bring significant benefits and broaden students' horizons.",
+              "vi": "Tôi tin rằng dạy tin tức quốc tế thành một môn học có thể mang lại lợi ích đáng kể và mở rộng tầm nhìn của học sinh.",
+              "idea": "Luận điểm chính: dạy tin quốc tế thành môn học mang lợi ích đáng kể, mở rộng tầm nhìn",
               "words": [
-                "broaden students' horizons"
+                "teaching international news as a school subject",
+                "significant benefits"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe that learning about international news can bring significant benefits and broaden [nội dung] horizons."
+              "structure": "I believe that teaching international news as a school subject can bring significant benefits and broaden [nội dung] horizons."
             },
             "b2s2": {
               "section": "body2",
@@ -390,15 +392,16 @@
           "g7_full_local_links": {
             "b2s1": {
               "section": "body2",
-              "en": "I believe that learning about international news can bring significant benefits and broaden students' horizons.",
-              "vi": "Tôi cho rằng tìm hiểu tin tức quốc tế có thể mang lại lợi ích đáng kể và mở rộng tầm nhìn của học sinh.",
-              "idea": "Tìm hiểu tin tức quốc tế có thể mang lại lợi ích đáng kể và mở rộng tầm nhìn của học sinh",
+              "en": "I believe that teaching international news as a school subject can bring significant benefits and broaden students' horizons.",
+              "vi": "Tôi tin rằng dạy tin tức quốc tế thành một môn học có thể mang lại lợi ích đáng kể và mở rộng tầm nhìn của học sinh.",
+              "idea": "Luận điểm chính: dạy tin quốc tế thành môn học mang lợi ích đáng kể, mở rộng tầm nhìn",
               "words": [
-                "broaden students' horizons"
+                "teaching international news as a school subject",
+                "significant benefits"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe that learning about international news can bring significant benefits and broaden [nội dung] horizons."
+              "structure": "I believe that teaching international news as a school subject can bring significant benefits and broaden [nội dung] horizons."
             },
             "b2s2": {
               "section": "body2",
@@ -466,15 +469,16 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While some argue that teaching international news as a school subject is a waste of academic time, I firmly believe that learning international news can bring significant benefits and broaden students' horizons.",
-            "vi": "Dù một số người cho rằng dạy tin tức quốc tế thành một môn học là lãng phí thời gian học tập, tôi tin chắc rằng việc tìm hiểu tin tức quốc tế có thể mang lại lợi ích đáng kể và mở rộng tầm nhìn của học sinh.",
-            "idea": "Lập trường A: lợi ích đáng kể hơn chi phí thời gian",
+            "en": "While some argue that teaching international news as a school subject is a waste of academic time, I firmly believe that teaching international news as a subject in secondary school can bring significant benefits and broaden students' horizons.",
+            "vi": "Dù một số người cho rằng dạy tin tức quốc tế thành một môn học là lãng phí thời gian học tập, tôi tin chắc rằng dạy tin tức quốc tế thành một môn học ở trường trung học có thể mang lại lợi ích đáng kể và mở rộng tầm nhìn của học sinh.",
+            "idea": "Lập trường A: dạy tin quốc tế thành môn học mang lợi ích đáng kể, mở rộng tầm nhìn",
             "words": [
+              "teaching international news as a subject in secondary school",
               "significant benefits"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While some argue that teaching international news as a [nội dung] is a waste of academic [nội dung], I firmly believe that learning international news can bring significant benefits and broaden [nội dung] horizons."
+            "structure": "While some argue that teaching international news as a [nội dung] is a waste of academic [nội dung], I firmly believe that teaching international news as a subject in secondary school can bring significant benefits and broaden [nội dung] horizons."
           }
         },
         "conclusion": {
@@ -7283,7 +7287,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "A longer study [nội dung] can give [nội dung] to review [nội dung] and try a [nội dung] rather than moving on after a first attempt."
+              "structure": "A longer study [nội dung] can give children [nội dung] to review [nội dung] and try a [nội dung] rather than moving on after a first attempt."
             },
             "b2g7_de8_largely_agree_body2_g7_full_feedback_4": {
               "section": "body2",
@@ -7530,7 +7534,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "A longer study [nội dung] can give [nội dung] to review [nội dung] and try a [nội dung] rather than moving on after a first attempt."
+              "structure": "A longer study [nội dung] can give children [nội dung] to review [nội dung] and try a [nội dung] rather than moving on after a first attempt."
             },
             "b1g7_de8_largely_disagree_body1_g7_full_feedback_4": {
               "section": "body1",
@@ -12193,40 +12197,42 @@
             },
             "b1s3": {
               "section": "body1",
-              "en": "Without proper infrastructure and public services, cities cannot function effectively regardless of how beautiful they look.",
-              "vi": "Nếu không có cơ sở hạ tầng và dịch vụ công phù hợp, các thành phố không thể vận hành hiệu quả bất kể trông chúng đẹp đến đâu.",
-              "idea": "Giới hạn/điều kiện: Nếu không có cơ sở hạ tầng và dịch vụ công phù hợp, các thành phố không thể vận hành hiệu quả bất kể trông chúng đẹp đến đâu",
+              "en": "A cap also forces councils to choose artworks with lasting public value rather than treating art as an open-ended claim on the budget.",
+              "vi": "Mức trần cũng buộc hội đồng địa phương chọn tác phẩm có giá trị công cộng lâu dài thay vì coi nghệ thuật là khoản đòi hỏi ngân sách không giới hạn.",
+              "idea": "Cơ chế mức trần: buộc chọn tác phẩm giá trị lâu dài, không đòi ngân sách vô hạn",
               "words": [
-                "public services",
-                "function effectively"
+                "choose artworks with lasting public value",
+                "open-ended claim on the budget"
               ],
               "mark": "S3",
               "title": "Giới hạn/điều kiện",
-              "structure": "Without [nội dung] and public services, cities cannot function effectively regardless of how beautiful they look."
+              "structure": "A cap also forces councils to choose artworks with lasting public value rather than treating art as an open-ended claim on the [nội dung]."
             },
             "b1s4": {
               "section": "body1",
-              "en": "Misallocating funds would worsen existing social inequalities and erode public trust in government.",
-              "vi": "Phân bổ sai ngân sách sẽ làm trầm trọng thêm bất bình đẳng xã hội hiện có và làm xói mòn niềm tin của công chúng vào chính phủ.",
-              "idea": "Hệ quả: Phân bổ sai ngân sách sẽ làm trầm trọng thêm bất bình đẳng xã hội hiện có và làm xói mòn niềm tin của công chúng vào chính phủ (ý chính)",
+              "en": "Protecting essential-service budgets first means a mural or statue is funded only from the small share set aside for culture.",
+              "vi": "Bảo vệ ngân sách dịch vụ thiết yếu trước có nghĩa một bức tranh tường hay tượng chỉ được tài trợ từ phần nhỏ dành riêng cho văn hóa.",
+              "idea": "Hệ quả: bảo vệ dịch vụ thiết yếu trước; nghệ thuật chỉ từ phần nhỏ dành cho văn hóa",
               "words": [
-                "erode public trust"
+                "Protecting essential-service budgets first",
+                "small share set aside for culture"
               ],
               "mark": "S4",
               "title": "Hệ quả",
-              "structure": "Misallocating funds would worsen existing social inequalities and [nội dung] public trust in government."
+              "structure": "Protecting essential-service budgets first means a [nội dung] or statue is funded only from the small share set aside for culture."
             },
             "b1s5": {
               "section": "body1",
-              "en": "For example, a city lacking reliable clean-water infrastructure may need to fund it before an expensive public artwork.",
-              "vi": "Ví dụ, thành phố còn thiếu hệ thống nước sạch có thể phải ưu tiên hạ tầng đó trước một công trình nghệ thuật đắt tiền.",
-              "idea": "Minh họa: Thành phố còn thiếu hệ thống nước sạch có thể phải ưu tiên hạ tầng đó trước một công trình nghệ thuật đắt tiền",
+              "en": "For example, a city could commission a mural from its capped arts share while keeping clean-water repairs in a separate, protected infrastructure budget.",
+              "vi": "Ví dụ, một thành phố có thể đặt làm tranh tường từ phần ngân sách nghệ thuật có trần, đồng thời giữ việc sửa chữa nước sạch trong ngân sách hạ tầng riêng được bảo vệ.",
+              "idea": "Minh họa: tranh tường từ phần nghệ thuật có trần; sửa nước sạch trong ngân sách hạ tầng được bảo vệ",
               "words": [
-                "clean-water infrastructure"
+                "capped arts share",
+                "separate, protected infrastructure budget"
               ],
               "mark": "S5",
               "title": "Minh họa",
-              "structure": "For example, a [nội dung] lacking reliable [nội dung] may need to fund it before an expensive public [nội dung]."
+              "structure": "For example, a city could commission a mural from its capped arts share while keeping clean-water repairs in a separate, protected infrastructure [nội dung]."
             }
           },
           "g7_full_maintenance": {
@@ -13033,7 +13039,7 @@
               "vi": "Những lần tiếp xúc như vậy đưa ký ức văn hóa vào hành trình thường ngày thay vì một hoạt động phải mua vé bảo tàng.",
               "idea": "Hệ quả: Những lần tiếp xúc như vậy đưa ký ức văn hóa vào hành trình thường ngày thay vì một hoạt động phải mua vé bảo tàng (ý chính)",
               "words": [
-                "cultural memory part of ordinary journeys"
+                "make cultural memory part of ordinary journeys"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -13205,17 +13211,17 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Governments should spend money on public works of art because they strengthen the identity and attractiveness of towns and cities while also supporting tourism and local business. I completely agree that governments should spend money on public works of art.",
-            "vi": "Chính phủ nên chi tiền cho các tác phẩm nghệ thuật công cộng vì chúng củng cố bản sắc và sức hấp dẫn của thị trấn và thành phố, đồng thời hỗ trợ du lịch và kinh doanh địa phương. Tôi hoàn toàn đồng ý rằng chính phủ nên chi tiền cho các tác phẩm nghệ thuật công cộng.",
-            "idea": "Khép lập luận: Chính phủ nên chi tiền cho các tác phẩm nghệ thuật công cộng vì chúng củng cố bản sắc và sức hấp dẫn của thị trấn và thành phố, đồng thời hỗ trợ du lịch và kinh doanh địa phương. Tôi hoàn toàn đồng ý rằng chính phủ nên chi tiền cho các tác phẩm nghệ thuật công cộng",
+            "en": "I completely agree that governments should therefore spend money on public works of art, because well-designed works strengthen the identity and attractiveness of towns and cities while also supporting tourism and local business.",
+            "vi": "Tôi hoàn toàn đồng ý rằng vì vậy chính phủ nên chi tiền cho các tác phẩm nghệ thuật công cộng, vì tác phẩm được thiết kế tốt củng cố bản sắc và sức hấp dẫn của thị trấn và thành phố, đồng thời hỗ trợ du lịch và kinh doanh địa phương.",
+            "idea": "Khép lập luận: hoàn toàn đồng ý chi cho nghệ thuật công cộng củng cố bản sắc, sức hấp dẫn, du lịch, kinh doanh địa phương",
             "words": [
               "completely agree",
-              "should spend money",
+              "spend money on public works of art",
               "towns and cities"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Governments should spend [nội dung] on public works of [nội dung] because they strengthen the [nội dung] and [nội dung] of towns and cities while also supporting [nội dung] and local [nội dung]. I completely agree that governments should spend [nội dung] on public works of [nội dung]."
+            "structure": "I completely agree that governments should therefore spend [nội dung] on public works of art, because well-designed works strengthen the [nội dung] and [nội dung] of towns and cities while also supporting [nội dung] and local [nội dung]."
           }
         },
         "route_labels": {
@@ -13417,7 +13423,7 @@
               "vi": "Ví dụ, một nhóm nghệ thuật cộng đồng có thể đặt vẽ tranh tường bằng tiền quyên góp từ doanh nghiệp địa phương, vừa cải thiện quảng trường công cộng vừa giữ ngân sách thành phố cho các hạng mục sửa chữa thiết yếu.",
               "idea": "Minh họa: Ví dụ, một nhóm nghệ thuật cộng đồng có thể đặt vẽ tranh tường bằng tiền quyên góp từ doanh nghiệp địa phương, vừa cải thiện quảng trường công cộng vừa giữ ngân sách thành phố cho các hạng mục sửa chữa thiết yếu",
               "words": [
-                "leaving municipal funds available"
+                "leaving municipal funds available for essential repairs"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -13518,9 +13524,9 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Public budgets should fund essential services and infrastructure rather than artworks, while voluntary private and community funding can still support attractive public art without diverting government resources. I completely disagree with using government budgets to fund artworks.",
-            "vi": "Ngân sách công nên tài trợ dịch vụ thiết yếu và hạ tầng thay vì tác phẩm nghệ thuật, trong khi nguồn tài trợ tự nguyện từ tư nhân và cộng đồng vẫn có thể hỗ trợ nghệ thuật công cộng hấp dẫn mà không phân tán nguồn lực nhà nước. Tôi hoàn toàn không đồng ý với việc dùng ngân sách nhà nước để tài trợ tác phẩm nghệ thuật.",
-            "idea": "Khép lập luận: Ngân sách công nên tài trợ dịch vụ thiết yếu và hạ tầng thay vì tác phẩm nghệ thuật, trong khi nguồn tài trợ tự nguyện từ tư nhân và cộng đồng vẫn có thể hỗ trợ nghệ thuật công cộng hấp dẫn mà không phân tán nguồn lực nhà nước. Tôi hoàn toàn không đồng ý với việc dùng ngân sách nhà nước để tài trợ tác phẩm nghệ thuật",
+            "en": "I completely disagree with spending public money on artworks: public budgets should therefore fund essential services and infrastructure rather than artworks, while voluntary private and community funding can still support attractive public art without diverting government resources.",
+            "vi": "Tôi hoàn toàn không đồng ý với việc chi tiền công cho tác phẩm nghệ thuật: vì vậy ngân sách công nên tài trợ dịch vụ thiết yếu và hạ tầng thay vì tác phẩm nghệ thuật, trong khi nguồn tài trợ tự nguyện từ tư nhân và cộng đồng vẫn có thể hỗ trợ nghệ thuật công cộng hấp dẫn mà không phân tán nguồn lực nhà nước.",
+            "idea": "Khép lập luận: hoàn toàn không đồng ý chi tiền công cho nghệ thuật; ngân sách công cho dịch vụ thiết yếu, hạ tầng; tài trợ tư nhân, cộng đồng cho nghệ thuật",
             "words": [
               "completely disagree",
               "rather than artworks",
@@ -13528,7 +13534,7 @@
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Public budgets should fund essential services and [nội dung] rather than artworks, while voluntary private and [nội dung] funding can still support attractive public [nội dung] without diverting government resources. I completely disagree with using government budgets to fund artworks."
+            "structure": "I completely disagree with spending public [nội dung] on artworks: public budgets should therefore fund essential services and [nội dung] rather than artworks, while voluntary private and [nội dung] funding can still support attractive public [nội dung] without diverting government resources."
           }
         },
         "route_labels": {
@@ -24451,7 +24457,7 @@
               "vi": "Trường học có thể giúp lựa chọn môn học công bằng hơn bằng cách tạo cơ hội thực chất để học sinh thử các lĩnh vực ngoài định kiến quen thuộc.",
               "idea": "Cơ chế: Trường học có thể giúp lựa chọn môn học công bằng hơn bằng cách tạo cơ hội thực chất để học sinh thử các lĩnh vực ngoài định kiến quen thuộc (ý chính)",
               "words": [
-                "subject choices fairer"
+                "make subject choices fairer"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -28323,15 +28329,16 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "I completely disagree that traditional ideas are useless today: enduring ethical principles can guide young people’s choices, while shared traditions sustain identity and belonging.",
-            "vi": "Tôi hoàn toàn không đồng ý rằng quan niệm truyền thống không còn hữu ích: những nguyên tắc đạo đức bền vững có thể định hướng lựa chọn của người trẻ, trong khi truyền thống chung duy trì bản sắc và cảm giác thuộc về.",
-            "idea": "Lập trường của bài: Tôi hoàn toàn không đồng ý rằng quan niệm truyền thống không còn hữu ích: những nguyên tắc đạo đức bền vững có thể định hướng lựa chọn của người trẻ, trong khi truyền thống chung duy trì bản sắc và cảm giác thuộc về",
+            "en": "I completely disagree that traditional ideas are not useful in preparing younger generations for modern life: enduring ethical principles can guide young people’s choices, while shared traditions sustain identity and belonging.",
+            "vi": "Tôi hoàn toàn không đồng ý rằng ý tưởng truyền thống không hữu ích trong việc chuẩn bị cho thế hệ trẻ bước vào đời sống hiện đại: nguyên tắc đạo đức bền vững có thể dẫn dắt lựa chọn của người trẻ, trong khi truyền thống chung duy trì bản sắc và cảm giác thuộc về.",
+            "idea": "Lập trường của bài: ý tưởng truyền thống vẫn hữu ích chuẩn bị cho đời sống hiện đại; nguyên tắc đạo đức và truyền thống chung",
             "words": [
-              "ethical principles"
+              "not useful in preparing younger generations for modern life",
+              "enduring ethical principles"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "I completely disagree that traditional ideas are useless today: enduring ethical principles can guide young [nội dung] choices, while shared traditions sustain [nội dung] and belonging."
+            "structure": "I completely disagree that traditional [nội dung] are not useful in preparing younger generations for modern life: enduring ethical principles can guide young people’s choices, while shared traditions sustain [nội dung] and belonging."
           }
         },
         "conclusion": {
@@ -30378,16 +30385,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Attempts by tourists in recent years to protect local culture and environments sit uneasily with the claim that genuinely responsible tourism is impossible.",
-            "vi": "Những nỗ lực của du khách trong những năm gần đây nhằm bảo vệ văn hóa và môi trường địa phương khó dung hòa với khẳng định rằng du lịch thực sự có trách nhiệm là không thể.",
-            "idea": "Diễn đạt lại đề: Những nỗ lực của du khách trong những năm gần đây nhằm bảo vệ văn hóa và môi trường địa phương khó dung hòa với khẳng định rằng du lịch thực sự có trách nhiệm là không thể",
+            "en": "Attempts by tourists in recent years to protect local culture and environments sit uneasily with the claim that being a responsible tourist is impossible.",
+            "vi": "Những nỗ lực của du khách trong những năm gần đây nhằm bảo vệ văn hóa và môi trường địa phương khó dung hòa với khẳng định rằng không thể là một du khách có trách nhiệm.",
+            "idea": "Diễn đạt lại đề: nỗ lực bảo vệ văn hóa, môi trường khó dung hòa với khẳng định không thể là du khách có trách nhiệm",
             "words": [
               "protect local culture",
-              "genuinely responsible tourism"
+              "being a responsible tourist"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Attempts by [nội dung] in recent years to protect local [nội dung] and environments sit uneasily with the claim that genuinely responsible [nội dung] is impossible."
+            "structure": "Attempts by [nội dung] in recent years to protect local [nội dung] and environments sit uneasily with the claim that being a responsible [nội dung] is impossible."
           },
           "intro2": {
             "section": "intro",
@@ -30816,16 +30823,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Attempts by tourists in recent years to protect local culture and environments sit uneasily with the claim that genuinely responsible tourism is impossible.",
-            "vi": "Những nỗ lực của du khách trong những năm gần đây nhằm bảo vệ văn hóa và môi trường địa phương khó dung hòa với khẳng định rằng du lịch thực sự có trách nhiệm là không thể.",
-            "idea": "Diễn đạt lại đề: Những nỗ lực của du khách trong những năm gần đây nhằm bảo vệ văn hóa và môi trường địa phương khó dung hòa với khẳng định rằng du lịch thực sự có trách nhiệm là không thể",
+            "en": "Attempts by tourists in recent years to protect local culture and environments sit uneasily with the claim that being a responsible tourist is impossible.",
+            "vi": "Những nỗ lực của du khách trong những năm gần đây nhằm bảo vệ văn hóa và môi trường địa phương khó dung hòa với khẳng định rằng không thể là một du khách có trách nhiệm.",
+            "idea": "Diễn đạt lại đề: nỗ lực bảo vệ văn hóa, môi trường khó dung hòa với khẳng định không thể là du khách có trách nhiệm",
             "words": [
               "protect local culture",
-              "genuinely responsible tourism"
+              "being a responsible tourist"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Attempts by [nội dung] in recent years to protect local [nội dung] and environments sit uneasily with the claim that genuinely responsible [nội dung] is impossible."
+            "structure": "Attempts by [nội dung] in recent years to protect local [nội dung] and environments sit uneasily with the claim that being a responsible [nội dung] is impossible."
           },
           "intro2": {
             "section": "intro",
@@ -31281,16 +31288,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Attempts by tourists in recent years to protect local culture and environments sit uneasily with the claim that genuinely responsible tourism is impossible.",
-            "vi": "Những nỗ lực của du khách trong những năm gần đây nhằm bảo vệ văn hóa và môi trường địa phương khó dung hòa với khẳng định rằng du lịch thực sự có trách nhiệm là không thể.",
-            "idea": "Diễn đạt lại đề: Những nỗ lực của du khách trong những năm gần đây nhằm bảo vệ văn hóa và môi trường địa phương khó dung hòa với khẳng định rằng du lịch thực sự có trách nhiệm là không thể",
+            "en": "Attempts by tourists in recent years to protect local culture and environments sit uneasily with the claim that being a responsible tourist is impossible.",
+            "vi": "Những nỗ lực của du khách trong những năm gần đây nhằm bảo vệ văn hóa và môi trường địa phương khó dung hòa với khẳng định rằng không thể là một du khách có trách nhiệm.",
+            "idea": "Diễn đạt lại đề: nỗ lực bảo vệ văn hóa, môi trường khó dung hòa với khẳng định không thể là du khách có trách nhiệm",
             "words": [
               "protect local culture",
-              "genuinely responsible tourism"
+              "being a responsible tourist"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Attempts by [nội dung] in recent years to protect local [nội dung] and environments sit uneasily with the claim that genuinely responsible [nội dung] is impossible."
+            "structure": "Attempts by [nội dung] in recent years to protect local [nội dung] and environments sit uneasily with the claim that being a responsible [nội dung] is impossible."
           },
           "intro2": {
             "section": "intro",
@@ -31718,16 +31725,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Attempts by tourists in recent years to protect local culture and environments sit uneasily with the claim that genuinely responsible tourism is impossible.",
-            "vi": "Những nỗ lực của du khách trong những năm gần đây nhằm bảo vệ văn hóa và môi trường địa phương khó dung hòa với khẳng định rằng du lịch thực sự có trách nhiệm là không thể.",
-            "idea": "Diễn đạt lại đề: Những nỗ lực của du khách trong những năm gần đây nhằm bảo vệ văn hóa và môi trường địa phương khó dung hòa với khẳng định rằng du lịch thực sự có trách nhiệm là không thể",
+            "en": "Attempts by tourists in recent years to protect local culture and environments sit uneasily with the claim that being a responsible tourist is impossible.",
+            "vi": "Những nỗ lực của du khách trong những năm gần đây nhằm bảo vệ văn hóa và môi trường địa phương khó dung hòa với khẳng định rằng không thể là một du khách có trách nhiệm.",
+            "idea": "Diễn đạt lại đề: nỗ lực bảo vệ văn hóa, môi trường khó dung hòa với khẳng định không thể là du khách có trách nhiệm",
             "words": [
               "protect local culture",
-              "genuinely responsible tourism"
+              "being a responsible tourist"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Attempts by [nội dung] in recent years to protect local [nội dung] and environments sit uneasily with the claim that genuinely responsible [nội dung] is impossible."
+            "structure": "Attempts by [nội dung] in recent years to protect local [nội dung] and environments sit uneasily with the claim that being a responsible [nội dung] is impossible."
           },
           "intro2": {
             "section": "intro",
@@ -32234,16 +32241,16 @@
           "primary": {
             "b1s1": {
               "section": "body1",
-              "en": "Young people who commit serious crimes should be punished in the same way as adults who commit serious crimes.",
-              "vi": "Người trẻ phạm tội nghiêm trọng nên bị phạt giống như người trưởng thành phạm tội nghiêm trọng.",
-              "idea": "Luận điểm chính: Người trẻ phạm tội nghiêm trọng nên bị phạt giống như người trưởng thành phạm tội nghiêm trọng (ý chính)",
+              "en": "The strongest reason is justice for victims: the harm of a serious crime does not become smaller because the offender is young.",
+              "vi": "Lý do mạnh nhất là công lý cho nạn nhân: tổn hại của một tội nghiêm trọng không trở nên nhỏ hơn vì người phạm tội còn trẻ.",
+              "idea": "Luận điểm chính: công lý cho nạn nhân; tổn hại không nhỏ đi vì tuổi người phạm tội",
               "words": [
-                "Young people who commit serious crimes",
-                "punished in the same way as adults"
+                "justice for victims",
+                "harm of a serious crime does not become smaller"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Young people who commit serious crimes should be punished in the same way as [nội dung] who commit serious [nội dung]."
+              "structure": "The strongest reason is justice for victims: the harm of a serious crime does not become smaller because the [nội dung] is young."
             },
             "b1s2": {
               "section": "body1",
@@ -32299,16 +32306,16 @@
           "g7_n25_de37_agree_body1_alternative": {
             "b1s1": {
               "section": "body1",
-              "en": "Young people who commit serious crimes should be punished in the same way as adults who commit serious crimes.",
-              "vi": "Người trẻ phạm tội nghiêm trọng nên bị phạt giống như người trưởng thành phạm tội nghiêm trọng.",
-              "idea": "Luận điểm chính: Người trẻ phạm tội nghiêm trọng nên bị phạt giống như người trưởng thành phạm tội nghiêm trọng (ý chính)",
+              "en": "The strongest reason is justice for victims: the harm of a serious crime does not become smaller because the offender is young.",
+              "vi": "Lý do mạnh nhất là công lý cho nạn nhân: tổn hại của một tội nghiêm trọng không trở nên nhỏ hơn vì người phạm tội còn trẻ.",
+              "idea": "Luận điểm chính: công lý cho nạn nhân; tổn hại không nhỏ đi vì tuổi người phạm tội",
               "words": [
-                "Young people who commit serious crimes",
-                "punished in the same way as adults"
+                "justice for victims",
+                "harm of a serious crime does not become smaller"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Young people who commit serious crimes should be punished in the same way as [nội dung] who commit serious [nội dung]."
+              "structure": "The strongest reason is justice for victims: the harm of a serious crime does not become smaller because the [nội dung] is young."
             },
             "b1s2": {
               "section": "body1",
@@ -32366,16 +32373,16 @@
           "g7_n25_de37_agree_body2_primary": {
             "b2s1": {
               "section": "body2",
-              "en": "Society also has a legitimate interest in applying the same punishment to young people who commit serious crimes as to adults who commit them.",
-              "vi": "Xã hội cũng có lợi ích chính đáng trong việc áp dụng cùng mức phạt cho người trẻ phạm tội nghiêm trọng như cho người trưởng thành phạm tội đó.",
-              "idea": "Luận điểm chính: Xã hội cũng có lợi ích chính đáng trong việc áp dụng cùng mức phạt cho người trẻ phạm tội nghiêm trọng như cho người trưởng thành phạm tội đó (ý chính)",
+              "en": "A second reason is consistency and public protection: applying the same punishment to a young offender as to an adult treats equally serious harm equally and, where custody follows, protects the public.",
+              "vi": "Lý do thứ hai là tính nhất quán và bảo vệ cộng đồng: áp dụng cùng mức phạt cho người phạm tội trẻ như cho người trưởng thành là đối xử bình đẳng với tổn hại nghiêm trọng như nhau và, khi có giam giữ, bảo vệ cộng đồng.",
+              "idea": "Luận điểm chính: nhất quán và bảo vệ cộng đồng; cùng mức phạt cho tổn hại nghiêm trọng như nhau",
               "words": [
-                "applying the same punishment to young people who commit serious crimes",
-                "as to adults who commit them"
+                "consistency and public protection",
+                "applying the same punishment to a young offender"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Society also has a legitimate interest in applying the same [nội dung] to young people who commit serious [nội dung] as to adults who commit them."
+              "structure": "A second reason is consistency and public protection: applying the same punishment to a young [nội dung] as to an adult treats equally serious harm equally and, where custody follows, protects the public."
             },
             "b2s2": {
               "section": "body2",
@@ -32433,16 +32440,16 @@
           "g7_n25_de37_agree_body2_alternative": {
             "b2s1": {
               "section": "body2",
-              "en": "Society also has a legitimate interest in applying the same punishment to young people who commit serious crimes as to adults who commit them.",
-              "vi": "Xã hội cũng có lợi ích chính đáng trong việc áp dụng cùng mức phạt cho người trẻ phạm tội nghiêm trọng như cho người trưởng thành phạm tội đó.",
-              "idea": "Luận điểm chính: Xã hội cũng có lợi ích chính đáng trong việc áp dụng cùng mức phạt cho người trẻ phạm tội nghiêm trọng như cho người trưởng thành phạm tội đó (ý chính)",
+              "en": "A second reason is consistency and public protection: applying the same punishment to a young offender as to an adult treats equally serious harm equally and, where custody follows, protects the public.",
+              "vi": "Lý do thứ hai là tính nhất quán và bảo vệ cộng đồng: áp dụng cùng mức phạt cho người phạm tội trẻ như cho người trưởng thành là đối xử bình đẳng với tổn hại nghiêm trọng như nhau và, khi có giam giữ, bảo vệ cộng đồng.",
+              "idea": "Luận điểm chính: nhất quán và bảo vệ cộng đồng; cùng mức phạt cho tổn hại nghiêm trọng như nhau",
               "words": [
-                "applying the same punishment to young people who commit serious crimes",
-                "as to adults who commit them"
+                "consistency and public protection",
+                "applying the same punishment to a young offender"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Society also has a legitimate interest in applying the same [nội dung] to young people who commit serious [nội dung] as to adults who commit them."
+              "structure": "A second reason is consistency and public protection: applying the same punishment to a young [nội dung] as to an adult treats equally serious harm equally and, where custody follows, protects the public."
             },
             "b2s2": {
               "section": "body2",
@@ -33864,7 +33871,7 @@
               ],
               "mark": "S4",
               "title": "Hệ quả",
-              "structure": "Where supervised practice remains available, that interval gives young [nội dung] to encounter difficult situations with [nội dung] able to intervene or explain what to do."
+              "structure": "Where supervised practice remains available, that interval gives young people [nội dung] to encounter difficult situations with [nội dung] able to intervene or explain what to do."
             },
             "b1g7_de38_body1_g7_full_development_illustration": {
               "section": "body1",
@@ -36091,7 +36098,7 @@
               "idea": "Yêu cầu phổ quát khiến chuẩn bị phổ quát",
               "words": [
                 "Requiring every beginner to pass it",
-                "preparation universal"
+                "makes preparation universal"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -36654,16 +36661,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Overall, I completely disagree that cyclists should be required to pass a test, because safer infrastructure and shared education address risks without adding an entry condition for cycling.",
-            "vi": "Nhìn chung, tôi hoàn toàn không đồng ý rằng người đi xe đạp nên phải vượt qua bài kiểm tra, vì hạ tầng an toàn và giáo dục chung xử lý rủi ro mà không thêm điều kiện tham gia đi xe đạp.",
-            "idea": "Khép lập luận: Nhìn chung, tôi hoàn toàn không đồng ý rằng người đi xe đạp nên phải vượt qua bài kiểm tra, vì hạ tầng an toàn và giáo dục chung xử lý rủi ro mà không thêm điều kiện tham gia đi xe đạp",
+            "en": "Overall, I completely disagree that cyclists should be required to pass a test, because safer infrastructure and measures addressing dangerous road-user behaviour address risks without adding an entry condition for cycling.",
+            "vi": "Nhìn chung, tôi hoàn toàn không đồng ý rằng người đi xe đạp nên phải vượt qua bài kiểm tra, vì hạ tầng an toàn hơn và biện pháp xử lý hành vi nguy hiểm của người tham gia giao thông xử lý rủi ro mà không thêm điều kiện tham gia đi xe đạp.",
+            "idea": "Khép lập luận: hạ tầng an toàn và xử lý hành vi nguy hiểm thay cho điều kiện kiểm tra",
             "words": [
               "completely disagree",
-              "safer infrastructure and shared education"
+              "safer infrastructure and measures addressing dangerous road-user behaviour"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Overall, I completely disagree that cyclists should be required to pass a test, because safer [nội dung] and shared [nội dung] address risks without adding an [nội dung] for cycling."
+            "structure": "Overall, I completely disagree that cyclists should be required to pass a test, because safer [nội dung] and measures addressing dangerous road-user behaviour address risks without adding an [nội dung] for cycling."
           }
         },
         "route_labels": {
@@ -37280,7 +37287,7 @@
               "vi": "Người dùng hiện đại có thể tìm kiếm hàng triệu nguồn tài liệu số, sách điện tử và cơ sở dữ liệu học thuật ngay tại nhà.",
               "idea": "Lý do trực tiếp: Người dùng hiện đại có thể tìm kiếm hàng triệu nguồn tài liệu số, sách điện tử và cơ sở dữ liệu học thuật ngay tại nhà",
               "words": [
-                "Modern users",
+                "search millions of digital sources",
                 "academic databases"
               ],
               "mark": "S2",
@@ -37314,8 +37321,8 @@
             "b2p2_de40_view_b_stronger_body2_g7_10_alt_cons1": {
               "section": "body2",
               "en": "Up-to-date online guidance can also help residents respond quickly when rules change, such as finding new recycling arrangements without waiting for a printed leaflet.",
-              "vi": "Hướng dẫn trực tuyến cập nhật cũng có thể giúp cư dân phản ứng nhanh khi quy định thay đổi, chẳng hạn như tìm được quy định tái chế mới mà không cần chờ tờ rơi in.",
-              "idea": "Hệ quả: Hướng dẫn trực tuyến cập nhật cũng có thể giúp cư dân phản ứng nhanh khi quy định thay đổi, chẳng hạn như tìm được quy định tái chế mới mà không cần chờ tờ rơi in",
+              "vi": "Hướng dẫn trực tuyến cập nhật cũng có thể giúp cư dân phản ứng nhanh khi quy định thay đổi, chẳng hạn như tìm được cách sắp xếp tái chế mới mà không cần chờ tờ rơi in.",
+              "idea": "Hệ quả: hướng dẫn trực tuyến giúp phản ứng nhanh khi quy định đổi, như cách sắp xếp tái chế mới",
               "words": [
                 "Up-to-date online guidance",
                 "respond quickly"
@@ -40747,7 +40754,7 @@
               "vi": "Bằng cách hạn chế mở rộng ra ngoài, các thành phố nhỏ gọn cũng có thể rút ngắn hành trình đi làm và đi học, giảm thời gian cư dân phải ngồi trong kẹt xe mỗi ngày.",
               "idea": "Hệ quả: Bằng cách hạn chế mở rộng ra ngoài, các thành phố nhỏ gọn cũng có thể rút ngắn hành trình đi làm và đi học, giảm thời gian cư dân phải ngồi trong kẹt xe mỗi ngày",
               "words": [
-                "journeys to work and school shorter"
+                "keep journeys to work and school shorter"
               ],
               "mark": "S6",
               "title": "Hệ quả",
@@ -41925,7 +41932,7 @@
               "vi": "Một trò tiêu khiển mà sự vắng mặt của nó vẫn để các thể chế thiết yếu nguyên vẹn, và lợi ích của nó hoạt động khác thay thế được, là giải trí cho người yêu thích chứ không phải vai trò quan trọng trong xã hội.",
               "idea": "Ý nghĩa rộng hơn: Một trò tiêu khiển mà sự vắng mặt của nó vẫn để các thể chế thiết yếu nguyên vẹn, và lợi ích của nó hoạt động khác thay thế được, là giải trí cho người yêu thích chứ không phải vai trò quan trọng trong xã hội",
               "words": [
-                "essential institutions intact",
+                "leave essential institutions intact",
                 "leisure for its enthusiasts"
               ],
               "mark": "S5",
@@ -46565,7 +46572,7 @@
               "vi": "Những biện pháp này có thể giúp các lựa chọn lành mạnh trở nên khả thi hơn bằng cách giảm chi phí hoặc cải thiện hiểu biết của người dân về thực phẩm.",
               "idea": "Hệ quả: Những biện pháp này có thể giúp các lựa chọn lành mạnh trở nên khả thi hơn bằng cách giảm chi phí hoặc cải thiện hiểu biết của người dân về thực phẩm (ý chính)",
               "words": [
-                "healthier choices more realistic"
+                "make healthier choices more realistic"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -46627,7 +46634,7 @@
               "vi": "Những biện pháp này có thể giúp các lựa chọn lành mạnh trở nên khả thi hơn bằng cách giảm chi phí hoặc cải thiện hiểu biết của người dân về thực phẩm.",
               "idea": "Hệ quả: Những biện pháp này có thể giúp các lựa chọn lành mạnh trở nên khả thi hơn bằng cách giảm chi phí hoặc cải thiện hiểu biết của người dân về thực phẩm (ý chính)",
               "words": [
-                "healthier choices more realistic"
+                "make healthier choices more realistic"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -47345,7 +47352,7 @@
               "vi": "Chính sách nhà nước hiệu quả nhất khi khiến lựa chọn thực phẩm bổ dưỡng có chi phí hợp lý và dễ nhận biết hơn, qua đó để mỗi người có những lựa chọn thực tế mà họ có thể duy trì hằng ngày.",
               "idea": "Tổng hợp hai phía: Chính sách nhà nước hiệu quả nhất khi khiến lựa chọn thực phẩm bổ dưỡng có chi phí hợp lý và dễ nhận biết hơn, qua đó để mỗi người có những lựa chọn thực tế mà họ có thể duy trì hằng ngày",
               "words": [
-                "nutritious options affordable"
+                "makes nutritious options affordable"
               ],
               "mark": "S6",
               "title": "Tổng hợp hai phía",
@@ -47395,7 +47402,7 @@
               "vi": "Những biện pháp này có thể giúp các lựa chọn lành mạnh trở nên khả thi hơn bằng cách giảm chi phí hoặc cải thiện hiểu biết của người dân về thực phẩm.",
               "idea": "Hệ quả: Những biện pháp này có thể giúp các lựa chọn lành mạnh trở nên khả thi hơn bằng cách giảm chi phí hoặc cải thiện hiểu biết của người dân về thực phẩm (ý chính)",
               "words": [
-                "healthier choices more realistic"
+                "make healthier choices more realistic"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -47419,7 +47426,7 @@
               "vi": "Chính sách nhà nước hiệu quả nhất khi khiến lựa chọn thực phẩm bổ dưỡng có chi phí hợp lý và dễ nhận biết hơn, qua đó để mỗi người có những lựa chọn thực tế mà họ có thể duy trì hằng ngày.",
               "idea": "Tổng hợp hai phía: Chính sách nhà nước hiệu quả nhất khi khiến lựa chọn thực phẩm bổ dưỡng có chi phí hợp lý và dễ nhận biết hơn, qua đó để mỗi người có những lựa chọn thực tế mà họ có thể duy trì hằng ngày",
               "words": [
-                "nutritious options affordable"
+                "makes nutritious options affordable"
               ],
               "mark": "S6",
               "title": "Tổng hợp hai phía",
@@ -51024,7 +51031,7 @@
               "vi": "Nhắn tin và thư điện tử giúp mọi người dễ tiếp tục trò chuyện với người ở xa ngay trong những khoảng thời gian ít ỏi mà cả gia đình có mặt cùng nhau.",
               "idea": "Cơ chế: Nhắn tin và thư điện tử giúp mọi người dễ tiếp tục trò chuyện với người ở xa ngay trong những khoảng thời gian ít ỏi mà cả gia đình có mặt cùng nhau (ý chính)",
               "words": [
-                "in person"
+                "continue conversations with absent contacts"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -51048,7 +51055,7 @@
               "vi": "Chẳng hạn, hai cha mẹ làm lệch ca có thể dành phần lớn bữa ăn chung duy nhất để trả lời các cuộc trò chuyện riêng và không tìm được lúc thích hợp để bàn kế hoạch cho cả tuần.",
               "idea": "Minh họa: Hai cha mẹ làm lệch ca có thể dành phần lớn bữa ăn chung duy nhất để trả lời các cuộc trò chuyện riêng và không tìm được lúc thích hợp để bàn kế hoạch cho cả tuần",
               "words": [
-                "shared meal"
+                "spend much of their one shared meal answering separate chats"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -51391,7 +51398,7 @@
           "body1": {
             "primary": "Chính — con người có thể bỏ lỡ tín hiệu cảm xúc và phản hồi kém tinh tế hơn với người xung quanh",
             "g7_full_development": "Thay thế 1 — người nói có thể hiểu việc mất tập trung đó là dấu hiệu cho thấy lời mình nói không được coi trọng",
-            "g7_full_shared_time": "Thay thế 2 — thiết bị di động giúp mọi người dễ tiếp tục trò chuyện với người ở xa ngay trong những khoảng thời gian ít ỏi mà cả gia đình có mặt cùng nhau"
+            "g7_full_shared_time": "Thay thế 2 — nhắn tin và thư điện tử giúp tiếp tục trò chuyện với người ở xa ngay trong khoảng thời gian ít ỏi cả gia đình có mặt cùng nhau"
           },
           "body2": {
             "primary": "Chính — mỗi lần chuyển đổi làm gián đoạn mạch tư duy cần thiết cho một nhiệm vụ khó",
@@ -52122,7 +52129,7 @@
               "idea": "Mở rộng gây ô nhiễm hại sinh kế người nghèo",
               "words": [
                 "deforestation and pollution",
-                "depend for their livelihoods"
+                "resources on which poor communities depend for their livelihoods"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -52202,7 +52209,7 @@
               "idea": "Luận điểm chính: Mở rộng kinh tế dựa trên phá rừng và ô nhiễm có thể làm tổn hại những tài nguyên mà các cộng đồng nghèo dựa vào để mưu sinh",
               "words": [
                 "deforestation and pollution",
-                "depend for their livelihoods"
+                "resources on which poor communities depend for their livelihoods"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -52266,7 +52273,7 @@
               "idea": "Luận điểm chính: Mở rộng kinh tế dựa trên phá rừng và ô nhiễm có thể làm tổn hại những tài nguyên mà các cộng đồng nghèo dựa vào để mưu sinh",
               "words": [
                 "deforestation and pollution",
-                "depend for their livelihoods"
+                "resources on which poor communities depend for their livelihoods"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -52851,7 +52858,7 @@
               "idea": "Tăng trưởng phá tài nguyên sinh kế người nghèo",
               "words": [
                 "deforestation and pollution",
-                "depend for their livelihoods"
+                "resources on which poor communities depend for their livelihoods"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -52920,7 +52927,7 @@
               "idea": "Tăng trưởng phá tài nguyên sinh kế người nghèo",
               "words": [
                 "deforestation and pollution",
-                "depend for their livelihoods"
+                "resources on which poor communities depend for their livelihoods"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -52988,7 +52995,7 @@
               "idea": "Tăng trưởng phá tài nguyên sinh kế người nghèo",
               "words": [
                 "deforestation and pollution",
-                "depend for their livelihoods"
+                "resources on which poor communities depend for their livelihoods"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -53623,7 +53630,7 @@
               "idea": "Tăng trưởng tài trợ nghiên cứu/thiết bị sạch hơn",
               "words": [
                 "finances the research",
-                "each unit of output cleaner"
+                "make each unit of output cleaner"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -54117,8 +54124,8 @@
               "vi": "Tôi tin rằng tăng cường tiếp xúc thương mại và văn hóa phần lớn là tích cực vì nó làm phong phú xã hội và tạo cơ hội mới.",
               "idea": "Tăng cường tiếp xúc thương mại và văn hóa phần lớn là tích cực vì nó làm phong phú xã hội và tạo cơ hội mới",
               "words": [
-                "cultural contact",
-                "new opportunities"
+                "increased business and cultural contact is largely positive",
+                "creates new opportunities"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -55314,16 +55321,17 @@
             },
             "b2s3": {
               "section": "body2",
-              "en": "A single legal system covering trade, contracts and intellectual property would replace conflicting national rules with one set of standards, reducing disputes and facilitating international cooperation.",
-              "vi": "Một hệ thống pháp luật duy nhất bao phủ thương mại, hợp đồng và sở hữu trí tuệ sẽ thay các quy tắc quốc gia xung đột bằng một bộ tiêu chuẩn chung, làm giảm tranh chấp và tạo thuận lợi cho hợp tác quốc tế.",
-              "idea": "Cơ chế: Một hệ thống pháp luật duy nhất bao phủ thương mại, hợp đồng và sở hữu trí tuệ sẽ thay các quy tắc quốc gia xung đột bằng một bộ tiêu chuẩn chung, làm giảm tranh chấp và tạo thuận lợi cho hợp tác quốc tế",
+              "en": "A single legal system covering trade, contracts, intellectual property and basic human rights would replace conflicting national rules with one set of standards, reducing disputes and facilitating international cooperation.",
+              "vi": "Một hệ thống pháp luật duy nhất bao phủ thương mại, hợp đồng, sở hữu trí tuệ và quyền con người cơ bản sẽ thay các quy tắc quốc gia xung đột bằng một bộ tiêu chuẩn chung, làm giảm tranh chấp và tạo thuận lợi cho hợp tác quốc tế.",
+              "idea": "Cơ chế: hệ thống duy nhất gồm thương mại, hợp đồng, sở hữu trí tuệ, quyền con người cơ bản; một bộ tiêu chuẩn chung",
               "words": [
                 "A single legal system",
+                "basic human rights",
                 "one set of standards"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "A single legal [nội dung] covering [nội dung], contracts and intellectual [nội dung] would replace conflicting national rules with [nội dung] set of standards, reducing disputes and facilitating international [nội dung]."
+              "structure": "A single legal [nội dung] covering [nội dung], contracts, intellectual [nội dung] and basic human rights would replace conflicting national rules with [nội dung] set of standards, reducing disputes and facilitating international [nội dung]."
             },
             "b2s4": {
               "section": "body2",
@@ -60910,7 +60918,7 @@
               "idea": "Phim/bản ghi làm bối cảnh và sinh hoạt quá khứ hiện rõ để học",
               "words": [
                 "make settings, activities and social interaction visible",
-                "settings, activities and social interaction"
+                "make settings, activities and social interaction visible"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -60976,7 +60984,7 @@
               "idea": "Phim/bản ghi làm bối cảnh và sinh hoạt quá khứ hiện rõ để học",
               "words": [
                 "make settings, activities and social interaction visible",
-                "settings, activities and social interaction"
+                "make settings, activities and social interaction visible"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -61039,7 +61047,7 @@
               "idea": "Phim/bản ghi làm bối cảnh và sinh hoạt quá khứ hiện rõ để học",
               "words": [
                 "make settings, activities and social interaction visible",
-                "settings, activities and social interaction"
+                "make settings, activities and social interaction visible"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -61115,7 +61123,7 @@
             "vi": "Dù thừa nhận tư liệu viết có thể lưu giữ chi tiết mà phim bỏ qua, tôi phần lớn đồng ý rằng phim và bản ghi hình là phương tiện học tốt hơn về đời sống quá khứ vì chúng làm rõ không gian, hoạt động và tương tác xã hội bằng hình ảnh.",
             "idea": "Lập trường của bài: Dù thừa nhận tư liệu viết có thể lưu giữ chi tiết mà phim bỏ qua, tôi phần lớn đồng ý rằng phim và bản ghi hình là phương tiện học tốt hơn về đời sống quá khứ vì chúng làm rõ không gian, hoạt động và tương tác xã hội bằng hình ảnh",
             "words": [
-              "social interaction visible"
+              "make settings, activities and social interaction visible"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -63364,16 +63372,16 @@
             },
             "b1s5": {
               "section": "body1",
-              "en": "A worker who remains unemployed for several months may face financial pressure, loss of routine, and increasing social isolation at the same time.",
-              "vi": "Một người thất nghiệp trong nhiều tháng có thể đồng thời chịu áp lực tài chính, mất nhịp sinh hoạt và ngày càng bị cô lập xã hội.",
-              "idea": "Minh họa: Một người thất nghiệp trong nhiều tháng có thể đồng thời chịu áp lực tài chính, mất nhịp sinh hoạt và ngày càng bị cô lập xã hội",
+              "en": "For example, a worker who remains unemployed for several months may face financial pressure, loss of routine, and increasing social isolation at the same time.",
+              "vi": "Ví dụ, một người thất nghiệp trong nhiều tháng có thể đồng thời chịu áp lực tài chính, mất nhịp sinh hoạt và ngày càng bị cô lập xã hội.",
+              "idea": "Minh họa: thất nghiệp nhiều tháng đồng thời chịu áp lực tài chính, mất nhịp sinh hoạt, cô lập xã hội",
               "words": [
                 "financial pressure",
                 "social isolation"
               ],
               "mark": "S5",
               "title": "Minh họa",
-              "structure": "A [nội dung] who remains unemployed for several months may face financial [nội dung], [nội dung] of [nội dung], and increasing social [nội dung] at the same [nội dung]."
+              "structure": "For example, a [nội dung] who remains unemployed for several months may face financial [nội dung], [nội dung] of [nội dung], and increasing social [nội dung] at the same [nội dung]."
             }
           },
           "g7_n10_employment_income": {
@@ -63666,11 +63674,12 @@
               "vi": "Thất nghiệp có thể cho người lao động cơ hội hoàn thành khóa đào tạo chuyên sâu khó theo học khi làm toàn thời gian.",
               "idea": "Cơ chế: Thất nghiệp có thể cho người lao động cơ hội hoàn thành khóa đào tạo chuyên sâu khó theo học khi làm toàn thời gian (ý chính)",
               "words": [
+                "give someone time",
                 "full-time schedule"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "Being unemployed can give [nội dung] to complete intensive training that a [nội dung] makes impractical."
+              "structure": "Being unemployed can give someone [nội dung] to complete intensive training that a [nội dung] makes impractical."
             },
             "b2g7_n10_de61_largely_agree_body2_unemployment_reskill_s4": {
               "section": "body2",
@@ -63918,11 +63927,12 @@
               "vi": "Một thời gian không đi làm đã chuẩn bị tài chính có thể cho người lao động cơ hội hoàn thành khóa đào tạo chuyên sâu khó theo học khi làm toàn thời gian.",
               "idea": "Cơ chế: Một thời gian không đi làm đã chuẩn bị tài chính có thể cho người lao động cơ hội hoàn thành khóa đào tạo chuyên sâu khó theo học khi làm toàn thời gian (ý chính)",
               "words": [
+                "give someone time",
                 "full-time schedule"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "A financially planned [nội dung] without work can give [nội dung] to complete intensive training that a [nội dung] makes impractical."
+              "structure": "A financially planned [nội dung] without work can give someone [nội dung] to complete intensive training that a [nội dung] makes impractical."
             },
             "b1g7_n10_de61_largely_disagree_body1_unemployment_reskill_s4": {
               "section": "body1",
@@ -66707,16 +66717,16 @@
             },
             "b2_synthesis_c": {
               "section": "body2",
-              "en": "The same rule applies at home and abroad: urgent domestic need competes on severity and urgency alone, with no home-first reserve and no withholding of life-saving help from a more severe crisis abroad solely because its victims live elsewhere.",
-              "vi": "Cùng một nguyên tắc áp dụng trong và ngoài nước: nhu cầu cấp bách trong nước được xét chỉ theo mức nghiêm trọng và cấp bách, không có phần dự trữ ưu tiên trong nước và không từ chối hỗ trợ cứu mạng cho khủng hoảng nghiêm trọng hơn ở nước ngoài chỉ vì nạn nhân sống ở nơi khác.",
-              "idea": "Một nguyên tắc duy nhất: nghiêm trọng và cấp bách, không ưu tiên trong nước",
+              "en": "The two funds follow different rules: the domestic reserve is not raided for ordinary overseas projects, however worthy, but the emergency fund is released by severity of threat to life, so a famine or flood abroad can claim it ahead of non-urgent spending at home.",
+              "vi": "Hai quỹ tuân theo hai nguyên tắc khác nhau: phần dự trữ trong nước không bị rút cho các dự án thường xuyên ở nước ngoài, dù xứng đáng đến đâu, nhưng quỹ khẩn cấp được giải ngân theo mức đe dọa tính mạng, nên nạn đói hay lũ lụt ở nước ngoài có thể được ưu tiên hơn chi tiêu không cấp bách trong nước.",
+              "idea": "Tích hợp hai quỹ: dự trữ trong nước không rút cho dự án thường xuyên nước ngoài; quỹ khẩn cấp theo mức đe dọa tính mạng",
               "words": [
-                "severity and urgency alone",
-                "no home-first reserve"
+                "domestic reserve is not raided",
+                "emergency fund is released by severity of threat to life"
               ],
               "mark": "S6",
               "title": "Tổng hợp hai phía",
-              "structure": "The same rule applies at [nội dung] and [nội dung]: urgent domestic need competes on [nội dung] and [nội dung], with no [nội dung] and no withholding of life-saving help from a more [nội dung] abroad solely because its victims live [nội dung]."
+              "structure": "The two funds follow different rules: the domestic reserve is not raided for [nội dung] overseas projects, however worthy, but the emergency fund is released by severity of threat to life, so a famine or flood abroad can claim it ahead of [nội dung] spending at home."
             }
           },
           "g7_n30_de64_integrated_body2_alternative": {
@@ -66784,16 +66794,16 @@
             },
             "b2_synthesis_c": {
               "section": "body2",
-              "en": "The same rule applies at home and abroad: urgent domestic need competes on severity and urgency alone, with no home-first reserve and no withholding of life-saving help from a more severe crisis abroad solely because its victims live elsewhere.",
-              "vi": "Cùng một nguyên tắc áp dụng trong và ngoài nước: nhu cầu cấp bách trong nước được xét chỉ theo mức nghiêm trọng và cấp bách, không có phần dự trữ ưu tiên trong nước và không từ chối hỗ trợ cứu mạng cho khủng hoảng nghiêm trọng hơn ở nước ngoài chỉ vì nạn nhân sống ở nơi khác.",
-              "idea": "Một nguyên tắc duy nhất: nghiêm trọng và cấp bách, không ưu tiên trong nước",
+              "en": "The two funds follow different rules: the domestic reserve is not raided for ordinary overseas projects, however worthy, but the emergency fund is released by severity of threat to life, so a famine or flood abroad can claim it ahead of non-urgent spending at home.",
+              "vi": "Hai quỹ tuân theo hai nguyên tắc khác nhau: phần dự trữ trong nước không bị rút cho các dự án thường xuyên ở nước ngoài, dù xứng đáng đến đâu, nhưng quỹ khẩn cấp được giải ngân theo mức đe dọa tính mạng, nên nạn đói hay lũ lụt ở nước ngoài có thể được ưu tiên hơn chi tiêu không cấp bách trong nước.",
+              "idea": "Tích hợp hai quỹ: dự trữ trong nước không rút cho dự án thường xuyên nước ngoài; quỹ khẩn cấp theo mức đe dọa tính mạng",
               "words": [
-                "severity and urgency alone",
-                "no home-first reserve"
+                "domestic reserve is not raided",
+                "emergency fund is released by severity of threat to life"
               ],
               "mark": "S6",
               "title": "Tổng hợp hai phía",
-              "structure": "The same rule applies at [nội dung] and [nội dung]: urgent domestic need competes on [nội dung] and [nội dung], with no [nội dung] and no withholding of life-saving help from a more [nội dung] abroad solely because its victims live [nội dung]."
+              "structure": "The two funds follow different rules: the domestic reserve is not raided for [nội dung] overseas projects, however worthy, but the emergency fund is released by severity of threat to life, so a famine or flood abroad can claim it ahead of [nội dung] spending at home."
             }
           }
         },
@@ -66813,41 +66823,42 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "Charitable aid should be allocated by one criterion: how great and urgent the need is, wherever the people in need live; nationality should not decide who is helped first.",
-            "vi": "Viện trợ từ thiện nên được phân bổ theo một tiêu chí duy nhất: nhu cầu lớn và cấp bách đến đâu, dù người cần giúp sống ở đâu; quốc tịch không nên quyết định ai được giúp trước.",
-            "idea": "Lập trường của bài: Phân bổ viện trợ theo mức độ lớn và cấp bách của nhu cầu, không theo quốc tịch",
+            "en": "Charities should divide their work by type of need: a protected share should fund continuing local services at home, while a separate emergency fund should cross borders whenever a crisis threatens life and local resources cannot cope.",
+            "vi": "Tổ chức từ thiện nên phân chia công việc theo loại nhu cầu: một phần dự trữ được bảo vệ nên tài trợ các dịch vụ địa phương thường xuyên trong nước, trong khi một quỹ khẩn cấp riêng nên vượt biên giới mỗi khi khủng hoảng đe dọa tính mạng và nguồn lực địa phương không thể ứng phó.",
+            "idea": "Lập trường tích hợp: phần dự trữ trong nước cho dịch vụ thường xuyên; quỹ khẩn cấp riêng xuyên biên giới khi khủng hoảng đe dọa tính mạng",
             "words": [
-              "one criterion",
-              "the need"
+              "protected share",
+              "separate emergency fund should cross borders"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Charitable aid should be allocated by [nội dung]: how [nội dung] and urgent the need is, wherever the [nội dung] in need live; [nội dung] should not decide who is helped first."
+            "structure": "Charities should divide their work by [nội dung] of need: a protected share should fund continuing local [nội dung] at home, while a separate emergency fund should cross borders whenever a crisis threatens [nội dung] and local resources cannot cope."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Charitable resources should therefore go first to people whose need is most severe and urgent, regardless of where they live, because that single criterion, applied at home and abroad alike, is what makes aid charitable.",
-            "vi": "Vì vậy, nguồn lực từ thiện nên đến trước với người có nhu cầu nghiêm trọng và cấp bách nhất, bất kể họ sống ở đâu, vì tiêu chí duy nhất đó, áp dụng như nhau trong và ngoài nước, mới làm cho viện trợ mang tính từ thiện.",
-            "idea": "Kết luận một tiêu chí: nghiêm trọng và cấp bách nhất, bất kể nơi sống",
+            "en": "Charitable aid should therefore be split, not ranked on one scale: continuing local services deserve a protected domestic share, while life-threatening emergencies should draw on a cross-border fund allocated by severity, wherever they occur.",
+            "vi": "Vì vậy, viện trợ từ thiện nên được phân chia, không xếp hạng trên một thang duy nhất: dịch vụ địa phương thường xuyên xứng đáng có phần dự trữ trong nước được bảo vệ, trong khi tình trạng khẩn cấp đe dọa tính mạng nên dùng quỹ xuyên biên giới phân bổ theo mức nghiêm trọng, dù xảy ra ở đâu.",
+            "idea": "Kết luận tích hợp: phân chia viện trợ, không xếp hạng một thang; dự trữ trong nước cho dịch vụ thường xuyên, quỹ xuyên biên giới cho khẩn cấp đe dọa tính mạng",
             "words": [
-              "most severe and urgent",
-              "single criterion"
+              "split, not ranked on one scale",
+              "protected domestic share",
+              "cross-border fund allocated by severity"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Charitable resources should therefore go first to people whose need is most severe and urgent, regardless of where they live, because that single [nội dung], applied at [nội dung] and [nội dung], is what makes aid charitable."
+            "structure": "Charitable aid should therefore be split, not ranked on one scale: continuing local [nội dung] deserve a protected domestic share, while life-threatening [nội dung] should draw on a cross-border fund allocated by severity, wherever they occur."
           }
         },
         "route_labels": {
           "body1": {
-            "primary": "Chính — tập trung ở địa phương có thể giúp tổ chức từ thiện kiểm tra nhu cầu và kết quả dễ hơn nhờ liên hệ trực tiếp giữa người đóng góp với người nhận",
-            "g7_n30_de64_integrated_body1_alternative": "Thay thế — tổ chức địa phương có thể xác định chính xác hơn các hộ bị bỏ sót vì họ thường xuyên liên hệ với dịch vụ cộng đồng"
+            "primary": "Chính — phần dự trữ trong nước: tập trung ở địa phương giúp kiểm tra nhu cầu và kết quả nhờ liên hệ trực tiếp giữa người đóng góp với người nhận",
+            "g7_n30_de64_integrated_body1_alternative": "Thay thế — phần dự trữ trong nước: tổ chức địa phương xác định chính xác hơn các hộ bị bỏ sót nhờ liên hệ với dịch vụ cộng đồng"
           },
           "body2": {
-            "primary": "Chính — cung cấp y tế, thực phẩm và chỗ trú cho người ở vùng khủng hoảng có thể đáp ứng nhu cầu cứu sống mà nguồn lực địa phương không đáp ứng được",
-            "g7_n30_de64_integrated_body2_alternative": "Thay thế — nhu cầu nhân đạo có thể lớn hơn nhiều trong tình trạng khẩn cấp nghiêm trọng ở nước ngoài so với khu vực sống của người quyên góp"
+            "primary": "Chính — quỹ khẩn cấp xuyên biên giới: y tế, thực phẩm, chỗ trú đáp ứng nhu cầu cứu sống mà nguồn lực địa phương không đáp ứng được",
+            "g7_n30_de64_integrated_body2_alternative": "Thay thế — quỹ khẩn cấp xuyên biên giới: nhu cầu nhân đạo trong khẩn cấp nghiêm trọng ở nước ngoài lớn hơn nhiều so với khu vực sống của người quyên góp"
           }
         }
       }
@@ -66875,8 +66886,8 @@
             "b1s2": {
               "section": "body1",
               "en": "A meaningful life encompasses family, friendship, physical health, spiritual well-being, and contribution to community, none of which depend solely on career success.",
-              "vi": "Cuộc sống có ý nghĩa có thể bao gồm gia đình, tình bạn, sức khỏe, đời sống tinh thần và đóng góp cộng đồng; những điều này không chỉ phụ thuộc thành công nghề nghiệp.",
-              "idea": "Lý do trực tiếp: Cuộc sống có ý nghĩa có thể bao gồm gia đình, tình bạn, sức khỏe, đời sống tinh thần và đóng góp cộng đồng; những điều này không chỉ phụ thuộc thành công nghề nghiệp",
+              "vi": "Cuộc sống có ý nghĩa bao gồm gia đình, tình bạn, sức khỏe thể chất, đời sống tinh thần và đóng góp cho cộng đồng; không điều nào trong số đó phụ thuộc duy nhất vào thành công nghề nghiệp.",
+              "idea": "Lý do trực tiếp: gia đình, tình bạn, sức khỏe, đời sống tinh thần, đóng góp cộng đồng; không điều nào phụ thuộc duy nhất vào thành công nghề nghiệp",
               "words": [
                 "physical health",
                 "meaningful life encompasses"
@@ -66940,8 +66951,8 @@
             "b1s2": {
               "section": "body1",
               "en": "A meaningful life encompasses family, friendship, physical health, spiritual well-being, and contribution to community, none of which depend solely on career success.",
-              "vi": "Cuộc sống có ý nghĩa có thể bao gồm gia đình, tình bạn, sức khỏe, đời sống tinh thần và đóng góp cộng đồng; những điều này không chỉ phụ thuộc thành công nghề nghiệp.",
-              "idea": "Lý do trực tiếp: Cuộc sống có ý nghĩa có thể bao gồm gia đình, tình bạn, sức khỏe, đời sống tinh thần và đóng góp cộng đồng; những điều này không chỉ phụ thuộc thành công nghề nghiệp",
+              "vi": "Cuộc sống có ý nghĩa bao gồm gia đình, tình bạn, sức khỏe thể chất, đời sống tinh thần và đóng góp cho cộng đồng; không điều nào trong số đó phụ thuộc duy nhất vào thành công nghề nghiệp.",
+              "idea": "Lý do trực tiếp: gia đình, tình bạn, sức khỏe, đời sống tinh thần, đóng góp cộng đồng; không điều nào phụ thuộc duy nhất vào thành công nghề nghiệp",
               "words": [
                 "physical health",
                 "meaningful life encompasses"
@@ -67359,8 +67370,8 @@
             "b2s2": {
               "section": "body2",
               "en": "A meaningful life encompasses family, friendship, physical health, spiritual well-being, and contribution to community, none of which depend solely on career success.",
-              "vi": "Cuộc sống có ý nghĩa có thể bao gồm gia đình, tình bạn, sức khỏe, đời sống tinh thần và đóng góp cộng đồng; những điều này không chỉ phụ thuộc thành công nghề nghiệp.",
-              "idea": "Lý do trực tiếp: Cuộc sống có ý nghĩa có thể bao gồm gia đình, tình bạn, sức khỏe, đời sống tinh thần và đóng góp cộng đồng; những điều này không chỉ phụ thuộc thành công nghề nghiệp",
+              "vi": "Cuộc sống có ý nghĩa bao gồm gia đình, tình bạn, sức khỏe thể chất, đời sống tinh thần và đóng góp cho cộng đồng; không điều nào trong số đó phụ thuộc duy nhất vào thành công nghề nghiệp.",
+              "idea": "Lý do trực tiếp: gia đình, tình bạn, sức khỏe, đời sống tinh thần, đóng góp cộng đồng; không điều nào phụ thuộc duy nhất vào thành công nghề nghiệp",
               "words": [
                 "physical health",
                 "meaningful life encompasses"
@@ -67425,8 +67436,8 @@
             "b2s2": {
               "section": "body2",
               "en": "A meaningful life encompasses family, friendship, physical health, spiritual well-being, and contribution to community, none of which depend solely on career success.",
-              "vi": "Cuộc sống có ý nghĩa có thể bao gồm gia đình, tình bạn, sức khỏe, đời sống tinh thần và đóng góp cộng đồng; những điều này không chỉ phụ thuộc thành công nghề nghiệp.",
-              "idea": "Lý do trực tiếp: Cuộc sống có ý nghĩa có thể bao gồm gia đình, tình bạn, sức khỏe, đời sống tinh thần và đóng góp cộng đồng; những điều này không chỉ phụ thuộc thành công nghề nghiệp",
+              "vi": "Cuộc sống có ý nghĩa bao gồm gia đình, tình bạn, sức khỏe thể chất, đời sống tinh thần và đóng góp cho cộng đồng; không điều nào trong số đó phụ thuộc duy nhất vào thành công nghề nghiệp.",
+              "idea": "Lý do trực tiếp: gia đình, tình bạn, sức khỏe, đời sống tinh thần, đóng góp cộng đồng; không điều nào phụ thuộc duy nhất vào thành công nghề nghiệp",
               "words": [
                 "physical health",
                 "meaningful life encompasses"
@@ -67562,8 +67573,8 @@
             "b1s2": {
               "section": "body1",
               "en": "A meaningful life encompasses family, friendship, physical health, spiritual well-being, and contribution to community, none of which depend solely on career success.",
-              "vi": "Cuộc sống có ý nghĩa có thể bao gồm gia đình, tình bạn, sức khỏe, đời sống tinh thần và đóng góp cộng đồng; những điều này không chỉ phụ thuộc thành công nghề nghiệp.",
-              "idea": "Lý do trực tiếp: Cuộc sống có ý nghĩa có thể bao gồm gia đình, tình bạn, sức khỏe, đời sống tinh thần và đóng góp cộng đồng; những điều này không chỉ phụ thuộc thành công nghề nghiệp",
+              "vi": "Cuộc sống có ý nghĩa bao gồm gia đình, tình bạn, sức khỏe thể chất, đời sống tinh thần và đóng góp cho cộng đồng; không điều nào trong số đó phụ thuộc duy nhất vào thành công nghề nghiệp.",
+              "idea": "Lý do trực tiếp: gia đình, tình bạn, sức khỏe, đời sống tinh thần, đóng góp cộng đồng; không điều nào phụ thuộc duy nhất vào thành công nghề nghiệp",
               "words": [
                 "physical health",
                 "meaningful life encompasses"
@@ -67627,8 +67638,8 @@
             "b1s2": {
               "section": "body1",
               "en": "A meaningful life encompasses family, friendship, physical health, spiritual well-being, and contribution to community, none of which depend solely on career success.",
-              "vi": "Cuộc sống có ý nghĩa có thể bao gồm gia đình, tình bạn, sức khỏe, đời sống tinh thần và đóng góp cộng đồng; những điều này không chỉ phụ thuộc thành công nghề nghiệp.",
-              "idea": "Lý do trực tiếp: Cuộc sống có ý nghĩa có thể bao gồm gia đình, tình bạn, sức khỏe, đời sống tinh thần và đóng góp cộng đồng; những điều này không chỉ phụ thuộc thành công nghề nghiệp",
+              "vi": "Cuộc sống có ý nghĩa bao gồm gia đình, tình bạn, sức khỏe thể chất, đời sống tinh thần và đóng góp cho cộng đồng; không điều nào trong số đó phụ thuộc duy nhất vào thành công nghề nghiệp.",
+              "idea": "Lý do trực tiếp: gia đình, tình bạn, sức khỏe, đời sống tinh thần, đóng góp cộng đồng; không điều nào phụ thuộc duy nhất vào thành công nghề nghiệp",
               "words": [
                 "physical health",
                 "meaningful life encompasses"
@@ -78239,16 +78250,16 @@
             },
             "b1s3": {
               "section": "body1",
-              "en": "By leveraging e-commerce platforms and social media marketing, businesses can reach audiences far beyond their physical locations.",
-              "vi": "Bằng cách tận dụng nền tảng thương mại điện tử và tiếp thị mạng xã hội, doanh nghiệp có thể tiếp cận khán giả xa hơn nhiều so với địa điểm vật lý.",
-              "idea": "Cơ chế: Bằng cách tận dụng nền tảng thương mại điện tử và tiếp thị mạng xã hội, doanh nghiệp có thể tiếp cận khán giả xa hơn nhiều so với địa điểm vật lý",
+              "en": "Online shops widen distribution by letting customers buy beyond a firm's physical locations, while social media marketing advertises products to audiences who may never visit a shop.",
+              "vi": "Cửa hàng trực tuyến mở rộng phân phối bằng cách cho khách hàng mua vượt khỏi địa điểm vật lý của doanh nghiệp, trong khi tiếp thị mạng xã hội quảng cáo sản phẩm tới khán giả có thể không bao giờ ghé cửa hàng.",
+              "idea": "Cơ chế phân biệt: cửa hàng trực tuyến mở rộng phân phối; mạng xã hội quảng cáo sản phẩm",
               "words": [
-                "social media marketing",
-                "e-commerce platforms"
+                "widen distribution",
+                "social media marketing advertises products"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "By leveraging [nội dung] platforms and social [nội dung] marketing, businesses can reach audiences far beyond their physical locations."
+              "structure": "Online shops widen distribution by letting customers buy beyond a firm's physical [nội dung], while social media marketing advertises products to audiences who may never visit a shop."
             },
             "b1s4": {
               "section": "body1",
@@ -78372,7 +78383,7 @@
               "vi": "Doanh nghiệp cũng có thể tăng doanh số bằng cách đưa sản phẩm đến nơi và thời điểm khách hàng muốn mua.",
               "idea": "Cơ chế: Doanh nghiệp cũng có thể tăng doanh số bằng cách đưa sản phẩm đến nơi và thời điểm khách hàng muốn mua (ý chính)",
               "words": [
-                "making products available"
+                "making products available where and when customers already want to buy them"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -79296,16 +79307,16 @@
           "primary": {
             "b2s1": {
               "section": "body2",
-              "en": "However, I largely disagree that only government action can solve housing shortages, as private sector investment is equally crucial.",
-              "vi": "Tuy nhiên, tôi phần lớn không đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu hụt nhà ở, vì đầu tư khu vực tư nhân cũng quan trọng không kém.",
-              "idea": "Luận điểm chính: Tuy nhiên, tôi phần lớn không đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu hụt nhà ở, vì đầu tư khu vực tư nhân cũng quan trọng không kém",
+              "en": "However, I largely disagree that only government action can solve housing shortages: government should lead on rules and infrastructure, while private investment delivers much of the additional supply.",
+              "vi": "Tuy nhiên, tôi phần lớn không đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu nhà ở: chính phủ nên dẫn dắt về quy tắc và hạ tầng, trong khi đầu tư tư nhân tạo ra phần lớn nguồn cung bổ sung.",
+              "idea": "Luận điểm chính: chính phủ dẫn dắt quy tắc, hạ tầng; đầu tư tư nhân tạo phần lớn nguồn cung bổ sung",
               "words": [
-                "private sector investment",
-                "housing shortages"
+                "only government action can solve housing shortages",
+                "private investment delivers much of the additional supply"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "However, I largely disagree that only government [nội dung] can solve housing shortages, as private [nội dung] investment is equally crucial."
+              "structure": "However, I largely disagree that only government action can solve housing shortages: government should lead on [nội dung] and infrastructure, while private investment delivers much of the additional supply."
             },
             "b2s2": {
               "section": "body2",
@@ -79360,16 +79371,16 @@
           "g7_n19_77_private_finance": {
             "b2s1": {
               "section": "body2",
-              "en": "However, I largely disagree that only government action can solve housing shortages, as private sector investment is equally crucial.",
-              "vi": "Tuy nhiên, tôi phần lớn không đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu hụt nhà ở, vì đầu tư khu vực tư nhân cũng quan trọng không kém.",
-              "idea": "Luận điểm chính: Tuy nhiên, tôi phần lớn không đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu hụt nhà ở, vì đầu tư khu vực tư nhân cũng quan trọng không kém",
+              "en": "However, I largely disagree that only government action can solve housing shortages: government should lead on rules and infrastructure, while private investment delivers much of the additional supply.",
+              "vi": "Tuy nhiên, tôi phần lớn không đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu nhà ở: chính phủ nên dẫn dắt về quy tắc và hạ tầng, trong khi đầu tư tư nhân tạo ra phần lớn nguồn cung bổ sung.",
+              "idea": "Luận điểm chính: chính phủ dẫn dắt quy tắc, hạ tầng; đầu tư tư nhân tạo phần lớn nguồn cung bổ sung",
               "words": [
-                "private sector investment",
-                "housing shortages"
+                "only government action can solve housing shortages",
+                "private investment delivers much of the additional supply"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "However, I largely disagree that only government [nội dung] can solve housing shortages, as private [nội dung] investment is equally crucial."
+              "structure": "However, I largely disagree that only government action can solve housing shortages: government should lead on [nội dung] and infrastructure, while private investment delivers much of the additional supply."
             },
             "b2s2": {
               "section": "body2",
@@ -79423,16 +79434,16 @@
           "g7_n19_77_conversion": {
             "b2s1": {
               "section": "body2",
-              "en": "However, I largely disagree that only government action can solve housing shortages, as private sector investment is equally crucial.",
-              "vi": "Tuy nhiên, tôi phần lớn không đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu hụt nhà ở, vì đầu tư khu vực tư nhân cũng quan trọng không kém.",
-              "idea": "Luận điểm chính: Tuy nhiên, tôi phần lớn không đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu hụt nhà ở, vì đầu tư khu vực tư nhân cũng quan trọng không kém",
+              "en": "However, I largely disagree that only government action can solve housing shortages: government should lead on rules and infrastructure, while private investment delivers much of the additional supply.",
+              "vi": "Tuy nhiên, tôi phần lớn không đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu nhà ở: chính phủ nên dẫn dắt về quy tắc và hạ tầng, trong khi đầu tư tư nhân tạo ra phần lớn nguồn cung bổ sung.",
+              "idea": "Luận điểm chính: chính phủ dẫn dắt quy tắc, hạ tầng; đầu tư tư nhân tạo phần lớn nguồn cung bổ sung",
               "words": [
-                "private sector investment",
-                "housing shortages"
+                "only government action can solve housing shortages",
+                "private investment delivers much of the additional supply"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "However, I largely disagree that only government [nội dung] can solve housing shortages, as private [nội dung] investment is equally crucial."
+              "structure": "However, I largely disagree that only government action can solve housing shortages: government should lead on [nội dung] and infrastructure, while private investment delivers much of the additional supply."
             },
             "b2s2": {
               "section": "body2",
@@ -79500,31 +79511,31 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While government action is essential, I largely disagree that it alone can solve housing shortages, because private developers and community organisations must also supply and manage homes.",
-            "vi": "Dù hành động của chính phủ thiết yếu, tôi phần lớn không đồng ý rằng chỉ mình nó giải quyết được thiếu nhà, vì chủ đầu tư tư nhân và tổ chức cộng đồng cũng phải cung cấp và quản lý nhà ở.",
-            "idea": "Chính phủ thiết yếu nhưng không đủ một mình",
+            "en": "While government action must lead by setting land-use rules and funding infrastructure, I largely disagree that it alone can solve housing shortages, because private developers and community organisations must also supply and manage most of the homes built.",
+            "vi": "Dù hành động của chính phủ phải dẫn dắt bằng cách đặt quy tắc sử dụng đất và tài trợ hạ tầng, tôi phần lớn không đồng ý rằng chỉ mình nó có thể giải quyết thiếu nhà ở, vì nhà phát triển tư nhân và tổ chức cộng đồng cũng phải cung cấp và quản lý hầu hết số nhà được xây.",
+            "idea": "Lập trường của bài: chính phủ dẫn dắt quy tắc đất và hạ tầng nhưng không thể một mình giải quyết thiếu nhà",
             "words": [
-              "largely disagree",
-              "private developers"
+              "government action must lead",
+              "it alone can solve housing shortages"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While government [nội dung] is essential, I largely disagree that it alone can solve housing shortages, because private developers and [nội dung] organisations must also supply and manage homes."
+            "structure": "While government action must lead by setting [nội dung] rules and funding infrastructure, I largely disagree that it alone can solve housing shortages, because private developers and community organisations must also supply and manage most of the homes built."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Overall, I largely disagree that only government action can solve housing shortages: government action is essential, but private developers and community providers are also necessary contributors.",
-            "vi": "Nhìn chung, tôi phần lớn không đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu nhà ở: hành động của chính phủ thiết yếu, nhưng nhà phát triển tư nhân và nhà cung cấp cộng đồng cũng là bên đóng góp cần thiết.",
-            "idea": "Khép lập luận: phần lớn không đồng ý chỉ chính phủ giải quyết được thiếu nhà; tư nhân và cộng đồng cũng cần thiết",
+            "en": "Overall, I largely disagree that only government action can solve housing shortages: government must lead on land, infrastructure and affordability rules, but private developers and community providers are also necessary to deliver the homes.",
+            "vi": "Nhìn chung, tôi phần lớn không đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu nhà ở: chính phủ phải dẫn dắt về đất đai, hạ tầng và quy tắc giá phải chăng, nhưng nhà phát triển tư nhân và nhà cung cấp cộng đồng cũng cần thiết để tạo ra nhà ở.",
+            "idea": "Khép lập luận: chính phủ dẫn dắt đất, hạ tầng, quy tắc giá; tư nhân và cộng đồng tạo nhà ở",
             "words": [
-              "largely disagree",
-              "also necessary contributors"
+              "only government action can solve housing shortages",
+              "government must lead on land, infrastructure and affordability rules"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Overall, I largely disagree that only government [nội dung] can solve housing shortages: government action is essential, but private developers and community providers are also necessary contributors."
+            "structure": "Overall, I largely disagree that only government action can solve housing shortages: government must lead on land, infrastructure and [nội dung] rules, but private developers and community providers are also necessary to deliver the homes."
           }
         },
         "route_labels": {
@@ -80631,15 +80642,16 @@
             },
             "b1s4": {
               "section": "body1",
-              "en": "This benefit depends on whether people use online contact as a bridge to real meetings rather than a permanent substitute for them.",
-              "vi": "Lợi ích này phụ thuộc vào việc mọi người dùng liên lạc trực tuyến làm cầu nối cho những cuộc gặp thật, thay vì coi đó là sự thay thế lâu dài.",
-              "idea": "Giới hạn/điều kiện: Lợi ích này phụ thuộc vào việc mọi người dùng liên lạc trực tuyến làm cầu nối cho những cuộc gặp thật, thay vì coi đó là sự thay thế lâu dài",
+              "en": "Used in this way, online contact acts as a bridge to real meetings, so the technology supports rather than replaces face-to-face practice.",
+              "vi": "Được dùng theo cách này, liên lạc trực tuyến đóng vai trò cầu nối cho những cuộc gặp thật, nên công nghệ hỗ trợ chứ không thay thế việc thực hành giao tiếp trực tiếp.",
+              "idea": "Hệ quả: liên lạc trực tuyến làm cầu nối gặp thật, hỗ trợ chứ không thay thế giao tiếp trực tiếp",
               "words": [
-                "real meetings"
+                "acts as a bridge to real meetings",
+                "supports rather than replaces face-to-face practice"
               ],
               "mark": "S5",
               "title": "Giới hạn/điều kiện",
-              "structure": "This benefit depends on whether people use [nội dung] as a [nội dung] to real meetings rather than a permanent [nội dung] for them."
+              "structure": "Used in this way, online [nội dung] acts as a bridge to real meetings, so the technology supports rather than replaces face-to-face practice."
             },
             "b1s5": {
               "section": "body1",
@@ -82792,7 +82804,7 @@
               "idea": "Rẻ hơn → lựa chọn lành mạnh khả thi, còn điều kiện khác",
               "words": [
                 "affordable access",
-                "healthier choices practical"
+                "makes healthier choices practical"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -83111,7 +83123,7 @@
               "idea": "Rẻ hơn → lựa chọn lành mạnh khả thi, còn điều kiện khác",
               "words": [
                 "affordable access",
-                "healthier choices practical"
+                "makes healthier choices practical"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -83567,7 +83579,7 @@
               "vi": "Quy trình phân loại toàn trường có thể khiến kiến thức về tái chế đồng đều giữa các học sinh có điều kiện gia đình rất khác nhau.",
               "idea": "Cơ chế: Quy trình phân loại toàn trường có thể khiến kiến thức về tái chế đồng đều giữa các học sinh có điều kiện gia đình rất khác nhau (ý chính)",
               "words": [
-                "recycling knowledge consistent"
+                "make recycling knowledge consistent"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -83753,7 +83765,7 @@
               "vi": "Quy trình phân loại toàn trường có thể khiến kiến thức về tái chế đồng đều giữa các học sinh có điều kiện gia đình rất khác nhau.",
               "idea": "Cơ chế: Quy trình phân loại toàn trường có thể khiến kiến thức về tái chế đồng đều giữa các học sinh có điều kiện gia đình rất khác nhau (ý chính)",
               "words": [
-                "recycling knowledge consistent"
+                "make recycling knowledge consistent"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -84071,7 +84083,7 @@
               "vi": "Quy trình phân loại toàn trường có thể khiến kiến thức về tái chế đồng đều giữa các học sinh có điều kiện gia đình rất khác nhau.",
               "idea": "Cơ chế: Quy trình phân loại toàn trường có thể khiến kiến thức về tái chế đồng đều giữa các học sinh có điều kiện gia đình rất khác nhau (ý chính)",
               "words": [
-                "recycling knowledge consistent"
+                "make recycling knowledge consistent"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -84322,193 +84334,199 @@
           "primary": {
             "b1s1": {
               "section": "body1",
-              "en": "Admittedly, advertising can influence brand familiarity even when viewers do not clearly recognise the effect.",
-              "vi": "Phải thừa nhận rằng quảng cáo có thể tác động đến sự quen thuộc với thương hiệu ngay cả khi người xem không nhận ra rõ ràng.",
-              "idea": "Luận điểm chính: Phải thừa nhận rằng quảng cáo có thể tác động đến sự quen thuộc với thương hiệu ngay cả khi người xem không nhận ra rõ ràng (ý chính)",
+              "en": "Admittedly, advertising can make a brand easier to recognise, even when viewers do not clearly remember a particular advert.",
+              "vi": "Phải thừa nhận quảng cáo có thể khiến một thương hiệu dễ nhận ra hơn, ngay cả khi người xem không nhớ rõ một quảng cáo cụ thể.",
+              "idea": "Nhượng bộ có giới hạn: quảng cáo giúp thương hiệu dễ nhận ra, không đồng nghĩa quyết định mua bị chi phối",
               "words": [
-                "brand familiarity"
+                "make a brand easier to recognise"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Admittedly, advertising can influence [nội dung] even when viewers do not clearly recognise the [nội dung]."
+              "structure": "Admittedly, advertising can make a [nội dung] easier to recognise, even when viewers do not clearly remember a particular advert."
             },
             "b1s2": {
               "section": "body1",
-              "en": "Repeated exposure to brand names and logos builds subconscious familiarity, making customers more likely to choose familiar products.",
-              "vi": "Việc tiếp xúc lặp đi lặp lại với tên thương hiệu và logo xây dựng sự quen thuộc tiềm thức, khiến khách hàng có nhiều khả năng chọn sản phẩm quen thuộc hơn.",
-              "idea": "Lý do trực tiếp: Việc tiếp xúc lặp đi lặp lại với tên thương hiệu và logo xây dựng sự quen thuộc tiềm thức, khiến khách hàng có nhiều khả năng chọn sản phẩm quen thuộc hơn",
+              "en": "Repeated exposure to brand names and logos may therefore bring one option to mind first, but recognition alone does not settle whether it is bought.",
+              "vi": "Việc tiếp xúc lặp đi lặp lại với tên thương hiệu và logo vì vậy có thể khiến một lựa chọn hiện lên trong đầu trước, nhưng chỉ sự nhận diện không quyết định nó có được mua hay không.",
+              "idea": "Giới hạn nhượng bộ: tiếp xúc lặp lại đưa một lựa chọn lên trước trong tâm trí, nhận diện không quyết định mua",
               "words": [
-                "Repeated exposure to brand names",
-                "subconscious familiarity"
+                "bring one option to mind first",
+                "recognition alone does not settle whether it is bought"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Repeated [nội dung] to brand names and logos builds subconscious familiarity, making customers more likely to choose [nội dung] products."
+              "structure": "Repeated [nội dung] to brand names and logos may therefore bring one option to mind first, but recognition alone does not settle whether it is bought."
             },
             "b1s3": {
               "section": "body1",
-              "en": "By using emotional appeal, colours and celebrity endorsement, advertisements create powerful subconscious associations with products.",
-              "vi": "Bằng cách dùng hấp dẫn cảm xúc, màu sắc và chứng thực người nổi tiếng, quảng cáo tạo liên tưởng tiềm thức mạnh với sản phẩm.",
-              "idea": "Cảm xúc/màu/người nổi tiếng → liên tưởng tiềm thức",
+              "en": "Emotional appeal, colours and celebrity endorsement can make an advert memorable without giving the viewer a reason to pay for the product.",
+              "vi": "Hấp dẫn cảm xúc, màu sắc và chứng thực người nổi tiếng có thể khiến một quảng cáo đáng nhớ mà không cho người xem lý do để trả tiền cho sản phẩm.",
+              "idea": "Cơ chế giới hạn: quảng cáo đáng nhớ không tạo lý do trả tiền mua sản phẩm",
               "words": [
-                "emotional appeal",
-                "celebrity endorsement"
+                "make an advert memorable",
+                "without giving the viewer a reason to pay"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "By using emotional appeal, colours and [nội dung] endorsement, advertisements create powerful subconscious associations with products."
+              "structure": "Emotional appeal, colours and celebrity endorsement can make an advert memorable without giving the viewer a reason to pay for the [nội dung]."
             },
             "b1s4": {
               "section": "body1",
-              "en": "Consumers may therefore choose a familiar advertised brand without remembering a particular advert.",
-              "vi": "Người tiêu dùng vì vậy có thể chọn một thương hiệu quen thuộc từng được quảng cáo mà không nhớ rõ một quảng cáo cụ thể nào.",
-              "idea": "Hệ quả: Người tiêu dùng vì vậy có thể chọn một thương hiệu quen thuộc từng được quảng cáo mà không nhớ rõ một quảng cáo cụ thể nào (ý chính)",
+              "en": "Once shoppers compare price, quality and their own needs, that initial recognition usually loses to a cheaper or more suitable alternative.",
+              "vi": "Khi người mua so sánh giá cả, chất lượng và nhu cầu của mình, sự nhận diện ban đầu ấy thường thua một lựa chọn rẻ hơn hoặc phù hợp hơn.",
+              "idea": "Hệ quả: so sánh giá, chất lượng, nhu cầu khiến nhận diện ban đầu thường thua lựa chọn phù hợp hơn",
               "words": [
-                "a familiar advertised brand",
-                "remembering a particular advert"
+                "compare price, quality and their own needs",
+                "initial recognition usually loses"
               ],
               "mark": "S4",
               "title": "Hệ quả",
-              "structure": "Consumers may therefore choose a [nội dung] advertised [nội dung] without remembering a particular [nội dung]."
+              "structure": "Once shoppers compare price, quality and their own needs, that initial recognition usually loses to a cheaper or more suitable [nội dung]."
             },
             "b1s5": {
               "section": "body1",
-              "en": "A child who repeatedly sees the same fast-food brand in videos and games may ask for that brand when shopping with their parents.",
-              "vi": "Một đứa trẻ liên tục nhìn thấy cùng một thương hiệu đồ ăn nhanh trong video và trò chơi có thể đòi mua thương hiệu đó khi đi mua sắm cùng cha mẹ.",
-              "idea": "Minh họa: Một đứa trẻ liên tục nhìn thấy cùng một thương hiệu đồ ăn nhanh trong video và trò chơi có thể đòi mua thương hiệu đó khi đi mua sắm cùng cha mẹ (ý chính)",
+              "en": "For example, a child who repeatedly sees the same fast-food brand in videos may recognise it in a food court, yet the family still chooses where to eat by price, queues and what the parents judge suitable.",
+              "vi": "Ví dụ, một đứa trẻ thường xuyên thấy cùng thương hiệu đồ ăn nhanh trong video có thể nhận ra nó ở khu ẩm thực, nhưng gia đình vẫn chọn nơi ăn theo giá cả, hàng chờ và điều cha mẹ thấy phù hợp.",
+              "idea": "Minh họa: trẻ nhận ra thương hiệu nhưng gia đình chọn theo giá, hàng chờ, sự phù hợp",
               "words": [
-                "same fast-food brand",
-                "shopping with their parents"
+                "recognise it in a food court",
+                "chooses where to eat by price"
               ],
               "mark": "S5",
               "title": "Minh họa",
-              "structure": "A [nội dung] who repeatedly sees the same [nội dung] in videos and games may ask for that [nội dung] when shopping with their parents."
+              "structure": "For example, a [nội dung] who repeatedly sees the same fast-food brand in videos may recognise it in a food court, yet the family still chooses where to eat by price, queues and what the parents judge suitable."
             }
           },
           "g7_n17_ad_familiarity_1": {
             "b1s1": {
               "section": "body1",
-              "en": "Admittedly, advertising can influence brand familiarity even when viewers do not clearly recognise the effect.",
-              "vi": "Phải thừa nhận rằng quảng cáo có thể tác động đến sự quen thuộc với thương hiệu ngay cả khi người xem không nhận ra rõ ràng.",
-              "idea": "Luận điểm chính: Phải thừa nhận rằng quảng cáo có thể tác động đến sự quen thuộc với thương hiệu ngay cả khi người xem không nhận ra rõ ràng (ý chính)",
+              "en": "Admittedly, advertising can make a brand easier to recognise, even when viewers do not clearly remember a particular advert.",
+              "vi": "Phải thừa nhận quảng cáo có thể khiến một thương hiệu dễ nhận ra hơn, ngay cả khi người xem không nhớ rõ một quảng cáo cụ thể.",
+              "idea": "Nhượng bộ có giới hạn: quảng cáo giúp thương hiệu dễ nhận ra, không đồng nghĩa quyết định mua bị chi phối",
               "words": [
-                "brand familiarity"
+                "make a brand easier to recognise"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Admittedly, advertising can influence [nội dung] even when viewers do not clearly recognise the [nội dung]."
+              "structure": "Admittedly, advertising can make a [nội dung] easier to recognise, even when viewers do not clearly remember a particular advert."
             },
             "b1s2": {
               "section": "body1",
-              "en": "Repeated exposure to brand names and logos builds subconscious familiarity, making customers more likely to choose familiar products.",
-              "vi": "Việc tiếp xúc lặp đi lặp lại với tên thương hiệu và logo xây dựng sự quen thuộc tiềm thức, khiến khách hàng có nhiều khả năng chọn sản phẩm quen thuộc hơn.",
-              "idea": "Lý do trực tiếp: Việc tiếp xúc lặp đi lặp lại với tên thương hiệu và logo xây dựng sự quen thuộc tiềm thức, khiến khách hàng có nhiều khả năng chọn sản phẩm quen thuộc hơn",
+              "en": "Repeated exposure to brand names and logos may therefore bring one option to mind first, but recognition alone does not settle whether it is bought.",
+              "vi": "Việc tiếp xúc lặp đi lặp lại với tên thương hiệu và logo vì vậy có thể khiến một lựa chọn hiện lên trong đầu trước, nhưng chỉ sự nhận diện không quyết định nó có được mua hay không.",
+              "idea": "Giới hạn nhượng bộ: tiếp xúc lặp lại đưa một lựa chọn lên trước trong tâm trí, nhận diện không quyết định mua",
               "words": [
-                "Repeated exposure to brand names",
-                "subconscious familiarity"
+                "bring one option to mind first",
+                "recognition alone does not settle whether it is bought"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Repeated [nội dung] to brand names and logos builds subconscious familiarity, making customers more likely to choose [nội dung] products."
+              "structure": "Repeated [nội dung] to brand names and logos may therefore bring one option to mind first, but recognition alone does not settle whether it is bought."
             },
             "b1g7_n17_de83_largely_agree_body1_ad_familiarity_1_s3": {
               "section": "body1",
-              "en": "Recognition can become a low-effort shortcut when a shopper has little time to compare the merits of several unfamiliar alternatives.",
-              "vi": "Sự quen thuộc có thể thành lối tắt ít tốn công khi người mua không có nhiều thời gian so sánh ưu nhược điểm của các lựa chọn xa lạ.",
-              "idea": "Cơ chế: Sự quen thuộc có thể thành lối tắt ít tốn công khi người mua không có nhiều thời gian so sánh ưu nhược điểm của các lựa chọn xa lạ (ý chính)",
+              "en": "Recognition can act as a low-effort shortcut in a hurried, low-cost choice, but such cases are the exception rather than the pattern in considered purchases.",
+              "vi": "Sự nhận diện có thể đóng vai trò lối tắt ít tốn công trong một lựa chọn vội vàng, giá trị thấp, nhưng những trường hợp ấy là ngoại lệ chứ không phải khuôn mẫu trong các lần mua được cân nhắc.",
+              "idea": "Ngoại lệ có giới hạn: nhận diện là lối tắt khi mua vội, giá trị thấp; không phải khuôn mẫu mua cân nhắc",
               "words": [
-                "several unfamiliar alternatives"
+                "low-effort shortcut in a hurried, low-cost choice",
+                "exception rather than the pattern"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "[nội dung] can become a [nội dung] when a [nội dung] has little [nội dung] to compare the merits of several [nội dung] alternatives."
+              "structure": "Recognition can act as a low-effort shortcut in a hurried, low-cost choice, but such cases are the exception rather than the pattern in considered [nội dung]."
             },
             "b1g7_n17_de83_largely_agree_body1_ad_familiarity_1_s4": {
               "section": "body1",
-              "en": "When two unfamiliar products have similar prices, a customer may select the name seen repeatedly online simply because it feels less uncertain.",
-              "vi": "Khi hai sản phẩm lạ có giá tương tự, khách hàng có thể chọn tên đã thấy nhiều lần trên mạng chỉ vì cảm thấy ít rủi ro hơn.",
-              "idea": "Minh họa: Khi hai sản phẩm lạ có giá tương tự, khách hàng có thể chọn tên đã thấy nhiều lần trên mạng chỉ vì cảm thấy ít rủi ro hơn",
+              "en": "When two unfamiliar products have similar prices, a customer may glance first at the name seen repeatedly online, yet still reject it if reviews or ingredients disappoint.",
+              "vi": "Khi hai sản phẩm xa lạ có giá tương tự, khách hàng có thể nhìn trước vào cái tên thường thấy trên mạng, nhưng vẫn từ chối nó nếu đánh giá hoặc thành phần gây thất vọng.",
+              "idea": "Minh họa giới hạn: nhìn trước tên quen nhưng vẫn từ chối nếu đánh giá, thành phần không tốt",
               "words": [
-                "name seen repeatedly online"
+                "glance first at the name seen repeatedly online",
+                "still reject it if reviews or ingredients disappoint"
               ],
               "mark": "S4",
               "title": "Minh họa",
-              "structure": "When [nội dung] products have similar prices, a [nội dung] may select the [nội dung] seen repeatedly [nội dung] simply because it feels less [nội dung]."
+              "structure": "When two unfamiliar [nội dung] have similar prices, a customer may glance first at the name seen repeatedly online, yet still reject it if reviews or ingredients disappoint."
             },
             "b1g7_n17_de83_largely_agree_body1_ad_familiarity_1_s5": {
               "section": "body1",
-              "en": "Familiarity is not proof that every advertisement works, but it offers one plausible path from exposure to a later decision.",
-              "vi": "Sự quen thuộc không chứng minh mọi quảng cáo đều hiệu quả, nhưng là một con đường hợp lý từ tiếp xúc đến quyết định về sau.",
-              "idea": "Hệ quả: Sự quen thuộc không chứng minh mọi quảng cáo đều hiệu quả, nhưng là một con đường hợp lý từ tiếp xúc đến quyết định về sau",
+              "en": "Familiarity thus influences what is noticed, not usually what is finally purchased once a real decision is made.",
+              "vi": "Sự quen thuộc vì vậy ảnh hưởng đến điều được chú ý, chứ thường không ảnh hưởng đến món đồ cuối cùng được mua khi một quyết định thực sự được đưa ra.",
+              "idea": "Khép nhượng bộ: quen thuộc ảnh hưởng điều được chú ý, không thường quyết định món mua cuối cùng",
               "words": [
-                "every advertisement"
+                "influences what is noticed",
+                "not usually what is finally purchased"
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "[nội dung] is not [nội dung] that every advertisement works, but it offers one plausible [nội dung] from [nội dung] to a later [nội dung]."
+              "structure": "Familiarity thus influences what is noticed, not usually what is finally purchased once a real [nội dung] is made."
             }
           },
           "g7_n17_ad_familiarity_2": {
             "b1s1": {
               "section": "body1",
-              "en": "Admittedly, advertising can influence brand familiarity even when viewers do not clearly recognise the effect.",
-              "vi": "Phải thừa nhận rằng quảng cáo có thể tác động đến sự quen thuộc với thương hiệu ngay cả khi người xem không nhận ra rõ ràng.",
-              "idea": "Luận điểm chính: Phải thừa nhận rằng quảng cáo có thể tác động đến sự quen thuộc với thương hiệu ngay cả khi người xem không nhận ra rõ ràng (ý chính)",
+              "en": "Admittedly, advertising can make a brand easier to recognise, even when viewers do not clearly remember a particular advert.",
+              "vi": "Phải thừa nhận quảng cáo có thể khiến một thương hiệu dễ nhận ra hơn, ngay cả khi người xem không nhớ rõ một quảng cáo cụ thể.",
+              "idea": "Nhượng bộ có giới hạn: quảng cáo giúp thương hiệu dễ nhận ra, không đồng nghĩa quyết định mua bị chi phối",
               "words": [
-                "brand familiarity"
+                "make a brand easier to recognise"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "Admittedly, advertising can influence [nội dung] even when viewers do not clearly recognise the [nội dung]."
+              "structure": "Admittedly, advertising can make a [nội dung] easier to recognise, even when viewers do not clearly remember a particular advert."
             },
             "b1s2": {
               "section": "body1",
-              "en": "Repeated exposure to brand names and logos builds subconscious familiarity, making customers more likely to choose familiar products.",
-              "vi": "Việc tiếp xúc lặp đi lặp lại với tên thương hiệu và logo xây dựng sự quen thuộc tiềm thức, khiến khách hàng có nhiều khả năng chọn sản phẩm quen thuộc hơn.",
-              "idea": "Lý do trực tiếp: Việc tiếp xúc lặp đi lặp lại với tên thương hiệu và logo xây dựng sự quen thuộc tiềm thức, khiến khách hàng có nhiều khả năng chọn sản phẩm quen thuộc hơn",
+              "en": "Repeated exposure to brand names and logos may therefore bring one option to mind first, but recognition alone does not settle whether it is bought.",
+              "vi": "Việc tiếp xúc lặp đi lặp lại với tên thương hiệu và logo vì vậy có thể khiến một lựa chọn hiện lên trong đầu trước, nhưng chỉ sự nhận diện không quyết định nó có được mua hay không.",
+              "idea": "Giới hạn nhượng bộ: tiếp xúc lặp lại đưa một lựa chọn lên trước trong tâm trí, nhận diện không quyết định mua",
               "words": [
-                "Repeated exposure to brand names",
-                "subconscious familiarity"
+                "bring one option to mind first",
+                "recognition alone does not settle whether it is bought"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Repeated [nội dung] to brand names and logos builds subconscious familiarity, making customers more likely to choose [nội dung] products."
+              "structure": "Repeated [nội dung] to brand names and logos may therefore bring one option to mind first, but recognition alone does not settle whether it is bought."
             },
             "b1g7_n17_de83_largely_agree_body1_ad_familiarity_2_s3": {
               "section": "body1",
-              "en": "Advertising can also influence which brands a consumer considers before any deliberate comparison of price or quality begins.",
-              "vi": "Quảng cáo cũng có thể ảnh hưởng đến những thương hiệu được người tiêu dùng cân nhắc trước khi họ chủ ý so sánh giá hoặc chất lượng.",
-              "idea": "Cơ chế: Quảng cáo cũng có thể ảnh hưởng đến những thương hiệu được người tiêu dùng cân nhắc trước khi họ chủ ý so sánh giá hoặc chất lượng (ý chính)",
+              "en": "Advertising may also affect which brands enter an initial shortlist before deliberate comparison of price or quality begins.",
+              "vi": "Quảng cáo cũng có thể ảnh hưởng đến những thương hiệu nào lọt vào danh sách ban đầu trước khi việc so sánh giá cả hay chất lượng một cách chủ ý bắt đầu.",
+              "idea": "Nhượng bộ có giới hạn: quảng cáo ảnh hưởng danh sách ban đầu, trước khi so sánh chủ ý",
               "words": [
-                "a consumer"
+                "enter an initial shortlist",
+                "deliberate comparison of price or quality"
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "Advertising can also influence which brands a [nội dung] considers before any [nội dung] of [nội dung] or [nội dung] begins."
+              "structure": "Advertising may also affect which [nội dung] enter an initial shortlist before deliberate comparison of price or quality begins."
             },
             "b1g7_n17_de83_largely_agree_body1_ad_familiarity_2_s4": {
               "section": "body1",
-              "en": "For instance, someone searching for running shoes may initially investigate a prominently advertised brand while overlooking an equally suitable lesser-known one.",
-              "vi": "Chẳng hạn, người tìm giày chạy có thể nghiên cứu trước thương hiệu được quảng bá nổi bật mà bỏ qua một lựa chọn ít tên tuổi nhưng phù hợp tương đương.",
-              "idea": "Minh họa: Người tìm giày chạy có thể nghiên cứu trước thương hiệu được quảng bá nổi bật mà bỏ qua một lựa chọn ít tên tuổi nhưng phù hợp tương đương",
+              "en": "For instance, someone searching for running shoes may first investigate a prominently advertised brand, but a poor fit or high price will normally remove it from contention.",
+              "vi": "Chẳng hạn, người tìm giày chạy bộ có thể xem trước một thương hiệu được quảng cáo nổi bật, nhưng độ vừa kém hoặc giá cao thường sẽ loại nó khỏi vòng cân nhắc.",
+              "idea": "Minh họa giới hạn: xem trước thương hiệu quảng cáo nhưng vừa kém, giá cao sẽ loại khỏi cân nhắc",
               "words": [
-                "prominently advertised brand"
+                "first investigate a prominently advertised brand",
+                "poor fit or high price will normally remove it"
               ],
               "mark": "S4",
               "title": "Minh họa",
-              "structure": "For instance, someone searching for running shoes may initially investigate a prominently advertised [nội dung] while overlooking an equally suitable [nội dung]."
+              "structure": "For instance, someone searching for running [nội dung] may first investigate a prominently advertised brand, but a poor fit or high price will normally remove it from contention."
             },
             "b1g7_n17_de83_largely_agree_body1_ad_familiarity_2_s5": {
               "section": "body1",
-              "en": "That initial shortlist shapes the range of available comparisons, although careful research can still reveal overlooked alternatives.",
-              "vi": "Danh sách cân nhắc ban đầu ấy định hình phạm vi so sánh, dù nghiên cứu kỹ vẫn có thể phát hiện các lựa chọn bị bỏ sót.",
-              "idea": "Hệ quả: Danh sách cân nhắc ban đầu ấy định hình phạm vi so sánh, dù nghiên cứu kỹ vẫn có thể phát hiện các lựa chọn bị bỏ sót",
+              "en": "That shortlist is only a starting point: careful comparison can still lead the buyer to a lesser-known alternative, so the advert has not determined the purchase.",
+              "vi": "Danh sách ban đầu ấy chỉ là điểm khởi đầu: so sánh cẩn thận vẫn có thể dẫn người mua đến một lựa chọn ít được biết đến hơn, nên quảng cáo đã không quyết định việc mua.",
+              "idea": "Khép nhượng bộ: danh sách ban đầu chỉ là khởi đầu; so sánh quyết định, quảng cáo không quyết định mua",
               "words": [
-                "still reveal overlooked alternatives"
+                "only a starting point",
+                "advert has not determined the purchase"
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "That initial [nội dung] shapes the range of available comparisons, although careful research can still reveal overlooked alternatives."
+              "structure": "That shortlist is only a starting point: careful comparison can still lead the buyer to a lesser-known [nội dung], so the advert has not determined the purchase."
             }
           }
         },
@@ -84607,15 +84625,16 @@
             },
             "b2s2": {
               "section": "body2",
-              "en": "Repeated exposure to advertising can lead consumers to ignore obvious sales messages, although this does not establish that advertising has no influence.",
-              "vi": "Tiếp xúc quảng cáo lặp lại có thể khiến người tiêu dùng bỏ qua thông điệp bán hàng rõ ràng, nhưng điều đó không chứng minh quảng cáo không có ảnh hưởng.",
-              "idea": "Lý do trực tiếp: Tiếp xúc quảng cáo lặp lại có thể khiến người tiêu dùng bỏ qua thông điệp bán hàng rõ ràng, nhưng điều đó không chứng minh quảng cáo không có ảnh hưởng",
+              "en": "Repeated exposure to advertising can lead consumers to ignore obvious sales messages, which is consistent with most buyers remaining uninfluenced in their final decisions.",
+              "vi": "Tiếp xúc lặp đi lặp lại với quảng cáo có thể khiến người tiêu dùng bỏ qua những thông điệp bán hàng lộ liễu, điều phù hợp với việc hầu hết người mua vẫn không bị ảnh hưởng trong quyết định cuối cùng.",
+              "idea": "Lý do: bỏ qua thông điệp bán hàng lộ liễu phù hợp với việc không bị ảnh hưởng ở quyết định cuối",
               "words": [
-                "Repeated exposure to advertising"
+                "ignore obvious sales messages",
+                "remaining uninfluenced in their final decisions"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Repeated [nội dung] to advertising can lead consumers to ignore obvious sales messages, although this does not establish that advertising has no influence."
+              "structure": "Repeated [nội dung] to advertising can lead consumers to ignore obvious sales messages, which is consistent with most buyers remaining uninfluenced in their final decisions."
             },
             "b2g7_n17_de83_largely_agree_body2_ad_budget_1_s3": {
               "section": "body2",
@@ -84669,15 +84688,16 @@
             },
             "b2s2": {
               "section": "body2",
-              "en": "Repeated exposure to advertising can lead consumers to ignore obvious sales messages, although this does not establish that advertising has no influence.",
-              "vi": "Tiếp xúc quảng cáo lặp lại có thể khiến người tiêu dùng bỏ qua thông điệp bán hàng rõ ràng, nhưng điều đó không chứng minh quảng cáo không có ảnh hưởng.",
-              "idea": "Lý do trực tiếp: Tiếp xúc quảng cáo lặp lại có thể khiến người tiêu dùng bỏ qua thông điệp bán hàng rõ ràng, nhưng điều đó không chứng minh quảng cáo không có ảnh hưởng",
+              "en": "Repeated exposure to advertising can lead consumers to ignore obvious sales messages, which is consistent with most buyers remaining uninfluenced in their final decisions.",
+              "vi": "Tiếp xúc lặp đi lặp lại với quảng cáo có thể khiến người tiêu dùng bỏ qua những thông điệp bán hàng lộ liễu, điều phù hợp với việc hầu hết người mua vẫn không bị ảnh hưởng trong quyết định cuối cùng.",
+              "idea": "Lý do: bỏ qua thông điệp bán hàng lộ liễu phù hợp với việc không bị ảnh hưởng ở quyết định cuối",
               "words": [
-                "Repeated exposure to advertising"
+                "ignore obvious sales messages",
+                "remaining uninfluenced in their final decisions"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Repeated [nội dung] to advertising can lead consumers to ignore obvious sales messages, although this does not establish that advertising has no influence."
+              "structure": "Repeated [nội dung] to advertising can lead consumers to ignore obvious sales messages, which is consistent with most buyers remaining uninfluenced in their final decisions."
             },
             "b2g7_n17_de83_largely_agree_body2_ad_budget_2_s3": {
               "section": "body2",
@@ -84705,15 +84725,16 @@
             },
             "b2g7_n17_de83_largely_agree_body2_ad_budget_2_s5": {
               "section": "body2",
-              "en": "A structured comparison provides an alternative basis for choice, although marketing can still determine which options receive attention initially.",
-              "vi": "So sánh có hệ thống tạo cơ sở lựa chọn khác, dù quảng cáo vẫn có thể quyết định sản phẩm nào được chú ý đầu tiên.",
-              "idea": "Hệ quả: So sánh có hệ thống tạo cơ sở lựa chọn khác, dù quảng cáo vẫn có thể quyết định sản phẩm nào được chú ý đầu tiên",
+              "en": "A structured comparison provides an alternative basis for choice, and it is that comparison, rather than the advert, that normally settles the purchase.",
+              "vi": "Một sự so sánh có cấu trúc tạo cơ sở lựa chọn khác, và chính sự so sánh ấy, chứ không phải quảng cáo, thường quyết định việc mua.",
+              "idea": "Hệ quả: so sánh có cấu trúc, không phải quảng cáo, thường quyết định mua",
               "words": [
-                "receive attention"
+                "structured comparison provides an alternative basis for choice",
+                "normally settles the purchase"
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "A structured [nội dung] provides an alternative [nội dung] for [nội dung], although marketing can still determine which options receive [nội dung] initially."
+              "structure": "A structured comparison provides an alternative basis for [nội dung], and it is that comparison, rather than the advert, that normally settles the purchase."
             }
           }
         },
@@ -84732,38 +84753,38 @@
           },
           "intro2": {
             "section": "intro",
-            "en": "While I acknowledge that advertising can make brands more memorable, I largely agree that finding an advertisement amusing or annoying does not in itself influence what people buy.",
-            "vi": "Dù thừa nhận quảng cáo có thể làm thương hiệu dễ nhớ hơn, tôi phần lớn đồng ý rằng thấy quảng cáo vui hay khó chịu tự nó không ảnh hưởng đến việc người ta mua gì.",
-            "idea": "Lập trường của bài: phần lớn đồng ý quảng cáo vui/khó chịu tự nó không ảnh hưởng quyết định mua, dù thương hiệu dễ nhớ hơn",
+            "en": "While advertising can make a brand easier to notice, I largely agree that people are not influenced by advertisements when making purchasing decisions, because for most purchases need, price and prior experience, not the advert, determine what is finally bought.",
+            "vi": "Dù quảng cáo có thể khiến một thương hiệu dễ được chú ý hơn, tôi phần lớn đồng ý rằng mọi người không bị quảng cáo ảnh hưởng khi đưa ra quyết định mua sắm, vì với hầu hết lần mua, nhu cầu, giá cả và kinh nghiệm trước đó, chứ không phải quảng cáo, quyết định món đồ cuối cùng được mua.",
+            "idea": "Lập trường của bài: phần lớn đồng ý mọi người không bị quảng cáo ảnh hưởng khi quyết định mua; nhu cầu, giá, kinh nghiệm quyết định",
             "words": [
-              "make brands more memorable",
-              "does not in itself influence what people buy"
+              "not influenced by advertisements when making purchasing decisions",
+              "need, price and prior experience"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While I acknowledge that advertising can make brands more [nội dung], I largely agree that finding an advertisement amusing or annoying does not in itself influence what people buy."
+            "structure": "While advertising can make a [nội dung] easier to notice, I largely agree that people are not influenced by advertisements when making purchasing decisions, because for most purchases need, price and prior experience, not the advert, determine what is finally bought."
           }
         },
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I largely agree that amusement or irritation at advertisements does not, for the most part, influence purchasing decisions, even though no consumer is wholly immune to influence.",
-            "vi": "Tôi phần lớn đồng ý rằng cảm giác vui hay khó chịu trước quảng cáo phần lớn không ảnh hưởng quyết định mua hàng, dù không người tiêu dùng nào hoàn toàn miễn nhiễm ảnh hưởng.",
-            "idea": "Khép lập luận: phần lớn đồng ý quảng cáo vui/khó chịu không ảnh hưởng quyết định mua, dù không ai hoàn toàn miễn nhiễm",
+            "en": "I largely agree that people are not influenced by advertisements when making purchasing decisions: adverts may make brands recognisable, but need, budget and comparison normally decide what is bought.",
+            "vi": "Tôi phần lớn đồng ý rằng mọi người không bị quảng cáo ảnh hưởng khi đưa ra quyết định mua sắm: quảng cáo có thể khiến thương hiệu dễ nhận ra, nhưng nhu cầu, ngân sách và sự so sánh thường quyết định món đồ được mua.",
+            "idea": "Khép lập luận: không bị quảng cáo ảnh hưởng khi quyết định mua; nhu cầu, ngân sách, so sánh quyết định",
             "words": [
-              "influence purchasing decisions",
-              "wholly immune to influence"
+              "not influenced by advertisements when making purchasing decisions",
+              "need, budget and comparison normally decide"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I largely agree that amusement or irritation at advertisements does not, for the most part, influence purchasing [nội dung], even though no consumer is wholly immune to influence."
+            "structure": "I largely agree that people are not influenced by advertisements when making purchasing decisions: adverts may make [nội dung] recognisable, but need, budget and comparison normally decide what is bought."
           }
         },
         "route_labels": {
           "body1": {
-            "primary": "Chính — cảm xúc, màu sắc và người nổi tiếng trong quảng cáo tạo liên tưởng tiềm thức với thương hiệu",
-            "g7_n17_ad_familiarity_1": "Thay thế 1 — sự quen thuộc có thể thành lối tắt ít tốn công khi người mua không có nhiều thời gian so sánh ưu nhược điểm của các lựa chọn xa lạ",
-            "g7_n17_ad_familiarity_2": "Thay thế 2 — quảng cáo cũng có thể ảnh hưởng đến những thương hiệu được người tiêu dùng cân nhắc trước khi họ chủ ý so sánh giá hoặc chất lượng"
+            "primary": "Chính — nhượng bộ có giới hạn: quảng cáo giúp thương hiệu dễ nhận ra nhưng nhận diện không quyết định việc mua",
+            "g7_n17_ad_familiarity_1": "Thay thế 1 — nhận diện chỉ là lối tắt trong lựa chọn vội, giá trị thấp; mua sắm cân nhắc vẫn theo giá và nhu cầu",
+            "g7_n17_ad_familiarity_2": "Thay thế 2 — quảng cáo có thể đưa thương hiệu vào danh sách ban đầu nhưng so sánh giá, chất lượng vẫn quyết định mua"
           },
           "body2": {
             "primary": "Chính — người tiêu dùng quyết định trước mình cần gì và chi được bao nhiêu có tiêu chuẩn rõ để đánh giá mỗi sản phẩm",
@@ -88074,10 +88095,10 @@
             "b2s1": {
               "section": "body2",
               "en": "Publicly funded tuition can help develop a skilled workforce because university places can be aligned with genuine labour-market needs.",
-              "vi": "Học phí do ngân sách công chi trả có thể góp phần phát triển lực lượng lao động có kỹ năng khi chỉ tiêu đại học được định hướng theo nhu cầu thực tế của thị trường lao động.",
-              "idea": "Luận điểm chính: Học phí do ngân sách công chi trả có thể góp phần phát triển lực lượng lao động có kỹ năng khi chỉ tiêu đại học được định hướng theo nhu cầu thực tế của thị trường lao động (ý chính)",
+              "vi": "Học phí do ngân sách công chi trả có thể góp phần phát triển lực lượng lao động có kỹ năng vì chỉ tiêu đại học có thể được định hướng theo nhu cầu thực tế của thị trường lao động.",
+              "idea": "Luận điểm chính: học phí công phát triển lao động có kỹ năng vì chỉ tiêu định hướng theo nhu cầu thị trường",
               "words": [
-                "skilled workforce"
+                "develop a skilled workforce"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -88137,10 +88158,10 @@
             "b2s1": {
               "section": "body2",
               "en": "Publicly funded tuition can help develop a skilled workforce because university places can be aligned with genuine labour-market needs.",
-              "vi": "Học phí do ngân sách công chi trả có thể góp phần phát triển lực lượng lao động có kỹ năng khi chỉ tiêu đại học được định hướng theo nhu cầu thực tế của thị trường lao động.",
-              "idea": "Luận điểm chính: Học phí do ngân sách công chi trả có thể góp phần phát triển lực lượng lao động có kỹ năng khi chỉ tiêu đại học được định hướng theo nhu cầu thực tế của thị trường lao động (ý chính)",
+              "vi": "Học phí do ngân sách công chi trả có thể góp phần phát triển lực lượng lao động có kỹ năng vì chỉ tiêu đại học có thể được định hướng theo nhu cầu thực tế của thị trường lao động.",
+              "idea": "Luận điểm chính: học phí công phát triển lao động có kỹ năng vì chỉ tiêu định hướng theo nhu cầu thị trường",
               "words": [
-                "skilled workforce"
+                "develop a skilled workforce"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -88199,10 +88220,10 @@
             "b2s1": {
               "section": "body2",
               "en": "Publicly funded tuition can help develop a skilled workforce because university places can be aligned with genuine labour-market needs.",
-              "vi": "Học phí do ngân sách công chi trả có thể góp phần phát triển lực lượng lao động có kỹ năng khi chỉ tiêu đại học được định hướng theo nhu cầu thực tế của thị trường lao động.",
-              "idea": "Luận điểm chính: Học phí do ngân sách công chi trả có thể góp phần phát triển lực lượng lao động có kỹ năng khi chỉ tiêu đại học được định hướng theo nhu cầu thực tế của thị trường lao động (ý chính)",
+              "vi": "Học phí do ngân sách công chi trả có thể góp phần phát triển lực lượng lao động có kỹ năng vì chỉ tiêu đại học có thể được định hướng theo nhu cầu thực tế của thị trường lao động.",
+              "idea": "Luận điểm chính: học phí công phát triển lao động có kỹ năng vì chỉ tiêu định hướng theo nhu cầu thị trường",
               "words": [
-                "skilled workforce"
+                "develop a skilled workforce"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -88214,7 +88235,7 @@
               "vi": "Sinh viên tốt nghiệp trong các lĩnh vực như y tế và kỹ thuật có thể mang lại lợi ích cho dịch vụ công và doanh nghiệp, bên cạnh thu nhập tương lai của chính họ.",
               "idea": "Lý do trực tiếp: Sinh viên tốt nghiệp trong các lĩnh vực như y tế và kỹ thuật có thể mang lại lợi ích cho dịch vụ công và doanh nghiệp, bên cạnh thu nhập tương lai của chính họ",
               "words": [
-                "benefit public services"
+                "benefit public services and businesses"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -88238,7 +88259,7 @@
               "vi": "Một kỹ sư mới tốt nghiệp có thể giúp nhà máy cải thiện hiệu quả năng lượng nhờ thực hành ở đại học.",
               "idea": "Minh họa: Một kỹ sư mới tốt nghiệp có thể giúp nhà máy cải thiện hiệu quả năng lượng nhờ thực hành ở đại học (ý chính)",
               "words": [
-                "receiving practical instruction"
+                "improve energy efficiency after receiving practical instruction"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -88250,7 +88271,7 @@
               "vi": "Nếu kỹ năng ấy lan ra nhiều nơi làm việc, doanh nghiệp có thể giảm lãng phí và tăng năng lực sản xuất.",
               "idea": "Hệ quả: Nếu kỹ năng ấy lan ra nhiều nơi làm việc, doanh nghiệp có thể giảm lãng phí và tăng năng lực sản xuất",
               "words": [
-                "productive capacity"
+                "strengthen their productive capacity"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -92624,15 +92645,16 @@
             },
             "b2s5": {
               "section": "body2",
-              "en": "For example, a centre with frequent buses and safe cycle routes can restrict private cars while still allowing shoppers and workers to arrive conveniently.",
-              "vi": "Ví dụ, một trung tâm có xe buýt thường xuyên và làn xe đạp an toàn có thể hạn chế ô tô cá nhân mà vẫn cho người mua sắm và người lao động đến nơi thuận tiện.",
-              "idea": "Minh họa: Một trung tâm có xe buýt thường xuyên và làn xe đạp an toàn có thể hạn chế ô tô cá nhân mà vẫn cho người mua sắm và người lao động đến nơi thuận tiện",
+              "en": "For example, a pedestrianised centre where shoppers can browse several streets on foot may see cafes and small shops gain passing trade, provided buses and cycle routes still bring customers in.",
+              "vi": "Ví dụ, một trung tâm dành cho người đi bộ, nơi người mua sắm có thể dạo qua vài con phố, có thể thấy quán cà phê và cửa hàng nhỏ tăng khách qua đường, miễn là xe buýt và làn xe đạp vẫn đưa khách tới.",
+              "idea": "Minh họa thương mại: trung tâm đi bộ giúp quán cà phê, cửa hàng nhỏ tăng khách qua đường",
               "words": [
-                "centre with frequent buses"
+                "pedestrianised centre",
+                "cafes and small shops gain passing trade"
               ],
               "mark": "S5",
               "title": "Minh họa",
-              "structure": "For example, a [nội dung] with frequent buses and [nội dung] cycle routes can restrict private cars while still allowing shoppers and workers to arrive conveniently."
+              "structure": "For example, a pedestrianised centre where [nội dung] can browse several streets on foot may see cafes and small shops gain passing trade, provided buses and cycle routes still bring [nội dung] in."
             }
           },
           "g7_n28_de91_completely_agree_body2_alternative": {
@@ -93048,16 +93070,16 @@
           "g7_full_development": {
             "b2s1": {
               "section": "body2",
-              "en": "Large restrictions in the centre can also displace traffic and pollution to surrounding neighbourhoods rather than eliminate them.",
-              "vi": "Hạn chế xe quy mô lớn ở trung tâm còn có thể đẩy giao thông và ô nhiễm sang các khu vực lân cận thay vì loại bỏ chúng.",
-              "idea": "Luận điểm chính: Hạn chế xe quy mô lớn ở trung tâm còn có thể đẩy giao thông và ô nhiễm sang các khu vực lân cận thay vì loại bỏ chúng (ý chính)",
+              "en": "Large restrictions in the centre can also displace traffic, pollution and some commercial activity to surrounding neighbourhoods rather than eliminate them.",
+              "vi": "Hạn chế xe quy mô lớn ở trung tâm còn có thể đẩy giao thông, ô nhiễm và một phần hoạt động thương mại sang các khu vực lân cận thay vì loại bỏ chúng.",
+              "idea": "Luận điểm chính: hạn chế lớn đẩy giao thông, ô nhiễm, một phần thương mại sang khu lân cận",
               "words": [
-                "displace traffic and pollution to surrounding neighbourhoods",
+                "displace traffic, pollution and some commercial activity",
                 "surrounding neighbourhoods"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[tính từ bổ nghĩa] restrictions in the [nội dung] can also displace traffic and [nội dung] to surrounding neighbourhoods rather than [nội dung] them."
+              "structure": "Large restrictions in the [nội dung] can also displace traffic, pollution and some commercial activity to surrounding [nội dung] rather than eliminate them."
             },
             "b2s2": {
               "section": "body2",
@@ -93112,16 +93134,16 @@
           "g7_full_parking_spillover": {
             "b2s1": {
               "section": "body2",
-              "en": "Large restrictions in the centre can also displace traffic and pollution to surrounding neighbourhoods rather than eliminate them.",
-              "vi": "Hạn chế xe quy mô lớn ở trung tâm còn có thể đẩy giao thông và ô nhiễm sang các khu vực lân cận thay vì loại bỏ chúng.",
-              "idea": "Luận điểm chính: Hạn chế xe quy mô lớn ở trung tâm còn có thể đẩy giao thông và ô nhiễm sang các khu vực lân cận thay vì loại bỏ chúng (ý chính)",
+              "en": "Large restrictions in the centre can also displace traffic, pollution and some commercial activity to surrounding neighbourhoods rather than eliminate them.",
+              "vi": "Hạn chế xe quy mô lớn ở trung tâm còn có thể đẩy giao thông, ô nhiễm và một phần hoạt động thương mại sang các khu vực lân cận thay vì loại bỏ chúng.",
+              "idea": "Luận điểm chính: hạn chế lớn đẩy giao thông, ô nhiễm, một phần thương mại sang khu lân cận",
               "words": [
-                "traffic and pollution",
+                "displace traffic, pollution and some commercial activity",
                 "surrounding neighbourhoods"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "[tính từ bổ nghĩa] restrictions in the [nội dung] can also displace traffic and [nội dung] to surrounding neighbourhoods rather than [nội dung] them."
+              "structure": "Large restrictions in the [nội dung] can also displace traffic, pollution and some commercial activity to surrounding [nội dung] rather than eliminate them."
             },
             "b2s2": {
               "section": "body2",
@@ -96529,16 +96551,16 @@
           "g7_n12_youth_health": {
             "b2s1": {
               "section": "body2",
-              "en": "The reallocated money also buys more health per pound: regular participation from an early age supports physical and psychological well-being for thousands of children, not only a national squad.",
-              "vi": "Số tiền chuyển hướng cũng mua được nhiều sức khỏe hơn trên mỗi đồng: tham gia đều đặn từ nhỏ hỗ trợ sức khỏe thể chất và tinh thần cho hàng nghìn trẻ, không chỉ một đội tuyển quốc gia.",
-              "idea": "Luận điểm chính: Số tiền chuyển hướng cũng mua được nhiều sức khỏe hơn trên mỗi đồng: tham gia đều đặn từ nhỏ hỗ trợ sức khỏe thể chất và tinh thần cho hàng nghìn trẻ, không chỉ một đội tuyển quốc gia",
+              "en": "The reallocated money also delivers broader health benefits for the same spending: regular participation from an early age supports physical and psychological well-being for thousands of children, not only a national squad.",
+              "vi": "Số tiền chuyển hướng cũng mang lại lợi ích sức khỏe rộng hơn với cùng mức chi: tham gia đều đặn từ nhỏ hỗ trợ sức khỏe thể chất và tinh thần cho hàng nghìn trẻ, không chỉ một đội tuyển quốc gia.",
+              "idea": "Luận điểm chính: cùng mức chi mang lại lợi ích sức khỏe rộng hơn cho hàng nghìn trẻ, không chỉ đội tuyển",
               "words": [
-                "reallocated money",
+                "broader health benefits for the same spending",
                 "from an early age"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "The reallocated [nội dung] also buys more [nội dung] per [nội dung]: regular [nội dung] from an early [nội dung] supports physical and psychological well-being for thousands of [nội dung], not only a national [nội dung]."
+              "structure": "The reallocated [nội dung] also delivers broader health benefits for the same spending: regular [nội dung] from an early [nội dung] supports physical and psychological well-being for thousands of [nội dung], not only a national [nội dung]."
             },
             "b2s2": {
               "section": "body2",
@@ -96592,16 +96614,16 @@
           "g7_n12_youth_teamwork": {
             "b2s1": {
               "section": "body2",
-              "en": "The reallocated money also buys more health per pound: regular participation from an early age supports physical and psychological well-being for thousands of children, not only a national squad.",
-              "vi": "Số tiền chuyển hướng cũng mua được nhiều sức khỏe hơn trên mỗi đồng: tham gia đều đặn từ nhỏ hỗ trợ sức khỏe thể chất và tinh thần cho hàng nghìn trẻ, không chỉ một đội tuyển quốc gia.",
-              "idea": "Luận điểm chính: Số tiền chuyển hướng cũng mua được nhiều sức khỏe hơn trên mỗi đồng: tham gia đều đặn từ nhỏ hỗ trợ sức khỏe thể chất và tinh thần cho hàng nghìn trẻ, không chỉ một đội tuyển quốc gia",
+              "en": "The reallocated money also delivers broader health benefits for the same spending: regular participation from an early age supports physical and psychological well-being for thousands of children, not only a national squad.",
+              "vi": "Số tiền chuyển hướng cũng mang lại lợi ích sức khỏe rộng hơn với cùng mức chi: tham gia đều đặn từ nhỏ hỗ trợ sức khỏe thể chất và tinh thần cho hàng nghìn trẻ, không chỉ một đội tuyển quốc gia.",
+              "idea": "Luận điểm chính: cùng mức chi mang lại lợi ích sức khỏe rộng hơn cho hàng nghìn trẻ, không chỉ đội tuyển",
               "words": [
-                "reallocated money",
+                "broader health benefits for the same spending",
                 "from an early age"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "The reallocated [nội dung] also buys more [nội dung] per [nội dung]: regular [nội dung] from an early [nội dung] supports physical and psychological well-being for thousands of [nội dung], not only a national [nội dung]."
+              "structure": "The reallocated [nội dung] also delivers broader health benefits for the same spending: regular [nội dung] from an early [nội dung] supports physical and psychological well-being for thousands of [nội dung], not only a national [nội dung]."
             },
             "b2s2": {
               "section": "body2",
@@ -96946,15 +96968,16 @@
             },
             "b2s4": {
               "section": "body2",
-              "en": "This wider benefit depends on how resources are allocated, but it can extend beyond the athletes who won the medals.",
-              "vi": "Lợi ích lan tỏa này phụ thuộc vào cách phân bổ nguồn lực, nhưng có thể vượt ra ngoài những vận động viên trực tiếp giành huy chương.",
-              "idea": "Hệ quả: Lợi ích lan tỏa này phụ thuộc vào cách phân bổ nguồn lực, nhưng có thể vượt ra ngoài những vận động viên trực tiếp giành huy chương",
+              "en": "This wider benefit can extend beyond the athletes who won the medals when federations direct support towards coaching and junior development.",
+              "vi": "Lợi ích lan tỏa này có thể vượt ra ngoài những vận động viên trực tiếp giành huy chương khi các liên đoàn hướng hỗ trợ vào huấn luyện và phát triển vận động viên trẻ.",
+              "idea": "Hệ quả: lợi ích vượt khỏi vận động viên giành huy chương khi liên đoàn hướng hỗ trợ vào huấn luyện trẻ",
               "words": [
-                "extend beyond the athletes"
+                "extend beyond the athletes who won the medals",
+                "direct support towards coaching and junior development"
               ],
               "mark": "S4",
               "title": "Hệ quả",
-              "structure": "This wider benefit depends on how [nội dung] are allocated, but it can extend beyond the athletes who won the medals."
+              "structure": "This wider benefit can extend beyond the athletes who won the medals when federations direct support towards coaching and junior [nội dung]."
             },
             "b2depth2025_b3_elite_to_youth_bridge_2025": {
               "section": "body2",
@@ -100712,7 +100735,7 @@
               "vi": "Trong khi khoa học có thể đo lường hiện tượng vật lý, nó không thể diễn đạt đầy đủ tình yêu, đau buồn, niềm vui hay sự phức tạp của thân phận con người.",
               "idea": "Lý do trực tiếp: Trong khi khoa học có thể đo lường hiện tượng vật lý, nó không thể diễn đạt đầy đủ tình yêu, đau buồn, niềm vui hay sự phức tạp của thân phận con người",
               "words": [
-                "cannot fully express love",
+                "cannot fully express love, grief, joy",
                 "human condition"
               ],
               "mark": "S2",
@@ -100777,7 +100800,7 @@
               "vi": "Trong khi khoa học có thể đo lường hiện tượng vật lý, nó không thể diễn đạt đầy đủ tình yêu, đau buồn, niềm vui hay sự phức tạp của thân phận con người.",
               "idea": "Lý do trực tiếp: Trong khi khoa học có thể đo lường hiện tượng vật lý, nó không thể diễn đạt đầy đủ tình yêu, đau buồn, niềm vui hay sự phức tạp của thân phận con người",
               "words": [
-                "cannot fully express love",
+                "cannot fully express love, grief, joy",
                 "human condition"
               ],
               "mark": "S2",
@@ -100841,7 +100864,7 @@
               "vi": "Trong khi khoa học có thể đo lường hiện tượng vật lý, nó không thể diễn đạt đầy đủ tình yêu, đau buồn, niềm vui hay sự phức tạp của thân phận con người.",
               "idea": "Lý do trực tiếp: Trong khi khoa học có thể đo lường hiện tượng vật lý, nó không thể diễn đạt đầy đủ tình yêu, đau buồn, niềm vui hay sự phức tạp của thân phận con người",
               "words": [
-                "cannot fully express love",
+                "cannot fully express love, grief, joy",
                 "human condition"
               ],
               "mark": "S2",
@@ -100858,7 +100881,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "A [nội dung] can place readers inside a [nội dung] limited [nội dung] and invite them to experience [nội dung] from that [nội dung]."
+              "structure": "A [nội dung] can place readers inside a character's limited [nội dung] and invite them to experience [nội dung] from that [nội dung]."
             },
             "b1g7_n20_de98_default_body1_fiction_perspective_4": {
               "section": "body1",
@@ -101352,7 +101375,7 @@
               "vi": "Sinh viên học cách tự sắp xếp lịch, quản lý tiền, chuẩn bị bữa ăn và chịu trách nhiệm cho các quyết định hàng ngày.",
               "idea": "Lý do trực tiếp: Sinh viên học cách tự sắp xếp lịch, quản lý tiền, chuẩn bị bữa ăn và chịu trách nhiệm cho các quyết định hàng ngày",
               "words": [
-                "take responsibility for everyday",
+                "take responsibility for everyday decisions",
                 "manage money"
               ],
               "mark": "S2",
@@ -101418,7 +101441,7 @@
               "idea": "Lý do trực tiếp: Sinh viên học cách tự sắp xếp lịch, quản lý tiền, chuẩn bị bữa ăn và chịu trách nhiệm cho các quyết định hàng ngày",
               "words": [
                 "manage money",
-                "take responsibility for everyday"
+                "take responsibility for everyday decisions"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -101482,7 +101505,7 @@
               "idea": "Lý do trực tiếp: Sinh viên học cách tự sắp xếp lịch, quản lý tiền, chuẩn bị bữa ăn và chịu trách nhiệm cho các quyết định hàng ngày",
               "words": [
                 "manage money",
-                "take responsibility for everyday"
+                "take responsibility for everyday decisions"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -104987,7 +105010,7 @@
               "vi": "Người phỏng vấn cũng có thể dùng câu hỏi tiếp theo nhất quán khi câu trả lời chưa giải thích một quyết định quan trọng.",
               "idea": "Cơ chế: Người phỏng vấn cũng có thể dùng câu hỏi tiếp theo nhất quán khi câu trả lời chưa giải thích một quyết định quan trọng (ý chính)",
               "words": [
-                "important decision"
+                "leaves an important decision unexplained"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -105011,7 +105034,7 @@
               "vi": "Lời giải thích cho thấy họ có nhận diện rủi ro và hiểu giới hạn thẩm quyền bản thân hay không.",
               "idea": "Hệ quả: Lời giải thích cho thấy họ có nhận diện rủi ro và hiểu giới hạn thẩm quyền bản thân hay không (ý chính)",
               "words": [
-                "Their explanations"
+                "Their explanations reveal whether they recognise risk"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -107097,7 +107120,7 @@
             "words": [
               "largely agree",
               "more important than ever",
-              "coordinated action essential"
+              "make trust and coordinated action essential"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
@@ -107622,7 +107645,7 @@
               "idea": "Quan hệ tốt mở đường thoả hiệp",
               "words": [
                 "National interests",
-                "compromise possible"
+                "make compromise possible"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -108332,7 +108355,7 @@
               "idea": "Luận điểm chính (giải pháp): Chính phủ và người sử dụng lao động có thể giúp bằng cách mở rộng hệ thống hỗ trợ chăm sóc người cao tuổi",
               "words": [
                 "expanding support systems for elderly care",
-                "support systems for elderly care"
+                "Governments and employers can help"
               ],
               "mark": "S1",
               "title": "Luận điểm chính (giải pháp)",
@@ -112264,8 +112287,8 @@
               "vi": "Ở trường phổ thông, giáo viên theo dõi sát tiến độ và giao bài tập đều đặn, trong khi đại học mong đợi sinh viên tự quản lý lịch trình của mình.",
               "idea": "Lý do trực tiếp: Ở trường phổ thông, giáo viên theo dõi sát tiến độ và giao bài tập đều đặn, trong khi đại học mong đợi sinh viên tự quản lý lịch trình của mình",
               "words": [
-                "own schedules",
-                "monitor progress"
+                "manage their own schedules",
+                "closely monitor progress and set regular homework"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -112277,7 +112300,7 @@
               "vi": "Sinh viên mới có thể gặp khó vì phản hồi và nhắc nhở quen thuộc ở phổ thông ít thường xuyên hơn trong lớp đại học đông.",
               "idea": "Cơ chế: Sinh viên mới có thể gặp khó vì phản hồi và nhắc nhở quen thuộc ở phổ thông ít thường xuyên hơn trong lớp đại học đông (ý chính)",
               "words": [
-                "feedback and reminders"
+                "feedback and reminders they relied on at school"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -112289,7 +112312,7 @@
               "vi": "Ví dụ, sinh viên năm nhất có thể xem nhẹ bài nghiên cứu hạn sáu tuần khi không còn các mốc kiểm tra hàng tuần như ở trường.",
               "idea": "Minh họa: Sinh viên năm nhất có thể xem nhẹ bài nghiên cứu hạn sáu tuần khi không còn các mốc kiểm tra hàng tuần như ở trường",
               "words": [
-                "research assignment due"
+                "research assignment due in six weeks"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -112301,7 +112324,7 @@
               "vi": "Việc vội vã sau đó có thể làm giảm chất lượng bài dù sinh viên hiểu kiến thức môn học.",
               "idea": "Hệ quả: Việc vội vã sau đó có thể làm giảm chất lượng bài dù sinh viên hiểu kiến thức môn học (ý chính)",
               "words": [
-                "lower work quality"
+                "rush can lower work quality"
               ],
               "mark": "S5",
               "title": "Hệ quả",
