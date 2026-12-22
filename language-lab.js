@@ -630,14 +630,15 @@ export function classifyRecord(record, overlayRecord, stanceId) {
         || /\bnevertheless\b/i.test(record?.en || ''))) {
     modifiers.push('contrast')
   }
-  // Xung đột bề mặt khi chưa có overlay (luận điểm chính mở đầu bằng từ
-  // nhượng bộ/tương phản): gắn modifier ứng viên + review, không tự đổi
-  // chức năng/frame/linker. Có overlay thì chức năng đã chốt, không review.
+  // Class-closure C37: luận điểm chính mở đầu bằng từ nhượng
+  // bộ/tương phản không còn là needsReview — phân loại toàn bộ
+  // 649 record cũ cho thấy cả 649 đều là b1s1/b2s1, title Luận
+  // điểm chính, fn topic_sentence và modifier concession/
+  // contrast đã được gắn ở trên, nên chức năng đã xác định,
+  // không phải chưa kiểm chứng. Chỉ title lạ (evaluation) khi
+  // chưa có overlay mới cần review thật.
   const needsReview = !overlayRecord?.function
-    && (REVIEW_TITLES.has(title)
-      || (fn === 'topic_sentence'
-        && ['admittedly', 'however', 'nevertheless', 'in contrast',
-          'on the other hand'].includes(head)))
+    && REVIEW_TITLES.has(title)
   return {
     fn, source: overlayRecord?.function ? 'overlay' : 'table',
     modifiers, needsReview, detectedLinker: detected,
@@ -7069,6 +7070,157 @@ export function makeFrame(pattern, en = '') {
       if (labelVi === 'tính từ bổ ngữ'
           && type !== 'adjective_phrase') type = 'adjective_phrase'
     }
+    // Class-closure C18/C19/C20 (round 43): quét toàn bộ slot
+    // render (overlay + source mọi route + guided) đối chiếu
+    // nhãn/loại/chip với span thật và ngữ cảnh hai phía, sửa các
+    // lớp còn sót sau round 42: enough/far trạng từ mức độ bị
+    // ghi đầu danh từ/cụm danh từ; cụm cố định at/from home,
+    // at school, in front of, on paper/time, at stake, by
+    // itself bị ghi cụm danh từ; mạo từ/từ hạn định nằm ngoài
+    // slot mà nhãn vẫn là cả cụm danh từ (a [community
+    // programme], their [income], every [month] ghi chủ ngữ);
+    // tính từ vị ngữ bị ghi bổ nghĩa (mostly [car-free]
+    // because, becoming increasingly [popular] while); động từ
+    // đơn bị ghi cụm động từ chính; slot nội dung một danh từ
+    // sau giới từ / ở vị trí chủ ngữ rõ ràng được ghi vai đầu
+    // cụm thay vì nội dung chung chung kèm chip cụm danh từ.
+    {
+      const actual43 = alignedActuals
+        ? alignedActuals[slots.length] : null
+      const words43 = complementTokens(actual43 || '')
+      const w43 = words43[0] || ''
+      const single43 = words43.length === 1
+      const followTrim43 = following.trimStart()
+      const followWords43 = /^[A-Za-z]/.test(followTrim43)
+        ? complementTokens(followTrim43) : []
+      const follow43 = followWords43[0] || ''
+      const beforeWords43 = complementTokens(
+        fullBefore.replace(/\[[^\]]+\]/g, ' slot '))
+      const prec43 = beforeWords43[beforeWords43.length - 1] || ''
+      const modal43 = ['can', 'could', 'should', 'will', 'would',
+        'may', 'might', 'must', 'shall', 'cannot']
+      const finite43 = w => !!w && (AUXILIARY_WORDS.has(w)
+        || modal43.includes(w) || isFiniteVerb(w))
+      const detOutside43 = ['a', 'an', 'the', 'their', 'its',
+        'his', 'her', 'our', 'your', 'my', 'each', 'every',
+        'another', 'this', 'that'].includes(prec43)
+      if (single43 && ['each', 'every'].includes(prec43)
+          && ['year', 'month', 'day', 'week'].includes(w43)
+          && !finite43(follow43)
+          && /^danh từ đầu cụm (tân ngữ|sau giới từ)$/
+            .test(labelVi)) {
+        // every [month] ở cuối câu/trước giới từ là cụm thời
+        // gian trạng ngữ, không phải tân ngữ của động từ trước;
+        // chip cụm danh từ bị chặn vì every nằm ngoài slot.
+        labelVi = 'cụm danh từ chỉ thời gian'; type = 'noun_phrase'
+      } else if (single43 && w43 === 'enough'
+          && /^danh từ đầu cụm/.test(labelVi)) {
+        labelVi = 'trạng từ mức độ bổ nghĩa'; type = 'adverbial'
+      } else if (single43 && w43 === 'far'
+          && labelVi === 'nội dung'
+          && ['noun_phrase', 'content', 'bare_infinitive']
+            .includes(type)
+          && ['more', 'less', 'greater', 'better', 'worse',
+            'fewer', 'higher', 'lower', 'beyond', 'from', 'to',
+            'above'].includes(follow43)) {
+        labelVi = ['beyond', 'from', 'to', 'above'].includes(follow43)
+          ? 'trạng ngữ' : 'trạng từ mức độ bổ nghĩa'
+        type = 'adverbial'
+      } else if (single43 && ['home', 'school'].includes(w43)
+          && ['at', 'from', 'near', 'outside', 'in'].includes(prec43)
+          && (labelVi === 'cụm danh từ sau giới từ'
+            || (labelVi === 'nội dung'
+              && type === 'noun_phrase'))) {
+        labelVi = 'trạng ngữ'; type = 'adverbial'
+      } else if (single43 && type === 'noun_phrase'
+          && ((w43 === 'front' && prec43 === 'in'
+              && follow43 === 'of')
+            || (w43 === 'paper' && prec43 === 'on')
+            || (w43 === 'time' && prec43 === 'on'
+              && !followWords43[1])
+            || (w43 === 'stake' && prec43 === 'at')
+            || (w43 === 'itself' && prec43 === 'by'))) {
+        labelVi = 'trạng ngữ'; type = 'adverbial'
+      } else if (detOutside43
+          && /^cụm danh từ (chủ ngữ|tân ngữ|sau giới từ|chỉ thời gian)$/
+            .test(labelVi)
+          && words43.length >= 1 && words43.length <= 2) {
+        if (['each', 'every'].includes(prec43)
+            && ['year', 'month', 'day', 'week'].includes(w43)) {
+          // every [month] là trạng ngữ thời gian, không phải
+          // chủ ngữ; chip cụm danh từ bị slotChipTexts chặn vì
+          // từ hạn định nằm ngoài slot.
+          labelVi = 'cụm danh từ chỉ thời gian'
+        } else if (follow43 && !finite43(follow43)
+            && !PREPOSITION_WORDS.has(follow43)
+            && !['and', 'or', 'but', 'that', 'who', 'which',
+              'when', 'while', 'because', 'if', 'than', 'to']
+              .includes(follow43)
+            && !/ing$/.test(follow43)
+            && words43.every(w => KNOWN_ADJECTIVES.has(w)
+              || /(ous|ive|al|ic|able|ible|ful|less|term|upfront)$/
+                .test(w)
+              || ['small', 'large', 'long', 'short', 'high',
+                'low', 'good', 'bad', 'new', 'old', 'young',
+                'great', 'major', 'minor', 'main', 'key', 'core',
+                'full', 'whole', 'single', 'double'].includes(w))) {
+          // the [small upfront] saving, some [long-term]
+          // causes: slot là bổ nghĩa, đầu cụm nằm ngoài slot.
+          labelVi = 'tính từ bổ nghĩa'; type = 'adjective_phrase'
+        } else {
+          labelVi = labelVi.replace(/^cụm danh từ/,
+            'danh từ đầu cụm')
+          type = 'content'
+        }
+      } else if (labelVi === 'tính từ bổ nghĩa' && single43
+          && ['mostly', 'largely', 'increasingly', 'as',
+            'becoming'].includes(prec43)
+          && ['because', 'while', 'when', 'to', 'than', 'and',
+            'or'].includes(follow43)) {
+        labelVi = 'tính từ bổ ngữ'; type = 'adjective_phrase'
+      } else if (labelVi === 'cụm động từ chính' && single43) {
+        labelVi = 'động từ chính'
+        type = modal43.includes(prec43) || prec43 === 'to'
+          ? 'bare_infinitive' : 'content'
+      } else if (labelVi === 'nội dung' && type === 'noun_phrase'
+          && single43
+          && !['it', 'itself', 'they', 'them', 'themselves', 'he',
+            'she', 'we', 'you', 'i', 'one', 'ones', 'others',
+            'everyone', 'someone', 'anyone', 'nobody',
+            'everybody', 'something', 'anything', 'nothing',
+            'everything', 'two', 'three', 'four', 'five', 'six',
+            'seven', 'eight', 'nine', 'ten', 'overnight',
+            'today', 'tomorrow', 'yesterday', 'online', 'home',
+            'abroad', 'away', 'back', 'together', 'alone']
+            .includes(w43)
+          && !followTrim43.startsWith('[')) {
+        // Đầu cụm nằm ngoài slot (từ theo sau là danh từ trần
+        // không phải động từ/giới từ/liên từ) thì slot là bổ
+        // nghĩa, không ghi đầu cụm.
+        const followIsHead43 = !!follow43
+          && !finite43(follow43)
+          && !PREPOSITION_WORDS.has(follow43)
+          && !['and', 'or', 'but', 'that', 'who', 'which',
+            'whose', 'when', 'where', 'while', 'because', 'if',
+            'than', 'to', 'alone', 'itself', 'rather', 'instead',
+            'especially', 'particularly'].includes(follow43)
+          && !/ly$/.test(follow43)
+        if (!followIsHead43
+            && PREPOSITION_WORDS.has(prec43)
+            && !['after', 'before', 'since', 'as', 'than', 'to']
+              .includes(prec43)
+            && !finite43(follow43)) {
+          labelVi = 'danh từ đầu cụm sau giới từ'
+          type = 'content'
+        } else if (!followIsHead43
+            && (['that', 'and', 'or', 'so'].includes(prec43)
+              || !prec43 || /[,;:]\s*$/.test(preceding))
+            && (finite43(follow43)
+              || ['who', 'which', 'whose'].includes(follow43))) {
+          labelVi = 'danh từ đầu cụm chủ ngữ'; type = 'content'
+        }
+      }
+    }
     // Tiền tố nhãn bị lặp do suy diễn chồng lớp ("cụm danh từ chủ ngữ:
     // cụm danh từ chủ ngữ: tài trợ") chỉ giữ một lần.
     labelVi = labelVi.replace(/^(cụm danh từ chủ ngữ:\s*){2,}/i,
@@ -7102,7 +7254,12 @@ export function normalizeFrame(frame, en = '') {
 // ("trạng ngữ: trạng ngữ") chỉ hiện một lần.
 export function slotChipTexts(frame) {
   const slots = frame?.slots || []
-  const raw = slots.map(slot => {
+  // Class-closure C20: đoạn pattern ngay trước mỗi slot — mạo
+  // từ/từ hạn định nằm ngoài slot (every [year], a [programme])
+  // thì chip "cụm danh từ" dạy điền cả cụm trùng mạo từ.
+  const segments43 = String(frame?.pattern || '')
+    .split(/\[[^\]]+\]/)
+  const raw = slots.map((slot, slotIndex43) => {
     if (!slot?.type || slot.type === 'content') return null
     const label = String(slot.labelVi || '').trim()
     // Round 41: chip không mâu thuẫn nhãn vai — slot đầu cụm/bổ
@@ -7111,10 +7268,20 @@ export function slotChipTexts(frame) {
     if (slot.type === 'noun_phrase'
         && (/^danh từ (đầu cụm|bổ nghĩa)/.test(label)
           || /^cụm danh từ bổ nghĩa/.test(label))) return null
+    if (slot.type === 'noun_phrase'
+        && /\b(a|an|the|their|its|his|her|our|your|my|each|every|another)\s*$/i
+          .test(segments43[slotIndex43] || '')) return null
     const typeLabel = slot.type === 'noun_phrase'
         && label === 'trạng ngữ'
       ? SLOT_TYPE_LABELS.adverbial
       : SLOT_TYPE_LABELS[slot.type] || slot.type
+    // Nhãn đã chứa loại cụm ("tính từ bổ nghĩa", "cụm danh từ
+    // chủ ngữ") thì chip chỉ hiện nhãn, không lặp ": cụm tính
+    // từ" / ": cụm danh từ" dạy sai kích thước một từ.
+    if (/^tính từ(\s|$)/.test(label)
+        || label.toLowerCase().includes(typeLabel.toLowerCase())) {
+      return label
+    }
     return !label || label.toLowerCase() === typeLabel.toLowerCase()
       ? typeLabel : `${label}: ${typeLabel}`
   })
@@ -9236,7 +9403,7 @@ export const EXPECTED_OVERLAY_RECORDS = 8294
 export const EXPECTED_OVERLAY_PARAPHRASES = 540
 export const EXPECTED_OVERLAY_VOCAB = 3240
 export const EXPECTED_OVERLAY_CLOZE = 5125 // round-41 recount: 10 more cloze honestly nulled on EN rewrite (span removed, 9 re-anchored), net -10 from 5135
-export const EXPECTED_OVERLAY_ASSEMBLY_PARTS = 8593 // round-41 recount: hand rewrites merged 1 sentence part, net -1 from 8594
+export const EXPECTED_OVERLAY_ASSEMBLY_PARTS = 8592 // class-closure recount on synced data: S26 de17 conclusion merged 2 sentences into 1, net -1 from 8593
 export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 // Round 40 (F): assembly movable/precedence và vocab trong
 // record cũng là hợp đồng đếm: tước toàn bộ movable (4093 nhóm
@@ -9246,15 +9413,15 @@ export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 // học viên mất bài đổi vị trí/ràng buộc thứ tự và mục từ trong
 // câu mà không có banner/thử lại. counts khai các trường này
 // cao hơn thì overlay phải đạt số đã khai (max hai nguồn).
-export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 4131 // round-42 recount on synced data (frozen base 4111; handoverlay rechunks + sync re-chunks net +20 derived groups)
-export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 21307 // round-42 recount on synced data (frozen base 21280)
-export const EXPECTED_OVERLAY_RECORD_VOCAB = 7381 // round-42 recount on synced data (frozen base 7371; EN rewrites net +10 in-sentence vocab)
+export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 4130 // class-closure recount on synced data (base 4131; de17 part merge net -1 derived group)
+export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 21308 // class-closure recount on synced data (base 21307; OV-B rechunks + sync re-chunks net +1)
+export const EXPECTED_OVERLAY_RECORD_VOCAB = 7371 // class-closure recount on synced data (base 7381; S25/S26 EN rewrites net -10 in-sentence vocab occurrences)
 // Round 41 (F): dạng final của movable variants cũng là hợp đồng
 // đếm — tước toàn bộ variants.*.final vẫn đủ nhóm movable/chunks
 // nên từng được nhận là overlay nguyên vẹn, học viên mất dạng cuối
 // câu của mọi adjunct. Ngưỡng recount trên dữ liệu đã sync
 // round-41 (derivation while-block/once/rather-than + sync).
-export const EXPECTED_OVERLAY_FINAL_FORMS = 4168 // round-42 recount on synced data (frozen base 4148)
+export const EXPECTED_OVERLAY_FINAL_FORMS = 4167 // class-closure recount on synced data (base 4168; movable -1)
 // Round 42 (F): dạng initial/medial của movable variants và
 // nearSynonym.substitutionTest cũng là hợp đồng đếm như final —
 // tước một dạng (hoặc toàn bộ lớp) vẫn đủ nhóm movable/vocab nên
@@ -9262,10 +9429,21 @@ export const EXPECTED_OVERLAY_FINAL_FORMS = 4168 // round-42 recount on synced d
 // giữa câu của adjunct hoặc bài kiểm tra thay thế từ gần nghĩa.
 // Ngưỡng recount trên base đóng băng 01bf6a0 (integrator recount
 // lại sau khi data slices hạ cánh).
-export const EXPECTED_OVERLAY_INITIAL_FORMS = 4294 // round-42 recount on synced data (frozen base 4274)
-export const EXPECTED_OVERLAY_MEDIAL_FORMS = 1791 // round-42 recount on synced data (frozen base 1792; sync re-chunk of 24 EN-changed records net -1 medial form)
+export const EXPECTED_OVERLAY_INITIAL_FORMS = 4293 // class-closure recount on synced data (base 4294; movable -1)
+export const EXPECTED_OVERLAY_MEDIAL_FORMS = 1790 // class-closure recount on synced data (base 1791; movable -1)
 export const EXPECTED_OVERLAY_SUBSTITUTION_TESTS = 108 // round-42 recount: topic vocab 33 + topicVocab 7 + record vocab 68, guided 0
 export const EXPECTED_OVERLAY_GUIDED_STANCES = 2 // 2026/de1 guided-positive + guided-negative
+// Class-closure C32: danh sách nội dung học viên (analysis/
+// pitfalls/cue words/slot khung/đáp án cloze) cũng là hợp
+// đồng đếm — tước một phần (3 dòng analysis còn 1, words còn
+// 1 cue, slots bị cắt, variants đáp án bị xoá) từng qua được
+// vì chỉ kiểm danh sách không rỗng. Tổng recount trên base
+// đóng băng a1362dc; integrator recount sau data slices.
+export const EXPECTED_OVERLAY_ANALYSIS_LINES = 1854
+export const EXPECTED_OVERLAY_PITFALL_LINES = 1943
+export const EXPECTED_OVERLAY_CUE_WORDS = 14607
+export const EXPECTED_OVERLAY_FRAME_SLOTS = 23646 // class-closure recount: OV-B C21 formula fixes + S25/S26 structure rewrites net -6 slots
+export const EXPECTED_OVERLAY_CLOZE_ANSWERS = 9424 // class-closure recount: OV-B C23 removed 15 wrong variants, added 5 same-frame, net -10
 export function isUsableOverlay(overlay) {
   if (!overlay || typeof overlay !== 'object') return false
   // Round 36 (F): đủ số lượng vẫn chưa đủ — overlay "rỗng ruột"
@@ -9294,7 +9472,11 @@ export function isUsableOverlay(overlay) {
     && typeof near === 'object' && !Array.isArray(near)
     && nonEmpty(near.term) && nonEmpty(near.constraintVi)
     && near.constraintVi.trim() !== DEFAULT_NEAR_CONSTRAINT38
-    && nonEmpty(near.relation) && nonEmpty(near.headLabel)
+    && ['substitutable_in_context', 'narrower', 'broader',
+      'related_not_substitutable', 'register_variant']
+      .includes(near.relation)
+    && ['Gần nghĩa', 'Tương phản — không thay thế',
+      'Dạng sai cần tránh', 'Trái nghĩa'].includes(near.headLabel)
     && (!requireIpa || nonEmpty(near.ipa))
   const counts = overlay.counts && typeof overlay.counts === 'object'
     ? overlay.counts : {}
@@ -9359,6 +9541,7 @@ export function isUsableOverlay(overlay) {
   // mỗi lập trường đủ 4 bước.
   const paraphraseByTopic = new Map()
   let chainTotal = 0, guidedStanceTotal = 0
+  let analysisLineTotal43 = 0, pitfallLineTotal43 = 0
   for (const [key, stance] of Object.entries(stanceBucket)) {
     // Nhãn + vị trí lập trường (label/position) bị tước là tab
     // lập trường rỗng ruột dù paraphrase/chain còn đủ số.
@@ -9412,6 +9595,8 @@ export function isUsableOverlay(overlay) {
           && alternatives.map(a => a.en).join('\n')
             === siblingEns41) return false
     }
+    analysisLineTotal43 += para.analysisVi.length
+    pitfallLineTotal43 += para.pitfallsVi.length
     const topicKey = key.split('/').slice(0, 2).join('/')
     paraphraseByTopic.set(topicKey,
       Math.max(paraphraseByTopic.get(topicKey) || 0,
@@ -9420,7 +9605,9 @@ export function isUsableOverlay(overlay) {
     // render thành "[object Object]", bước rỗng là tab trống.
     const chain = stance?.argumentChain
     if (!Array.isArray(chain) || chain.length < 4
-        || !chain.every(nonEmpty)) return false
+        || !chain.every(step43 => nonEmpty(step43)
+          && /^(Mở bài|Thân bài 1|Thân bài 2|Kết bài): /
+            .test(step43))) return false
     chainTotal += chain.length
   }
   const paraphraseTotal = [...paraphraseByTopic.values()]
@@ -9440,6 +9627,8 @@ export function isUsableOverlay(overlay) {
   let clozeTotal = 0, assemblyRecords = 0, assemblyParts = 0
   let movableGroupTotal = 0, precedencePairTotal = 0
   let recordVocabTotal = 0, finalFormTotal = 0
+  let cueWordTotal43 = 0, frameSlotTotal43 = 0
+  let clozeAnswerTotal43 = 0
   let initialFormTotal42 = 0, medialFormTotal42 = 0
   for (const record of Object.values(recordBucket)) {
     if (!record || typeof record !== 'object') return false
@@ -9450,14 +9639,17 @@ export function isUsableOverlay(overlay) {
     // 8294/8294 ở overlay nguyên vẹn; bị tước/rỗng là rỗng
     // ruột. corrected.words phải là danh sách chuỗi không rỗng
     // ở MỌI record (cue Tab 3), không chỉ khi có mặt.
-    if (!nonEmpty(record.function)
-        || !nonEmpty(record.relationToPrev)
+    if (!FUNCTION_LABELS[record.function]
+        || record.function === 'unknown'
+        || !RELATION_LABELS[record.relationToPrev]
         || !nonEmpty(record.mark)
         || !nonEmpty(record.title)
         || !nonEmpty(record.corrected?.title)
         || !nonEmpty(record.corrected?.mark)
         || !stringList(record.corrected?.words)
-        || !nonEmpty(record.frame?.kind)) return false
+        || !['frame', 'outline'].includes(record.frame?.kind)) {
+      return false
+    }
     // Vocab trong record (7387 mục ở 4401 record sau round-40): mục còn lại
     // phải đủ lemma/pos/vi/ipa/span khớp câu mẫu/near synonym;
     // tước toàn bộ bị ngưỡng đếm ở cuối hàm bắt. Record không
@@ -9501,6 +9693,21 @@ export function isUsableOverlay(overlay) {
           && typeof slot === 'object'
           && nonEmpty(slot.labelVi) && nonEmpty(slot.type))
         || !record.assembly) return false
+    // Class-closure C32: cue phải nguyên văn trong câu mẫu,
+    // số slot khớp số ngoặc trong pattern và type thuộc enum
+    // — tước/garble một phần không còn qua được.
+    if (!record.corrected.words.every(word43 =>
+          findCueOccurrences(record.corrected.en, word43).length)
+        || record.frame.slots.length
+          !== (record.frame.pattern.match(/\[/g) || []).length
+        || !record.frame.slots.every(slot43 =>
+          SLOT_TYPE_LABELS[slot43.type])
+        || [...record.frame.pattern.matchAll(/\[([^\]]+)\]/g)]
+          .map(match43 => match43[1]).join('\u0001')
+          !== record.frame.slots.map(slot43 => slot43.labelVi)
+            .join('\u0001')) return false
+    cueWordTotal43 += record.corrected.words.length
+    frameSlotTotal43 += record.frame.slots.length
     if (!record.cloze && !nonEmpty(record.clozeReasonVi)) {
       return false
     }
@@ -9518,10 +9725,16 @@ export function isUsableOverlay(overlay) {
           || !nonEmpty(span.text)
           || span.end - span.start !== span.text.length
           || (en && en.slice(span.start, span.end) !== span.text)
-          || !nonEmpty(cloze.hintVi) || !nonEmpty(cloze.target)
-          || !nonEmpty(cloze.en)
-          || !stringList(cloze.answers)) return false
+          || !nonEmpty(cloze.hintVi)
+          || !['collocation_head', 'linker', 'verb_pattern',
+            'preposition'].includes(cloze.target)
+          || !stringList(cloze.answers)
+          || !cloze.answers.some(answer43 =>
+            normalizeAnswer(answer43)
+              === normalizeAnswer(span.text))
+          || !nonEmpty(cloze.en)) return false
       clozeTotal++
+      clozeAnswerTotal43 += cloze.answers.length
     }
     if (record.assembly) {
       const parts = Array.isArray(record.assembly)
@@ -9547,6 +9760,14 @@ export function isUsableOverlay(overlay) {
         }
         const chunkIds40 = new Set(part.chunks.map(c => c.id))
         if (chunkIds40.size !== part.chunks.length) return false
+        if (!part.chunks.every(chunk43 =>
+          ['verb_phrase', 'subject_np', 'complement',
+            'subordinate_clause', 'adverbial', 'main_clause',
+            'linker', 'that_clause', 'prepositional_phrase',
+            'concession_clause', 'condition_clause',
+            'relative_clause'].includes(chunk43.role))) {
+          return false
+        }
         for (const group of part.movable) {
           if (!group || typeof group !== 'object'
               || Array.isArray(group)
@@ -9639,6 +9860,21 @@ export function isUsableOverlay(overlay) {
     && substitutionTestTotal42 >= Math.max(
       EXPECTED_OVERLAY_SUBSTITUTION_TESTS,
       Number(counts.substitution_tests) || 0)
+    && analysisLineTotal43 >= Math.max(
+      EXPECTED_OVERLAY_ANALYSIS_LINES,
+      Number(counts.analysis_lines) || 0)
+    && pitfallLineTotal43 >= Math.max(
+      EXPECTED_OVERLAY_PITFALL_LINES,
+      Number(counts.pitfall_lines) || 0)
+    && cueWordTotal43 >= Math.max(
+      EXPECTED_OVERLAY_CUE_WORDS,
+      Number(counts.cue_words) || 0)
+    && frameSlotTotal43 >= Math.max(
+      EXPECTED_OVERLAY_FRAME_SLOTS,
+      Number(counts.frame_slots) || 0)
+    && clozeAnswerTotal43 >= Math.max(
+      EXPECTED_OVERLAY_CLOZE_ANSWERS,
+      Number(counts.cloze_answers) || 0)
 }
 // Bank năm dùng được phải chứa đủ mọi đề của năm đó theo
 // lab-topics.js, mỗi đề có ít nhất một lập trường. Bank bị cắt
@@ -12041,8 +12277,13 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
         && prev?.role === 'verb_phrase'
         && /^(them|it|him|her|us|me|aside|up|out|off|down|away)\b/i
           .test(nextText)) return false
-    if (['nevertheless', 'more importantly']
-          .includes(head34)
+    // Class-closure C26: nevertheless chen giữa động từ và tân
+    // ngữ là parenthetical tự nhiên như admittedly/for example
+    // ("Schools should teach, nevertheless, financial
+    // literacy"; "Graduates should pay, nevertheless, the full
+    // cost") nên chỉ more importantly còn bị từ chối ở vị trí
+    // này — phạm vi nhấn mạnh của nó thu hẹp vào tân ngữ.
+    if (head34 === 'more importantly'
         && prev?.role === 'verb_phrase'
         && next?.role === 'complement'
         && !/^(that|to|for|because|although|even though|while|when|if|as|but|and|or|only|each other|one another)\b/i
@@ -12748,6 +12989,15 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
               && ['if', 'since'].includes(headJ))) {
           return false
         }
+        // Class-closure C25: hai từ nối cân trọng lượng xếp
+        // chồng ở cuối câu ("…overall, on balance.") thừa và
+        // vụng; chỉ một trong hai được đứng cuối.
+        if (['overall', 'on balance', 'all things considered']
+              .includes(headI)
+            && ['overall', 'on balance', 'all things considered']
+              .includes(headJ)) {
+          return false
+        }
       }
     }
     return initial <= 2 && final <= 2
@@ -13087,6 +13337,13 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
   const discourseScopeBad = order => {
     if (!isAltOrder(order)) return false
     if (howeverFinalComplement(order)) return true
+    // Class-closure C25: từ nối cân trọng lượng movable xuống
+    // cuối ngay sau overall/on balance cố định ở cuối bổ ngữ
+    // ("...outweigh the advantages overall, on balance.") là
+    // hai dấu tổng kết xếp chồng; movableEndsOk chỉ thấy một
+    // nhóm final vì overall nằm trong mảnh cố định.
+    if (/\b(overall|on balance|all things considered)\s*,\s*(overall|on balance|all things considered)\s*[.!?]?$/i
+        .test(renderedTextJoined(order))) return true
     // --- Round 36 (D): phạm vi adjunct bị mở rộng/dính sai ---
     {
       const groupAt36 = pos => movableGroups.find(g =>
@@ -13480,6 +13737,27 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
     return /\b(is|are|was|were|can|could|may|might|must|should|will|would|has|have|had)\b/i
       .test(movableText)
   }
+  // Class-closure C25: without + V-ing đưa lên đầu mà chủ ngữ
+  // mệnh đề chính là vật/việc vô tri không thể thực hiện hành
+  // động của gerund thì chủ ngữ ngầm bị treo ("Without
+  // bringing in enough revenue, those expenses can recur";
+  // "Without solving the final part, a bus service may be
+  // available"; "Without indicating…, a documentary may
+  // show…"). Chủ ngữ tổ chức/trừu tượng làm tác nhân ẩn dụ
+  // ("a balanced timetable can support… without treating…",
+  // "an education system can prioritise… without
+  // abandoning…") vẫn tự nhiên nên không thuộc lớp này.
+  const danglingWithout43 = order => {
+    if (!isAltOrder(order)) return false
+    const firstChunk = byId(order[0])
+    if (!/^\s*without\s+(bringing|indicating|demonstrating|narrowing|giving|making|solving)\b/i
+        .test(firstChunk?.text || '')) return false
+    const subjectText = order.slice(1)
+      .map(id => byId(id)).find(c => c?.role === 'subject_np')
+      ?.text || ''
+    return /\b(expenses|documentary|urgency|balance|need|limit|service)\b/i
+      .test(subjectText)
+  }
   const orderOk = order => violatedIn(order).length === 0
     && fixedOrderOk(order) && movableEndsOk(order)
     && !strandsAdverb(order) && !strandsConjunction(order)
@@ -13489,6 +13767,7 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
     && !discourseScopeBad(order)
     && !howeverAfterFrontedAdjunct(order)
     && !contextPpCrossesContrast(order) && !danglingParticiple(order)
+    && !danglingWithout43(order)
   if (assignments.some(orderOk)) {
     return { ok: true, violated: null }
   }
@@ -13538,6 +13817,10 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
   if (assignments.some(order => otherwiseOk(order)
       && danglingParticiple(order))) {
     return { ok: false, violated: null, reason: 'dangling_participle' }
+  }
+  if (assignments.some(order => otherwiseOk(order)
+      && danglingWithout43(order))) {
+    return { ok: false, violated: null, reason: 'dangling_without' }
   }
   const always = precedence.find(pair => assignments.every(order => violatedIn(order).includes(pair)))
   if (always) return { ok: false, violated: always, reason: 'precedence' }
@@ -13906,7 +14189,12 @@ export function languageLab(root, topic, records, sections, current, year, optio
   }
   const ideaVi = r => {
     const parts = []
-    const vi = String(r.vi || '').trim(), idea = String(r.idea || '').trim()
+    const vi = String(r.vi || '').trim()
+    // Class-closure C36: thẻ meta "(ý chính)" trong dữ liệu
+    // idea không hiện cho học viên (dòng đã ghi "Ý:" phía
+    // trước); dữ liệu gốc giữ nguyên cho các slice dữ liệu.
+    const idea = String(r.idea || '').trim()
+      .replace(/\s*\(ý chính\)\s*$/i, '').trim()
     if (idea && !isIdeaDuplicate(idea, vi, r.title)) parts.push(box('vi', `Ý: ${idea}`))
     if (vi) parts.push(box('vi', vi))
     else if (idea && !parts.length) parts.push(box('vi', idea))

@@ -1141,7 +1141,7 @@
               "vi": "Ví dụ, những học sinh đã đọc tin về một đợt hạn hán ở nước ngoài có thể hỏi một học sinh trao đổi những câu hỏi có cơ sở về tác động của hạn hán đến các gia đình địa phương.",
               "idea": "Minh họa: Những học sinh đã đọc tin về một đợt hạn hán ở nước ngoài có thể hỏi một học sinh trao đổi những câu hỏi có cơ sở về tác động của hạn hán đến các gia đình địa phương",
               "words": [
-                "exchange student informed questions"
+                "ask an exchange student informed questions"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -7704,7 +7704,7 @@
             "idea": "Lập trường của bài: Dù thừa nhận học tập rõ ràng quan trọng, tôi phần lớn không đồng ý rằng trẻ thường nên dành nhiều thời gian cho việc học hơn là cho hoạt động thể chất, dù việc tăng nhẹ và tạm thời thời gian học trước kỳ thi có thể hợp lý",
             "words": [
               "largely disagree",
-              "slight, temporary increase"
+              "slight, temporary increase in study time"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -7719,7 +7719,7 @@
             "idea": "Khép lập luận: Trẻ thường không nên dành nhiều thời gian cho việc học hơn là cho hoạt động thể chất, dù việc tăng nhẹ và tạm thời thời gian học trước kỳ thi có thể hợp lý. Tôi phần lớn không đồng ý rằng trẻ thường nên dành nhiều thời gian cho việc học hơn là cho hoạt động thể chất",
             "words": [
               "spend more time studying than on physical activities",
-              "slight, temporary increase",
+              "slight, temporary increase in study time",
               "largely disagree"
             ],
             "mark": "S1",
@@ -11181,7 +11181,7 @@
               "vi": "Việc cho người mua biết lựa chọn mới tạo cơ hội đổi nhà cung cấp và gây áp lực để bên đã có mặt cải thiện điều kiện.",
               "idea": "Hệ quả: Việc cho người mua biết lựa chọn mới tạo cơ hội đổi nhà cung cấp và gây áp lực để bên đã có mặt cải thiện điều kiện (ý chính)",
               "words": [
-                "a chance"
+                "a chance to switch"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -13099,7 +13099,7 @@
               ],
               "mark": "S5",
               "title": "Minh họa",
-              "structure": "A striking [nội dung] near a shopping [nội dung], for instance, can draw visitors into the [nội dung], where they may then spend [nội dung] in local [nội dung] s and independent shops."
+              "structure": "A striking [nội dung] near a shopping [nội dung], for instance, can draw visitors into the [nội dung], where they may then spend [nội dung] in local [nội dung] and independent shops."
             }
           },
           "g7_n24_de13_completely_agree_body2_distinct_development": {
@@ -15640,7 +15640,7 @@
               "vi": "Tuy nhiên, tôi tin doanh nghiệp nên cung cấp cơ sở thể thao và sinh hoạt cộng đồng vì điều này mang lại lợi ích đáng kể cho cả hai bên.",
               "idea": "Luận điểm chính: Tôi tin doanh nghiệp nên cung cấp cơ sở thể thao và sinh hoạt cộng đồng vì điều này mang lại lợi ích đáng kể cho cả hai bên",
               "words": [
-                "should provide community sports",
+                "provide community sports and social facilities",
                 "substantial mutual benefits"
               ],
               "mark": "S1",
@@ -15705,7 +15705,7 @@
               "vi": "Tuy nhiên, tôi tin doanh nghiệp nên cung cấp cơ sở thể thao và sinh hoạt cộng đồng vì điều này mang lại lợi ích đáng kể cho cả hai bên.",
               "idea": "Luận điểm chính: Tôi tin doanh nghiệp nên cung cấp cơ sở thể thao và sinh hoạt cộng đồng vì điều này mang lại lợi ích đáng kể cho cả hai bên",
               "words": [
-                "should provide community sports",
+                "provide community sports and social facilities",
                 "substantial mutual benefits"
               ],
               "mark": "S1",
@@ -15782,7 +15782,7 @@
             "vi": "Dù thừa nhận doanh nghiệp có nghĩa vụ chính với cổ đông, tôi phần lớn đồng ý rằng họ nên cung cấp cơ sở thể thao và sinh hoạt cộng đồng cho địa phương, ít nhất khi đủ lớn để làm vậy mà không hại hoạt động cốt lõi, vì điều này có lợi cho cả doanh nghiệp và xã hội về lâu dài.",
             "idea": "Lập trường của bài: Dù thừa nhận doanh nghiệp có nghĩa vụ chính với cổ đông, tôi phần lớn đồng ý rằng họ nên cung cấp cơ sở thể thao và sinh hoạt cộng đồng cho địa phương, ít nhất khi đủ lớn để làm vậy mà không hại hoạt động cốt lõi, vì điều này có lợi cho cả doanh nghiệp và xã hội về lâu dài",
             "words": [
-              "should provide sports",
+              "provide sports and social facilities",
               "core operations"
             ],
             "mark": "S2",
@@ -15797,7 +15797,7 @@
             "vi": "Doanh nghiệp nên cung cấp cơ sở thể thao và sinh hoạt cộng đồng khi quy mô cho phép, vì lợi ích cho cư dân và quan hệ kinh doanh có thể biện minh cho việc làm nhiều hơn nghĩa vụ trước mắt với cổ đông. Tôi phần lớn đồng ý rằng các công ty nên cung cấp cơ sở thể thao và sinh hoạt cộng đồng cho địa phương, ít nhất khi đủ lớn để làm vậy mà không hại hoạt động cốt lõi.",
             "idea": "Khép lập luận: Doanh nghiệp nên cung cấp cơ sở thể thao và sinh hoạt cộng đồng khi quy mô cho phép, vì lợi ích cho cư dân và quan hệ kinh doanh có thể biện minh cho việc làm nhiều hơn nghĩa vụ trước mắt với cổ đông. Tôi phần lớn đồng ý rằng các công ty nên cung cấp cơ sở thể thao và sinh hoạt cộng đồng cho địa phương, ít nhất khi đủ lớn để làm vậy mà không hại hoạt động cốt lõi",
             "words": [
-              "should provide community sports",
+              "provide community sports and social facilities",
               "local residents",
               "largely agree"
             ],
@@ -16139,7 +16139,7 @@
               "vi": "Doanh nghiệp nên cung cấp cơ sở thể thao và sinh hoạt cộng đồng vì điều này mang lại lợi ích đáng kể cho cả hai bên.",
               "idea": "Luận điểm chính: Doanh nghiệp nên cung cấp cơ sở thể thao và sinh hoạt cộng đồng vì điều này mang lại lợi ích đáng kể cho cả hai bên (ý chính)",
               "words": [
-                "should provide community sports",
+                "provide community sports and social facilities",
                 "substantial mutual benefits"
               ],
               "mark": "S1",
@@ -16204,7 +16204,7 @@
               "vi": "Doanh nghiệp nên cung cấp cơ sở thể thao và sinh hoạt cộng đồng vì điều này mang lại lợi ích đáng kể cho cả hai bên.",
               "idea": "Luận điểm chính: Doanh nghiệp nên cung cấp cơ sở thể thao và sinh hoạt cộng đồng vì điều này mang lại lợi ích đáng kể cho cả hai bên (ý chính)",
               "words": [
-                "should provide community sports",
+                "provide community sports and social facilities",
                 "substantial mutual benefits"
               ],
               "mark": "S1",
@@ -20842,7 +20842,7 @@
               ],
               "mark": "S5",
               "title": "Minh họa",
-              "structure": "For example, a hospital [nội dung] finishing at 9 [nội dung]. [nội dung]. could buy groceries at a [nội dung] late-opening shop instead of travelling to a distant store."
+              "structure": "For example, a hospital [nội dung] finishing at 9 p.m. could buy groceries at a [nội dung] late-opening shop instead of travelling to a distant store."
             }
           },
           "g7_n25_de21_default_body2_alternative": {
@@ -24527,7 +24527,7 @@
             "g7_n25_de30_default_body1_alternative": "Thay thế — tư vấn nghề nghiệp có thể củng cố định kiến khi người lớn xem công việc kỹ thuật và sáng tạo phù hợp với các giới khác nhau"
           },
           "body2": {
-            "primary": "Chính — cho mọi học sinh cơ hội thử cả khoa học",
+            "primary": "Chính — cần chủ động thách thức định kiến giới hạn tiềm năng và công bằng, đồng thời tôn trọng lựa chọn tự do của học sinh",
             "g7_n25_de30_default_body2_alternative": "Thay thế — trường học có thể giúp lựa chọn môn học công bằng hơn bằng cách tạo cơ hội thực chất để học sinh thử các lĩnh vực ngoài định kiến quen thuộc"
           }
         }
@@ -26500,7 +26500,7 @@
               "vi": "Người xem ngoài sân vận động địa phương nhờ đó biết đến các đội, có thể làm tăng quan tâm tới những trận sau.",
               "idea": "Hệ quả: Người xem ngoài sân vận động địa phương nhờ đó biết đến các đội, có thể làm tăng quan tâm tới những trận sau",
               "words": [
-                "potentially increasing interest"
+                "potentially increasing interest in future matches"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -27065,7 +27065,7 @@
             "g7_n16_ethical_work": "Thay thế 2 — tinh thần trách nhiệm khuyến khích người trẻ giữ cam kết ngay cả khi môi trường, chức danh và cách làm việc thay đổi"
           },
           "body2": {
-            "primary": "Chính — trong các xã hội thay đổi nhanh chóng",
+            "primary": "Chính — một số quan niệm truyền thống của thế hệ lớn tuổi đã lỗi thời, thậm chí phản tác dụng trong bối cảnh hiện đại",
             "g7_n16_outdated_career": "Thay thế 1 — lời khuyên xếp hạng nghề theo danh tiếng xưa có thể bỏ qua việc người trẻ có kỹ năng mà nghề ấy thực sự cần hay không",
             "g7_n16_outdated_gender": "Thay thế 2 — các vai trò giới được ấn định có thể hạn chế sự chuẩn bị khi gia đình coi một số ngành học chỉ phù hợp cho nam hoặc cho nữ"
           }
@@ -27276,7 +27276,7 @@
               "idea": "Luận điểm chính: Tuy nhiên, tôi phần lớn không đồng ý với quan điểm này, vì nhiều giá trị truyền thống vẫn thiết yếu để ứng xử trong đời sống hiện đại",
               "words": [
                 "largely disagree",
-                "remain essential"
+                "remain essential for navigating modern life"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -27481,7 +27481,7 @@
             "idea": "Phần lớn không đồng ý: Dù thừa nhận một số quan niệm truyền thống có vẻ lỗi thời, tôi phần lớn không đồng ý rằng chúng không hữu ích, vì nhiều giá trị truyền thống vẫn thiết yếu để ứng xử trong đời sống hiện đại",
             "words": [
               "largely disagree",
-              "remain essential"
+              "remain essential for navigating modern life"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -27505,7 +27505,7 @@
         },
         "route_labels": {
           "body1": {
-            "primary": "Chính — trong các xã hội thay đổi nhanh chóng",
+            "primary": "Chính — một số quan niệm truyền thống của thế hệ lớn tuổi đã lỗi thời, thậm chí phản tác dụng trong bối cảnh hiện đại",
             "g7_n16_outdated_career": "Thay thế 1 — lời khuyên xếp hạng nghề theo danh tiếng xưa có thể bỏ qua việc người trẻ có kỹ năng mà nghề ấy thực sự cần hay không",
             "g7_n16_outdated_gender": "Thay thế 2 — các vai trò giới được ấn định có thể hạn chế sự chuẩn bị khi gia đình coi một số ngành học chỉ phù hợp cho nam hoặc cho nữ"
           },
@@ -38208,7 +38208,7 @@
               "vi": "Bảo tàng định hướng giải trí cũng thu hút gia đình và trẻ em, giúp nuôi dưỡng sự quan tâm suốt đời với văn hóa và lịch sử.",
               "idea": "Khía cạnh bổ sung: Bảo tàng định hướng giải trí cũng thu hút gia đình và trẻ em, giúp nuôi dưỡng sự quan tâm suốt đời với văn hóa và lịch sử",
               "words": [
-                "foster lifelong interest",
+                "foster lifelong interest in culture and history",
                 "Entertainment-oriented museums"
               ],
               "mark": "S3",
@@ -45163,7 +45163,7 @@
               "vi": "Đăng cai đòi hỏi chi tiêu công khổng lồ cho sân vận động, an ninh và cơ sở hạ tầng, thường dẫn đến nợ và bất mãn công chúng.",
               "idea": "Lý do trực tiếp: Đăng cai đòi hỏi chi tiêu công khổng lồ cho sân vận động, an ninh và cơ sở hạ tầng, thường dẫn đến nợ và bất mãn công chúng",
               "words": [
-                "massive public spending"
+                "massive public spending on stadiums, security, and infrastructure"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -47438,7 +47438,7 @@
             "idea": "Lập trường của bài: trách nhiệm chia sẻ thật sự giữa cá nhân và chính phủ",
             "words": [
               "Responsibility is genuinely shared",
-              "governments must ensure"
+              "ensure citizens have access to healthy food and lifestyles"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -49514,7 +49514,7 @@
             "idea": "Lập trường của bài: Văn bản số nên là định dạng chính khi tính di động, khả năng tìm kiếm và truy cập nhanh là quan trọng, còn sách in vẫn nên được duy trì cho việc đọc tập trung, lưu trữ lâu dài và những người đọc phù hợp hơn với định dạng vật lý",
             "words": [
               "printed books",
-              "remain available for sustained reading, preservation and readers who benefit"
+              "remain available for sustained reading, preservation and readers who benefit from a physical format"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -49611,7 +49611,7 @@
               "vi": "Chẳng hạn, người từng xem một đôi giày thể thao có thể liên tục thấy cùng một ưu đãi có hạn trong tuần và quyết định mua dù đã có giày phù hợp.",
               "idea": "Minh họa: Người từng xem một đôi giày thể thao có thể liên tục thấy cùng một ưu đãi có hạn trong tuần và quyết định mua dù đã có giày phù hợp",
               "words": [
-                "offer throughout the week"
+                "same limited-time offer throughout the week"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -51389,7 +51389,7 @@
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I regard the disadvantages of [nội dung] as greater than its benefits because distracted interactions and fragmented [nội dung] undermine relationships and daily work in ways that [nội dung] does not fully offset [nội dung]. I completely agree that the disadvantages of [nội dung] outweigh its advantages."
+            "structure": "I regard the disadvantages of [nội dung] as greater than its benefits because distracted interactions and fragmented [nội dung] undermine relationships and daily work in ways that [nội dung] does not fully offset. I completely agree that the disadvantages of [nội dung] outweigh its advantages."
           }
         },
         "route_labels": {
@@ -54195,8 +54195,8 @@
           "intro2": {
             "section": "intro",
             "en": "While some argue that increasing global contact threatens unique cultural traditions and accelerates the loss of national identity, I firmly believe that increased business and cultural contact is largely positive because it enriches societies and creates new opportunities.",
-            "vi": "Dù một số người cho rằng tiếp xúc toàn cầu tăng lên đe dọa truyền thống riêng và đẩy nhanh sự mai một bản sắc quốc gia, tôi tin chắc giao lưu thương mại và văn hóa nhìn chung tích cực vì làm phong phú xã hội và tạo cơ hội mới.",
-            "idea": "Lập trường của bài: Dù một số người cho rằng tiếp xúc toàn cầu tăng lên đe dọa truyền thống riêng và đẩy nhanh sự mai một bản sắc quốc gia, tôi tin giao lưu thương mại và văn hóa nhìn chung tích cực vì làm phong phú xã hội và tạo cơ hội mới",
+            "vi": "Dù một số người cho rằng tiếp xúc toàn cầu tăng lên đe dọa truyền thống riêng và đẩy nhanh sự mai một bản sắc quốc gia, tôi tin chắc giao lưu thương mại và văn hóa phần lớn là tích cực vì làm phong phú xã hội và tạo cơ hội mới.",
+            "idea": "Lập trường của bài: Dù một số người cho rằng tiếp xúc toàn cầu tăng lên đe dọa truyền thống riêng và đẩy nhanh sự mai một bản sắc quốc gia, tôi tin giao lưu thương mại và văn hóa phần lớn là tích cực vì làm phong phú xã hội và tạo cơ hội mới",
             "words": [
               "cultural traditions"
             ],
@@ -54209,8 +54209,8 @@
           "conclusion": {
             "section": "conclusion",
             "en": "On balance, increasing business and cultural contact is largely positive because it fosters understanding, innovation, and economic growth, even though cultural homogenisation is a genuine concern.",
-            "vi": "Xét tổng thể, giao lưu thương mại và văn hóa tăng lên nhìn chung tích cực vì thúc đẩy hiểu biết, đổi mới và tăng trưởng kinh tế, dù nguy cơ đồng nhất hóa văn hóa là có thật.",
-            "idea": "Giao lưu thương mại và văn hóa tăng lên nhìn chung tích cực vì thúc đẩy hiểu biết, đổi mới và tăng trưởng kinh tế, dù nguy cơ đồng nhất hóa văn hóa là có thật",
+            "vi": "Xét tổng thể, giao lưu thương mại và văn hóa tăng lên phần lớn là tích cực vì thúc đẩy hiểu biết, đổi mới và tăng trưởng kinh tế, dù nguy cơ đồng nhất hóa văn hóa là có thật.",
+            "idea": "Giao lưu thương mại và văn hóa tăng lên phần lớn là tích cực vì thúc đẩy hiểu biết, đổi mới và tăng trưởng kinh tế, dù nguy cơ đồng nhất hóa văn hóa là có thật",
             "words": [
               "economic growth",
               "cultural contact"
@@ -61184,7 +61184,7 @@
               "vi": "Bằng cách kết hợp hình ảnh, âm thanh và tự sự, phim có thể khơi dậy sự quan tâm của công chúng đối với lịch sử nhiều hơn so với việc chỉ đọc tài liệu viết.",
               "idea": "Cơ chế: Bằng cách kết hợp hình ảnh, âm thanh và tự sự, phim có thể khơi dậy sự quan tâm của công chúng đối với lịch sử nhiều hơn so với việc chỉ đọc tài liệu viết",
               "words": [
-                "public interest"
+                "public interest in history"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -64539,7 +64539,7 @@
             "idea": "Hoàn toàn không đồng ý: thất nghiệp không tốt hơn việc không thích",
             "words": [
               "completely disagree",
-              "have a job",
+              "have a job one does not enjoy",
               "financial security"
             ],
             "mark": "S2",
@@ -64888,7 +64888,7 @@
         },
         "route_labels": {
           "body1": {
-            "primary": "Chính — hiệu quả chỉ khi người tham gia đã học",
+            "primary": "Chính — ngôn ngữ quốc tế dùng rộng rãi có thể giảm rào cản giao tiếp và hỗ trợ hợp tác",
             "g7_n25_de62_default_body1_alternative": "Thay thế — kinh doanh toàn cầu, ngoại giao và hợp tác khoa học sẽ trở nên hiệu quả hơn nếu tất cả các quốc gia chia sẻ một ngôn ngữ chung"
           },
           "body2": {
@@ -65944,7 +65944,7 @@
               ],
               "mark": "S5",
               "title": "Minh họa",
-              "structure": "International organisations like [nội dung] decins Sans [nội dung] res and [nội dung] provide life-saving aid in conflict zones worldwide."
+              "structure": "International organisations like [nội dung] and [nội dung] provide life-saving aid in conflict zones worldwide."
             }
           },
           "g7_n26_de64_view_a_stronger_body1_alternative": {
@@ -66387,7 +66387,7 @@
               ],
               "mark": "S5",
               "title": "Minh họa",
-              "structure": "International organisations like [nội dung] decins Sans [nội dung] res and [nội dung] provide life-saving aid in conflict zones worldwide."
+              "structure": "International organisations like [nội dung] and [nội dung] provide life-saving aid in conflict zones worldwide."
             }
           },
           "g7_n26_de64_view_b_stronger_body2_alternative": {
@@ -66703,7 +66703,7 @@
               ],
               "mark": "S5",
               "title": "Minh họa",
-              "structure": "International organisations like [nội dung] decins Sans [nội dung] res and [nội dung] provide life-saving aid in conflict zones worldwide."
+              "structure": "International organisations like [nội dung] and [nội dung] provide life-saving aid in conflict zones worldwide."
             },
             "b2_synthesis_c": {
               "section": "body2",
@@ -70171,7 +70171,7 @@
               "vi": "Dịch vụ phục hồi cần xác định nhu cầu sức khỏe, điều trị nghiện và nhà ở trước khi ra tù rồi tiếp tục hỗ trợ trong những tháng đầu bên ngoài.",
               "idea": "Cơ chế: Dịch vụ phục hồi cần xác định nhu cầu sức khỏe, điều trị nghiện và nhà ở trước khi ra tù rồi tiếp tục hỗ trợ trong những tháng đầu bên ngoài",
               "words": [
-                "Rehabilitation services should identify"
+                "identify health, addiction and housing needs"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -74382,7 +74382,7 @@
               "vi": "Ví dụ, trên một tuyến nội địa đông khách, dịch vụ tàu hỏa đáng tin cậy có thể thu hút người vốn sẽ đi máy bay, từ đó tạo cơ sở vững hơn để đơn vị vận hành tăng chuyến hoặc nâng năng lực phục vụ.",
               "idea": "Minh họa: Ví dụ, trên một tuyến nội địa đông khách, dịch vụ tàu hỏa đáng tin cậy có thể thu hút người vốn sẽ đi máy bay, từ đó tạo cơ sở vững hơn để đơn vị vận hành tăng chuyến hoặc nâng năng lực phục vụ",
               "words": [
-                "giving operators firmer grounds to add"
+                "giving operators firmer grounds to add departures or upgrade capacity"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -76574,7 +76574,7 @@
               "idea": "Hệ quả: Khi cùng một món đồ xuất hiện trên nhiều tài khoản được ngưỡng mộ, người tiêu dùng có thể xem mức độ phổ biến như bằng chứng xã hội và mua theo dù không có nhu cầu thực tế",
               "words": [
                 "social proof",
-                "practical need"
+                "practical need for it"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -78723,7 +78723,7 @@
               "idea": "Minh họa: hội đồng đặt hàng nhà giá phải chăng mới là bên giải quyết, không phải nhà thầu",
               "words": [
                 "commissions a fixed number of affordable homes",
-                "the contractor pouring the concrete is not"
+                "the contractor pouring the concrete"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -78978,7 +78978,7 @@
               "vi": "Thay đổi ấy mở cơ hội cho nhiều nhà thầu bổ sung nhà ở tại nơi đã có giao thông và việc làm.",
               "idea": "Hệ quả: Thay đổi ấy mở cơ hội cho nhiều nhà thầu bổ sung nhà ở tại nơi đã có giao thông và việc làm (ý chính)",
               "words": [
-                "change gives multiple builders the chance"
+                "gives multiple builders the chance to add homes"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -79069,7 +79069,7 @@
             "vi": "Dù doanh nghiệp tư nhân có thể trực tiếp xây dựng công trình, tôi phần lớn đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu nhà: chính phủ phải quyết định xây bao nhiêu nhà, ở đâu, giá bao nhiêu và cho ai, rồi đặt hàng doanh nghiệp chỉ để thực hiện chương trình đó.",
             "idea": "Lập trường của bài: phần lớn đồng ý chỉ chính phủ giải quyết được; doanh nghiệp chỉ là bên được đặt hàng thực hiện",
             "words": [
-              "only government action can solve",
+              "only government action can solve the housing shortage",
               "commission firms merely to deliver that programme"
             ],
             "mark": "S2",
@@ -79084,7 +79084,7 @@
             "vi": "Tôi phần lớn đồng ý rằng chỉ hành động của chính phủ mới giải quyết được thiếu nhà đô thị: doanh nghiệp có thể được thuê để xây, nhưng quyết định, nguồn vốn, đất đai và phân bổ biến việc xây dựng thành giải pháp là của riêng chính phủ, còn xây dựng thị trường không được đặt hàng thì không chạm được vào tình trạng thiếu nhà.",
             "idea": "Khép lập luận: doanh nghiệp được thuê xây; quyết định, vốn, đất, phân bổ là của riêng chính phủ",
             "words": [
-              "only government action can solve",
+              "only government action can solve city housing shortages",
               "uncommissioned market building leaves the shortage untouched"
             ],
             "mark": "S1",
@@ -80219,7 +80219,7 @@
             "vi": "Dù giao tiếp số có thể bổ trợ gặp mặt, tôi phần lớn đồng ý rằng con người đang dần mất khả năng giao tiếp trực tiếp, vì trao đổi qua màn hình nay thay thế phần lớn cơ hội luyện đọc tín hiệu và phản hồi tức thì trong đời sống hằng ngày.",
             "idea": "Lập trường của bài: Dù giao tiếp số có thể bổ trợ gặp mặt, tôi phần lớn đồng ý rằng con người đang dần mất khả năng giao tiếp trực tiếp, vì trao đổi qua màn hình nay thay thế phần lớn cơ hội luyện đọc tín hiệu và phản hồi tức thì trong đời sống hằng ngày",
             "words": [
-              "losing the ability"
+              "losing the ability to communicate face to face"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -80233,7 +80233,7 @@
             "vi": "Tôi phần lớn đồng ý rằng con người đang dần mất khả năng giao tiếp trực tiếp khi trao đổi qua thiết bị đẩy lùi việc luyện tập hằng ngày từng duy trì khả năng đó; đây là xu hướng chung, dù những cá nhân vẫn gặp gỡ thường xuyên có thể giữ được các kỹ năng này.",
             "idea": "Khép lập luận: Tôi phần lớn đồng ý rằng con người đang dần mất khả năng giao tiếp trực tiếp khi trao đổi qua thiết bị đẩy lùi việc luyện tập hằng ngày từng duy trì khả năng đó; đây là xu hướng chung, dù những cá nhân vẫn gặp gỡ thường xuyên có thể giữ được các kỹ năng này",
             "words": [
-              "losing the ability",
+              "losing the ability to communicate face to face",
               "general trend"
             ],
             "mark": "S1",
@@ -82600,7 +82600,7 @@
               "vi": "Chẳng hạn, gia đình thu nhập thấp có thể dùng phiếu hằng tuần để thêm rau vào bữa ăn mà không cắt khoản chi thiết yếu khác.",
               "idea": "Minh họa: Gia đình thu nhập thấp có thể dùng phiếu hằng tuần để thêm rau vào bữa ăn mà không cắt khoản chi thiết yếu khác",
               "words": [
-                "without cutting spending"
+                "without cutting spending on other essentials"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -84360,7 +84360,7 @@
               "idea": "Cơ chế giới hạn: quảng cáo đáng nhớ không tạo lý do trả tiền mua sản phẩm",
               "words": [
                 "make an advert memorable",
-                "without giving the viewer a reason to pay"
+                "without giving the viewer a reason to pay for the product"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -90689,7 +90689,7 @@
         },
         "route_labels": {
           "body1": {
-            "primary": "Chính — ở các vùng ngoại ô phát triển nhanh",
+            "primary": "Chính — xây thêm đường là cách tốt nhất giảm ùn tắc vì tăng sức chứa nơi tuyến hiện có quá tải",
             "g7_n27_de89_view_a_stronger_body1_alternative": "Thay thế — đường tránh có mục tiêu có thể chuyển xe tải và xe đi xuyên qua khỏi đường phố phục vụ cả cửa hàng lẫn nhà dân"
           },
           "body2": {
@@ -91354,7 +91354,7 @@
             "g7_n30_de89_integrated_body1_alternative": "Thay thế — dịch vụ xe buýt thường xuyên có thể khiến người đi làm thực sự chọn để ô tô ở nhà khi đỗ xe và ùn tắc tốn kém"
           },
           "body2": {
-            "primary": "Chính — ở các vùng ngoại ô phát triển nhanh",
+            "primary": "Chính — xây thêm đường là cách tốt nhất giảm ùn tắc vì tăng sức chứa nơi tuyến hiện có quá tải",
             "g7_n30_de89_integrated_body2_alternative": "Thay thế — đường tránh có mục tiêu có thể chuyển xe tải và xe đi xuyên qua khỏi đường phố phục vụ cả cửa hàng lẫn nhà dân"
           }
         }
@@ -93253,7 +93253,7 @@
               "vi": "Sự phát triển của mua sắm trực tuyến mang lại lợi ích rõ ràng cho người tiêu dùng, đặc biệt về tiện lợi, lựa chọn và giá cả.",
               "idea": "Luận điểm chính: Sự phát triển của mua sắm trực tuyến mang lại lợi ích rõ ràng cho người tiêu dùng, đặc biệt về tiện lợi, lựa chọn và giá cả",
               "words": [
-                "growth of online shopping has brought clear benefits"
+                "growth of online shopping has brought clear benefits to consumers"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -93319,7 +93319,7 @@
               "vi": "Sự phát triển của mua sắm trực tuyến mang lại lợi ích rõ ràng cho người tiêu dùng, đặc biệt về tiện lợi, lựa chọn và giá cả.",
               "idea": "Luận điểm chính: Sự phát triển của mua sắm trực tuyến mang lại lợi ích rõ ràng cho người tiêu dùng, đặc biệt về tiện lợi, lựa chọn và giá cả",
               "words": [
-                "growth of online shopping has brought clear benefits"
+                "growth of online shopping has brought clear benefits to consumers"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -93382,7 +93382,7 @@
               "vi": "Sự phát triển của mua sắm trực tuyến mang lại lợi ích rõ ràng cho người tiêu dùng, đặc biệt về tiện lợi, lựa chọn và giá cả.",
               "idea": "Luận điểm chính: Sự phát triển của mua sắm trực tuyến mang lại lợi ích rõ ràng cho người tiêu dùng, đặc biệt về tiện lợi, lựa chọn và giá cả",
               "words": [
-                "growth of online shopping has brought clear benefits"
+                "growth of online shopping has brought clear benefits to consumers"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -97449,7 +97449,7 @@
             "vi": "Dù thừa nhận ăn uống lành mạnh và vận động cải thiện cơ hội có sức khỏe tốt, tôi phần lớn đồng ý rằng chúng không thiết yếu cho một cuộc sống dài và khỏe mạnh, vì di truyền, hoàn cảnh và chăm sóc y tế quan trọng hơn đối với việc một người sống bao lâu và khỏe đến mức nào.",
             "idea": "Lập trường của bài: phần lớn đồng ý ăn uống, vận động không thiết yếu; di truyền, hoàn cảnh, y tế quan trọng hơn",
             "words": [
-              "largely agree that they are not essential",
+              "not essential for a long and healthy life",
               "matter more"
             ],
             "mark": "S2",
@@ -98241,7 +98241,7 @@
             "idea": "Hoàn toàn đồng ý không thiết yếu: di truyền/y tế, lợi ích xác suất",
             "words": [
               "completely agree",
-              "not essential",
+              "not essential for living a long and healthy life",
               "benefits of healthy habits"
             ],
             "mark": "S2",
@@ -98257,7 +98257,7 @@
             "idea": "Kết không thiết yếu: yếu tố khác chi phối, y tế bù đắp",
             "words": [
               "completely agree",
-              "not essential",
+              "not essential for a long and healthy life",
               "govern lifespan and medical care"
             ],
             "mark": "S1",
@@ -99406,7 +99406,7 @@
             "vi": "Việc học ở trường nên tiếp tục với mọi người cho tới khi họ đủ mười tám tuổi, theo một quan điểm.",
             "idea": "Diễn đạt lại đề: Việc học ở trường nên tiếp tục với mọi người cho tới khi họ đủ mười tám tuổi, theo một quan điểm",
             "words": [
-              "Schooling should continue",
+              "Schooling should continue for everyone until they turn eighteen",
               "turn eighteen"
             ],
             "mark": "S1",
@@ -99859,7 +99859,7 @@
             "vi": "Việc học ở trường nên tiếp tục với mọi người cho tới khi họ đủ mười tám tuổi, theo một quan điểm.",
             "idea": "Diễn đạt lại đề: Việc học ở trường nên tiếp tục với mọi người cho tới khi họ đủ mười tám tuổi, theo một quan điểm",
             "words": [
-              "Schooling should continue",
+              "Schooling should continue for everyone until they turn eighteen",
               "turn eighteen"
             ],
             "mark": "S1",
@@ -100239,7 +100239,7 @@
             "vi": "Việc học ở trường nên tiếp tục với mọi người cho tới khi họ đủ mười tám tuổi, theo một quan điểm.",
             "idea": "Diễn đạt lại đề: Việc học ở trường nên tiếp tục với mọi người cho tới khi họ đủ mười tám tuổi, theo một quan điểm",
             "words": [
-              "Schooling should continue",
+              "Schooling should continue for everyone until they turn eighteen",
               "turn eighteen"
             ],
             "mark": "S1",
@@ -100634,7 +100634,7 @@
             "vi": "Việc học ở trường nên tiếp tục với mọi người cho tới khi họ đủ mười tám tuổi, theo một quan điểm.",
             "idea": "Diễn đạt lại đề: Việc học ở trường nên tiếp tục với mọi người cho tới khi họ đủ mười tám tuổi, theo một quan điểm",
             "words": [
-              "Schooling should continue",
+              "Schooling should continue for everyone until they turn eighteen",
               "turn eighteen"
             ],
             "mark": "S1",
@@ -105338,7 +105338,7 @@
               ],
               "mark": "S6",
               "title": "Minh họa",
-              "structure": "For example, an [nội dung] can let someone far away enlarge [nội dung] images of objects and read explanations without travelling to a [nội dung]."
+              "structure": "For example, an [nội dung] can let someone far away enlarge images of objects and read explanations without travelling to a [nội dung]."
             }
           },
           "g7_n18_105_remote": {
@@ -105732,7 +105732,7 @@
               ],
               "mark": "S6",
               "title": "Minh họa",
-              "structure": "For example, an [nội dung] can let someone far away enlarge [nội dung] images of objects and read explanations without travelling to a [nội dung]."
+              "structure": "For example, an [nội dung] can let someone far away enlarge images of objects and read explanations without travelling to a [nội dung]."
             }
           },
           "g7_n18_105_remote": {
@@ -107816,7 +107816,7 @@
               "idea": "Nhầm vấn đề mới với hệ trọng mới",
               "words": [
                 "Calling relations",
-                "mistakes a change"
+                "mistakes a change in the problems for a change in what was at stake"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -109140,7 +109140,7 @@
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
-              "structure": "[nội dung] research skills also support [nội dung], which drives national development."
+              "structure": "[nội dung] research skills also support [nội dung] in medicine, energy and technology, which drives national development."
             },
             "b1s4": {
               "section": "body1",
@@ -111025,16 +111025,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Spending public money on promoting a healthy lifestyle in order to prevent illness is more important than spending it on the treatment of people who are already ill.",
-            "vi": "Chi tiền công để khuyến khích lối sống lành mạnh nhằm phòng bệnh quan trọng hơn chi tiền đó cho điều trị người đã mắc bệnh.",
-            "idea": "Diễn đạt lại đề: chi tiền công khuyến khích lối sống lành mạnh để phòng bệnh quan trọng hơn chi cho điều trị người đã bệnh",
+            "en": "It is sometimes argued that public money should be spent mainly on promoting a healthy lifestyle to prevent illness rather than on treating people who are already ill.",
+            "vi": "Đôi khi người ta cho rằng tiền công nên được chi chủ yếu cho việc khuyến khích lối sống lành mạnh để phòng bệnh thay vì cho điều trị người đã mắc bệnh.",
+            "idea": "Diễn đạt lại đề: có ý kiến cho rằng tiền công nên chi chủ yếu cho khuyến khích lối sống lành mạnh để phòng bệnh thay vì điều trị người đã bệnh",
             "words": [
               "promoting a healthy lifestyle",
-              "treatment of people who are already ill"
+              "treating people who are already ill"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Spending public money on promoting a healthy [nội dung] in order to prevent illness is more important than spending it on the treatment of people who are already ill."
+            "structure": "It is sometimes argued that public money should be spent mainly on promoting [nội dung] to prevent illness rather than on treating [nội dung]."
           },
           "intro2": {
             "section": "intro",
@@ -111072,7 +111072,7 @@
           },
           "body2": {
             "primary": "Chính — điều trị không thể bị bỏ bê, vì người đã bệnh cần trợ giúp ngay bây giờ",
-            "g7_9_alt": "Thay thế — luận điểm chính: Quan trọng hơn, chương trình dinh dưỡng và vận động có bằng chứng tốt có thể giảm một phần gánh nặng bệnh tật và những đợt điều trị có thể tránh được"
+            "g7_9_alt": "Thay thế — chương trình dinh dưỡng và vận động có bằng chứng tốt có thể giảm một phần gánh nặng bệnh tật và những đợt điều trị có thể tránh được"
           }
         }
       },
@@ -111281,7 +111281,7 @@
               "vi": "Tuy nhiên, tôi phần lớn không đồng ý rằng chi tiền công cho khuyến khích lối sống quan trọng hơn chi tiền đó cho điều trị, vì chăm sóc kịp thời người đang bệnh là nghĩa vụ mà hệ thống không thể trì hoãn.",
               "idea": "Luận điểm chính: Tuy nhiên, tôi phần lớn không đồng ý rằng chi tiền công cho khuyến khích lối sống quan trọng hơn chi tiền đó cho điều trị, vì chăm sóc kịp thời người đang bệnh là nghĩa vụ mà hệ thống không thể trì hoãn",
               "words": [
-                "timely care"
+                "timely care for people already ill"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -111340,16 +111340,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Spending public money on promoting a healthy lifestyle in order to prevent illness is more important than spending it on the treatment of people who are already ill.",
-            "vi": "Chi tiền công để khuyến khích lối sống lành mạnh nhằm phòng bệnh quan trọng hơn chi tiền đó cho điều trị người đã mắc bệnh.",
-            "idea": "Diễn đạt lại đề: chi tiền công khuyến khích lối sống lành mạnh để phòng bệnh quan trọng hơn chi cho điều trị người đã bệnh",
+            "en": "It is sometimes argued that public money should be spent mainly on promoting a healthy lifestyle to prevent illness rather than on treating people who are already ill.",
+            "vi": "Đôi khi người ta cho rằng tiền công nên được chi chủ yếu cho việc khuyến khích lối sống lành mạnh để phòng bệnh thay vì cho điều trị người đã mắc bệnh.",
+            "idea": "Diễn đạt lại đề: có ý kiến cho rằng tiền công nên chi chủ yếu cho khuyến khích lối sống lành mạnh để phòng bệnh thay vì điều trị người đã bệnh",
             "words": [
               "promoting a healthy lifestyle",
-              "treatment of people who are already ill"
+              "treating people who are already ill"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Spending public money on promoting a healthy [nội dung] in order to prevent illness is more important than spending it on the treatment of people who are already ill."
+            "structure": "It is sometimes argued that public money should be spent mainly on promoting [nội dung] to prevent illness rather than on treating [nội dung]."
           },
           "intro2": {
             "section": "intro",
@@ -111717,16 +111717,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Spending public money on promoting a healthy lifestyle in order to prevent illness is more important than spending it on the treatment of people who are already ill.",
-            "vi": "Chi tiền công để khuyến khích lối sống lành mạnh nhằm phòng bệnh quan trọng hơn chi tiền đó cho điều trị người đã mắc bệnh.",
-            "idea": "Diễn đạt lại đề: chi tiền công khuyến khích lối sống lành mạnh để phòng bệnh quan trọng hơn chi cho điều trị người đã bệnh",
+            "en": "It is sometimes argued that public money should be spent mainly on promoting a healthy lifestyle to prevent illness rather than on treating people who are already ill.",
+            "vi": "Đôi khi người ta cho rằng tiền công nên được chi chủ yếu cho việc khuyến khích lối sống lành mạnh để phòng bệnh thay vì cho điều trị người đã mắc bệnh.",
+            "idea": "Diễn đạt lại đề: có ý kiến cho rằng tiền công nên chi chủ yếu cho khuyến khích lối sống lành mạnh để phòng bệnh thay vì điều trị người đã bệnh",
             "words": [
               "promoting a healthy lifestyle",
-              "treatment of people who are already ill"
+              "treating people who are already ill"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Spending public money on promoting a healthy [nội dung] in order to prevent illness is more important than spending it on the treatment of people who are already ill."
+            "structure": "It is sometimes argued that public money should be spent mainly on promoting [nội dung] to prevent illness rather than on treating [nội dung]."
           },
           "intro2": {
             "section": "intro",
@@ -112097,16 +112097,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Spending public money on promoting a healthy lifestyle in order to prevent illness is more important than spending it on the treatment of people who are already ill.",
-            "vi": "Chi tiền công để khuyến khích lối sống lành mạnh nhằm phòng bệnh quan trọng hơn chi tiền đó cho điều trị người đã mắc bệnh.",
-            "idea": "Diễn đạt lại đề: chi tiền công khuyến khích lối sống lành mạnh để phòng bệnh quan trọng hơn chi cho điều trị người đã bệnh",
+            "en": "It is sometimes argued that public money should be spent mainly on promoting a healthy lifestyle to prevent illness rather than on treating people who are already ill.",
+            "vi": "Đôi khi người ta cho rằng tiền công nên được chi chủ yếu cho việc khuyến khích lối sống lành mạnh để phòng bệnh thay vì cho điều trị người đã mắc bệnh.",
+            "idea": "Diễn đạt lại đề: có ý kiến cho rằng tiền công nên chi chủ yếu cho khuyến khích lối sống lành mạnh để phòng bệnh thay vì điều trị người đã bệnh",
             "words": [
               "promoting a healthy lifestyle",
-              "treatment of people who are already ill"
+              "treating people who are already ill"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Spending public money on promoting a healthy [nội dung] in order to prevent illness is more important than spending it on the treatment of people who are already ill."
+            "structure": "It is sometimes argued that public money should be spent mainly on promoting [nội dung] to prevent illness rather than on treating [nội dung]."
           },
           "intro2": {
             "section": "intro",

@@ -1,6 +1,18 @@
 # Remaining issues — Language Lab academic-v2
 
-Status at round 42 (2026-12-22) on `fix/language-lab-academic-v2`: round 41 pushed as `01bf6a0`; round 42 hand-edit + sync + JS committed and pushed to the PR #1 branch in this commit as the class-closure base, not merged/deployed, NOT complete/merge-ready. Owner method: 39 frozen error classes (C01 stance collapse, C02 conditional narrowing, C03 proposition redefinition, C04 quantifier/scope drift (EN), C05 label/position losing the verdict, C06 VI degree/quantifier/modal drift, C07 intro1 attribution, C08 thesis–body–conclusion inconsistency, C09 title/function mismatch, C10 Tab4 chain truncation, C11 Tab1 paraphrase task change, C12 IPA wrong/inconsistent/missing, C13 POS/countability, C14 gloss scope (VI), C15 near-synonym non-substitutable/head-label, C16 usage condition false/overstated, C17 Tab2 example defective, C18 slot-label role, C19 slot-label POS/constituent-size, C20 chip wrong/contradicts label, C21 generic [nội dung] slot, C22 severed assembly chunk, C23 cloze variant rejection/wrong acceptance, C24 cloze hint/masking/null honesty, C25 assembly accepted-wrong order, C26 assembly rejected-natural, C27 assembly punctuation variant missing, C28 alt cue fragment/garbled, C29 alt idea/structure generic/duplicate, C30 alt route label gist/stale slots, C31 alt argument-logic combination, C32 contract stripped-hollow, C33 docs stale, C34 guided render, C35 source↔overlay sync drift, C36 learner-meta/debug text, C37 classifier needsReview residue, C38 UI render/answer-leak/overflow, C39 missing stance levels (product decision)); close each class by corpus-wide candidate scan, hand-edit of every candidate, a guard per class, and one final independent sample, reported by class. Round 42 fixes the named round-36 findings plus slice corpus scans (partial coverage, closure of none). `node check.js` exit 0: 2025: 115 topics / 289 profiles / 1,442 branches; 2026: 155 / 339 / 1,380; classifier 16,286 records, unknownFn 0, reviewFn 649, titles 97; cues 2025: 12,085, 2026: 13,855 (invalid 0, total 25,940); overlay 270 topics / 630 stances / 8,294 records, coverage 50.93%, vocabRecords 4,400; cloze 5,125 (variants 2,189, null 3,169, multi-occurrence 0); assembly 8,593 sentence parts (movable 3,613, alternative orders 3,583, null 0; raw movable groups 2,377, main-adjunct 416, alt orders checked 2,260; multi-sentence 290 records / 589 parts; permutation enumeration on synced data alt orders 7,205 -> 7,906, newly accepted 701, newly rejected 0); tab2 attestation 2,534 in_sentence / 706 expansion, head labels Gần nghĩa 3,218 / Tương phản — không thay thế 19 / Dạng sai cần tránh 1 / Trái nghĩa 2; F contract thresholds cloze 5,125 / movable groups 4,131 / precedence pairs 21,307 / record vocab 7,381 / initial forms 4,294 / medial forms 1,791 / final forms 4,168 / substitutionTest 108 / guided stances 2; functionMismatch 0, structureCollapse 0, truncatedCue 0, severed A–E 0/0; round42 contract guards all pass, severed A–E 0/0. UI QA `node qa/ui-qa.mjs` exit 0 (390/1440 px, no overflow, console clean, tab3 exercise + de108 pairing + guided de1 positive/negative verified; `qa/README.md` round-42 entry). Pipeline `round42_hand2025 -> round42_hand2026 -> round42_handoverlay -> round42_sync` from the `01bf6a0` archive reproduces the round-42 data byte-exact, each script alone re-run on the synced tree zero-hash-change. Resolution **1,618 Fixed / 0 Pending / 0 Rejected** (unchanged, recounted); coverage-after unchanged 16,320 rows (11,883 pass / 4,437 issue, recounted). Residuals by class: every class C01–C39 remains open until its corpus candidate list is hand-read and guarded; known pools include C31 alt argument-logic (4,437 coverage issue rows), C37 needsReview 649, C39 missing stance levels (product decision), C18/C19 slot-label heuristics (171 changed, sampled not exhaustive), C23 cloze variants (1,667 class records hand-verified by frame, 8 leak exclusions), C25/C26 assembly acceptance (701 newly accepted sampled 25/25). Items below are residual risks outside the finding set, recorded honestly for the release decision.
+Status at class closure (2026-12-22) on `fix/language-lab-academic-v2`: round 42 pushed as `a1362dc` (class-closure base); class closure committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. Owner decision: only blocking per the 39 frozen classes C01–C39 — corpus-wide candidate scan per class, hand-edit every confirmed candidate, guard per class (wired into `node check.js`), one final independent confirmation sample after integration; minor residuals are recorded here, not chased. Per-class candidates/fixed/guard/residual table: `FIX_REPORT.md` "Per-class closure table". `node check.js` exit 0: classifier 16,286 records, unknownFn 0, reviewFn 0 (C37 closed, was 649), titles 97; cues 12,085 + 13,855 = 25,940; overlay 270/630/8,294, vocabRecords 4,399; cloze 5,125 (variants 2,180, null 3,169 honest reasons); assembly 8,592 parts (movable 3,611, alt orders 3,564; raw movable 2,375, alt checked 2,251; multi 289/587); attestation 2,534/706; contract pins recounted (movable 4,130 / precedence 21,308 / record vocab 7,371 / forms 4,293+1,790+4,167 / frame slots 23,646 / cloze answers 9,424 / analysis 1,854 / pitfalls 1,943 / cue words 14,607 / substitutionTest 108 / guided 2); severed A–E 0/0. Pipeline `closure_s25 -> closure_s26 -> closure_ova -> closure_ovb -> closure_sync` from the `a1362dc` archive reproduces the data byte-exact, each script re-run zero-hash. UI QA exit 0 at 390/1440 incl. guided + bad-hash. Resolution **1,618 Fixed / 0 Pending** (recounted); coverage-after 16,320 rows (11,883 pass / 4,437 issue, recounted).
+
+## 0. Class-closure minor / declared residuals (Owner: record, do not chase)
+
+- **C21 generic [nội dung]**: 23,281 generic slots in 8,270/8,294 records remain by design; hand-labelling them is an Owner product decision, not done. Wrong-masking formula defects (12 records) are fixed and guarded (alignment failures 0).
+- **C29 alt idea/structure**: nested/long cues and `(ý chính)` idea tags remain stored (render-stripped, C36); no blocking instance confirmed.
+- **C31 alt argument-logic systemic**: alt routes (1,566) have no overlay record; coverage-after 4,437 `issue` rows are this residual (§2). Caveat branches hand-read; no blocking combination confirmed in closure slices.
+- **C39 missing stance levels**: product decision, not defect closure.
+- **Tab2 minor (C12–C16)**: candidate pools hand-read, 0 blocking confirmed; minor gloss/condition/POS imperfections may remain below the blocking bar.
+- **C18/C19 slot labels**: generic nội dung NP 4,045 corpus (overlay 1,429) and POS ambiguities where context does not determine role remain heuristic.
+- **C24 cloze nulls**: 120/3,169 null records demonstrably contain a safe element; stored reason is now the honest rendered constant, no cloze added (5,125 pin kept).
+- **C25/C27 assembly**: final comma before by/when/if remains stylistic/scope-soft in some accepted orders; fronted without/by abstract-agent cases heuristic.
+- **C01/C06/C07/C08 kept pools**: nearest stance pair jac 0.33 distinct on hand-read; can→được implicit VI; 30 factual-premise intro1; de127 short conclusion restatement.
 
 ## 1. IPA dictionary verification — Done (217 entries, 259 findings)
 
@@ -143,20 +155,25 @@ Alternative routes still have no overlay (§2).
   fresh-sample rounds; fixes in `FIX_REPORT.md`), but `check.js` itself
   is structural/systemic, not a meaning check — a final fresh sample
   after the last fixes is still the release gate.
-- Classifier flags 649 records `needsReview` (round-42 recount; was 647 at round 34) (e.g. topic sentences opening
-  with concession/contrast linkers, `evaluation` title); functions are
-  assigned, but an editor should confirm the flagged subset.
+- Classifier `needsReview` closed at class closure (C37): all 649
+  flagged records classified (Admittedly/However/Nevertheless topic
+  sentences with concession/contrast already assigned); reviewFn 0.
 - Audio/pronunciation listening check: none (no audio in this repo).
 
 ## 6. Release gate
 
+- UI QA re-run 2026-12-22 on class-closure data/code (`node
+  qa/ui-qa.mjs` exit 0, 390/1440, guided de1 both widths, bad-hash
+  long-token/malformed-percent/extra-parts at 390 overflow 0, console
+  clean; tab3 screenshots refreshed for new slot labels).
+
 Merge/deploy requires separate Owner approval. IPA verification,
-missing stances and all 1,618 findings are done (0 Pending). Remaining
-before learner-facing release: class closure of the 39 frozen classes
-(corpus-wide candidate scan, hand-edit every candidate, guard per
-class, reported by class), editorial pass over (or explicit Owner
-acceptance of) the systemic-only alternative routes in §2, then one
-final independent semantic sample (including generated cloze/assembly
-and JS-derived frames/relations) → release. Round 42 is the closure
-base only; no complete/merge-ready claim until that final sample is
-clean.
+missing stances and all 1,618 findings are done (0 Pending). Class
+closure of the 39 frozen classes is integrated (per-class table in
+`FIX_REPORT.md`; minor/declared residuals in §0 above). Remaining
+before learner-facing release: ONE final independent confirmation
+sample (including generated cloze/assembly and JS-derived
+frames/relations), editorial pass over (or explicit Owner acceptance
+of) the systemic-only alternative routes in §2 / C31, and the C21
+generic-slot + C39 stance-level product decisions → release. No
+complete/merge-ready claim until that final sample is clean.

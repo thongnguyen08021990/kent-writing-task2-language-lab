@@ -24,6 +24,7 @@ import {
   semanticFunctionOverride, isInfinitiveToCloze,
 } from './language-lab.js'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'))
@@ -949,8 +950,11 @@ if (overlay) {
       }
     }
     if (counts.badInstead) fail(`cloze instead of/rather than sai ngữ cảnh: ${counts.badInstead}`)
-    if (counts.insteadVariants42 !== 155) {
-      fail(`cloze instead-of variant records ${counts.insteadVariants42}, kỳ vọng 155 (round-42 hand-read; recount + hand-read lại nếu đổi)`)
+    // Class-closure recount: OV-B C23 removed instead-of
+    // before PP/participle complements on 11 records
+    // (155 -> 144, hand-verified per frame in closure_ovb).
+    if (counts.insteadVariants42 !== 144) {
+      fail(`cloze instead-of variant records ${counts.insteadVariants42}, kỳ vọng 144 (class-closure recount; recount + hand-read lại nếu đổi)`)
     }
     if (counts.badGrowing) fail(`cloze growing/increasing ngoài whitelist: ${counts.badGrowing}`)
     if (counts.badPrevent) fail(`cloze prevent/avoid + suffering: ${counts.badPrevent}`)
@@ -4347,7 +4351,12 @@ if (overlay) {
       stanceText22(2026, 'de143', 'largely_disagree'))
     && !/automatically take priority/.test(
       stanceText22(2026, 'de143', 'largely_disagree'))
-    && /more opportunities than problems/.test(
+    // Class-closure C11 (OV-A): "more opportunities than
+    // problems" was a task change; paraphrase now keeps
+    // "more business opportunities" without the comparison.
+    && /more business opportunities/.test(
+      prompts22.get('2026/de86').tab1_paraphrase.paraphrases[1].en)
+    && !/more opportunities than problems/.test(
       prompts22.get('2026/de86').tab1_paraphrase.paraphrases[1].en)
     && /more opportunities than problems|outweigh the harm/.test(
       stanceText22(2026, 'de86', 'view_b_stronger'))
@@ -4527,12 +4536,23 @@ if (overlay) {
   // Round-42 recount: cloze 5125 (1 honestly nulled de49
   // argue span, hand re-anchored on believe; 24 EN-changed
   // slots), assembly 8294/8593, cues 12085 + 13855 = 25940.
+  // Class-closure recount (integrator, post S25/S26/OV-A/
+  // OV-B + closure_sync): cloze 5125 (7 spans re-anchored,
+  // 0 nulled; 15 EN-changed slots), assembly 8294/8592
+  // (S26 de17 conclusion merged 2 sentences into 1), cues
+  // unchanged 25940 (cue completions replace fragments).
+  // Class-closure C37: reviewFn 649 -> 0. Phân loại toàn bộ
+  // 649 record cũ: cả 649 là b1s1/b2s1 Luận điểm chính mở đầu
+  // Admittedly 440 / However 184 / Nevertheless 25, fn
+  // topic_sentence và modifier concession 440 / contrast 209
+  // đã gắn sẵn; needsReview cũ là cờ thừa, không phải chưa
+  // kiểm chứng. Derivation chỉ còn cờ title lạ (evaluation).
   if (cloze23 !== 5125 || assemblyRecords23 !== 8294
-      || assemblyParts23 !== 8593 || vocab23 !== 3240
-      || reviewFn !== 649 || cueTotal23 !== 25940) {
+      || assemblyParts23 !== 8592 || vocab23 !== 3240
+      || reviewFn !== 0 || cueTotal23 !== 25940) {
     fail(`round24 counts cloze=${cloze23} assembly=${assemblyRecords23}/`
       + `${assemblyParts23} vocab=${vocab23} reviewFn=${reviewFn} `
-      + `cues=${cueTotal23}, kỳ vọng 5125, 8294/8593, 3240, 649, 25940`)
+      + `cues=${cueTotal23}, kỳ vọng 5125, 8294/8592, 3240, 0, 25940`)
   }
   console.log('round23 guards:', { ...counts23, cloze: cloze23,
     assemblyRecords: assemblyRecords23,
@@ -4960,12 +4980,19 @@ if (overlay) {
   // Round-42 recount (post-sync): movable 2377 raw / 416
   // main-adjunct (24 sync re-chunks + 76 handoverlay specs /
   // 94 parts, 1 sync-owned), alt 2260, ratherThan 184,
+  // Class-closure recount (JS slice on base): alt 2259 (một
+  // trật tự mẫu bị loại bởi guard xếp chồng overall/on
+  // balance + dangling without; nevertheless verb-object
+  // được nhận không nằm trong mẫu này). Integrator recount
+  // trên dữ liệu đã sync: multi 289/587, render 8592,
+  // movable 2375 raw (OV-B rechunk 41 + sync re-chunk 15
+  // EN-changed, de17 part merge), alt 2251 checked,
   // attestation 2534/706, head labels Gan nghia 3218 /
   // Tuong phan 19 (Tab2 condition rewrites de113/de145).
-  if (multiRecords24 !== 290 || multiParts24 !== 589
-      || renderParts24 !== 8593 || movableGroups24 !== 2377
+  if (multiRecords24 !== 289 || multiParts24 !== 587
+      || renderParts24 !== 8592 || movableGroups24 !== 2375
       || mainAdjunctMovable24 !== 416
-      || altOrdersChecked24 !== 2260
+      || altOrdersChecked24 !== 2251
       || ratherThanTotal24 !== 184 || conclusions24 !== 308
       || attIn24 !== 2534 || attExp24 !== 706
       || exampleTotal24 !== 3240
@@ -6255,7 +6282,9 @@ if (overlay) {
     'Workers often experience burnout, depression, and a persistent '
       + 'sense of meaninglessness.').pattern,
     'Workers often experience [nội dung], depression, and a '
-      + 'persistent sense of [nội dung].',
+      // Class-closure C18: meaninglessness là đầu cụm sau of,
+      // không còn nội dung chung chung.
+      + 'persistent sense of [danh từ đầu cụm sau giới từ].',
     'structure giữ mục danh sách depression')
   // F1: overlay một phần / JSON hỏng / bank năm một phần.
   // Round 35 (F): overlay đủ hợp đồng gồm cả Tab 1 (2 paraphrase/
@@ -6296,8 +6325,12 @@ if (overlay) {
           paraphrase: { alternatives: [
             { en: 'A.', vi: 'Câu A.', noteVi: 'Ghi chú A.' },
             { en: 'B.', vi: 'Câu B.', noteVi: 'Ghi chú B.' }],
-            analysisVi: ['Phân tích.'], pitfallsVi: ['Bẫy.'] },
-          argumentChain: ['a', 'b', 'c', 'd'] }]))
+            analysisVi: ['Phân tích 1.', 'Phân tích 2.',
+              'Phân tích 3.'],
+            pitfallsVi: ['Bẫy 1.', 'Bẫy 2.', 'Bẫy 3.',
+              'Bẫy 4.'] },
+          argumentChain: ['Mở bài: a', 'Thân bài 1: b',
+            'Thân bài 2: c', 'Kết bài: d'] }]))
       .slice(0, 630)),
     records: Object.fromEntries(Array.from({ length: 8294 },
       (_, i) => [`record-${i}`, {
@@ -6309,17 +6342,19 @@ if (overlay) {
         mark: 'S1', title: 'Lý do trực tiếp',
         corrected: { en: 'A word here.', vi: 'Một từ ở đây.',
           idea: 'Ý chính.', title: 'Lý do trực tiếp', mark: 'S1',
-          words: ['word'] },
-        frame: { pattern: 'A [nội dung] here.',
-          slots: [{ labelVi: 'nội dung', type: 'content' }],
+          words: ['word', 'here'] },
+        frame: { pattern: 'A [nội dung] [nội dung] [nội dung].',
+          slots: [{ labelVi: 'nội dung', type: 'content' },
+            { labelVi: 'nội dung', type: 'content' },
+            { labelVi: 'nội dung', type: 'content' }],
           kind: 'frame' },
         vocab: [{ lemma: 'word', pos: 'noun', vi: 'từ',
           ipa: 'wɜːd', span: { start: 2, end: 6, text: 'word' },
           nearSynonym: { ...near38 } }],
         ...(i < 5152 ? { cloze: {
           span: { start: 2, end: 6, text: 'word' },
-          target: 'noun', hintVi: 'Gợi ý danh từ.',
-          answers: ['word'], en: 'A word here.' } }
+          target: 'collocation_head', hintVi: 'Gợi ý danh từ.',
+          answers: ['word', 'words'], en: 'A word here.' } }
           : { clozeReasonVi: 'Không có yếu tố an toàn để che.' }),
         assembly: i < 306
           ? [0, 1].map(() => ({
@@ -6350,7 +6385,13 @@ if (overlay) {
       // Round 42: counts khai đúng tổng fixture để tước một
       // dạng initial/medial hoặc substitutionTest cũng reject.
       initial_forms: 8600, medial_forms: 8600, final_forms: 8600,
-      substitution_tests: 11828 } }
+      substitution_tests: 11828,
+      // Class-closure C32: counts khai đúng tổng fixture của
+      // danh sách nội dung học viên để tước một dòng/cue/slot/
+      // đáp án cũng reject, không chỉ tước toàn bộ.
+      analysis_lines: 1890, pitfall_lines: 2520,
+      cue_words: 16588, frame_slots: 24882,
+      cloze_answers: 10304 } }
   // Round 42 (F): fixture đủ hợp đồng gồm đúng 2 lập trường
   // guided (guided-positive/guided-negative của de1-2026) với
   // Tab 1/Tab 2 riêng, paraphrase khác anh em positive/default.
@@ -6362,8 +6403,11 @@ if (overlay) {
       label: 'Lập trường guided', positionVi: 'Vị trí lập trường.',
       paraphrase: { alternatives: ens.map(en => ({
         en, vi: `Câu ${en}`, noteVi: `Ghi chú ${en}` })),
-        analysisVi: ['Phân tích.'], pitfallsVi: ['Bẫy.'] },
-      argumentChain: ['a', 'b', 'c', 'd'],
+        analysisVi: ['Phân tích 1.', 'Phân tích 2.',
+          'Phân tích 3.'],
+        pitfallsVi: ['Bẫy 1.', 'Bẫy 2.', 'Bẫy 3.', 'Bẫy 4.'] },
+      argumentChain: ['Mở bài: a', 'Thân bài 1: b',
+        'Thân bài 2: c', 'Kết bài: d'],
       ...(vocab ? { vocab: guidedVocab42 } : {}) })
     fullOverlay34.stances['2026/de1/positive'] =
       mkStance42(['P1.', 'P2.'])
@@ -6700,6 +6744,52 @@ if (overlay) {
   for (const [name42, mutate42] of hollowCases42) {
     assert(!isUsableOverlay(hollow36(mutate42)),
       `overlay rỗng ruột round42 (${name42}) phải bị từ chối`)
+  }
+  // Class-closure C32: tước một phần danh sách nội dung học
+  // viên (analysis/pitfalls/cue words/slot khung/đáp án cloze)
+  // hoặc garble enum/nhất quán nội bộ phải bị reject; trước
+  // đây các ca này qua vì chỉ kiểm danh sách không rỗng.
+  const hollowCases43 = [
+    ['analysisVi tước một dòng (ngưỡng đếm)',
+      o => { firstStance36(o).paraphrase.analysisVi.pop() }],
+    ['pitfallsVi tước một dòng (ngưỡng đếm)',
+      o => { firstStance36(o).paraphrase.pitfallsVi.pop() }],
+    ['chain bước garble mất tiền tố đoạn',
+      o => { firstStance36(o).argumentChain[0] = 'x' }],
+    ['corrected.words tước một cue (ngưỡng đếm)',
+      o => { record38(o).corrected.words.pop() }],
+    ['corrected.words cue không nguyên văn trong câu',
+      o => { record38(o).corrected.words = ['zzzqqq'] }],
+    ['record function garble enum',
+      o => { record38(o).function = 'garbage' }],
+    ['record relationToPrev garble enum',
+      o => { record38(o).relationToPrev = 'garbage' }],
+    ['frame.pattern mất ngoặc slot',
+      o => { record38(o).frame.pattern = 'plain text' }],
+    ['frame.kind garble enum',
+      o => { record38(o).frame.kind = 'garbage' }],
+    ['frame.slots tước một slot',
+      o => { record38(o).frame.slots.pop() }],
+    ['frame.slot.type garble enum',
+      o => { record38(o).frame.slots[0].type = 'garbage' }],
+    ['frame.slot.labelVi lệch pattern',
+      o => { record38(o).frame.slots[0].labelVi = 'garbage' }],
+    ['cloze.target garble enum',
+      o => { record38(o).cloze.target = 'garbage' }],
+    ['cloze.answers tước một variant (ngưỡng đếm)',
+      o => { record38(o).cloze.answers.pop() }],
+    ['cloze.answers mất span text',
+      o => { record38(o).cloze.answers = ['zzzqqq'] }],
+    ['assembly chunk role garble enum',
+      o => { record38(o).assembly[0].chunks[0].role = 'garbage' }],
+    ['nearSynonym relation garble enum',
+      o => { vocab38(o).nearSynonym.relation = 'garbage' }],
+    ['nearSynonym headLabel garble enum',
+      o => { vocab38(o).nearSynonym.headLabel = 'garbage' }],
+  ]
+  for (const [name43, mutate43] of hollowCases43) {
+    assert(!isUsableOverlay(hollow36(mutate43)),
+      `overlay rỗng ruột class-closure C32 (${name43}) phải bị từ chối`)
   }
   const truncatedOverlay34 = normalizeOverlay({
     version: 'academic-v2',
@@ -7246,7 +7336,9 @@ for (const [pair, fn] of Object.entries(FUNCTION_TABLE)) {
     { section: 'body2', title: 'Luận điểm chính', mark: 'S1', en: 'Admittedly, typing is faster.' }, null)
   assert.equal(c.fn, 'topic_sentence')
   assert.deepEqual(c.modifiers, ['concession'])
-  assert.equal(c.needsReview, true)
+  // Class-closure C37: modifier đã xác định nên không còn
+  // needsReview (649 ca cũ đều thuộc lớp này).
+  assert.equal(c.needsReview, false)
   assert.equal(classifyRecord({ section: 'body1', title: 'Tiêu đề lạ', en: 'X.' }, null).fn, 'unknown')
   assert.equal(classifyRecord({ section: 'intro', title: 'Luận điểm chính', en: 'X.' }, null).fn, 'unknown',
     'không suy diễn chéo section')
@@ -7627,14 +7719,16 @@ assert.equal(deriveRelation({
     + 'healthy eating.', 'Admittedly, medical evidence links healthy '
     + 'eating.').slots,
     [{ labelVi: 'danh từ đầu cụm chủ ngữ', type: 'content' }])
+  // Class-closure C19: động từ đơn là động từ chính, không
+  // ghi cụm động từ chính dạy sai kích thước.
   assert.deepEqual(makeFrame('movements each [nội dung] distinct values.',
     'movements each express distinct values.').slots,
-    [{ labelVi: 'cụm động từ chính', type: 'verb_phrase' }])
+    [{ labelVi: 'động từ chính', type: 'content' }])
   assert.deepEqual(makeFrame('opportunities to practise writing and '
     + '[nội dung] information actively.',
     'opportunities to practise writing and process information '
     + 'actively.').slots,
-    [{ labelVi: 'cụm động từ chính', type: 'verb_phrase' }])
+    [{ labelVi: 'động từ chính', type: 'content' }])
   assert.deepEqual(makeFrame('than through [nội dung] academic lessons.',
     'than through predominantly academic lessons.').slots,
     [{ labelVi: 'trạng ngữ', type: 'adverbial' }])
@@ -8732,6 +8826,7 @@ assert.equal(deriveRelation({
     evenThoughSplitFrontAccepted: 0,
     whenSplitFrontAccepted: 0,
     discourseVerbObjectAccepted: 0,
+    neverthelessVerbObjectAccepted43: 0,
     admittedlyVerbObjectAccepted42: 0,
     neverthelessBeforeBecauseAccepted: 0,
     discourseBeforeSubAccepted: 0,
@@ -8889,8 +8984,10 @@ assert.equal(deriveRelation({
                 counts37.moreImportantlyMedialAccepted++
               }
               // Round 42: admittedly sau động từ trước tân ngữ
-              // là parenthetical tự nhiên (đếm good riêng);
-              // nevertheless/more importantly vẫn bad.
+              // là parenthetical tự nhiên (đếm good riêng).
+              // Class-closure C26: nevertheless cùng lớp
+              // parenthetical tự nhiên; more importantly vẫn
+              // bad vì phạm vi nhấn mạnh thu hẹp vào tân ngữ.
               if (head === 'admittedly'
                   && prev?.role === 'verb_phrase'
                   && next?.role === 'complement'
@@ -8906,7 +9003,9 @@ assert.equal(deriveRelation({
                     .test(texts[i + 1])
                   && !/\b(am|is|are|was|were|be|been|being|remain|remains|seem|seems|feel|feels|become|becomes)\s*$/i
                     .test(texts[i - 1].replace(/[,;:]+$/, ''))) {
-                counts37.discourseVerbObjectAccepted++
+                if (head === 'nevertheless') {
+                  counts37.neverthelessVerbObjectAccepted43++
+                } else counts37.discourseVerbObjectAccepted++
               }
               if (head === 'nevertheless'
                   && ['because', 'since'].includes(heads[i + 1])) {
@@ -8995,6 +9094,7 @@ assert.equal(deriveRelation({
   // order remains in the corpus), so it leaves the must-exist
   // list; the other accepted classes recount 182/184/60/253/4.
   const good37 = ['admittedlyVerbObjectAccepted42',
+    'neverthelessVerbObjectAccepted43',
     'frontedConcessionBecauseAccepted',
     'becauseConcessionFinalAccepted',
     'moreImportantlyMedialAccepted',
@@ -9165,7 +9265,8 @@ assert.equal(deriveRelation({
     '#53 when medial trước so')
   reject37(whenAndSo37, ['c2', 'c3', 'c4', 'c5', 'c6', 'c1'],
     '#53 when cuối sau so')
-  // #14 nevertheless verb/object + trước because reject;
+  // #14 nevertheless trước because reject; class-closure C26
+  // nevertheless verb/object là parenthetical tự nhiên.
   // #54/#60 admittedly verb/object reject, subject-medial accept.
   const nevertheless37 = asm37([
     ['c1', 'linker', 'Nevertheless,'],
@@ -9176,8 +9277,8 @@ assert.equal(deriveRelation({
     ['c5', 'subordinate_clause',
       'because the law must deter offending consistently.']],
     ['c1', 'c5'])
-  reject37(nevertheless37, ['c2', 'c3', 'c1', 'c4', 'c5'],
-    '#14 believe, nevertheless, every lawbreaker')
+  accept37(nevertheless37, ['c2', 'c3', 'c1', 'c4', 'c5'],
+    '#14 believe, nevertheless, every lawbreaker (C26)')
   reject37(nevertheless37, ['c2', 'c3', 'c4', 'c1', 'c5'],
     '#14 nevertheless trước because')
   accept37(nevertheless37, ['c2', 'c1', 'c3', 'c4', 'c5'],
@@ -10690,12 +10791,12 @@ assert.equal(deriveRelation({
       || good40.some(k => counts40[k] === 0)
       // Round-41 recount on synced data (frozen-base counts
       // 4118/21284/7379/4154 minus sync re-chunk losses).
-      || counts40.movableGroups40 < 4131
-      || counts40.precedencePairs40 < 21307
-      || counts40.recordVocab40 < 7381
-      || counts40.finalForms41 < 4168
-      || counts40.initialForms42 < 4294
-      || counts40.medialForms42 < 1791
+      || counts40.movableGroups40 < 4130
+      || counts40.precedencePairs40 < 21308
+      || counts40.recordVocab40 < 7371
+      || counts40.finalForms41 < 4167
+      || counts40.initialForms42 < 4293
+      || counts40.medialForms42 < 1790
       || counts40.substitutionTests42 < 108
       || counts40.guidedStances42 !== 2
       || counts40.severedCoord41 !== 0
@@ -10713,8 +10814,10 @@ assert.equal(deriveRelation({
       + 'might still apply to several universities.',
     'For example, a school leaver interested in technical '
       + 'repair might still apply to several universities.'),
-    { labelVi: 'cụm danh từ chủ ngữ', type: 'noun_phrase' },
-    'round40 chip school leaver subject NP')
+    // Class-closure C18: mạo từ a nằm ngoài slot nên nhãn là
+    // đầu cụm chủ ngữ, không phải cả cụm danh từ.
+    { labelVi: 'danh từ đầu cụm chủ ngữ', type: 'content' },
+    'round40 chip school leaver subject head')
   assert.deepEqual(chip40(
     'an engineering student who studies public [nội dung] '
       + 'might learn to evaluate designs.',
@@ -10774,8 +10877,8 @@ assert.equal(deriveRelation({
   assert.deepEqual(chip40(
     'a child might play a [nội dung] outdoors.',
     'a child might play a short game outdoors.'),
-    { labelVi: 'cụm danh từ tân ngữ', type: 'noun_phrase' },
-    'round40 chip short game NP')
+    { labelVi: 'danh từ đầu cụm tân ngữ', type: 'content' },
+    'round40 chip short game object head (C18)')
   assert.deepEqual(chip40(
     'athletes can still inspire young [nội dung] through '
       + 'talent.',
@@ -10894,7 +10997,8 @@ assert.equal(deriveRelation({
   assert.equal(label42(
     'something that every [nội dung] owns.',
     'something that every popular child owns.'),
-    'cụm danh từ chủ ngữ', 'round42 popular child chủ ngữ')
+    'danh từ đầu cụm chủ ngữ',
+    'round42 popular child đầu cụm chủ ngữ (C18)')
   assert.equal(label42(
     'predict how [tính từ bổ nghĩa] retirement savings will have to last.',
     'predict how long retirement savings will have to last.'),
@@ -11033,6 +11137,359 @@ assert.equal(deriveRelation({
   }
 }
 
+
+/* ------------- Class-closure guards C18-C20/C25-C27/C35-C38 ------------- */
+{
+  const academic43 = readJson('academic-v2.json')
+  const counts43 = { slots: 0, enoughNounHead: 0, farNp: 0,
+    bareHomeSchoolNp: 0, fixedPhraseNp: 0, detOutsideNpChip: 0,
+    redundantAdjChip: 0, singleMainVp: 0, genericNp: 0,
+    questionDrift: 0, titleDrift: 0, chainViMissing: 0,
+    metaBanned: 0, assemblyReasonPresent: 0, ideaMetaTag: 0 }
+  const words43 = text => String(text || '').toLowerCase()
+    .match(/[a-z]+(?:[-'][a-z]+)?/g) || []
+  for (const prompt of academic43.prompts) {
+    const bank43 = banks[prompt.year]?.[prompt.id]
+    if (!bank43 || prompt.question !== bank43.question) {
+      counts43.questionDrift++
+    }
+    // C35: một lệch title đã biết, pin tường minh thay vì sửa
+    // dữ liệu trong slice JS; lệch mới ngoài pin này là drift.
+    const titleException43 = prompt.year === 2026
+      && prompt.id === 'de51'
+      && prompt.title === 'Full-Time Education Until 18'
+      && bank43?.title === 'Should Everyone Stay at School Until 18?'
+    if (!bank43 || (prompt.title !== bank43.title
+        && !titleException43)) counts43.titleDrift++
+    for (const stance of Object.values(prompt.stances || {})) {
+      const chain43 = stance.tab4_argument_chain || []
+      const sectionIndex43 = { intro: 0, body1: 1, body2: 2,
+        conclusion: 3 }
+      for (const slot of stance.slots || []) {
+        counts43.slots++
+        const frame43 = makeFrame(slot.structure, slot.en)
+        const chips43 = slotChipTexts(frame43)
+        const actuals43 = alignedSlotTexts(frame43.pattern, slot.en)
+          || []
+        const segments43 = frame43.pattern.split(/\[[^\]]+\]/)
+        frame43.slots.forEach((frameSlot, i) => {
+          const actual43 = String(actuals43[i] || '').trim()
+            .toLowerCase()
+          const before43 = words43(segments43[i])
+          const prec43 = before43[before43.length - 1] || ''
+          const chip43 = String(chips43[i] || '')
+            .replace(/^Ô \d+ · /, '')
+          if (actual43 === 'enough'
+              && /^danh từ đầu cụm/.test(frameSlot.labelVi)) {
+            counts43.enoughNounHead++
+          }
+          if (actual43 === 'far'
+              && frameSlot.type === 'noun_phrase') counts43.farNp++
+          if (['home', 'school'].includes(actual43)
+              && ['at', 'from', 'near', 'outside', 'in']
+                .includes(prec43)
+              && frameSlot.type === 'noun_phrase') {
+            counts43.bareHomeSchoolNp++
+          }
+          if (frameSlot.type === 'noun_phrase'
+              && ((actual43 === 'front' && prec43 === 'in')
+                || (actual43 === 'paper' && prec43 === 'on')
+                || (actual43 === 'stake' && prec43 === 'at')
+                || (actual43 === 'itself' && prec43 === 'by'))) {
+            counts43.fixedPhraseNp++
+          }
+          if (/: cụm danh từ$/.test(chip43)
+              && ['a', 'an', 'the', 'their', 'its', 'his', 'her',
+                'our', 'your', 'my', 'each', 'every', 'another']
+                .includes(prec43)) counts43.detOutsideNpChip++
+          if (/^tính từ (bổ nghĩa|bổ ngữ): cụm tính từ$/
+              .test(chip43)) counts43.redundantAdjChip++
+          if (frameSlot.labelVi === 'cụm động từ chính'
+              && words43(actual43).length === 1) {
+            counts43.singleMainVp++
+          }
+          if (frameSlot.labelVi === 'nội dung'
+              && frameSlot.type === 'noun_phrase') {
+            counts43.genericNp++
+          }
+        })
+        const chainStep43 = chain43[sectionIndex43[slot.section]]
+        const viCore43 = String(slot.vi || '').trim()
+          .replace(/\.$/, '')
+        if (!chainStep43 || !viCore43
+            || !chainStep43.includes(viCore43)) {
+          counts43.chainViMissing++
+        }
+        if (/\(ý chính\)/i.test(String(slot.idea || ''))) {
+          counts43.ideaMetaTag++
+        }
+      }
+      for (const t of stance.tab3_sentence_structure || []) {
+        if (t.assemblyReasonVi) counts43.assemblyReasonPresent++
+      }
+    }
+  }
+  // C36: meta bị cấm trong trường học viên của overlay đã
+  // chuẩn hoá; clozeReasonVi không render (UI thay bằng câu
+  // chung) và idea "(ý chính)" bị strip khi render nên không
+  // tính hai lớp đó ở đây.
+  if (overlay) {
+    const banned43 = /\b(TODO|TBD|FIXME|debug|placeholder|lorem ipsum|undefined|null)\b/
+    const scanMeta43 = value => {
+      if (typeof value === 'string' && banned43.test(value)) {
+        counts43.metaBanned++
+      }
+    }
+    for (const topic of Object.values(overlay.topics)) {
+      scanMeta43(topic.taskNoteVi)
+      for (const item of topic.vocab || []) {
+        scanMeta43(item.term); scanMeta43(item.vi)
+        scanMeta43(item.exampleEn); scanMeta43(item.exampleVi)
+        scanMeta43(item.nearSynonym?.constraintVi)
+      }
+    }
+    for (const stance of Object.values(overlay.stances)) {
+      scanMeta43(stance.label); scanMeta43(stance.positionVi)
+      ;(stance.argumentChain || []).forEach(scanMeta43)
+      ;(stance.paraphrase?.analysisVi || []).forEach(scanMeta43)
+      ;(stance.paraphrase?.pitfallsVi || []).forEach(scanMeta43)
+      for (const alt of stance.paraphrase?.alternatives || []) {
+        scanMeta43(alt.en); scanMeta43(alt.vi); scanMeta43(alt.noteVi)
+      }
+    }
+    for (const rec of Object.values(overlay.records)) {
+      scanMeta43(rec.title)
+      scanMeta43(rec.corrected?.en); scanMeta43(rec.corrected?.vi)
+      scanMeta43(rec.corrected?.idea)
+      scanMeta43(rec.frame?.pattern)
+      scanMeta43(rec.cloze?.hintVi)
+      scanMeta43(rec.assemblyReasonVi)
+    }
+  }
+  const bad43 = ['enoughNounHead', 'farNp', 'bareHomeSchoolNp',
+    'fixedPhraseNp', 'detOutsideNpChip', 'redundantAdjChip',
+    'singleMainVp', 'questionDrift', 'titleDrift',
+    'chainViMissing', 'metaBanned', 'assemblyReasonPresent']
+  if (bad43.some(k => counts43[k] !== 0) || counts43.slots === 0
+      || counts43.ideaMetaTag === 0) {
+    fail(`class-closure guards ${JSON.stringify(counts43)}`)
+  }
+  console.log('class-closure guards:', counts43)
+
+  // Ca đặt tên C18/C19/C20.
+  const slot43 = (pattern, en, index = 0) => {
+    const frame = makeFrame(pattern, en)
+    return { ...frame.slots[index], chip: slotChipTexts(frame)[index],
+      pattern: frame.pattern }
+  }
+  assert.equal(slot43(
+    'Centres are not convenient [nội dung] for daily use.',
+    'Centres are not convenient enough for daily use.').labelVi,
+    'trạng từ mức độ bổ nghĩa', 'C19 enough không là đầu danh từ')
+  assert.equal(slot43(
+    'This can be [nội dung] more damaging than delay.',
+    'This can be far more damaging than delay.').labelVi,
+    'trạng từ mức độ bổ nghĩa', 'C19 far more không là cụm danh từ')
+  assert.equal(slot43(
+    'A pupil may arrive at [cụm danh từ sau giới từ] too tired.',
+    'A pupil may arrive at school too tired.').labelVi,
+    'trạng ngữ', 'C18 at school là trạng ngữ')
+  assert.equal(slot43(
+    'I support remaining in [cụm danh từ sau giới từ] until 18.',
+    'I support remaining in school until 18.').labelVi,
+    'trạng ngữ', 'C18 in school là trạng ngữ')
+  assert.equal(slot43(
+    'Children organise ideas on [nội dung].',
+    'Children organise ideas on paper.').labelVi,
+    'trạng ngữ', 'C18 on paper là trạng ngữ')
+  const everyMonth43 = slot43(
+    'Costs rise every [cụm danh từ chủ ngữ].',
+    'Costs rise every month.')
+  assert.equal(everyMonth43.labelVi, 'cụm danh từ chỉ thời gian',
+    'C18 every month không là chủ ngữ')
+  assert(!/cụm danh từ$/.test(String(everyMonth43.chip || '')),
+    'C20 every month không chip cụm danh từ trùng hạn định')
+  const programme43 = slot43(
+    'A [cụm danh từ chủ ngữ] combining work and study can help.',
+    'A community programme combining work and study can help.')
+  assert.equal(programme43.labelVi, 'danh từ đầu cụm chủ ngữ',
+    'C18 mạo từ ngoài slot hạ nhãn cả cụm xuống đầu cụm')
+  assert(!programme43.chip,
+    'C20 mạo từ ngoài slot không chip cụm danh từ')
+  assert.equal(slot43(
+    'Making centres mostly [tính từ bổ nghĩa] because parking is scarce.',
+    'Making centres mostly car-free because parking is scarce.')
+    .labelVi, 'tính từ bổ ngữ',
+    'C19 tính từ vị ngữ không ghi bổ nghĩa')
+  assert.equal(slot43(
+    'It can reduce emissions and [cụm động từ chính] supplies.',
+    'It can reduce emissions and diversify supplies.').labelVi,
+    'động từ chính', 'C19 động từ đơn không ghi cụm động từ')
+  assert.equal(slot43(
+    'Children read words in [nội dung].',
+    'Children read words in context.').labelVi,
+    'danh từ đầu cụm sau giới từ',
+    'C18 nội dung sau giới từ ghi vai đầu cụm')
+  assert.equal(slot43(
+    'Supporters argue that [nội dung] can harm workers.',
+    'Supporters argue that automation can harm workers.').labelVi,
+    'danh từ đầu cụm chủ ngữ',
+    'C18 nội dung vị trí chủ ngữ ghi vai đầu cụm')
+  assert.equal(slot43(
+    'A [tính từ bổ nghĩa] launch can attract users.',
+    'A popular launch can attract users.').chip,
+    'tính từ bổ nghĩa', 'C20 chip tính từ không lặp cụm tính từ')
+
+  // Ca đặt tên C25/C26/C27.
+  const asm43 = (chunks, movableIds = [], precedence = []) => ({
+    chunks: chunks.map(([id, role, text]) => ({ id, role, text })),
+    precedence, equivalent: [],
+    movable: movableIds.map(id => {
+      const text = chunks.find(c => c[0] === id)[2]
+      const bare = text.replace(/[,\s]+$/, '')
+      const lower = bare.charAt(0).toLowerCase() + bare.slice(1)
+      return { ids: [id], variants: { [id]: {
+        initial: text.endsWith(',') ? text : `${bare},`,
+        medial: `${lower},`, final: `, ${lower}` } } }
+    }) })
+  const accept43 = (asm, order, name) => assert(
+    checkAssemblyOrder(asm, order).ok, `class-closure accept: ${name}`)
+  const reject43 = (asm, order, name) => assert(
+    !checkAssemblyOrder(asm, order).ok,
+    `class-closure reject: ${name}`)
+  const nevertheless43 = asm43([
+    ['c1', 'linker', 'Nevertheless,'],
+    ['c2', 'subject_np', 'Schools'],
+    ['c3', 'verb_phrase', 'should teach'],
+    ['c4', 'complement', 'financial literacy'],
+    ['c5', 'subordinate_clause',
+      'because every student will need to manage money.']],
+    ['c1', 'c5'], [['c2', 'c3'], ['c3', 'c4']])
+  accept43(nevertheless43, ['c2', 'c3', 'c1', 'c4', 'c5'],
+    'C26 nevertheless giữa động từ và tân ngữ')
+  reject43(nevertheless43, ['c2', 'c3', 'c4', 'c1', 'c5'],
+    'C26 nevertheless ngay trước because')
+  accept43(nevertheless43, ['c2', 'c3', 'c4', 'c5', 'c1'],
+    'C26 nevertheless cuối câu')
+  const moreImportant43 = asm43([
+    ['c1', 'linker', 'More importantly,'],
+    ['c2', 'subject_np', 'Schools'],
+    ['c3', 'verb_phrase', 'should teach'],
+    ['c4', 'complement', 'financial literacy.']],
+    ['c1'], [['c2', 'c3'], ['c3', 'c4']])
+  reject43(moreImportant43, ['c2', 'c3', 'c1', 'c4'],
+    'C26 more importantly giữa động từ và tân ngữ thu hẹp phạm vi')
+  reject43(moreImportant43, ['c2', 'c3', 'c4', 'c1'],
+    'C26 more importantly cuối câu treo')
+  const however43 = asm43([
+    ['c1', 'linker', 'However,'],
+    ['c2', 'subject_np', 'Modern games'],
+    ['c3', 'verb_phrase', 'also offer'],
+    ['c4', 'complement', 'distinct developmental advantages.']],
+    ['c1'], [['c2', 'c3'], ['c3', 'c4']])
+  accept43(however43, ['c2', 'c3', 'c4', 'c1'],
+    'C26 however cuối mệnh đề chính duy nhất')
+  const howeverBecause43 = asm43([
+    ['c1', 'linker', 'However,'],
+    ['c2', 'subject_np', 'I'],
+    ['c3', 'verb_phrase', 'believe'],
+    ['c4', 'that_clause', 'that buying more goods is positive'],
+    ['c5', 'subordinate_clause',
+      'because it can improve living standards.']],
+    ['c1', 'c5'], [['c2', 'c3'], ['c3', 'c4']])
+  reject43(howeverBecause43, ['c2', 'c3', 'c4', 'c5', 'c1'],
+    'C26 however cuối sau because dính vào mệnh đề lý do')
+  const stacked43 = asm43([
+    ['c1', 'linker', 'On balance,'],
+    ['c2', 'subject_np', 'The advantages'],
+    ['c3', 'verb_phrase', 'outweigh'],
+    ['c4', 'complement', 'the disadvantages overall.']],
+    ['c1'], [['c2', 'c3'], ['c3', 'c4']])
+  reject43(stacked43, ['c2', 'c3', 'c4', 'c1'],
+    'C25 overall cố định + on balance cuối xếp chồng')
+  const dangling43 = asm43([
+    ['c1', 'subject_np', 'Those expenses'],
+    ['c2', 'verb_phrase', 'can recur'],
+    ['c3', 'adverbial', 'for years'],
+    ['c4', 'adverbial',
+      'without bringing in enough revenue to offset them.']],
+    ['c4'], [['c1', 'c2'], ['c2', 'c3']])
+  reject43(dangling43, ['c4', 'c1', 'c2', 'c3'],
+    'C25 without bringing treo chủ ngữ expenses')
+  const timetable43 = asm43([
+    ['c1', 'subject_np', 'A balanced timetable'],
+    ['c2', 'verb_phrase', 'can support'],
+    ['c3', 'complement', 'learning'],
+    ['c4', 'adverbial', 'without treating every subject alike.']],
+    ['c4'], [['c1', 'c2'], ['c2', 'c3']])
+  accept43(timetable43, ['c4', 'c1', 'c2', 'c3'],
+    'C25 without + chủ ngữ tổ chức/lịch trình vẫn tự nhiên')
+  assert.equal(assembleChunkText(
+    ['Schools', 'should teach,', 'nevertheless,',
+      'financial literacy.'],
+    'Nevertheless, schools should teach financial literacy.'),
+    'Schools should teach, nevertheless, financial literacy.',
+    'C27 medial nevertheless đủ cặp dấu phẩy, không phẩy đôi')
+
+  // C37 named classifier cases.
+  const admittedly43 = classifyRecord({
+    section: 'body1', title: 'Luận điểm chính',
+    en: 'Admittedly, grassroots sport can widen participation.',
+  }, null)
+  assert.equal(admittedly43.fn, 'topic_sentence')
+  assert(admittedly43.modifiers.includes('concession'))
+  assert.equal(admittedly43.needsReview, false,
+    'C37 admittedly topic sentence không needsReview')
+  const howeverClass43 = classifyRecord({
+    section: 'body2', title: 'Luận điểm chính',
+    en: 'However, rapid adoption is a negative development.',
+  }, null)
+  assert(howeverClass43.modifiers.includes('contrast'))
+  assert.equal(howeverClass43.needsReview, false,
+    'C37 however topic sentence không needsReview')
+
+  // C36/C38 static render guards.
+  const labSource43 = readFileSync('language-lab.js', 'utf8')
+  assert(labSource43.includes("replace(/\\s*\\(ý chính\\)\\s*$/i, '')"),
+    'C36 idea render strip thẻ meta (ý chính)')
+  assert(labSource43.includes('maskClozeAnswers(cloze.hintVi'),
+    'C38 hint cloze được che đáp án trước khi thử')
+  const indexSource43 = readFileSync('index.html', 'utf8')
+  assert(/#notice\{[^}]*overflow-wrap:anywhere/.test(indexSource43),
+    'C38 notice không tràn token hash dài')
+  assert(/#route-guidance\{[^}]*overflow-wrap:anywhere/
+    .test(indexSource43),
+    'C38 route guidance không tràn chữ dài')
+  assert(indexSource43.includes('shortPart(parts[0])')
+    && indexSource43.includes('w.length > 80'),
+    'C38 cảnh báo hash cắt token dài')
+}
+
+
+/* ---- Class-closure slice guards (C01-C17/C21-C24/C28-C31/C34) ----
+   Each closure slice script carries its per-class guards in
+   --check mode (no writes; exit 1 on regression).  Wired here
+   so `node check.js` is the single gate: S25/S26 source
+   classes C01-C10 + C28-C31 (+C34 guided in S26), OV-A
+   C11-C17, OV-B C21-C24.  C18-C20/C25-C27/C32/C35-C38
+   guards are the JS counters above; C33 docs, C39 stance
+   levels are documented residuals, not mechanical guards. */
+for (const [script, args] of [
+  ['fix/closure_s25.py', ['--check']],
+  ['fix/closure_s26.py', ['--check']],
+  ['fix/closure_ova.py', ['--check']],
+  ['fix/closure_ovb.py', ['--check', 'academic-v2.json']],
+]) {
+  try {
+    const out = execFileSync('python3', [script, ...args],
+      { encoding: 'utf8' })
+    console.log(`class-closure guard ${script}:`,
+      out.trim().split('\n').pop())
+  } catch (e) {
+    fail(`class-closure guard ${script} failed: ` +
+      `${(e.stdout || '') + (e.stderr || '')}`.slice(0, 2000))
+  }
+}
 
 for (const message of warnings.slice(0, 20)) console.log('warning:', message)
 if (warnings.length > 20) console.log(`warning: … và ${warnings.length - 20} warning nữa (tổng ${warnings.length})`)

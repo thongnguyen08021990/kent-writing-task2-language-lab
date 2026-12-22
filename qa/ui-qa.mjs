@@ -407,6 +407,33 @@ report.guidedDe1 = guided
 const guidedBad = Object.entries(guided)
   .filter(([, v]) => !v.ok).map(([n]) => n)
 
+// Class-closure C38: bad hash with a long unbroken token must
+// warn, truncate, and not overflow at 390px; malformed percent
+// encoding and extra parts must not crash render.
+const badHash = {}
+await page('Emulation.setDeviceMetricsOverride', {
+  width: 390, height: 844, deviceScaleFactor: 1, mobile: true,
+})
+for (const [name, hash] of [
+  ['longToken', `2099/${'x'.repeat(240)}/nope/nope/nope/badtab/badsection/${'y'.repeat(240)}`],
+  ['malformedPercent', '2025/%E0%A4%A/view_a_stronger/primary/primary/paraphrase/body1'],
+  ['extraParts', '2025/de1/view_a_stronger/primary/primary/paraphrase/body1/extra/parts'],
+]) {
+  await page('Page.navigate', { url: `${base}#${hash}` })
+  await waitFor(`document.querySelectorAll('.t2lab .tile').length > 0`, `bad hash ${name}`)
+  await waitFor(`!document.body.textContent.includes('Đang tải phân tích')`, `bad hash ${name} analysis`)
+  await sleep(150)
+  const m = await evaluate(METRICS)
+  badHash[name] = { ...m, noticeLength: m.notice.length }
+  badHash[name].ok = !m.hOverflow && m.overflowEls.length === 0
+    && m.tiles > 0 && !/x{100}|y{100}/.test(m.notice)
+  console.log(`badHash ${name}`, JSON.stringify(badHash[name]))
+}
+report.badHash = badHash
+const badHashBad = Object.entries(badHash).filter(([, v]) => !v.ok).map(([n]) => n)
+console.log(badHashBad.length ? `BAD HASH ISSUES in: ${badHashBad.join(', ')}` : 'bad hash long-token/malformed/extra-parts OK at 390, overflow 0')
+
+
 report.consoleErrors = consoleErrors
 await writeFile(join(OUT, 'ui-qa-report.json'), JSON.stringify(report, null, 2))
 console.log('consoleErrors:', JSON.stringify(consoleErrors))
@@ -418,4 +445,4 @@ console.log(de108Bad.length ? `DE108 PAIRING ISSUES in: ${de108Bad.join(', ')}` 
 console.log(guidedBad.length ? `GUIDED DE1 ISSUES in: ${guidedBad.join(', ')}` : 'guided de1 Tab1 paraphrase + Tab2 vocab (permission slip/online portal) OK at 390/1440, overflow 0')
 chrome.kill(); server.close()
 await rm(scratch, { recursive: true, force: true }).catch(() => {})
-process.exit(bad.length || exerciseBad.length || de108Bad.length || guidedBad.length || consoleErrors.length ? 1 : 0) // wrapper child keeps pipes open; force exit
+process.exit(bad.length || exerciseBad.length || de108Bad.length || guidedBad.length || badHashBad.length || consoleErrors.length ? 1 : 0) // wrapper child keeps pipes open; force exit

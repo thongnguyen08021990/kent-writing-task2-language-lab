@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:44975/index.html",
+  "base": "http://127.0.0.1:37065/index.html",
   "shots": {
     "390-tab1-paraphrase.png": {
       "innerWidth": 390,
@@ -56,7 +56,7 @@
     "390-tab3-structure.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 5973,
+      "scrollHeight": 5969,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -108,7 +108,7 @@
     "390-tab3-exercise.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 6081,
+      "scrollHeight": 6078,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -533,6 +533,92 @@
       "hasPermissionSlip": true,
       "hasOnlinePortal": true,
       "hasDigitalDevices": true,
+      "ok": true
+    }
+  },
+  "badHash": {
+    "longToken": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 12669,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2026/de1/default/primary/primary/vocab/body1",
+      "notice": "Một số lựa chọn trong liên kết không hợp lệ (năm “2099”; tab “badtab”; đoạn “badsection”; phần thừa “yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy…”; đề “xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…; lập trường “nope”; nhánh Body 1 “nope” không còn ở lập trường này, đã chuyển về “Chính — ví dụ cổng…; nhánh Body 2 “nope” không còn ở lập trường này, đã chuyển về “Chính — trong một …); đã dùng lựa chọn hợp lệ gần nhất.",
+      "selects": [
+        "2026",
+        "de1",
+        "default",
+        "primary",
+        "primary"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 1,
+      "tiles": 21,
+      "firstEn": "writing by hand /ˈraɪtɪŋ baɪ ˈhænd/",
+      "barHeight": 143,
+      "noticeLength": 447,
+      "ok": true
+    },
+    "malformedPercent": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 4268,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2025/de1/view_a_stronger/primary/primary/paraphrase/body1",
+      "notice": "Một số lựa chọn trong liên kết không hợp lệ (đề “%E0%A4%A”); đã dùng lựa chọn hợp lệ gần nhất.",
+      "selects": [
+        "2025",
+        "de1",
+        "view_a_stronger",
+        "primary",
+        "primary"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 0,
+      "tiles": 7,
+      "firstEn": "People have different views about whether teaching international news as a subject in secondary schools is worthwhile or",
+      "barHeight": 143,
+      "noticeLength": 94,
+      "ok": true
+    },
+    "extraParts": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 4268,
+      "hOverflow": false,
+      "overflowEls": [],
+      "hash": "#2025/de1/view_a_stronger/primary/primary/paraphrase/body1",
+      "notice": "Một số lựa chọn trong liên kết không hợp lệ (phần thừa “extra/parts”); đã dùng lựa chọn hợp lệ gần nhất.",
+      "selects": [
+        "2025",
+        "de1",
+        "view_a_stronger",
+        "primary",
+        "primary"
+      ],
+      "tabLabels": [
+        "Diễn đạt lại",
+        "Từ vựng",
+        "Cấu trúc câu",
+        "Liên kết lập luận"
+      ],
+      "selectedTab": 0,
+      "tiles": 7,
+      "firstEn": "People have different views about whether teaching international news as a subject in secondary schools is worthwhile or",
+      "barHeight": 143,
+      "noticeLength": 104,
       "ok": true
     }
   }

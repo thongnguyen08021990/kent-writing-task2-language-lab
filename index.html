@@ -18,9 +18,9 @@ select:focus-visible{outline:3px solid #e14530;outline-offset:2px}
 .lab-shell{padding:28px 20px;background:#f4f7fa;color:#17344e;border:1px solid #d6e1eb;border-radius:14px;min-height:calc(100dvh - 260px);box-sizing:border-box}
 .lab-shell button{padding:9px 12px;min-height:44px;border:1px solid #cedae6;border-radius:8px;background:white;color:#17344e;font:bold 14px Arial,sans-serif;cursor:pointer}
 select:disabled{opacity:.55}
-#notice{margin:0 0 12px;color:#8f2113;font-weight:bold;min-height:1.5em}
+#notice{margin:0 0 12px;color:#8f2113;font-weight:bold;min-height:1.5em;overflow-wrap:anywhere}
 #notice button{padding:6px 10px;min-height:36px;border:1px solid #cedae6;border-radius:8px;background:white;color:#17344e;font:bold 14px Arial,sans-serif;cursor:pointer}
-#route-guidance{margin:0 0 12px;padding:10px 14px;border-left:4px solid #e14530;border-radius:0 8px 8px 0;background:#fdf1ee;color:#5b2a20;min-height:3em;box-sizing:border-box}
+#route-guidance{margin:0 0 12px;padding:10px 14px;border-left:4px solid #e14530;border-radius:0 8px 8px 0;background:#fdf1ee;color:#5b2a20;min-height:3em;box-sizing:border-box;overflow-wrap:anywhere}
 #route-guidance[hidden]{display:block;visibility:hidden}
 /* Mobile: 5 select xếp dọc chiếm ~430px trước nội dung; ghép cặp
    Năm/Body 1/Body 2 thành 2 cột, Đề + Lập trường (nhãn dài) full hàng. */
@@ -135,21 +135,25 @@ function parseHash() {
     try { return decodeURIComponent(p) } catch { return p }
   })
   const warnings = []
-  if (parts.length && !['2025', '2026'].includes(parts[0])) warnings.push(`năm “${parts[0]}”`)
+  // Class-closure C38: token hash dài không dấu cách không
+  // được làm tràn notice trên mobile; cắt ngắn khi báo.
+  const shortPart = value => String(value).length > 40
+    ? `${String(value).slice(0, 40)}…` : String(value)
+  if (parts.length && !['2025', '2026'].includes(parts[0])) warnings.push(`năm “${shortPart(parts[0])}”`)
   if (['2025', '2026'].includes(parts[0])) state.year = parts[0]
   ;[state.id, state.stance, state.route1, state.route2] = [parts[1], parts[2], parts[3], parts[4]]
   if (parts[5] !== undefined) {
     const tab = TAB_NAMES.indexOf(parts[5])
     if (tab >= 0) state.tab = tab
     else if (/^[0-3]$/.test(parts[5])) state.tab = Number(parts[5])
-    else warnings.push(`tab “${parts[5]}”`)
+    else warnings.push(`tab “${shortPart(parts[5])}”`)
   }
   if (parts[6] !== undefined) {
     if (SECTION_LABELS[parts[6]]) state.section = parts[6]
-    else warnings.push(`đoạn “${parts[6]}”`)
+    else warnings.push(`đoạn “${shortPart(parts[6])}”`)
   }
   if (parts.length > 7) {
-    warnings.push(`phần thừa “${parts.slice(7).join('/')}”`)
+    warnings.push(`phần thừa “${shortPart(parts.slice(7).join('/'))}”`)
   }
   return warnings
 }
@@ -375,7 +379,7 @@ async function show(trigger, fromHash = false) {
   // còn fromHash) im lặng reset lựa chọn trong liên kết.
   const warnings = [...hashWarnings]
   const warningText = () => warnings.length
-    ? `Một số lựa chọn trong liên kết không hợp lệ (${warnings.join('; ')}); đã dùng lựa chọn hợp lệ gần nhất. `
+    ? `Một số lựa chọn trong liên kết không hợp lệ (${warnings.map(w => w.length > 80 ? `${w.slice(0, 80)}…` : w).join('; ')}); đã dùng lựa chọn hợp lệ gần nhất. `
     : ''
   const yearPick = fillMenu(menus[0], [['2025', '2025'], ['2026', '2026']], state.year)
   state.year = yearPick.value

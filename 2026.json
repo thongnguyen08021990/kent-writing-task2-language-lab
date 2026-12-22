@@ -14002,9 +14002,9 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I consider international relationships more important than ever because tightly connected trade, public health and environmental systems expose countries to simultaneous problems that isolated action cannot adequately address. I completely agree that international relationships matter more than ever.",
-            "vi": "Tôi xem quan hệ quốc tế quan trọng hơn bao giờ hết vì các hệ thống thương mại, y tế công cộng và môi trường gắn kết chặt chẽ khiến các nước đối mặt đồng thời với những vấn đề mà hành động riêng lẻ không thể xử lý đầy đủ. Tôi hoàn toàn đồng ý rằng quan hệ quốc tế quan trọng hơn bao giờ hết.",
-            "idea": "Khép lập luận: Tôi xem quan hệ quốc tế quan trọng hơn bao giờ hết vì các hệ thống thương mại, y tế công cộng và môi trường gắn kết chặt chẽ khiến các nước đối mặt đồng thời với những vấn đề mà hành động riêng lẻ không thể xử lý đầy đủ. Tôi hoàn toàn đồng ý rằng quan hệ quốc tế quan trọng hơn bao giờ hết",
+            "en": "I completely agree that international relationships matter more than ever because tightly connected trade, public health and environmental systems expose countries to simultaneous problems that isolated action cannot adequately address.",
+            "vi": "Tôi hoàn toàn đồng ý rằng quan hệ quốc tế quan trọng hơn bao giờ hết vì các hệ thống thương mại, y tế công cộng và môi trường gắn kết chặt chẽ khiến các nước đối mặt đồng thời với những vấn đề mà hành động riêng lẻ không thể xử lý đầy đủ.",
+            "idea": "Khép lập luận: Tôi hoàn toàn đồng ý rằng quan hệ quốc tế quan trọng hơn bao giờ hết vì các hệ thống thương mại, y tế công cộng và môi trường gắn kết chặt chẽ khiến các nước đối mặt đồng thời với những vấn đề mà hành động riêng lẻ không thể xử lý đầy đủ",
             "words": [
               "completely agree",
               "isolated action",
@@ -14012,7 +14012,7 @@
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I consider international relationships more important than ever because tightly connected [nội dung], public [nội dung] and environmental systems expose countries to simultaneous problems that isolated [nội dung] cannot adequately address. I completely agree that international relationships matter more than ever."
+            "structure": "I completely agree that international relationships matter more than ever because tightly connected [nội dung], public [nội dung] and environmental systems expose countries to simultaneous problems that isolated [nội dung] cannot adequately address."
           }
         },
         "route_labels": {
@@ -16796,7 +16796,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "After family members move [nội dung], the same [nội dung] may go unnoticed until the [nội dung] planned call or visit."
+              "structure": "After family members move apart, the same [nội dung] may go unnoticed until the [nội dung] planned call or visit."
             }
           },
           "editorial_2026_alternative": {
@@ -16985,7 +16985,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "After family members move [nội dung], the same [nội dung] may go unnoticed until the [nội dung] planned call or visit."
+              "structure": "After family members move apart, the same [nội dung] may go unnoticed until the [nội dung] planned call or visit."
             }
           },
           "editorial_2026_alternative": {
@@ -20660,8 +20660,8 @@
           "intro2": {
             "section": "intro",
             "en": "Although narrowing severe income gaps can reduce hardship, I largely disagree that it is the best overall route to a happier society; reliable public services, safety and social connections address needs that income comparisons alone cannot resolve.",
-            "vi": "Dù thu hẹp chênh lệch thu nhập quá lớn có thể giảm khó khăn, tôi nghiêng về phản đối việc coi đây là cách tốt nhất để xã hội hạnh phúc hơn. Dịch vụ công đáng tin cậy, sự an toàn và các mối quan hệ xã hội đáp ứng những nhu cầu mà việc chỉ so sánh thu nhập không giải quyết được.",
-            "idea": "Lập trường của bài: Dù thu hẹp chênh lệch thu nhập quá lớn có thể giảm khó khăn, tôi nghiêng về phản đối việc coi đây là cách tốt nhất để xã hội hạnh phúc hơn. Dịch vụ công đáng tin cậy, sự an toàn và các mối quan hệ xã hội đáp ứng những nhu cầu mà việc chỉ so sánh thu nhập không giải quyết được",
+            "vi": "Dù thu hẹp chênh lệch thu nhập quá lớn có thể giảm khó khăn, tôi phần lớn không đồng ý rằng đây là cách tốt nhất để xã hội hạnh phúc hơn. Dịch vụ công đáng tin cậy, sự an toàn và các mối quan hệ xã hội đáp ứng những nhu cầu mà việc chỉ so sánh thu nhập không giải quyết được.",
+            "idea": "Lập trường của bài: Dù thu hẹp chênh lệch thu nhập quá lớn có thể giảm khó khăn, tôi phần lớn không đồng ý rằng đây là cách tốt nhất để xã hội hạnh phúc hơn. Dịch vụ công đáng tin cậy, sự an toàn và các mối quan hệ xã hội đáp ứng những nhu cầu mà việc chỉ so sánh thu nhập không giải quyết được",
             "words": [
               "a happier society",
               "reduce hardship"
@@ -21341,7 +21341,7 @@
           },
           "body2": {
             "primary": "Chính — doanh nghiệp cung cấp nhà thi đấu và phòng sinh hoạt cộng đồng mở buổi tối",
-            "alternative": "Thay thế — công ty lớn cung cấp cơ sở thể thao và sinh hoạt xã hội cho cả khu dân cư"
+            "alternative": "Thay thế — công ty lớn cung cấp cơ sở thể thao và sinh hoạt xã hội mà nhân viên và cư dân không thể tự duy trì riêng lẻ"
           }
         }
       },
@@ -21964,9 +21964,9 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Large companies should provide local sports and social facilities because such investment can strengthen community relationships and staff retention. I completely agree that large companies should provide sports and social facilities to local communities, and such facilities can also strengthen a company’s ability to attract and retain employees.",
-            "vi": "Các công ty lớn nên cung cấp cơ sở thể thao và sinh hoạt xã hội tại địa phương vì khoản đầu tư như vậy có thể củng cố quan hệ cộng đồng và việc giữ chân nhân viên. Tôi hoàn toàn đồng ý rằng các công ty lớn nên cung cấp cơ sở thể thao và sinh hoạt xã hội cho cộng đồng địa phương, và những cơ sở như vậy cũng có thể tăng khả năng thu hút và giữ chân nhân viên của công ty.",
-            "idea": "Khép lập luận: Các công ty lớn nên cung cấp cơ sở thể thao và sinh hoạt xã hội tại địa phương vì khoản đầu tư như vậy có thể củng cố quan hệ cộng đồng và việc giữ chân nhân viên. Tôi hoàn toàn đồng ý rằng các công ty lớn nên cung cấp cơ sở thể thao và sinh hoạt xã hội cho cộng đồng địa phương, và những cơ sở như vậy cũng có thể tăng khả năng thu hút và giữ chân nhân viên của công ty (ý chính)",
+            "en": "Large companies should provide local sports and social facilities because such investment can strengthen community relationships and staff retention. I completely agree with this provision for local communities, since the same facilities can also help attract and retain employees.",
+            "vi": "Các công ty lớn nên cung cấp cơ sở thể thao và sinh hoạt xã hội tại địa phương vì khoản đầu tư như vậy có thể củng cố quan hệ cộng đồng và việc giữ chân nhân viên. Tôi hoàn toàn đồng ý với việc cung cấp này cho cộng đồng địa phương, vì những cơ sở đó cũng có thể giúp thu hút và giữ chân nhân viên.",
+            "idea": "Khép lập luận: Các công ty lớn nên cung cấp cơ sở thể thao và sinh hoạt xã hội tại địa phương vì khoản đầu tư như vậy có thể củng cố quan hệ cộng đồng và việc giữ chân nhân viên. Tôi hoàn toàn đồng ý với việc cung cấp này cho cộng đồng địa phương, vì những cơ sở đó cũng có thể giúp thu hút và giữ chân nhân viên (ý chính)",
             "words": [
               "completely agree",
               "strengthen community relationships",
@@ -21974,7 +21974,7 @@
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "[tính từ bổ nghĩa] companies should provide local sports and social facilities because such investment can strengthen [nội dung] relationships and [nội dung]. I completely agree that [tính từ bổ nghĩa] companies should provide sports and social facilities to local communities, and such facilities can also strengthen a [nội dung] ability to attract and retain employees."
+            "structure": "[tính từ bổ nghĩa] companies should provide local sports and social facilities because such investment can strengthen [nội dung] relationships and [nội dung]. I completely agree with this provision for local communities, since the same facilities can also help attract and retain employees."
           }
         },
         "route_labels": {
@@ -29616,7 +29616,7 @@
               "idea": "Lý do trực tiếp: Trong phạm vi nguồn lực và hoàn cảnh cho phép, cá nhân vẫn lựa chọn bữa ăn hằng ngày mà chính sách công không tự thực hiện thay họ",
               "words": [
                 "resources and circumstances",
-                "Within the limits"
+                "Within the limits of their resources and circumstances"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -29802,7 +29802,7 @@
               "idea": "Lý do trực tiếp: Trong phạm vi nguồn lực và hoàn cảnh cho phép, cá nhân vẫn lựa chọn bữa ăn hằng ngày mà chính sách công không tự thực hiện thay họ",
               "words": [
                 "resources and circumstances",
-                "Within the limits"
+                "Within the limits of their resources and circumstances"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -30253,7 +30253,7 @@
               "idea": "Lý do trực tiếp: Trong phạm vi nguồn lực và hoàn cảnh cho phép, cá nhân vẫn lựa chọn bữa ăn hằng ngày mà chính sách công không tự thực hiện thay họ",
               "words": [
                 "resources and circumstances",
-                "Within the limits"
+                "Within the limits of their resources and circumstances"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -40270,7 +40270,7 @@
               "vi": "Ngược lại, những khoản tài trợ nối tiếp cho quy trình gần như giống hệt mà không có câu hỏi mới có thể bổ sung rất ít vào tri thức hiện có.",
               "idea": "So sánh: Những khoản tài trợ nối tiếp cho quy trình gần như giống hệt mà không có câu hỏi mới có thể bổ sung rất ít vào tri thức hiện có",
               "words": [
-                "successive grants",
+                "successive grants for essentially the same procedure",
                 "a new question"
               ],
               "mark": "S4",
@@ -48424,15 +48424,15 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "The international community must act at once to make sure every nation cuts its consumption of fossil fuels such as gas and oil.",
-            "vi": "Cộng đồng quốc tế phải hành động ngay để bảo đảm mọi quốc gia cắt giảm tiêu thụ nhiên liệu hóa thạch như khí đốt và dầu.",
-            "idea": "Diễn đạt lại đề: Cộng đồng quốc tế phải hành động ngay để bảo đảm mọi quốc gia cắt giảm tiêu thụ nhiên liệu hóa thạch như khí đốt và dầu (ý chính)",
+            "en": "Some argue that the international community must act at once to make sure every nation cuts its consumption of fossil fuels such as gas and oil.",
+            "vi": "Một số người cho rằng cộng đồng quốc tế phải hành động ngay để bảo đảm mọi quốc gia cắt giảm tiêu thụ nhiên liệu hóa thạch như khí đốt và dầu.",
+            "idea": "Diễn đạt lại đề: Một số người cho rằng cộng đồng quốc tế phải hành động ngay để bảo đảm mọi quốc gia cắt giảm tiêu thụ nhiên liệu hóa thạch như khí đốt và dầu (ý chính)",
             "words": [
               "act at once to make sure every nation cuts its consumption"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "The international [nội dung] must act at once to make sure every [nội dung] cuts its [nội dung] of [nội dung] fuels such as gas and [nội dung]."
+            "structure": "Some argue that the international [nội dung] must act at once to make sure every [nội dung] cuts its [nội dung] of [nội dung] fuels such as gas and [nội dung]."
           },
           "intro2": {
             "section": "intro",
@@ -48746,15 +48746,15 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "The international community must act at once to make sure every nation cuts its consumption of fossil fuels such as gas and oil.",
-            "vi": "Cộng đồng quốc tế phải hành động ngay để bảo đảm mọi quốc gia cắt giảm tiêu thụ nhiên liệu hóa thạch như khí đốt và dầu.",
-            "idea": "Diễn đạt lại đề: Cộng đồng quốc tế phải hành động ngay để bảo đảm mọi quốc gia cắt giảm tiêu thụ nhiên liệu hóa thạch như khí đốt và dầu (ý chính)",
+            "en": "Some argue that the international community must act at once to make sure every nation cuts its consumption of fossil fuels such as gas and oil.",
+            "vi": "Một số người cho rằng cộng đồng quốc tế phải hành động ngay để bảo đảm mọi quốc gia cắt giảm tiêu thụ nhiên liệu hóa thạch như khí đốt và dầu.",
+            "idea": "Diễn đạt lại đề: Một số người cho rằng cộng đồng quốc tế phải hành động ngay để bảo đảm mọi quốc gia cắt giảm tiêu thụ nhiên liệu hóa thạch như khí đốt và dầu (ý chính)",
             "words": [
               "act at once to make sure every nation cuts its consumption"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "The international [nội dung] must act at once to make sure every [nội dung] cuts its [nội dung] of [nội dung] fuels such as gas and [nội dung]."
+            "structure": "Some argue that the international [nội dung] must act at once to make sure every [nội dung] cuts its [nội dung] of [nội dung] fuels such as gas and [nội dung]."
           },
           "intro2": {
             "section": "intro",
@@ -50946,7 +50946,7 @@
               "vi": "Do đó, hậu quả vượt xa phạm vi công việc của người ra quyết định.",
               "idea": "Do đó, hậu quả vượt xa phạm vi công việc của người ra quyết định (ý chính)",
               "words": [
-                "extend well",
+                "extend well beyond the work of the person who makes the decision",
                 "makes the decision"
               ],
               "mark": "S5",
@@ -51137,7 +51137,7 @@
               "vi": "Do đó, hậu quả vượt xa phạm vi công việc của người ra quyết định.",
               "idea": "Do đó, hậu quả vượt xa phạm vi công việc của người ra quyết định (ý chính)",
               "words": [
-                "extend well",
+                "extend well beyond the work of the person who makes the decision",
                 "makes the decision"
               ],
               "mark": "S5",
@@ -52029,16 +52029,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I largely disagree that all fathers should automatically be entitled to time off when a child is born. Flexible arrangements agreed with employers can help many fathers be at home without imposing a universal entitlement on firms with very different capacity.",
-            "vi": "Tôi phần lớn không đồng ý mọi người cha nên tự động có quyền nghỉ khi con sinh. Thỏa thuận linh hoạt với chủ lao động có thể giúp nhiều người cha ở nhà mà không áp quyền phổ quát lên doanh nghiệp năng lực rất khác nhau.",
-            "idea": "Khép lập luận: Tôi phần lớn không đồng ý mọi người cha nên tự động có quyền nghỉ khi con sinh. Thỏa thuận linh hoạt với chủ lao động có thể giúp nhiều người cha ở nhà mà không áp quyền phổ quát lên doanh nghiệp năng lực rất khác nhau",
+            "en": "I largely disagree with a universal automatic entitlement to time off when a child is born. Flexible arrangements agreed with employers can help many fathers be at home without imposing a universal entitlement on firms with very different capacity.",
+            "vi": "Tôi phần lớn không đồng ý với quyền nghỉ tự động phổ quát khi con sinh. Thỏa thuận linh hoạt với chủ lao động có thể giúp nhiều người cha ở nhà mà không áp quyền phổ quát lên doanh nghiệp năng lực rất khác nhau.",
+            "idea": "Khép lập luận: Tôi phần lớn không đồng ý với quyền nghỉ tự động phổ quát khi con sinh. Thỏa thuận linh hoạt với chủ lao động có thể giúp nhiều người cha ở nhà mà không áp quyền phổ quát lên doanh nghiệp năng lực rất khác nhau",
             "words": [
               "Flexible arrangements",
               "universal entitlement"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I largely disagree that all fathers should automatically be entitled to time off when a [nội dung] is born. Flexible arrangements agreed with employers can help many fathers be at [nội dung] without imposing a universal entitlement on firms with very different [nội dung]."
+            "structure": "I largely disagree with a universal automatic entitlement to time off when a [nội dung] is born. Flexible arrangements agreed with employers can help many fathers be at [nội dung] without imposing a universal entitlement on firms with very different [nội dung]."
           }
         },
         "route_labels": {
@@ -53494,7 +53494,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "A social [nội dung] outside work is important because relying mainly on colleagues can blur professional boundaries and narrow a person's identity."
+              "structure": "A social [nội dung] outside work is important because relying mainly on colleagues can blur professional boundaries and narrow a person’s identity."
             },
             "b2s2": {
               "section": "body2",
@@ -53559,7 +53559,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "A social [nội dung] outside work is important because relying mainly on colleagues can blur professional boundaries and narrow a person's identity."
+              "structure": "A social [nội dung] outside work is important because relying mainly on colleagues can blur professional boundaries and narrow a person’s identity."
             },
             "b2s2": {
               "section": "body2",
@@ -64733,8 +64733,8 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I largely disagree that detailed reporting of crimes in newspapers and on TV should be limited. Standards-based disclosure with safeguards can protect victims and restrain unverified allegations while still publishing the detail that holds institutions to account and alerts people to a risk.",
-            "vi": "Tôi phần lớn không đồng ý rằng đưa tin chi tiết về tội phạm trên báo và truyền hình nên bị giới hạn. Việc công bố theo chuẩn mực kèm biện pháp bảo đảm có thể bảo vệ nạn nhân và kiềm chế cáo buộc chưa kiểm chứng mà vẫn đăng chi tiết buộc các tổ chức chịu trách nhiệm và cảnh báo nguy cơ cho mọi người.",
+            "en": "I largely disagree with limiting detailed reporting of crimes in newspapers and on TV. Standards-based disclosure with safeguards can protect victims and restrain unverified allegations while still publishing the detail that holds institutions to account and alerts people to a risk.",
+            "vi": "Tôi phần lớn không đồng ý với việc giới hạn đưa tin chi tiết về tội phạm trên báo và truyền hình. Việc công bố theo chuẩn mực kèm biện pháp bảo đảm có thể bảo vệ nạn nhân và kiềm chế cáo buộc chưa kiểm chứng mà vẫn đăng chi tiết buộc các tổ chức chịu trách nhiệm và cảnh báo nguy cơ cho mọi người.",
             "idea": "Khép lập luận: công bố theo chuẩn mực kèm biện pháp bảo đảm bảo vệ nạn nhân mà vẫn đăng chi tiết phục vụ giám sát và cảnh báo nguy cơ",
             "words": [
               "Standards-based disclosure with safeguards",
@@ -64742,7 +64742,7 @@
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I largely disagree that detailed reporting of [nội dung] in newspapers and on TV should be limited. Standards-based disclosure with safeguards can protect victims and restrain unverified [nội dung] while still publishing the detail that holds institutions to account and alerts people to a risk."
+            "structure": "I largely disagree with limiting detailed reporting of [nội dung] in newspapers and on TV. Standards-based disclosure with safeguards can protect victims and restrain unverified [nội dung] while still publishing the detail that holds institutions to account and alerts people to a risk."
           }
         },
         "route_labels": {
@@ -66047,16 +66047,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I largely disagree that schools are responsible for teaching children good behaviour as well as providing formal education. Families provide the repeated examples that shape how children behave generally, while schools teach the listening and cooperation routines needed in a shared classroom without replacing parents' main responsibility.",
-            "vi": "Tôi phần lớn không đồng ý rằng nhà trường chịu trách nhiệm dạy trẻ cư xử tốt bên cạnh giáo dục chính quy. Gia đình mang lại những tấm gương lặp đi lặp lại định hình cách trẻ cư xử nói chung, trong khi trường học dạy nếp nghe và hợp tác cần thiết trong lớp học chung mà không thay thế trách nhiệm chính của cha mẹ.",
-            "idea": "Khép lập luận: Tôi phần lớn không đồng ý rằng nhà trường chịu trách nhiệm dạy trẻ cư xử tốt bên cạnh giáo dục chính quy. Gia đình mang lại những tấm gương lặp đi lặp lại định hình cách trẻ cư xử nói chung, trong khi trường học dạy nếp nghe và hợp tác cần thiết trong lớp học chung mà không thay thế trách nhiệm chính của cha mẹ.",
+            "en": "I largely disagree that teaching good behaviour, as well as providing formal education, is mainly schools' responsibility. Families provide the repeated examples that shape how children behave generally, while schools teach the listening and cooperation routines needed in a shared classroom without replacing parents' main responsibility.",
+            "vi": "Tôi phần lớn không đồng ý rằng dạy trẻ cư xử tốt, bên cạnh giáo dục chính quy, chủ yếu là trách nhiệm của nhà trường. Gia đình mang lại những tấm gương lặp đi lặp lại định hình cách trẻ cư xử nói chung, trong khi trường học dạy nếp nghe và hợp tác cần thiết trong lớp học chung mà không thay thế trách nhiệm chính của cha mẹ.",
+            "idea": "Khép lập luận: Tôi phần lớn không đồng ý rằng dạy trẻ cư xử tốt, bên cạnh giáo dục chính quy, chủ yếu là trách nhiệm của nhà trường. Gia đình mang lại những tấm gương lặp đi lặp lại định hình cách trẻ cư xử nói chung, trong khi trường học dạy nếp nghe và hợp tác cần thiết trong lớp học chung mà không thay thế trách nhiệm chính của cha mẹ.",
             "words": [
               "as well as providing formal education",
               "without replacing parents' main responsibility"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I largely disagree that schools are responsible for teaching [nội dung] as well as providing formal [nội dung]. Families provide the repeated examples that shape how [nội dung] behave generally, while schools teach the listening and [nội dung] routines needed in a shared [nội dung] without replacing [nội dung] main [nội dung]."
+            "structure": "I largely disagree that teaching good behaviour, as well as providing formal [nội dung], is mainly schools' responsibility. Families provide the repeated examples that shape how [nội dung] behave generally, while schools teach the listening and [nội dung] routines needed in a shared [nội dung] without replacing [nội dung] main [nội dung]."
           }
         },
         "route_labels": {
@@ -67816,7 +67816,7 @@
               "vi": "Hồ sơ nối hiện vật với đời sống lao động của những người có thể vắng mặt trong cách kể công khai về thời đó.",
               "idea": "Cụ thể hóa: Hồ sơ nối hiện vật với đời sống lao động của những người có thể vắng mặt trong cách kể công khai về thời đó (ý chính)",
               "words": [
-                "absent from a public account",
+                "absent from a public account of the period",
                 "connect the object with the working lives of people"
               ],
               "mark": "S4",
@@ -68275,7 +68275,7 @@
               "vi": "Hồ sơ nối hiện vật với đời sống lao động của những người có thể vắng mặt trong cách kể công khai về thời đó.",
               "idea": "Cụ thể hóa: Hồ sơ nối hiện vật với đời sống lao động của những người có thể vắng mặt trong cách kể công khai về thời đó (ý chính)",
               "words": [
-                "absent from a public account",
+                "absent from a public account of the period",
                 "connect the object with the working lives of people"
               ],
               "mark": "S4",
@@ -68600,7 +68600,7 @@
               "vi": "Hồ sơ nối hiện vật với đời sống lao động của những người có thể vắng mặt trong cách kể công khai về thời đó.",
               "idea": "Cụ thể hóa: Hồ sơ nối hiện vật với đời sống lao động của những người có thể vắng mặt trong cách kể công khai về thời đó (ý chính)",
               "words": [
-                "absent from a public account",
+                "absent from a public account of the period",
                 "connect the object with the working lives of people"
               ],
               "mark": "S4",
@@ -79652,7 +79652,7 @@
               "vi": "Chỉ công bố các phép thử cho kết quả tốt khiến nhà nghiên cứu khác không biết đầy đủ sản phẩm hoạt động trong những điều kiện nào.",
               "idea": "Cụ thể hóa: Chỉ công bố các phép thử cho kết quả tốt khiến nhà nghiên cứu khác không biết đầy đủ sản phẩm hoạt động trong những điều kiện nào (ý chính)",
               "words": [
-                "an incomplete account",
+                "an incomplete account of when the product works",
                 "the favourable tests"
               ],
               "mark": "S4",
@@ -80108,7 +80108,7 @@
               "vi": "Chỉ công bố các phép thử cho kết quả tốt khiến nhà nghiên cứu khác không biết đầy đủ sản phẩm hoạt động trong những điều kiện nào.",
               "idea": "Cụ thể hóa: Chỉ công bố các phép thử cho kết quả tốt khiến nhà nghiên cứu khác không biết đầy đủ sản phẩm hoạt động trong những điều kiện nào (ý chính)",
               "words": [
-                "an incomplete account",
+                "an incomplete account of when the product works",
                 "the favourable tests"
               ],
               "mark": "S4",
@@ -87343,16 +87343,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Because university education benefits the individual graduate rather than society as a whole, students should pay the full cost of their degree themselves.",
-            "vi": "Vì giáo dục đại học mang lại lợi ích cho cá nhân người tốt nghiệp chứ không phải cho xã hội nói chung, sinh viên nên tự trả toàn bộ chi phí tấm bằng của mình.",
-            "idea": "Diễn đạt lại đề: Vì giáo dục đại học mang lại lợi ích cho cá nhân người tốt nghiệp chứ không phải cho xã hội nói chung, sinh viên nên tự trả toàn bộ chi phí tấm bằng của mình.",
+            "en": "Some argue that because university education benefits the individual graduate rather than society as a whole, students should pay the full cost of their degree themselves.",
+            "vi": "Một số người cho rằng vì giáo dục đại học mang lại lợi ích cho cá nhân người tốt nghiệp chứ không phải cho xã hội nói chung, sinh viên nên tự trả toàn bộ chi phí tấm bằng của mình.",
+            "idea": "Diễn đạt lại đề: Một số người cho rằng vì giáo dục đại học mang lại lợi ích cho cá nhân người tốt nghiệp chứ không phải cho xã hội nói chung, sinh viên nên tự trả toàn bộ chi phí tấm bằng của mình.",
             "words": [
               "benefits the individual graduate rather than society as a whole",
               "pay the full cost of their degree"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Because university education benefits the individual [nội dung] rather than society as a whole, students should pay the full [nội dung] of their degree themselves."
+            "structure": "Some argue that because university education benefits the individual [nội dung] rather than society as a whole, students should pay the full [nội dung] of their degree themselves."
           },
           "intro2": {
             "section": "intro",
@@ -87669,16 +87669,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "Because university education benefits the individual graduate rather than society as a whole, students should pay the full cost of their degree themselves.",
-            "vi": "Vì giáo dục đại học mang lại lợi ích cho cá nhân người tốt nghiệp chứ không phải cho xã hội nói chung, sinh viên nên tự trả toàn bộ chi phí tấm bằng của mình.",
-            "idea": "Diễn đạt lại đề: Vì giáo dục đại học mang lại lợi ích cho cá nhân người tốt nghiệp chứ không phải cho xã hội nói chung, sinh viên nên tự trả toàn bộ chi phí tấm bằng của mình.",
+            "en": "Some argue that because university education benefits the individual graduate rather than society as a whole, students should pay the full cost of their degree themselves.",
+            "vi": "Một số người cho rằng vì giáo dục đại học mang lại lợi ích cho cá nhân người tốt nghiệp chứ không phải cho xã hội nói chung, sinh viên nên tự trả toàn bộ chi phí tấm bằng của mình.",
+            "idea": "Diễn đạt lại đề: Một số người cho rằng vì giáo dục đại học mang lại lợi ích cho cá nhân người tốt nghiệp chứ không phải cho xã hội nói chung, sinh viên nên tự trả toàn bộ chi phí tấm bằng của mình.",
             "words": [
               "benefits the individual graduate rather than society as a whole",
               "pay the full cost of their degree"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "Because university education benefits the individual [nội dung] rather than society as a whole, students should pay the full [nội dung] of their degree themselves."
+            "structure": "Some argue that because university education benefits the individual [nội dung] rather than society as a whole, students should pay the full [nội dung] of their degree themselves."
           },
           "intro2": {
             "section": "intro",
@@ -92180,16 +92180,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "As technology makes it easier to prevent and solve crimes, crime rates are expected to fall.",
-            "vi": "Khi công nghệ giúp việc phòng ngừa và phá án trở nên dễ dàng hơn, tỷ lệ tội phạm được dự báo sẽ giảm.",
-            "idea": "Diễn đạt lại đề: Khi công nghệ giúp việc phòng ngừa và phá án trở nên dễ dàng hơn, tỷ lệ tội phạm được dự báo sẽ giảm",
+            "en": "It is predicted that as technology makes it easier to prevent and solve crimes, crime rates will fall.",
+            "vi": "Người ta dự báo rằng khi công nghệ giúp việc phòng ngừa và phá án trở nên dễ dàng hơn, tỷ lệ tội phạm sẽ giảm.",
+            "idea": "Diễn đạt lại đề: Người ta dự báo rằng khi công nghệ giúp việc phòng ngừa và phá án trở nên dễ dàng hơn, tỷ lệ tội phạm sẽ giảm",
             "words": [
               "crime rates",
               "prevent and solve crimes"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "As [nội dung] makes it easier to prevent and solve crimes, crime rates are expected to fall."
+            "structure": "It is predicted that as [nội dung] makes it easier to prevent and solve crimes, crime rates will fall."
           },
           "intro2": {
             "section": "intro",
@@ -92497,16 +92497,16 @@
         "intro": {
           "intro1": {
             "section": "intro",
-            "en": "As technology makes it easier to prevent and solve crimes, crime rates are expected to fall.",
-            "vi": "Khi công nghệ giúp việc phòng ngừa và phá án trở nên dễ dàng hơn, tỷ lệ tội phạm được dự báo sẽ giảm.",
-            "idea": "Diễn đạt lại đề: Khi công nghệ giúp việc phòng ngừa và phá án trở nên dễ dàng hơn, tỷ lệ tội phạm được dự báo sẽ giảm",
+            "en": "It is predicted that as technology makes it easier to prevent and solve crimes, crime rates will fall.",
+            "vi": "Người ta dự báo rằng khi công nghệ giúp việc phòng ngừa và phá án trở nên dễ dàng hơn, tỷ lệ tội phạm sẽ giảm.",
+            "idea": "Diễn đạt lại đề: Người ta dự báo rằng khi công nghệ giúp việc phòng ngừa và phá án trở nên dễ dàng hơn, tỷ lệ tội phạm sẽ giảm",
             "words": [
               "crime rates",
               "prevent and solve crimes"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
-            "structure": "As [nội dung] makes it easier to prevent and solve crimes, crime rates are expected to fall."
+            "structure": "It is predicted that as [nội dung] makes it easier to prevent and solve crimes, crime rates will fall."
           },
           "intro2": {
             "section": "intro",
@@ -93974,7 +93974,7 @@
               "vi": "Tuy nhiên, tôi phần lớn phản đối mặc định chi nhiều hơn cho khuyến khích lối sống thay vì điều trị, vì chăm sóc kịp thời người đang bệnh là nghĩa vụ mà hệ thống không thể trì hoãn.",
               "idea": "Luận điểm chính: Tuy nhiên, tôi phần lớn phản đối mặc định chi nhiều hơn cho khuyến khích lối sống thay vì điều trị, vì chăm sóc kịp thời người đang bệnh là nghĩa vụ mà hệ thống không thể trì hoãn",
               "words": [
-                "timely care"
+                "timely care for people already ill"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -106102,7 +106102,7 @@
               "idea": "Hệ quả: Quay lại sau để xem điều gì có ích có thể cho độc giả cái nhìn đầy đủ hơn về sự kiện và hệ quả (ý chính)",
               "words": [
                 "a fuller account of the event and its consequences",
-                "give readers a fuller account"
+                "give readers a fuller account of the event and its consequences"
               ],
               "mark": "S6",
               "title": "Hệ quả",

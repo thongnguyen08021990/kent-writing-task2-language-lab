@@ -43,6 +43,8 @@ Kết quả máy đọc: `ui-qa-report.json`. Ảnh full-page trong thư mục n
   ghép câu + reset (chi tiết ở mục Chưa phủ / ghi nhận).
 - Tab chọn đúng `aria-selected`; focus outline cam khi click là hành vi a11y dự kiến.
 
+- Chạy lại 2026-12-22 trên dữ liệu/code class-closure (39 lớp C01–C39): `node qa/ui-qa.mjs` exit 0, 14 ảnh ở 390/1440px (4 ảnh tab3 chụp lại do nhãn slot C18–C20 mới, còn lại byte-identical), không tràn ngang, console sạch (`consoleErrors: []`), tab3 exercise OK, de108 pairing OK, guided de1 (2026) positive/negative OK cả 2 bề rộng, bad-hash mới (C38: token dài 240 ký tự / malformed percent / extra parts ở 390px, notice cắt token, overflow 0). Số class-closure (`node check.js` exit 0): classifier 16,286 records, unknownFn 0, reviewFn 0; cues 12,085 + 13,855; overlay 8,294 records, vocabRecords 4,399; cloze 5,125 (variants 2,180, null 3,169); assembly 8,592 parts (movable 3,611, alt orders 3,564; raw movable 2,375, alt checked 2,251); attestation 2,534/706; contract pins movable 4,130 / precedence 21,308 / record vocab 7,371 / forms 4,293+1,790+4,167 / frame slots 23,646 / cloze answers 9,424; severed A–E 0/0, class-closure guards đều pass.
+
 ## Lỗi đã sửa
 
 1. `index.html`: thiếu favicon → console 404 mỗi lần tải. Thêm `<link rel="icon" href="data:,">`.
