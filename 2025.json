@@ -3332,7 +3332,7 @@
               "vi": "Ví dụ, sinh viên kỹ thuật có thể phải chọn thiết kế kiểm soát lũ trước khi dữ liệu mưa đầy đủ, cân bằng an toàn, chi phí và rủi ro sai lầm.",
               "idea": "Minh họa: Ví dụ, sinh viên kỹ thuật có thể phải chọn thiết kế kiểm soát lũ trước khi dữ liệu mưa đầy đủ, cân bằng an toàn, chi phí và rủi ro sai lầm",
               "words": [
-                "design before rainfall data",
+                "choose a flood-control design before rainfall data are complete",
                 "risk of being wrong"
               ],
               "mark": "S7",
@@ -4823,7 +4823,7 @@
               "vi": "Ví dụ, sinh viên kỹ thuật có thể phải chọn thiết kế kiểm soát lũ trước khi dữ liệu mưa đầy đủ, cân bằng an toàn, chi phí và rủi ro sai lầm.",
               "idea": "Minh họa: Ví dụ, sinh viên kỹ thuật có thể phải chọn thiết kế kiểm soát lũ trước khi dữ liệu mưa đầy đủ, cân bằng an toàn, chi phí và rủi ro sai lầm",
               "words": [
-                "design before rainfall data",
+                "choose a flood-control design before rainfall data are complete",
                 "risk of being wrong"
               ],
               "mark": "S6",
@@ -7223,7 +7223,7 @@
               "vi": "Thiếu nền tảng đó, trẻ có thể tụt lại xa hơn khi những nhiệm vụ mới phụ thuộc vào phần kiến thức còn hổng.",
               "idea": "Hệ quả: Trẻ có thể tụt lại xa hơn khi những nhiệm vụ mới phụ thuộc vào phần kiến thức còn hổng",
               "words": [
-                "fall further behind as new tasks"
+                "fall further behind as new tasks depend on the same unfinished learning"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -7470,7 +7470,7 @@
               "vi": "Thiếu nền tảng đó, trẻ có thể tụt lại xa hơn khi những nhiệm vụ mới phụ thuộc vào phần kiến thức còn hổng.",
               "idea": "Hệ quả: Trẻ có thể tụt lại xa hơn khi những nhiệm vụ mới phụ thuộc vào phần kiến thức còn hổng",
               "words": [
-                "fall further behind as new tasks"
+                "fall further behind as new tasks depend on the same unfinished learning"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -24329,7 +24329,7 @@
               "vi": "Ví dụ, người tư vấn có thể khuyến khích một nam sinh thích vẽ theo ngành kỹ thuật trước khi hỏi em quan tâm loại công việc thiết kế nào.",
               "idea": "Minh họa: Người tư vấn có thể khuyến khích một nam sinh thích vẽ theo ngành kỹ thuật trước khi hỏi em quan tâm loại công việc thiết kế nào",
               "words": [
-                "asking what type of design work"
+                "asking what type of design work appeals to him"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -40026,7 +40026,7 @@
               "idea": "Hệ quả: Vì người học phát triển với tốc độ khác nhau, một nhịp độ giảng dạy duy nhất có thể kìm hãm những người có năng khiếu nhất trong khi bỏ lại những người học chậm hơn phía sau",
               "words": [
                 "develop at different rates",
-                "leaving slower learners"
+                "leaving slower learners behind"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -45326,7 +45326,7 @@
               "vi": "Chẳng hạn, khách sạn mở rộng để phục vụ giải ngắn ngày có thể vắng khách khi người hâm mộ trở về nhà.",
               "idea": "Minh họa: Khách sạn mở rộng để phục vụ giải ngắn ngày có thể vắng khách khi người hâm mộ trở về nhà",
               "words": [
-                "low occupancy once visiting supporters"
+                "low occupancy once visiting supporters return home"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -45962,7 +45962,7 @@
               "vi": "Chẳng hạn, khách sạn mở rộng để phục vụ giải ngắn ngày có thể vắng khách khi người hâm mộ trở về nhà.",
               "idea": "Minh họa: Khách sạn mở rộng để phục vụ giải ngắn ngày có thể vắng khách khi người hâm mộ trở về nhà",
               "words": [
-                "low occupancy once visiting supporters"
+                "low occupancy once visiting supporters return home"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -46430,7 +46430,7 @@
               "vi": "Chẳng hạn, khách sạn mở rộng để phục vụ giải ngắn ngày có thể vắng khách khi người hâm mộ trở về nhà.",
               "idea": "Minh họa: Khách sạn mở rộng để phục vụ giải ngắn ngày có thể vắng khách khi người hâm mộ trở về nhà",
               "words": [
-                "low occupancy once visiting supporters"
+                "low occupancy once visiting supporters return home"
               ],
               "mark": "S5",
               "title": "Minh họa",
@@ -48576,7 +48576,7 @@
               "idea": "Hệ quả: Một cuốn sách được truyền lại trong gia đình có thể giữ những câu chuyện và kỷ niệm sống mãi lâu sau khi người đầu tiên sở hữu nó đã qua đời",
               "words": [
                 "keep its stories and memories alive",
-                "after the person"
+                "long after the person who first owned it is gone"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -50272,7 +50272,7 @@
               "vi": "Ứng dụng mạng xã hội có thể tạo áp lực phải trả lời ngay, khiến người dùng vẫn bận tâm ngay cả khi đang giải trí cùng người khác.",
               "idea": "Cơ chế: Ứng dụng mạng xã hội có thể tạo áp lực phải trả lời ngay, khiến người dùng vẫn bận tâm ngay cả khi đang giải trí cùng người khác",
               "words": [
-                "leaving users"
+                "leaving users mentally occupied"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -50533,7 +50533,7 @@
               "vi": "Ứng dụng mạng xã hội có thể tạo áp lực phải trả lời ngay, khiến người dùng vẫn bận tâm ngay cả khi đang giải trí cùng người khác.",
               "idea": "Cơ chế: Ứng dụng mạng xã hội có thể tạo áp lực phải trả lời ngay, khiến người dùng vẫn bận tâm ngay cả khi đang giải trí cùng người khác",
               "words": [
-                "leaving users"
+                "leaving users mentally occupied"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -50586,7 +50586,7 @@
               "vi": "Tuy nhiên, tôi phần lớn không đồng ý rằng tác hại vượt lợi ích, vì công nghệ truyền thông rút ngắn khoảng cách và giúp thông tin hữu ích dễ tiếp cận hơn.",
               "idea": "Luận điểm chính: Phần lớn không đồng ý tác hại vượt lợi ích vì công nghệ rút ngắn khoảng cách và mở rộng tiếp cận thông tin",
               "words": [
-                "I largely disagree that the disadvantages outweigh",
+                "I largely disagree that the disadvantages outweigh the benefits",
                 "bridges distance",
                 "makes useful information more accessible"
               ],
@@ -50652,7 +50652,7 @@
               "vi": "Tuy nhiên, tôi phần lớn không đồng ý rằng tác hại vượt lợi ích, vì công nghệ truyền thông rút ngắn khoảng cách và giúp thông tin hữu ích dễ tiếp cận hơn.",
               "idea": "Luận điểm chính: Phần lớn không đồng ý tác hại vượt lợi ích vì công nghệ rút ngắn khoảng cách và mở rộng tiếp cận thông tin",
               "words": [
-                "I largely disagree that the disadvantages outweigh",
+                "I largely disagree that the disadvantages outweigh the benefits",
                 "bridges distance",
                 "makes useful information more accessible"
               ],
@@ -50729,7 +50729,7 @@
               "vi": "Tuy nhiên, tôi phần lớn không đồng ý rằng tác hại vượt lợi ích, vì công nghệ truyền thông rút ngắn khoảng cách và giúp thông tin hữu ích dễ tiếp cận hơn.",
               "idea": "Luận điểm chính: Phần lớn không đồng ý tác hại vượt lợi ích vì công nghệ rút ngắn khoảng cách và mở rộng tiếp cận thông tin",
               "words": [
-                "I largely disagree that the disadvantages outweigh",
+                "I largely disagree that the disadvantages outweigh the benefits",
                 "bridges distance",
                 "makes useful information more accessible"
               ],
@@ -56452,7 +56452,7 @@
               "vi": "Nếu phương pháp được chứng minh đáng tin cậy, phát hiện sớm có thể giúp bác sĩ can thiệp trước khi biến chứng có thể phòng tránh trở nên nghiêm trọng.",
               "idea": "Hệ quả: Nếu phương pháp được chứng minh đáng tin cậy, phát hiện sớm có thể giúp bác sĩ can thiệp trước khi biến chứng có thể phòng tránh trở nên nghiêm trọng",
               "words": [
-                "help clinicians intervene before preventable complications"
+                "help clinicians intervene before preventable complications become severe"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -56703,7 +56703,7 @@
               "vi": "Nếu phương pháp được chứng minh đáng tin cậy, phát hiện sớm có thể giúp bác sĩ can thiệp trước khi biến chứng có thể phòng tránh trở nên nghiêm trọng.",
               "idea": "Hệ quả: Nếu phương pháp được chứng minh đáng tin cậy, phát hiện sớm có thể giúp bác sĩ can thiệp trước khi biến chứng có thể phòng tránh trở nên nghiêm trọng",
               "words": [
-                "help clinicians intervene before preventable complications"
+                "help clinicians intervene before preventable complications become severe"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -61596,7 +61596,7 @@
               "vi": "Phim và bản ghi hình giúp người học hình dung những bối cảnh vật chất nơi con người từng sinh sống.",
               "idea": "Luận điểm chính: Phim và bản ghi hình giúp người học hình dung những bối cảnh vật chất nơi con người từng sinh sống (ý chính)",
               "words": [
-                "help learners picture"
+                "help learners picture the physical settings in which people lived in the past"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -61658,7 +61658,7 @@
               "vi": "Phim và bản ghi hình giúp người học hình dung những bối cảnh vật chất nơi con người từng sinh sống.",
               "idea": "Luận điểm chính: Phim và bản ghi hình giúp người học hình dung những bối cảnh vật chất nơi con người từng sinh sống (ý chính)",
               "words": [
-                "help learners picture"
+                "help learners picture the physical settings in which people lived in the past"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -61720,7 +61720,7 @@
               "vi": "Phim và bản ghi hình giúp người học hình dung những bối cảnh vật chất nơi con người từng sinh sống.",
               "idea": "Luận điểm chính: Phim và bản ghi hình giúp người học hình dung những bối cảnh vật chất nơi con người từng sinh sống (ý chính)",
               "words": [
-                "help learners picture"
+                "help learners picture the physical settings in which people lived in the past"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -78786,7 +78786,7 @@
               "vi": "Những căn nhà ấy chỉ giảm thiếu nhà trong chừng mực hợp đồng đặt hàng của chính phủ đã ấn định số lượng, giá và người ở.",
               "idea": "Hệ quả: nhà tư nhân chỉ giảm thiếu nhà khi chính phủ đã ấn định số lượng, giá, người ở",
               "words": [
-                "government commission has already fixed"
+                "government commission has already fixed their number, price and occupants"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -86555,7 +86555,7 @@
               "vi": "Ví dụ, trường có thời khóa biểu dày có thể phải giảm giờ luyện toán để thêm tiết thuật ngữ tài chính hàng tuần.",
               "idea": "Minh họa: Trường có thời khóa biểu dày có thể phải giảm giờ luyện toán để thêm tiết thuật ngữ tài chính hàng tuần",
               "words": [
-                "reduce mathematics practice to add"
+                "reduce mathematics practice to add a weekly financial-terms class"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -87819,7 +87819,7 @@
               "idea": "Hệ quả: Nếu chỗ học và giảng viên không tăng theo nhu cầu, học phí miễn phí có thể chỉ chuyển rào cản từ học phí sang danh sách chờ dài, khiến nhiều ứng viên chẳng khá hơn trước",
               "words": [
                 "a long waiting list",
-                "leaving many applicants"
+                "leaving many applicants no better off than before"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -93097,7 +93097,7 @@
               "vi": "Đường phố trong khu hạn chế có thể yên tĩnh hơn, trong khi cư dân ngay bên ngoài phải chịu hàng xe dài hơn và tiếp xúc nhiều hơn với khí thải.",
               "idea": "Hệ quả: Đường phố trong khu hạn chế có thể yên tĩnh hơn, trong khi cư dân ngay bên ngoài phải chịu hàng xe dài hơn và tiếp xúc nhiều hơn với khí thải",
               "words": [
-                "Quieter streets inside"
+                "Quieter streets inside the zone"
               ],
               "mark": "S4",
               "title": "Hệ quả",
@@ -93822,7 +93822,7 @@
               "vi": "Vài giờ cảnh báo đó giúp trường học và bệnh viện đưa người dễ tổn thương đến nơi an toàn trước khi đường sá trở nên nguy hiểm.",
               "idea": "Hệ quả: Vài giờ cảnh báo đó giúp trường học và bệnh viện đưa người dễ tổn thương đến nơi an toàn trước khi đường sá trở nên nguy hiểm (ý chính)",
               "words": [
-                "move vulnerable people before roads"
+                "move vulnerable people before roads become dangerous"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -94481,7 +94481,7 @@
               "vi": "Vài giờ cảnh báo đó giúp trường học và bệnh viện đưa người dễ tổn thương đến nơi an toàn trước khi đường sá trở nên nguy hiểm.",
               "idea": "Hệ quả: Vài giờ cảnh báo đó giúp trường học và bệnh viện đưa người dễ tổn thương đến nơi an toàn trước khi đường sá trở nên nguy hiểm (ý chính)",
               "words": [
-                "move vulnerable people before roads"
+                "move vulnerable people before roads become dangerous"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -95117,7 +95117,7 @@
               "vi": "Vài giờ cảnh báo đó giúp trường học và bệnh viện đưa người dễ tổn thương đến nơi an toàn trước khi đường sá trở nên nguy hiểm.",
               "idea": "Hệ quả: Vài giờ cảnh báo đó giúp trường học và bệnh viện đưa người dễ tổn thương đến nơi an toàn trước khi đường sá trở nên nguy hiểm (ý chính)",
               "words": [
-                "move vulnerable people before roads"
+                "move vulnerable people before roads become dangerous"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -100135,7 +100135,7 @@
               "vi": "Giữ chỗ học ở trường tới 18 tuổi giúp duy trì việc học khi thu nhập gia đình bấp bênh, để một khủng hoảng tạm thời không chấm dứt việc học của học sinh.",
               "idea": "Cơ chế: giữ chỗ học tới 18 tuổi giúp duy trì việc học khi thu nhập bấp bênh",
               "words": [
-                "Keeping a school place",
+                "Keeping a school place open",
                 "continued study"
               ],
               "mark": "S3",
@@ -100513,7 +100513,7 @@
               "vi": "Tuổi đơn thuần không cho thấy việc tiếp tục ở trường hay học qua công việc có giám sát sẽ phát triển kỹ năng của một thiếu niên cụ thể hiệu quả hơn.",
               "idea": "Lý do trực tiếp: tuổi đơn thuần không cho thấy lộ trình nào phát triển kỹ năng hiệu quả hơn",
               "words": [
-                "Age alone does not show whether",
+                "Age alone does not show whether continued schooling or supervised work-based learning will develop a particular teenager's skills",
                 "supervised work-based learning"
               ],
               "mark": "S2",
@@ -100580,7 +100580,7 @@
               "vi": "Tuổi đơn thuần không cho thấy việc tiếp tục ở trường hay học qua công việc có giám sát sẽ phát triển kỹ năng của một thiếu niên cụ thể hiệu quả hơn.",
               "idea": "Lý do trực tiếp: tuổi đơn thuần không cho thấy lộ trình nào phát triển kỹ năng hiệu quả hơn",
               "words": [
-                "Age alone does not show whether",
+                "Age alone does not show whether continued schooling or supervised work-based learning will develop a particular teenager's skills",
                 "supervised work-based learning"
               ],
               "mark": "S2",
@@ -100874,7 +100874,7 @@
               "vi": "Người đọc nhờ đó có thể thấu hiểu hơn vì sao hoàn cảnh tưởng như giống nhau lại được mỗi người trải nghiệm khác biệt.",
               "idea": "Hệ quả: Người đọc nhờ đó có thể thấu hiểu hơn vì sao hoàn cảnh tưởng như giống nhau lại được mỗi người trải nghiệm khác biệt (ý chính)",
               "words": [
-                "better appreciate why apparently similar circumstances"
+                "better appreciate why apparently similar circumstances are lived differently by different people"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -101040,7 +101040,7 @@
               "vi": "Kịch có thể khám phá lựa chọn đạo đức bằng cách cho thấy những nghĩa vụ xung đột ảnh hưởng tới con người đáng tin ra sao.",
               "idea": "Cơ chế: Kịch có thể khám phá lựa chọn đạo đức bằng cách cho thấy những nghĩa vụ xung đột ảnh hưởng tới con người đáng tin ra sao (ý chính)",
               "words": [
-                "showing how competing duties"
+                "showing how competing duties affect believable individuals"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -110990,7 +110990,7 @@
               "vi": "Khuyến khích lối sống lành mạnh dựa vào cộng đồng có thể cải thiện sức khỏe bằng cách giúp nhiều người áp dụng thói quen bền vững trước khi bệnh tật phát sinh.",
               "idea": "Lý do bổ sung: Khuyến khích lối sống lành mạnh dựa vào cộng đồng có thể cải thiện sức khỏe bằng cách giúp nhiều người áp dụng thói quen bền vững trước khi bệnh tật phát sinh (ý chính)",
               "words": [
-                "adopt sustainable routines before illness"
+                "adopt sustainable routines before illness develops"
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
@@ -111177,7 +111177,7 @@
               "vi": "Khuyến khích lối sống lành mạnh dựa vào cộng đồng có thể cải thiện sức khỏe bằng cách giúp nhiều người áp dụng thói quen bền vững trước khi bệnh tật phát sinh.",
               "idea": "Lý do bổ sung: Khuyến khích lối sống lành mạnh dựa vào cộng đồng có thể cải thiện sức khỏe bằng cách giúp nhiều người áp dụng thói quen bền vững trước khi bệnh tật phát sinh (ý chính)",
               "words": [
-                "adopt sustainable routines before illness"
+                "adopt sustainable routines before illness develops"
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",

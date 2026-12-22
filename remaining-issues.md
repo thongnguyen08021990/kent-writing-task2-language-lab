@@ -1,5 +1,7 @@
 # Remaining issues — Language Lab academic-v2
 
+Status at reopen4 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `be07042` (reopen3); confirmation3 samples reopened C18–C22, C25–C28, C32 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen4 table"), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen4 corpus guards 0, C32 mutations 13/13, reopen4 python guards 0; pins exact on synced data: movable 4,756 / precedence 20,399 / record vocab 7,376 / forms 4,943+5,004+2,514 / frame slots 23,643 / cue words 14,607 / cloze answers 9,421 / chips 3,998 / altOrdersChecked 2,297 / chunks 34,150); pipeline `reopen4_source -> reopen4_ovb -> reopen4_sync` from the `be07042` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0. Minor residuals §0.4 below; a confirmation sample of the reopened classes gates merge/deploy.
+
 Status at reopen3 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `2f9aaee` (reopen2); confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen3 table"), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen3 corpus guards 0, C32 mutations 5/5 + reopen2 7/7, reopen3 python guards 0; pins exact on synced data: movable 4,741 / precedence 20,466 / record vocab 7,376 / forms 4,989+5,050+2,519 / frame slots 23,643 / cue words 14,607 / cloze answers 9,421); pipeline `reopen3_source -> reopen3_ovb -> reopen3_sync` from the `2f9aaee` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0. Minor residuals §0.3 below; a confirmation sample (D/E/F) of the reopened classes gates merge/deploy.
 
 Status at reopen2 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `00b4d0c` (reopen-classes); confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen2 table"), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen2 corpus guards 0, C32 mutations 7/7, reopen2 python guards 0; pins exact on synced data: movable 4,687 / precedence 20,500 / record vocab 7,376 / forms 4,945+5,006+2,475 / frame slots 23,643); pipeline `reopen2_source -> reopen2_ovb -> reopen2_sync` from the `00b4d0c` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0 (15 shots). Minor residuals §0.2 below; a confirmation sample of the reopened classes gates merge/deploy.
@@ -19,6 +21,32 @@ Status at class closure (2026-12-22) on `fix/language-lab-academic-v2`: round 42
 - **C24 cloze nulls**: 120/3,169 null records demonstrably contain a safe element; stored reason is now the honest rendered constant, no cloze added (5,125 pin kept).
 - **C25/C27 assembly**: final comma before by/when/if remains stylistic/scope-soft in some accepted orders; fronted without/by abstract-agent cases heuristic.
 - **C01/C06/C07/C08 kept pools**: nearest stance pair jac 0.33 distinct on hand-read; can→được implicit VI; 30 factual-premise intro1; de127 short conclusion restatement.
+
+## 0.4 Reopen4 minor residuals (record, do not chase)
+
+- **C18/C19 heuristic labels at base**: integrator sample
+  (seed 4004) found 2025/de40 conclusion "secure [access]"
+  labelled danh từ đầu cụm chủ ngữ (object of secure) and
+  2026/de83 "preserve the [object]" labelled danh từ bổ
+  nghĩa (head noun); both present at base `be07042`, outside
+  the reopen4 candidate classes — confirmation sample decides
+  whether label derivation reopens.
+- **C25/C26 accepted-order scope shifts at base**: sample
+  orders 2026/de95 because-fronted leaves "while funding…"
+  attached to the ban (advertising in original) and
+  2026/de38 although-fronted detaches "when starting at an
+  older age" from gain-experience; both accepted at base,
+  recorded for the confirmation sample, not fixed by
+  loosening/tightening derivation in integration.
+- **C22 other severed shapes**: reopen4_ovb guard pins the
+  confirmed signatures + narrowed detectors; other severed
+  shapes may remain (slice-declared).
+- **C32 fake-valid**: fake-but-valid contract entries remain
+  indistinguishable by counting/uniqueness guards (§0.3).
+- **Integrator sample**: 25 label/chip + 25 accepted orders
+  + 25 rechunk records + 26/26 edited cues hand-read; de53
+  severed subject-list fixed in-integration, residuals above
+  are the only sample findings; not a completeness claim.
 
 ## 0.3 Reopen3 minor residuals (record, do not chase)
 

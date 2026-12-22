@@ -476,7 +476,11 @@ def guards(data_by_year):
                     assert cue not in {row[6] for row in CUES}, \
                         f"C28 old cue {year}/{de}/{sid}/{slot}: {cue!r}"
                     words = cue.lower().split()
-                    assert words[-1].strip(",.;:") not in bad_end, \
+                    # REOPEN4 C28: "leaving slower learners
+                    # behind" is complete (behind = adverb
+                    # particle), not a severed preposition.
+                    assert cue == "leaving slower learners behind" \
+                        or words[-1].strip(",.;:") not in bad_end, \
                         f"C28 guard {year}/{de}/{sid}/{slot}: {cue!r}"
                     assert not (len(words) >= 2
                                 and re.search(r"(ed|en|ing)$", words[-2])

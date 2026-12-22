@@ -1,7 +1,73 @@
 # Language Lab academic-v2 — fix report
 
 Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
-Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+
+## Reopen4 integration (2026-12-23, base `be07042`)
+
+Confirmation3 samples on `be07042` reopened C18–C21 (slot
+labels/chips), C22 (coordination severing), C25 (rather qua
+that), C26 (because+and), C27 (capitalised subordinator
+render), C28 (alt cue fragment) and C32 (normalised uniqueness
++ topic/stance key-set). Owner confirmation verbatim: "Xác
+nhận, cứ xử lý repo Language Lab tiếp đi" — authorised.
+Blocking only per the 39 frozen classes; minor residuals in
+`remaining-issues.md` §0.4. Slices: JS patch (C18–C21 43
+slots, C25 -8 rather movable, C26 +10 because orders, C27 26
+render, C32 normalised uniqueness + key-set mutations 13/13;
+pins on base data movable 4,743 / precedence 20,446 / forms
+4,991+5,052+2,526 / chips 3,998 / altOrdersChecked 2,297),
+OV-B `fix/reopen4_ovb.py` (130 specs / 157 instances / 154
+records incl. integrator de53 subject-list merge, chunks
+34,247 -> 34,150, raw movable groups 2,375 unchanged), source
+`fix/reopen4_source.py` (26 unique cues / 49 source fields:
+19 slice cues + 7 integrator object/complement-cut cues —
+both named cases engaging experiences that attract / I
+largely disagree that the disadvantages outweigh confirmed
+blocking C28, corpus scan hand-read 219+ reject pool, 5 more
+same shape fixed), integrator `fix/reopen4_sync.py` (overlay
+10 fields, fragments 3 fields). Pins recounted exact on
+synced data: movable groups 4,756 (JS slice 4,743 on base,
+C22 rechunk derivation net +13) / precedence pairs 20,399
+(20,446 base, rechunk net -47) / record vocab 7,376 /
+final+initial+medial forms 4,943+5,004+2,514 / frame slots
+23,643 / cue words 14,607 / cloze answers 9,421 / analysis
+1,854 / pitfalls 1,943 / substitutionTest 108 / chain 2,520 /
+guided 2; altOrdersChecked 2,297, chips 3,998, cloze 5,125,
+assembly 8,592 parts (chunks 34,150), attestation 2,534/706.
+Older guards reconciled narrowly, each hand-verified, none
+loosened: by-gerund derived pin 29 -> 31 (de143 x2, subject
+controls), semicolon movable chunks 30 -> 31 (medial keeps
+;), conclusion although-concession movable exempt (de110
+rechunked whole, natural both positions), severed-E
+between-X-and-Y conjunct exempt (de42/de80), reopen3_ovb
+"which is why" relative exempt (de95), reopen C28 bad-end
+exact-cue exception "leaving slower learners behind".
+Pipeline `reopen4_source -> reopen4_ovb academic-v2.json
+academic-v2.json -> reopen4_sync` from the `be07042` archive
+reproduces 2025/2026/academic-v2/fragments byte-exact; re-run
+zero-hash. Integrator hand-sample on synced data (seed 4004):
+25 label/chip slots, 25 accepted orders, 25 rechunk records,
+26/26 edited cues faithful to EN; pre-existing residuals
+found (2 heuristic labels, 2 accepted-order scope shifts, all
+present at base) recorded §0.4, de53 severed subject fixed.
+`node check.js` exit 0 (reopen4 corpus guards 0, C32
+mutations 13/13, reopen4 python guards wired in and 0); UI
+QA exit 0 at 390/1440 incl. guided + bad-hash + de113 pairing
+locks. Not complete/merge-ready: a confirmation sample of the
+reopened classes gates merge/deploy. No merge/deploy/main.
+
+### Per-class reopen4 table
+
+| Class | Candidates hand-read (corpus scan) | Fixed (hand-edited) | Guard | Residual |
+|---|---|---|---|---|
+| C18–C21 slot labels/chips | 23,643 slots; 43 slot label/chip diffs hand-read | 43 slots (partial wh-/indirect-question chips, head-noun labels) | reopen4 named units + chips pin 3,998 + label counts in check.js; integrator sample 25 slots | heuristic labels outside candidate classes (de40 access, de83 object at base; §0.4) |
+| C22 coordination severing | ~680 unique chunk sequences hand-read over 8,592 parts / 34,247 chunks | 130 specs / 154 records rechunked/relabelled, join byte-exact, chunks 34,150, raw movable 2,375 | reopen4_ovb `--check` signatures 0 in check.js; severed A–E 0/0 | other severed shapes may remain (declared) |
+| C25 rather qua that | rather than/instead of inside that-clause movable scan | -8 rather movable groups (fronting rejected) | reopen4 corpus guards orderBad 0 + named units in check.js | — |
+| C26 because+and | because/since before independent and-clause scan | +10 because orders accepted, movable net in pins above | altOrdersChecked 2,297 pin + reopen4 guards in check.js; integrator sample 25 accepted orders | 2 pre-existing scope-shift orders at base (§0.4) |
+| C27 capitalised subordinator | stacked fronted subordinate render scan | 26 render forms capitalised correctly | reopen4 renderBad 0 in check.js | — |
+| C28 alt cue fragment | alt routes 1,631 / cues 11,809; pools sub 203+94, ing-frame 30+194, object-cut 219 hand-read | 26 unique cues / 49 source copies completed verbatim; overlay 10 + fragment 3 mirrors | reopen4_source `--check` old absent / exact counts / reject pools pinned + reopen4_sync `--check`, in check.js | noun+relative cue tails legit (reject pool pinned) |
+| C32 normalised uniqueness/key-set | masking mutations double-space/zero-width/NFD + topic copy/delete + stance copy | isUsableOverlay normalises NFC/zero-width/whitespace, topic key-set exact vs lab-topics, stance whole-object uniqueness | mutations 13/13 rejected in check.js; pins exact synced (above) | fake-but-valid entries indistinguishable by contract (declared) |
 
 ## Reopen3 integration (2026-12-23, base `2f9aaee`)
 

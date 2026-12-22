@@ -652,7 +652,11 @@ def check(data):
                     hits["subject_np contains V-that"] += 1
                 # (b) parenthetical/relative chunk absorbing
                 # comma+modal/aux main verb
-                if re.match(
+                # REOPEN4: "which is why X, however helpful, are
+                # not essential" (de95-2025) is a whole relative
+                # chunk; comma+aux inside it is not absorption.
+                if not re.match(r"^which is why\b", tx, re.I) \
+                        and re.match(
                         r"^(where|which|as one|such as|especially|"
                         r"particularly|rather than)\b", tx, re.I) \
                         and re.search(rf",\s+(?:\w+ly\s+)?{AUX}\s+"
