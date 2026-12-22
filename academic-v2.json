@@ -15379,17 +15379,17 @@
          {
           "id": "c2",
           "role": "subject_np",
-          "text": "the convenience and time savings that many household goods"
+          "text": "the convenience and time savings that many household goods provide"
          },
          {
           "id": "c3",
           "role": "verb_phrase",
-          "text": "provide"
+          "text": "make"
          },
          {
           "id": "c4",
           "role": "complement",
-          "text": "make this largely a positive development,"
+          "text": "this largely a positive development,"
          },
          {
           "id": "c5",
@@ -21262,7 +21262,7 @@
        "title": "Lý do trực tiếp",
        "en": "Many nations have unsuitable climates, or lack the land and resources, to grow all the crops their populations require.",
        "vi": "Nhiều quốc gia có khí hậu không phù hợp, hoặc thiếu đất đai và nguồn lực, để trồng tất cả các loại cây mà dân số cần.",
-       "idea": "Giới hạn khí hậu, đất và nguồn lực",
+       "idea": "Nhiều nước khí hậu không phù hợp hoặc thiếu đất và nguồn lực để trồng đủ cây trồng dân số cần",
        "words": [
         "unsuitable climates",
         "lack the land and resources"
@@ -21695,12 +21695,12 @@
          {
           "id": "c3",
           "role": "prepositional_phrase",
-          "text": "to the few foods that local climate, soil"
+          "text": "to the few foods that local climate, soil or water"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "or water cannot supply,"
+          "role": "verb_phrase",
+          "text": "cannot supply,"
          },
          {
           "id": "c5",
@@ -21718,12 +21718,12 @@
           "c3"
          ],
          [
-          "c3",
-          "c4"
-         ],
-         [
           "c4",
           "c5"
+         ],
+         [
+          "c3",
+          "c4"
          ]
         ],
         "movable": [],
@@ -22331,7 +22331,7 @@
        "title": "Lý do trực tiếp",
        "en": "Many nations have unsuitable climates, or lack the land and resources, to grow all the crops their populations require.",
        "vi": "Nhiều quốc gia có khí hậu không phù hợp, hoặc thiếu đất đai và nguồn lực, để trồng tất cả các loại cây mà dân số cần.",
-       "idea": "Giới hạn khí hậu, đất và nguồn lực",
+       "idea": "Nhiều nước khí hậu không phù hợp hoặc thiếu đất và nguồn lực để trồng đủ cây trồng dân số cần",
        "words": [
         "unsuitable climates",
         "lack the land and resources"
@@ -23243,7 +23243,7 @@
        "title": "Lý do trực tiếp",
        "en": "Many nations have unsuitable climates, or lack the land and resources, to grow all the crops their populations require.",
        "vi": "Nhiều quốc gia có khí hậu không phù hợp, hoặc thiếu đất đai và nguồn lực, để trồng tất cả các loại cây mà dân số cần.",
-       "idea": "Giới hạn khí hậu, đất và nguồn lực",
+       "idea": "Nhiều nước khí hậu không phù hợp hoặc thiếu đất và nguồn lực để trồng đủ cây trồng dân số cần",
        "words": [
         "unsuitable climates",
         "lack the land and resources"
@@ -29771,39 +29771,30 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Supporters of zero"
+          "text": "Supporters of zero tax"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "tax"
-         },
-         {
-          "id": "c3",
-          "role": "complement",
           "text": "argue"
          },
          {
-          "id": "c4",
+          "id": "c3",
           "role": "that_clause",
           "text": "that people should keep all the money they earn"
          },
          {
-          "id": "c5",
+          "id": "c4",
           "role": "verb_phrase",
           "text": "and pay no tax to the state,"
          },
          {
-          "id": "c6",
+          "id": "c5",
           "role": "subordinate_clause",
           "text": "because their earnings belong to them."
          }
         ],
         "precedence": [
-         [
-          "c1",
-          "c2"
-         ],
          [
           "c2",
           "c3"
@@ -29817,8 +29808,8 @@
           "c5"
          ],
          [
-          "c5",
-          "c6"
+          "c1",
+          "c2"
          ]
         ],
         "movable": [],
@@ -30032,12 +30023,12 @@
           },
           {
            "id": "c2",
-           "role": "complement",
+           "role": "linker",
            "text": "however,"
           },
           {
            "id": "c3",
-           "role": "complement",
+           "role": "verb_phrase",
            "text": "does not show"
           },
           {
@@ -30048,16 +30039,16 @@
          ],
          "precedence": [
           [
+           "c3",
+           "c4"
+          ],
+          [
            "c1",
            "c2"
           ],
           [
            "c2",
            "c3"
-          ],
-          [
-           "c3",
-           "c4"
           ]
          ],
          "movable": [],
@@ -30956,17 +30947,22 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Advertising's main purpose, some people"
+          "text": "Advertising's main purpose,"
          },
          {
           "id": "c2",
-          "role": "verb_phrase",
-          "text": "argue,"
+          "role": "adverbial",
+          "text": "some people argue,"
          },
          {
           "id": "c3",
+          "role": "verb_phrase",
+          "text": "is"
+         },
+         {
+          "id": "c4",
           "role": "complement",
-          "text": "is to boost sales of products people do not really need."
+          "text": "to boost sales of products people do not really need."
          }
         ],
         "precedence": [
@@ -30977,6 +30973,10 @@
          [
           "c2",
           "c3"
+         ],
+         [
+          "c3",
+          "c4"
          ]
         ],
         "movable": [],
@@ -31242,12 +31242,12 @@
          {
           "id": "c3",
           "role": "prepositional_phrase",
-          "text": "from better quality"
+          "text": "from better quality and more competitive prices"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "and more competitive prices as firms compete for their attention."
+          "role": "subordinate_clause",
+          "text": "as firms compete for their attention."
          }
         ],
         "precedence": [
@@ -31932,17 +31932,22 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Advertising's main purpose, some people"
+          "text": "Advertising's main purpose,"
          },
          {
           "id": "c2",
-          "role": "verb_phrase",
-          "text": "argue,"
+          "role": "adverbial",
+          "text": "some people argue,"
          },
          {
           "id": "c3",
+          "role": "verb_phrase",
+          "text": "is"
+         },
+         {
+          "id": "c4",
           "role": "complement",
-          "text": "is to boost sales of products people do not really need."
+          "text": "to boost sales of products people do not really need."
          }
         ],
         "precedence": [
@@ -31953,6 +31958,10 @@
          [
           "c2",
           "c3"
+         ],
+         [
+          "c3",
+          "c4"
          ]
         ],
         "movable": [],
@@ -32550,12 +32559,12 @@
          {
           "id": "c3",
           "role": "prepositional_phrase",
-          "text": "from better quality"
+          "text": "from better quality and more competitive prices"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "and more competitive prices as firms compete for their attention."
+          "role": "subordinate_clause",
+          "text": "as firms compete for their attention."
          }
         ],
         "precedence": [
@@ -32932,17 +32941,22 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Advertising's main purpose, some people"
+          "text": "Advertising's main purpose,"
          },
          {
           "id": "c2",
-          "role": "verb_phrase",
-          "text": "argue,"
+          "role": "adverbial",
+          "text": "some people argue,"
          },
          {
           "id": "c3",
+          "role": "verb_phrase",
+          "text": "is"
+         },
+         {
+          "id": "c4",
           "role": "complement",
-          "text": "is to boost sales of products people do not really need."
+          "text": "to boost sales of products people do not really need."
          }
         ],
         "precedence": [
@@ -32953,6 +32967,10 @@
          [
           "c2",
           "c3"
+         ],
+         [
+          "c3",
+          "c4"
          ]
         ],
         "movable": [],
@@ -33340,17 +33358,17 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Short-lived discounts and bundle"
+          "text": "Short-lived discounts and bundle deals"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "deals"
+          "text": "give"
          },
          {
           "id": "c3",
           "role": "complement",
-          "text": "give shoppers reasons to buy sooner or in larger quantities than they originally intended."
+          "text": "shoppers reasons to buy sooner or in larger quantities than they originally intended."
          }
         ],
         "precedence": [
@@ -34740,12 +34758,12 @@
          {
           "id": "c3",
           "role": "that_clause",
-          "text": "that governments should still fund public art now, within a capped share of spending"
+          "text": "that governments should still fund public art now, within a capped share of spending and alongside protected budgets for essential services,"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "and alongside protected budgets for essential services, because it enriches daily life and strengthens community pride."
+          "role": "subordinate_clause",
+          "text": "because it enriches daily life and strengthens community pride."
          }
         ],
         "precedence": [
@@ -39402,12 +39420,7 @@
          {
           "id": "c3",
           "role": "complement",
-          "text": "the qualifications"
-         },
-         {
-          "id": "c4",
-          "role": "main_clause",
-          "text": "and subject knowledge required to teach advanced academic content effectively."
+          "text": "the qualifications and subject knowledge required to teach advanced academic content effectively."
          }
         ],
         "precedence": [
@@ -39418,10 +39431,6 @@
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -53310,12 +53319,7 @@
          {
           "id": "c3",
           "role": "complement",
-          "text": "proposed gains with the operational"
-         },
-         {
-          "id": "c4",
-          "role": "main_clause",
-          "text": "and reputational costs that arise if optimistic assumptions prove wrong."
+          "text": "proposed gains with the operational and reputational costs that arise if optimistic assumptions prove wrong."
          }
         ],
         "precedence": [
@@ -53326,10 +53330,6 @@
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -58912,15 +58912,10 @@
          {
           "id": "c3",
           "role": "complement",
-          "text": "convenience for shoppers"
+          "text": "convenience for shoppers and possible turnover gains for some retailers,"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "and possible turnover gains for some retailers,"
-         },
-         {
-          "id": "c5",
           "role": "main_clause",
           "text": "but they also impose costs on shop workers and small independent retailers."
          }
@@ -58937,10 +58932,6 @@
          [
           "c3",
           "c4"
-         ],
-         [
-          "c4",
-          "c5"
          ]
         ],
         "movable": [],
@@ -70335,21 +70326,30 @@
         "chunks": [
          {
           "id": "c1",
-          "role": "main_clause",
-          "text": "A young offender who receives counselling, education,"
+          "role": "subject_np",
+          "text": "A young offender who receives counselling, education, and supervised job training"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "and supervised job training has a clearer route back"
+          "text": "has"
          },
          {
           "id": "c3",
+          "role": "complement",
+          "text": "a clearer route back"
+         },
+         {
+          "id": "c4",
           "role": "prepositional_phrase",
           "text": "into society than one who is simply punished and released."
          }
         ],
         "precedence": [
+         [
+          "c3",
+          "c4"
+         ],
          [
           "c1",
           "c2"
@@ -73245,17 +73245,17 @@
         "chunks": [
          {
           "id": "c1",
-          "role": "subject_np",
-          "text": "Large companies use sports events to promote their products, a practice some people"
+          "role": "main_clause",
+          "text": "Large companies use sports events to promote their products,"
          },
          {
           "id": "c2",
-          "role": "verb_phrase",
-          "text": "think"
+          "role": "subject_np",
+          "text": "a practice some people think"
          },
          {
           "id": "c3",
-          "role": "complement",
+          "role": "verb_phrase",
           "text": "has"
          },
          {
@@ -75248,17 +75248,17 @@
         "chunks": [
          {
           "id": "c1",
-          "role": "subject_np",
-          "text": "Large companies use sports events to promote their products, a practice some people"
+          "role": "main_clause",
+          "text": "Large companies use sports events to promote their products,"
          },
          {
           "id": "c2",
-          "role": "verb_phrase",
-          "text": "think"
+          "role": "subject_np",
+          "text": "a practice some people think"
          },
          {
           "id": "c3",
-          "role": "complement",
+          "role": "verb_phrase",
           "text": "has"
          },
          {
@@ -76175,17 +76175,17 @@
         "chunks": [
          {
           "id": "c1",
-          "role": "subject_np",
-          "text": "Large companies use sports events to promote their products, a practice some people"
+          "role": "main_clause",
+          "text": "Large companies use sports events to promote their products,"
          },
          {
           "id": "c2",
-          "role": "verb_phrase",
-          "text": "think"
+          "role": "subject_np",
+          "text": "a practice some people think"
          },
          {
           "id": "c3",
-          "role": "complement",
+          "role": "verb_phrase",
           "text": "has"
          },
          {
@@ -79361,12 +79361,17 @@
          {
           "id": "c3",
           "role": "subordinate_clause",
-          "text": "when one occupation lasted a lifetime"
+          "text": "when one occupation lasted a lifetime and families followed a single pattern"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "and families followed a single pattern cannot guide choices among changing technologies, global careers, or diverse lifestyles."
+          "role": "verb_phrase",
+          "text": "cannot guide"
+         },
+         {
+          "id": "c5",
+          "role": "complement",
+          "text": "choices among changing technologies, global careers, or diverse lifestyles."
          }
         ],
         "precedence": [
@@ -79381,6 +79386,10 @@
          [
           "c3",
           "c4"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [],
@@ -81859,21 +81868,30 @@
         "chunks": [
          {
           "id": "c1",
-          "role": "main_clause",
-          "text": "A prisoner who receives education, counselling,"
+          "role": "subject_np",
+          "text": "A prisoner who receives education, counselling, and job training"
          },
          {
           "id": "c2",
-          "role": "main_clause",
-          "text": "and job training is more likely to leave prison"
+          "role": "verb_phrase",
+          "text": "is"
          },
          {
           "id": "c3",
+          "role": "complement",
+          "text": "more likely to leave prison"
+         },
+         {
+          "id": "c4",
           "role": "prepositional_phrase",
           "text": "with practical alternatives to crime."
          }
         ],
         "precedence": [
+         [
+          "c3",
+          "c4"
+         ],
          [
           "c1",
           "c2"
@@ -82569,21 +82587,30 @@
         "chunks": [
          {
           "id": "c1",
-          "role": "main_clause",
-          "text": "A prisoner who receives education, counselling,"
+          "role": "subject_np",
+          "text": "A prisoner who receives education, counselling, and job training"
          },
          {
           "id": "c2",
-          "role": "main_clause",
-          "text": "and job training is more likely to leave prison"
+          "role": "verb_phrase",
+          "text": "is"
          },
          {
           "id": "c3",
+          "role": "complement",
+          "text": "more likely to leave prison"
+         },
+         {
+          "id": "c4",
           "role": "prepositional_phrase",
           "text": "with practical alternatives to crime."
          }
         ],
         "precedence": [
+         [
+          "c3",
+          "c4"
+         ],
          [
           "c1",
           "c2"
@@ -88978,12 +89005,17 @@
          {
           "id": "c4",
           "role": "that_clause",
-          "text": "that responsible tourism is impossible: fair treatment of host communities"
+          "text": "that responsible tourism is impossible: fair treatment of host communities and practical environmental safeguards"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "and practical environmental safeguards make it feasible."
+          "role": "verb_phrase",
+          "text": "make"
+         },
+         {
+          "id": "c6",
+          "role": "complement",
+          "text": "it feasible."
          }
         ],
         "precedence": [
@@ -89002,6 +89034,10 @@
          [
           "c4",
           "c5"
+         ],
+         [
+          "c5",
+          "c6"
          ]
         ],
         "movable": [],
@@ -107749,15 +107785,20 @@
          {
           "id": "c3",
           "role": "prepositional_phrase",
-          "text": "through sharper perception: a learner who notices small differences in tone"
+          "text": "through sharper perception: a learner who notices small differences in tone or colour"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "or colour can correct her own work"
+          "role": "verb_phrase",
+          "text": "can correct"
          },
          {
           "id": "c5",
+          "role": "complement",
+          "text": "her own work"
+         },
+         {
+          "id": "c6",
           "role": "adverbial",
           "text": "without being told what is wrong."
          }
@@ -107770,6 +107811,10 @@
          [
           "c2",
           "c3"
+         ],
+         [
+          "c5",
+          "c6"
          ],
          [
           "c3",
@@ -109232,15 +109277,20 @@
          {
           "id": "c3",
           "role": "prepositional_phrase",
-          "text": "through sharper perception: a learner who notices small differences in tone"
+          "text": "through sharper perception: a learner who notices small differences in tone or colour"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "or colour can correct her own work"
+          "role": "verb_phrase",
+          "text": "can correct"
          },
          {
           "id": "c5",
+          "role": "complement",
+          "text": "her own work"
+         },
+         {
+          "id": "c6",
           "role": "adverbial",
           "text": "without being told what is wrong."
          }
@@ -109253,6 +109303,10 @@
          [
           "c2",
           "c3"
+         ],
+         [
+          "c5",
+          "c6"
          ],
          [
           "c3",
@@ -110336,15 +110390,20 @@
          {
           "id": "c3",
           "role": "prepositional_phrase",
-          "text": "through sharper perception: a learner who notices small differences in tone"
+          "text": "through sharper perception: a learner who notices small differences in tone or colour"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "or colour can correct her own work"
+          "role": "verb_phrase",
+          "text": "can correct"
          },
          {
           "id": "c5",
+          "role": "complement",
+          "text": "her own work"
+         },
+         {
+          "id": "c6",
           "role": "adverbial",
           "text": "without being told what is wrong."
          }
@@ -110357,6 +110416,10 @@
          [
           "c2",
           "c3"
+         ],
+         [
+          "c5",
+          "c6"
          ],
          [
           "c3",
@@ -113109,12 +113172,12 @@
          {
           "id": "c4",
           "role": "subordinate_clause",
-          "text": "where land is plentiful and existing roads"
+          "text": "where land is plentiful and existing roads and local services"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "and local services can support dispersed homes"
+          "role": "verb_phrase",
+          "text": "can support dispersed homes"
          },
          {
           "id": "c6",
@@ -113136,12 +113199,12 @@
           "c4"
          ],
          [
-          "c4",
-          "c5"
-         ],
-         [
           "c5",
           "c6"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [],
@@ -113738,12 +113801,12 @@
          {
           "id": "c4",
           "role": "subordinate_clause",
-          "text": "where land is plentiful and existing roads"
+          "text": "where land is plentiful and existing roads and local services"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "and local services can support dispersed homes"
+          "role": "verb_phrase",
+          "text": "can support dispersed homes"
          },
          {
           "id": "c6",
@@ -113765,12 +113828,12 @@
           "c4"
          ],
          [
-          "c4",
-          "c5"
-         ],
-         [
           "c5",
           "c6"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [],
@@ -113805,12 +113868,12 @@
          {
           "id": "c4",
           "role": "subordinate_clause",
-          "text": "where land is plentiful and existing roads"
+          "text": "where land is plentiful and existing roads and local services"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "and local services can support dispersed homes"
+          "role": "verb_phrase",
+          "text": "can support dispersed homes"
          },
          {
           "id": "c6",
@@ -113832,12 +113895,12 @@
           "c4"
          ],
          [
-          "c4",
-          "c5"
-         ],
-         [
           "c5",
           "c6"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [],
@@ -115917,20 +115980,29 @@
          {
           "id": "c1",
           "role": "main_clause",
-          "text": "A pastime whose absence would leave essential institutions intact,"
+          "text": "A pastime whose absence would leave essential institutions intact, and whose benefits other activities can replace,"
          },
          {
           "id": "c2",
-          "role": "main_clause",
-          "text": "and whose benefits other activities can replace, is leisure for its enthusiasts"
+          "role": "verb_phrase",
+          "text": "is"
          },
          {
           "id": "c3",
+          "role": "complement",
+          "text": "leisure for its enthusiasts"
+         },
+         {
+          "id": "c4",
           "role": "adverbial",
           "text": "rather than an important role in society."
          }
         ],
         "precedence": [
+         [
+          "c3",
+          "c4"
+         ],
          [
           "c1",
           "c2"
@@ -118761,36 +118833,27 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Supporters of government-organised school"
+          "text": "Supporters of government-organised school transport"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "transport"
-         },
-         {
-          "id": "c3",
-          "role": "complement",
           "text": "argue"
          },
          {
-          "id": "c4",
+          "id": "c3",
           "role": "that_clause",
           "text": "that it can improve access to education for children whose families cannot arrange a safe journey."
          }
         ],
         "precedence": [
          [
-          "c1",
-          "c2"
-         ],
-         [
           "c2",
           "c3"
          ],
          [
-          "c3",
-          "c4"
+          "c1",
+          "c2"
          ]
         ],
         "movable": [],
@@ -124326,17 +124389,17 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Stadiums without realistic post-event"
+          "text": "Stadiums without realistic post-event use plans"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "use"
+          "text": "can become"
          },
          {
           "id": "c3",
           "role": "complement",
-          "text": "plans can become costly but underused facilities,"
+          "text": "costly but underused facilities,"
          },
          {
           "id": "c4",
@@ -124346,16 +124409,16 @@
         ],
         "precedence": [
          [
+          "c3",
+          "c4"
+         ],
+         [
           "c1",
           "c2"
          ],
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -125505,17 +125568,17 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Stadiums without realistic post-event"
+          "text": "Stadiums without realistic post-event use plans"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "use"
+          "text": "can become"
          },
          {
           "id": "c3",
           "role": "complement",
-          "text": "plans can become costly but underused facilities,"
+          "text": "costly but underused facilities,"
          },
          {
           "id": "c4",
@@ -125525,16 +125588,16 @@
         ],
         "precedence": [
          [
+          "c3",
+          "c4"
+         ],
+         [
           "c1",
           "c2"
          ],
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -126438,17 +126501,17 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Stadiums without realistic post-event"
+          "text": "Stadiums without realistic post-event use plans"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "use"
+          "text": "can become"
          },
          {
           "id": "c3",
           "role": "complement",
-          "text": "plans can become costly but underused facilities,"
+          "text": "costly but underused facilities,"
          },
          {
           "id": "c4",
@@ -126458,16 +126521,16 @@
         ],
         "precedence": [
          [
+          "c3",
+          "c4"
+         ],
+         [
           "c1",
           "c2"
          ],
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -131210,12 +131273,7 @@
          {
           "id": "c5",
           "role": "main_clause",
-          "text": "appropriately challenging lessons matched to learners' current attainment outweigh the equality"
-         },
-         {
-          "id": "c6",
-          "role": "main_clause",
-          "text": "and social-preparation benefits of mixed-ability classes."
+          "text": "appropriately challenging lessons matched to learners' current attainment outweigh the equality and social-preparation benefits of mixed-ability classes."
          }
         ],
         "precedence": [
@@ -131230,10 +131288,6 @@
          [
           "c4",
           "c5"
-         ],
-         [
-          "c5",
-          "c6"
          ]
         ],
         "movable": [
@@ -143249,12 +143303,17 @@
          {
           "id": "c2",
           "role": "prepositional_phrase",
-          "text": "for food"
+          "text": "for food and income"
          },
          {
           "id": "c3",
-          "role": "main_clause",
-          "text": "and income may be left poorer than before the expansion began."
+          "role": "verb_phrase",
+          "text": "may be left"
+         },
+         {
+          "id": "c4",
+          "role": "complement",
+          "text": "poorer than before the expansion began."
          }
         ],
         "precedence": [
@@ -143265,6 +143324,10 @@
          [
           "c2",
           "c3"
+         ],
+         [
+          "c3",
+          "c4"
          ]
         ],
         "movable": [],
@@ -145369,20 +145432,29 @@
          {
           "id": "c2",
           "role": "main_clause",
-          "text": "a government that taxes luxury property to fund free clinics"
+          "text": "a government that taxes luxury property to fund free clinics and school meals"
          },
          {
           "id": "c3",
-          "role": "main_clause",
-          "text": "and school meals improves poor households' lives"
+          "role": "verb_phrase",
+          "text": "improves"
          },
          {
           "id": "c4",
+          "role": "complement",
+          "text": "poor households' lives"
+         },
+         {
+          "id": "c5",
           "role": "adverbial",
           "text": "without expanding industrial output."
          }
         ],
         "precedence": [
+         [
+          "c4",
+          "c5"
+         ],
          [
           "c2",
           "c3"
@@ -168899,21 +168971,30 @@
         "chunks": [
          {
           "id": "c1",
-          "role": "main_clause",
-          "text": "Students who struggle with grammar, pronunciation,"
+          "role": "subject_np",
+          "text": "Students who struggle with grammar, pronunciation, and vocabulary"
          },
          {
           "id": "c2",
-          "role": "main_clause",
-          "text": "and vocabulary may feel discouraged"
+          "role": "verb_phrase",
+          "text": "may feel"
          },
          {
           "id": "c3",
+          "role": "complement",
+          "text": "discouraged"
+         },
+         {
+          "id": "c4",
           "role": "verb_phrase",
           "text": "and develop negative attitudes towards learning."
          }
         ],
         "precedence": [
+         [
+          "c3",
+          "c4"
+         ],
          [
           "c1",
           "c2"
@@ -173246,12 +173327,12 @@
          {
           "id": "c4",
           "role": "complement",
-          "text": "its adoption"
+          "text": "its adoption and teaching costs"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "and teaching costs outweigh the likely gains,"
+          "role": "verb_phrase",
+          "text": "outweigh the likely gains,"
          },
          {
           "id": "c6",
@@ -173269,12 +173350,12 @@
           "c4"
          ],
          [
-          "c4",
-          "c5"
-         ],
-         [
           "c5",
           "c6"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [
@@ -174531,20 +174612,29 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Children who spend hours watching"
+          "text": "Children who spend hours watching television"
          },
          {
           "id": "c2",
-          "role": "main_clause",
-          "text": "television often lack physical exercise,"
+          "role": "verb_phrase",
+          "text": "often lack"
          },
          {
           "id": "c3",
+          "role": "complement",
+          "text": "physical exercise,"
+         },
+         {
+          "id": "c4",
           "role": "complement",
           "text": "face-to-face interaction, and adequate sleep."
          }
         ],
         "precedence": [
+         [
+          "c3",
+          "c4"
+         ],
          [
           "c1",
           "c2"
@@ -175708,20 +175798,29 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Children who spend hours watching"
+          "text": "Children who spend hours watching television"
          },
          {
           "id": "c2",
-          "role": "main_clause",
-          "text": "television often lack physical exercise,"
+          "role": "verb_phrase",
+          "text": "often lack"
          },
          {
           "id": "c3",
+          "role": "complement",
+          "text": "physical exercise,"
+         },
+         {
+          "id": "c4",
           "role": "complement",
           "text": "face-to-face interaction, and adequate sleep."
          }
         ],
         "precedence": [
+         [
+          "c3",
+          "c4"
+         ],
          [
           "c1",
           "c2"
@@ -176247,20 +176346,15 @@
          {
           "id": "c3",
           "role": "main_clause",
-          "text": "content supplies the attitudes"
+          "text": "content supplies the attitudes and behaviour children may copy,"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "and behaviour children may copy,"
-         },
-         {
-          "id": "c5",
           "role": "concession_clause",
           "text": "while duration decides how deeply"
          },
          {
-          "id": "c6",
+          "id": "c5",
           "role": "that_clause",
           "text": "that influence is reinforced and what healthier activities it displaces."
          }
@@ -176281,10 +176375,6 @@
          [
           "c4",
           "c5"
-         ],
-         [
-          "c5",
-          "c6"
          ]
         ],
         "movable": [],
@@ -176636,20 +176726,29 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Children who spend hours watching"
+          "text": "Children who spend hours watching television"
          },
          {
           "id": "c2",
-          "role": "main_clause",
-          "text": "television often lack physical exercise,"
+          "role": "verb_phrase",
+          "text": "often lack"
          },
          {
           "id": "c3",
+          "role": "complement",
+          "text": "physical exercise,"
+         },
+         {
+          "id": "c4",
           "role": "complement",
           "text": "face-to-face interaction, and adequate sleep."
          }
         ],
         "precedence": [
+         [
+          "c3",
+          "c4"
+         ],
          [
           "c1",
           "c2"
@@ -181061,12 +181160,7 @@
          {
           "id": "c5",
           "role": "main_clause",
-          "text": "but work is what turns both into income, achievement"
-         },
-         {
-          "id": "c6",
-          "role": "main_clause",
-          "text": "and a contribution others can use."
+          "text": "but work is what turns both into income, achievement and a contribution others can use."
          }
         ],
         "precedence": [
@@ -181085,10 +181179,6 @@
          [
           "c4",
           "c5"
-         ],
-         [
-          "c5",
-          "c6"
          ]
         ],
         "movable": [],
@@ -181833,12 +181923,17 @@
          {
           "id": "c4",
           "role": "that_clause",
-          "text": "that work is the most important element in life, as health, relationships,"
+          "text": "that work is the most important element in life, as health, relationships, and personal values"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "and personal values are equally or more essential."
+          "role": "verb_phrase",
+          "text": "are"
+         },
+         {
+          "id": "c6",
+          "role": "complement",
+          "text": "equally or more essential."
          }
         ],
         "precedence": [
@@ -181853,6 +181948,10 @@
          [
           "c4",
           "c5"
+         ],
+         [
+          "c5",
+          "c6"
          ]
         ],
         "movable": [
@@ -199550,12 +199649,17 @@
          {
           "id": "c3",
           "role": "complement",
-          "text": "one of the largest single sources of an individual's carbon emissions, and rail journeys"
+          "text": "one of the largest single sources of an individual's carbon emissions, and rail journeys or video meetings"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "or video meetings produce only a fraction of the emissions for the same trip or meeting."
+          "role": "verb_phrase",
+          "text": "produce"
+         },
+         {
+          "id": "c5",
+          "role": "complement",
+          "text": "only a fraction of the emissions for the same trip or meeting."
          }
         ],
         "precedence": [
@@ -199570,6 +199674,10 @@
          [
           "c3",
           "c4"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [],
@@ -200651,12 +200759,17 @@
          {
           "id": "c3",
           "role": "complement",
-          "text": "one of the largest single sources of an individual's carbon emissions, and rail journeys"
+          "text": "one of the largest single sources of an individual's carbon emissions, and rail journeys or video meetings"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "or video meetings produce only a fraction of the emissions for the same trip or meeting."
+          "role": "verb_phrase",
+          "text": "produce"
+         },
+         {
+          "id": "c5",
+          "role": "complement",
+          "text": "only a fraction of the emissions for the same trip or meeting."
          }
         ],
         "precedence": [
@@ -200671,6 +200784,10 @@
          [
           "c3",
           "c4"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [],
@@ -202058,17 +202175,17 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Air"
+          "text": "Air links"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "links"
+          "text": "support"
          },
          {
           "id": "c3",
           "role": "complement",
-          "text": "support distant communities, time-sensitive trade and international travel,"
+          "text": "distant communities, time-sensitive trade and international travel,"
          },
          {
           "id": "c4",
@@ -202078,16 +202195,16 @@
         ],
         "precedence": [
          [
+          "c3",
+          "c4"
+         ],
+         [
           "c1",
           "c2"
          ],
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -216652,17 +216769,17 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Text"
+          "text": "Text exchanges"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "exchanges"
+          "text": "usually remove"
          },
          {
           "id": "c3",
           "role": "complement",
-          "text": "usually remove tone of voice and facial expressions, so people who rely on them get little practice in reading the signals that guide a live conversation."
+          "text": "tone of voice and facial expressions, so people who rely on them get little practice in reading the signals that guide a live conversation."
          }
         ],
         "precedence": [
@@ -217354,17 +217471,17 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Text"
+          "text": "Text messages"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "messages"
+          "text": "remove"
          },
          {
           "id": "c3",
           "role": "complement",
-          "text": "remove tone of voice, facial expression and pauses, so people who rely on them get little practice in reading the signals that guide a real conversation."
+          "text": "tone of voice, facial expression and pauses, so people who rely on them get little practice in reading the signals that guide a real conversation."
          }
         ],
         "precedence": [
@@ -230842,18 +230959,27 @@
          {
           "id": "c2",
           "role": "subject_np",
-          "text": "a shopper who mutes television adverts and then chooses a kettle by comparing"
+          "text": "a shopper who mutes television adverts and then chooses a kettle by comparing prices and reviews online"
          },
          {
           "id": "c3",
           "role": "verb_phrase",
-          "text": "prices and reviews online is deciding on price and need, not on the brand she has seen advertised most."
+          "text": "is deciding"
+         },
+         {
+          "id": "c4",
+          "role": "complement",
+          "text": "on price and need, not on the brand she has seen advertised most."
          }
         ],
         "precedence": [
          [
           "c2",
           "c3"
+         ],
+         [
+          "c3",
+          "c4"
          ]
         ],
         "movable": [
@@ -230909,12 +231035,12 @@
          {
           "id": "c4",
           "role": "main_clause",
-          "text": "adverts may make brands recognisable, but their own need, budget"
+          "text": "adverts may make brands recognisable, but their own need, budget and comparison"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "and comparison normally decide"
+          "role": "verb_phrase",
+          "text": "normally decide"
          },
          {
           "id": "c6",
@@ -230936,12 +231062,12 @@
           "c4"
          ],
          [
-          "c4",
-          "c5"
-         ],
-         [
           "c5",
           "c6"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [],
@@ -231647,18 +231773,27 @@
          {
           "id": "c2",
           "role": "subject_np",
-          "text": "a shopper who mutes television adverts and then chooses a kettle by comparing"
+          "text": "a shopper who mutes television adverts and then chooses a kettle by comparing prices and reviews online"
          },
          {
           "id": "c3",
           "role": "verb_phrase",
-          "text": "prices and reviews online is deciding on price and need, not on the brand she has seen advertised most."
+          "text": "is deciding"
+         },
+         {
+          "id": "c4",
+          "role": "complement",
+          "text": "on price and need, not on the brand she has seen advertised most."
          }
         ],
         "precedence": [
          [
           "c2",
           "c3"
+         ],
+         [
+          "c3",
+          "c4"
          ]
         ],
         "movable": [
@@ -243377,12 +243512,17 @@
          {
           "id": "c4",
           "role": "that_clause",
-          "text": "that guided learning platforms"
+          "text": "that guided learning platforms and adaptive tools"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "and adaptive tools will be capable of delivering most routine instruction by 2050."
+          "role": "verb_phrase",
+          "text": "will be"
+         },
+         {
+          "id": "c6",
+          "role": "complement",
+          "text": "capable of delivering most routine instruction by 2050."
          }
         ],
         "precedence": [
@@ -243401,6 +243541,10 @@
          [
           "c4",
           "c5"
+         ],
+         [
+          "c5",
+          "c6"
          ]
         ],
         "movable": [],
@@ -257878,12 +258022,17 @@
          {
           "id": "c4",
           "role": "subordinate_clause",
-          "text": "because the same money spent on environmental protection"
+          "text": "because the same money spent on environmental protection and essential public services"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "and essential public services would be more beneficial."
+          "role": "verb_phrase",
+          "text": "would be"
+         },
+         {
+          "id": "c6",
+          "role": "complement",
+          "text": "more beneficial."
          }
         ],
         "precedence": [
@@ -257902,6 +258051,10 @@
          [
           "c4",
           "c5"
+         ],
+         [
+          "c5",
+          "c6"
          ]
         ],
         "movable": [],
@@ -261840,12 +261993,12 @@
          {
           "id": "c3",
           "role": "that_clause",
-          "text": "that the large sums some countries spend preparing athletes for the Olympic Games"
+          "text": "that the large sums some countries spend preparing athletes for the Olympic Games or the FIFA World Cup"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "or the FIFA World Cup would be better spent encouraging children"
+          "role": "verb_phrase",
+          "text": "would be better spent encouraging children"
          },
          {
           "id": "c5",
@@ -261868,12 +262021,12 @@
           "c3"
          ],
          [
-          "c3",
-          "c4"
-         ],
-         [
           "c4",
           "c5"
+         ],
+         [
+          "c3",
+          "c4"
          ]
         ],
         "movable": [
@@ -264631,12 +264784,17 @@
          {
           "id": "c4",
           "role": "main_clause",
-          "text": "they improve the odds, but genetics, circumstances"
+          "text": "they improve the odds, but genetics, circumstances and medical care"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "and medical care are what mainly decide the outcome."
+          "role": "verb_phrase",
+          "text": "are"
+         },
+         {
+          "id": "c6",
+          "role": "complement",
+          "text": "what mainly decide the outcome."
          }
         ],
         "precedence": [
@@ -264655,6 +264813,10 @@
          [
           "c4",
           "c5"
+         ],
+         [
+          "c5",
+          "c6"
          ]
         ],
         "movable": [],
@@ -274846,21 +275008,30 @@
         "chunks": [
          {
           "id": "c1",
-          "role": "main_clause",
-          "text": "Rent, food, utilities,"
+          "role": "subject_np",
+          "text": "Rent, food, utilities, and transport"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "and transport can make living expenses far higher than they would be"
+          "text": "can make"
          },
          {
           "id": "c3",
+          "role": "complement",
+          "text": "living expenses far higher than they would be"
+         },
+         {
+          "id": "c4",
           "role": "prepositional_phrase",
           "text": "in the family home."
          }
         ],
         "precedence": [
+         [
+          "c3",
+          "c4"
+         ],
          [
           "c1",
           "c2"
@@ -277208,15 +277379,20 @@
          {
           "id": "c3",
           "role": "complement",
-          "text": "others to work exceptionally hard, because rent, fees"
+          "text": "others to work exceptionally hard, because rent, fees or debts"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "or debts make extra hours a necessity"
+          "role": "verb_phrase",
+          "text": "make"
          },
          {
           "id": "c5",
+          "role": "complement",
+          "text": "extra hours a necessity"
+         },
+         {
+          "id": "c6",
           "role": "adverbial",
           "text": "rather than a choice."
          }
@@ -277229,6 +277405,10 @@
          [
           "c2",
           "c3"
+         ],
+         [
+          "c5",
+          "c6"
          ],
          [
           "c3",
@@ -281451,17 +281631,17 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Working or travelling in unfamiliar"
+          "text": "Working or travelling in unfamiliar places"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "places"
+          "text": "exposes"
          },
          {
           "id": "c3",
           "role": "complement",
-          "text": "exposes young people to new cultures, languages, and perspectives that broaden their worldview."
+          "text": "young people to new cultures, languages, and perspectives that broaden their worldview."
          }
         ],
         "precedence": [
@@ -288853,17 +289033,17 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Career goals and child-raising"
+          "text": "Career goals and child-raising costs"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "costs"
+          "text": "lead"
          },
          {
           "id": "c3",
           "role": "complement",
-          "text": "lead many people to delay parenthood,"
+          "text": "many people to delay parenthood,"
          },
          {
           "id": "c4",
@@ -288873,16 +289053,16 @@
         ],
         "precedence": [
          [
+          "c3",
+          "c4"
+         ],
+         [
           "c1",
           "c2"
          ],
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -303877,17 +304057,17 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Every case"
+          "text": "Every case prevented"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "prevented"
+          "text": "also saves"
          },
          {
           "id": "c3",
           "role": "complement",
-          "text": "also saves treatment,"
+          "text": "treatment,"
          },
          {
           "id": "c4",
@@ -303897,16 +304077,16 @@
         ],
         "precedence": [
          [
+          "c3",
+          "c4"
+         ],
+         [
           "c1",
           "c2"
          ],
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -304911,17 +305091,17 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Government"
+          "text": "Government campaigns"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "campaigns"
+          "text": "alone therefore change"
          },
          {
           "id": "c3",
           "role": "complement",
-          "text": "alone therefore change behaviour slowly,"
+          "text": "behaviour slowly,"
          },
          {
           "id": "c4",
@@ -304931,16 +305111,16 @@
         ],
         "precedence": [
          [
+          "c3",
+          "c4"
+         ],
+         [
           "c1",
           "c2"
          ],
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -312767,12 +312947,7 @@
          {
           "id": "c4",
           "role": "adverbial",
-          "text": "to use arrangement"
-         },
-         {
-          "id": "c5",
-          "role": "verb_phrase",
-          "text": "and contrast to communicate an observation more clearly to someone else."
+          "text": "to use arrangement and contrast to communicate an observation more clearly to someone else."
          }
         ],
         "precedence": [
@@ -312787,10 +312962,6 @@
          [
           "c3",
           "c4"
-         ],
-         [
-          "c4",
-          "c5"
          ]
         ],
         "movable": [],
@@ -313529,12 +313700,7 @@
          {
           "id": "c4",
           "role": "adverbial",
-          "text": "to use arrangement"
-         },
-         {
-          "id": "c5",
-          "role": "verb_phrase",
-          "text": "and contrast to communicate an observation more clearly to someone else."
+          "text": "to use arrangement and contrast to communicate an observation more clearly to someone else."
          }
         ],
         "precedence": [
@@ -313549,10 +313715,6 @@
          [
           "c3",
           "c4"
-         ],
-         [
-          "c4",
-          "c5"
          ]
         ],
         "movable": [],
@@ -331464,17 +331626,17 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Family"
+          "text": "Family influence"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "influence"
+          "text": "remains"
          },
          {
           "id": "c3",
           "role": "complement",
-          "text": "remains fundamental"
+          "text": "fundamental"
          },
          {
           "id": "c4",
@@ -331520,22 +331682,27 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Children interpret school"
+          "text": "Children"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "experiences"
+          "text": "interpret"
          },
          {
           "id": "c3",
-          "role": "prepositional_phrase",
-          "text": "through habits"
+          "role": "complement",
+          "text": "school experiences"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "and expectations formed at home, while parents also control sleep, media use and many friendships."
+          "role": "prepositional_phrase",
+          "text": "through habits and expectations formed at home,"
+         },
+         {
+          "id": "c5",
+          "role": "concession_clause",
+          "text": "while parents also control sleep, media use and many friendships."
          }
         ],
         "precedence": [
@@ -331550,6 +331717,10 @@
          [
           "c3",
           "c4"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [],
@@ -332235,22 +332406,27 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Children interpret school"
+          "text": "Children"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "experiences"
+          "text": "interpret"
          },
          {
           "id": "c3",
-          "role": "prepositional_phrase",
-          "text": "through habits"
+          "role": "complement",
+          "text": "school experiences"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "and expectations formed at home, while parents also control sleep, media use and many friendships."
+          "role": "prepositional_phrase",
+          "text": "through habits and expectations formed at home,"
+         },
+         {
+          "id": "c5",
+          "role": "concession_clause",
+          "text": "while parents also control sleep, media use and many friendships."
          }
         ],
         "precedence": [
@@ -332265,6 +332441,10 @@
          [
           "c3",
           "c4"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [],
@@ -339746,12 +339926,7 @@
          {
           "id": "c5",
           "role": "main_clause",
-          "text": "developing this technology can produce reusable research methods"
-         },
-         {
-          "id": "c6",
-          "role": "main_clause",
-          "text": "and educational resources whose benefits justify the spending."
+          "text": "developing this technology can produce reusable research methods and educational resources whose benefits justify the spending."
          }
         ],
         "precedence": [
@@ -339770,10 +339945,6 @@
          [
           "c4",
           "c5"
-         ],
-         [
-          "c5",
-          "c6"
          ]
         ],
         "movable": [],
@@ -342632,17 +342803,17 @@
           {
            "id": "c1",
            "role": "subject_np",
-           "text": "Privacy"
+           "text": "Privacy risks"
           },
           {
            "id": "c2",
            "role": "verb_phrase",
-           "text": "risks"
+           "text": "remain"
           },
           {
            "id": "c3",
            "role": "complement",
-           "text": "remain real,"
+           "text": "real,"
           },
           {
            "id": "c4",
@@ -342652,16 +342823,16 @@
          ],
          "precedence": [
           [
+           "c3",
+           "c4"
+          ],
+          [
            "c1",
            "c2"
           ],
           [
            "c2",
            "c3"
-          ],
-          [
-           "c3",
-           "c4"
           ]
          ],
          "movable": [],
@@ -343088,23 +343259,23 @@
         "chunks": [
          {
           "id": "c1",
-          "role": "adverbial",
+          "role": "subject_np",
           "text": "Moving images,"
          },
          {
           "id": "c2",
-          "role": "subject_np",
-          "text": "some"
+          "role": "adverbial",
+          "text": "some claim,"
          },
          {
           "id": "c3",
           "role": "verb_phrase",
-          "text": "claim,"
+          "text": "teach"
          },
          {
           "id": "c4",
           "role": "complement",
-          "text": "teach us more about daily life in other societies than texts describing it do."
+          "text": "us more about daily life in other societies than texts describing it do."
          }
         ],
         "precedence": [
@@ -343801,12 +343972,7 @@
           {
            "id": "c4",
            "role": "main_clause",
-           "text": "but written documents can supply the context"
-          },
-          {
-           "id": "c5",
-           "role": "main_clause",
-           "text": "and range of perspectives needed to understand its place in everyday life."
+           "text": "but written documents can supply the context and range of perspectives needed to understand its place in everyday life."
           }
          ],
          "precedence": [
@@ -343821,10 +343987,6 @@
           [
            "c3",
            "c4"
-          ],
-          [
-           "c4",
-           "c5"
           ]
          ],
          "movable": [],
@@ -344049,23 +344211,23 @@
         "chunks": [
          {
           "id": "c1",
-          "role": "adverbial",
+          "role": "subject_np",
           "text": "Moving images,"
          },
          {
           "id": "c2",
-          "role": "subject_np",
-          "text": "some"
+          "role": "adverbial",
+          "text": "some claim,"
          },
          {
           "id": "c3",
           "role": "verb_phrase",
-          "text": "claim,"
+          "text": "teach"
          },
          {
           "id": "c4",
           "role": "complement",
-          "text": "teach us more about daily life in other societies than texts describing it do."
+          "text": "us more about daily life in other societies than texts describing it do."
          }
         ],
         "precedence": [
@@ -351231,15 +351393,10 @@
           {
            "id": "c3",
            "role": "complement",
-           "text": "content"
+           "text": "content and what screen time replaces;"
           },
           {
            "id": "c4",
-           "role": "main_clause",
-           "text": "and what screen time replaces;"
-          },
-          {
-           "id": "c5",
            "role": "main_clause",
            "text": "activities that encourage thinking can coexist with adequate sleep and demanding offline learning."
           }
@@ -351256,10 +351413,6 @@
           [
            "c3",
            "c4"
-          ],
-          [
-           "c4",
-           "c5"
           ]
          ],
          "movable": [],
@@ -372976,12 +373129,7 @@
          {
           "id": "c3",
           "role": "complement",
-          "text": "to varied substitutes, cultural diets centred on animal foods,"
-         },
-         {
-          "id": "c4",
-          "role": "main_clause",
-          "text": "or medical needs that make dietary planning more complex."
+          "text": "to varied substitutes, cultural diets centred on animal foods, or medical needs that make dietary planning more complex."
          }
         ],
         "precedence": [
@@ -372992,10 +373140,6 @@
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -373664,12 +373808,7 @@
          {
           "id": "c3",
           "role": "complement",
-          "text": "to varied substitutes, cultural diets centred on animal foods,"
-         },
-         {
-          "id": "c4",
-          "role": "main_clause",
-          "text": "or medical needs that make dietary planning more complex."
+          "text": "to varied substitutes, cultural diets centred on animal foods, or medical needs that make dietary planning more complex."
          }
         ],
         "precedence": [
@@ -373680,10 +373819,6 @@
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -403221,15 +403356,10 @@
          {
           "id": "c3",
           "role": "that_clause",
-          "text": "that the state has both the power"
+          "text": "that the state has both the power and the duty to ensure citizens have a healthy diet"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "and the duty to ensure citizens have a healthy diet"
-         },
-         {
-          "id": "c5",
           "role": "prepositional_phrase",
           "text": "through regulation and policy."
          }
@@ -403246,10 +403376,6 @@
          [
           "c3",
           "c4"
-         ],
-         [
-          "c4",
-          "c5"
          ]
         ],
         "movable": [],
@@ -404788,23 +404914,23 @@
         "chunks": [
          {
           "id": "c1",
-          "role": "adverbial",
+          "role": "subject_np",
           "text": "Playing games on portable screens,"
          },
          {
           "id": "c2",
-          "role": "subject_np",
-          "text": "critics"
+          "role": "adverbial",
+          "text": "critics say,"
          },
          {
           "id": "c3",
           "role": "verb_phrase",
-          "text": "say,"
+          "text": "damages"
          },
          {
           "id": "c4",
           "role": "complement",
-          "text": "damages both the players themselves and the wider community."
+          "text": "both the players themselves and the wider community."
          }
         ],
         "precedence": [
@@ -405806,23 +405932,23 @@
         "chunks": [
          {
           "id": "c1",
-          "role": "adverbial",
+          "role": "subject_np",
           "text": "Playing games on portable screens,"
          },
          {
           "id": "c2",
-          "role": "subject_np",
-          "text": "critics"
+          "role": "adverbial",
+          "text": "critics say,"
          },
          {
           "id": "c3",
           "role": "verb_phrase",
-          "text": "say,"
+          "text": "damages"
          },
          {
           "id": "c4",
           "role": "complement",
-          "text": "damages both the players themselves and the wider community."
+          "text": "both the players themselves and the wider community."
          }
         ],
         "precedence": [
@@ -441947,17 +442073,17 @@
          {
           "id": "c2",
           "role": "subject_np",
-          "text": "students investigating why a material"
+          "text": "students investigating why a material fails"
          },
          {
           "id": "c3",
           "role": "verb_phrase",
-          "text": "fails"
+          "text": "need"
          },
          {
           "id": "c4",
           "role": "complement",
-          "text": "need safe tools, consumables and enough supervised time"
+          "text": "safe tools, consumables and enough supervised time"
          },
          {
           "id": "c5",
@@ -441967,16 +442093,16 @@
         ],
         "precedence": [
          [
+          "c4",
+          "c5"
+         ],
+         [
           "c2",
           "c3"
          ],
          [
           "c3",
           "c4"
-         ],
-         [
-          "c4",
-          "c5"
          ]
         ],
         "movable": [
@@ -449463,17 +449589,17 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Digital and printed"
+          "text": "Digital and printed texts"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "texts"
+          "text": "therefore serve"
          },
          {
           "id": "c3",
           "role": "complement",
-          "text": "therefore serve different strengths:"
+          "text": "different strengths:"
          },
          {
           "id": "c4",
@@ -449488,20 +449614,20 @@
         ],
         "precedence": [
          [
-          "c1",
-          "c2"
-         ],
-         [
-          "c2",
-          "c3"
-         ],
-         [
           "c3",
           "c4"
          ],
          [
           "c4",
           "c5"
+         ],
+         [
+          "c1",
+          "c2"
+         ],
+         [
+          "c2",
+          "c3"
          ]
         ],
         "movable": [],
@@ -451629,17 +451755,17 @@
           {
            "id": "c1",
            "role": "subject_np",
-           "text": "Those"
+           "text": "Those gains"
           },
           {
            "id": "c2",
            "role": "verb_phrase",
-           "text": "gains"
+           "text": "justify"
           },
           {
            "id": "c3",
            "role": "complement",
-           "text": "justify wider use, with planning for displaced workers and traceable automated errors as part of responsible deployment."
+           "text": "wider use, with planning for displaced workers and traceable automated errors as part of responsible deployment."
           }
          ],
          "precedence": [
@@ -451928,12 +452054,12 @@
          {
           "id": "c4",
           "role": "main_clause",
-          "text": "and lets design errors"
+          "text": "and lets design errors or unaccountable decisions"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "or unaccountable decisions affect many people at once,"
+          "role": "verb_phrase",
+          "text": "affect many people at once,"
          },
          {
           "id": "c6",
@@ -451955,12 +452081,12 @@
           "c4"
          ],
          [
-          "c4",
-          "c5"
-         ],
-         [
           "c5",
           "c6"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [],
@@ -452582,12 +452708,12 @@
           {
            "id": "c5",
            "role": "main_clause",
-           "text": "their productivity gains do not outweigh the displacement of workers and the harm that repeated errors"
+           "text": "their productivity gains do not outweigh the displacement of workers and the harm that repeated errors or unaccountable decisions"
           },
           {
            "id": "c6",
-           "role": "main_clause",
-           "text": "or unaccountable decisions can cause."
+           "role": "verb_phrase",
+           "text": "can cause."
           }
          ],
          "precedence": [
@@ -455058,17 +455184,17 @@
           {
            "id": "c4",
            "role": "main_clause",
-           "text": "but support"
+           "text": "but support that families can reach when a specific difficulty arises"
           },
           {
            "id": "c5",
-           "role": "that_clause",
-           "text": "that families can reach"
+           "role": "verb_phrase",
+           "text": "is"
           },
           {
            "id": "c6",
-           "role": "subordinate_clause",
-           "text": "when a specific difficulty arises is more likely to address their needs than attendance on a fixed timetable."
+           "role": "complement",
+           "text": "more likely to address their needs than attendance on a fixed timetable."
           }
          ],
          "precedence": [
@@ -462390,12 +462516,7 @@
          {
           "id": "c4",
           "role": "adverbial",
-          "text": "with a break from sitting"
-         },
-         {
-          "id": "c5",
-          "role": "adverbial",
-          "text": "and a more manageable task ahead."
+          "text": "with a break from sitting and a more manageable task ahead."
          }
         ],
         "precedence": [
@@ -462410,10 +462531,6 @@
          [
           "c3",
           "c4"
-         ],
-         [
-          "c4",
-          "c5"
          ]
         ],
         "movable": [],
@@ -463117,12 +463234,7 @@
          {
           "id": "c4",
           "role": "adverbial",
-          "text": "with a break from sitting"
-         },
-         {
-          "id": "c5",
-          "role": "adverbial",
-          "text": "and a more manageable task ahead."
+          "text": "with a break from sitting and a more manageable task ahead."
          }
         ],
         "precedence": [
@@ -463137,10 +463249,6 @@
          [
           "c3",
           "c4"
-         ],
-         [
-          "c4",
-          "c5"
          ]
         ],
         "movable": [],
@@ -465019,17 +465127,17 @@
           {
            "id": "c1",
            "role": "subject_np",
-           "text": "Energy systems and development"
+           "text": "Energy systems and development needs"
           },
           {
            "id": "c2",
            "role": "verb_phrase",
-           "text": "needs"
+           "text": "differ"
           },
           {
            "id": "c3",
            "role": "complement",
-           "text": "differ too widely for an immediate universal requirement;"
+           "text": "too widely for an immediate universal requirement;"
           },
           {
            "id": "c4",
@@ -465039,16 +465147,16 @@
          ],
          "precedence": [
           [
+           "c3",
+           "c4"
+          ],
+          [
            "c1",
            "c2"
           ],
           [
            "c2",
            "c3"
-          ],
-          [
-           "c3",
-           "c4"
           ]
          ],
          "movable": [],
@@ -466568,31 +466676,30 @@
         "chunks": [
          {
           "id": "c1",
-          "role": "adverbial",
-          "text": "Understanding how policies,"
+          "role": "subject_np",
+          "text": "Understanding how policies, borders and social attitudes developed"
          },
          {
           "id": "c2",
-          "role": "subject_np",
-          "text": "borders and social attitudes"
+          "role": "verb_phrase",
+          "text": "helps"
          },
          {
           "id": "c3",
-          "role": "verb_phrase",
-          "text": "developed"
+          "role": "complement",
+          "text": "people explain"
          },
          {
           "id": "c4",
-          "role": "complement",
-          "text": "helps people explain"
-         },
-         {
-          "id": "c5",
           "role": "complement",
           "text": "why current conditions differ across societies."
          }
         ],
         "precedence": [
+         [
+          "c3",
+          "c4"
+         ],
          [
           "c1",
           "c2"
@@ -466600,14 +466707,6 @@
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
-         ],
-         [
-          "c4",
-          "c5"
          ]
         ],
         "movable": [],
@@ -467244,31 +467343,30 @@
         "chunks": [
          {
           "id": "c1",
-          "role": "adverbial",
-          "text": "Understanding how policies,"
+          "role": "subject_np",
+          "text": "Understanding how policies, borders and social attitudes developed"
          },
          {
           "id": "c2",
-          "role": "subject_np",
-          "text": "borders and social attitudes"
+          "role": "verb_phrase",
+          "text": "helps"
          },
          {
           "id": "c3",
-          "role": "verb_phrase",
-          "text": "developed"
+          "role": "complement",
+          "text": "people explain"
          },
          {
           "id": "c4",
-          "role": "complement",
-          "text": "helps people explain"
-         },
-         {
-          "id": "c5",
           "role": "complement",
           "text": "why current conditions differ across societies."
          }
         ],
         "precedence": [
+         [
+          "c3",
+          "c4"
+         ],
          [
           "c1",
           "c2"
@@ -467276,14 +467374,6 @@
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
-         ],
-         [
-          "c4",
-          "c5"
          ]
         ],
         "movable": [],
@@ -468453,31 +468543,30 @@
         "chunks": [
          {
           "id": "c1",
-          "role": "adverbial",
-          "text": "Understanding how policies,"
+          "role": "subject_np",
+          "text": "Understanding how policies, borders and social attitudes developed"
          },
          {
           "id": "c2",
-          "role": "subject_np",
-          "text": "borders and social attitudes"
+          "role": "verb_phrase",
+          "text": "helps"
          },
          {
           "id": "c3",
-          "role": "verb_phrase",
-          "text": "developed"
+          "role": "complement",
+          "text": "people explain"
          },
          {
           "id": "c4",
-          "role": "complement",
-          "text": "helps people explain"
-         },
-         {
-          "id": "c5",
           "role": "complement",
           "text": "why current conditions differ across societies."
          }
         ],
         "precedence": [
+         [
+          "c3",
+          "c4"
+         ],
          [
           "c1",
           "c2"
@@ -468485,14 +468574,6 @@
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
-         ],
-         [
-          "c4",
-          "c5"
          ]
         ],
         "movable": [],
@@ -473249,17 +473330,17 @@
           {
            "id": "c1",
            "role": "subject_np",
-           "text": "Bonuses and other executive"
+           "text": "Bonuses and other executive rewards"
           },
           {
            "id": "c2",
            "role": "verb_phrase",
-           "text": "rewards"
+           "text": "are"
           },
           {
            "id": "c3",
            "role": "complement",
-           "text": "are separate questions"
+           "text": "separate questions"
           },
           {
            "id": "c4",
@@ -473269,16 +473350,16 @@
          ],
          "precedence": [
           [
+           "c3",
+           "c4"
+          ],
+          [
            "c1",
            "c2"
           ],
           [
            "c2",
            "c3"
-          ],
-          [
-           "c3",
-           "c4"
           ]
          ],
          "movable": [],
@@ -485534,12 +485615,17 @@
          {
           "id": "c4",
           "role": "adverbial",
-          "text": "before deciding whether further training"
+          "text": "before deciding whether further training or another check"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "or another check is needed."
+          "role": "verb_phrase",
+          "text": "is"
+         },
+         {
+          "id": "c6",
+          "role": "complement",
+          "text": "needed."
          }
         ],
         "precedence": [
@@ -485558,6 +485644,10 @@
          [
           "c4",
           "c5"
+         ],
+         [
+          "c5",
+          "c6"
          ]
         ],
         "movable": [],
@@ -486860,12 +486950,17 @@
          {
           "id": "c4",
           "role": "adverbial",
-          "text": "before deciding whether further training"
+          "text": "before deciding whether further training or another check"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "or another check is needed."
+          "role": "verb_phrase",
+          "text": "is"
+         },
+         {
+          "id": "c6",
+          "role": "complement",
+          "text": "needed."
          }
         ],
         "precedence": [
@@ -486884,6 +486979,10 @@
          [
           "c4",
           "c5"
+         ],
+         [
+          "c5",
+          "c6"
          ]
         ],
         "movable": [],
@@ -494013,16 +494112,25 @@
          },
          {
           "id": "c3",
-          "role": "complement",
-          "text": "need affordable alternatives and protection for low-income households,"
+          "role": "verb_phrase",
+          "text": "need"
          },
          {
           "id": "c4",
+          "role": "complement",
+          "text": "affordable alternatives and protection for low-income households,"
+         },
+         {
+          "id": "c5",
           "role": "main_clause",
           "text": "and they do not directly prevent every form of environmental damage."
          }
         ],
         "precedence": [
+         [
+          "c4",
+          "c5"
+         ],
          [
           "c2",
           "c3"
@@ -496106,21 +496214,30 @@
         "chunks": [
          {
           "id": "c1",
-          "role": "main_clause",
-          "text": "Students who struggle with grammar, pronunciation,"
+          "role": "subject_np",
+          "text": "Students who struggle with grammar, pronunciation, and vocabulary"
          },
          {
           "id": "c2",
-          "role": "main_clause",
-          "text": "and vocabulary may feel discouraged"
+          "role": "verb_phrase",
+          "text": "may feel"
          },
          {
           "id": "c3",
+          "role": "complement",
+          "text": "discouraged"
+         },
+         {
+          "id": "c4",
           "role": "verb_phrase",
           "text": "and develop negative attitudes towards learning."
          }
         ],
         "precedence": [
+         [
+          "c3",
+          "c4"
+         ],
          [
           "c1",
           "c2"
@@ -499612,15 +499729,20 @@
          {
           "id": "c1",
           "role": "main_clause",
-          "text": "Someone who is responsible for rent"
+          "text": "Someone who is responsible for rent and a dependent relative"
          },
          {
           "id": "c2",
-          "role": "main_clause",
-          "text": "and a dependent relative needs a source of income"
+          "role": "verb_phrase",
+          "text": "needs"
          },
          {
           "id": "c3",
+          "role": "complement",
+          "text": "a source of income"
+         },
+         {
+          "id": "c4",
           "role": "condition_clause",
           "text": "even if the work itself is rarely enjoyable."
          }
@@ -499629,15 +499751,19 @@
          [
           "c1",
           "c2"
+         ],
+         [
+          "c2",
+          "c3"
          ]
         ],
         "movable": [
          {
           "ids": [
-           "c3"
+           "c4"
           ],
           "variants": {
-           "c3": {
+           "c4": {
             "initial": "Even if the work itself is rarely enjoyable,",
             "final": "even if the work itself is rarely enjoyable"
            }
@@ -500890,15 +501016,20 @@
          {
           "id": "c1",
           "role": "main_clause",
-          "text": "Someone who is responsible for rent"
+          "text": "Someone who is responsible for rent and a dependent relative"
          },
          {
           "id": "c2",
-          "role": "main_clause",
-          "text": "and a dependent relative needs a source of income"
+          "role": "verb_phrase",
+          "text": "needs"
          },
          {
           "id": "c3",
+          "role": "complement",
+          "text": "a source of income"
+         },
+         {
+          "id": "c4",
           "role": "condition_clause",
           "text": "even if the work itself is rarely enjoyable."
          }
@@ -500907,15 +501038,19 @@
          [
           "c1",
           "c2"
+         ],
+         [
+          "c2",
+          "c3"
          ]
         ],
         "movable": [
          {
           "ids": [
-           "c3"
+           "c4"
           ],
           "variants": {
-           "c3": {
+           "c4": {
             "initial": "Even if the work itself is rarely enjoyable,",
             "final": "even if the work itself is rarely enjoyable"
            }
@@ -501558,12 +501693,17 @@
          {
           "id": "c3",
           "role": "complement",
-          "text": "different views about whether hard work and determination"
+          "text": "different views about whether hard work and determination or money and appearance"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "or money and appearance matter more for success."
+          "role": "verb_phrase",
+          "text": "matter"
+         },
+         {
+          "id": "c5",
+          "role": "complement",
+          "text": "more for success."
          }
         ],
         "precedence": [
@@ -501578,6 +501718,10 @@
          [
           "c3",
           "c4"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [],
@@ -502455,12 +502599,17 @@
          {
           "id": "c3",
           "role": "complement",
-          "text": "different views about whether hard work and determination"
+          "text": "different views about whether hard work and determination or money and appearance"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "or money and appearance matter more for success."
+          "role": "verb_phrase",
+          "text": "matter"
+         },
+         {
+          "id": "c5",
+          "role": "complement",
+          "text": "more for success."
          }
         ],
         "precedence": [
@@ -502475,6 +502624,10 @@
          [
           "c3",
           "c4"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [],
@@ -502513,12 +502666,12 @@
          {
           "id": "c3",
           "role": "verb_phrase",
-          "text": "believe hard work"
+          "text": "believe hard work and determination"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "and determination are more important for success,"
+          "role": "verb_phrase",
+          "text": "are more important for success,"
          },
          {
           "id": "c5",
@@ -502537,16 +502690,16 @@
           "c3"
          ],
          [
-          "c3",
-          "c4"
-         ],
-         [
           "c4",
           "c5"
          ],
          [
           "c5",
           "c6"
+         ],
+         [
+          "c3",
+          "c4"
          ]
         ],
         "movable": [
@@ -503408,12 +503561,17 @@
          {
           "id": "c3",
           "role": "complement",
-          "text": "different views about whether hard work and determination"
+          "text": "different views about whether hard work and determination or money and appearance"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "or money and appearance matter more for success."
+          "role": "verb_phrase",
+          "text": "matter"
+         },
+         {
+          "id": "c5",
+          "role": "complement",
+          "text": "more for success."
          }
         ],
         "precedence": [
@@ -503428,6 +503586,10 @@
          [
           "c3",
           "c4"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [],
@@ -512259,17 +512421,17 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Cities need"
+          "text": "Cities"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "heat"
+          "text": "need"
          },
          {
           "id": "c3",
           "role": "complement",
-          "text": "plans, flood protection and resilient infrastructure even under ambitious emissions reductions,"
+          "text": "heat plans, flood protection and resilient infrastructure even under ambitious emissions reductions,"
          },
          {
           "id": "c4",
@@ -513049,14 +513211,14 @@
        "route": "-",
        "mark": "S1",
        "title": "Diễn đạt lại đề",
-       "en": "People have different views about whether climate change mainly harms business or creates more opportunities than problems for firms.",
-       "vi": "Mọi người có quan điểm khác nhau về việc biến đổi khí hậu chủ yếu gây hại cho doanh nghiệp hay tạo ra nhiều cơ hội hơn vấn đề cho các công ty.",
-       "idea": "Hai quan điểm: hại kinh doanh hay nhiều cơ hội hơn",
+       "en": "People have different views about whether climate change harms business or creates more business opportunities.",
+       "vi": "Mọi người có quan điểm khác nhau về việc biến đổi khí hậu gây hại cho doanh nghiệp hay tạo ra thêm nhiều cơ hội kinh doanh.",
+       "idea": "Hai quan điểm: hại kinh doanh hay thêm cơ hội kinh doanh",
        "words": [
         "different views",
-        "more opportunities than problems"
+        "more business opportunities"
        ],
-       "structure": "People have different views about whether [nội dung] change mainly harms business or creates more opportunities than problems for firms."
+       "structure": "People have different views about whether [nội dung] change harms business or creates more business opportunities."
       },
       {
        "slot": "intro2",
@@ -513243,19 +513405,19 @@
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "People have different views about whether [nội dung] change mainly harms business or creates more opportunities than problems for firms.",
-       "example_en": "People have different views about whether climate change mainly harms business or creates more opportunities than problems for firms.",
+       "formula": "People have different views about whether [nội dung] change harms business or creates more business opportunities.",
+       "example_en": "People have different views about whether climate change harms business or creates more business opportunities.",
        "cloze": {
         "span": {
-         "start": 109,
-         "end": 113,
-         "text": "than"
+         "start": 57,
+         "end": 62,
+         "text": "harms"
         },
-        "target": "preposition",
+        "target": "verb_pattern",
         "answers": [
-         "than"
+         "harms"
         ],
-        "hintVi": "Từ bắt buộc trong cấu trúc so sánh hơn ở câu này."
+        "hintVi": "Động từ chính của quan điểm A, đi với business ngay sau chỗ trống."
        },
        "assembly": {
         "chunks": [
@@ -513272,12 +513434,12 @@
          {
           "id": "c3",
           "role": "complement",
-          "text": "different views about whether climate change mainly harms business"
+          "text": "different views about whether climate change harms business"
          },
          {
           "id": "c4",
           "role": "verb_phrase",
-          "text": "or creates more opportunities than problems for firms."
+          "text": "or creates more business opportunities."
          }
         ],
         "precedence": [
@@ -513545,12 +513707,12 @@
          {
           "id": "c4",
           "role": "complement",
-          "text": "wages"
+          "text": "wages and rent"
          },
          {
           "id": "c5",
-          "role": "verb_phrase",
-          "text": "and rent even though it cannot complete new orders."
+          "role": "concession_clause",
+          "text": "even though it cannot complete new orders."
          }
         ],
         "precedence": [
@@ -513973,7 +514135,7 @@
       }
      ],
      "tab4_argument_chain": [
-      "Mở bài: Mọi người có quan điểm khác nhau về việc biến đổi khí hậu chủ yếu gây hại cho doanh nghiệp hay tạo ra nhiều cơ hội hơn vấn đề cho các công ty → Ảnh hưởng chia theo ngành: biến đổi khí hậu là rủi ro rộng cho doanh nghiệp dễ tổn thương, còn doanh nghiệp bán giải pháp giảm rủi ro hay thích ứng có thể có nhu cầu mới đáng kể.",
+      "Mở bài: Mọi người có quan điểm khác nhau về việc biến đổi khí hậu gây hại cho doanh nghiệp hay tạo ra thêm nhiều cơ hội kinh doanh → Ảnh hưởng chia theo ngành: biến đổi khí hậu là rủi ro rộng cho doanh nghiệp dễ tổn thương, còn doanh nghiệp bán giải pháp giảm rủi ro hay thích ứng có thể có nhu cầu mới đáng kể.",
       "Thân bài 1: Với doanh nghiệp dễ tổn thương, biến đổi khí hậu tạo rủi ro đáng kể bằng cách gián đoạn tài sản, chuỗi cung ứng và năng suất lao động → Lũ lụt, nắng nóng và thiếu nước có thể ngừng sản xuất, tăng chi phí bảo hiểm và khiến những địa điểm từng ổn định trở nên tốn kém hơn → Sau khi nước ngập xưởng, chủ có thể cần vài ngày làm khô cơ sở và kiểm tra máy còn hoạt động không → Trong thời gian đóng cửa, doanh nghiệp có thể vẫn phải trả lương và tiền thuê dù không thể hoàn thành đơn mới → Một số khách có thể mua ở nơi khác nếu doanh nghiệp chưa cho biết khi nào sản xuất lại.",
       "Thân bài 2: Người nhấn mạnh cơ hội kinh doanh từ biến đổi khí hậu cho rằng biến đổi khí hậu cũng tạo ra thị trường mới vì xã hội cần công nghệ và dịch vụ giúp giảm phát thải hoặc thích ứng với điều kiện mới → Nhu cầu có thể tăng đối với năng lượng tái tạo, công trình tiết kiệm năng lượng, nông nghiệp chống chịu, hệ thống làm mát và phân tích rủi ro khí hậu → Nhà bán lẻ nhiều lần mất hàng vì ngập có thể sẵn lòng trả tiền cho thiết bị lưu trữ giữ hàng cao hơn mặt sàn → Nhà cung cấp có thể bán thiết bị thiết kế cho cửa hàng cần di chuyển hàng nhanh và ít chỗ để sửa công trình lâu dài → Nếu hệ thống giảm lượng hàng phải thay, nhà bán lẻ có lý do mua ngay cả trước đợt ngập tiếp theo.",
       "Kết bài: Rủi ro và cơ hội đều đáng kể, nhưng với doanh nghiệp khác nhau: rủi ro kinh tế rộng tồn tại cùng nhu cầu mạnh về sản phẩm giảm rủi ro đó."
@@ -513989,14 +514151,14 @@
        "route": "-",
        "mark": "S1",
        "title": "Diễn đạt lại đề",
-       "en": "People have different views about whether climate change mainly harms business or creates more opportunities than problems for firms.",
-       "vi": "Mọi người có quan điểm khác nhau về việc biến đổi khí hậu chủ yếu gây hại cho doanh nghiệp hay tạo ra nhiều cơ hội hơn vấn đề cho các công ty.",
-       "idea": "Hai quan điểm: hại kinh doanh hay nhiều cơ hội hơn",
+       "en": "People have different views about whether climate change harms business or creates more business opportunities.",
+       "vi": "Mọi người có quan điểm khác nhau về việc biến đổi khí hậu gây hại cho doanh nghiệp hay tạo ra thêm nhiều cơ hội kinh doanh.",
+       "idea": "Hai quan điểm: hại kinh doanh hay thêm cơ hội kinh doanh",
        "words": [
         "different views",
-        "more opportunities than problems"
+        "more business opportunities"
        ],
-       "structure": "People have different views about whether [nội dung] change mainly harms business or creates more opportunities than problems for firms."
+       "structure": "People have different views about whether [nội dung] change harms business or creates more business opportunities."
       },
       {
        "slot": "intro2",
@@ -514183,19 +514345,19 @@
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "People have different views about whether [nội dung] change mainly harms business or creates more opportunities than problems for firms.",
-       "example_en": "People have different views about whether climate change mainly harms business or creates more opportunities than problems for firms.",
+       "formula": "People have different views about whether [nội dung] change harms business or creates more business opportunities.",
+       "example_en": "People have different views about whether climate change harms business or creates more business opportunities.",
        "cloze": {
         "span": {
-         "start": 109,
-         "end": 113,
-         "text": "than"
+         "start": 57,
+         "end": 62,
+         "text": "harms"
         },
-        "target": "preposition",
+        "target": "verb_pattern",
         "answers": [
-         "than"
+         "harms"
         ],
-        "hintVi": "Từ bắt buộc trong cấu trúc so sánh hơn ở câu này."
+        "hintVi": "Động từ chính của quan điểm A, đi với business ngay sau chỗ trống."
        },
        "assembly": {
         "chunks": [
@@ -514212,12 +514374,12 @@
          {
           "id": "c3",
           "role": "complement",
-          "text": "different views about whether climate change mainly harms business"
+          "text": "different views about whether climate change harms business"
          },
          {
           "id": "c4",
           "role": "verb_phrase",
-          "text": "or creates more opportunities than problems for firms."
+          "text": "or creates more business opportunities."
          }
         ],
         "precedence": [
@@ -514793,12 +514955,12 @@
          {
           "id": "c4",
           "role": "complement",
-          "text": "wages"
+          "text": "wages and rent"
          },
          {
           "id": "c5",
-          "role": "verb_phrase",
-          "text": "and rent even though it cannot complete new orders."
+          "role": "concession_clause",
+          "text": "even though it cannot complete new orders."
          }
         ],
         "precedence": [
@@ -514948,15 +515110,15 @@
       }
      ],
      "tab4_argument_chain": [
-      "Mở bài: Mọi người có quan điểm khác nhau về việc biến đổi khí hậu chủ yếu gây hại cho doanh nghiệp hay tạo ra nhiều cơ hội hơn vấn đề cho các công ty → Dù thích ứng và hiệu quả năng lượng có thể tạo thị trường mới, tôi cho rằng biến đổi khí hậu chủ yếu tiêu cực cho doanh nghiệp, vì gián đoạn có thể chạm tới cả doanh nghiệp không hư hại cơ sở qua nhà cung cấp.",
+      "Mở bài: Mọi người có quan điểm khác nhau về việc biến đổi khí hậu gây hại cho doanh nghiệp hay tạo ra thêm nhiều cơ hội kinh doanh → Dù thích ứng và hiệu quả năng lượng có thể tạo thị trường mới, tôi cho rằng biến đổi khí hậu chủ yếu tiêu cực cho doanh nghiệp, vì gián đoạn có thể chạm tới cả doanh nghiệp không hư hại cơ sở qua nhà cung cấp.",
       "Thân bài 1: Người nhấn mạnh cơ hội kinh doanh từ biến đổi khí hậu cho rằng biến đổi khí hậu cũng tạo ra thị trường mới vì xã hội cần công nghệ và dịch vụ giúp giảm phát thải hoặc thích ứng với điều kiện mới → Nhu cầu có thể tăng đối với năng lượng tái tạo, công trình tiết kiệm năng lượng, nông nghiệp chống chịu, hệ thống làm mát và phân tích rủi ro khí hậu → Nhà bán lẻ nhiều lần mất hàng vì ngập có thể sẵn lòng trả tiền cho thiết bị lưu trữ giữ hàng cao hơn mặt sàn → Nhà cung cấp có thể bán thiết bị thiết kế cho cửa hàng cần di chuyển hàng nhanh và ít chỗ để sửa công trình lâu dài → Nếu hệ thống giảm lượng hàng phải thay, nhà bán lẻ có lý do mua ngay cả trước đợt ngập tiếp theo.",
       "Thân bài 2: Biến đổi khí hậu chủ yếu là rủi ro doanh nghiệp vì thời tiết cực đoan có thể gián đoạn tài sản, chuỗi cung ứng và năng suất lao động → Lũ lụt, nắng nóng và thiếu nước có thể ngừng sản xuất, tăng chi phí bảo hiểm và khiến những địa điểm từng ổn định trở nên tốn kém hơn → Sau khi nước ngập xưởng, chủ có thể cần vài ngày làm khô cơ sở và kiểm tra máy còn hoạt động không → Trong thời gian đóng cửa, doanh nghiệp có thể vẫn phải trả lương và tiền thuê dù không thể hoàn thành đơn mới → Một số khách có thể mua ở nơi khác nếu doanh nghiệp chưa cho biết khi nào sản xuất lại.",
       "Kết bài: Rủi ro cho doanh nghiệp đáng kể hơn tổng thể so với cơ hội, vì gián đoạn ảnh hưởng nhiều doanh nghiệp không thể kiếm lợi từ thay đổi."
      ]
     },
     "view_b_stronger": {
-     "label": "Nghiêng quan điểm B: cơ hội nặng hơn",
-     "position": "Dù biến đổi khí hậu gây rủi ro nghiêm trọng, đối với doanh nghiệp nói chung tôi coi cơ hội nó tạo ra lớn hơn tác hại, vì nhu cầu tránh gián đoạn và giảm chi phí năng lượng định kỳ mở ra thị trường rộng.",
+     "label": "Nghiêng quan điểm B: coi trọng hơn cơ hội kinh doanh mới",
+     "position": "Dù biến đổi khí hậu gây rủi ro nghiêm trọng, tôi coi trọng hơn những cơ hội nó tạo ra cho doanh nghiệp nói chung, vì doanh nghiệp giúp khách hàng tránh gián đoạn hoặc giảm chi phí năng lượng định kỳ có thể có nhu cầu lớn và bền vững.",
      "slots": [
       {
        "slot": "intro1",
@@ -514964,14 +515126,14 @@
        "route": "-",
        "mark": "S1",
        "title": "Diễn đạt lại đề",
-       "en": "People have different views about whether climate change mainly harms business or creates more opportunities than problems for firms.",
-       "vi": "Mọi người có quan điểm khác nhau về việc biến đổi khí hậu chủ yếu gây hại cho doanh nghiệp hay tạo ra nhiều cơ hội hơn vấn đề cho các công ty.",
-       "idea": "Hai quan điểm: hại kinh doanh hay nhiều cơ hội hơn",
+       "en": "People have different views about whether climate change harms business or creates more business opportunities.",
+       "vi": "Mọi người có quan điểm khác nhau về việc biến đổi khí hậu gây hại cho doanh nghiệp hay tạo ra thêm nhiều cơ hội kinh doanh.",
+       "idea": "Hai quan điểm: hại kinh doanh hay thêm cơ hội kinh doanh",
        "words": [
         "different views",
-        "more opportunities than problems"
+        "more business opportunities"
        ],
-       "structure": "People have different views about whether [nội dung] change mainly harms business or creates more opportunities than problems for firms."
+       "structure": "People have different views about whether [nội dung] change harms business or creates more business opportunities."
       },
       {
        "slot": "intro2",
@@ -514979,14 +515141,14 @@
        "route": "-",
        "mark": "S2",
        "title": "Lập trường của bài",
-       "en": "Although climate change creates serious risks, I give more weight to the opportunities it creates for business generally: demand for products and services that help customers avoid disruption or reduce recurring energy costs can exceed the losses firms face.",
-       "vi": "Dù biến đổi khí hậu gây rủi ro nghiêm trọng, tôi coi trọng hơn những cơ hội nó tạo ra cho doanh nghiệp nói chung: nhu cầu đối với sản phẩm và dịch vụ giúp khách hàng tránh gián đoạn hoặc giảm chi phí năng lượng định kỳ có thể lớn hơn tổn thất mà doanh nghiệp phải đối mặt.",
-       "idea": "Lập trường của bài: Dù biến đổi khí hậu gây rủi ro nghiêm trọng, tôi coi trọng hơn những cơ hội nó tạo ra cho doanh nghiệp nói chung: nhu cầu đối với sản phẩm và dịch vụ giúp khách hàng tránh gián đoạn hoặc giảm chi phí năng lượng định kỳ có thể lớn hơn tổn thất mà doanh nghiệp phải đối mặt.",
+       "en": "Although climate change creates serious risks, I give more weight to the opportunities it creates for business generally: firms that help customers avoid disruption or reduce recurring energy costs can gain substantial, lasting demand.",
+       "vi": "Dù biến đổi khí hậu gây rủi ro nghiêm trọng, tôi coi trọng hơn những cơ hội nó tạo ra cho doanh nghiệp nói chung: doanh nghiệp giúp khách hàng tránh gián đoạn hoặc giảm chi phí năng lượng định kỳ có thể có nhu cầu lớn và bền vững.",
+       "idea": "Lập trường B: coi trọng hơn cơ hội kinh doanh mới; nhu cầu tránh gián đoạn và giảm chi phí năng lượng lớn, bền vững",
        "words": [
         "opportunities it creates for business generally",
         "reduce recurring energy costs"
        ],
-       "structure": "Although [nội dung] change creates serious risks, I give more [nội dung] to the opportunities it creates for [nội dung] generally: demand for products and services that help customers avoid [nội dung] or reduce recurring [nội dung] costs can exceed the losses firms face."
+       "structure": "Although [nội dung] change creates serious risks, I give more [nội dung] to the opportunities it creates for [nội dung] generally: firms that help customers avoid [nội dung] or reduce recurring [nội dung] costs can gain substantial, lasting demand."
       },
       {
        "slot": "b1s1",
@@ -515069,15 +515231,15 @@
        "route": "primary",
        "mark": "S1",
        "title": "Luận điểm chính",
-       "en": "For business generally, climate change creates more opportunities than problems because societies need technologies and services that reduce emissions or adapt to new conditions.",
-       "vi": "Đối với doanh nghiệp nói chung, biến đổi khí hậu tạo ra nhiều cơ hội hơn vấn đề vì xã hội cần các công nghệ và dịch vụ giảm phát thải hoặc thích ứng với điều kiện mới.",
-       "idea": "Luận điểm chính: Với doanh nghiệp nói chung, cơ hội nhiều hơn vấn đề vì nhu cầu công nghệ và dịch vụ thích ứng tăng",
+       "en": "For business generally, climate change also creates more business opportunities because societies need technologies and services that reduce emissions or adapt to new conditions.",
+       "vi": "Đối với doanh nghiệp nói chung, biến đổi khí hậu cũng tạo ra thêm nhiều cơ hội kinh doanh vì xã hội cần các công nghệ và dịch vụ giảm phát thải hoặc thích ứng với điều kiện mới.",
+       "idea": "Luận điểm chính: Với doanh nghiệp nói chung, thêm cơ hội kinh doanh vì nhu cầu công nghệ và dịch vụ thích ứng tăng",
        "words": [
-        "more opportunities than problems",
+        "more business opportunities",
         "reduce emissions",
         "adapt to new conditions"
        ],
-       "structure": "For [nội dung] generally, [nội dung] change creates more opportunities than problems because societies need technologies and services that reduce emissions or adapt to new conditions."
+       "structure": "For [nội dung] generally, [nội dung] change also creates more business opportunities because societies need technologies and services that reduce emissions or adapt to new conditions."
       },
       {
        "slot": "b2s2",
@@ -515145,34 +515307,34 @@
        "route": "-",
        "mark": "S1",
        "title": "Khép lập luận",
-       "en": "Overall, for business generally, the opportunities created by climate change outweigh the harm: demand for products and services that avoid disruption or cut recurring energy costs can exceed the losses firms face. The disruption remains real, but it is the smaller side of the comparison.",
-       "vi": "Nhìn chung, đối với doanh nghiệp nói chung, cơ hội do biến đổi khí hậu tạo ra lớn hơn tác hại: nhu cầu đối với sản phẩm và dịch vụ tránh gián đoạn hoặc giảm chi phí năng lượng định kỳ có thể vượt qua tổn thất doanh nghiệp đối mặt. Sự gián đoạn vẫn là vấn đề thực tế, nhưng là phía nhỏ hơn trong so sánh.",
-       "idea": "Khép lập luận: Với doanh nghiệp nói chung, cơ hội lớn hơn tác hại dù gián đoạn vẫn thực tế",
+       "en": "Overall, I find the opportunity view more convincing: climate change creates more business opportunities, as demand for products and services that avoid disruption or cut recurring energy costs can be substantial and lasting. The disruption remains real, but it does not erase those new markets.",
+       "vi": "Nhìn chung, tôi thấy quan điểm cơ hội thuyết phục hơn: biến đổi khí hậu tạo ra thêm nhiều cơ hội kinh doanh, vì nhu cầu đối với sản phẩm và dịch vụ tránh gián đoạn hoặc giảm chi phí năng lượng định kỳ có thể lớn và bền vững. Sự gián đoạn vẫn là vấn đề thực tế, nhưng không xóa bỏ những thị trường mới đó.",
+       "idea": "Khép lập luận B: quan điểm cơ hội thuyết phục hơn; gián đoạn thực tế nhưng không xóa thị trường mới",
        "words": [
-        "opportunities",
-        "outweigh the harm",
-        "recurring energy costs"
+        "more business opportunities",
+        "recurring energy costs",
+        "does not erase those new markets"
        ],
-       "structure": "Overall, for [nội dung] generally, the opportunities created by [nội dung] change outweigh the harm: demand for products and services that avoid [nội dung] or cut recurring [nội dung] costs can exceed the losses firms face. The [nội dung] remains real, but it is the smaller [nội dung] of the [nội dung]."
+       "structure": "Overall, I find the opportunity view more convincing: [nội dung] change creates more business opportunities, as demand for products and services that avoid [nội dung] or cut recurring [nội dung] costs can be substantial and lasting. The [nội dung] remains real, but it does not erase those new markets."
       }
      ],
      "tab3_sentence_structure": [
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "People have different views about whether [nội dung] change mainly harms business or creates more opportunities than problems for firms.",
-       "example_en": "People have different views about whether climate change mainly harms business or creates more opportunities than problems for firms.",
+       "formula": "People have different views about whether [nội dung] change harms business or creates more business opportunities.",
+       "example_en": "People have different views about whether climate change harms business or creates more business opportunities.",
        "cloze": {
         "span": {
-         "start": 109,
-         "end": 113,
-         "text": "than"
+         "start": 57,
+         "end": 62,
+         "text": "harms"
         },
-        "target": "preposition",
+        "target": "verb_pattern",
         "answers": [
-         "than"
+         "harms"
         ],
-        "hintVi": "Từ bắt buộc trong cấu trúc so sánh hơn ở câu này."
+        "hintVi": "Động từ chính của quan điểm A, đi với business ngay sau chỗ trống."
        },
        "assembly": {
         "chunks": [
@@ -515189,12 +515351,12 @@
          {
           "id": "c3",
           "role": "complement",
-          "text": "different views about whether climate change mainly harms business"
+          "text": "different views about whether climate change harms business"
          },
          {
           "id": "c4",
           "role": "verb_phrase",
-          "text": "or creates more opportunities than problems for firms."
+          "text": "or creates more business opportunities."
          }
         ],
         "precedence": [
@@ -515218,8 +515380,8 @@
       {
        "slot": "intro2",
        "function": "Lập trường của bài",
-       "formula": "Although [nội dung] change creates serious risks, I give more [nội dung] to the opportunities it creates for [nội dung] generally: demand for products and services that help customers avoid [nội dung] or reduce recurring [nội dung] costs can exceed the losses firms face.",
-       "example_en": "Although climate change creates serious risks, I give more weight to the opportunities it creates for business generally: demand for products and services that help customers avoid disruption or reduce recurring energy costs can exceed the losses firms face.",
+       "formula": "Although [nội dung] change creates serious risks, I give more [nội dung] to the opportunities it creates for [nội dung] generally: firms that help customers avoid [nội dung] or reduce recurring [nội dung] costs can gain substantial, lasting demand.",
+       "example_en": "Although climate change creates serious risks, I give more weight to the opportunities it creates for business generally: firms that help customers avoid disruption or reduce recurring energy costs can gain substantial, lasting demand.",
        "cloze": {
         "span": {
          "start": 49,
@@ -515252,7 +515414,7 @@
          {
           "id": "c4",
           "role": "complement",
-          "text": "more weight to the opportunities it creates for business generally: demand for products and services that help customers avoid disruption or reduce recurring energy costs can exceed the losses firms face."
+          "text": "more weight to the opportunities it creates for business generally: firms that help customers avoid disruption or reduce recurring energy costs can gain substantial, lasting demand."
          }
         ],
         "precedence": [
@@ -515484,12 +515646,12 @@
          {
           "id": "c4",
           "role": "complement",
-          "text": "wages"
+          "text": "wages and rent"
          },
          {
           "id": "c5",
-          "role": "verb_phrase",
-          "text": "and rent even though it cannot complete new orders."
+          "role": "concession_clause",
+          "text": "even though it cannot complete new orders."
          }
         ],
         "precedence": [
@@ -515592,8 +515754,8 @@
       {
        "slot": "b2s1",
        "function": "Luận điểm chính",
-       "formula": "For [nội dung] generally, [nội dung] change creates more opportunities than problems because societies need technologies and services that reduce emissions or adapt to new conditions.",
-       "example_en": "For business generally, climate change creates more opportunities than problems because societies need technologies and services that reduce emissions or adapt to new conditions.",
+       "formula": "For [nội dung] generally, [nội dung] change also creates more business opportunities because societies need technologies and services that reduce emissions or adapt to new conditions.",
+       "example_en": "For business generally, climate change also creates more business opportunities because societies need technologies and services that reduce emissions or adapt to new conditions.",
        "cloze": {
         "span": {
          "start": 134,
@@ -515623,22 +515785,17 @@
          {
           "id": "c3",
           "role": "verb_phrase",
-          "text": "creates"
+          "text": "also creates"
          },
          {
           "id": "c4",
           "role": "complement",
-          "text": "more opportunities than problems"
+          "text": "more business opportunities"
          },
          {
           "id": "c5",
           "role": "subordinate_clause",
-          "text": "because societies need technologies and services that reduce emissions"
-         },
-         {
-          "id": "c6",
-          "role": "verb_phrase",
-          "text": "or adapt to new conditions."
+          "text": "because societies need technologies and services that reduce emissions or adapt to new conditions."
          }
         ],
         "precedence": [
@@ -515657,10 +515814,6 @@
          [
           "c4",
           "c5"
-         ],
-         [
-          "c5",
-          "c6"
          ]
         ],
         "movable": [],
@@ -515882,8 +516035,8 @@
       {
        "slot": "conclusion",
        "function": "Khép lập luận",
-       "formula": "Overall, for [nội dung] generally, the opportunities created by [nội dung] change outweigh the harm: demand for products and services that avoid [nội dung] or cut recurring [nội dung] costs can exceed the losses firms face. The [nội dung] remains real, but it is the smaller [nội dung] of the [nội dung].",
-       "example_en": "Overall, for business generally, the opportunities created by climate change outweigh the harm: demand for products and services that avoid disruption or cut recurring energy costs can exceed the losses firms face. The disruption remains real, but it is the smaller side of the comparison.",
+       "formula": "Overall, I find the opportunity view more convincing: [nội dung] change creates more business opportunities, as demand for products and services that avoid [nội dung] or cut recurring [nội dung] costs can be substantial and lasting. The [nội dung] remains real, but it does not erase those new markets.",
+       "example_en": "Overall, I find the opportunity view more convincing: climate change creates more business opportunities, as demand for products and services that avoid disruption or cut recurring energy costs can be substantial and lasting. The disruption remains real, but it does not erase those new markets.",
        "cloze": {
         "span": {
          "start": 0,
@@ -515908,18 +516061,18 @@
           },
           {
            "id": "c2",
-           "role": "prepositional_phrase",
-           "text": "for business generally,"
+           "role": "subject_np",
+           "text": "I"
           },
           {
            "id": "c3",
-           "role": "subject_np",
-           "text": "the opportunities created by climate change"
+           "role": "verb_phrase",
+           "text": "find"
           },
           {
            "id": "c4",
            "role": "complement",
-           "text": "outweigh the harm: demand for products and services that avoid disruption or cut recurring energy costs can exceed the losses firms face."
+           "text": "the opportunity view more convincing: climate change creates more business opportunities, as demand for products and services that avoid disruption or cut recurring energy costs can be substantial and lasting."
           }
          ],
          "precedence": [
@@ -515959,7 +516112,7 @@
           {
            "id": "c4",
            "role": "main_clause",
-           "text": "but it is the smaller side of the comparison."
+           "text": "but it does not erase those new markets."
           }
          ],
          "precedence": [
@@ -515983,10 +516136,10 @@
       }
      ],
      "tab4_argument_chain": [
-      "Mở bài: Mọi người có quan điểm khác nhau về việc biến đổi khí hậu chủ yếu gây hại cho doanh nghiệp hay tạo ra nhiều cơ hội hơn vấn đề cho các công ty → Dù biến đổi khí hậu gây rủi ro nghiêm trọng, tôi coi trọng hơn những cơ hội nó tạo ra cho doanh nghiệp nói chung: nhu cầu đối với sản phẩm và dịch vụ giúp khách hàng tránh gián đoạn hoặc giảm chi phí năng lượng định kỳ có thể lớn hơn tổn thất mà doanh nghiệp phải đối mặt.",
+      "Mở bài: Mọi người có quan điểm khác nhau về việc biến đổi khí hậu gây hại cho doanh nghiệp hay tạo ra thêm nhiều cơ hội kinh doanh → Dù biến đổi khí hậu gây rủi ro nghiêm trọng, tôi coi trọng hơn những cơ hội nó tạo ra cho doanh nghiệp nói chung: doanh nghiệp giúp khách hàng tránh gián đoạn hoặc giảm chi phí năng lượng định kỳ có thể có nhu cầu lớn và bền vững.",
       "Thân bài 1: Người nhấn mạnh rủi ro khí hậu đối với doanh nghiệp cho rằng biến đổi khí hậu tạo rủi ro kinh doanh nghiêm trọng vì thời tiết cực đoan có thể làm gián đoạn tài sản, chuỗi cung ứng và năng suất lao động → Lũ lụt, nắng nóng và thiếu nước có thể ngừng sản xuất, tăng chi phí bảo hiểm và khiến những địa điểm từng ổn định trở nên tốn kém hơn → Sau khi nước ngập xưởng, chủ có thể cần vài ngày làm khô cơ sở và kiểm tra máy còn hoạt động không → Trong thời gian đóng cửa, doanh nghiệp có thể vẫn phải trả lương và tiền thuê dù không thể hoàn thành đơn mới → Một số khách có thể mua ở nơi khác nếu doanh nghiệp chưa cho biết khi nào sản xuất lại.",
-      "Thân bài 2: Đối với doanh nghiệp nói chung, biến đổi khí hậu tạo ra nhiều cơ hội hơn vấn đề vì xã hội cần các công nghệ và dịch vụ giảm phát thải hoặc thích ứng với điều kiện mới → Nhu cầu có thể tăng đối với năng lượng tái tạo, công trình tiết kiệm năng lượng, nông nghiệp chống chịu, hệ thống làm mát và phân tích rủi ro khí hậu → Nhà bán lẻ nhiều lần mất hàng vì ngập có thể sẵn lòng trả tiền cho thiết bị lưu trữ giữ hàng cao hơn mặt sàn → Nhà cung cấp có thể bán thiết bị thiết kế cho cửa hàng cần di chuyển hàng nhanh và ít chỗ để sửa công trình lâu dài → Nếu hệ thống giảm lượng hàng phải thay, nhà bán lẻ có lý do mua ngay cả trước đợt ngập tiếp theo.",
-      "Kết bài: Nhìn chung, đối với doanh nghiệp nói chung, cơ hội do biến đổi khí hậu tạo ra lớn hơn tác hại: nhu cầu đối với sản phẩm và dịch vụ tránh gián đoạn hoặc giảm chi phí năng lượng định kỳ có thể vượt qua tổn thất doanh nghiệp đối mặt. Sự gián đoạn vẫn là vấn đề thực tế, nhưng là phía nhỏ hơn trong so sánh."
+      "Thân bài 2: Đối với doanh nghiệp nói chung, biến đổi khí hậu cũng tạo ra thêm nhiều cơ hội kinh doanh vì xã hội cần các công nghệ và dịch vụ giảm phát thải hoặc thích ứng với điều kiện mới → Nhu cầu có thể tăng đối với năng lượng tái tạo, công trình tiết kiệm năng lượng, nông nghiệp chống chịu, hệ thống làm mát và phân tích rủi ro khí hậu → Nhà bán lẻ nhiều lần mất hàng vì ngập có thể sẵn lòng trả tiền cho thiết bị lưu trữ giữ hàng cao hơn mặt sàn → Nhà cung cấp có thể bán thiết bị thiết kế cho cửa hàng cần di chuyển hàng nhanh và ít chỗ để sửa công trình lâu dài → Nếu hệ thống giảm lượng hàng phải thay, nhà bán lẻ có lý do mua ngay cả trước đợt ngập tiếp theo.",
+      "Kết bài: Nhìn chung, tôi thấy quan điểm cơ hội thuyết phục hơn: biến đổi khí hậu tạo ra thêm nhiều cơ hội kinh doanh, vì nhu cầu đối với sản phẩm và dịch vụ tránh gián đoạn hoặc giảm chi phí năng lượng định kỳ có thể lớn và bền vững. Sự gián đoạn vẫn là vấn đề thực tế, nhưng không xóa bỏ những thị trường mới đó."
      ]
     }
    }
@@ -516869,17 +517022,17 @@
          {
           "id": "c2",
           "role": "subject_np",
-          "text": "methods or unverified accusations before legal processes"
+          "text": "methods or unverified accusations before legal processes are complete"
          },
          {
           "id": "c3",
           "role": "verb_phrase",
-          "text": "are"
+          "text": "can create"
          },
          {
           "id": "c4",
           "role": "complement",
-          "text": "complete can create irreversible reputational damage and interfere with investigations."
+          "text": "irreversible reputational damage and interfere with investigations."
          }
         ],
         "precedence": [
@@ -517609,17 +517762,17 @@
          {
           "id": "c2",
           "role": "subject_np",
-          "text": "methods or unverified accusations before legal processes"
+          "text": "methods or unverified accusations before legal processes are complete"
          },
          {
           "id": "c3",
           "role": "verb_phrase",
-          "text": "are"
+          "text": "can create"
          },
          {
           "id": "c4",
           "role": "complement",
-          "text": "complete can create irreversible reputational damage and interfere with investigations."
+          "text": "irreversible reputational damage and interfere with investigations."
          }
         ],
         "precedence": [
@@ -521290,17 +521443,17 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Seeing how the other person"
+          "text": "Seeing how the other person responds"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "responds"
+          "text": "helps"
          },
          {
           "id": "c3",
           "role": "complement",
-          "text": "helps the child understand"
+          "text": "the child understand"
          },
          {
           "id": "c4",
@@ -521310,16 +521463,16 @@
         ],
         "precedence": [
          [
+          "c3",
+          "c4"
+         ],
+         [
           "c1",
           "c2"
          ],
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -522559,17 +522712,17 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Seeing how the other person"
+          "text": "Seeing how the other person responds"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "responds"
+          "text": "helps"
          },
          {
           "id": "c3",
           "role": "complement",
-          "text": "helps the child understand"
+          "text": "the child understand"
          },
          {
           "id": "c4",
@@ -522579,16 +522732,16 @@
         ],
         "precedence": [
          [
+          "c3",
+          "c4"
+         ],
+         [
           "c1",
           "c2"
          ],
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -523620,17 +523773,17 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "These"
+          "text": "These measures"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "measures"
+          "text": "spread"
          },
          {
           "id": "c3",
           "role": "complement",
-          "text": "spread demand"
+          "text": "demand"
          },
          {
           "id": "c4",
@@ -523640,16 +523793,16 @@
         ],
         "precedence": [
          [
+          "c3",
+          "c4"
+         ],
+         [
           "c1",
           "c2"
          ],
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -523848,12 +524001,12 @@
           {
            "id": "c4",
            "role": "subordinate_clause",
-           "text": "when concentrated opportunities attract residents faster than housing"
+           "text": "when concentrated opportunities attract residents faster than housing and services"
           },
           {
            "id": "c5",
-           "role": "main_clause",
-           "text": "and services can expand."
+           "role": "verb_phrase",
+           "text": "can expand."
           }
          ],
          "precedence": [
@@ -541281,12 +541434,7 @@
          {
           "id": "c3",
           "role": "complement",
-          "text": "less reason to agree on a dinner time"
-         },
-         {
-          "id": "c4",
-          "role": "main_clause",
-          "text": "or for children to help prepare a meal with an adult."
+          "text": "less reason to agree on a dinner time or for children to help prepare a meal with an adult."
          }
         ],
         "precedence": [
@@ -541297,10 +541445,6 @@
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -541991,12 +542135,7 @@
          {
           "id": "c3",
           "role": "complement",
-          "text": "less reason to agree on a dinner time"
-         },
-         {
-          "id": "c4",
-          "role": "main_clause",
-          "text": "or for children to help prepare a meal with an adult."
+          "text": "less reason to agree on a dinner time or for children to help prepare a meal with an adult."
          }
         ],
         "precedence": [
@@ -542007,10 +542146,6 @@
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -553195,12 +553330,12 @@
          {
           "id": "c5",
           "role": "subordinate_clause",
-          "text": "because trade rules"
+          "text": "because trade rules and stable commercial relationships"
          },
          {
           "id": "c6",
-          "role": "main_clause",
-          "text": "and stable commercial relationships shape such a wide range of everyday economic activity."
+          "role": "verb_phrase",
+          "text": "shape such a wide range of everyday economic activity."
          }
         ],
         "precedence": [
@@ -565442,17 +565577,12 @@
          {
           "id": "c4",
           "role": "main_clause",
-          "text": "and community-based training helps people who have offended into lawful"
+          "text": "and community-based training helps people who have offended into lawful work"
          },
          {
           "id": "c5",
-          "role": "prepositional_phrase",
-          "text": "work instead of returning them"
-         },
-         {
-          "id": "c6",
-          "role": "prepositional_phrase",
-          "text": "from custody with the same disadvantages."
+          "role": "adverbial",
+          "text": "instead of returning them from custody with the same disadvantages."
          }
         ],
         "precedence": [
@@ -565471,10 +565601,6 @@
          [
           "c4",
           "c5"
-         ],
-         [
-          "c5",
-          "c6"
          ]
         ],
         "movable": [],
@@ -569725,17 +569851,17 @@
           {
            "id": "c1",
            "role": "subject_np",
-           "text": "These"
+           "text": "These harms"
           },
           {
            "id": "c2",
            "role": "verb_phrase",
-           "text": "harms"
+           "text": "are"
           },
           {
            "id": "c3",
            "role": "complement",
-           "text": "are greatest"
+           "text": "greatest"
           },
           {
            "id": "c4",
@@ -569750,20 +569876,20 @@
          ],
          "precedence": [
           [
-           "c1",
-           "c2"
-          ],
-          [
-           "c2",
-           "c3"
-          ],
-          [
            "c3",
            "c4"
           ],
           [
            "c4",
            "c5"
+          ],
+          [
+           "c1",
+           "c2"
+          ],
+          [
+           "c2",
+           "c3"
           ]
          ],
          "movable": [],
@@ -573976,12 +574102,7 @@
          {
           "id": "c4",
           "role": "main_clause",
-          "text": "and the result is unnecessary use of resources"
-         },
-         {
-          "id": "c5",
-          "role": "verb_phrase",
-          "text": "and repeated household expense."
+          "text": "and the result is unnecessary use of resources and repeated household expense."
          }
         ],
         "precedence": [
@@ -573996,10 +574117,6 @@
          [
           "c3",
           "c4"
-         ],
-         [
-          "c4",
-          "c5"
          ]
         ],
         "movable": [],
@@ -587116,12 +587233,12 @@
          {
           "id": "c4",
           "role": "subordinate_clause",
-          "text": "where land is plentiful and existing roads"
+          "text": "where land is plentiful and existing roads and local services"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "and local services can support dispersed homes"
+          "role": "verb_phrase",
+          "text": "can support dispersed homes"
          },
          {
           "id": "c6",
@@ -587143,12 +587260,12 @@
           "c4"
          ],
          [
-          "c4",
-          "c5"
-         ],
-         [
           "c5",
           "c6"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [],
@@ -587697,12 +587814,12 @@
          {
           "id": "c4",
           "role": "subordinate_clause",
-          "text": "where land is plentiful and existing roads"
+          "text": "where land is plentiful and existing roads and local services"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "and local services can support dispersed homes"
+          "role": "verb_phrase",
+          "text": "can support dispersed homes"
          },
          {
           "id": "c6",
@@ -587724,12 +587841,12 @@
           "c4"
          ],
          [
-          "c4",
-          "c5"
-         ],
-         [
           "c5",
           "c6"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [],
@@ -610026,12 +610143,12 @@
          {
           "id": "c4",
           "role": "subordinate_clause",
-          "text": "because standardised shops"
+          "text": "because standardised shops and services"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "and services bring lower prices, wider choice and consistent quality"
+          "role": "verb_phrase",
+          "text": "bring lower prices, wider choice and consistent quality"
          },
          {
           "id": "c6",
@@ -610053,12 +610170,12 @@
           "c4"
          ],
          [
-          "c4",
-          "c5"
-         ],
-         [
           "c5",
           "c6"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [],
@@ -616139,12 +616256,12 @@
          {
           "id": "c3",
           "role": "that_clause",
-          "text": "that it is the only way to end hunger"
+          "text": "that it is the only way to end hunger and poverty"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "and poverty because it expands employment, tax revenue and the resources available"
+          "role": "subordinate_clause",
+          "text": "because it expands employment, tax revenue and the resources available"
          },
          {
           "id": "c5",
@@ -616162,12 +616279,12 @@
           "c3"
          ],
          [
-          "c3",
-          "c4"
-         ],
-         [
           "c4",
           "c5"
+         ],
+         [
+          "c3",
+          "c4"
          ]
         ],
         "movable": [],
@@ -618004,12 +618121,12 @@
          {
           "id": "c3",
           "role": "that_clause",
-          "text": "that it is the only way to end hunger"
+          "text": "that it is the only way to end hunger and poverty"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "and poverty because it expands employment, tax revenue and the resources available"
+          "role": "subordinate_clause",
+          "text": "because it expands employment, tax revenue and the resources available"
          },
          {
           "id": "c5",
@@ -618027,12 +618144,12 @@
           "c3"
          ],
          [
-          "c3",
-          "c4"
-         ],
-         [
           "c4",
           "c5"
+         ],
+         [
+          "c3",
+          "c4"
          ]
         ],
         "movable": [],
@@ -623311,15 +623428,10 @@
           {
            "id": "c2",
            "role": "concession_clause",
-           "text": "even though online courses need live discussion"
+           "text": "even though online courses need live discussion and supervised practice"
           },
           {
            "id": "c3",
-           "role": "verb_phrase",
-           "text": "and supervised practice"
-          },
-          {
-           "id": "c4",
            "role": "relative_clause",
            "text": "where the course depends on them."
           }
@@ -623332,10 +623444,6 @@
           [
            "c2",
            "c3"
-          ],
-          [
-           "c3",
-           "c4"
           ]
          ],
          "movable": [],
@@ -656302,20 +656410,15 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Whether the young ought to keep to inherited customs or be left to act as they themselves"
+          "text": "Whether the young ought to keep to inherited customs or be left to act as they themselves choose"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "choose"
-         },
-         {
-          "id": "c3",
-          "role": "complement",
           "text": "divides"
          },
          {
-          "id": "c4",
+          "id": "c3",
           "role": "complement",
           "text": "opinion."
          }
@@ -656328,10 +656431,6 @@
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -657218,20 +657317,15 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Whether the young ought to keep to inherited customs or be left to act as they themselves"
+          "text": "Whether the young ought to keep to inherited customs or be left to act as they themselves choose"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "choose"
-         },
-         {
-          "id": "c3",
-          "role": "complement",
           "text": "divides"
          },
          {
-          "id": "c4",
+          "id": "c3",
           "role": "complement",
           "text": "opinion."
          }
@@ -657244,10 +657338,6 @@
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -658133,20 +658223,15 @@
          {
           "id": "c1",
           "role": "subject_np",
-          "text": "Whether the young ought to keep to inherited customs or be left to act as they themselves"
+          "text": "Whether the young ought to keep to inherited customs or be left to act as they themselves choose"
          },
          {
           "id": "c2",
           "role": "verb_phrase",
-          "text": "choose"
-         },
-         {
-          "id": "c3",
-          "role": "complement",
           "text": "divides"
          },
          {
-          "id": "c4",
+          "id": "c3",
           "role": "complement",
           "text": "opinion."
          }
@@ -658159,10 +658244,6 @@
          [
           "c2",
           "c3"
-         ],
-         [
-          "c3",
-          "c4"
          ]
         ],
         "movable": [],
@@ -665170,12 +665251,12 @@
          {
           "id": "c4",
           "role": "main_clause",
-          "text": "governments should guarantee transport where distance, cost"
+          "text": "governments should guarantee transport where distance, cost or safety"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "or safety is a real barrier,"
+          "role": "verb_phrase",
+          "text": "is a real barrier,"
          },
          {
           "id": "c6",
@@ -665197,12 +665278,12 @@
           "c4"
          ],
          [
-          "c4",
-          "c5"
-         ],
-         [
           "c5",
           "c6"
+         ],
+         [
+          "c4",
+          "c5"
          ]
         ],
         "movable": [],
@@ -666090,7 +666171,7 @@
        "title": "Lý do trực tiếp",
        "en": "The environmental impact is not determined by one appliance or car but by billions of units being manufactured, powered and eventually discarded.",
        "vi": "Tác động môi trường không do một thiết bị hay một chiếc xe quyết định mà do hàng tỷ sản phẩm được sản xuất, vận hành rồi cuối cùng thải bỏ.",
-       "idea": "Tác động từ hàng tỷ sản phẩm sản xuất/vận hành/thải bỏ",
+       "idea": "Tác động môi trường đến từ hàng tỷ sản phẩm được sản xuất, vận hành và thải bỏ, không phải một món đơn lẻ",
        "words": [
         "billions of units",
         "eventually discarded"
@@ -667000,7 +667081,7 @@
        "title": "Lý do trực tiếp",
        "en": "The environmental impact is not determined by one appliance or car but by billions of units being manufactured, powered and eventually discarded.",
        "vi": "Tác động môi trường không do một thiết bị hay một chiếc xe quyết định mà do hàng tỷ sản phẩm được sản xuất, vận hành rồi cuối cùng thải bỏ.",
-       "idea": "Tác động từ hàng tỷ sản phẩm sản xuất/vận hành/thải bỏ",
+       "idea": "Tác động môi trường đến từ hàng tỷ sản phẩm được sản xuất, vận hành và thải bỏ, không phải một món đơn lẻ",
        "words": [
         "billions of units",
         "eventually discarded"

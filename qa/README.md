@@ -71,3 +71,4 @@ Kết quả máy đọc: `ui-qa-report.json`. Ảnh full-page trong thư mục n
   `g7_n10_intl_monitoring` được chọn qua hash mặc định.
 - Thanh tab sticky ở 390px cao 143px (tiêu đề + lưới tab 2×2) — giữ nguyên thiết kế.
 - Mã route dài (vd `g7_n10_intl_monitoring`) bị cắt trong select hẹp: hành vi native, không tràn.
+- Chạy lại 2026-12-22 trên dữ liệu/code reopen-classes (base `3eb747f`): `node qa/ui-qa.mjs` exit 0 ở 390/1440px, không tràn ngang, console sạch, tab 3 exercise OK ở 390/1440px, guided de1 cả hai chiều rộng, bad-hash long-token/malformed-percent/extra-parts ở 390 overflow 0. Số reopen (`node check.js` exit 0): classifier 16,286 records, reviewFn 0; overlay 8,294 records; cloze 5,125 (variants 2,180, null 3,169); assembly 8,592 sentence parts (movable 3,796, alternative orders 3,747, null 0); attestation 2,534/706; reopen corpus guards đều 0.

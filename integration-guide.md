@@ -105,6 +105,8 @@ node check.js
 
 Serving note: `academic-v2.json` is ~27 MB raw and ~2.8 MB gzipped; serve it with gzip/brotli Content-Encoding and a long-lived immutable cache header keyed by a content hash/version in the URL (e.g. `academic-v2.<hash>.json`), so learners download it once per release, not per session. Do not rely on uncompressed transfer or `no-cache` revalidation of the full overlay.
 
+Counts at reopen-classes integration (`node check.js` exit 0, 2026-12-22, base `3eb747f`): classifier 16,286 records, unknownFn 0, reviewFn 0, titles 97; overlay 270 topics / 630 stances / 8,294 records; cloze 5,125 (variants 2,180, null 3,169); assembly 8,592 sentence parts (movable parts 3,796, alternative orders 3,747, null 0; raw movable groups 2,375, multi-sentence 289/587); attestation 2,534/706; severed A–E 0/0; reopen guards (possAfterPrep, thatDetChip, ratherMisattachAccepted, howeverAsAccepted, becauseCopulaFrontAccepted) 0 over 8,294 frames / 8,592 parts. Contract pins exact on synced derived overlay: movable groups 4,386 / precedence pairs 20,961 (counted AFTER derivation — addGroup filters pairs touching movable chunks; recount whenever derivation or data slices change) / record vocab 7,376 / final+initial+medial forms 4,520+4,581+2,078 / frame slots 23,643 / cue words 14,607 / cloze answers 9,424 / analysis 1,854 / pitfalls 1,943 / substitutionTest 108 / chain 2,520; mutation −1 precedence/movable/final-form rejected. Pipeline `fix/reopen_source.py` -> `fix/reopen_ovb.py academic-v2.json` -> `fix/reopen_sync.py` -> `node check.js` -> `node qa/ui-qa.mjs`; from the `3eb747f` archive it reproduces the data byte-exact and each script re-run is zero-hash. UI QA exit 0 at 390/1440 incl. guided + bad-hash. Not complete/merge-ready: a confirmation sample of the reopened classes gates merge/deploy.
+
 ## Integrating into production (not done here)
 
 1. Owner approval to merge/deploy (separate from this branch).
@@ -120,7 +122,7 @@ Serving note: `academic-v2.json` is ~27 MB raw and ~2.8 MB gzipped; serve it wit
    alternative-route systemic residual in `remaining-issues.md` §0/§2
    (C31; 4,437 `issue` coverage rows; 16,320 rows total), the C21
    generic-slot and C39 stance-level product decisions — editorially
-   review / Owner-accept them — and ONE final independent
-   confirmation sample after class closure.
+   review / Owner-accept them — and a confirmation sample of the
+   reopened classes after the reopen integration.
 5. Rollback is a plain git revert of the merge commits; no schema
    migration is involved.

@@ -3992,18 +3992,18 @@
    "id": "de86",
    "title": "Climate Business Risk Opportunity",
    "question": "Some people think climate change negatively affects business, while others think it creates more business opportunities. Discuss both views and give your opinion.",
-   "task_type": "discuss both views + opinion; view A = tác động tiêu cực tới kinh doanh, view B = tạo NHIỀU cơ hội hơn (so sánh với mặt hại)",
+   "task_type": "discuss both views + opinion; view A = tác động tiêu cực tới kinh doanh, view B = tạo thêm cơ hội kinh doanh",
    "tab1_paraphrase": {
     "paraphrases": [
      {
-      "en": "Some people argue that climate change harms business, whereas others believe it creates more opportunities than problems for firms.",
-      "vi": "Một số người cho rằng biến đổi khí hậu gây hại cho doanh nghiệp, trong khi người khác tin nó tạo ra nhiều cơ hội hơn vấn đề cho các công ty.",
-      "note": "Giữ mỏ neo so sánh more: cơ hội nhiều hơn mặt hại, không chỉ có cơ hội."
+      "en": "Some people argue that climate change harms business, whereas others believe it creates more business opportunities for firms.",
+      "vi": "Một số người cho rằng biến đổi khí hậu gây hại cho doanh nghiệp, trong khi người khác tin nó tạo ra thêm cơ hội kinh doanh cho các công ty.",
+      "note": "More opportunities là thêm cơ hội, không phải cơ hội nhiều hơn vấn đề; không biến thành phép cân nhắc hai phía."
      },
      {
-      "en": "This essay will discuss whether climate change is mainly a threat to business or a source of new commercial opportunities, and give my own view.",
-      "vi": "Bài viết sẽ bàn xem biến đổi khí hậu chủ yếu là mối đe dọa với kinh doanh hay nguồn cơ hội thương mại mới, đồng thời nêu quan điểm của tôi.",
-      "note": "Mainly giữ quan hệ cân trọng lượng giữa hai view."
+      "en": "This essay will discuss whether climate change harms business or creates more business opportunities, and give my own view.",
+      "vi": "Bài viết sẽ bàn xem biến đổi khí hậu gây hại cho doanh nghiệp hay tạo ra thêm cơ hội kinh doanh, đồng thời nêu quan điểm của tôi.",
+      "note": "Giữ hai phía của đề: gây hại cho doanh nghiệp đối lập tạo thêm cơ hội kinh doanh; không thêm phép so sánh cơ hội với vấn đề."
      }
     ],
     "analysis": [
@@ -4185,14 +4185,14 @@
        "section": "intro",
        "mark": "S1",
        "title": "Diễn đạt lại đề",
-       "en": "People have different views about whether climate change mainly harms business or creates more opportunities than problems for firms.",
-       "vi": "Mọi người có quan điểm khác nhau về việc biến đổi khí hậu chủ yếu gây hại cho doanh nghiệp hay tạo ra nhiều cơ hội hơn vấn đề cho các công ty.",
-       "idea": "Hai quan điểm: hại kinh doanh hay nhiều cơ hội hơn",
+       "en": "People have different views about whether climate change harms business or creates more business opportunities.",
+       "vi": "Mọi người có quan điểm khác nhau về việc biến đổi khí hậu gây hại cho doanh nghiệp hay tạo ra thêm nhiều cơ hội kinh doanh.",
+       "idea": "Hai quan điểm: hại kinh doanh hay thêm cơ hội kinh doanh",
        "words": [
         "different views",
-        "more opportunities than problems"
+        "more business opportunities"
        ],
-       "structure": "People have different views about whether [biến đổi khí hậu] mainly harms business or creates more opportunities than problems."
+       "structure": "People have different views about whether [biến đổi khí hậu] mainly harms business or creates more business opportunities."
       },
       {
        "slot": "intro2",
@@ -4367,8 +4367,8 @@
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "People have different views about whether [biến đổi khí hậu] mainly harms business or creates more opportunities than problems.",
-       "example_en": "People have different views about whether climate change mainly harms business or creates more opportunities than problems for firms."
+       "formula": "People have different views about whether [biến đổi khí hậu] mainly harms business or creates more business opportunities.",
+       "example_en": "People have different views about whether climate change harms business or creates more business opportunities."
       },
       {
        "slot": "intro2",
@@ -4460,14 +4460,14 @@
        "section": "intro",
        "mark": "S1",
        "title": "Diễn đạt lại đề",
-       "en": "People have different views about whether climate change mainly harms business or creates more opportunities than problems for firms.",
-       "vi": "Mọi người có quan điểm khác nhau về việc biến đổi khí hậu chủ yếu gây hại cho doanh nghiệp hay tạo ra nhiều cơ hội hơn vấn đề cho các công ty.",
-       "idea": "Hai quan điểm: hại kinh doanh hay nhiều cơ hội hơn",
+       "en": "People have different views about whether climate change harms business or creates more business opportunities.",
+       "vi": "Mọi người có quan điểm khác nhau về việc biến đổi khí hậu gây hại cho doanh nghiệp hay tạo ra thêm nhiều cơ hội kinh doanh.",
+       "idea": "Hai quan điểm: hại kinh doanh hay thêm cơ hội kinh doanh",
        "words": [
         "different views",
-        "more opportunities than problems"
+        "more business opportunities"
        ],
-       "structure": "People have different views about whether [biến đổi khí hậu] mainly harms business or creates more opportunities than problems."
+       "structure": "People have different views about whether [biến đổi khí hậu] mainly harms business or creates more business opportunities."
       },
       {
        "slot": "intro2",
@@ -4642,8 +4642,8 @@
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "People have different views about whether [biến đổi khí hậu] mainly harms business or creates more opportunities than problems.",
-       "example_en": "People have different views about whether climate change mainly harms business or creates more opportunities than problems for firms."
+       "formula": "People have different views about whether [biến đổi khí hậu] mainly harms business or creates more business opportunities.",
+       "example_en": "People have different views about whether climate change harms business or creates more business opportunities."
       },
       {
        "slot": "intro2",
@@ -4727,7 +4727,7 @@
      ]
     },
     "view_b_stronger": {
-     "label": "Nghiêng view B: cơ hội nặng hơn",
+     "label": "Nghiêng view B: coi trọng hơn cơ hội kinh doanh mới",
      "position": "Body 1 view A rủi ro, Body 2 view B cơ hội giúp khách tránh gián đoạn, giảm chi phí định kỳ.",
      "slots": [
       {
@@ -4735,14 +4735,14 @@
        "section": "intro",
        "mark": "S1",
        "title": "Diễn đạt lại đề",
-       "en": "People have different views about whether climate change mainly harms business or creates more opportunities than problems for firms.",
-       "vi": "Mọi người có quan điểm khác nhau về việc biến đổi khí hậu chủ yếu gây hại cho doanh nghiệp hay tạo ra nhiều cơ hội hơn vấn đề cho các công ty.",
-       "idea": "Hai quan điểm: hại kinh doanh hay nhiều cơ hội hơn",
+       "en": "People have different views about whether climate change harms business or creates more business opportunities.",
+       "vi": "Mọi người có quan điểm khác nhau về việc biến đổi khí hậu gây hại cho doanh nghiệp hay tạo ra thêm nhiều cơ hội kinh doanh.",
+       "idea": "Hai quan điểm: hại kinh doanh hay thêm cơ hội kinh doanh",
        "words": [
         "different views",
-        "more opportunities than problems"
+        "more business opportunities"
        ],
-       "structure": "People have different views about whether [biến đổi khí hậu] mainly harms business or creates more opportunities than problems."
+       "structure": "People have different views about whether [biến đổi khí hậu] mainly harms business or creates more business opportunities."
       },
       {
        "slot": "intro2",
@@ -4917,8 +4917,8 @@
       {
        "slot": "intro1",
        "function": "Diễn đạt lại đề",
-       "formula": "People have different views about whether [biến đổi khí hậu] mainly harms business or creates more opportunities than problems.",
-       "example_en": "People have different views about whether climate change mainly harms business or creates more opportunities than problems for firms."
+       "formula": "People have different views about whether [biến đổi khí hậu] mainly harms business or creates more business opportunities.",
+       "example_en": "People have different views about whether climate change harms business or creates more business opportunities."
       },
       {
        "slot": "intro2",

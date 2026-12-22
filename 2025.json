@@ -5341,7 +5341,7 @@
           },
           "body2": {
             "primary": "Chính — doanh thu tài trợ đầu tư cơ sở và vận động viên",
-            "alternative": "Thay thế — hiện diện và khán giả rộng hơn"
+            "alternative": "Thay thế — tài trợ giúp thể thao hiện diện rõ hơn và thu hút khán giả rộng hơn trên toàn cầu"
           }
         }
       },
@@ -5656,7 +5656,7 @@
         "route_labels": {
           "body1": {
             "primary": "Chính — doanh thu tài trợ đầu tư cơ sở và vận động viên",
-            "alternative": "Thay thế — hiện diện và khán giả rộng hơn"
+            "alternative": "Thay thế — tài trợ giúp thể thao hiện diện rõ hơn và thu hút khán giả rộng hơn trên toàn cầu"
           },
           "body2": {
             "primary": "Chính — các hợp đồng tài trợ có thể buộc vận động viên quảng bá những sản phẩm xung đột với giá trị cá nhân hoặc sức khỏe của họ",
@@ -6000,7 +6000,7 @@
         "route_labels": {
           "body1": {
             "primary": "Chính — doanh thu tài trợ đầu tư cơ sở và vận động viên",
-            "alternative": "Thay thế — hiện diện và khán giả rộng hơn"
+            "alternative": "Thay thế — tài trợ giúp thể thao hiện diện rõ hơn và thu hút khán giả rộng hơn trên toàn cầu"
           },
           "body2": {
             "primary": "Chính — các hợp đồng tài trợ có thể buộc vận động viên quảng bá những sản phẩm xung đột với giá trị cá nhân hoặc sức khỏe của họ",
@@ -7079,7 +7079,7 @@
               "section": "body1",
               "en": "Repeated physical activity gives children a chance to build stamina and improve movement skills that cannot be practised while sitting at a desk.",
               "vi": "Vận động lặp lại giúp trẻ tăng sức bền và cải thiện kỹ năng vận động không thể luyện khi ngồi bàn học.",
-              "idea": "Cơ chế: sức bền và kỹ năng vận động",
+              "idea": "Cơ chế: vận động thường xuyên giúp trẻ rèn sức bền và cải thiện kỹ năng vận động",
               "words": [
                 "build stamina",
                 "movement skills"
@@ -7351,7 +7351,7 @@
         "route_labels": {
           "body1": {
             "g7_full_cooperation": "Hướng 1 — qua thể thao đồng đội, trẻ có cơ hội luyện hợp tác, giao tiếp và cách ứng phó khi gặp trở ngại",
-            "g7_full_physical_capacity": "Hướng 2 — sức bền và kỹ năng vận động"
+            "g7_full_physical_capacity": "Hướng 2 — vận động thường xuyên giúp trẻ rèn sức bền và cải thiện kỹ năng vận động"
           },
           "body2": {
             "primary": "Chính — kiểm chứng và giải quyết từng bước",
@@ -7648,7 +7648,7 @@
               "section": "body2",
               "en": "Repeated physical activity gives children a chance to build stamina and improve movement skills that cannot be practised while sitting at a desk.",
               "vi": "Vận động lặp lại giúp trẻ tăng sức bền và cải thiện kỹ năng vận động không thể luyện khi ngồi bàn học.",
-              "idea": "Cơ chế: sức bền và kỹ năng vận động",
+              "idea": "Cơ chế: vận động thường xuyên giúp trẻ rèn sức bền và cải thiện kỹ năng vận động",
               "words": [
                 "build stamina",
                 "movement skills"
@@ -7735,7 +7735,7 @@
           },
           "body2": {
             "g7_full_cooperation": "Hướng 1 — qua thể thao đồng đội, trẻ có cơ hội luyện hợp tác, giao tiếp và cách ứng phó khi gặp trở ngại",
-            "g7_full_physical_capacity": "Hướng 2 — sức bền và kỹ năng vận động"
+            "g7_full_physical_capacity": "Hướng 2 — vận động thường xuyên giúp trẻ rèn sức bền và cải thiện kỹ năng vận động"
           }
         }
       },
@@ -8080,7 +8080,7 @@
               "section": "body1",
               "en": "Many nations have unsuitable climates, or lack the land and resources, to grow all the crops their populations require.",
               "vi": "Nhiều quốc gia có khí hậu không phù hợp, hoặc thiếu đất đai và nguồn lực, để trồng tất cả các loại cây mà dân số cần.",
-              "idea": "Giới hạn khí hậu, đất và nguồn lực",
+              "idea": "Nhiều nước khí hậu không phù hợp hoặc thiếu đất và nguồn lực để trồng đủ cây trồng dân số cần",
               "words": [
                 "unsuitable climates",
                 "lack the land and resources"
@@ -8147,7 +8147,7 @@
               "section": "body1",
               "en": "Many nations have unsuitable climates, or lack the land and resources, to grow all the crops their populations require.",
               "vi": "Nhiều quốc gia có khí hậu không phù hợp, hoặc thiếu đất đai và nguồn lực, để trồng tất cả các loại cây mà dân số cần.",
-              "idea": "Giới hạn khí hậu, đất và nguồn lực",
+              "idea": "Nhiều nước khí hậu không phù hợp hoặc thiếu đất và nguồn lực để trồng đủ cây trồng dân số cần",
               "words": [
                 "unsuitable climates",
                 "lack the land and resources"
@@ -8524,7 +8524,7 @@
               "section": "body2",
               "en": "Many nations have unsuitable climates, or lack the land and resources, to grow all the crops their populations require.",
               "vi": "Nhiều quốc gia có khí hậu không phù hợp, hoặc thiếu đất đai và nguồn lực, để trồng tất cả các loại cây mà dân số cần.",
-              "idea": "Giới hạn khí hậu, đất và nguồn lực",
+              "idea": "Nhiều nước khí hậu không phù hợp hoặc thiếu đất và nguồn lực để trồng đủ cây trồng dân số cần",
               "words": [
                 "unsuitable climates",
                 "lack the land and resources"
@@ -8589,7 +8589,7 @@
               "section": "body2",
               "en": "Many nations have unsuitable climates, or lack the land and resources, to grow all the crops their populations require.",
               "vi": "Nhiều quốc gia có khí hậu không phù hợp, hoặc thiếu đất đai và nguồn lực, để trồng tất cả các loại cây mà dân số cần.",
-              "idea": "Giới hạn khí hậu, đất và nguồn lực",
+              "idea": "Nhiều nước khí hậu không phù hợp hoặc thiếu đất và nguồn lực để trồng đủ cây trồng dân số cần",
               "words": [
                 "unsuitable climates",
                 "lack the land and resources"
@@ -8709,7 +8709,7 @@
               "section": "body1",
               "en": "Many nations have unsuitable climates, or lack the land and resources, to grow all the crops their populations require.",
               "vi": "Nhiều quốc gia có khí hậu không phù hợp, hoặc thiếu đất đai và nguồn lực, để trồng tất cả các loại cây mà dân số cần.",
-              "idea": "Giới hạn khí hậu, đất và nguồn lực",
+              "idea": "Nhiều nước khí hậu không phù hợp hoặc thiếu đất và nguồn lực để trồng đủ cây trồng dân số cần",
               "words": [
                 "unsuitable climates",
                 "lack the land and resources"
@@ -8773,7 +8773,7 @@
               "section": "body1",
               "en": "Many nations have unsuitable climates, or lack the land and resources, to grow all the crops their populations require.",
               "vi": "Nhiều quốc gia có khí hậu không phù hợp, hoặc thiếu đất đai và nguồn lực, để trồng tất cả các loại cây mà dân số cần.",
-              "idea": "Giới hạn khí hậu, đất và nguồn lực",
+              "idea": "Nhiều nước khí hậu không phù hợp hoặc thiếu đất và nguồn lực để trồng đủ cây trồng dân số cần",
               "words": [
                 "unsuitable climates",
                 "lack the land and resources"
@@ -33216,7 +33216,7 @@
               "vi": "Ngưỡng tuổi có thể trì hoãn việc tự lái cho tới khi người đăng ký có thêm thời gian phát triển khả năng phán đoán trong đời sống.",
               "idea": "Cơ chế: Ngưỡng tuổi có thể trì hoãn việc tự lái cho tới khi người đăng ký có thêm thời gian phát triển khả năng phán đoán trong đời sống (ý chính)",
               "words": [
-                "general judgement outside"
+                "judgement outside the driving environment"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -33465,7 +33465,7 @@
               "vi": "Ngưỡng tuổi có thể trì hoãn việc tự lái cho tới khi người đăng ký có thêm thời gian phát triển khả năng phán đoán trong đời sống.",
               "idea": "Cơ chế: Ngưỡng tuổi có thể trì hoãn việc tự lái cho tới khi người đăng ký có thêm thời gian phát triển khả năng phán đoán trong đời sống (ý chính)",
               "words": [
-                "general judgement outside"
+                "judgement outside the driving environment"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -34029,7 +34029,7 @@
               "vi": "Ngưỡng tuổi có thể trì hoãn việc tự lái cho tới khi người đăng ký có thêm thời gian phát triển khả năng phán đoán trong đời sống.",
               "idea": "Cơ chế: Ngưỡng tuổi có thể trì hoãn việc tự lái cho tới khi người đăng ký có thêm thời gian phát triển khả năng phán đoán trong đời sống (ý chính)",
               "words": [
-                "general judgement outside"
+                "judgement outside the driving environment"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -53781,7 +53781,7 @@
           },
           "body2": {
             "primary": "Chính — buộc trả giá phát thải thúc doanh nghiệp thiết kế lại quy trình sản xuất",
-            "g7_13_clean_technology": "Thay thế 1 — tăng trưởng tài trợ nghiên cứu và thiết bị sản xuất sạch hơn",
+            "g7_13_clean_technology": "Thay thế 1 — tăng trưởng tài trợ nghiên cứu và thiết bị giúp mỗi đơn vị sản phẩm sạch hơn",
             "g7_13_regulation": "Thay thế 2 — giới hạn được thực thi giúp tách giá trị kinh tế khỏi thiệt hại môi trường"
           }
         }
@@ -74109,7 +74109,7 @@
         "route_labels": {
           "body1": {
             "primary": "Chính — chính phủ có thể cắt giảm khí thải đáng kể mà không trừng phạt người dùng ô tô hàng ngày",
-            "g7_n11_rail_substitute": "Thay thế 1 — trên những tuyến có tàu nhanh và chạy thường xuyên",
+            "g7_n11_rail_substitute": "Thay thế 1 — trên tuyến có tàu nhanh và thường xuyên, hạn chế chuyến bay ngắn có thể chuyển khách sang tàu ít tốn năng lượng hơn mỗi hành khách",
             "g7_n11_online_meetings": "Thay thế 2 — một số chuyến bay công tác chủ yếu để trao đổi thông tin vốn có thể thực hiện hiệu quả qua hợp tác trực tuyến"
           },
           "body2": {
@@ -74563,7 +74563,7 @@
         "route_labels": {
           "body1": {
             "primary": "Chính — chính phủ có thể cắt giảm khí thải đáng kể mà không trừng phạt người dùng ô tô hàng ngày",
-            "g7_n11_rail_substitute": "Thay thế 1 — trên những tuyến có tàu nhanh và chạy thường xuyên",
+            "g7_n11_rail_substitute": "Thay thế 1 — trên tuyến có tàu nhanh và thường xuyên, hạn chế chuyến bay ngắn có thể chuyển khách sang tàu ít tốn năng lượng hơn mỗi hành khách",
             "g7_n11_online_meetings": "Thay thế 2 — một số chuyến bay công tác chủ yếu để trao đổi thông tin vốn có thể thực hiện hiệu quả qua hợp tác trực tuyến"
           },
           "body2": {
@@ -88946,7 +88946,7 @@
               "vi": "Chẳng hạn, lao động có chuyên môn sống ngoài đô thị lớn có thể tham gia nhóm mà không chuyển nhà hay đi lại hàng giờ.",
               "idea": "Minh họa: Lao động có chuyên môn sống ngoài đô thị lớn có thể tham gia nhóm mà không chuyển nhà hay đi lại hàng giờ",
               "words": [
-                "qualified worker living outside"
+                "living outside a major city"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -108092,7 +108092,7 @@
         "route_labels": {
           "body1": {
             "primary": "Chính — quy mô lớn không vượt câu hỏi sinh tồn ngoại giao",
-            "g7_n28_de108_completely_disagree_body1_alternative": "Thay thế — ngoại giao thất bại nghiêm trọng từ trước thách thức nay"
+            "g7_n28_de108_completely_disagree_body1_alternative": "Thay thế — hậu quả của ngoại giao thất bại đã nghiêm trọng từ lâu trước những thách thức toàn cầu ngày nay"
           },
           "body2": {
             "primary": "Chính — quan hệ lạnh vẫn hợp tác, hữu nghị vẫn từ chối tốn kém",

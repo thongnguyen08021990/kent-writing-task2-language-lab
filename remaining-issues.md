@@ -1,5 +1,7 @@
 # Remaining issues — Language Lab academic-v2
 
+Status at reopen-classes integration (2026-12-22) on `fix/language-lab-academic-v2`: base `3eb747f` (class closure); final samples A–F reopened C03/C07, C18–C20, C22, C25, C26, C28–C30, C32 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen table"), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen corpus guards 0; pins exact on synced data: movable 4,386 / precedence 20,961 / record vocab 7,376 / forms 4,520+4,581+2,078 / frame slots 23,643); pipeline `reopen_source -> reopen_ovb -> reopen_sync` from the `3eb747f` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash exit 0. Minor residuals §0.1 below; a confirmation sample of the reopened classes gates merge/deploy.
+
 Status at class closure (2026-12-22) on `fix/language-lab-academic-v2`: round 42 pushed as `a1362dc` (class-closure base); class closure committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. Owner decision: only blocking per the 39 frozen classes C01–C39 — corpus-wide candidate scan per class, hand-edit every confirmed candidate, guard per class (wired into `node check.js`), one final independent confirmation sample after integration; minor residuals are recorded here, not chased. Per-class candidates/fixed/guard/residual table: `FIX_REPORT.md` "Per-class closure table". `node check.js` exit 0: classifier 16,286 records, unknownFn 0, reviewFn 0 (C37 closed, was 649), titles 97; cues 12,085 + 13,855 = 25,940; overlay 270/630/8,294, vocabRecords 4,399; cloze 5,125 (variants 2,180, null 3,169 honest reasons); assembly 8,592 parts (movable 3,611, alt orders 3,564; raw movable 2,375, alt checked 2,251; multi 289/587); attestation 2,534/706; contract pins recounted (movable 4,130 / precedence 21,308 / record vocab 7,371 / forms 4,293+1,790+4,167 / frame slots 23,646 / cloze answers 9,424 / analysis 1,854 / pitfalls 1,943 / cue words 14,607 / substitutionTest 108 / guided 2); severed A–E 0/0. Pipeline `closure_s25 -> closure_s26 -> closure_ova -> closure_ovb -> closure_sync` from the `a1362dc` archive reproduces the data byte-exact, each script re-run zero-hash. UI QA exit 0 at 390/1440 incl. guided + bad-hash. Resolution **1,618 Fixed / 0 Pending** (recounted); coverage-after 16,320 rows (11,883 pass / 4,437 issue, recounted).
 
 ## 0. Class-closure minor / declared residuals (Owner: record, do not chase)
@@ -13,6 +15,94 @@ Status at class closure (2026-12-22) on `fix/language-lab-academic-v2`: round 42
 - **C24 cloze nulls**: 120/3,169 null records demonstrably contain a safe element; stored reason is now the honest rendered constant, no cloze added (5,125 pin kept).
 - **C25/C27 assembly**: final comma before by/when/if remains stylistic/scope-soft in some accepted orders; fronted without/by abstract-agent cases heuristic.
 - **C01/C06/C07/C08 kept pools**: nearest stance pair jac 0.33 distinct on hand-read; can→được implicit VI; 30 factual-premise intro1; de127 short conclusion restatement.
+
+## 0.1 Reopen-classes minor residuals (final samples A–F + reopen slices; record, do not chase)
+
+Final confirmation samples on `3eb747f` (blocking fixed in
+the reopen integration; minor below remains, Owner rule:
+blocking only):
+
+- **A stance-2025 (seed 3701, 0 blocking/30, 20 minor/14
+  prompts)**: Tab1 paraphrase drops second question/degree
+  (de36/de96 positive-negative, de114 why/solutions, de29
+  punishment, de79 why/better, de6 causes/measures); de104
+  "cannot reliably determine" stronger; de114 body
+  universities-only vs colleges in intro/conclusion; de40
+  intro1 verbatim + identical-facilities; de42/de59
+  integrated/largely near-pairs; de77 largely thesis
+  categorical; de59 VI drops "dry" adds "chỉ đọc"; de79
+  conclusion adds congestion; de113 intro1 importance→
+  budget-share; de4 view_a verdict only in conclusion;
+  de6 intro1 near-verbatim; de78 "skills are declining"
+  weaker.
+- **B stance-2026 (seed 3702, 1 blocking de86 fixed,
+  minor-only 26/30)**: de73 VI superlative added; de6 Tab1
+  debate framing + VI drops human; de16 can-harm softening;
+  de47 premise-only paraphrases; de39 label without positive
+  verdict + Minh họa titles; de122 du lịch vũ trụ + finances
+  vs could; de23 integrated/view_a subtle; de95
+  replaceable reframing; de113 factories implicit + urban
+  added; de79 degree unmarked / limited-flexibility added;
+  de107 constrained subgroups + VI ngày nay; de96 conclusion
+  omits climate change + VI môi trường; de52 conditional
+  advantage vs general conclusion + Hệ quả title; de9
+  not-necessarily-better; de61 ensure softening + label
+  conditions undeveloped; de18 teenagers→người trẻ +
+  frequency claim; de70 paid-leave assumption; de55 premise
+  dropped + Lý do trực tiếp title; de125 entirely-bad thin
+  support; de37 view order + only-the-state overclaim; de155
+  monumental narrowing; de63 credible-enforcement + VI drops
+  necessarily; de130 causal intro1 + science narrowed; de100
+  preserving→bảo đảm; de8 Hệ quả titles + VI security term
+  shifts; de75 expert-feedback drift + position spacing.
+- **C Tab2 (seed 3703, 0 blocking/720, 123 minor)**:
+  patterns — antecedent-free/vague example subjects,
+  meta/question/imperative examples, gloss narrowing/adding,
+  VI fidelity slips, unnatural terms/collocations,
+  over-cautious/irrelevant conditions, POS label imprecision.
+  IDs 2025 (33): de2#2 de7#8 de7#12 de13#8 de16#8 de18#2
+  de27#2 de28#3 de32#9 de34#11 de35#10 de41#11 de43#2
+  de52#7 de56#9 de58#3 de61#10 de66#6 de70#1 de71#3 de77#1
+  de84#11 de85#3 de86#8 de92#10 de93#2 de96#8 de99#5 de99#9
+  de106#2 de108#5 de112#11 de115#2. IDs 2026 (90): de1#4
+  de5#8 de5#9 de8#10 de9#2 de10#2 de15#3 de15#8 de16#2
+  de19#12 de22#6 de23#11 de24#6 de26#9 de27#12 de28#1
+  de28#6 de28#8 de28#11 de30#9 de30#10 de33#7 de34#8 de38#11
+  de39#2 de39#12 de51#10 de52#3 de63#3 de63#7 de65#8 de65#12
+  de68#5 de68#7 de71#11 de74#2 de74#12 de76#2 de77#12 de79#4
+  de84#7 de88#7 de91#5 de91#8 de92#4 de96#2 de99#8 de101#4
+  de102#10 de102#12 de105#3 de105#6 de108#8 de108#9 de109#6
+  de111#10 de113#3 de113#8 de114#2 de117#4 de118#4 de118#11
+  de119#4 de119#9 de120#7 de120#8 de121#8 de121#10 de122#12
+  de126#7 de126#12 de129#1 de131#8 de132#7 de134#12 de137#3
+  de139#5 de139#11 de141#4 de141#8 de144#12 de146#3 de146#10
+  de149#7 de150#12 de151#2 de151#9 de153#7 de154#2 de154#11.
+- **D Tab3 (seed 3704, 16 blocking/60 fixed, 18 minor)**:
+  chunk split place/where; verb–admittedly–object
+  parenthetical awkward ×2; rejected benefits/admittedly
+  parenthetical; cloze hints "kết hợp với money after" /
+  "trust in sports" missegmented; "accurate weather" label;
+  for-example parenthetical awkwardness ×3; making-clause
+  fronted + for-example medial; verb chunk includes object;
+  over-time medial punctuation; coarse colon/main chunks;
+  on-balance parenthetical rejections ×2; in-an-age medial /
+  whereas stacking; stacked although+because fronting;
+  medial while before because.
+- **E alt+guided (seed 3705, 3 blocking/24 fixed, 3
+  minor)**: de99-2025 label narrow (mechanism tail);
+  de114-2026 nested duplicate cues; de86-2026 integrated alt
+  idea lists 3/5 demand areas. Guided de1 clean.
+- **F contract/mutation**: precedence −1 HOLE-PASS on base
+  (actual 21,310 vs pin 21,308) — fixed C32, pins exact on
+  synced data, −1 mutations reject. All other −1/garble
+  mutations rejected on base.
+- **Reopen-slice minors**: C18 neutral-head downgrades where
+  coordination scope ambiguous; C22 adverb-in-VP splits;
+  C25 final comma before by/when/if; C26 residual
+  rejected-natural outside scoped patterns (front-because
+  265 / if-medial 228, hand-classified correctly rejected);
+  C28 nested cues; C29 terse-but-complete shorthand ideas;
+  C30 elliptical (de95/de102) and arrow (de16) labels.
 
 ## 1. IPA dictionary verification — Done (217 entries, 259 findings)
 
@@ -171,9 +261,9 @@ Merge/deploy requires separate Owner approval. IPA verification,
 missing stances and all 1,618 findings are done (0 Pending). Class
 closure of the 39 frozen classes is integrated (per-class table in
 `FIX_REPORT.md`; minor/declared residuals in §0 above). Remaining
-before learner-facing release: ONE final independent confirmation
-sample (including generated cloze/assembly and JS-derived
-frames/relations), editorial pass over (or explicit Owner acceptance
+before learner-facing release: a confirmation sample of the reopened classes
+(C03/C07, C18–C20, C22, C25, C26, C28–C30, C32) after
+this integration, editorial pass over (or explicit Owner acceptance
 of) the systemic-only alternative routes in §2 / C31, and the C21
 generic-slot + C39 stance-level product decisions → release. No
 complete/merge-ready claim until that final sample is clean.

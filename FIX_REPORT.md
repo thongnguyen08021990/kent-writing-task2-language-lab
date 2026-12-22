@@ -1,7 +1,68 @@
 # Language Lab academic-v2 — fix report
 
 Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
-Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+
+## Reopen-classes integration (2026-12-22, base `3eb747f`)
+
+Final independent confirmation samples A–F on `3eb747f` reopened
+classes C03/C07, C18–C20, C22, C25, C26, C28–C30 and C32
+(blocking: A 0/30 stance-2025, B 1/30 stance-2026 de86,
+C 0/720 Tab2, D 16/60 Tab3, E 3/24 alt + guided 0/2,
+F precedence pin hole). Owner confirmation verbatim:
+"Xác nhận, cứ xử lý repo Language Lab tiếp đi" — authorised.
+Blocking only per the 39 frozen classes; minor residuals in
+`remaining-issues.md` §0.1. Slices: source
+`fix/reopen_source.py` (62 fields), OV-B `fix/reopen_ovb.py`
+(88 hand rechunk specs), JS patch (slot labels/chips,
+assembly acceptance, pins), integrator `fix/reopen_sync.py`
+(de86 mirror to overlay Tab1/Tab3/Tab4 + `fragments/batch-M.json`
+29 string replacements, primary-route C29 idea mirrors ×5,
+cloze re-anchor, exact de86 re-chunks, phase-D all-zero).
+Pipeline `reopen_source -> reopen_ovb -> reopen_sync` from
+the `3eb747f` archive reproduces 2025/2026/academic-v2/
+batch-M/handwriting byte-exact; each script re-run on the
+synced tree is zero-hash. Integrator hand-sample (seed
+4403/4404, base-vs-current on synced data): 25 changed
+labels of 189, 0 wrong (neutral downgrades only); 25 newly
+accepted orders of 449, 24 natural + 1 blocking
+(because-fronting after copula "This is mainly", de114 —
+fixed corpus-wide, 1 candidate, guard added; newly
+accepted 448 after the fix). Not complete/merge-ready: a
+confirmation sample of the reopened classes gates
+merge/deploy. No merge/deploy/main.
+
+### Per-class reopen table
+
+| Class | Candidates hand-read (corpus scan) | Fixed (hand-edited) | Guard | Residual |
+|---|---|---|---|---|
+| C03/C07 intro1 redefinition | 7 prompts (than/mainly/outweigh absent from question) + 1 VI-only | de86-2026 only: intro1 ×3 stances + view_b intro2/conclusion/body2 b2s1 ×2 routes (33 fields; mainly removed, more business opportunities not than problems, outweigh/exceed removed); overlay 6 slots + stance label/position, fragment mirror 29 replacements, check.js de86 pin flipped | reopen_source guard (6 faithful allowlisted) + reopen_sync `--check` old reading absent source/overlay/fragment; in check.js | view_a mainly-negative + integrated are writer opinion, kept |
+| C18 slot-label role | 8,294 records / 23,646 slots; possessive-after-prep 74, coordinated/object head 71, modifier-NP-after-prep 16 | changed slots 190 on base data (189 on synced): after-possessive 74, coordinated → object-head 10 / after-preposition 32 / neutral head 36, NP-after-preposition 16 | named units (deadline/contribution/space/colour) + corpus possAfterPrep 0 | neutral-head downgrades where scope ambiguous (minor) |
+| C19 slot-label POS/size | full-time education class 16 | modifier phrase → cụm danh từ sau giới từ, type noun_phrase ×16 | named unit + chip match | — |
+| C20 chip | determiner that/what/either/neither 13 chip-only + 9 what | chip suppressed for determiner-that; complementizer-that chip kept; what-people subject-head, what-evidence object-head | named units + corpus thatDetChip 0 | — |
+| C22 severed chunk | S1 147+144, S2 130+18, S3 72 candidates, all hand-read | 88 specs (S1 51 / S2 33 / S3 4), 127 records rechunked (72/48/7), join byte-exact, precedence remapped, movable non-intersecting | reopen_ovb `--check` signatures + named shapes 0; in check.js; rerun zero | adverb-in-VP splits read minor, not rechunked |
+| C25 accepted-wrong | rather-than-after-movable + however-before-as scans | rather-than final after non-discourse movable rejected (58 remaining all discourse/fronted/medial acceptable); however medial before as/although/even though/while/whereas after because rejected (5→0); integrator: because-fronting after copula rejected (1 candidate de114) | named units + corpus ratherMisattachAccepted 0, howeverAsAccepted 0, becauseCopulaFrontAccepted 0 | final comma before by/when/if stylistic (minor) |
+| C26 rejected-natural | target orders: front because/although/even though/since/if, however-final, it-is-argued front, if-medial | movable groups 4,130 → 4,386 on synced data; newly accepted target orders front-because +184, however-final +60, it-is-argued +24, if-front +16, although +10, since +10, even-though +12, if-medial +18 (JS slice, base data); original order accepted 8,592/8,592 | named orders (de15/de81/de129/de53/de60/de75/de82/de78) + origOrderBad 0 | front-because 265 / if-medial 228 still rejected, hand-classified correctly rejected (linker-first, semicolon/colon, embedded scope, verb–complement split); not exhaustive beyond scoped patterns |
+| C28 alt cue fragment | 81 + 5 candidates | 9 records completed verbatim (de107 ×2, de87, de38 ×3, de118 ×3) | no alt cue ends complement-prep / modifier+locative-verb / old cue; fixed cues verbatim in EN | nested cues minor |
+| C29 alt idea incomplete | 46 no-predicate + 9 NP+dù copies | 10 alt records + integrator 5 primary copies (de9 ×3, de154 ×2, same EN) | no old fragment idea on any route (primary + alt) | terse-but-complete shorthand kept (declared residual) |
+| C30 alt label fragment | 179 copies / 109 unique labels | 9 copies rewritten as clauses (de71 ×2, de108, de4 ×3, de8 ×2, de53) | no old fragment label on any alt route | elliptical/arrow labels de95/de102/de16 kept minor |
+| C32 contract pins | base actual precedence 21,310 vs pin 21,308 (mutation −1 HOLE-PASS, final-F) | pins recounted exact on synced derived overlay: movable 4,386, precedence 20,961, record vocab 7,376, final/initial/medial forms 4,520/4,581/2,078, frame slots 23,643; unchanged: records 8,294, parts 8,592, cue words 14,607, cloze 5,125 / answers 9,424, analysis 1,854, pitfalls 1,943, substitution 108, chain 2,520 | mutation −1 precedence/movable/final-form all rejected by isUsableOverlay on synced data; pin counts precedence AFTER derivation (addGroup filters pairs touching movable chunks) — recount whenever derivation or data slices change | — |
+
+
+`node check.js` exit 0 on reopen data: classifier 16,286
+records, unknownFn 0, reviewFn 0, titles 97; overlay 270
+topics / 630 stances / 8,294 records; cloze 5,125
+(variants 2,180, null 3,169); assembly 8,592 parts
+(movable parts 3,796, alternative orders 3,747, null 0;
+raw movable groups 2,375, multi-sentence 289/587);
+attestation 2,534/706; severed A–E 0/0; reopen corpus
+guards possAfterPrep/thatDetChip/ratherMisattachAccepted/
+howeverAsAccepted/becauseCopulaFrontAccepted all 0 over
+8,294 frames / 8,592 parts; closure + reopen python
+guards 0. UI QA `node qa/ui-qa.mjs` exit 0 at 390/1440
+incl. guided de1 both widths and bad-hash
+long-token/malformed-percent/extra-parts at 390,
+overflow 0, console clean.
 
 ## Current status (class closure, 2026-12-22)
 
