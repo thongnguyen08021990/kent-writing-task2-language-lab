@@ -8,7 +8,8 @@ import {
   FUNCTION_TABLE, LINKER_LEXICON, SLOT_TYPE_LABELS, alignedSlotTexts,
   assembleChunkText,
   assemblySentenceParts, buildNearSynonym, classifyRecord, clozeAccepts,
-  clozeAnswers, clozeVariantFrameOk, correctClozeHintVi,
+  clozeAnswers, clozeFrameMaskInfo, clozeVariantFrameOk,
+  correctClozeHintVi,
   deriveByGerundMovable, deriveMovableAdjuncts,
   deriveRelationToPrev,
   derivedFunctionTitle, detectLinker, isEmbeddedScopeMovable,
@@ -364,7 +365,11 @@ function checkAssembly(assembly, en, where) {
     // when bị cắt mảnh (#20 and supervised practice, #25 and
     // targeted feedback;) movable theo khối thì hợp lệ.
     const adjunctSplitGroup37 = gids.length >= 2
-      && /^(even though|even when|even if|whereas|when|while|because|since|although|unless|so that|before|after|if)\b/i.test(
+      && /^(even though|even when|even if|whereas|when|while|because|since|although|unless|so that|before|after|if|rather than)\b/i.test(
+        // CONFIRM9 C25: mảnh and là tiếp nối của khối rather-than
+        // bound ("rather than merely knowing the dates" + "and
+        // causes of the conflict", de98-2025) movable theo khối
+        // thì hợp lệ như khối adjunct bị cắt mảnh ở trên.
         chunks.find(c => c.id === gids[0])?.text || '')
     for (const id of gids) {
       const chunk = chunks.find(c => c.id === id)
@@ -5092,7 +5097,7 @@ if (overlay) {
   if (multiRecords24 !== 289 || multiParts24 !== 587
       || renderParts24 !== 8592 || movableGroups24 !== 2495
       || mainAdjunctMovable24 !== 426
-      || altOrdersChecked24 !== 2364
+      || altOrdersChecked24 !== 2367 // CONFIRM9FIX recount exact (2364->2367: C25 bound so-that+wh/rather+continuation fronting alt orders, net of C25+59 to-complement bans)
       || ratherThanTotal24 !== 184 || conclusions24 !== 308
       || attIn24 !== 2534 || attExp24 !== 706
       || exampleTotal24 !== 3240
@@ -6421,7 +6426,8 @@ if (overlay) {
       + '[tính từ bổ nghĩa] and emissions reductions.',
     'responses must combine protection with plant conservation '
       + 'and emissions reductions.'),
-    'danh từ đầu cụm tân ngữ', 'chip conservation')
+    // CONFIRM9 C18: conservation là đầu cụm sau with, không tân ngữ
+    'danh từ đầu cụm sau giới từ', 'chip conservation')
   assert.equal(chipLabel34(
     'refusing to challenge a [nội dung] proposal may be read as respect.',
     "refusing to challenge a manager's proposal may be read as respect."),
@@ -11046,12 +11052,12 @@ assert.equal(deriveRelation({
       // REOPEN C32/C26: pin exact sau derivation (precedence
       // thực base 21310, pin cũ 21308 làm mutation -1 lọt;
       // derivation C26 lọc cặp chạm nhóm movable mới).
-      || counts40.movableGroups40 !== 6060 // FULLREAD recount exact A+B+C+D+B03
-      || counts40.precedencePairs40 !== 19147 // FULLREAD recount exact
+      || counts40.movableGroups40 !== 5996 // CONFIRM9 C25+59 recount exact (6060-11-53: ban rather/to/so-main + to-complement catenative groups, bound so-that/rather-continuation)
+      || counts40.precedencePairs40 !== 19027 // CONFIRM9 C25+59 recount exact (19147-2-118)
       || counts40.recordVocab40 < 7376
-      || counts40.finalForms41 !== 6188 // FULLREAD recount exact
-      || counts40.initialForms42 !== 6259 // FULLREAD recount exact
-      || counts40.medialForms42 !== 3850 // FULLREAD recount exact
+      || counts40.finalForms41 !== 6128 // CONFIRM9 C25+59 recount exact (6188-7-53)
+      || counts40.initialForms42 !== 6199 // CONFIRM9 C25+59 recount exact (6259-7-53)
+      || counts40.medialForms42 !== 3790 // CONFIRM9 C25+59 recount exact (3850-7-53)
       || counts40.substitutionTests42 < 108
       || counts40.guidedStances42 !== 2
       || counts40.severedCoord41 !== 0
@@ -11340,7 +11346,8 @@ assert.equal(deriveRelation({
   assert.equal(label42(
     'advertising increases demand for [nội dung] people do not really need.',
     'advertising increases demand for products people do not really need.'),
-    'danh từ đầu cụm tân ngữ', 'reopen6 products đầu cụm tân ngữ')
+    // CONFIRM9 C18: products là đầu cụm sau for, không tân ngữ
+    'danh từ đầu cụm sau giới từ', 'reopen6 products đầu cụm sau giới từ')
   assert.equal(label42(
     'because [nội dung] risks and living circumstances differ.',
     'because disease risks and living circumstances differ.'),
@@ -12531,11 +12538,15 @@ assert.equal(deriveRelation({
     // derivation + 61-record frame-override audit (106 slot
     // label diffs vs pre-audit derivation, stratified sample
     // hand-read; broad 570-diff version rejected for overreach).
+    // CONFIRM9 C18 recount: 215 slot diffs hand-read (complement/
+    // appositive/subject-object/PP/modifier), đồng vị label mới 3.
     const expectedLabels46 = {
-      'trạng ngữ': 188, 'danh từ đầu cụm chủ ngữ': 3004,
-      'danh từ đầu cụm tân ngữ': 2839, 'danh từ bổ nghĩa': 1555,
-      'danh từ đầu cụm sau giới từ': 3296,
-      'tính từ bổ ngữ': 69, 'tính từ bổ nghĩa': 1799,
+      'trạng ngữ': 191, 'danh từ đầu cụm chủ ngữ': 3031,
+      'danh từ đầu cụm tân ngữ': 2672, 'danh từ bổ nghĩa': 1613,
+      'danh từ đầu cụm sau giới từ': 3342,
+      'tính từ bổ ngữ': 70, 'tính từ bổ nghĩa': 1809,
+      'danh từ đầu cụm bổ ngữ': 267,
+      'danh từ đầu cụm đồng vị': 3,
     }
     for (const [labelName46, count46]
         of Object.entries(expectedLabels46)) {
@@ -12619,7 +12630,6 @@ assert.equal(deriveRelation({
       '2026/de35/integrated/body1/primary/b1_six_p_detail',
       '2026/de35/view_a_stronger/body2/primary/b2_six_p_detail',
       '2026/de35/view_b_stronger/body1/primary/b1_six_p_detail',
-      '2026/de90/largely_disagree/conclusion/-/conclusion',
       '2026/de114/default/intro/-/intro1',
       '2026/de114/default/body2/primary/b2_six_p_detail',
     ])
@@ -12756,7 +12766,7 @@ assert.equal(deriveRelation({
         }
       })
     }
-    if (r4.chips !== 2924) r4.chipBad++ // FULLREAD recount exact after C chip derivation: 3985->2924 (chips only where slot role is chip-eligible under C labels)
+    if (r4.chips !== 2938) r4.chipBad++ // CONFIRM9 C18 recount exact: 2924->2938 (215 label diffs, chip-eligible roles recount)
     const order47 = (key47, orderIds47) => {
       const record47 = overlay.records[key47]
       const part47 = assemblySentenceParts(record47.assembly,
@@ -13313,6 +13323,10 @@ for (const [script, args] of [
   // guards/pins live in the JS blocks above.
   ['fix/reopen8_source.py', ['--check']],
   ['fix/reopen8_sync.py', ['--check']],
+  // CONFIRM9FIX C28 guards: cue fragment (transitive object cut
+  // + quantified-time/constituent cut) 48 edits/153 copies, old
+  // cue absent at anchor, new cue copy pins, candidate pool pin.
+  ['fix/confirm9_c28.py', ['--check']],
 ]) {
   try {
     const out = execFileSync('python3', [script, ...args],
@@ -13355,6 +13369,74 @@ const mask=(text,en,ans)=>maskClozeAnswers(text,{span:{start:en.indexOf(ans),end
 assert.equal(mask('[nội dung] to reliable [danh từ đầu cụm sau giới từ] enables people.','Access to reliable information enables people.','reliable information'),'[nội dung] to ____ enables people.')
 assert.equal(mask('More [trạng ngữ], traditional games offer benefits.','More importantly, traditional games offer benefits.','More importantly'),'____, traditional games offer benefits.')
 assert.equal(mask('At the same [danh từ đầu cụm sau giới từ], reading lists are longer.','At the same time, reading lists are longer.','At the same time'),'____, reading lists are longer.')
+// REOPEN C24 (confirm9-D): partial/ordinal từng che sai span, lộ đáp
+// án khi phần của biến thể đứng cạnh placeholder không thuộc span.
+const maskVar=(text,en,ans,answers)=>maskClozeAnswers(text,{span:{start:en.indexOf(ans),end:en.indexOf(ans)+ans.length,text:ans},answers},{en,targetOrdinal:true})
+assert.equal(maskVar('Admittedly, competent adults should have some [danh từ đầu cụm tân ngữ · ô 1] to accept informed personal [nội dung · ô 2].','Admittedly, competent adults should have some freedom to accept informed personal risk.','Admittedly',['Admittedly','To be fair','Granted']),'____, competent adults should have some [danh từ đầu cụm tân ngữ · ô 1] to accept informed personal [nội dung · ô 2].','C24 de49 variant-to')
+assert.equal(maskVar('Schools should build awareness embedded within existing [danh từ đầu cụm sau giới từ · ô 2] rather than a separate subject.','Schools should build awareness embedded within existing lessons rather than a separate subject.','rather than',['rather than','instead of']),'Schools should build awareness embedded within existing [danh từ đầu cụm sau giới từ · ô 2] ____ a separate subject.','C24 de138 placeholder-rather')
+assert.equal(maskVar('The child can come to regard a problem as a threat rather than a normal [nội dung · ô 4] of training.','The child can come to regard a problem as a threat rather than a normal part of training.','rather than',['rather than','instead of']),'The child can come to regard a problem as a threat ____ a normal [nội dung · ô 4] of training.','C24 de33 variant-of')
+assert.equal(maskVar('For example, a [nội dung · ô 1] given separate bins for [danh từ đầu cụm sau giới từ · ô 2], plastic and waste can sort its rubbish.','For example, a school given separate bins for paper, plastic and waste can sort its rubbish.','For example',['For example','For instance','To illustrate']),'____, a [nội dung · ô 1] given separate bins for [danh từ đầu cụm sau giới từ · ô 2], plastic and waste can sort its rubbish.','C24 for-placeholder spurious')
+assert.equal(maskVar('Prisons often focus on punishment rather than [nội dung · ô 1].','Prisons often focus on punishment rather than rehabilitation.','rather than',['rather than','instead of']),'Prisons often focus on punishment ____ [nội dung · ô 1].','C24 than-placeholder')
+assert.equal(maskVar('Some [nội dung] that people should keep everything they earn.','Some argue that people should keep everything they earn.','argue',['argue','contend','maintain','claim']),'Some [nội dung] that people should keep everything they earn.','C24 span inside placeholder: no leak, no blank')
+// Guard toàn corpus: khung learner thấy (normalizeFrame + đánh số ô)
+// che đúng vùng span — vùng che là nguyên đáp án, hoặc placeholder +
+// phần đầu/cuối của span khi span bị ô cắt; không đáp án/biến thể
+// nào còn nguyên văn trong khung đã che; 0 chỗ trống chỉ khi span
+// nằm trọn trong placeholder.
+if (overlay) {
+  const countsC24 = { clozeFrame: 0, exact: 0, placeholderLiteral: 0,
+    insidePlaceholder: 0, unaligned: 0, wrongRegion: 0, leak: 0,
+    blankBad: 0 }
+  const normC24 = s => String(s || '').toLowerCase()
+    .replace(/\s+/g, ' ').trim().replace(/[.,;:!?]+$/, '')
+  for (const rec of Object.values(overlay.records)) {
+    const en = rec.corrected?.en || ''
+    const cloze = rec.cloze && spanIsSafe(en, rec.cloze.span)
+      && !/[.!?]$/.test(rec.cloze.span?.text || '') ? rec.cloze : null
+    if (!cloze || !rec.frame) continue
+    const frame = normalizeFrame(rec.frame, en)
+    if (!frame?.pattern) continue
+    countsC24.clozeFrame++
+    const frameText = numberedFramePattern(frame)
+    const masked = maskClozeAnswers(frameText, cloze,
+      { en, targetOrdinal: true })
+    const info = clozeFrameMaskInfo(frameText, cloze, en)
+    if (!info || info.masked !== masked) { countsC24.unaligned++; continue }
+    const blanks = (masked.match(/____/g) || []).length
+    const answers = clozeAnswers(cloze, en)
+    if (!info.region) {
+      if (info.insidePlaceholder && blanks === 0) {
+        countsC24.insidePlaceholder++
+      } else countsC24.blankBad++
+    } else if (blanks !== 1) countsC24.blankBad++
+    else if (answers.some(a => normC24(a) === normC24(info.region))) {
+      countsC24.exact++
+    } else if (/\[[^\]]+\]/.test(info.region)) {
+      const lit = info.region.replace(/\[[^\]]+\]/g, ' ').trim()
+        .split(/\s+/).filter(Boolean).map(w => w.toLowerCase())
+      const sw = normC24(cloze.span.text).split(' ')
+      const isPrefix = lit.every((w, i) => sw[i] === w)
+      const isSuffix = lit.every((w, i) => sw[sw.length - lit.length + i] === w)
+      const phFirst = /^\s*\[/.test(info.region)
+      const phLast = /\]\s*$/.test(info.region)
+      if ((isPrefix && phLast) || (isSuffix && phFirst) || !lit.length) {
+        countsC24.placeholderLiteral++
+      } else countsC24.wrongRegion++
+    } else countsC24.wrongRegion++
+    for (const a of answers) {
+      const escA = a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      if (new RegExp(`(?<![\\p{L}'’-])${escA}(?![\\p{L}'’-])`, 'iu')
+          .test(masked)) { countsC24.leak++; break }
+    }
+  }
+  if (countsC24.unaligned || countsC24.wrongRegion || countsC24.leak
+      || countsC24.blankBad
+      || countsC24.exact + countsC24.placeholderLiteral
+        + countsC24.insidePlaceholder !== countsC24.clozeFrame) {
+    fail(`reopen C24 masked-frame guard ${JSON.stringify(countsC24)}`)
+  }
+  console.log('reopen C24 masked-frame guard:', countsC24)
+}
 // C18/C19/C20 positive + negative overreach guards
 assert.equal(label('However, I believe [nội dung] and [danh từ bổ nghĩa] trends reflect imitation.','However, I believe consumer and fashion trends reflect imitation.'),'danh từ bổ nghĩa')
 assert.equal(label('Many people now feel [nội dung] or anxious during communication.','Many people now feel awkward or anxious during communication.'),'tính từ bổ ngữ')
@@ -13368,6 +13450,247 @@ assert.equal(label('The policy helps [tính từ bổ nghĩa] managers decide.',
 assert.equal(label('Schools teach young [danh từ đầu cụm tân ngữ] ways to cope.','Schools teach young people ways to cope.'),'danh từ đầu cụm tân ngữ')
 assert.equal(label('Even when the content [danh từ đầu cụm chủ ngữ] is harmless, sleep matters.','Even when the content itself is harmless, sleep matters.'),'nội dung')
 assert.notEqual(label('Those who hold the second [nội dung] maintain the policy.','Those who hold the second view maintain the policy.'),'động từ chính')
+// CONFIRM9 C18 reopen guards: subject complement / appositive /
+// subject-object label (de84 responsibility, de14 access,
+// de111 authority + same-shape corpus positives/negatives)
+assert.equal(label('Some parents believe [nội dung] management is a family [nội dung] because spending habits are closely connected to household values.','Some parents believe money management is a family responsibility because spending habits are closely connected to household values.',1),'danh từ đầu cụm bổ ngữ','CONFIRM9 C18 responsibility subject complement')
+assert.equal(label('However, I believe the benefits of [nội dung] gardens, especially better [nội dung] to fresh [nội dung] and stronger social [nội dung], outweigh these drawbacks.','However, I believe the benefits of community gardens, especially better access to fresh food and stronger social cohesion, outweigh these drawbacks.',1),'danh từ đầu cụm đồng vị','CONFIRM9 C18 access appositive')
+assert.equal(label('A transport [nội dung] can coordinate routes and timetables so that several neighbourhoods have a usable [nội dung].','A transport authority can coordinate routes and timetables so that several neighbourhoods have a usable connection.',0),'danh từ đầu cụm chủ ngữ','CONFIRM9 C18 authority subject')
+assert.equal(label('Subjects such as [nội dung], history, and [nội dung] develop critical thinking.','Subjects such as literature, history, and philosophy develop critical thinking.',1),'danh từ đầu cụm sau giới từ','CONFIRM9 C18 such-as list head PP')
+assert.equal(label('Messages, forms and [nội dung] can now be typed, edited, copied and shared instantly.','Messages, forms and documents can now be typed, edited, copied and shared instantly.',0),'danh từ đầu cụm chủ ngữ','CONFIRM9 C18 coordinated subject documents')
+assert.equal(label('Changes in [nội dung] and [nội dung] can disrupt breeding seasons.','Changes in rainfall and temperature can disrupt breeding seasons.',1),'danh từ đầu cụm sau giới từ','CONFIRM9 C18 coordinated PP temperature')
+assert.equal(label('[nội dung] as the [nội dung] protects the public from violent offenders.','Custody as the default protects the public from violent offenders.',1),'danh từ đầu cụm bổ ngữ','CONFIRM9 C18 as-complement default')
+assert.equal(label('This makes traditional games a stronger [nội dung] for development.','This makes traditional games a stronger foundation for development.',0),'danh từ đầu cụm bổ ngữ','CONFIRM9 C18 object complement foundation')
+assert.equal(label('For news publishers, advertising [nội dung] may help cover reporting and [nội dung] costs.','For news publishers, advertising revenue may help cover reporting and website costs.',1),'danh từ bổ nghĩa','CONFIRM9 C18 modifier website costs')
+assert.equal(label('A [nội dung] may discover that homes near a growing employment [nội dung] are becoming too expensive to rent.','A worker may discover that homes near a growing employment centre are becoming too expensive to rent.',1),'danh từ đầu cụm sau giới từ','CONFIRM9 C18 PP centre')
+assert.equal(label('Although sharing personal [nội dung] makes online services convenient, I consider the current trend mainly negative.','Although sharing personal data makes online services convenient, I consider the current trend mainly negative.',0),'danh từ đầu cụm tân ngữ','CONFIRM9 C18 gerund object data stays object')
+assert.equal(label('On balance, better [nội dung] to fresh [nội dung] and stronger community bonding outweigh the drawbacks.','On balance, better access to fresh food and stronger community bonding outweigh the drawbacks.',0),'danh từ đầu cụm chủ ngữ','CONFIRM9 C18 sentence-initial access stays subject')
+assert.equal(label('It is argued that, as more and more [nội dung] use mobile phones and computers, they are losing the ability to communicate.','It is argued that, as more and more people use mobile phones and computers, they are losing the ability to communicate.',0),'danh từ đầu cụm chủ ngữ','CONFIRM9 C18 people use stays subject')
+assert.equal(label('It is indispensable because expanding [nội dung] creates employment.','It is indispensable because expanding production creates employment.',0),'danh từ đầu cụm tân ngữ','CONFIRM9 C18 expanding production stays object')
+assert.equal(label('Whether everyone owned a [nội dung], a television and a [nội dung] would outweigh the advantages remains a subject of debate.','Whether everyone owned a car, a television and a refrigerator would outweigh the advantages remains a subject of debate.',1),'danh từ đầu cụm tân ngữ','CONFIRM9 C18 owned refrigerator stays object')
+}
+
+/* CONFIRM9 C25 guards: rather-than/so-that tách động từ khỏi bổ ngữ.
+   Ca đặt tên confirmation9 D #31/#33/#41 + quét toàn corpus cùng hình;
+   negative control fronting rather/so tự nhiên phải giữ nguyên (C26). */
+{
+  const asmC25 = (pairs, groups = []) => ({
+    chunks: pairs.map(([role, text], i) =>
+      ({ id: `c${i + 1}`, role, text })),
+    precedence: [],
+    movable: groups.map(ids => ({ ids, variants:
+      Object.fromEntries(ids.map(id => {
+        const t = pairs[Number(id.slice(1)) - 1][1]
+          .replace(/[.,;]\s*$/, '')
+        return [id, {
+          initial: `${t.charAt(0).toUpperCase()}${t.slice(1)},`,
+          medial: `${t.charAt(0).toLowerCase()}${t.slice(1)},`,
+          final: `${t.charAt(0).toLowerCase()}${t.slice(1)}` }]
+      })) })),
+    equivalent: [] })
+  const okC25 = (name, a, order, exp) =>
+    assert.equal(checkAssemblyOrder(a, order).ok, exp, name)
+  // de128-2026: displace treo khi rather-than lên đầu.
+  let a = asmC25([['subject_np', 'technology'],
+    ['verb_phrase', 'also creates'],
+    ['complement', 'new forms of crime'],
+    ['verb_phrase', 'and can displace'],
+    ['adverbial', 'rather than eliminate offending.']], [['c5']])
+  okC25('C25 de128 rather fronted strands displace', a,
+    ['c5', 'c1', 'c2', 'c3', 'c4'], false)
+  okC25('C25 de128 original', a,
+    ['c1', 'c2', 'c3', 'c4', 'c5'], true)
+  // de33-2026: come + to-regard bổ ngữ + rather-than tương phản.
+  a = asmC25([['subject_np', 'The child'],
+    ['verb_phrase', 'can then come'],
+    ['adverbial',
+      'to regard reporting a problem as a threat to participation'],
+    ['adverbial', 'rather than a normal part of training.']],
+    [['c3'], ['c4']])
+  okC25('C25 de33 rather wedged come/to-regard', a,
+    ['c1', 'c2', 'c4', 'c3'], false)
+  okC25('C25 de33 to-regard fronted strands come', a,
+    ['c3', 'c4', 'c1', 'c2'], false)
+  okC25('C25 de33 rather fronted natural', a,
+    ['c4', 'c1', 'c2', 'c3'], true)
+  // de3-2026: so-that workers know + when bổ ngữ phải bound.
+  a = asmC25([['subject_np', 'A supervisor'],
+    ['verb_phrase', 'can arrange'], ['complement', 'cover'],
+    ['subordinate_clause', 'so that workers know'],
+    ['subordinate_clause',
+      'when they will be able to take a meal break.']], [['c5']])
+  okC25('C25 de3 bound so-that+when fronted', a,
+    ['c4', 'c5', 'c1', 'c2', 'c3'], true)
+  okC25('C25 de3 when alone strands know', a,
+    ['c5', 'c1', 'c2', 'c3', 'c4'], false)
+  okC25('C25 de3 when medial strands know', a,
+    ['c1', 'c2', 'c3', 'c5', 'c4'], false)
+  // de22-2025/de98-2025: rather-than + chunk tiếp nối bound.
+  a = asmC25([['subject_np', 'A custodial sentence'],
+    ['verb_phrase', 'also gives'],
+    ['complement', "authorities time to assess each offender's risk"],
+    ['verb_phrase', 'and plan supervised release,'],
+    ['adverbial', 'rather than returning any offender,'],
+    ['adverbial',
+      'including a dangerous one, to the community with no controls in place.']],
+    [['c5'], ['c6']])
+  okC25('C25 de22 bound rather+including fronted', a,
+    ['c5', 'c6', 'c1', 'c2', 'c3', 'c4'], true)
+  okC25('C25 de22 rather alone strands including', a,
+    ['c5', 'c1', 'c2', 'c3', 'c4', 'c6'], false)
+  okC25('C25 de22 including alone', a,
+    ['c6', 'c1', 'c2', 'c3', 'c4', 'c5'], false)
+  // de46-2025/de96-2026: rather-than nuốt mệnh đề chính so/and.
+  a = asmC25([['subject_np', 'Technology'],
+    ['verb_phrase', 'has changed'],
+    ['adverbial',
+      'rather than simply reduced crime, so effective policy must preserve its preventive benefits'],
+    ['adverbial',
+      'while strengthening protection and enforcement against cybercrime.']],
+    [['c3'], ['c4']])
+  okC25('C25 de46 rather+so-main fronted', a,
+    ['c3', 'c1', 'c2', 'c4'], false)
+  okC25('C25 de46 while fronted natural', a,
+    ['c4', 'c1', 'c2', 'c3'], true)
+  a = asmC25([['subject_np', 'Species loss'],
+    ['verb_phrase', 'is'],
+    ['complement', 'the main environmental problem'],
+    ['subordinate_clause',
+      'because ecosystems depend on interacting organisms'],
+    ['adverbial',
+      'rather than isolated species, and extinction permanently removes part of that web.']],
+    [['c4'], ['c5']])
+  okC25('C25 de96 rather+and-main fronted', a,
+    ['c5', 'c1', 'c2', 'c3', 'c4'], false)
+  // de57-2025: rather-than chen giữa rest và with-bổ ngữ.
+  a = asmC25([
+    ['subject_np', 'Responsibility for solving environmental problems'],
+    ['verb_phrase', 'should rest'],
+    ['prepositional_phrase', 'with a single international organisation'],
+    ['adverbial', 'rather than with each national government,'],
+    ['subordinate_clause',
+      'because cross-border problems need one body to coordinate action.']],
+    [['c3'], ['c4'], ['c5']])
+  okC25('C25 de57 rather wedged rest/with', a,
+    ['c1', 'c2', 'c4', 'c3', 'c5'], false)
+  okC25('C25 de57 rather fronted natural', a,
+    ['c4', 'c5', 'c1', 'c2', 'c3'], true)
+  // de61-2026: it is suggested + so-that kề nhau treo that.
+  a = asmC25([['subject_np', 'Parents,'],
+    ['main_clause', 'it is suggested,'],
+    ['verb_phrase', 'should attend a parenting course every year'],
+    ['subordinate_clause',
+      'so that family life remains happy for children.']],
+    [['c2'], ['c4']])
+  okC25('C25 de61 suggested that so-that', a,
+    ['c2', 'c4', 'c1', 'c3'], false)
+  okC25('C25 de61 suggested before so-that final', a,
+    ['c1', 'c3', 'c2', 'c4'], false)
+  okC25('C25 de61 so-that fronted natural', a,
+    ['c4', 'c1', 'c2', 'c3'], true)
+  okC25('C25 de61 suggested fronted natural', a,
+    ['c2', 'c1', 'c3', 'c4'], true)
+  // de82-2026: because chen trước rather-than mang động từ chính.
+  a = asmC25([
+    ['concession_clause',
+      'Although unmanaged growth can worsen congestion,'],
+    ['subject_np', 'I'],
+    ['verb_phrase',
+      'largely agree that encouraging people to live in cities'],
+    ['adverbial',
+      'rather than suburbs or the countryside is the best way to tackle traffic and transport problems,'],
+    ['subordinate_clause',
+      'because shorter distances and higher density make walking, cycling and frequent services practical for more people than any alternative.']],
+    [['c1'], ['c4'], ['c5']])
+  okC25('C25 de82 because wedged before rather+is', a,
+    ['c2', 'c3', 'c5', 'c4', 'c1'], false)
+  okC25('C25 de82 because fronted natural', a,
+    ['c5', 'c1', 'c2', 'c3', 'c4'], true)
+  // de56-2025: because nuốt mệnh đề chính trước argue that.
+  a = asmC25([['main_clause', 'Some people argue that,'],
+    ['subordinate_clause',
+      'because postgraduate research budgets are limited, governments should fund only scientific research'],
+    ['adverbial',
+      'rather than disciplines they consider less useful.']],
+    [['c2']])
+  okC25('C25 de56 because-main before argue that', a,
+    ['c2', 'c1', 'c3'], false)
+  okC25('C25 de56 rather fronted in that-clause natural', a,
+    ['c1', 'c3', 'c2'], true)
+  // Negative control C26: fronting rather/so tự nhiên giữ nguyên.
+  a = asmC25([
+    ['subject_np', 'A comprehensive environmental strategy'],
+    ['verb_phrase', 'should address'],
+    ['complement', 'both transport sectors'],
+    ['adverbial', 'rather than singling out one.']], [['c4']])
+  okC25('C25 neg rather-Ving fronted', a,
+    ['c4', 'c1', 'c2', 'c3'], true)
+  a = asmC25([['subject_np', 'Local growers'],
+    ['verb_phrase', 'could combine'],
+    ['complement', 'their deliveries'],
+    ['subordinate_clause',
+      'so that a supermarket receives a regular quantity through a single distribution point.']],
+    [['c4']])
+  okC25('C25 neg so-that complete fronted', a,
+    ['c4', 'c1', 'c2', 'c3'], true)
+  a = asmC25([['subject_np', 'Sport'], ['verb_phrase', 'is'],
+    ['complement', 'sometimes viewed as a distraction'],
+    ['adverbial',
+      'rather than a meaningful contribution to societal progress.']],
+    [['c4']])
+  okC25('C25 neg rather-NP viewed-as fronted', a,
+    ['c4', 'c1', 'c2', 'c3'], true)
+  // CONFIRM9 C25 mở rộng: 59 part to-infinitive sau VP không
+  // rather/so đọc tay — 53 bổ ngữ catenative ban movable +
+  // giữ kề VP–to, 6 adjunct mục đích giữ fronting tự nhiên.
+  a = asmC25([['subject_np', 'people in large cities nowadays'],
+    ['verb_phrase', 'tend'],
+    ['adverbial', 'to live alone or in small family units,'],
+    ['adverbial',
+      'instead of sharing a home with several generations.']],
+    [['c3'], ['c4']])
+  okC25('C25-59 tend to-complement fronted strands tend', a,
+    ['c3', 'c1', 'c2', 'c4'], false)
+  okC25('C25-59 tend original', a,
+    ['c1', 'c2', 'c3', 'c4'], true)
+  a = asmC25([['subject_np', 'individuals'],
+    ['verb_phrase', 'struggle'],
+    ['adverbial', 'to meet basic needs such as housing,'],
+    ['relative_clause',
+      'which can be far more damaging than job dissatisfaction.']],
+    [['c3']])
+  okC25('C25-59 which-relative wedged struggle|which|to-meet', a,
+    ['c1', 'c2', 'c4', 'c3'], false)
+  a = asmC25([['linker', 'For example,'],
+    ['subject_np', 'one household'],
+    ['verb_phrase', 'may want'],
+    ['adverbial', 'to travel frequently.']], [['c1']])
+  okC25('C25-59 neg for-example parenthetical want|for example|to',
+    a, ['c2', 'c3', 'c1', 'c4'], true)
+  a = asmC25([['subject_np', 'students'],
+    ['verb_phrase', 'learn'],
+    ['adverbial', 'to analyse information'],
+    ['verb_phrase', 'and distinguish between facts and fake news.']],
+    [['c3']])
+  okC25('C25-59 learn to-complement fronted changes scope', a,
+    ['c3', 'c1', 'c2', 'c4'], false)
+  a = asmC25([['subject_np', 'Several organisations'],
+    ['verb_phrase', 'may compete'],
+    ['adverbial', 'to recruit someone with experience.']],
+    [['c3']])
+  okC25('C25-59 neg compete purpose fronted natural', a,
+    ['c3', 'c1', 'c2'], true)
+  a = asmC25([['linker', 'For example,'],
+    ['subject_np',
+      'a student who spends a year travelling'],
+    ['verb_phrase', 'may return'],
+    ['adverbial',
+      'to find former classmates already in their second year,'],
+    ['adverbial', 'while still facing a full degree ahead.']],
+    [['c1'], ['c4'], ['c5']])
+  okC25('C25-59 neg return purpose fronted natural', a,
+    ['c1', 'c4', 'c5', 'c2', 'c3'], true)
+  console.log('confirm9 C25 guards: OK')
 }
 
 for (const message of warnings.slice(0, 20)) console.log('warning:', message)

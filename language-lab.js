@@ -3300,7 +3300,9 @@ const FR_HEAD_NOUN = new Set(["ability", "abuse", "access", "activity", "actor",
 
 ;['monitor','resist','emphasise','emphasize','manipulate','happen','smile','eat','drink','sleep','walk','run','sit','stand','speak','listen','watch','play','live','die','arrive','leave','come','go'].forEach(w => FR_BASE.add(w))
 ;['solar','senior','junior','pick-up','lower-emission','adult','pure','mature','everyday','safe','insecure','independent','large'].forEach(w => FR_NOUN_MOD.delete(w))
-FR_NOUN_MOD.add('freight'); FR_NOUN_MOD.add('service'); FR_NOUN_MOD.add('root'); FR_NOUN_MOD.add('home'); FR_HEAD_NOUN.add('sentence'); FR_HEAD_NOUN.add('schools'); FR_HEAD_NOUN.add('teachers'); FR_HEAD_NOUN.add('parents'); FR_HEAD_NOUN.add('students'); FR_HEAD_NOUN.add('vehicles'); FR_HEAD_NOUN.add('vehicle'); FR_PREP.add('as')
+FR_NOUN_MOD.add('freight'); FR_NOUN_MOD.add('service'); FR_NOUN_MOD.add('root'); FR_NOUN_MOD.add('home'); FR_HEAD_NOUN.add('sentence'); FR_HEAD_NOUN.add('schools'); FR_HEAD_NOUN.add('teachers'); FR_HEAD_NOUN.add('parents'); FR_HEAD_NOUN.add('students'); FR_HEAD_NOUN.add('vehicles'); FR_HEAD_NOUN.add('vehicle'); FR_HEAD_NOUN.add('question');
+FR_HEAD_NOUN.add('questions'); FR_HEAD_NOUN.add('skills');
+FR_HEAD_NOUN.add('options'); FR_PREP.add('as')
 FR_CONF_ADJ.delete('laboratory'); FR_NOUN_MOD.add('laboratory')
 const FR_ROLE = {
   'danh từ đầu cụm chủ ngữ':'subj','cụm danh từ chủ ngữ':'subj',
@@ -3315,11 +3317,13 @@ const FR_ROLE = {
   'trạng ngữ':'adv','từ chỉ số lượng bổ nghĩa':'quant',
   'từ chỉ lượng bổ nghĩa':'quant','sở hữu cách bổ nghĩa':'poss',
   'danh từ đầu cụm sau từ sở hữu':'posshead',
+  'danh từ đầu cụm đồng vị':'app','cụm danh từ đồng vị':'app',
 }
 const FR_NEW = { subj:'danh từ đầu cụm chủ ngữ', obj:'danh từ đầu cụm tân ngữ',
   pp:'danh từ đầu cụm sau giới từ', comp:'danh từ đầu cụm bổ ngữ',
   nmod:'danh từ bổ nghĩa', amod:'tính từ bổ nghĩa', apred:'tính từ bổ ngữ',
   content:'nội dung', adv:'trạng ngữ', quant:'từ chỉ số lượng bổ nghĩa',
+  app:'danh từ đầu cụm đồng vị',
   verb:'động từ chính' }
 const frToks = t => String(t || '').toLowerCase()
   .match(/[a-z][a-z'-]*|[,;:!?.]/g) || []
@@ -3418,6 +3422,7 @@ function fullreadRelabel(display, slots, sentence, alignedActuals) {
         type: 'content' }
     }
     if (single && ['a', 'an', 'the'].includes(pw)
+        && !(frConfAdj(a) && FR_HEAD_NOUN.has(nw))
         && ['prompt', 'absorb', 'resist', 'monitor', 'impersonate',
             'label', 'acquire', 'retrieve', 'answer']
           .includes(prev[prev.length - 2] || '')) {
@@ -3502,6 +3507,21 @@ function fullreadRelabel(display, slots, sentence, alignedActuals) {
       // a verb/gerund are excluded).
       const prevHasVerb = prev.some(w => frVerbForm(w)
         && !['forecast', 'acknowledge', 'believe'].includes(w))
+      if (prev[0] === 'with' && pw === ',' && ['and','or'].includes(nw)
+          && nxt[2] === ',') {
+        return { ...slot, labelVi: 'danh từ đầu cụm sau giới từ',
+          type: 'content' }
+      }
+      if (['and', 'or'].includes(nw)
+          && (FR_NOUN_MOD.has(a) || frConfNoun(a))
+          && (FR_NOUN_MOD.has(nxt[1] || '')
+            || frConfNoun(nxt[1] || ''))
+          && ['trends','records','costs','needs','tools','networks',
+              'guides','limits','rules','programmes','services']
+            .includes(nxt[2] || '')) {
+        return { ...slot, labelVi: 'danh từ bổ nghĩa',
+          type: 'content' }
+      }
       if (['and', 'or'].includes(nw)
           && !frConfAdj(a)
           && !['solar', 'complex'].includes(a)
@@ -3820,10 +3840,8 @@ function fullreadRelabel(display, slots, sentence, alignedActuals) {
         && ['to','for'].includes(nw)
         && nxt.slice(1, 12).some(w => ['outweigh','outweighs'].includes(w)
           || frFinite(w) || FR_MODAL.has(w))
-        && (prev.slice(-4).some(w => ['particularly','especially'].includes(w))
-          || !prev.slice(-6).some(w => frVerbForm(w)
-            && !['is','are','was','were'].includes(w)))) {
-      setRole('subj', 'appositive-subject-head')
+        && prev.slice(-4).some(w => ['particularly','especially'].includes(w))) {
+      setRole('app', 'appositive-head')
     } else if (single && role === 'subj' && pw === 'the' && prev.length >= 3
         && prev[prev.length - 2] === 'as' && prev[prev.length - 3] !== ','
         && verbAfter
@@ -4349,6 +4367,614 @@ function fullreadRelabel(display, slots, sentence, alignedActuals) {
           if (['obj','nmod','pp','comp','head'].includes(role)
               || (role === 'amod' && frConfNoun(a)))
             setRole('subj', 'subject-position-head')
+        }
+      }
+    }
+    // --- CONFIRM9 C18 reopen: complement / appositive /
+    // subject<->object label role (hand-read corpus candidates;
+    // rule nominates by shape, diff hand-read before merge) ---
+    {
+      const c18Cur = FR_ROLE[label] || 'other'
+      const c18Role = ['subj','obj','pp'].includes(c18Cur)
+      const c18ClauseWords = new Set(['when','where','because','although',
+        'while','if','since','as','that','whether','who','which','why',
+        'how','but','and','or','so','yet','than','before','after',
+        'unless','whereas','though','once','whenever','wherever',
+        'however','moreover','furthermore','therefore','thus',
+        'consequently','nevertheless','nonetheless','admittedly',
+        'overall','finally','meanwhile','instead','there','here','it',
+        'they','we','he','she','you','i'])
+      const c18AdjExtra = new Set(['direct','indirect','separate',
+        'abstract','concrete','difficult','easy','simple','hard','wide',
+        'narrow','broad','large','small','big','huge','tiny','slight',
+        'mild','medium','average','steady','rapid','quick','fast','slow',
+        'sudden','deep','strong','weak','low','high','great','poor','good',
+        'bad','free','open','unique','rare','common','modern','current',
+        'recent','future','early','late','new','old','young','long','short',
+        'main','major','minor','central','basic','essential','necessary',
+        'sufficient','adequate','proper','appropriate','suitable',
+        'available','accessible','affordable','reliable','effective',
+        'efficient','successful','popular','important','valuable','useful',
+        'helpful','harmful','dangerous','serious','severe','extreme',
+        'intense','vital','crucial','critical','likely','unlikely',
+        'possible','impossible','private','public','personal','social',
+        'economic','political','cultural','historical','natural','physical',
+        'mental','emotional','financial','commercial','industrial',
+        'environmental','international','national','local','global',
+        'traditional','formal','informal','official','legal','moral',
+        'ethical','religious','intellectual','academic','scientific',
+        'technical','practical','theoretical','specific','general',
+        'particular','certain','real','true','actual','genuine',
+        'significant','substantial','considerable','key','chief',
+        'principal','primary','sole','only','same','other','another',
+        'further','additional','equal','full','complete','total','overall',
+        'limited','restricted','unequal','higher','lower','greater',
+        'better','more','most','much','many','several','few','little',
+        'less','least','enough','all','both','either','neither','such',
+        'voluntary','reliable','artificial','separate','direct'])
+      const c18SegNP = seg => {
+        if (!seg.length || seg.length > 5) return false
+        let detSeen = false
+        for (let k = 0; k < seg.length; k++) {
+          const w = seg[k]
+          if (FR_PREP.has(w) || FR_AUX.has(w) || FR_MODAL.has(w)
+              || FR_SUBORD.has(w) || FR_CONJ.has(w) || FR_PRON.has(w)
+              || ',;:!?'.includes(w)) return false
+          if (FR_DET.has(w) || FR_QUANT.has(w)) {
+            if (detSeen) return false
+            if (k > 0 && !(k === 1 && ['only','all','both','more','most',
+                'less','fewer','such'].includes(seg[0]))) return false
+            detSeen = true; continue
+          }
+          if (w.endsWith('ing')) {
+            // participle modifier only: "continuing local [services]";
+            // gerund governing object ("expanding the [economy] is",
+            // "only expanding [production] creates") is not an NP seg
+            if (!(['continuing','existing','remaining'].includes(w)
+                && k === 0 && seg.length >= 2
+                && (frAdj(seg[1]) || FR_NOUN_MOD.has(seg[1])))) return false
+            continue
+          }
+          if (c18AdjExtra.has(w)) continue
+          if (frVerbForm(w) && !FR_NOUN_MOD.has(w) && !frAdj(w)
+              && !(k > 0 && (FR_DET.has(seg[k - 1]) || frAdj(seg[k - 1])
+                || c18AdjExtra.has(seg[k - 1])
+                || FR_QUANT.has(seg[k - 1])))) return false
+        }
+        return true
+      }
+      const c18Boundary = words => {
+        let start = 0
+        words.forEach((w, j) => {
+          if ([',',';',':','.','because','although','while','when','if',
+              'since','that','whether','who','which','where','why','how',
+              'but','so','yet','than','before','after','unless','whereas',
+              'though','once','whenever'].includes(w)) start = j + 1
+        })
+        return start
+      }
+      const c18ModRole = () => ((frConfAdj(a) && !frConfNoun(a))
+        || ['short-term','long-term','entry-level','high-quality',
+            'low-income','face-to-face'].includes(a))
+        ? 'amod' : 'nmod'
+      let c18Done = false
+      const c18Set = (r, w) => { setRole(r, w); c18Done = true }
+      if (single && c18Role) {
+        const tailStr = prev.join(' ')
+        // Appositive elaboration: ", especially/particularly/namely
+        // better [access] to ..., outweigh ..."
+        if (/(^|,\s*)(especially|particularly|namely|in particular)\s+(?!(for|with|in|on|at|by|from|to|where|when|if|because|although|while|since|as|that|who|which)\s)([a-z-]+\s+){0,2}$/.test(tailStr + ' ')
+            && prev.includes(',')
+            && (FR_PREP.has(nw) || ['and','or',','].includes(nw))) {
+          c18Set('app', 'confirm9-appositive-head')
+        // such as list head (incl. later conjuncts): PP convention
+        } else if (tailStr.includes('such as')) {
+          const si = tailStr.lastIndexOf('such as')
+          const between = frToks(tailStr.slice(si + 7))
+          if (between.length <= 8
+              && !between.some(w => frFinite(w) || FR_MODAL.has(w)
+                || FR_SUBORD.has(w)
+                || ['so','that','but','yet','however','therefore'].includes(w))
+              && !between.some((w, k) => k > 0 && between[k - 1] === ','
+                && ['a','an','the'].includes(w))
+              && nxt.slice(0, 10).some(w => frFinite(w)
+                || FR_MODAL.has(w) || w === ','
+                || (FR_BASE.has(w) && between.includes('and')))) {
+            c18Set('pp', 'confirm9-such-as-head')
+          }
+        }
+        // Copula / linking-verb subject complement:
+        // "is a family [responsibility]", "remain a family [...]",
+        // "is mainly a business [risk]", "is a powerful work
+        // [motivation]". Modifier before a head noun stays modifier
+        // ("is a [bus] ride").
+        if (!c18Done) {
+          const copula = new Set(['be','is','are','was','were','become',
+            'becomes','became','remain','remains','remained','seem',
+            'seems','seemed','stay','stays','stayed'])
+          for (let j = prev.length - 1; j >= Math.max(0, prev.length - 6); j--) {
+            const w = prev[j]
+            if (copula.has(w)) {
+              const between = prev.slice(j + 1)
+              const detCount = between.filter(x =>
+                ['a','an','the'].includes(x)).length
+              if (between.length >= 1 && between.length <= 4
+                  && detCount === 1
+                  && !(between.length && FR_DET.has(between[between.length - 1])
+                    && between.length > 1 && !frAdj(between[between.length - 2] || ''))
+                  && between.every(x => (FR_DET.has(x) || frAdj(x)
+                    || FR_NOUN_MOD.has(x) || FR_QUANT.has(x)
+                    || FR_ADV.has(x) || x.endsWith('ly')
+                    || c18AdjExtra.has(x))
+                    && !['that','this','these','those','whether','who',
+                        'which','when','where','why','how'].includes(x))
+                  && !(j > 0 && prev[j - 1] === 'there')
+                  && !FR_PREP.has(pw)) {
+                if (modifierCapable && (headAfter
+                    || FR_HEAD_NOUN.has(nw)
+                    || ['ride','trends','records','costs','needs','tools',
+                        'networks','guides','limits','rules','programmes',
+                        'services','facilities','areas','systems','routines']
+                      .includes(nw))) {
+                  c18Set(c18ModRole(), 'confirm9-copula-modifier')
+                } else {
+                  c18Set('comp', 'confirm9-copula-complement')
+                }
+              }
+              break
+            }
+            if (FR_PREP.has(w) || ',;:.'.includes(w)) break
+          }
+        }
+        // as-complement: treat/regard/serve/act ... as + NP head;
+        // "Custody as the [default] protects ...";
+        // "missed school as a [child] could ..."
+        if (!c18Done && c18Cur !== 'pp') {
+          const m = (tailStr + ' ').match(/\bas\s+((?:a|an|the)\s+)?([a-z-]+\s+){0,2}$/)
+          if (m && !tailStr.endsWith('such as')
+              && !/\b(same|useful|important|effective|long|much|many|well|soon|far|early|late)\s+as\s/.test(tailStr.slice(-40))) {
+            const preAs = frToks(tailStr.slice(0, m.index))
+            const preWord = preAs[preAs.length - 1] || ''
+            const treatVerb = preAs.slice(-6).some(w =>
+              ['treat','treats','treated','regard','regards','regarded',
+               'see','sees','saw','view','views','viewed','describe',
+               'describes','described','classify','classifies','serve',
+               'serves','served','act','acts','acted','function',
+               'functions'].includes(w))
+            const noFiniteBefore = !preAs.slice(c18Boundary(preAs))
+              .some(w => frFinite(w) || FR_MODAL.has(w))
+            if (preWord && !c18ClauseWords.has(preWord) && preWord !== ','
+                && (treatVerb || noFiniteBefore
+                  || (['a','an'].includes(m[1]?.trim())
+                    && FR_MODAL.has(nw)))) {
+              if (modifierCapable && (headAfter || FR_HEAD_NOUN.has(nw)
+                    || ['guides','trends','records','costs','needs','tools',
+                        'networks','limits','rules','programmes','services']
+                      .includes(nw))) {
+                c18Set(c18ModRole(), 'confirm9-as-modifier')
+              } else {
+                c18Set('comp', 'confirm9-as-complement')
+              }
+            }
+          }
+        }
+        // Object complement: make/consider + NP + det/adj + head
+        // ("makes traditional games a stronger [foundation]",
+        // "consider robots an important [part] of ...")
+        if (!c18Done && c18Cur === 'obj') {
+          const tail = prev.slice(-10)
+          for (let j = tail.length - 1; j >= 0; j--) {
+            if (['make','makes','made','making','consider','considers',
+                'considered','deem','deems','call','calls','called']
+                .includes(tail[j])) {
+              const between = tail.slice(j + 1)
+              if (between.length >= 3
+                  && ['a','an','the'].includes(between[between.length - 2]
+                    || between[between.length - 1])
+                  && !between.some(w => FR_PREP.has(w) || frFinite(w)
+                    || frVerbForm(w) || ',;:.'.includes(w))) {
+                c18Set('comp', 'confirm9-object-complement')
+              }
+              break
+            }
+          }
+        }
+        // Coordinated PP head: "in rainfall and [temperature] can",
+        // "for stadiums and [infrastructure] may",
+        // "between high school and [university] can"
+        if (!c18Done && (pw === 'and' || pw === 'or')
+            && (verbAfter || FR_MODAL.has(nw))) {
+          const seg = prev.slice(c18Boundary(prev), -1)
+          const prepIdx = seg.map((w, j) => [w, j])
+            .filter(([w]) => FR_PREP.has(w)
+              && !['as','than','following','past'].includes(w)).pop()
+          if (prepIdx && seg.length - prepIdx[1] <= 5
+              && !seg.slice(prepIdx[1] + 1)
+                .some(w => frFinite(w) || FR_MODAL.has(w)
+                  || (w.endsWith('ing') && frVerbForm(w)
+                    && seg[prepIdx[1] + 1] === w))) {
+            c18Set('pp', 'confirm9-coordinated-pp-head')
+          }
+        }
+        // PP head labelled subject/object: "along the [way],",
+        // "near a growing employment [centre] are",
+        // "with little or no garden, [balcony] or yard, ..."
+        if (!c18Done && c18Cur !== 'pp') {
+          for (let j = prev.length - 1; j >= Math.max(0, prev.length - 6); j--) {
+            const w = prev[j]
+            if ((FR_PREP.has(w) || w === 'along')
+                && !['as','than','before','after','since',
+                'until','up','down','out','off','away','back','following',
+                'past'].includes(w)
+                && !(w === 'at' && ['least','most'].includes(prev[j + 1] || ''))
+                && !(w === 'on' && ['take','takes','took','taking','put',
+                    'puts','putting'].includes(prev[j - 1] || ''))) {
+              const between = prev.slice(j + 1)
+              const betweenOk = between.length <= 4
+                && between.every((x, k) => (FR_DET.has(x) || frAdj(x)
+                    || FR_NOUN_MOD.has(x) || FR_QUANT.has(x)
+                    || FR_ADV.has(x) || c18AdjExtra.has(x)
+                    || (frConfNoun(x) && k > 0
+                      && (FR_DET.has(between[k - 1])
+                        || frAdj(between[k - 1])
+                        || c18AdjExtra.has(between[k - 1])
+                        || FR_NOUN_MOD.has(between[k - 1]))))
+                  && !['whether','that','who','which','when','where',
+                      'why','how','this','these','those'].includes(x)
+                  && !(FR_DET.has(x) && k > 1)
+                  && !(FR_DET.has(x) && k === 1
+                    && !['only','all','both','more','most','less','fewer',
+                        'such'].includes(between[0]))
+                  && !(k === 0 && /(ing|ed)$/.test(x) && frVerbForm(x))
+                  && !frFinite(x))
+              if (betweenOk && !verbAfter) {
+                c18Set('pp', 'confirm9-pp-head')
+              } else if (betweenOk
+                  && (prev.slice(0, j).some(x => frFinite(x)
+                      || FR_MODAL.has(x))
+                    || (verbAfter && c18SegNP(prev.slice(
+                        c18Boundary(prev), j))))) {
+                c18Set('pp', 'confirm9-pp-head-outer-verb')
+              }
+              break
+            }
+            if (',;:.'.includes(w)) break
+          }
+          if (!c18Done && (nw === 'or' || nw === 'and')
+              && prev.slice(-8).includes(',')
+              && prev.slice(-10).some(w => w === 'with')
+              && !prev.slice(prev.lastIndexOf('with') + 1)
+                .some(w => frFinite(w) || FR_MODAL.has(w)
+                  || (w.endsWith('ing') && frVerbForm(w)))) {
+            c18Set('pp', 'confirm9-with-list-pp-head')
+          }
+        }
+        // Modifier labelled subject/object head:
+        // "[consumer] and fashion trends", "[fashion] trends",
+        // "[video] records", "[simple] question"
+        if (!c18Done && (modifierCapable
+            || ['classroom','mathematics','language','climate','mobility',
+                'blood-sugar','worker','simple','weak','specialist',
+                'distribution','insurance','website','video','consumer',
+                'fashion','translation','youth','school','disaster','land',
+                'short-term','long-term','backup','climate',
+                'safety','elite','international-news','university','career',
+                'construction','time','cooperation','independent','small',
+                'money','household'].includes(a))) {
+          const headNouns = new Set(['trends','records','costs','needs',
+            'tools','networks','guides','ride','conduct','work','support',
+            'question','employment','studies','change','control',
+            'programmes','systems','services','facilities','opportunities',
+            'conditions','requirements','measures','limits','plans',
+            'prices','values','controls','offers','causes','increases',
+            'gains','demands','choices','benefits','vehicles','products',
+            'standards','rules','groups','areas','places','lessons',
+            'courses','classes','checks','funds','people','person',
+            'education','development','management','production','growth',
+            'use','access','care','health','learning','teaching',
+            'spending','housing','transport','food','water','information',
+            'communication','advertising','tourism','trade','investment',
+            'funding','support','programmes','policies','standards'])
+          if (!(['give','gives','gave','offer','offers','offered',
+                'teach','teaches','taught','show','shows','send','sends',
+                'tell','tells'].includes(pw)
+              || (['give','gives','gave','offer','offers','offered',
+                    'teach','teaches','taught','show','shows','send',
+                    'sends','tell','tells']
+                  .includes(prev[prev.length - 2] || '')
+                && (FR_DET.has(pw) || FR_QUANT.has(pw) || frAdj(pw)
+                  || c18AdjExtra.has(pw))))
+              && (headAfter || headNouns.has(nw) || FR_HEAD_NOUN.has(nw))
+              && nw && (!frFinite(nw)
+                || ['costs','records','trends','needs','rewards','limits',
+                    'rules','tools','networks','guides','programmes',
+                    'services','facilities','areas','systems','routines',
+                    'teachers','schools','students','parents','vehicles',
+                    'studies','measures','controls','choices','benefits',
+                    'products','standards','groups','areas','places',
+                    'lessons','courses','classes','checks','funds']
+                  .includes(nw))
+              && !FR_MODAL.has(nw)
+              && !(FR_BASE.has(nw)
+                && !['conduct','work','support','control','question',
+                    'change','use','access','care','health','learning',
+                    'teaching','spending','housing','transport','food',
+                    'water','information','communication','advertising',
+                    'tourism','trade','investment','funding','education',
+                    'development','management','production','growth',
+                    'employment','studies','measures','routines','systems',
+                    'facilities','areas','networks','guides','tools',
+                    'needs','costs','records','trends','limits','rules',
+                    'programmes','services','vehicles','products',
+                    'standards','groups','places','lessons','courses',
+                    'classes','checks','funds','people','person']
+                  .includes(nw))
+              && !['hard','well','together','alone','again','earlier',
+                  'later','more','less','better','too','very']
+                .includes(nw2)
+              && !['onwards','forward','backwards','away','home','abroad',
+                  'overseas','upfront','alongside','together','alone',
+                  'outdoors','indoors','outside','inside','online',
+                  'offline'].includes(nw)
+              && !(['offers','demands','gains','increases','causes']
+                  .includes(nw) && frFinite(nw))
+              && !(['schools','teachers','students','parents','children',
+                    'workers','residents','citizens','visitors','customers',
+                    'patients','users','members','leaders','officials',
+                    'cities','towns','countries','communities','families',
+                    'households','businesses','companies','organisations',
+                    'organizations','governments','authorities']
+                  .includes(nw)
+                && (FR_BASE.has(nw2) || frFinite(nw2)
+                  || FR_MODAL.has(nw2)))
+              && !(['use','change','support','work','control','conduct',
+                    'question'].includes(nw)
+                && !(FR_PREP.has(nw2)
+                  || [',',';','.','and','or',''].includes(nw2)
+                  || FR_MODAL.has(nw2) || frFinite(nw2) || FR_BASE.has(nw2)
+                  || ['harder','also','still','now','then','so']
+                    .includes(nw2)
+                  || (nw === 'support'
+                    && ['networks','guides','tools','services','systems']
+                      .includes(nw2))))
+              && !(frFinite(nw)
+                && (FR_DET.has(nw2) || FR_QUANT.has(nw2) || FR_PRON.has(nw2)
+                  || ['to','far','more','less','very','so','too','also',
+                      'still','now','then','it','them','him','her','us']
+                    .includes(nw2)
+                  || ([',',';','.',''].includes(nw2)
+                    && (FR_DET.has(pw) || FR_QUANT.has(pw)))))
+              && nw !== 'home'
+              && !(['people','person'].includes(nw)
+                && (frFinite(nw2) || FR_MODAL.has(nw2) || FR_BASE.has(nw2)))
+              && !FR_PREP.has(nw) && !FR_CONJ.has(nw)
+              && !',;:.'.includes(nw)
+              && (FR_DET.has(pw) || frAdj(pw) || c18AdjExtra.has(pw)
+                || ['and','or',',',':',';','.','daily','weekly','monthly',
+                    'yearly'].includes(pw)
+                || prev.length === 0 || FR_QUANT.has(pw)
+                || FR_NOUN_MOD.has(pw) || frConfNoun(pw)
+                || frVerbForm(pw))) {
+            // subject head + noun homograph verb guard: slot before
+            // a finite-looking head only when modifier-capable and
+            // the following noun is not the clause verb
+            if (!(c18Cur === 'subj' && ['education','development','management',
+                'production','growth','use','access','care','health',
+                'learning','teaching','spending','housing','transport',
+                'food','water','information','communication','advertising',
+                'tourism','trade','investment','funding'].includes(nw)
+                && nxt.slice(1, 4).some(w => frFinite(w)
+                  || FR_MODAL.has(w)))) {
+              c18Set(c18ModRole(), 'confirm9-modifier-head')
+            }
+          } else if (coordAfter && nxt.length >= 3
+              && !['a','an','the'].includes(pw)
+              && (frAdj(nxt[1]) || FR_NOUN_MOD.has(nxt[1])
+                || frConfNoun(nxt[1]))
+              && ['trends','records','costs','needs','tools','networks',
+                  'guides','limits','rules'].includes(nxt[2])
+              && pw !== 'by') {
+            c18Set(c18ModRole(), 'confirm9-coordinated-modifier')
+          }
+        }
+        if (!c18Done && c18Cur === 'obj' && frConfAdj(a) && !frConfNoun(a)
+            && prev.slice(-4).some(w => ['leaving','leave','leaves','making',
+                'make','makes','keeping','keep','keeps','rendering','render',
+                'renders'].includes(w))
+            && (FR_PREP.has(nw) || [',',';','.',''].includes(nw))) {
+          c18Set('apred', 'confirm9-predicative-adj')
+        }
+        if (!c18Done && a === 'nearby' && c18Cur === 'obj') {
+          label = 'trạng ngữ'; type = 'adverbial'
+          why = 'confirm9-nearby-adverbial'; c18Done = true
+        }
+        // Subject head labelled object
+        if (!c18Done && c18Cur === 'obj') {
+          const segStart = c18Boundary(prev)
+          const seg = prev.slice(segStart)
+          const coordIdx = prev.map((w, j) => [w, j])
+            .filter(([w]) => w === 'and' || w === 'or').pop()
+          const coordSeg = coordIdx ? prev.slice(coordIdx[1] + 1) : null
+          if ((verbAfter || FR_MODAL.has(nw)
+              || (baseAfter && seg.length >= 1))
+              && c18SegNP(seg)
+              && !(modifierCapable && ['costs','records','trends','needs',
+                  'rewards','limits','rules','tools','networks','guides',
+                  'programmes','services','facilities','areas','systems',
+                  'routines'].includes(nw))) {
+            c18Set('subj', 'confirm9-subject-head')
+          } else if ((verbAfter || FR_MODAL.has(nw) || baseAfter
+              || (['also','still','now','then'].includes(nw)
+                && (FR_BASE.has(nxt[1] || '') || frFinite(nxt[1] || '')
+                  || FR_MODAL.has(nxt[1] || ''))))
+              && coordSeg
+              && coordSeg.length <= 2 && c18SegNP(coordSeg.length
+                ? coordSeg : ['the'])) {
+            let clauseStart = 0
+            prev.forEach((w, j) => {
+              if ([';','.',':','because','although','while','when','if',
+                  'since','that','whether','who','which','where','why',
+                  'how','but','so','yet','than','before','after','unless',
+                  'whereas','though','once','whenever'].includes(w)
+                  && j < coordIdx[1]) clauseStart = j + 1
+            })
+            const beforeCoord = prev.slice(clauseStart, coordIdx[1])
+            const governing = beforeCoord.some((w, k) => {
+              if (FR_COGNITION.has(w) || FR_AUX.has(w) || FR_MODAL.has(w))
+                return false
+              if (w.endsWith('ing') && frVerbForm(w)) {
+                // gerund governing an object before coordination:
+                // "supporting healthy eating and [activity] can";
+                // noun conjunct "ranking and public [defeat] can" no
+                return k < beforeCoord.length - 1
+                  && !FR_DET.has(beforeCoord[k - 1] || '')
+                  && !frAdj(beforeCoord[k - 1] || '')
+                  && beforeCoord[k + 1] !== ','
+              }
+              if (!frVerbForm(w) || FR_NOUN_MOD.has(w) || frAdj(w))
+                return false
+              // adjective-like participle before noun: "limited time"
+              if (/(ed|ing)$/.test(w)) {
+                // finite past governing object: "owned a car, a
+                // television and a [refrigerator] would"; participle
+                // modifier "limited time and [expertise] can" is not
+                return w.endsWith('ed')
+                  && ['a','an','the','this','that','these','those','their',
+                      'its','his','her','our','your','my','each','every',
+                      'any','some','no','another','other']
+                    .includes(beforeCoord[k + 1] || '')
+              }
+              if (k > 0 && (FR_DET.has(beforeCoord[k - 1])
+                  || frAdj(beforeCoord[k - 1])
+                  || c18AdjExtra.has(beforeCoord[k - 1])
+                  || ['human','basic','public','private','social',
+                      'general','special','main','major','key','central',
+                      'essential','necessary','important','serious']
+                    .includes(beforeCoord[k - 1])
+                  || FR_QUANT.has(beforeCoord[k - 1]))) return false
+              // noun list item plural, not finite verb:
+              // "messages, forms and [documents] can"
+              if (w.endsWith('s')
+                  && (k === 0 || beforeCoord[k - 1] === ',')
+                  && (k === beforeCoord.length - 1
+                    || [',','and','or'].includes(beforeCoord[k + 1] || '')))
+                return false
+              // irregular participle in passive coordination:
+              // "is sourced and sold, extra transport and
+              // [refrigeration] can"
+              if (['sold','told','left','kept','made','took','gave',
+                    'saw','went','came','became','grew','knew','wrote',
+                    'chose','drove','spoke','broke','wore','tore',
+                    'taught','bought','brought','thought','caught',
+                    'sought'].includes(w)
+                  && !['a','an','the','this','that','these','those',
+                      'their','its','his','her','our','your','my']
+                    .includes(beforeCoord[k + 1] || ''))
+                return false
+              return true
+            })
+            const finiteS = verbAfter && !FR_MODAL.has(nw)
+              && !FR_AUX.has(nw) && nw.endsWith('s')
+              && !['costs','records','trends','needs','rewards','limits',
+                  'rules','tools','networks','guides','programmes',
+                  'services','facilities','areas','systems','routines']
+                .includes(nw)
+            const institutionalClause = ['and','or'].includes(pw)
+              && prev[prev.length - 2] === ','
+              && FR_MODAL.has(nw)
+              && ['staff','media','policy','government','council',
+                  'authority','people','children','students','teachers',
+                  'parents','workers','residents','citizens','visitors',
+                  'customers','patients','users','members','leaders',
+                  'officials','experts','scientists','researchers']
+                .includes(a)
+            if (!governing || finiteS || institutionalClause) {
+              c18Set('subj', 'confirm9-coordinated-subject-head')
+            }
+          } else if ((FR_PREP.has(nw)
+              || (nw === 'to' && !FR_BASE.has(nxt[1] || '')))
+              && c18SegNP(seg)) {
+            const after = nxt.slice(0, 12)
+            const verbPos = after.findIndex(w => FR_MODAL.has(w)
+              || FR_AUX.has(w)
+              || ['shows','show','makes','make','outweigh','outweighs',
+                'creates','create','provides','provide','offers','offer',
+                'allows','allow','means','mean','requires','require',
+                'depends','depend','leads','lead','causes','cause',
+                'helps','help','works','work','matters','matter','exists',
+                'exist','remains','remain','seems','seem','becomes',
+                'become','supports','support','increases','increase',
+                'reduces','reduce','improves','improve','affects','affect',
+                'influences','influence','determines','determine',
+                'deserves','deserve','reflects','reflect','contains',
+                'contain','involves','involve','includes','include',
+                'represents','represent','forms','form','plays','play',
+                'serves','serve','acts','act','comes','come','goes','go',
+                'falls','fall','rises','rise','grows','grow','changes',
+                'change','varies','vary','differs','differ','belongs',
+                'belong','costs','cost','lasts','last','starts','start',
+                'begins','begin','continues','continue','ends','end',
+                'happens','happen','occurs','occur','results','result',
+                'follows','follow'].includes(w))
+            if (verbPos >= 2 && verbPos <= 10
+                && !after.slice(0, verbPos)
+                  .some(w => frFinite(w) || FR_MODAL.has(w))) {
+              c18Set('subj', 'confirm9-subject-pp-verb')
+            }
+          } else if (['that','who','which'].includes(nw)
+              && c18SegNP(seg)
+              && nxt.slice(1, 12).some(w => frFinite(w)
+                || FR_MODAL.has(w))) {
+            c18Set('subj', 'confirm9-subject-relative')
+          } else if ((verbAfter || FR_MODAL.has(nw))
+              && (FR_DET.has(pw) || ['their','its','his','her','our',
+                'your','my'].includes(pw))
+              && prev.length >= 2
+              && (FR_HEAD_NOUN.has(prev[prev.length - 2])
+                || frConfNoun(prev[prev.length - 2])
+                || ['facilities','amenities','services','opportunities',
+                    'options','choices','benefits','rights','resources']
+                  .includes(prev[prev.length - 2]))
+              && !/(ing|ed)$/.test(prev[prev.length - 2])
+              && !frVerbForm(prev[prev.length - 2])
+              && !FR_PREP.has(prev[prev.length - 2])
+              && !FR_DET.has(prev[prev.length - 2])
+              && !c18ClauseWords.has(prev[prev.length - 2])) {
+            // omitted-relative subject: "an obligation the [system]
+            // cannot defer", "facilities their [household] can use"
+            c18Set('subj', 'confirm9-omitted-relative-subject')
+          }
+        }
+        if (!c18Done && c18Cur === 'obj'
+            && (verbAfter || FR_MODAL.has(nw))
+            && !pw.endsWith('ing')
+            && (frAdj(pw) || c18AdjExtra.has(pw) || FR_DET.has(pw)
+              || FR_QUANT.has(pw)
+              || (FR_NOUN_MOD.has(pw) && !pw.endsWith('ing')))
+            && ['means','mean','believes','believe','thinks','think',
+                'knows','know','shows','show','argues','argue','claims',
+                'claim','suggests','suggest','that','whether','if',
+                'because','although','while','when','since','as']
+              .includes(prev[prev.length - 2] || '')) {
+          c18Set('subj', 'confirm9-cognition-subject-head')
+        }
+        // Object head labelled subject: "ease that [pressure] by ..."
+        if (!c18Done && c18Cur === 'subj'
+            && (FR_PREP.has(nw) || [',',';','.','and','or',''].includes(nw))
+            && prev.length >= 2
+            && (frVerbForm(prev[prev.length - 2])
+              || ['ease','eases','eased'].includes(prev[prev.length - 2]))
+            && (FR_DET.has(pw) || FR_QUANT.has(pw))
+            && !(prev.length >= 3
+              && (FR_PREP.has(prev[prev.length - 3])
+                || [',',';',':'].includes(prev[prev.length - 3])))
+            && !FR_COGNITION.has(prev[prev.length - 2])) {
+          c18Set('obj', 'confirm9-object-head')
+        }
+        // Colon elaboration NP: "two main causes: more [people] and ..."
+        if (!c18Done && c18Cur === 'subj' && pw === 'more'
+            && prev.slice(-4).includes(':')) {
+          c18Set('app', 'confirm9-colon-appositive')
         }
       }
     }
@@ -12114,15 +12740,15 @@ export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 // học viên mất bài đổi vị trí/ràng buộc thứ tự và mục từ trong
 // câu mà không có banner/thử lại. counts khai các trường này
 // cao hơn thì overlay phải đạt số đã khai (max hai nguồn).
-export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 6060 // FULLREAD integrator recount exact after A+B rechunk + C/D derivation + named where/when orders (4885 -> 6060, +1 bare frame PP de8-2026 B03)
-export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 19147 // FULLREAD integrator recount exact after A+B rechunk + C/D derivation (20413 -> 19147; precedence counted AFTER derivation, derived adjunct groups drop touching pairs); -1 mutation must reject
+export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 5996 // CONFIRM9 C25+59 recount exact (6060 -> 6049 rather/so -> 5996: ban 53 to-complement catenative groups)
+export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 19027 // CONFIRM9 C25+59 recount exact (19147 -> 19145 -> 19027; precedence counted AFTER derivation); -1 mutation must reject
 export const EXPECTED_OVERLAY_RECORD_VOCAB = 7376 // REOPEN integrator recount exact on synced data (de86 EN rewrite net +5 in-sentence vocab occurrences)
 // Round 41 (F): dạng final của movable variants cũng là hợp đồng
 // đếm — tước toàn bộ variants.*.final vẫn đủ nhóm movable/chunks
 // nên từng được nhận là overlay nguyên vẹn, học viên mất dạng cuối
 // câu của mọi adjunct. Ngưỡng recount trên dữ liệu đã sync
 // round-41 (derivation while-block/once/rather-than + sync).
-export const EXPECTED_OVERLAY_FINAL_FORMS = 6188 // FULLREAD integrator recount exact (5078 -> 6188)
+export const EXPECTED_OVERLAY_FINAL_FORMS = 6128 // CONFIRM9 C25+59 recount exact (6188 -> 6181 -> 6128)
 // Round 42 (F): dạng initial/medial của movable variants và
 // nearSynonym.substitutionTest cũng là hợp đồng đếm như final —
 // tước một dạng (hoặc toàn bộ lớp) vẫn đủ nhóm movable/vocab nên
@@ -12130,8 +12756,8 @@ export const EXPECTED_OVERLAY_FINAL_FORMS = 6188 // FULLREAD integrator recount 
 // giữa câu của adjunct hoặc bài kiểm tra thay thế từ gần nghĩa.
 // Ngưỡng recount trên base đóng băng 01bf6a0 (integrator recount
 // lại sau khi data slices hạ cánh).
-export const EXPECTED_OVERLAY_INITIAL_FORMS = 6259 // FULLREAD integrator recount exact (5139 -> 6259)
-export const EXPECTED_OVERLAY_MEDIAL_FORMS = 3850 // FULLREAD integrator recount exact (2623 -> 3850)
+export const EXPECTED_OVERLAY_INITIAL_FORMS = 6199 // CONFIRM9 C25+59 recount exact (6259 -> 6252 -> 6199)
+export const EXPECTED_OVERLAY_MEDIAL_FORMS = 3790 // CONFIRM9 C25+59 recount exact (3850 -> 3843 -> 3790)
 export const EXPECTED_OVERLAY_SUBSTITUTION_TESTS = 108 // round-42 recount: topic vocab 33 + topicVocab 7 + record vocab 68, guided 0
 export const EXPECTED_OVERLAY_GUIDED_STANCES = 2 // 2026/de1 guided-positive + guided-negative
 // Class-closure C32: danh sách nội dung học viên (analysis/
@@ -12240,6 +12866,8 @@ const SLOT_LABEL_TYPES_E = {
   'danh từ bổ nghĩa': ['content'],
   'danh từ làm đối tượng so sánh': ['noun_phrase'],
   'danh từ đầu cụm bổ ngữ': ['content'],
+  'danh từ đầu cụm đồng vị': ['content'], // CONFIRM9 C18 appositive head
+  'cụm danh từ đồng vị': ['noun_phrase'],
   'danh từ đầu cụm chỉ thời gian': ['content'],
   'danh từ đầu cụm chủ ngữ': ['content'],
   'danh từ đầu cụm sau giới từ': ['content'],
@@ -13961,6 +14589,17 @@ function deriveMovableAdjunctsBase(rawAssembly) {
 // memoization returns the identical derived object for the
 // identical input object; a mutated/rebuilt assembly is a new
 // object and derives fresh.
+// CONFIRM9 C25 mở rộng (59 part to-infinitive sau VP không
+// rather/so, đọc tay toàn bộ): chunk to-… ngay sau VP kết thúc
+// bằng động từ catenative/bổ ngữ (tend/learn/struggle/choose/
+// continue/begin/seem/expect… hoặc "it easier") là bổ ngữ của
+// động từ đó, không phải adjunct mục đích tự do — đưa lên đầu
+// treo động từ chính (tend/seem/begin/find it easier) hoặc đổi
+// bổ ngữ thành mục đích, đổi scope (learn/choose/struggle,
+// tiền lệ de42-2025). Adjunct mục đích sau VP trọn (compete/
+// return/walk/go + to-…) fronting tự nhiên, giữ movable.
+const TO_COMPLEMENT_VP_C25 =
+  /\b(?:tend|learn|struggle|choose|continue|begin|seem|expect|fail|manage|hope|decide|agree|refuse|offer|promise|attempt|try|need|want|wish|intend|plan|prepare|pretend|afford|aim|appear|deserve|forget|happen|remember)\s*$|\bit\s+(?:easier|harder|possible|impossible|necessary|important|difficult|essential|useful|better|safer)\s*$/i
 const deriveMovableCache = new WeakMap()
 export function deriveMovableAdjuncts(rawAssembly) {
   if (!rawAssembly || typeof rawAssembly !== 'object') {
@@ -16265,6 +16904,126 @@ function deriveMovableAdjunctsUncached(rawAssembly) {
       }
     })
   }
+  // CONFIRM9 C25: rather-than/so-that chunk di chuyển tách động
+  // từ khỏi bổ ngữ (quét toàn corpus 252 part movable rather/so
+  // + 92 part chứa rather/so, đọc tay ứng viên; chỉ các hình
+  // dưới đây là blocking, scope-reattach ngữ pháp đúng là minor
+  // giữ nguyên). Ban nhóm movable:
+  // (a) rather-than + động từ trần ngay sau VP modal + động từ
+  //     chuyển tác chưa có tân ngữ ("and can displace | rather
+  //     than eliminate offending", de128-2026 x2): tân ngữ chung
+  //     nằm trong chunk rather, đưa rather lên đầu treo displace.
+  // (b) chunk to-infinitive bổ ngữ ngay sau VP (come/learn)
+  //     khi phía sau còn rather-than/so-that ("can then come |
+  //     to regard … | rather than a normal part", de33-2026 x2;
+  //     "can learn | to control … so … rather than depending",
+  //     de42-2025 x3): to-chunk là bổ ngữ của động từ chính,
+  //     không phải adjunct mục đích tự do.
+  // (c) chunk rather-than nuốt mệnh đề chính nối ", so …" /
+  //     ", and <chủ ngữ> <động từ hữu hạn>" ("rather than simply
+  //     reduced crime, so effective policy must…", de46-2025;
+  //     "rather than isolated species, and extinction …
+  //     removes…", de96-2026): đưa lên đầu thành fragment.
+  //     ", so that …" mục đích lồng (de28-2026) không thuộc lớp.
+  // Bound hai chunk thành một nhóm movable (giữ fronting tự
+  // nhiên, cấm tách):
+  // (e) so-that chưa trọn + mệnh đề wh bổ ngữ của động từ trong
+  //     so-that ("so that workers know | when they will…",
+  //     de3-2026): tách ra treo know.
+  // (f) rather-than + chunk tiếp nối của chính nó ("rather than
+  //     returning any offender, | including a dangerous one, to
+  //     the community…", de22-2025 x2; "rather than merely
+  //     knowing the dates | and causes of the conflict",
+  //     de98-2025): tách ra chunk tiếp nối dính vào mệnh đề chính.
+  {
+    const idxOfC25 = id => chunks.findIndex(c => c.id === id)
+    const banC25 = new Set()
+    const boundC25 = []
+    chunks.forEach((chunk, idx) => {
+      const text = textOf(chunk)
+      const prev = chunks[idx - 1]
+      const next = chunks[idx + 1]
+      const prevText = prev ? textOf(prev) : ''
+      const restText = chunks.slice(idx + 1)
+        .map(c => c.text || '').join(' ')
+      if (/^rather than\s+[a-z]+\b/i.test(text)
+          && prev?.role === 'verb_phrase'
+          && /^(?:and\s+)?(?:can|could|should|will|would|may|might|must)\s+[a-z]+$/i
+            .test(prevText)) {
+        banC25.add(chunk.id)
+      }
+      if (/^to\s+[a-z]+\b/i.test(text)
+          && prev?.role === 'verb_phrase'
+          && /\b(rather than|so that)\b/i.test(restText)) {
+        banC25.add(chunk.id)
+      }
+      // (g) CONFIRM9 C25 mở rộng: to-complement sau VP catenative
+      // (59 part không rather/so quét+đọc tay: 53 bổ ngữ ban,
+      // 6 adjunct mục đích compete/return/walk/go giữ movable).
+      if (/^to\s+[a-z]+\b/i.test(text)
+          && prev?.role === 'verb_phrase'
+          && TO_COMPLEMENT_VP_C25.test(prevText)) {
+        banC25.add(chunk.id)
+      }
+      if (/^rather than\b/i.test(text)
+          && (/,\s+so\s+(?!that\b)/i.test(text)
+            || /,\s+and\s+(?:[a-z][a-z'-]*\s+){1,3}[a-z]+(?:s|es)\b/i
+              .test(text))) {
+        banC25.add(chunk.id)
+      }
+      if (next
+          && ((/^so that\b/i.test(text)
+              && /^(when|whether|how|what|where|who|which)\b/i
+                .test(textOf(next)))
+            || (/^rather than\b/i.test(text)
+              && (/^including\b/i.test(textOf(next))
+                || /^and\s+(?:causes|effects|reasons|results)\b/i
+                  .test(textOf(next)))))) {
+        boundC25.push([chunk.id, next.id])
+      }
+    })
+    if (banC25.size || boundC25.length) {
+      const boundIdsC25 = new Set(boundC25.flat())
+      const keptC25 = []
+      for (const group of assembly.movable || []) {
+        const gids = group?.ids || []
+        if (gids.some(id => banC25.has(id))) continue
+        if (gids.some(id => boundIdsC25.has(id))) continue
+        keptC25.push(group)
+      }
+      for (const [firstId, secondId] of boundC25) {
+        if (banC25.has(firstId) || banC25.has(secondId)) continue
+        const variants = {}
+        const secondText = textOf(chunks[idxOfC25(secondId)])
+        // Chunk đầu chỉ đóng phẩy khi chunk tiếp nối là
+        // parenthetical including…; so-that+wh và rather+and-NP
+        // là một cụm liên tục, không phẩy ở giữa ("so that
+        // workers know when…", "knowing the dates and causes…").
+        const firstComma = /^including\b/i.test(secondText)
+          ? ',' : ''
+        for (const id of [firstId, secondId]) {
+          const chunkText = textOf(chunks[idxOfC25(id)])
+          const core = chunkText.replace(/[.,;]\s*$/, '')
+          variants[id] = id === firstId
+            ? { initial: `${upperFirst(core)}${firstComma}`,
+                medial: `${lowerFirst(core)}${firstComma}`,
+                // Final giữ dấu phẩy gốc của chunk đầu nếu có
+                // ("rather than returning any offender, including
+                // a dangerous one, to the community…").
+                final: `${lowerFirst(core)}${/,\s*$/.test(chunkText)
+                  ? ',' : ''}` }
+            : { initial: `${chunkText.replace(/[.]\s*$/, '')},`,
+                medial: `${lowerFirst(core)},`,
+                final: lowerFirst(core) }
+        }
+        keptC25.push({ ids: [firstId, secondId], variants })
+      }
+      assembly = { ...assembly, movable: keptC25,
+        precedence: (assembly.precedence || []).filter(
+          ([a, b]) => !banC25.has(a) && !banC25.has(b)
+            && !boundIdsC25.has(a) && !boundIdsC25.has(b)) }
+    }
+  }
   // FULLREAD integrator: bound-adjunct trimming can leave a
   // variant for a chunk no longer in the group (de15/de27-2026
   // conclusion because+while); prune variant keys to group ids
@@ -16341,38 +17100,102 @@ function maskAnswerOccurrences(text, answers) {
   }
   return kept
 }
+// REOPEN C24 (confirm9-D): che đáp án trong KHUNG cấu trúc theo căn
+// chỉnh khung <-> câu mẫu, không theo thứ tự xuất hiện của đáp án/
+// biến thể. Cách cũ (partial-mask chạy trước ordinal, khớp mọi phần
+// đầu/cuối của MỌI biến thể cạnh MỌI placeholder) che sai span và
+// lộ đáp án ở 246/5125 khung có cloze: "Admittedly, ... [ô 1] to
+// accept" che "[ô 1] to" vì biến thể "To be fair" (de49-2026),
+// "existing [ô 2] rather than" che "[ô 2] rather" để lộ "than"
+// (de138-2026), "rather than a normal [ô 4] of training" che
+// "[ô 4] of" vì biến thể "instead of" (de33-2026), "For example,
+// ... bins for [ô 2]" che "for [ô 2]" để lộ "For example" ở đầu.
+// Căn chỉnh: literal của khung khớp tuần tự trong câu mẫu (cùng
+// luật biên từ như alignedSlotTexts), placeholder phủ khoảng câu
+// mẫu giữa hai literal; vùng khung giao với cloze span là vùng che
+// duy nhất. Span nằm trọn trong một placeholder thì đáp án đã bị
+// ô che sẵn: giữ nguyên khung, không thêm chỗ trống. Trả null khi
+// khung không căn chỉnh được với câu mẫu (caller fallback).
+export function clozeFrameMaskInfo(frameText, cloze, en) {
+  const out = String(frameText || '')
+  const span = cloze?.span
+  if (!out || !en || !span || out.includes('[[')
+      || !/\[[^\]]+\]/.test(out)) return null
+  const hay = String(en).replace(/’/g, "'").replace(/–/g, '-')
+  const segs = []
+  let fpos = 0
+  for (const part of out.split(/(\[[^\]]*\])/)) {
+    if (!part) continue
+    segs.push({ text: part, fstart: fpos, fend: fpos + part.length,
+      ph: part.startsWith('['), estart: null, eend: null })
+    fpos += part.length
+  }
+  const literalRe = literal => {
+    const clean = literal.trim().replace(/’/g, "'").replace(/–/g, '-')
+    if (!clean) return null
+    const body = clean.split(/\s+/)
+      .map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+')
+    const lead = /^[A-Za-z]/.test(clean) ? "(?<![A-Za-z'-])" : ''
+    const tail = /[A-Za-z]$/.test(clean) ? "(?![A-Za-z'-])" : ''
+    return new RegExp(`${lead}${body}${tail}`, 'i')
+  }
+  let cursor = 0
+  for (let i = 0; i < segs.length; i++) {
+    const seg = segs[i]
+    if (seg.ph) { seg.estart = cursor; continue }
+    if (!seg.text.trim()) { seg.estart = cursor; seg.eend = cursor; continue }
+    const m = literalRe(seg.text).exec(hay.slice(cursor))
+    if (!m) return null
+    if (i === 0 && hay.slice(0, cursor + m.index).trim()) return null
+    seg.estart = cursor + m.index
+    seg.eend = seg.estart + m[0].length
+    if (i > 0 && segs[i - 1].ph) segs[i - 1].eend = seg.estart
+    cursor = seg.eend
+  }
+  const last = segs[segs.length - 1]
+  if (last.ph) last.eend = hay.length
+  else if (hay.slice(cursor).trim().replace(/^[.!?]+$/, '').trim()) {
+    return null
+  }
+  for (const seg of segs) if (seg.ph && seg.eend === null) {
+    seg.eend = seg.estart
+  }
+  let fstart = null, fend = null, insidePlaceholder = false
+  for (const seg of segs) {
+    if (seg.eend <= span.start || seg.estart >= span.end) continue
+    if (seg.ph) {
+      if (seg.estart <= span.start && span.end <= seg.eend) {
+        insidePlaceholder = true
+        continue
+      }
+      if (fstart === null) fstart = seg.fstart
+      fend = seg.fend
+    } else {
+      // Literal phải trùng nguyên văn đoạn câu mẫu nó phủ thì offset
+      // trong khung mới xác định duy nhất; lệch khoảng trắng/dấu
+      // câu thì bỏ căn chỉnh, để fallback ordinal/partial xử lý.
+      const litTrim = seg.text.trim()
+      if (litTrim.replace(/’/g, "'").replace(/–/g, '-').toLowerCase()
+          !== hay.slice(seg.estart, seg.eend).toLowerCase()) return null
+      const lead = seg.text.length - seg.text.trimStart().length
+      const a = Math.max(span.start, seg.estart)
+      const b = Math.min(span.end, seg.eend)
+      if (fstart === null) fstart = seg.fstart + lead + (a - seg.estart)
+      fend = seg.fstart + lead + (b - seg.estart)
+    }
+  }
+  if (fstart === null) {
+    return { masked: out, region: null, insidePlaceholder }
+  }
+  return { masked: `${out.slice(0, fstart)}____${out.slice(fend)}`,
+    region: out.slice(fstart, fend), insidePlaceholder }
+}
 export function maskClozeAnswers(text, cloze, context = null) {
   const out = String(text || '')
   const answers = [...clozeAnswers(cloze, context?.en || cloze?.en || '')]
     .filter(Boolean).sort((a, b) => b.length - a.length)
   if (!answers.length || !out) return out
   let hits = maskAnswerOccurrences(out, answers)
-  // FULLREAD C24 masking: khung chứa một phần đáp án dạng literal cạnh
-  // placeholder ("to reliable [danh từ…]", "More [trạng ngữ]",
-  // "At the same [danh từ…]") thì che cả phần literal + placeholder,
-  // không để lộ một phần cụm cloze.
-  if (/\[[^\]]+\]/.test(out)) {
-    let partialMasked = out
-    for (const answer of answers) {
-      const words = String(answer).trim().split(/\s+/).filter(Boolean)
-      if (words.length < 2) continue
-      for (let len = words.length - 1; len >= 1; len--) {
-        for (let start = 0; start + len <= words.length; start++) {
-          if (start !== 0 && start + len !== words.length) continue
-          const part = words.slice(start, start + len)
-            .map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+')
-          partialMasked = partialMasked.replace(
-            new RegExp(`\\b${part}\\s+\\[[^\\]]+\\]`, 'gi'), '____')
-          partialMasked = partialMasked.replace(
-            new RegExp(`\\[[^\\]]+\\]\\s+${part}\\b`, 'gi'), '____')
-        }
-      }
-    }
-    if (partialMasked !== out
-        && (partialMasked.match(/____/g) || []).length === 1) {
-      return partialMasked
-    }
-  }
   // Round 35: derivation mặc định chỉ che lần xuất hiện đích khi
   // caller đã cho ngữ cảnh câu mẫu — text là chính câu mẫu, offset
   // của text trong câu mẫu được khai, hoặc text là khung cấu trúc
@@ -16390,6 +17213,14 @@ export function maskClozeAnswers(text, cloze, context = null) {
   const frameOrdinal35 = context?.targetOrdinal
     || (context?.targetOrdinal !== false && context?.en && cloze?.span
       && /\[[^\]]+\]/.test(out))
+  // REOPEN C24: khung căn chỉnh được với câu mẫu thì che đúng vùng
+  // giao với cloze span (clozeFrameMaskInfo), không qua ordinal/
+  // partial — hai cơ chế đó che sai span khi một phần của đáp án
+  // hoặc của biến thể đứng cạnh placeholder không thuộc span.
+  if (frameOrdinal35 && !targetOnly35 && cloze?.span && context?.en) {
+    const info = clozeFrameMaskInfo(out, cloze, context.en)
+    if (info) return info.masked
+  }
   if (targetOnly35 && cloze?.span) {
     const offset = Number(context.offset || 0)
     hits = hits.filter(hit => hit.start + offset === cloze.span.start
@@ -16399,6 +17230,38 @@ export function maskClozeAnswers(text, cloze, context = null) {
     const ordinal = enHits.findIndex(hit =>
       hit.start === cloze.span.start && hit.end === cloze.span.end)
     hits = ordinal >= 0 && hits[ordinal] ? [hits[ordinal]] : []
+  }
+  // FULLREAD C24 partial masking, chỉ còn là fallback khi khung
+  // không căn chỉnh được VÀ không có lần xuất hiện nguyên văn nào
+  // được chọn ở trên: khung chứa một phần đáp án dạng literal cạnh
+  // placeholder ("to reliable [danh từ…]", "More [trạng ngữ]",
+  // "At the same [danh từ…]") thì che cả phần literal + placeholder.
+  // Chỉ xét phần đầu/cuối của chính span text (không xét biến thể:
+  // "to" của "To be fair"/"of" của "instead of" từng che nhầm ô nội
+  // dung cạnh nó) và chỉ đúng phía (phần đầu + placeholder, hoặc
+  // placeholder + phần cuối; phía ngược lại để lộ phần còn lại của
+  // đáp án, vd "[ô] rather" để lộ "than").
+  if (!hits.length && /\[[^\]]+\]/.test(out)) {
+    const source = cloze?.span?.text ? [cloze.span.text] : answers
+    let partialMasked = out
+    for (const answer of source) {
+      const words = String(answer).trim().split(/\s+/).filter(Boolean)
+      if (words.length < 2) continue
+      for (let len = words.length - 1; len >= 1; len--) {
+        const prefix = words.slice(0, len)
+          .map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+')
+        const suffix = words.slice(words.length - len)
+          .map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+')
+        partialMasked = partialMasked.replace(
+          new RegExp(`\\b${prefix}\\s+\\[[^\\]]+\\]`, 'gi'), '____')
+        partialMasked = partialMasked.replace(
+          new RegExp(`\\[[^\\]]+\\]\\s+${suffix}\\b`, 'gi'), '____')
+      }
+    }
+    if (partialMasked !== out
+        && (partialMasked.match(/____/g) || []).length === 1) {
+      return partialMasked
+    }
   }
   let masked = out
   for (const hit of hits.reverse()) {
@@ -18954,6 +19817,101 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
     }
     return false
   }
+  // CONFIRM9 C25: rather-than/so-that bị adjunct chen tách động
+  // từ khỏi bổ ngữ, hoặc tự chen vào giữa động từ và bổ ngữ gốc
+  // của nó (quét toàn corpus, đọc tay; các vị trí fronting/final
+  // tự nhiên của rather/so giữ nguyên):
+  // (a) VP | rather-than | bổ ngữ gốc của VP ("should rest |
+  //     rather than with each national government | with a
+  //     single organisation", de57-2025; "can also be organised
+  //     | rather than compulsory taxes | through voluntary
+  //     contributions", de11-2025; "can then come | rather than
+  //     a normal part of training | to regard…", de33-2026).
+  // (b) adjunct movable chen giữa chunk gốc và rather-than chứa
+  //     động từ hữu hạn của mệnh đề chính ("live in cities |
+  //     because … | rather than suburbs … is the best way",
+  //     de82-2026): rather-than ở đó mang động từ chính, không
+  //     phải adjunct tự do.
+  // (c) "it is suggested," đứng ngay trước so-that ("it is
+  //     suggested that so that family life remains happy…,
+  //     parents should attend"; "…every year, it is suggested
+  //     so that…", de61-2026 x2): suggested mất bổ ngữ that.
+  //     Kề gốc suggested|VP và fronting so-that giữ nguyên.
+  // (d) chunk because nuốt mệnh đề chính trước "argue that,"
+  //     (de56-2025, chi tiết trong thân hàm).
+  const severRatherSoC25 = order => {
+    if (!isAltOrder(order)) return false
+    for (let i = 0; i < order.length; i++) {
+      const chunk = byId(order[i])
+      const text = String(chunk?.text || '').trim()
+      const prev = byId(order[i - 1])
+      const next = byId(order[i + 1])
+      if (/^rather than\b/i.test(text) && prev && next
+          && prev.role === 'verb_phrase'
+          && ['complement', 'prepositional_phrase', 'adverbial',
+              'that_clause'].includes(next.role)
+          && ids.indexOf(next.id) === ids.indexOf(prev.id) + 1
+          && ids.indexOf(chunk.id) !== ids.indexOf(prev.id) + 1) {
+        return true
+      }
+      // (d) chunk because nuốt mệnh đề chính dời lên trước chunk
+      //     "argue that," ("Because budgets are limited,
+      //     governments should fund … , some people argue that,
+      //     rather than disciplines…", de56-2025 x4): that treo,
+      //     rather-than thành fragment. Rather-than fronting
+      //     trong that-clause (argue that, rather than…, because
+      //     …) vẫn tự nhiên, giữ nguyên.
+      if (/^because\b[^,;]{5,140},\s+(?:[a-z][a-z'-]*\s+){1,4}(?:should|can|could|will|would|may|might|must)\b/i
+            .test(text)
+          && next && /\bthat,\s*$/i.test(
+            String(next.text || '').trim())) {
+        return true
+      }
+      if (/^rather than\b[^.;]*\b(is|are|was|were)\b/i.test(text)
+          && prev && movable.has(prev.id)
+          && ids.indexOf(prev.id) > ids.indexOf(chunk.id)) {
+        return true
+      }
+      if (/^it is (suggested|argued),?$/i.test(text)
+          && next && /^so that\b/i.test(
+            String(next.text || '').trim())) {
+        return true
+      }
+    }
+    return false
+  }
+  // CONFIRM9 C25 mở rộng: VP catenative + to-complement kề gốc
+  // không được tách bởi dời to-chunk lên trước VP (fronting treo
+  // tend/seem/begin, đổi bổ ngữ learn/choose thành mục đích) hay
+  // bởi chunk mệnh đề chính/relative/VP phối hợp chen giữa
+  // (struggle | which can be… | to meet basic needs, de61-2025;
+  // choose | so a quota would not reflect… | to use, de80-2025;
+  // learn and distinguish… | to analyse, de1-2025). Parenthetical
+  // chen giữa là tự nhiên, giữ nguyên: linker (may want, for
+  // example, to travel — fixture #38), PP khung, because/
+  // although/while/instead-of/noticing. Adjunct mục đích sau VP
+  // trọn (compete/return/walk/go) không thuộc lớp này.
+  const severToComplementC25 = order => {
+    if (!isAltOrder(order)) return false
+    for (let i = 0; i < chunks.length - 1; i++) {
+      const vp = chunks[i]
+      const to = chunks[i + 1]
+      if (vp.role !== 'verb_phrase'
+          || !TO_COMPLEMENT_VP_C25.test(String(vp.text || '').trim())
+          || !/^to\s+[a-z]+\b/i.test(String(to.text || '').trim())) {
+        continue
+      }
+      const vpPos = order.indexOf(vp.id)
+      const toPos = order.indexOf(to.id)
+      if (toPos < vpPos) return true
+      const between = order.slice(vpPos + 1, toPos)
+        .map(id => byId(id))
+      if (between.some(c => ['main_clause', 'relative_clause',
+          'verb_phrase', 'complement', 'subject_np',
+          'that_clause'].includes(c?.role))) return true
+    }
+    return false
+  }
   const orderOk = order => violatedIn(order).length === 0
     && fixedOrderOk(order) && movableEndsOk(order)
     && !ratherThanMisattach44(order) && !howeverAsScope44(order)
@@ -18965,6 +19923,7 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
     && !howeverAfterFrontedAdjunct(order)
     && !contextPpCrossesContrast(order) && !danglingParticiple(order)
     && !danglingWithout43(order) && !severComplement30(order)
+    && !severRatherSoC25(order) && !severToComplementC25(order)
   if (assignments.some(orderOk)) {
     return { ok: true, violated: null }
   }
@@ -19027,6 +19986,12 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
   if (assignments.some(order => otherwiseOk(order)
       && howeverAsScope44(order))) {
     return { ok: false, violated: null, reason: 'however_as_scope' }
+  }
+  if (assignments.some(order => otherwiseOk(order)
+      && (severRatherSoC25(order)
+        || severToComplementC25(order)))) {
+    return { ok: false, violated: null,
+      reason: 'severed_complement' }
   }
   const always = precedence.find(pair => assignments.every(order => violatedIn(order).includes(pair)))
   if (always) return { ok: false, violated: always, reason: 'precedence' }

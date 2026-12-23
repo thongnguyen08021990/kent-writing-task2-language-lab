@@ -189,12 +189,12 @@ CUE_EDITS = [
 
 # Post-fix hand-read reject-pool pins (candidate generators on alt
 # routes, unique EN+cue): count + sha256 of sorted "EN\tcue" lines.
-POOL_PINS = {  # HT-06 fullread recount exact after A source cue/EN edits
-    "sub_in_last6": (217, "76ab50e806a4c3897c5c44e44b7e3653180106b0fea34216a654edee2267e008"),
-    "sub_broad": (96, "731bd2e4a2b29c2d08f6e1fa86e1177ea7ba6e04649e7b1a8424f44fb04d75ac"),
+POOL_PINS = {  # CONFIRM9FIX C28 recount exact (48 cue expansions; pool delta only from those cue strings)
+    "sub_in_last6": (223, "cb2432c8464b3cc3342b91489276c6bf61d60e3488a25c0b2215a5c99aed704e"),
+    "sub_broad": (97, "a8add3358a4584c3b74e1203163caa5860eba68550b9f7713d30bbd6a8fae71b"),
     "ing_frame": (30, "75fb5429c4b6b5295c0393b14d341aed896ed081af9ac8bbf75d0f47abaff52e"),
     "frame_any": (195, "91c4b770657e862e07104552e5e5ce630d2e3903f463931e4b00bd41540b776f"),
-    "object_cut": (220, "e5aef221944e7d9ff1d9c3e1cfba54f0f95241bc1f0d16f76ad35180e5214ff6"),
+    "object_cut": (219, "5113cf685d13e3c54dc95f811f53b21a9ca79df0620b90cedecdda35fa203059"),
 }
 ALT_RECORDS = 8318
 ALT_CUES = 11817  # HT-06 fullread recount exact

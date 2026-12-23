@@ -177,14 +177,14 @@ CUE_EDITS = [
 ]
 
 # Post-fix hand-read reject-pool pins: count + sha256 of sorted lines.
-POOL_PINS = {  # HT-06 fullread recount exact after A source cue/EN edits
+POOL_PINS = {  # CONFIRM9FIX C28 recount exact (48 cue expansions; pool delta only from those cue strings)
     "a1_ditr_wh_after": (6, "fde8f8cdbceefb8fd6e0f4c704435b154bc175372bdd854c8ed20e96454a9f3a"),
     "a2_ditr_to_if_after": (1, "2be14cd9d786f788d1443a6163a068d53fe4a079d19b0cbb3dc7b27c0af6c4c9"),
     "b1_time_final": (18, "ee80fbb5059163ff073cad38f5bca74baa730f35e7d133c5c0881b63938ddcf7"),
     "b2_time_inside": (14, "94aa622aa1ad0641cf0e05ce411997417031b93524a344f7429925145d14fe62"),
     "c1_ewn_to_after": (3, "2b70a263572ae50c34bbcf5256fb8875e4cf6d05b94f619c5d786fc7c9e48abb"),
-    "c2_ewn_final_after": (61, "355bee0c0a2c6fb8271ee66257b4f98ce0de0eb9a1e4eb26422dae157c67fa02"),
-    "a6_wh_content_after": (66, "cc5f3e83b8c092c3bedffec8fbd63535d6fe3468d29c2aff577e0146f5f13482"),
+    "c2_ewn_final_after": (61, "caafdf5d6e950164fca1dc8ad8c13288432d213c2da6d702e6dff033a706a849"),
+    "a6_wh_content_after": (65, "1371c8aa6de17af65a5137ecfcc5ee50dc5d025faae9328c26f63000076fad76"),
 }
 TOTAL_RECORDS = 14374
 TOTAL_CUES = 22264  # HT-06 fullread recount exact

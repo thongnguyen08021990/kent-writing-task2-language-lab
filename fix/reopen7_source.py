@@ -326,12 +326,12 @@ LABEL_PINS = {
 }
 
 # Post-fix hand-read reject-pool pins: count + sha256 of sorted lines.
-POOL_PINS = {  # HT-06 fullread recount exact after A source cue/EN edits
-    "a2_rel_before": (84, "817fbdeb0c80d6db188d2df5a2ef578b10f8440733efa467da62ae17193b0cbc"),
+POOL_PINS = {  # CONFIRM9FIX C28 recount exact (48 cue expansions; pool delta only from those cue strings)
+    "a2_rel_before": (81, "9dd9b97b3da03d67814ca7d34b642e0b872d4a41ea62ed4e30d9f31984b76613"),
     "b_than_no_comp": (0, "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"),
     "c1b_det_npnp": (31, "9f2168b5f26a8adc43f13b79f8b9bc81898e965a668047c755a723c8a560e2dc"),
     "c3_more_less_adv": (24, "9e338297c1a82f404496526169e00123b5c0cb9ba02d9ffb67e4357430703e5d"),
-    "c5_ly_final": (175, "f00f16cc03cfb88b3327655e6be83a63e7540d531211fef7a76da21a60d3544d"),
+    "c5_ly_final": (174, "97903bc572dc7c1c4938a53d99b03705f71f8e0fe58154a089e864d66bfa3bee"),
     "d2_shared_s456": (52, "f6857bf47620f64c50b00a22b2c916589b08801f28513d0ce61eda9dba5fb18c"),
     "d3_anaphoric_s456": (141, "127bbeeac84c1e79c20ce7ef8d1162901a44be1705287b8a73063c3480c5885c"),
     "d4_cost_claim": (31, "69d76b85429b4ea29ddc19cf2131941a50066444862025da607a741cd6714ad7"),

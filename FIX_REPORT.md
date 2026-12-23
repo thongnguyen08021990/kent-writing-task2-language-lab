@@ -1,7 +1,57 @@
 # Language Lab academic-v2 — fix report
 
 Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
-Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) was pushed as `b88af31`; reopen7 integration (confirmation6 samples reopened C18/C19, C25/C26, C28, C31) was pushed as `7856db5`; reopen8 integration (confirmation7 samples reopened C18, C24, C28) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) was pushed as `b88af31`; reopen7 integration (confirmation6 samples reopened C18/C19, C25/C26, C28, C31) was pushed as `7856db5`; reopen8 integration (confirmation7 samples reopened C18, C24, C28) was pushed as `87bb821`; confirm9fix integration (confirmation9 samples reopened C18, C24, C25, C28, plus C25+59 to-infinitive scan) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+
+## Confirm9fix integration (2026-12-23, base `87bb821`)
+
+Owner authorisations verbatim: "Xác nhận, cứ xử lý repo Language
+Lab tiếp đi"; "Tao xác nhận" (apply fullread fixes); "Xử lý cho
+tao xong cái Language Lab đi"; "Nâng tiến độ lên" / "Language
+Lab này quá lâu rồi" (17:34 23/12). Confirmation9 samples
+reopened C18/C24/C25/C28; four slices integrated in order
+C28 data -> C24/C25/C18 JS (C18 check.js anchor conflict after
+C24/C25 insertions resolved by hand: guard block placed after
+the C18/C19/C20 guards, before the C25 block), plus the C25
+out-of-scope to-infinitive scan below. No merge, no deploy.
+
+| Class | Candidates (corpus scan, hand-read) | Fixed | Guard | Residual |
+|---|---|---|---|---|
+| C28 cue fragment | 1,195 generator hits over 25,951 cue copies; 48 confirmed (37 transitive/constituent cut + 11 quantified-time/constituent cut) | 48 edits / 153 copies (source 73 = 2025:24 + 2026:49, overlay 55, fragments 25); remaining confirmed 0 | `fix/confirm9_c28.py --check` wired into check.js: old cue absent at anchor, new-cue copy pins per layer, candidate pool pin 1,171 / sha256 dd842ac9…651c50 | Borderline minor kept by design (able to teach, intended to compare, cannot change alone, fundamental duty to supervise, boredom is a reason to choose, find out + wh) |
+| C24 cloze masked frame | 5,125 cloze frames learner-visible; 246 masking candidates (190 wrong-span region, 177 answer/variant leak, overlap 121) | 246/246 derivation fix (`clozeFrameMaskInfo` frame↔sentence alignment before ordinal/partial; partial fallback narrowed to span text, correct side); changed set = candidate set exactly; cloze line/hint masking 0 changed | Corpus guard in check.js: exact 5,099 + placeholderLiteral 6 + insidePlaceholder 20 = 5,125, unaligned/wrongRegion/leak/blankBad 0; 6 named fixtures (de49/de138/de33/for-[PH]/than-[PH]/span-in-placeholder) | 20 span-inside-placeholder frames keep 0 blank in frame (answer covered by slot, no leak; cloze line still blanks) — declared, Owner decision if frame blank wanted |
+| C25 rather/so severed complement | 344 parts containing rather-than/so-that (252 movable chunk + 92 contains-only), all accepted orders rendered, risk parts hand-read; 22 blocking parts | 22/22 ban/bound/checker-wedge; accepted-order diff: 83 orders newly rejected (all hand-read blocking/scope-change), 5 newly accepted (bound rather+and-causes fronting, natural) | 27 named asserts + negative controls (rather-Ving/so-that-complete/rather-NP fronting kept) | Grammatical scope-reattach minor kept by design (because before rather-than de15/de28/de56/de57/de83 etc.), listed in slice report |
+| C25+59 to-infinitive complement | 59 parts movable to-chunk after VP with no rather/so (31 unique sentences), all accepted orders hand-read: 53 complement of catenative VP (tend 10, struggle 18, learn 7, choose 5, begin 4, continue 3, expect 2, find/make-it-easier 3, seem 1), 6 purpose adjunct after complete VP (compete 3, return/walk/go 1 each) | 53/53 movable ban + checker sever (fronting before VP, or main/relative/VP/complement/subject/that-clause wedged between VP and to-complement); 6 purpose adjuncts stay movable (fronting natural, same scope); remaining movable to-after-VP = 6 purpose only | Named asserts: tend/learn fronting rejected, which-relative wedge rejected, for-example parenthetical (want, for example, to travel) + compete/return purpose fronting accepted | Parenthetical wedges (linker/PP/because/although/while/instead-of/noticing between VP and to-complement) kept as grammatical; awkwardness minor |
+| C18 slot-label derivation | 8,294 frames / 23,644 slots; precise+extra candidate lists hand-read; corpus diff 215 slots / 208 records hand-read | 215/215 (obj->subj 60, obj->PP 46, obj->nmod 37, obj->comp 15, subj->PP 14, PP->nmod 11, subj->nmod 10, subj->comp 4, obj->amod 6, subj->app 3, PP->amod 3, obj->adv 3, obj->apred 1, subj->amod 1, subj->obj 1); new label `danh từ đầu cụm đồng vị` (3); de90 frame-label override resolved (allowlist 6->5); chips 2,924->2,938 | Named guards: 3 confirm9 findings (de84 responsibility complement, de14 access appositive, de111 authority subject) + same-shape positives/negatives; label-count pins recount exact | Generic `nội dung` residual by design (does not teach wrong anatomy); remaining precise/extra candidates hand-read false positives |
+
+Pins recounted exact, no threshold loosened: movable groups
+6,060 -> 5,996 (C25 rather/so -11, C25+59 to-complement -53),
+precedence pairs 19,147 -> 19,027 (-2 -118), final/initial/
+medial forms 6,188/6,259/3,850 -> 6,128/6,199/3,790; cue
+words 14,610 unchanged (C28 lengthened cue text, cue count
+same); frame slots 23,644, cloze 5,125 / answers 9,420,
+chips 2,938.
+Verification: `node check.js` exit 0 (log read to end,
+`check.js: OK` + `exit=0`; C24 masked-frame guard exact
+5,099/placeholderLiteral 6/insidePlaceholder 20, leak 0;
+confirm9 C25 guards OK; confirm9_c28 guard OK; older reopen
+pool pins recounted exact where C28 cue expansions changed
+candidate pools — reopen4 sub_in_last6 217->223, sub_broad
+96->97, object_cut 220->219; reopen5 a_content_next
+470->469, c_verb_particle 66->67; reopen7 a2_rel_before
+84->81, c5_ly_final 175->174; reopen8 a6_wh_content_after
+66->65, c2_ewn_final_after hash recount; reopen3 drive-
+families cue pin extended to the C28 completion;
+altOrdersChecked 2,364->2,367); `node qa/ui-qa.mjs` exit 0
+at 390/1440 (console clean, no overflow, tab3 exercise,
+de108/de113 pairing, guided, bad-hash; screenshots
+unchanged, report refreshed); mutation suite 59 official —
+real holes 0 (I15/I16 check-layer only, declared runtime
+residual; I17 superseded by I17b REJECT), fake-valid 9
+declared (I10 I11 I12 I13d I14 I18 I20 I25 I28), C28
+mutations 7/7 reject.
+Not merged, not deployed; independent confirmation sample
+(60 Tab3 + 24 alt) and separate Owner approval gate
+merge/deploy.
 
 ## Fullread integration (2026-12-23, base `1f6921c`)
 

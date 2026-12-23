@@ -94,8 +94,9 @@ CUE_EDITS = [
      "literature, history, and philosophy develop critical thinking",
      "Subjects such as literature, history, and philosophy develop", 4),
     ("a", "social pressure often",
-     "Advertisements and social pressure often drive families",
-     "Advertisements and social pressure often drive families", 2),
+     # CONFIRM9FIX C28: cue completed further (drive families + to-buy complement)
+     "Advertisements and social pressure often drive families to buy items they do not genuinely need",
+     "Advertisements and social pressure often drive families to buy items they do not genuinely need", 2),
     ("a", "occupations actually require",
      "the skills those occupations actually require",
      "whether a young person has the skills those occupations", 2),
