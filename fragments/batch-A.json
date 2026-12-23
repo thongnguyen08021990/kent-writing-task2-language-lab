@@ -849,7 +849,7 @@
      "vi": "Những kỹ năng này có thể giúp trẻ trở nên quen thuộc hơn với các nhiệm vụ số, dù lợi ích còn phụ thuộc thiết kế trò chơi và cách sử dụng.",
      "idea": "Hệ quả có điều kiện: quen nhiệm vụ số",
      "words": [
-      "become more familiar with",
+      "become more familiar with digital tasks",
       "patterns of use"
      ],
      "title": "Hệ quả",
@@ -1003,7 +1003,7 @@
      "vi": "Những kỹ năng này có thể giúp trẻ trở nên quen thuộc hơn với các nhiệm vụ số, dù lợi ích còn phụ thuộc thiết kế trò chơi và cách sử dụng.",
      "idea": "Hệ quả có điều kiện: quen nhiệm vụ số",
      "words": [
-      "become more familiar with",
+      "become more familiar with digital tasks",
       "patterns of use"
      ],
      "title": "Hệ quả",
@@ -1201,7 +1201,7 @@
      "vi": "Những kỹ năng này có thể giúp trẻ trở nên quen thuộc hơn với các nhiệm vụ số, dù lợi ích còn phụ thuộc thiết kế trò chơi và cách sử dụng.",
      "idea": "Hệ quả có điều kiện: quen nhiệm vụ số",
      "words": [
-      "become more familiar with",
+      "become more familiar with digital tasks",
       "patterns of use"
      ],
      "title": "Hệ quả",
@@ -2234,7 +2234,7 @@
      "idea": "Khóa ngắn khả thi khi không kham nổi mất thu nhập",
      "words": [
       "recognised qualifications",
-      "cannot afford"
+      "cannot afford several years without paid employment"
      ],
      "title": "Cơ chế",
      "structure": "Shorter courses with [chứng chỉ] can be more feasible for people who cannot afford [mất thu nhập].",
@@ -3001,7 +3001,7 @@
      "vi": "Dù tài trợ giúp duy trì các chương trình thể thao, áp lực mà nó có thể gây ra đối với vận động viên và các ưu tiên chuyên môn khiến những hạn chế của nó vượt trội hơn lợi ích tài trợ.",
      "idea": "Kết luận B cân trọng lượng rõ ràng",
      "words": [
-      "disadvantages outweigh",
+      "disadvantages outweigh its funding benefits",
       "funding benefits"
      ],
      "title": "Khép lập luận",
@@ -3909,7 +3909,7 @@
      "vi": "Sự gia tăng rác thải sinh hoạt đến từ cả việc phụ thuộc ngày càng nhiều vào bao bì dùng một lần lẫn bao bì mà hệ thống tại chỗ không tái chế được; vì vậy, chính phủ nên quản lý bao bì nghiêm ngặt hơn và cải thiện cơ sở hạ tầng tái chế.",
      "idea": "Báo trước hai nguyên nhân và hai giải pháp",
      "words": [
-      "driven both by",
+      "driven both by growing reliance on single-use packaging",
       "cannot recycle"
      ],
      "title": "Lập trường của bài",
@@ -5858,7 +5858,7 @@
      "idea": "Khuyến khích học ngoài lĩnh vực chính",
      "words": [
       "explore subjects outside their main discipline",
-      "encourage students"
+      "encourage students to explore subjects outside their main discipline"
      ],
      "title": "Luận điểm chính",
      "structure": "However, I believe universities should also encourage students to explore subjects outside their main discipline.",
@@ -5924,7 +5924,7 @@
      "idea": "Khuyến khích học ngoài lĩnh vực chính",
      "words": [
       "explore subjects outside their main discipline",
-      "encourage students"
+      "encourage students to explore subjects outside their main discipline"
      ],
      "title": "Luận điểm chính",
      "structure": "However, I believe universities should also encourage students to explore subjects outside their main discipline.",
@@ -5946,7 +5946,7 @@
      "idea": "Khuyến khích học ngoài lĩnh vực chính",
      "words": [
       "explore subjects outside their main discipline",
-      "encourage students"
+      "encourage students to explore subjects outside their main discipline"
      ],
      "title": "Luận điểm chính",
      "structure": "However, I believe universities should also encourage students to explore subjects outside their main discipline.",
@@ -6144,7 +6144,7 @@
      "idea": "Khuyến khích học ngoài lĩnh vực chính",
      "words": [
       "explore subjects outside their main discipline",
-      "encourage students"
+      "encourage students to explore subjects outside their main discipline"
      ],
      "title": "Luận điểm chính",
      "structure": "Universities should also encourage students to explore subjects outside their main discipline.",
@@ -6210,7 +6210,7 @@
      "idea": "Khuyến khích học ngoài lĩnh vực chính",
      "words": [
       "explore subjects outside their main discipline",
-      "encourage students"
+      "encourage students to explore subjects outside their main discipline"
      ],
      "title": "Luận điểm chính",
      "structure": "Universities should also encourage students to explore subjects outside their main discipline.",
@@ -6758,7 +6758,7 @@
      "idea": "Minh họa tự nguyện kèm giới hạn quy mô quốc gia",
      "words": [
       "jointly fund local services",
-      "cannot guarantee"
+      "cannot guarantee national defence or universal healthcare"
      ],
      "title": "Minh họa",
      "structure": "For example, residents might jointly fund [dịch vụ địa phương], while accepting that [tự nguyện] cannot guarantee [quốc phòng/y tế].",
@@ -8010,7 +8010,7 @@
      "idea": "Nhượng bộ giới hạn: bảo vệ thiết yếu, không trì hoãn hết",
      "words": [
       "must be protected",
-      "does not require postponing"
+      "does not require postponing all public art spending"
      ],
      "title": "Luận điểm chính",
      "structure": "Admittedly, [thiết yếu] must be protected when [ngân sách hạn chế], but this does not require postponing [nghệ thuật].",
@@ -8054,7 +8054,7 @@
      "idea": "Nhượng bộ giới hạn: bảo vệ thiết yếu, không trì hoãn hết",
      "words": [
       "must be protected",
-      "does not require postponing"
+      "does not require postponing all public art spending"
      ],
      "title": "Luận điểm chính",
      "structure": "Admittedly, [thiết yếu] must be protected when [ngân sách hạn chế], but this does not require postponing [nghệ thuật].",
@@ -8274,7 +8274,7 @@
      "idea": "Largely disagree: trì hoãn đến khi thiết yếu đủ",
      "words": [
       "I largely disagree",
-      "until essential infrastructure"
+      "until essential infrastructure and public services are adequately funded"
      ],
      "title": "Lập trường của bài",
      "structure": "While I acknowledge that [nghệ thuật làm đẹp], I largely disagree with spending on it until [thiết yếu đủ].",
@@ -9283,7 +9283,7 @@
      "idea": "Minh họa an toàn và tốc độ cá nhân hóa",
      "words": [
       "has been bullied",
-      "pace matched to"
+      "pace matched to that child's understanding"
      ],
      "title": "Minh họa",
      "structure": "For example, a child who has been bullied may learn more calmly at home, while lessons move at a pace matched to [mức hiểu].",

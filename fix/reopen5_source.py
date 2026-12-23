@@ -210,7 +210,7 @@ CUE_EDITS = [
      "ask candidates to demonstrate relevant abilities under comparable conditions", 2),
     ("e", "control pace, annotate and revisit",
      "control pace, annotate and revisit detailed material",
-     "control pace, annotate and revisit detailed material;", 1),
+     "control pace, annotate and revisit detailed material;", 2),  # CONFIRM10FIX: +1 copy completed
     ("e", "force the applicant to disclose",
      "force the applicant to disclose details",
      "force the applicant to disclose details they would prefer", 1),
@@ -222,15 +222,15 @@ CUE_EDITS = [
 # Post-fix hand-read reject-pool pins (candidate generators on alt
 # routes, unique EN+cue): count + sha256 of sorted "EN\tcue" lines.
 POOL_PINS = {  # CONFIRM9FIX C28 recount exact (48 cue expansions; pool delta only from those cue strings)
-    "a_content_next": (469, "7399806918576f6428e668433e39c5d32a96bceda1ac464bb8968d5f0822af96"),
+    "a_content_next": (470, "858a665605ec978c9f6af784312fc33c26f73138590777b132d5a930c60a5e86"),  # CONFIRM10FIX recount
     "a_ambig_next": (96, "744d37418598df7c72949b9bf4cee89f3b34e77a7bcfd279bf4a9dd7272192a6"),
-    "a_more_next": (55, "a536eeba943692f1255d28d925a9597ca7c6f653c9016258e361dc4565312bee"),
+    "a_more_next": (54, "8cfa693417c17ef3f77d05a2b4feb819ff00a3ab6e4bd14e33e2e3ab2f5fcbb5"),  # CONFIRM10FIX recount
     "b_turn_convert_transform": (18, "8f2d5d9f8b70ac770c493e54a90326c76848269641c36fb88228062512a09aba"),
     "c_true_particle": (11, "b97909ef26bc0ca32b820de766bbd28dcd6df0c97c04eb0a7fd5553bf715d243"),
     "c_verb_particle": (67, "774972a7250cc10d5c003ce839884f9ecbc65d882cf23987a6a30d8116778391"),
     "c_particle_prep": (2, "4defbd14ceae2f383e041fbc9a51ab1c24a6cb5744acc2c663b23ceb69e1155c"),
     "d_give_offer_show": (78, "fa0e28faab87bc3ecfc9b1544800c3a5eee711b27bf46736c7b9b58c64fc7c75"),
-    "e_transitive_final": (31, "01bf7d07e6e0b3fa580213bbbc7fbb3e345d44162416a8d7b42cbba9cf33d27b"),
+    "e_transitive_final": (32, "86d94a4fdc413c1e44c32dd461f9b7506455443d3f16f41bf3ab69bc91c633e8")  # CONFIRM10FIX recount,
 }
 ALT_RECORDS = 8318
 ALT_CUES = 11817  # HT-06 fullread recount exact

@@ -3098,7 +3098,7 @@
      "vi": "Phải thừa nhận rằng nhóm tuổi có thể ảnh hưởng mạnh đến thói quen mua sắm vì nhu cầu và lối sống thay đổi theo vòng đời.",
      "idea": "Nhượng bộ: nhóm tuổi ảnh hưởng qua vòng đời",
      "words": [
-      "age group can strongly influence",
+      "age group can strongly influence shopping habits",
       "across the life cycle"
      ],
      "structure": "Admittedly, [yếu tố] can strongly influence [hành vi] because [cơ chế vòng đời].",
@@ -3138,7 +3138,7 @@
      "vi": "Phải thừa nhận rằng nhóm tuổi có thể ảnh hưởng mạnh đến thói quen mua sắm vì nhu cầu và lối sống thay đổi theo vòng đời.",
      "idea": "Nhượng bộ: nhóm tuổi ảnh hưởng qua vòng đời",
      "words": [
-      "age group can strongly influence",
+      "age group can strongly influence shopping habits",
       "across the life cycle"
      ],
      "structure": "Admittedly, [yếu tố] can strongly influence [hành vi] because [cơ chế vòng đời].",
@@ -4343,7 +4343,7 @@
      "vi": "Cuộc sống hiện đại mang lại cải thiện lớn về chất lượng sống nhờ y học, vệ sinh môi trường, giáo dục và bảo đảm về vật chất.",
      "idea": "Thân chính: đời sống hiện đại cải thiện chất lượng sống qua y học, vệ sinh, giáo dục, bảo đảm vật chất",
      "words": [
-      "Modern life offers major"
+      "Modern life offers major improvements in quality of life"
      ],
      "structure": "Modern life offers major improvements in quality of life through [yếu tố 1], [2], [3] and material security.",
      "reason": "material security = bảo đảm vật chất",
@@ -4382,7 +4382,7 @@
      "vi": "Cuộc sống hiện đại mang lại cải thiện lớn về chất lượng sống nhờ y học, vệ sinh môi trường, giáo dục và bảo đảm về vật chất.",
      "idea": "Thân chính: đời sống hiện đại cải thiện chất lượng sống qua y học, vệ sinh, giáo dục, bảo đảm vật chất",
      "words": [
-      "Modern life offers major"
+      "Modern life offers major improvements in quality of life"
      ],
      "structure": "Modern life offers major improvements in quality of life through [yếu tố 1], [2], [3] and material security.",
      "reason": "material security = bảo đảm vật chất",
@@ -4421,7 +4421,7 @@
      "vi": "Phải thừa nhận rằng cuộc sống hiện đại mang lại cải thiện lớn về chất lượng sống nhờ y học, vệ sinh môi trường, giáo dục và bảo đảm về vật chất.",
      "idea": "Nhượng bộ: cải thiện y học, vệ sinh, giáo dục, vật chất",
      "words": [
-      "modern life offers major"
+      "modern life offers major improvements in quality of life"
      ],
      "structure": "Admittedly, modern life offers major improvements in quality of life through [yếu tố] and material security.",
      "reason": "Similar material security",
@@ -4460,7 +4460,7 @@
      "vi": "Phải thừa nhận rằng cuộc sống hiện đại mang lại cải thiện lớn về chất lượng sống nhờ y học, vệ sinh môi trường, giáo dục và bảo đảm về vật chất.",
      "idea": "Nhượng bộ: cải thiện y học, vệ sinh, giáo dục, vật chất",
      "words": [
-      "modern life offers major"
+      "modern life offers major improvements in quality of life"
      ],
      "structure": "Admittedly, modern life offers major improvements in quality of life through [yếu tố] and material security.",
      "reason": "Similar material security",
@@ -7220,7 +7220,7 @@
      "idea": "Hai tuyến xe buýt có thể phục vụ từng chặng riêng nhưng khiến phụ huynh không đủ thời gian chuyển tuyến trước giờ làm",
      "words": [
       "make the connection",
-      "leave too little time"
+      "leave too little time to make the connection"
      ],
      "structure": "Ý chung → thành phần, điều kiện hoặc khía cạnh cụ thể",
      "reason": "Cue words không nguyên văn trong en (case/dạng từ) — similar scan toàn stance/route",
@@ -7319,7 +7319,7 @@
      "vi": "Sử dụng ô tô không thể bị bỏ qua như một nguồn phát thải lặp lại, và hàng không nên được đánh giá theo mức độ dễ thay thế hoặc tránh một hành trình. Cả hai lĩnh vực cần biện pháp tương xứng thay vì chính sách chỉ nhắm vào chuyến bay thay vì ô tô.",
      "idea": "Kết: cả hai lĩnh vực cần biện pháp tương xứng",
      "words": [
-      "need proportionate measures",
+      "need proportionate measures rather than a policy",
       "recurring source of emissions"
      ],
      "structure": "[Ô tô là nguồn lặp lại], and air travel should be assessed by [khả năng thay thế]. Both sectors need proportionate measures rather than [chính sách một phía].",

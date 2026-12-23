@@ -900,7 +900,7 @@
        "vi": "Ví dụ, một trung tâm có xe buýt thường xuyên và làn xe đạp an toàn có thể hạn chế ô tô cá nhân mà vẫn cho người mua sắm và người lao động đến nơi thuận tiện.",
        "idea": "Một trung tâm có xe buýt thường xuyên và làn xe đạp an toàn có thể hạn chế",
        "words": [
-        "centre with frequent"
+        "centre with frequent buses and safe cycle routes"
        ],
        "structure": "For example, [trường hợp cụ thể: centre with frequent] + [kết quả minh họa đúng logic của đoạn]."
       },
@@ -1107,7 +1107,7 @@
        "vi": "Ví dụ, một bệnh nhân hạn chế khả năng đi lại có thể lỡ hẹn khi điểm trả khách được phép gần nhất ở cách đó nhiều con phố.",
        "idea": "Một bệnh nhân hạn chế khả năng đi lại có thể lỡ hẹn khi điểm trả khách",
        "words": [
-        "patient with limited"
+        "patient with limited mobility"
        ],
        "structure": "[Chủ thể] + can/may + [cụ thể hóa: patient with limited] + [điều kiện/phạm vi nếu có] (giữ mức độ không tuyệt đối)."
       },
@@ -1163,7 +1163,7 @@
        "vi": "Nếu nhu cầu đi ô tô vẫn cao, việc đổi hướng xe có thể dồn thêm lưu lượng lên một số ít tuyến đường ngay ngoài trung tâm.",
        "idea": "Nếu nhu cầu đi ô tô vẫn cao",
        "words": [
-        "total demand for"
+        "total demand for car journeys"
        ],
        "structure": "If [điều kiện], [chủ thể] + [hệ quả: total demand for]."
       },
@@ -1740,7 +1740,7 @@
        "words": [
         "online shopping",
         "On balance",
-        "offset"
+        "offset the wider damage"
        ],
        "structure": "[Kết luận khớp intro2: online shopping] + [tóm tắt hai lý do, không thêm ý mới]."
       }
@@ -2219,7 +2219,7 @@
        "vi": "Cùng số tiền đó có thể tạo cải thiện rõ rệt trong vài năm, trong khi lợi ích của một sứ mệnh bổ sung thường chậm hơn và kém chắc chắn hơn.",
        "idea": "Cùng số tiền đó có thể tạo cải thiện rõ rệt trong vài năm",
        "words": [
-        "money can produce"
+        "money can produce visible gains within a few years"
        ],
        "structure": "[Chủ thể] + can/may + [cân trọng lượng: money can produce] + [điều kiện/phạm vi nếu có] (giữ mức độ không tuyệt đối)."
       },
@@ -2682,7 +2682,7 @@
        "vi": "Tôi hoàn toàn đồng ý rằng chính phủ nên ưu tiên bảo vệ môi trường và các dịch vụ công thiết yếu thay vì chi thêm cho công nghệ thám hiểm không gian.",
        "idea": "Tôi hoàn toàn đồng ý rằng chính phủ nên ưu tiên bảo vệ môi trường và các dịch",
        "words": [
-        "completely agree that"
+        "completely agree that governments should prioritise environmental protection"
        ],
        "structure": "[Nhượng bộ ngắn nếu có] + [lập trường đúng mức độ: completely agree that] + because [lý do chính]."
       },
@@ -2695,7 +2695,7 @@
        "vi": "Đầu tư công cho bảo vệ môi trường có thể là cách sử dụng nguồn lực hạn chế hợp lý hơn so với các sứ mệnh không gian bổ sung tiêu tốn nhiều tài nguyên.",
        "idea": "Đầu tư công cho bảo vệ môi trường có thể là cách sử dụng nguồn lực hạn chế",
        "words": [
-        "Public investment in"
+        "Public investment in environmental protection"
        ],
        "structure": "[Chủ thể] + can/may + [luận điểm chính: Public investment in] + [điều kiện/phạm vi nếu có] (giữ mức độ không tuyệt đối)."
       },
@@ -2734,7 +2734,7 @@
        "vi": "Hạ tầng như vậy có thể giảm nhu cầu năng lượng lặp lại, trong khi lợi ích môi trường từ một sứ mệnh thám hiểm bổ sung có thể gián tiếp hoặc không chắc chắn.",
        "idea": "Hạ tầng như vậy có thể giảm nhu cầu năng lượng lặp lại",
        "words": [
-        "infrastructure can lower"
+        "infrastructure can lower recurring energy demand"
        ],
        "structure": "[Chủ thể] + can/may + [cân trọng lượng: infrastructure can lower] + [điều kiện/phạm vi nếu có] (giữ mức độ không tuyệt đối)."
       },
@@ -2761,7 +2761,7 @@
        "vi": "Ví dụ, chính phủ có thể so sánh việc nâng cấp các tòa nhà công để tiết kiệm năng lượng với tài trợ thêm một sứ mệnh thám hiểm, nhất là nơi hiệu quả sử dụng năng lượng là nhu cầu cấp thiết.",
        "idea": "Chính phủ có thể so sánh việc nâng cấp các tòa nhà công",
        "words": [
-        "government could compare"
+        "government could compare retrofitting public buildings with funding another exploratory mission"
        ],
        "structure": "For example, [trường hợp cụ thể: government could compare] + [kết quả minh họa đúng logic của đoạn]."
       },
@@ -2828,7 +2828,7 @@
        "vi": "Ví dụ, phòng khám huyện có đủ điều dưỡng có thể đo huyết áp định kỳ cho người hiện phải đi nhiều giờ mới được tư vấn.",
        "idea": "Phòng khám huyện có đủ điều dưỡng có thể đo huyết áp định kỳ cho người hiện phải",
        "words": [
-        "district clinic with"
+        "district clinic with enough nurses"
        ],
        "structure": "For example, [trường hợp cụ thể: district clinic with] + [kết quả minh họa đúng logic của đoạn]."
       },
@@ -2841,7 +2841,7 @@
        "vi": "Tôi sẽ ưu tiên các biện pháp khí hậu có mục tiêu và dịch vụ thiết yếu thay vì các sứ mệnh thám hiểm bổ sung vốn có thể đem lại lợi ích không chắc chắn hoặc đến muộn.",
        "idea": "Tôi sẽ ưu tiên các biện pháp khí hậu có mục tiêu và dịch vụ thiết yếu thay",
        "words": [
-        "give priority to"
+        "give priority to targeted climate measures and essential services over additional exploratory missions"
        ],
        "structure": "[Chủ thể] + can/may + [khép lập luận: give priority to] + [điều kiện/phạm vi nếu có] (giữ mức độ không tuyệt đối)."
       }
@@ -3039,7 +3039,7 @@
        "vi": "Ví dụ, một cảm biến được phát triển để hoạt động trong điều kiện khắc nghiệt của sứ mệnh có thể được điều chỉnh để theo dõi thiết bị hoặc môi trường trên Trái Đất.",
        "idea": "Một cảm biến được phát triển",
        "words": [
-        "sensor developed to"
+        "sensor developed to operate under demanding mission conditions"
        ],
        "structure": "For example, [trường hợp cụ thể: sensor developed to] + [kết quả minh họa đúng logic của đoạn]."
       },
@@ -3107,7 +3107,7 @@
        "vi": "Ví dụ, một trường học có thể sử dụng video về một sứ mệnh robot ngoài không gian để cho học sinh thấy vật lý và lập trình giải quyết các thách thức kỹ thuật thực tế như thế nào, khiến những môn học này trở nên gần gũi hơn với các em có hứng thú.",
        "idea": "Một trường học có thể sử dụng video về một sứ mệnh robot ngoài không gian",
        "words": [
-        "school could use"
+        "school could use footage from a robotic space mission"
        ],
        "structure": "For example, [trường hợp cụ thể: school could use] + [kết quả minh họa đúng logic của đoạn]."
       },
@@ -3606,7 +3606,7 @@
        "idea": "Các quốc gia như Jamaica và Kenya đã đạt được sự công nhận toàn cầu thông qua thành",
        "words": [
         "Olympic success",
-        "Countries like"
+        "Countries like Jamaica and Kenya have gained global recognition through their Olympic success in athletics"
        ],
        "structure": "[Chủ thể] + [động từ chính] + [Olympic success] — minh họa của đoạn."
       },
@@ -3661,7 +3661,7 @@
        "vi": "Với các chương trình dễ tiếp cận và được tổ chức tốt, lợi ích về sức khỏe và sự tham gia có thể mang lại giá trị tốt cho số tiền công đã chi.",
        "idea": "Với các chương trình dễ tiếp cận và được tổ chức tốt",
        "words": [
-        "accessible and well-run"
+        "accessible and well-run programmes"
        ],
        "structure": "[Chủ thể] + can/may + [cân trọng lượng: accessible and well-run] + [điều kiện/phạm vi nếu có] (giữ mức độ không tuyệt đối)."
       },
@@ -3868,7 +3868,7 @@
        "vi": "Với các chương trình dễ tiếp cận và được tổ chức tốt, lợi ích về sức khỏe và sự tham gia có thể mang lại giá trị tốt cho số tiền công đã chi.",
        "idea": "Với các chương trình dễ tiếp cận và được tổ chức tốt",
        "words": [
-        "accessible and well-run"
+        "accessible and well-run programmes"
        ],
        "structure": "[Chủ thể] + can/may + [cân trọng lượng: accessible and well-run] + [điều kiện/phạm vi nếu có] (giữ mức độ không tuyệt đối)."
       },
@@ -3952,7 +3952,7 @@
        "idea": "Các quốc gia như Jamaica và Kenya đã đạt được sự công nhận toàn cầu thông qua thành",
        "words": [
         "Olympic success",
-        "Countries like"
+        "Countries like Jamaica and Kenya have gained global recognition through their Olympic success in athletics"
        ],
        "structure": "[Chủ thể] + [động từ chính] + [Olympic success] — minh họa của đoạn."
       },
@@ -4168,7 +4168,7 @@
        "vi": "Một lý do riêng để ưu tiên thể thao trẻ em là việc tham gia đều đặn có thể hỗ trợ sức khỏe thể chất và tinh thần về lâu dài.",
        "idea": "Một lý do riêng để ưu tiên thể thao trẻ em là việc tham gia đều đặn",
        "words": [
-        "separate reason to"
+        "separate reason to prioritise children's sport"
        ],
        "structure": "[Chủ thể] + can/may + [luận điểm chính: separate reason to] + [điều kiện/phạm vi nếu có] (giữ mức độ không tuyệt đối)."
       },
@@ -4411,7 +4411,7 @@
        "vi": "Những màn trình diễn này có thể tạo cơ hội để người dân cùng ăn mừng trong nước, đồng thời khiến quốc gia được biết đến nhiều hơn ở nước ngoài.",
        "idea": "Những màn trình diễn này có thể tạo cơ hội",
        "words": [
-        "performances can create"
+        "performances can create shared occasions for celebration at home"
        ],
        "structure": "[Chủ thể] + can/may + [hệ quả: performances can create] + [điều kiện/phạm vi nếu có] (giữ mức độ không tuyệt đối)."
       },
@@ -4922,7 +4922,7 @@
        "vi": "Những người duy trì lối sống lành mạnh có xu hướng sống lâu hơn, khỏe mạnh hơn và năng động hơn.",
        "idea": "Những người duy trì lối sống lành mạnh có xu hướng sống lâu hơn",
        "words": [
-        "maintain healthy"
+        "maintain healthy lifestyles"
        ],
        "structure": "[Chủ thể] + [động từ chính] + [maintain healthy] — hệ quả của đoạn."
       },
@@ -5005,7 +5005,7 @@
        "vi": "Vì vậy, thói quen lành mạnh không thể bảo đảm tuổi thọ của bất kỳ cá nhân nào, nhưng vẫn có thể cải thiện cơ hội có sức khỏe tốt trong cộng đồng.",
        "idea": "Thói quen lành mạnh không thể bảo đảm tuổi thọ của bất kỳ cá nhân nào",
        "words": [
-        "guarantee",
+        "guarantee any one person's lifespan",
         "lifespan"
        ],
        "structure": "[Chuỗi đã nêu] + therefore + [hệ quả trực tiếp: guarantee]."
@@ -5287,7 +5287,7 @@
        "vi": "Những người duy trì lối sống lành mạnh có xu hướng sống lâu hơn, khỏe mạnh hơn và năng động hơn.",
        "idea": "Những người duy trì lối sống lành mạnh có xu hướng sống lâu hơn",
        "words": [
-        "maintain healthy"
+        "maintain healthy lifestyles"
        ],
        "structure": "[Chủ thể] + [động từ chính] + [maintain healthy] — hệ quả của đoạn."
       },
@@ -5578,7 +5578,7 @@
        "vi": "Những người duy trì lối sống lành mạnh có xu hướng sống lâu hơn, khỏe mạnh hơn và năng động hơn.",
        "idea": "Những người duy trì lối sống lành mạnh có xu hướng sống lâu hơn",
        "words": [
-        "maintain healthy"
+        "maintain healthy lifestyles"
        ],
        "structure": "[Chủ thể] + [động từ chính] + [maintain healthy] — hệ quả của đoạn."
       },
@@ -5607,7 +5607,7 @@
        "words": [
         "regular exercise",
         "medical care",
-        "guarantee"
+        "guarantee lifespan"
        ],
        "structure": "[Kết luận khớp intro2: regular exercise] + [tóm tắt hai lý do, không thêm ý mới]."
       }
@@ -6016,7 +6016,7 @@
        "vi": "Hệ thống AI có thể phân loại khối lượng lớn thông tin thường nhật nhanh chóng, dù kết quả vẫn cần được kiểm tra để phát hiện sai sót.",
        "idea": "Hệ thống AI có thể phân loại khối lượng lớn thông tin thường nhật nhanh chóng",
        "words": [
-        "systems can sort"
+        "systems can sort large volumes of routine information quickly"
        ],
        "structure": "[Chủ thể] + can/may + [lý do trực tiếp: systems can sort] + [điều kiện/phạm vi nếu có] (giữ mức độ không tuyệt đối)."
       },
@@ -6055,7 +6055,7 @@
        "vi": "Ví dụ, phần mềm có thể phân loại các yêu cầu đặt lịch khám thông thường ở bệnh viện, trong khi nhân viên tiếp nhận xử lý những trường hợp khẩn cấp hoặc bất thường.",
        "idea": "Phần mềm có thể phân loại các yêu cầu đặt lịch khám thông thường ở bệnh viện",
        "words": [
-        "software can classify"
+        "software can classify routine hospital appointment requests"
        ],
        "structure": "For example, [trường hợp cụ thể: software can classify] + [kết quả minh họa đúng logic của đoạn]."
       },
@@ -7330,7 +7330,7 @@
        "vi": "Tôi hoàn toàn không đồng ý rằng mọi người phải ở cùng một môi trường học đường đến 18 tuổi: lộ trình nghề được công nhận có thể phù hợp với người thiên về thực hành, còn việc bắt buộc học trong lớp không phù hợp có thể làm giảm chất lượng học tập.",
        "idea": "Tôi hoàn toàn không đồng ý rằng mọi người phải ở cùng một môi trường học đường đến",
        "words": [
-        "completely disagree that"
+        "completely disagree that everyone must remain in the same school setting"
        ],
        "structure": "[Chủ thể] + can/may + [lập trường của bài: completely disagree that] + [điều kiện/phạm vi nếu có] (giữ mức độ không tuyệt đối)."
       },
@@ -7383,7 +7383,7 @@
        "vi": "Nhờ vậy, người học các khóa này có thể tốt nghiệp với cả một nghề và kỹ năng đọc viết, tính toán cơ bản mà nhà tuyển dụng mong đợi.",
        "idea": "Nhờ vậy, người học các khóa này có thể tốt nghiệp với cả một nghề và kỹ năng",
        "words": [
-        "Learners on such"
+        "Learners on such courses"
        ],
        "structure": "[Chuỗi đã nêu] + therefore + [hệ quả trực tiếp: Learners on such]."
       },
@@ -7449,7 +7449,7 @@
        "vi": "Khi thời khóa biểu không có hướng thực hành phù hợp, một số học sinh có thể mất động lực dù vẫn đi học đều.",
        "idea": "Khi thời khóa biểu không có hướng thực hành phù hợp",
        "words": [
-        "timetable provides no"
+        "timetable provides no suitable practical route"
        ],
        "structure": "When [điều kiện/bối cảnh], [chủ thể] + [kết quả: timetable provides no]."
       },
@@ -7887,7 +7887,7 @@
        "idea": "Trong khi khoa học có thể đo lường hiện tượng vật lý",
        "words": [
         "human condition",
-        "cannot fully"
+        "cannot fully express love"
        ],
        "structure": "Although/While [nhượng bộ giới hạn], [lập trường chính: human condition]."
       },
@@ -7995,7 +7995,7 @@
        "vi": "Ví dụ, một tiểu thuyết về gia đình chia rẽ bởi chiến tranh có thể khiến người đọc phán xét lòng trung thành và mất mát từ bên trong lựa chọn của từng nhân vật, thay vì chỉ biết ngày tháng và nguyên nhân xung đột.",
        "idea": "Một tiểu thuyết về gia đình chia rẽ bởi chiến tranh có thể khiến người đọc phán xét",
        "words": [
-        "novel about a"
+        "novel about a family divided by war"
        ],
        "structure": "For example, [trường hợp cụ thể: novel about a] + [kết quả minh họa đúng logic của đoạn]."
       },
@@ -8384,7 +8384,7 @@
        "words": [
         "living expenses",
         "family home",
-        "make living"
+        "make living expenses far higher"
        ],
        "structure": "[Chủ thể] + can/may + [lý do trực tiếp: living expenses] + [điều kiện/phạm vi nếu có] (giữ mức độ không tuyệt đối)."
       },
@@ -8440,7 +8440,7 @@
        "words": [
         "practical life",
         "living away",
-        "outweigh"
+        "outweigh these drawbacks"
        ],
        "structure": "[Từ nối chuyển ý] + [luận điểm của đoạn: practical life] + because/as [lý do]."
       },
@@ -8509,7 +8509,7 @@
        "words": [
         "practical skills",
         "living away",
-        "outweigh"
+        "outweigh the extra financial and emotional pressure"
        ],
        "structure": "[Kết luận khớp intro2: practical skills] + [tóm tắt hai lý do, không thêm ý mới]."
       }
@@ -8882,7 +8882,7 @@
        "vi": "Người dân có thể chuyển đến các thành phố lớn để tìm việc nhanh hơn tốc độ mở rộng nhà ở, giao thông và dịch vụ địa phương nhằm đáp ứng nhu cầu tăng thêm.",
        "idea": "Người dân có thể chuyển đến các thành phố lớn",
        "words": [
-        "move to major"
+        "move to major cities"
        ],
        "structure": "[Chủ thể] + can/may + [lý do trực tiếp: move to major] + [điều kiện/phạm vi nếu có] (giữ mức độ không tuyệt đối)."
       },
@@ -9993,7 +9993,7 @@
        "vi": "Ví dụ, khi một nhà cung cấp băng thông rộng quảng cáo gói cước hàng tháng rẻ hơn, một hộ gia đình có thể chuyển sang dùng gói đó, khiến đối thủ phải giảm giá của mình để giữ chân các khách hàng còn lại.",
        "idea": "Khi một nhà cung cấp băng thông rộng quảng cáo gói cước hàng tháng rẻ hơn",
        "words": [
-        "broadband provider advertises"
+        "broadband provider advertises a cheaper monthly plan"
        ],
        "structure": "For example, [trường hợp cụ thể: broadband provider advertises] + [kết quả minh họa đúng logic của đoạn]."
       },
@@ -10197,7 +10197,7 @@
        "vi": "Ví dụ, khi một nhà cung cấp băng thông rộng quảng cáo gói cước hàng tháng rẻ hơn, một hộ gia đình có thể chuyển sang dùng gói đó, khiến đối thủ phải giảm giá của mình để giữ chân các khách hàng còn lại.",
        "idea": "Khi một nhà cung cấp băng thông rộng quảng cáo gói cước hàng tháng rẻ hơn",
        "words": [
-        "broadband provider advertises"
+        "broadband provider advertises a cheaper monthly plan"
        ],
        "structure": "For example, [trường hợp cụ thể: broadband provider advertises] + [kết quả minh họa đúng logic của đoạn]."
       },
@@ -10475,7 +10475,7 @@
        "vi": "Ví dụ, khi một nhà cung cấp băng thông rộng quảng cáo gói cước hàng tháng rẻ hơn, một hộ gia đình có thể chuyển sang dùng gói đó, khiến đối thủ phải giảm giá của mình để giữ chân các khách hàng còn lại.",
        "idea": "Khi một nhà cung cấp băng thông rộng quảng cáo gói cước hàng tháng rẻ hơn",
        "words": [
-        "broadband provider advertises"
+        "broadband provider advertises a cheaper monthly plan"
        ],
        "structure": "For example, [trường hợp cụ thể: broadband provider advertises] + [kết quả minh họa đúng logic của đoạn]."
       },
@@ -10922,7 +10922,7 @@
        "vi": "Ở một số nước, người trẻ được khuyến khích làm việc hoặc du lịch một năm giữa lúc tốt nghiệp trung học và bắt đầu đại học.",
        "idea": "Ở một số nước, người trẻ được khuyến khích làm việc hoặc du lịch một năm giữa lúc",
        "words": [
-        "encouraged"
+        "encouraged to work or travel for a year"
        ],
        "structure": "[Mệnh đề đề bài giữ nguyên phạm vi/mức độ: encouraged] — không thêm quan điểm người viết."
       },
@@ -11550,7 +11550,7 @@
        "vi": "Tuy nhiên, tôi phần lớn đồng ý rằng chỉ riêng phỏng vấn là không đáng tin cậy, vì chúng chủ quan, thiên vị và dễ được luyện tập.",
        "idea": "Tôi phần lớn đồng ý rằng chỉ riêng phỏng vấn là không đáng tin cậy",
        "words": [
-        "largely agree that"
+        "largely agree that interviews are unreliable on their own"
        ],
        "structure": "[Từ nối chuyển ý] + [luận điểm của đoạn: largely agree that] + because/as [lý do]."
       },
@@ -11563,7 +11563,7 @@
        "vi": "Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân.",
        "idea": "Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên",
        "words": [
-        "feeling and first",
+        "feeling and first impressions",
         "unconscious bias"
        ],
        "structure": "[Chủ thể] + can/may + [lý do trực tiếp: feeling and first] + [điều kiện/phạm vi nếu có] (giữ mức độ không tuyệt đối)."
@@ -11766,7 +11766,7 @@
        "vi": "Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân.",
        "idea": "Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên",
        "words": [
-        "feeling and first",
+        "feeling and first impressions",
         "unconscious bias"
        ],
        "structure": "[Chủ thể] + can/may + [lý do trực tiếp: feeling and first] + [điều kiện/phạm vi nếu có] (giữ mức độ không tuyệt đối)."
@@ -12039,7 +12039,7 @@
        "vi": "Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân.",
        "idea": "Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên",
        "words": [
-        "feeling and first",
+        "feeling and first impressions",
         "unconscious bias"
        ],
        "structure": "[Chủ thể] + can/may + [lý do trực tiếp: feeling and first] + [điều kiện/phạm vi nếu có] (giữ mức độ không tuyệt đối)."
@@ -12080,7 +12080,7 @@
        "vi": "Ví dụ, một ứng viên có thể kể lại trôi chảy câu chuyện đã luyện tập về một dự án nhóm thành công mà không giải thích rõ phần việc chính họ đã đóng góp.",
        "idea": "Một ứng viên có thể kể lại trôi chảy câu chuyện đã luyện tập về một dự án",
        "words": [
-        "applicant may deliver"
+        "applicant may deliver a rehearsed account of a successful team project"
        ],
        "structure": "For example, [trường hợp cụ thể: applicant may deliver] + [kết quả minh họa đúng logic của đoạn]."
       },
@@ -12134,7 +12134,7 @@
        "vi": "Người đánh giá nhìn thấy sản phẩm cuối cùng và những quyết định đã đưa ra, thay vì chỉ nghe kể thành tích trước đây.",
        "idea": "Người đánh giá nhìn thấy sản phẩm cuối cùng và những quyết định đã đưa ra",
        "words": [
-        "Assessors would see"
+        "Assessors would see the final work and the decisions made"
        ],
        "structure": "[Chủ thể] + [động từ chính] + [Assessors would see] — hệ quả của đoạn."
       },
@@ -12378,7 +12378,7 @@
        "idea": "Mô tả công việc và bài kiểm tra không thể hiện đầy đủ phong cách quản lý",
        "words": [
         "working culture",
-        "cannot fully"
+        "cannot fully reveal management style"
        ],
        "structure": "[Chủ thể] + [động từ chính] + [working culture] — lý do trực tiếp của đoạn."
       },
@@ -12931,7 +12931,7 @@
        "vi": "Nhà nghiên cứu và công chúng vẫn quan sát được chi tiết nhìn thấy mà không phải thường xuyên trưng bản gốc.",
        "idea": "Nhà nghiên cứu và công chúng vẫn quan sát được chi tiết nhìn thấy mà không phải thường",
        "words": [
-        "Researchers and the"
+        "Researchers and the public"
        ],
        "structure": "[Chủ thể] + can/may + [hệ quả: Researchers and the] + [điều kiện/phạm vi nếu có] (giữ mức độ không tuyệt đối)."
       },

@@ -70,7 +70,7 @@ OVERLAY_CUE_PINS = {
     'show future employers': 0,
     'agree to report': 0,
     'ask candidates to demonstrate': 1,
-    'control pace, annotate and revisit': 0,
+    'control pace, annotate and revisit': 1,  # CONFIRM10FIX overlay copy completed
     'force the applicant to disclose': 0,
     'strengthen independence and clarify': 0,
 }

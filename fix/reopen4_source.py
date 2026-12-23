@@ -194,7 +194,7 @@ POOL_PINS = {  # CONFIRM9FIX C28 recount exact (48 cue expansions; pool delta on
     "sub_broad": (97, "a8add3358a4584c3b74e1203163caa5860eba68550b9f7713d30bbd6a8fae71b"),
     "ing_frame": (30, "75fb5429c4b6b5295c0393b14d341aed896ed081af9ac8bbf75d0f47abaff52e"),
     "frame_any": (195, "91c4b770657e862e07104552e5e5ce630d2e3903f463931e4b00bd41540b776f"),
-    "object_cut": (219, "5113cf685d13e3c54dc95f811f53b21a9ca79df0620b90cedecdda35fa203059"),
+    "object_cut": (219, "2215011cb97aa356687b67124e17d2fc164964dcc49a0eaed630167fb94c6dd1"),  # CONFIRM10FIX recount
 }
 ALT_RECORDS = 8318
 ALT_CUES = 11817  # HT-06 fullread recount exact

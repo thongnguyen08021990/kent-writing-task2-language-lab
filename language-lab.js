@@ -3457,10 +3457,19 @@ function fullreadRelabel(display, slots, sentence, alignedActuals) {
             .test(tailPrev)) {
         // "such as time management / climate change": slot
         // modifies the head noun after it, not PP head.
+        // CONFIRM10 C18: phối hợp sau such as chỉ là bổ nghĩa khi
+        // đầu cụm dùng chung thuộc nhóm hẹp ("such as consumer
+        // and fashion trends"); "such as shade and rainfall
+        // management / sunlight and moving air / pollution and
+        // habitat loss" slot là đầu cụm song song sau giới từ.
         if ((FR_HEAD_NOUN.has(nw)
               || /(ment|tion|ness)$/.test(nw)
               || (['and', 'or'].includes(nw)
-                && FR_HEAD_NOUN.has(nxt[2] || '')
+                && ['trends', 'costs', 'needs', 'limits',
+                    'programmes', 'conditions', 'culture', 'choices',
+                    'benefits', 'vehicles', 'line', 'producer',
+                    'products', 'space', 'systems', 'risks']
+                  .includes(nxt[2] || '')
                 && !frAdj(nxt[1] || '')))
             && nw !== 'engineering') {
           return { ...slot, labelVi: 'danh từ bổ nghĩa',
@@ -3512,12 +3521,16 @@ function fullreadRelabel(display, slots, sentence, alignedActuals) {
         return { ...slot, labelVi: 'danh từ đầu cụm sau giới từ',
           type: 'content' }
       }
+      // CONFIRM10 C18: bỏ records/services/tools/networks/guides/
+      // rules khỏi danh sách early — "in importance and design
+      // services" slot là đầu cụm sau giới từ, không bổ nghĩa cho
+      // services; ca dùng chung thật ("bus and rail services")
+      // qua post-pass cuối với triple đã đọc tay.
       if (['and', 'or'].includes(nw)
           && (FR_NOUN_MOD.has(a) || frConfNoun(a))
           && (FR_NOUN_MOD.has(nxt[1] || '')
             || frConfNoun(nxt[1] || ''))
-          && ['trends','records','costs','needs','tools','networks',
-              'guides','limits','rules','programmes','services']
+          && ['trends','costs','needs','limits','programmes']
             .includes(nxt[2] || '')) {
         return { ...slot, labelVi: 'danh từ bổ nghĩa',
           type: 'content' }
@@ -5012,6 +5025,145 @@ function fullreadRelabel(display, slots, sentence, alignedActuals) {
         label = 'tính từ bổ ngữ'; type = 'adjective_phrase'
       } else if (coordAfter) {
         label = 'danh từ bổ nghĩa'; type = 'content'
+      }
+    }
+    // CONFIRM10 C18 (de26-2025 agriculture): đầu cụm thứ nhất của
+    // phối hợp bị nhãn danh từ bổ nghĩa vì nhánh shared-head đọc
+    // "for [agriculture] and housing," thành bổ nghĩa cho housing,
+    // trong khi agriculture/housing là hai đầu cụm song song của
+    // tân ngữ giới từ. Quét toàn corpus: 173 slot danh từ bổ nghĩa
+    // + and/or ngay sau, đọc tay từng ca — chỉ giữ bổ nghĩa khi
+    // đầu cụm dùng chung thật ("consumer and fashion trends",
+    // "health and environmental benefits", "road and parking
+    // space": danh từ đầu dùng chung thuộc nhóm hẹp dưới đây và
+    // không đứng trong danh sách liệt kê "workload, health and
+    // educational needs"). Còn lại slot là đầu cụm phối hợp
+    // ("for education and social connection", "with business or
+    // design can…", "science and technology cannot…") nên khôi
+    // phục vai đầu cụm gốc (sau giới từ/tân ngữ/chủ ngữ/bổ ngữ),
+    // không dạy ngược cấu trúc câu.
+    if (single && label === 'danh từ bổ nghĩa' && coordAfter) {
+      // Triple dùng chung đã đọc tay toàn corpus (kể cả ca có dấu
+      // phẩy xa trước slot: "including the freight and service
+      // vehicles", "privacy, surveillance and security risks").
+      const sharedTriple10 = [
+        'climate|land|conditions', 'health|environmental|benefits',
+        'health|social|benefits', 'health|participation|benefits',
+        'communication|information|benefits',
+        'food|activity|choices', 'health|energy|needs',
+        'health|energy|problems', 'construction|maintenance|costs',
+        'consumer|fashion|trends', 'fashion|consumer|culture',
+        'freight|service|vehicles', 'bus|train|line',
+        'bus|rail|services', 'specialist|lower-priced|products',
+        'time|resource|limits', 'laboratory|specialist-teacher|costs',
+        'steel|cement|producer', 'nutrition|activity|programmes',
+        'road|parking|space', 'surveillance|security|risks',
+        'health|environmental|systems',
+      ].includes(`${a}|${nxt[1] || ''}|${nxt[2] || ''}`)
+      const sharedHead10 = sharedTriple10
+        || (['trends', 'costs', 'needs', 'limits',
+            'programmes', 'conditions', 'culture', 'choices',
+            'benefits', 'vehicles', 'line', 'producer', 'products',
+            'space', 'systems', 'risks'].includes(nxt[2] || '')
+          && (FR_NOUN_MOD.has(nxt[1] || '') || frAdj(nxt[1] || '')
+            || frConfNoun(nxt[1] || '')
+            || (nxt[1] || '').includes('-'))
+          && pw !== ','
+          && !suchAs)
+      if (!sharedHead10) {
+        // Vai đầu cụm theo ngữ cảnh chi phối thật, kể cả danh
+        // sách liệt kê: quét ngược qua mục liệt kê/dấu phẩy tới
+        // giới từ ("access to education, [administration] and
+        // public services", "differ in workload, [health] and
+        // educational needs") hoặc động từ chi phối ("develop
+        // literacy, …, [cooperation] and occupational skills",
+        // "displace traffic, [pollution] and commercial
+        // activity"). Không có chi phối rõ mà động từ hữu hạn/
+        // modal đứng sau phối hợp thì slot là chủ ngữ ("better
+        // [signage] and driver education are needed", "that
+        // [science] and technology cannot…", "until essential
+        // [infrastructure] and public services are funded").
+        // Mơ hồ còn lại hạ xuống nội dung trung thực, không phong
+        // vai sai.
+        // ", and any [education] or rehabilitative support
+        // should…" / "who have offended, [education] and
+        // vocational training can…": dấu phẩy mở mệnh đề mới,
+        // giới từ/động từ trước dấu phẩy không chi phối slot.
+        let gov10 = ((FR_DET.has(pw) || FR_QUANT.has(pw))
+              && ['and', 'or'].includes(prev[prev.length - 2] || '')
+              && prev[prev.length - 3] === ',')
+            || (pw === ','
+              && /(ed|en)$/.test(prev[prev.length - 2] || '')
+              && frVerbForm(prev[prev.length - 2] || ''))
+          ? 'clause'
+          // Gerund chi phối tân ngữ ngay trước slot: "while also
+          // supporting [tourism] and local business", "and funding
+          // [media] and online services".
+          : (pw.endsWith('ing') && frVerbForm(pw)
+              && ['and', 'or', 'also', 'while', 'by', 'through',
+                  'without', 'before', 'after']
+                .includes(prev[prev.length - 2] || ''))
+            ? 'verb' : null
+        for (let j = prev.length - 1;
+             !gov10 && j >= Math.max(0, prev.length - 14); j--) {
+          const w10 = prev[j]
+          if ([';', '.', ':'].includes(w10)) { gov10 = 'boundary'; break }
+          if (FR_SUBORD.has(w10)
+              || ['that', 'who', 'which', 'whether', 'where', 'why',
+                  'how', 'what', 'but', 'so', 'yet'].includes(w10)) {
+            gov10 = 'clause'; break
+          }
+          const between10 = prev.slice(j + 1)
+          const betweenOk10 = between10.every((x10, k10) =>
+            !frFinite(x10) && !FR_MODAL.has(x10)
+            && !['that', 'who', 'which', 'whether', 'because',
+                'although', 'while', 'when', 'if', 'since', 'as']
+              .includes(x10)
+            // Mục liệt kê đồng hình động từ ngay sau giới từ/
+            // mạo từ/tính từ ("for trust, …", "about travel, …")
+            // là danh từ, không chặn giới từ chi phối.
+            && !(frVerbForm(x10) && !FR_NOUN_MOD.has(x10)
+              && !frAdj(x10) && !/(ing|ed)$/.test(x10)
+              && k10 > 0
+              && !FR_PREP.has(prev[j + k10] || '')
+              && !FR_DET.has(prev[j + k10] || '')
+              && !frAdj(prev[j + k10] || '')
+              && prev[j + k10] !== ','))
+          if ((FR_PREP.has(w10) || ['as', 'like', 'than', 'to']
+                .includes(w10)) && betweenOk10) {
+            gov10 = ['until', 'before', 'after', 'since', 'as']
+              .includes(w10) ? 'clause' : 'prep'
+            break
+          }
+          // Động từ đồng hình danh từ trong danh sách sau giới
+          // từ không chi phối slot: "for trust, [friendship] and
+          // mutual support", "about travel, [consumption] and
+          // delivery demand" là tân ngữ giới từ liệt kê. Động từ
+          // gốc tận cùng -ed ("need [supervision]") vẫn chi phối.
+          if (frVerbForm(w10) && !FR_NOUN_MOD.has(w10)
+              && !frAdj(w10) && !FR_DET.has(w10)
+              && !w10.endsWith('ing')
+              && !(w10.endsWith('ed') && !FR_BASE.has(w10))
+              && !FR_PREP.has(prev[j - 1] || '')
+              && !FR_DET.has(prev[j - 1] || '')
+              && !frAdj(prev[j - 1] || '')
+              && !FR_QUANT.has(prev[j - 1] || '')
+              && ![',', 'and', 'or'].includes(prev[j - 1] || '')
+              && betweenOk10) {
+            gov10 = 'verb'; break
+          }
+        }
+        const afterCoord10 = nxt.slice(1, 8)
+        const finiteAfter10 = afterCoord10.some((w10, k10) =>
+          frFinite(w10) || FR_MODAL.has(w10) || FR_BASE.has(w10)
+          // "income and household circumstances usually predict…"
+          || (/ly$/.test(w10) && afterCoord10[k10 + 1]))
+        label = gov10 === 'prep' ? FR_NEW.pp
+          : gov10 === 'verb' ? FR_NEW.obj
+          : finiteAfter10 ? FR_NEW.subj
+          : ['pp', 'obj', 'subj', 'comp'].includes(role)
+            ? FR_NEW[role] : 'nội dung'
+        type = 'content'
       }
     }
     return { ...slot, labelVi: label, type }
@@ -11892,6 +12044,80 @@ export function correctClozeHintVi(cloze, en) {
     return 'Cụm giới thiệu lựa chọn bị loại trừ; lựa chọn được ưu tiên đứng trước chỗ trống.'
   }
   const quoted = (hint.match(/“([^”]+)”/) || [])[1] || ''
+  // CONFIRM10 C24 (de29-2025 supervised): gợi ý nêu danh từ bổ
+  // nghĩa đầu tiên sau chỗ trống làm đầu cụm ("supervised [job]
+  // training" ghi bổ nghĩa cho job, đầu cụm thật là training).
+  // Quét toàn corpus gợi ý bổ nghĩa phân từ/tính từ: 43 ứng viên
+  // quoted đứng ngay sau span + từ tiếp theo giống danh từ, đọc
+  // tay — 13 ca sai đầu cụm (supervised job training, reduced
+  // day-to-day parental guidance, promised time windows, vital
+  // gathering places, essential traffic rules, lower approach
+  // speed, effective general/single measure), còn lại quoted là
+  // đầu cụm thật và từ sau là động từ/trạng từ/giới từ ("Focused
+  // study gives…", "limited rentals force…", "repeated tests
+  // makes…"). Chỉ sửa khi quoted là bổ nghĩa (danh từ bổ nghĩa/
+  // tính từ) và danh từ đầu cụm đứng ngay sau nó (hoặc sau một
+  // tính từ chen giữa) rồi tới biên cụm (dấu câu/giới từ/động từ
+  // hữu hạn/liên từ), để không phong động từ sau đầu cụm thành
+  // đầu cụm mới.
+  if (/^(Phân từ quá khứ bổ nghĩa cho|Tính từ bổ nghĩa cho|Tính từ đứng trước|Tính từ phân từ đứng trước)/
+        .test(hint)
+      && quoted && !quoted.includes(' ')) {
+    const afterToks10 = String(en).slice(span.end).toLowerCase()
+      .match(/[a-z][a-z'-]*|[,;:!?.]/g) || []
+    if (afterToks10[0] === quoted.toLowerCase()
+        && afterToks10.length >= 2) {
+      const mod10 = afterToks10[0]
+      let head10 = afterToks10[1]
+      let afterHead10 = afterToks10[2] || ''
+      // Chuỗi bổ nghĩa hai lớp: day-to-day parental guidance.
+      if ((frAdj(head10) || KNOWN_ADJECTIVES.has(head10)
+            || MODIFIER_ADJECTIVES.has(head10))
+          && afterToks10[2] && afterToks10[2] !== head10) {
+        head10 = afterToks10[2]
+        afterHead10 = afterToks10[3] || ''
+      }
+      const modifierLike10 = FR_NOUN_MOD.has(mod10)
+        || frConfNoun(mod10) || frAdj(mod10)
+        || KNOWN_ADJECTIVES.has(mod10)
+        || MODIFIER_ADJECTIVES.has(mod10) || mod10.includes('-')
+        || ['approach', 'gathering', 'traffic'].includes(mod10)
+      // Đầu cụm đồng hình động từ ("effective general [measure]
+      // because…") vẫn là danh từ khi biên cụm ngay sau nó; ca
+      // quoted là đầu cụm thật thì từ sau là động từ + tân ngữ,
+      // không có biên cụm, nên boundary10 ở dưới đã loại.
+      const headLike10 = head10
+        && !PREPOSITION_WORDS.has(head10)
+        && !AUXILIARY_WORDS.has(head10)
+        && (FR_HEAD_NOUN.has(head10)
+          || ['training', 'housing', 'learning', 'teaching',
+              'funding', 'spending', 'building', 'speed', 'measure',
+              'guidance'].includes(head10)
+          || /(tion|sion|ness|ment|ity|ance|ence|ship|dom|hood|ism|age|ure)$/
+            .test(head10)
+          || (/s$/.test(head10) && !/(ss|us|is)$/.test(head10)))
+      const boundary10 = !afterHead10
+        || [',', '.', ';', ':', '!', '?', 'and', 'or', 'but',
+            'that', 'who', 'which', 'when', 'while', 'because',
+            'if', 'although', 'to', 'as', 'than'].includes(afterHead10)
+        || PREPOSITION_WORDS.has(afterHead10)
+        || AUXILIARY_WORDS.has(afterHead10)
+        || isFiniteVerb(afterHead10)
+      if (modifierLike10 && headLike10 && boundary10
+          && head10 !== mod10) {
+        const participle10 = /(ed|en)$/i.test(span.text || '')
+          || ['built', 'made', 'taken', 'given', 'shown', 'written',
+              'chosen', 'broken', 'hidden', 'left', 'kept',
+              'brought', 'taught', 'spent', 'paid', 'held', 'found',
+              'thought', 'bought', 'lost', 'known', 'seen', 'grown',
+              'drawn', 'driven', 'spoken', 'forgotten', 'beaten',
+              'sent', 'caught'].includes(
+                String(span.text || '').trim().toLowerCase())
+        return `${participle10
+          ? 'Phân từ quá khứ bổ nghĩa' : 'Tính từ bổ nghĩa'} cho “${head10}” trong cụm danh từ của câu mẫu.`
+      }
+    }
+  }
   // FULLREAD C24 hint POS/function sai so với đáp án trong khung.
   {
     const beforeH = String(en).slice(0, span.start)
@@ -12740,7 +12966,7 @@ export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 // học viên mất bài đổi vị trí/ràng buộc thứ tự và mục từ trong
 // câu mà không có banner/thử lại. counts khai các trường này
 // cao hơn thì overlay phải đạt số đã khai (max hai nguồn).
-export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 5996 // CONFIRM9 C25+59 recount exact (6060 -> 6049 rather/so -> 5996: ban 53 to-complement catenative groups)
+export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 5988 // CONFIRM10 C25 recount exact (5996 -> 5988: bound at-a-time|when de64 x2 -2, ban when hạn định danh từ thời gian de69/de111x3/de121 -5, ban chủ ngữ gerund duy nhất de85 -1)
 export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 19027 // CONFIRM9 C25+59 recount exact (19147 -> 19145 -> 19027; precedence counted AFTER derivation); -1 mutation must reject
 export const EXPECTED_OVERLAY_RECORD_VOCAB = 7376 // REOPEN integrator recount exact on synced data (de86 EN rewrite net +5 in-sentence vocab occurrences)
 // Round 41 (F): dạng final của movable variants cũng là hợp đồng
@@ -12748,7 +12974,7 @@ export const EXPECTED_OVERLAY_RECORD_VOCAB = 7376 // REOPEN integrator recount e
 // nên từng được nhận là overlay nguyên vẹn, học viên mất dạng cuối
 // câu của mọi adjunct. Ngưỡng recount trên dữ liệu đã sync
 // round-41 (derivation while-block/once/rather-than + sync).
-export const EXPECTED_OVERLAY_FINAL_FORMS = 6128 // CONFIRM9 C25+59 recount exact (6188 -> 6181 -> 6128)
+export const EXPECTED_OVERLAY_FINAL_FORMS = 6122 // CONFIRM10 C25 recount exact (6128 -> 6122: 6 nhóm ban ở trên)
 // Round 42 (F): dạng initial/medial của movable variants và
 // nearSynonym.substitutionTest cũng là hợp đồng đếm như final —
 // tước một dạng (hoặc toàn bộ lớp) vẫn đủ nhóm movable/vocab nên
@@ -12756,8 +12982,8 @@ export const EXPECTED_OVERLAY_FINAL_FORMS = 6128 // CONFIRM9 C25+59 recount exac
 // giữa câu của adjunct hoặc bài kiểm tra thay thế từ gần nghĩa.
 // Ngưỡng recount trên base đóng băng 01bf6a0 (integrator recount
 // lại sau khi data slices hạ cánh).
-export const EXPECTED_OVERLAY_INITIAL_FORMS = 6199 // CONFIRM9 C25+59 recount exact (6259 -> 6252 -> 6199)
-export const EXPECTED_OVERLAY_MEDIAL_FORMS = 3790 // CONFIRM9 C25+59 recount exact (3850 -> 3843 -> 3790)
+export const EXPECTED_OVERLAY_INITIAL_FORMS = 6193 // CONFIRM10 C25 recount exact (6199 -> 6193: 6 nhóm ban)
+export const EXPECTED_OVERLAY_MEDIAL_FORMS = 3832 // CONFIRM10 C25+C26 recount exact (3790 + 48 dạng medial phẩy cặp mệnh đề phụ mở đầu - 6 nhóm ban)
 export const EXPECTED_OVERLAY_SUBSTITUTION_TESTS = 108 // round-42 recount: topic vocab 33 + topicVocab 7 + record vocab 68, guided 0
 export const EXPECTED_OVERLAY_GUIDED_STANCES = 2 // 2026/de1 guided-positive + guided-negative
 // Class-closure C32: danh sách nội dung học viên (analysis/
@@ -16971,6 +17197,67 @@ function deriveMovableAdjunctsUncached(rawAssembly) {
               .test(text))) {
         banC25.add(chunk.id)
       }
+      // CONFIRM10 C25 (de64 x2): cụm thời gian trần "at a time"
+      // bị cắt khỏi mệnh đề when bổ nghĩa cho chính danh từ time
+      // ("adds movement | at a time | when further study yields
+      // little"): tách ra, "yields little at a time" đổi nghĩa
+      // thành từng ít một, "At a time," treo đầu câu, "movement
+      // at a time" cuối câu thành vào một lúc nào đó. Bound cả
+      // cụm PP + when thành một nhóm movable (đưa lên đầu cả cụm
+      // vẫn tự nhiên). Quét toàn corpus hình at/on + time/moment/
+      // point/stage/day(s) + when/where: 12 ứng viên, đọc tay —
+      // de101 đã bound sẵn, de153 "allow extra time when" là
+      // adjunct thời gian thật, de1 "early years, when" có phẩy
+      // không hạn định, còn lại thuộc (i)/(j) dưới đây.
+      if (/^(at a time|at the time|at a point|at the point|at a stage|at the stage|at a moment|at the moment)$/i
+            .test(text)
+          && next && /^(when|where)\b/i.test(textOf(next))
+          && (movableIds30().includes(chunk.id)
+            || movableIds30().includes(next.id))) {
+        boundC25.push([chunk.id, next.id])
+      }
+      // CONFIRM10 C25 (de69, de111 x3, de121): mệnh đề when hạn
+      // định cho danh từ thời gian ở cuối chunk trước ("without
+      // guidance at the moment | when support would be valuable",
+      // "use it on days | when there is no need", "replay the
+      // moment | when a valve opens") không movable tách khỏi
+      // danh từ nó bổ nghĩa: đưa when lên đầu bỏ rơi "at the
+      // moment" (= lúc này), "on days" treo, "the moment" mất
+      // hạn định. Chunk trước chứa tân ngữ/chủ ngữ nên không
+      // bound-move được như (h); ban nhóm when. "allow extra
+      // time when..." (de153) không khớp mẫu at/on + danh từ
+      // thời gian hay the moment/point/stage nên giữ movable.
+      if (/^(when|where)\b/i.test(text)
+          && movableIds30().includes(chunk.id)
+          // Đã bound sẵn với chunk trước thành một nhóm (de101
+          // "while ... up to the point | where ...") thì không
+          // tách được nữa, không ban.
+          && !(assembly.movable || []).some(g50 =>
+            (g50?.ids || []).length > 1
+            && g50.ids.includes(chunk.id)
+            && prev && g50.ids.includes(prev.id))
+          && !/^(at a time|at the time|at a point|at the point|at a stage|at the stage|at a moment|at the moment)$/i
+            .test(prevText)
+          && (/\b(at|on)\s+(?:a\s+|the\s+)?(?:time|moment|point|stage|days?)\s*$/i
+              .test(prevText)
+            || /\bthe\s+(?:moment|point|stage)\s*$/i
+              .test(prevText))) {
+        banC25.add(chunk.id)
+      }
+      // CONFIRM10 C25 (de85 intro1): chunk đầu là chủ ngữ gerund
+      // duy nhất của câu ("Adapting to a warming climate, rather
+      // than trying to halt it, | is proposed as the wiser
+      // course", role ghi adverbial) mà movable xuống cuối thì
+      // câu mất chủ ngữ thành fragment được nhận đúng. Quét toàn
+      // corpus chunk movable đứng ngay trước verb_phrase mà part
+      // không có subject_np/main_clause khác: đúng 1 ca này.
+      // Ban nhóm movable của chunk chủ ngữ duy nhất đó.
+      if (idx === 0 && next?.role === 'verb_phrase'
+          && movableIds30().includes(chunk.id)
+          && !chunks.some(c => c.role === 'subject_np'
+            || c.role === 'main_clause')) {
+        banC25.add(chunk.id)
+      }
       if (next
           && ((/^so that\b/i.test(text)
               && /^(when|whether|how|what|where|who|which)\b/i
@@ -17038,6 +17325,43 @@ function deriveMovableAdjunctsUncached(rawAssembly) {
       return group.variants ? { ...group, variants: pruned }
         : { ...group, forms: pruned }
     }) }
+  }
+  // CONFIRM10 C26: mệnh đề phụ mở đầu (Once/When/While/
+  // Although/Because/Since/Unless/Whereas + phẩy đóng) chưa có
+  // dạng medial thì bổ sung dạng medial phẩy cặp ", once ... ,"
+  // để trật tự chen giữa chủ ngữ và động từ chính render sạch
+  // ("It, once the school stores..., can send...") và checker
+  // nhận đúng hình đó (medialSubjectClause50). Quét toàn corpus
+  // trật tự medial sau chủ ngữ bị từ chối: 2.928 ca, chỉ 48 ca
+  // hình này render phẩy cặp sẵn nhờ assembleChunkText chèn
+  // phẩy mở trước đầu mệnh đề viết hoa; 434 ca cùng đầu mệnh đề
+  // đã có dạng medial viết thường thiếu phẩy mở (minor C27) và
+  // phần còn lại (if/even though/because cuối câu...) giữ
+  // nguyên bị từ chối. Điều kiện chunk đứng trước cặp
+  // subject_np + verb_phrase của mệnh đề chính trong thứ tự gốc.
+  if ((assembly.movable || []).length) {
+    const subjIdx50 = chunks.findIndex((c, i) =>
+      c.role === 'subject_np'
+      && chunks[i + 1]?.role === 'verb_phrase')
+    if (subjIdx50 > 0) {
+      assembly = { ...assembly, movable: assembly.movable.map(group => {
+        const ids = group?.ids || []
+        if (ids.length !== 1) return group
+        const chunkIdx50 = chunks.findIndex(c => c.id === ids[0])
+        const text50 = textOf(chunks[chunkIdx50])
+        const form50 = (group.variants || group.forms)?.[ids[0]]
+        if (chunkIdx50 < 0 || chunkIdx50 >= subjIdx50 || !form50
+            || form50.medial
+            || !/^(Once|When|While|Although|Because|Since|Unless|Whereas)\b/
+              .test(text50)
+            || !/,\s*$/.test(text50)) return group
+        const medial50 = `, ${lowerFirst(text50.replace(/,\s*$/, ''))},`
+        const variants50 = { ...(group.variants || group.forms),
+          [ids[0]]: { ...form50, medial: medial50 } }
+        return group.variants ? { ...group, variants: variants50 }
+          : { ...group, forms: variants50 }
+      }) }
+    }
   }
   return assembly
 }
@@ -18334,11 +18658,37 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
           .some(id48 => !movable.has(id48))
         && order.slice(positions[positions.length - 1] + 1)
           .some(id48 => !movable.has(id48))
+      // CONFIRM10 C26: mệnh đề phụ chen giữa chủ ngữ và động từ
+      // chính ("It, once the school stores its records in the
+      // portal, can send...") là mẫu medial chuẩn, cùng phạm vi
+      // với dạng đầu/cuối câu đã được nhận. Chỉ nhận hình render
+      // sạch dấu phẩy cặp: chunk viết hoa đầu + phẩy đóng, không
+      // có dạng medial viết thường (renderer/assembleChunkText
+      // chèn phẩy mở trước Once/When/While/Although/Because/
+      // Since/Unless/Whereas viết hoa), đứng ngay sau subject_np
+      // và ngay trước verb_phrase. Quét toàn corpus: 2.928 trật
+      // tự medial sau chủ ngữ bị từ chối, chỉ 48 ca hình này
+      // render phẩy cặp (once 19, because 13, although 10,
+      // while 6) và cả 48 đọc tay đều tự nhiên cùng phạm vi;
+      // phần còn lại thiếu phẩy mở (minor C27) hoặc chen giữa
+      // động từ và tân ngữ (thường vụng/sai) vẫn bị từ chối.
+      const medialSubjectClause50 = group.length === 1
+        && positions[0] > 0 && positions[0] < order.length - 1
+        && /^(Once|When|While|Although|Because|Since|Unless|Whereas)\b/
+          .test(groupText36)
+        && /,\s*$/.test(groupText36)
+        && /^\s*,\s*(once|when|while|although|because|since|unless|whereas)\b/i
+          .test(String((assembly.movable || []).find(g50 =>
+            (Array.isArray(g50) ? g50 : g50?.ids || [])
+              .includes(group[0]))
+          ?.variants?.[group[0]]?.medial || ''))
+        && prevChunk36?.role === 'subject_np'
+        && nextChunk36?.role === 'verb_phrase'
       if (originalMedial44 || fixedRelativeMedial48
           || becauseAndMedial47
           || althoughMedial35 || medial36
           || whenSemiMedial37 || medial40 || medial41
-          || medial45) {
+          || medial45 || medialSubjectClause50) {
         // Nhượng bộ medial tự nhiên: không tính quota đầu/cuối.
       } else if (isDiscourseGroup(group)
           && balanceMedialOk(order, positions[0])) {
@@ -19607,8 +19957,16 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
           return concGroup && reasonGroup
             && discourseHead(concGroup) === finalHeads34[i]
             && discourseHead(reasonGroup) === finalHeads34[i + 1]
-            && ids.indexOf(reasonGroup[0])
+            && (ids.indexOf(reasonGroup[0])
               < ids.indexOf(concGroup[0])
+              // CONFIRM10 C26: cặp while+because ở đuôi đúng thứ
+              // tự gốc liền nhau ("...popular while many local
+              // shops close as a largely negative development
+              // because it weakens...", de92) không thành stack
+              // xấu chỉ vì although medial ở đầu câu làm trật tự
+              // thành alt-order; đuôi giữ nguyên phạm vi gốc.
+              || ids.indexOf(reasonGroup[0])
+                === ids.indexOf(concGroup[concGroup.length - 1]) + 1)
         })()
       if (!ifSinceOriginal45 && !althoughBecauseSwap48
           && badFinalPair34(finalHeads34[i], finalHeads34[i + 1])) {
@@ -19648,6 +20006,26 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
     // while I acknowledge…, although…", de17/de8 intro2): stack
     // nhượng bộ cuối câu vẫn chồng phạm vi dù chỉ một nhóm movable.
     const text = renderedTextJoined(order)
+    // CONFIRM10 C26: nhượng bộ medial phẩy cặp chen giữa chủ ngữ
+    // và động từ ("I, although some admired figures set a poor
+    // example, believe... overall, because..., while misconduct
+    // ... is usually criticised...") không phải stack nhượng bộ
+    // cuối câu: although bổ nghĩa mệnh đề chính như vị trí đầu
+    // câu gốc, while cuối câu giữ phạm vi gốc. Regex stack dưới
+    // đây từng từ chối cả 8 ca although-medial + while-cuối.
+    const medialSubjectClause50 = movableGroups.some(group50 => {
+      if (group50.length !== 1) return false
+      const pos50 = order.indexOf(group50[0])
+      const form50 = (assembly.movable || []).find(g50 =>
+        (Array.isArray(g50) ? g50 : g50?.ids || [])
+          .includes(group50[0]))?.variants?.[group50[0]]
+      return pos50 > 0 && pos50 < order.length - 1
+        && /^\s*,\s*(once|when|while|although|because|since|unless|whereas)\b/i
+          .test(String(form50?.medial || ''))
+        && byId(order[pos50 - 1])?.role === 'subject_np'
+        && byId(order[pos50 + 1])?.role === 'verb_phrase'
+    })
+    if (medialSubjectClause50) return false
     return /,\s*while\b[^.!?]*,\s*(although|even though)\b[^.!?]*[.!?]?$/i
         .test(text)
       || /,\s*(although|even though)\b[^.!?]*,\s*while\b[^.!?]*[.!?]?$/i

@@ -653,7 +653,7 @@
        "idea": "Kết nghiêng A, vẫn thừa nhận cửa cơ hội",
        "words": [
         "actual performance",
-        "give greater weight"
+        "give greater weight to sustained effort"
        ],
        "structure": "I give greater weight to [effort] because [cơ chế]; [view B] can still decide [cơ hội đầu]."
       }
@@ -774,7 +774,7 @@
        "idea": "Nghiêng B khi chi phí/ấn tượng loại người giỏi",
        "words": [
         "major drivers of success",
-        "give more weight"
+        "give more weight to money and appearance"
        ],
        "structure": "Although [view A], I give more weight to [view B] in settings where [điều kiện loại trừ]."
       },
@@ -3151,7 +3151,7 @@
        "idea": "Kết nghiêng B: nếp sinh hoạt định hình xử lý bất đồng",
        "words": [
         "content quality",
-        "give greater weight"
+        "give greater weight to how long children watch"
        ],
        "structure": "I give greater weight to [thời lượng] when viewing cuts into [ngủ/thời gian với người khác]; these routines shape [xử lý bực bội/bất đồng]."
       }
@@ -4754,7 +4754,7 @@
        "idea": "Nghiêng B: cơ hội giúp tránh gián đoạn, giảm chi phí",
        "words": [
         "climate change creates serious risks",
-        "give more weight"
+        "give more weight to the opportunities"
        ],
        "structure": "Although [rủi ro nghiêm trọng], I give more weight to [cơ hội] for businesses that help customers [tránh gián đoạn/giảm chi phí]."
       },
@@ -4908,7 +4908,7 @@
        "idea": "Kết nghiêng B: giảm chi phí ổn định tạo cầu lâu dài",
        "words": [
         "sustained demand",
-        "give more weight"
+        "give more weight to the opportunities"
        ],
        "structure": "I give more weight to [cơ hội] where businesses help customers [tránh thiệt hại/giảm chi phí]; a product that reliably lowers those costs can create sustained demand."
       }
@@ -6030,7 +6030,7 @@
        "vi": "Người xem dành thêm thời gian theo dõi mà vẫn không có cơ sở rõ hơn để quyết định nên làm gì.",
        "idea": "Tốn thời gian, không rõ cơ sở quyết định",
        "words": [
-        "more time following",
+        "more time following the story",
         "clearer basis"
        ],
        "structure": "The viewer spends more time following the story without gaining a clearer basis for [quyết định]."
@@ -7004,7 +7004,7 @@
        "vi": "Giáo viên yêu cầu học sinh nghe đến khi bạn nói xong giúp những trẻ ít nói có thể trả lời trọn vẹn.",
        "idea": "Ví dụ nghe hết câu giúp trẻ ít nói trả lời trọn",
        "words": [
-        "listen until a classmate",
+        "listen until a classmate has finished speaking",
         "complete an answer"
        ],
        "structure": "A teacher who requires pupils to listen until a classmate has finished speaking makes it possible for quieter children to complete an answer."
@@ -7209,7 +7209,7 @@
        "vi": "Giáo viên yêu cầu học sinh nghe đến khi bạn nói xong giúp những trẻ ít nói có thể trả lời trọn vẹn.",
        "idea": "Ví dụ nghe hết câu giúp trẻ ít nói trả lời trọn",
        "words": [
-        "listen until a classmate",
+        "listen until a classmate has finished speaking",
         "complete an answer"
        ],
        "structure": "A teacher who requires pupils to listen until a classmate has finished speaking makes it possible for quieter children to complete an answer."
@@ -8086,7 +8086,7 @@
        "idea": "Dùng máy tính, điện thoại giao tiếp tăng; nhận định hại đọc viết",
        "words": [
         "increasing use of computers and mobile phones",
-        "negatively affected"
+        "negatively affected young people's reading and writing skills"
        ],
        "structure": "The increasing use of [máy tính/điện thoại] for communication has negatively affected young people's reading and writing skills."
       },
@@ -8141,7 +8141,7 @@
        "vi": "Thảo luận trực tuyến về một vấn đề ở trường có thể thúc đẩy học sinh đọc toàn bộ bài viết do người khác chia sẻ.",
        "idea": "Ví dụ thảo luận thúc đọc toàn bài được chia sẻ",
        "words": [
-        "prompt pupils",
+        "prompt pupils to read the full article that another participant has shared",
         "read the full article"
        ],
        "structure": "An online discussion about a school issue can prompt pupils to read the full article that [người khác chia sẻ]."
@@ -8361,7 +8361,7 @@
        "idea": "Dùng máy tính, điện thoại giao tiếp tăng; nhận định hại đọc viết",
        "words": [
         "increasing use of computers and mobile phones",
-        "negatively affected"
+        "negatively affected young people's reading and writing skills"
        ],
        "structure": "The increasing use of [máy tính/điện thoại] for communication has negatively affected young people's reading and writing skills."
       },
@@ -8486,7 +8486,7 @@
        "vi": "Thảo luận trực tuyến về một vấn đề ở trường có thể thúc đẩy học sinh đọc toàn bộ bài viết do người khác chia sẻ.",
        "idea": "Ví dụ thảo luận thúc đọc toàn bài được chia sẻ",
        "words": [
-        "prompt pupils",
+        "prompt pupils to read the full article that another participant has shared",
         "read the full article"
        ],
        "structure": "An online discussion about a school issue can prompt pupils to read the full article that [người khác chia sẻ]."
@@ -8840,7 +8840,7 @@
        "vi": "Lưu thông tin cá nhân dưới dạng số có thể giúp dịch vụ liền mạch và xử lý sai sót, nhưng tôi cho rằng bất lợi lớn hơn khi giới hạn lỏng lẻo đối với quyền truy cập và việc dùng lại dữ liệu tạo ra rủi ro lâu dài về quyền riêng tư và bảo mật.",
        "idea": "Bất lợi lớn hơn khi giới hạn truy cập, dùng lại yếu",
        "words": [
-        "disadvantages outweigh",
+        "disadvantages outweigh those gains",
         "privacy and security risks"
        ],
        "structure": "[Lưu số] can improve continuity and help resolve errors, but I believe the disadvantages outweigh those gains when [giới hạn yếu] create lasting privacy and security risks."
@@ -10723,7 +10723,7 @@
        "vi": "Quảng cáo có thể cho cư dân biết tiệm nhận mẫu nào và ở đâu để so giá với các lựa chọn hiện có.",
        "idea": "Quảng cáo cho biết mẫu nhận sửa, nơi so giá",
        "words": [
-        "which models",
+        "which models the shop accepts",
         "compare its prices"
        ],
        "structure": "The advertisement can tell residents which models the shop accepts and where to compare its prices with existing options."
@@ -11339,7 +11339,7 @@
        "idea": "Nghiêng A: mất loài chính vì tuyệt chủng vĩnh viễn",
        "words": [
         "main environmental concern",
-        "permanently removes"
+        "permanently removes organisms"
        ],
        "structure": "Although [khí hậu/mất sinh cảnh đe dọa hệ thống], I consider species loss the main environmental concern because extinction permanently removes [sinh vật quan hệ sinh thái phụ thuộc]."
       },
@@ -14153,7 +14153,7 @@
        "vi": "Nhiều người đi làm có thể tự chọn cùng loại áo chống nước vì nó đáp ứng nhu cầu đi lại dưới mưa với giá hợp lý.",
        "idea": "Ví dụ áo chống nước: nhu cầu mưa, giá hợp lý độc lập",
        "words": [
-        "independently buy",
+        "independently buy the same waterproof jacket",
         "waterproof jacket"
        ],
        "structure": "Several commuters may independently buy the same waterproof jacket because it meets the demands of a rainy journey at a reasonable price."
@@ -14498,7 +14498,7 @@
        "vi": "Nhiều người đi làm có thể tự chọn cùng loại áo chống nước vì nó đáp ứng nhu cầu đi lại dưới mưa với giá hợp lý.",
        "idea": "Ví dụ áo chống nước: nhu cầu mưa, giá hợp lý độc lập",
        "words": [
-        "independently buy",
+        "independently buy the same waterproof jacket",
         "waterproof jacket"
        ],
        "structure": "Several commuters may independently buy the same waterproof jacket because it meets the demands of a rainy journey at a reasonable price."
@@ -15253,7 +15253,7 @@
        "vi": "Nếu người đi làm thường xuyên không lên được xe buýt đông, họ có thể tiếp tục lái xe dù có dịch vụ ban đêm.",
        "idea": "Không lên được xe đông nên vẫn lái dù có dịch vụ đêm",
        "words": [
-        "cannot board",
+        "cannot board a crowded bus",
         "crowded bus"
        ],
        "structure": "If commuters regularly cannot board a crowded bus, they may continue to drive even though the night service is available."
@@ -15458,7 +15458,7 @@
        "vi": "Nếu người đi làm thường xuyên không lên được xe buýt đông, họ có thể tiếp tục lái xe dù có dịch vụ ban đêm.",
        "idea": "Không lên được xe đông nên vẫn lái dù có dịch vụ đêm",
        "words": [
-        "cannot board",
+        "cannot board a crowded bus",
         "crowded bus"
        ],
        "structure": "If commuters regularly cannot board a crowded bus, they may continue to drive even though the night service is available."

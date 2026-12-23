@@ -1638,7 +1638,7 @@
               "vi": "Bác sĩ, kỹ sư và các nghề được quản lý khác không thể bù đắp thiếu hụt chuyên môn chỉ bằng sự thân thiện.",
               "idea": "Lý do trực tiếp: Bác sĩ, kỹ sư và các nghề được quản lý khác không thể bù đắp thiếu hụt chuyên môn chỉ bằng sự thân thiện",
               "words": [
-                "other regulated professionals cannot compensate"
+                "other regulated professionals cannot compensate for missing technical expertise"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -2084,7 +2084,7 @@
               "vi": "Bác sĩ, kỹ sư và các nghề được quản lý khác không thể bù đắp thiếu hụt chuyên môn chỉ bằng sự thân thiện.",
               "idea": "Lý do trực tiếp: Bác sĩ, kỹ sư và các nghề được quản lý khác không thể bù đắp thiếu hụt chuyên môn chỉ bằng sự thân thiện",
               "words": [
-                "other regulated professionals cannot compensate"
+                "other regulated professionals cannot compensate for missing technical expertise"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -3174,7 +3174,7 @@
             "idea": "Diễn đạt lại đề: Vì mọi người đều cần nơi ở, có ý kiến cho rằng nhà nước nên cấp nhà miễn phí cho những người không tự trả được chi phí nhà ở.",
             "words": [
               "everyone needs somewhere to live",
-              "house, at no charge"
+              "house, at no charge, those who cannot pay for a home"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
@@ -3491,7 +3491,7 @@
             "idea": "Diễn đạt lại đề: Vì mọi người đều cần nơi ở, có ý kiến cho rằng nhà nước nên cấp nhà miễn phí cho những người không tự trả được chi phí nhà ở.",
             "words": [
               "everyone needs somewhere to live",
-              "house, at no charge"
+              "house, at no charge, those who cannot pay for a home"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
@@ -3809,7 +3809,7 @@
             "idea": "Diễn đạt lại đề: Vì mọi người đều cần nơi ở, có ý kiến cho rằng nhà nước nên cấp nhà miễn phí cho những người không tự trả được chi phí nhà ở.",
             "words": [
               "everyone needs somewhere to live",
-              "house, at no charge"
+              "house, at no charge, those who cannot pay for a home"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
@@ -4126,7 +4126,7 @@
             "idea": "Diễn đạt lại đề: Vì mọi người đều cần nơi ở, có ý kiến cho rằng nhà nước nên cấp nhà miễn phí cho những người không tự trả được chi phí nhà ở.",
             "words": [
               "everyone needs somewhere to live",
-              "house, at no charge"
+              "house, at no charge, those who cannot pay for a home"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
@@ -14792,7 +14792,7 @@
               "vi": "Khi xưởng đóng cửa, người học nghề mất nơi học những kỹ năng tạo nên nét riêng của sản phẩm địa phương.",
               "idea": "Hệ quả: Người học nghề mất nơi học những kỹ năng tạo nên nét riêng của sản phẩm địa phương",
               "words": [
-                "apprentices lose a place to learn",
+                "apprentices lose a place to learn the skills",
                 "gave the local product its distinctive character"
               ],
               "mark": "S5",
@@ -15241,7 +15241,7 @@
               "vi": "Khi xưởng đóng cửa, người học nghề mất nơi học những kỹ năng tạo nên nét riêng của sản phẩm địa phương.",
               "idea": "Hệ quả: Người học nghề mất nơi học những kỹ năng tạo nên nét riêng của sản phẩm địa phương",
               "words": [
-                "apprentices lose a place to learn",
+                "apprentices lose a place to learn the skills",
                 "gave the local product its distinctive character"
               ],
               "mark": "S5",
@@ -15559,7 +15559,7 @@
               "vi": "Khi xưởng đóng cửa, người học nghề mất nơi học những kỹ năng tạo nên nét riêng của sản phẩm địa phương.",
               "idea": "Hệ quả: Người học nghề mất nơi học những kỹ năng tạo nên nét riêng của sản phẩm địa phương",
               "words": [
-                "apprentices lose a place to learn",
+                "apprentices lose a place to learn the skills",
                 "gave the local product its distinctive character"
               ],
               "mark": "S5",
@@ -19895,7 +19895,7 @@
               "idea": "Minh họa: Chế độ ăn chay khó lên kế hoạch hơn ở nơi cửa hàng chỉ có ít lựa chọn thay thế vừa túi tiền (ý chính)",
               "words": [
                 "narrow range of affordable alternatives",
-                "harder to plan where shops"
+                "harder to plan where shops stock only a narrow range of affordable alternatives"
               ],
               "mark": "S3",
               "title": "Minh họa",
@@ -20084,7 +20084,7 @@
               "idea": "Minh họa: Chế độ ăn chay khó lên kế hoạch hơn ở nơi cửa hàng chỉ có ít lựa chọn thay thế vừa túi tiền (ý chính)",
               "words": [
                 "narrow range of affordable alternatives",
-                "harder to plan where shops"
+                "harder to plan where shops stock only a narrow range of affordable alternatives"
               ],
               "mark": "S3",
               "title": "Minh họa",
@@ -20985,7 +20985,7 @@
             "vi": "Mặc dù hạnh phúc còn phụ thuộc vào sức khỏe và các mối quan hệ, tôi phần lớn đồng ý rằng giảm khoảng cách thu nhập giữa người giàu và người nghèo là cách tốt nhất để bảo đảm một xã hội hạnh phúc hơn, vì nó giảm bất an và mở rộng khả năng tiếp cận những điều kiện hỗ trợ phúc lợi.",
             "idea": "Lập trường của bài: Mặc dù hạnh phúc còn phụ thuộc vào sức khỏe và các mối quan hệ, tôi phần lớn đồng ý rằng giảm khoảng cách thu nhập giữa người giàu và người nghèo là cách tốt nhất để bảo đảm một xã hội hạnh phúc hơn, vì nó giảm bất an và mở rộng khả năng tiếp cận những điều kiện hỗ trợ phúc lợi",
             "words": [
-              "Although happiness also depends on health"
+              "Although happiness also depends on health and relationships"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -33027,7 +33027,7 @@
               "vi": "Người trưởng thành không biết đọc hoặc viết gặp nhiều trở ngại trong công việc và đời sống hằng ngày.",
               "idea": "Luận điểm chính: Người trưởng thành không biết đọc hoặc viết gặp nhiều trở ngại trong công việc và đời sống hằng ngày (ý chính)",
               "words": [
-                "Adults who cannot read"
+                "Adults who cannot read or write"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -33094,7 +33094,7 @@
               "vi": "Người trưởng thành không biết đọc hoặc viết gặp nhiều trở ngại trong công việc và đời sống hằng ngày.",
               "idea": "Luận điểm chính: Người trưởng thành không biết đọc hoặc viết gặp nhiều trở ngại trong công việc và đời sống hằng ngày (ý chính)",
               "words": [
-                "cannot read"
+                "cannot read or write"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -40704,7 +40704,7 @@
             "idea": "Lợi ích vườn cộng đồng vượt mất không gian giải trí",
             "words": [
               "reduce flexible recreational space",
-              "advantages of community gardens outweigh"
+              "advantages of community gardens outweigh that loss"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -43918,7 +43918,7 @@
             "vi": "Văn bản số nên là định dạng chính khi tính di động, khả năng tìm kiếm và truy cập nhanh là quan trọng, còn sách in vẫn nên được duy trì cho việc đọc tập trung, lưu trữ lâu dài và những người đọc phù hợp hơn với định dạng vật lý.",
             "idea": "Lập trường của bài: Văn bản số nên là định dạng chính khi tính di động, khả năng tìm kiếm và truy cập nhanh là quan trọng, còn sách in vẫn nên được duy trì cho việc đọc tập trung, lưu trữ lâu dài và những người đọc phù hợp hơn với định dạng vật lý",
             "words": [
-              "main format where portability, search"
+              "main format where portability, search and rapid access matter"
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
@@ -47187,7 +47187,7 @@
               "idea": "Luận điểm chính (nhượng bộ): Phải thừa nhận rằng thiết kế đường, an toàn phương tiện và thiếu kinh nghiệm cũng góp phần gây tai nạn, nên hình phạt không thể loại bỏ mọi nguy cơ",
               "words": [
                 "vehicle safety",
-                "penalties cannot eliminate"
+                "penalties cannot eliminate every risk"
               ],
               "mark": "S1",
               "title": "Luận điểm chính (nhượng bộ)",
@@ -52359,7 +52359,7 @@
             "vi": "Nhìn chung, bất lợi nặng hơn lợi ích xét tổng thể. Tiện lợi giao dịch ngắn, trong khi thiếu hụt lặp lại và lãi tích lũy ảnh hưởng hộ gia đình lâu hơn nhiều.",
             "idea": "Khép lập luận: Nhìn chung, bất lợi nặng hơn lợi ích xét tổng thể. Tiện lợi giao dịch ngắn, trong khi thiếu hụt lặp lại và lãi tích lũy ảnh hưởng hộ gia đình lâu hơn nhiều",
             "words": [
-              "disadvantages outweigh",
+              "disadvantages outweigh the advantages overall",
               "accumulating interest"
             ],
             "mark": "S1",
@@ -73494,7 +73494,7 @@
               "vi": "Nếu người đi làm thường xuyên không lên được xe buýt đông, họ có thể tiếp tục lái xe dù có dịch vụ ban đêm.",
               "idea": "Không lên được xe đông nên vẫn lái dù có dịch vụ đêm",
               "words": [
-                "cannot board",
+                "cannot board a crowded bus",
                 "crowded bus"
               ],
               "mark": "S4",
@@ -73682,7 +73682,7 @@
               "vi": "Nếu người đi làm thường xuyên không lên được xe buýt đông, họ có thể tiếp tục lái xe dù có dịch vụ ban đêm.",
               "idea": "Không lên được xe đông nên vẫn lái dù có dịch vụ đêm",
               "words": [
-                "cannot board",
+                "cannot board a crowded bus",
                 "crowded bus"
               ],
               "mark": "S4",
@@ -83068,7 +83068,7 @@
             "vi": "Giấc mơ lâu đời về một xã hội hoàn hảo xoay quanh việc xác định yếu tố quan trọng nhất của nó và tìm cách đạt được yếu tố đó.",
             "idea": "Mơ xã hội hoàn hảo: yếu tố chính + cách đạt",
             "words": [
-              "perfect society turns on identifying",
+              "perfect society turns on identifying its most important element",
               "most important element"
             ],
             "mark": "S1",
@@ -87885,7 +87885,7 @@
               "vi": "Sách cho phép người học kiểm soát tốc độ, ghi chú và xem lại nội dung chi tiết; khi học sinh thấy văn bản được giao nhàm chán, một câu hỏi rõ ràng, đoạn trích được chọn tốt hơn hoặc đoạn ngắn hơn có thể khôi phục mục đích mà không bỏ đọc hoàn toàn.",
               "idea": "Lý do trực tiếp: sách cho kiểm soát nhịp và ghi chú, sách nhàm chán thì đổi câu hỏi hoặc đoạn trích",
               "words": [
-                "control pace, annotate",
+                "control pace, annotate and revisit detailed material",
                 "find a set text boring"
               ],
               "mark": "S2",

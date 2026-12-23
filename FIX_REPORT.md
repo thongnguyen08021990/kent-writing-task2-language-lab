@@ -1,7 +1,58 @@
 # Language Lab academic-v2 — fix report
 
 Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
-Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) was pushed as `b88af31`; reopen7 integration (confirmation6 samples reopened C18/C19, C25/C26, C28, C31) was pushed as `7856db5`; reopen8 integration (confirmation7 samples reopened C18, C24, C28) was pushed as `87bb821`; confirm9fix integration (confirmation9 samples reopened C18, C24, C25, C28, plus C25+59 to-infinitive scan) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) was pushed as `b88af31`; reopen7 integration (confirmation6 samples reopened C18/C19, C25/C26, C28, C31) was pushed as `7856db5`; reopen8 integration (confirmation7 samples reopened C18, C24, C28) was pushed as `87bb821`; confirm9fix integration (confirmation9 samples reopened C18, C24, C25, C28, plus C25+59 to-infinitive scan) was pushed as `f9d1b10`; confirm10fix integration (confirmation10 samples reopened C18, C24, C25/C26, C28) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+
+## Confirm10fix integration (2026-12-23, base `f9d1b10`)
+
+Owner authorisations verbatim: "Xác nhận, cứ xử lý repo Language
+Lab tiếp đi"; "Tao xác nhận"; "Xử lý cho tao xong cái Language
+Lab đi"; "Nâng tiến độ lên"; "Language Lab này quá lâu rồi".
+Confirmation10 samples reopened C18/C24/C25/C26/C28; three
+slices integrated in order C28 data (`fix/confirm10_c28.py
+--apply` + `--check`) -> C18/C24 JS patch -> C25/C26 JS patch,
+both patches applied clean, no anchor conflict. No merge, no
+deploy.
+
+| Class | Candidates (corpus scan, hand-read) | Fixed | Guard | Residual |
+|---|---|---|---|---|
+| C28 cue fragment | Expanded pool over every cue copy incl. shared intro/conclusion + fragments-only universe (18,410 unique EN+cue): 951 new candidates hand-read, 616 rejected (tough-construction, object-gap, passive/complete constituent, pure list truncation minor) | 335 edits / 541 copies (source 34 = 2025:12 + 2026:22, overlay 27, fragments 480) + 84 bracket syncs; remaining confirmed 0 | `fix/confirm10_c28.py --check` wired into check.js: old cue absent at exact EN, new-cue copy pins per layer, bracket patterns absent, expanded pool pin 1,868 / sha256 cfa45555…f42c6a31 | Reject pool hand-read kept (616); pure list-truncation minor kept by design |
+| C18 coordination head label | 173 slots `danh từ bổ nghĩa` + and/or hand-read; 136 coordination heads mislabelled modifier (PP-head 63, object 49, subject 24), 37 true shared-head modifiers | 136/136 derivation post-pass (shared-head only for hand-read triples / narrow head set, governing context scanned back over lists); labels modifier 1613->1477, PP-head 3342->3405, object 2672->2721, subject 3031->3055; chips 2,938 unchanged | Named fixtures 14 positive + 6 negative shared-head; corpus guard nmodCoord 37 exact; label pins recount exact | Ambiguous shared-head judgements declared in slice report (surveillance/health modifiers kept; workload/congestion/shade heads) |
+| C24 cloze hint head | 43 participial/adjective hint candidates hand-read; 13 wrong head (participle 4: supervised->training, reduced->guidance, promised->windows x2; adjective 9) | 13/13 hint derivation jumps modifier noun to true head at NP boundary; 0 correct hints changed | Named fixtures 7 positive + 4 negative; corpus guard hintHeads 13 exact | 32 remaining candidates hand-read true head/NP/complement |
+| C26 medial clause | 2,928 rejected medial orders; 48 clean comma-pair shape (once 19, because 13, although 10, while 6) hand-read natural | 48/48 medial comma-pair derivation + checker acceptance; 46 verb-object wedges still rejected | confirm10 C25+C26 guards in check.js | 2,875 other medial orders still rejected (missing opening comma / scope) — minor, no blanket loosening |
+| C25 at-a-time/when + gerund subject | 12 at/on time-noun + when/where candidates hand-read; gerund-subject movable scan exactly 1 (de85) | de64 bound, de69/de111/de121 restrictive-when banned, de85 gerund subject banned; de153/de101/de56 controls kept | confirm10 C25+C26 guards; pins movable 5,996->5,988, forms final 6,128->6,122 / initial 6,199->6,193 / medial 3,790->3,832, precedence 19,027 unchanged | — |
+
+Pins recounted exact, no threshold loosened: movable groups
+5,988, precedence pairs 19,027, final/initial/medial forms
+6,122/6,193/3,832; cue entries 14,610 unchanged (C28
+lengthened cue text, entry count same); frame slots 23,644,
+cloze 5,125 / answers 9,420, chips 2,938, altOrdersChecked
+2,367. Older python guards reconciled narrowly where C28 cue
+completions changed copy counts / candidate pools, entrants
+and leavers hand-read as confirm10 completions of the same
+cues: reopen4 object_cut hash (219 unchanged); reopen5
+a_content_next 469->470, a_more_next 55->54,
+e_transitive_final 31->32, control-pace copies source 1->2 /
+overlay 0->1; reopen7/reopen8 fragment copy pins 0->2 each
+(coach / online-reference-tools); confirm9 fragment pins
+0->1 x3 (public-transport / vegetable-gardens /
+paying-for-students left extensions), confirm9 pool
+1,171->1,168.
+Verification: `node check.js` exit 0 (log read to end,
+`check.js: OK` + `exit=0`; confirm10 C18/C24 corpus guard
+nmodCoord 37 / hintHeads 13; confirm10 C25+C26 guards OK;
+confirm10_c28 guard CHECK OK; first run exit 1 only on the
+six older-guard pins above, recounted and re-run clean);
+`node qa/ui-qa.mjs` exit 0 at 390/1440 (console clean, no
+overflow, tab3 exercise, de108/de113 pairing, guided,
+bad-hash; screenshots unchanged, report refreshed); mutation
+suite 59 official — real holes 0 (I15/I16 check-layer only,
+declared runtime residual; I17 superseded by I17b REJECT),
+fake-valid 9 declared (I10 I11 I12 I13d I14 I18 I20 I25 I28),
+C32 mutations 7/7 + 5/5 + 13/13 + 17/17 rejected.
+Not merged, not deployed; independent confirmation sample
+(60 Tab3 + 24 alt) and separate Owner approval gate
+merge/deploy.
 
 ## Confirm9fix integration (2026-12-23, base `87bb821`)
 

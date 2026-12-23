@@ -222,7 +222,7 @@
        "vi": "Giá vé tăng chủ yếu khi chi phí vận hành và thay xe tăng nhanh hơn trợ cấp và doanh thu từ hành khách. Tài trợ công ổn định và vận hành hiệu quả hơn có thể kiềm chế đà tăng đó.",
        "idea": "Nguyên nhân chi phí vượt trợ cấp; giải pháp tài trợ + hiệu quả",
        "words": [
-        "grow faster than",
+        "grow faster than subsidies and passenger revenue",
         "contain those increases"
        ],
        "structure": "[Giá] rise mainly when [chi phí] grow faster than [nguồn bù]. [Giải pháp] can contain those increases."
@@ -2154,7 +2154,7 @@
        "vi": "Có tranh luận về việc chính phủ nên chi nhiều hơn cho cơ sở thể thao dành cho vận động viên đỉnh cao hay cho cơ sở dành cho người dân thông thường.",
        "idea": "Tranh luận chi nhiều hơn cho elite hay ordinary",
        "words": [
-        "spend more on",
+        "spend more on sports facilities for top athletes",
         "ordinary people"
        ],
        "structure": "There is disagreement over whether governments should spend more on [cơ sở elite] or on [cơ sở ordinary]."
@@ -2429,7 +2429,7 @@
        "vi": "Có tranh luận về việc chính phủ nên chi nhiều hơn cho cơ sở thể thao dành cho vận động viên đỉnh cao hay cho cơ sở dành cho người dân thông thường.",
        "idea": "Tranh luận chi nhiều hơn cho elite hay ordinary",
        "words": [
-        "spend more on",
+        "spend more on sports facilities for top athletes",
         "ordinary people"
        ],
        "structure": "There is disagreement over whether governments should spend more on [cơ sở elite] or on [cơ sở ordinary]."
@@ -2704,7 +2704,7 @@
        "vi": "Có tranh luận về việc chính phủ nên chi nhiều hơn cho cơ sở thể thao dành cho vận động viên đỉnh cao hay cho cơ sở dành cho người dân thông thường.",
        "idea": "Tranh luận chi nhiều hơn cho elite hay ordinary",
        "words": [
-        "spend more on",
+        "spend more on sports facilities for top athletes",
         "ordinary people"
        ],
        "structure": "There is disagreement over whether governments should spend more on [cơ sở elite] or on [cơ sở ordinary]."
@@ -3198,7 +3198,7 @@
        "idea": "Muốn trẻ vì sợ bị đánh giá qua dấu hiệu tuổi",
        "words": [
         "visible signs of age",
-        "judge them by"
+        "judge them by visible signs of age"
        ],
        "structure": "[Mọi người] often want to look younger because they expect others to judge them by visible signs of age."
       },
@@ -3295,7 +3295,7 @@
        "vi": "Một người có thể tự chọn mua sản phẩm mình thích dùng và quyết định trước số tiền có thể chi.",
        "idea": "Trường hợp tự chọn trong khả năng chi",
        "words": [
-        "freely choose",
+        "freely choose to buy a product they enjoy using",
         "how much they can afford"
        ],
        "structure": "[Một người] may freely choose to buy a product they enjoy using and decide in advance how much they can afford."
@@ -6143,7 +6143,7 @@
        "vi": "Dù nghiên cứu do thương mại dẫn dắt có thể bỏ qua câu hỏi vì lợi ích công hoặc hạn chế tiếp cận kết quả bất lợi, tôi cho rằng lợi thế của nó outweigh các bất lợi đó vì doanh nghiệp có thể thử và tinh chỉnh ý tưởng trong điều kiện vận hành thực tế và biến khám phá thành sản phẩm hữu ích nhanh hơn.",
        "idea": "Advantages outweigh nhờ thử nghiệm thực tế",
        "words": [
-        "advantages outweigh",
+        "advantages outweigh these disadvantages",
         "real operating conditions"
        ],
        "structure": "Although commercially led research can neglect public-interest questions or limit access to unfavourable findings, I believe its advantages outweigh these disadvantages because [cơ chế thực tế]."
@@ -6298,7 +6298,7 @@
        "idea": "Kết advantages outweigh vô điều kiện",
        "words": [
         "advantages outweigh the disadvantages",
-        "worth more than"
+        "worth more than the public-interest work and openness"
        ],
        "structure": "On balance, the advantages outweigh the disadvantages: [khả năng thử/cải thiện/sản phẩm nhanh] is worth more than [công ích/cởi mở bị hy sinh]."
       }
@@ -13889,7 +13889,7 @@
        "idea": "Doanh nghiệp tiếp cận ứng viên khớp kỹ năng",
        "words": [
         "gain access to more applicants",
-        "skills closely match"
+        "skills closely match the work they need done"
        ],
        "structure": "Firms also gain access to more applicants whose skills closely match the work they need done."
       },
@@ -14234,7 +14234,7 @@
        "idea": "Doanh nghiệp tiếp cận ứng viên khớp kỹ năng",
        "words": [
         "gain access to more applicants",
-        "skills closely match"
+        "skills closely match the work they need done"
        ],
        "structure": "Firms also gain access to more applicants whose skills closely match the work they need done."
       },

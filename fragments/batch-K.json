@@ -237,7 +237,7 @@
        "vi": "Vận chuyển thực phẩm đường dài tồn tại vì chuỗi cung ứng hiện đại kết nối người tiêu dùng với nguồn sản xuất quanh năm và nhà cung cấp chi phí thấp trên toàn cầu.",
        "idea": "Vận chuyển thực phẩm đường dài tồn tại vì chuỗi cung ứng hiện đại kết nối người tiêu dùng",
        "words": [
-        "modern supply chains connect",
+        "modern supply chains connect consumers with year-round production",
         "year-round"
        ],
        "structure": "[Luận điểm] because [lý do: modern supply chains connect …]."
@@ -251,7 +251,7 @@
        "vi": "Làm lạnh, vận chuyển container và mạng lưới bán lẻ lớn giúp thực phẩm giữ được khả năng bán qua hành trình dài và khiến sản phẩm theo mùa luôn có sẵn.",
        "idea": "Vận chuyển container và mạng lưới bán lẻ lớn giúp thực phẩm giữ được khả năng bán qua hành trình",
        "words": [
-        "large retail networks allow",
+        "large retail networks allow food to remain saleable",
         "Refrigeration"
        ],
        "structure": "[Lý do trực tiếp: large retail networks allow …] + [mệnh đề đầy đủ S+V]."
@@ -701,7 +701,7 @@
        "vi": "Mọi người tìm hiểu lịch sử gia đình vì hồ sơ số và các dịch vụ gia phả trực tuyến giúp quá khứ dễ tiếp cận hơn.",
        "idea": "Mọi người tìm hiểu lịch sử gia đình vì hồ sơ số",
        "words": [
-        "online family-history services make",
+        "online family-history services make the past easier to access",
         "family history"
        ],
        "structure": "[Luận điểm] because [lý do: online family-history services make …]."
@@ -813,7 +813,7 @@
        "idea": "Hồ sơ chuyển nơi ở có thể khiến ông bà giải thích vì sao gia đình vẫn nấu một số",
        "words": [
         "cook certain dishes",
-        "prompt a grandparent"
+        "prompt a grandparent to explain why the family continued to cook certain dishes"
        ],
        "structure": "[Trường hợp cụ thể: cook certain dishes …] + [chi tiết nối về luận điểm]."
       },
@@ -1165,7 +1165,7 @@
        "vi": "Người trưởng thành không biết đọc hoặc viết gặp nhiều trở ngại trong công việc và đời sống hằng ngày.",
        "idea": "Người trưởng thành không biết đọc hoặc viết gặp nhiều trở ngại trong công việc và đời sống hằng ngày",
        "words": [
-        "Adults who cannot read"
+        "Adults who cannot read or write"
        ],
        "structure": "[Chủ thể] + [khẳng định chính: Adults who cannot read …] + [phạm vi/điều kiện]."
       },
@@ -1178,7 +1178,7 @@
        "vi": "Khả năng đọc viết hạn chế làm thu hẹp cơ hội vào những công việc đòi hỏi đọc hướng dẫn, ghi lại thông tin hoặc sử dụng công cụ số cơ bản.",
        "idea": "Khả năng đọc viết hạn chế làm thu hẹp cơ hội vào những công việc đòi hỏi đọc hướng dẫn",
        "words": [
-        "Limited literacy severely restricts",
+        "Limited literacy severely restricts access to jobs",
         "digital tools"
        ],
        "structure": "[Lý do trực tiếp: Limited literacy severely restricts …] + [mệnh đề đầy đủ S+V]."
@@ -1641,7 +1641,7 @@
        "vi": "Việc tiếp xúc lặp đi lặp lại với tên thương hiệu và logo xây dựng sự quen thuộc tiềm thức, khiến khách hàng có nhiều khả năng chọn sản phẩm quen thuộc hơn.",
        "idea": "Việc tiếp xúc lặp đi lặp lại với tên thương hiệu và logo xây dựng sự quen thuộc tiềm thức",
        "words": [
-        "logos builds subconscious familiarity",
+        "brand names and logos builds subconscious familiarity",
         "Repeated exposure"
        ],
        "structure": "[Lý do trực tiếp: logos builds subconscious familiarity …] + [mệnh đề đầy đủ S+V]."
@@ -1985,7 +1985,7 @@
        "vi": "Việc tiếp xúc lặp đi lặp lại với tên thương hiệu và logo xây dựng sự quen thuộc tiềm thức, khiến khách hàng có nhiều khả năng chọn sản phẩm quen thuộc hơn.",
        "idea": "Việc tiếp xúc lặp đi lặp lại với tên thương hiệu và logo xây dựng sự quen thuộc tiềm thức",
        "words": [
-        "logos builds subconscious familiarity",
+        "brand names and logos builds subconscious familiarity",
         "Repeated exposure"
        ],
        "structure": "[Lý do trực tiếp: logos builds subconscious familiarity …] + [mệnh đề đầy đủ S+V]."
@@ -2188,7 +2188,7 @@
        "vi": "Việc tiếp xúc lặp đi lặp lại với tên thương hiệu và logo xây dựng sự quen thuộc tiềm thức, khiến khách hàng có nhiều khả năng chọn sản phẩm quen thuộc hơn.",
        "idea": "Việc tiếp xúc lặp đi lặp lại với tên thương hiệu và logo xây dựng sự quen thuộc tiềm thức",
        "words": [
-        "logos builds subconscious familiarity",
+        "brand names and logos builds subconscious familiarity",
         "Repeated exposure"
        ],
        "structure": "[Lý do trực tiếp: logos builds subconscious familiarity …] + [mệnh đề đầy đủ S+V]."
@@ -3656,7 +3656,7 @@
        "vi": "Không có thu nhập, cá nhân gặp khó khăn để đáp ứng nhu cầu cơ bản như nhà ở, thực phẩm và y tế, những điều có thể gây hại hơn nhiều so với bất mãn công việc.",
        "idea": "Cá nhân gặp khó khăn để đáp ứng nhu cầu cơ bản như nhà",
        "words": [
-        "individuals struggle to meet",
+        "individuals struggle to meet basic needs",
         "basic needs"
        ],
        "structure": "[Lý do trực tiếp: individuals struggle to meet …] + [mệnh đề đầy đủ S+V]."
@@ -3997,7 +3997,7 @@
        "vi": "Không có thu nhập, cá nhân gặp khó khăn để đáp ứng nhu cầu cơ bản như nhà ở, thực phẩm và y tế, những điều có thể gây hại hơn nhiều so với bất mãn công việc.",
        "idea": "Cá nhân gặp khó khăn để đáp ứng nhu cầu cơ bản như nhà",
        "words": [
-        "individuals struggle to meet",
+        "individuals struggle to meet basic needs",
         "basic needs"
        ],
        "structure": "[Lý do trực tiếp: individuals struggle to meet …] + [mệnh đề đầy đủ S+V]."
@@ -4200,7 +4200,7 @@
        "vi": "Không có thu nhập, cá nhân gặp khó khăn để đáp ứng nhu cầu cơ bản như nhà ở, thực phẩm và y tế, những điều có thể gây hại hơn nhiều so với bất mãn công việc.",
        "idea": "Cá nhân gặp khó khăn để đáp ứng nhu cầu cơ bản như nhà",
        "words": [
-        "individuals struggle to meet",
+        "individuals struggle to meet basic needs",
         "basic needs"
        ],
        "structure": "[Lý do trực tiếp: individuals struggle to meet …] + [mệnh đề đầy đủ S+V]."
@@ -4665,7 +4665,7 @@
        "vi": "Học sinh dùng thiết bị quá khuya thường đến lớp trong trạng thái mệt mỏi, còn những hoạt động trên lớp lặp đi lặp lại khiến các em khó tập trung ngay cả khi muốn học.",
        "idea": "Học sinh dùng thiết bị quá khuya thường đến lớp trong trạng thái mệt mỏi",
        "words": [
-        "repetitive classroom routines make",
+        "repetitive classroom routines make it harder to stay focused",
         "stay focused"
        ],
        "structure": "[Lý do trực tiếp: repetitive classroom routines make …] + [mệnh đề đầy đủ S+V]."
@@ -4721,7 +4721,7 @@
        "vi": "Trường học và gia đình cần xử lý cả môi trường học tập lẫn thói quen ảnh hưởng đến sự chú ý của học sinh.",
        "idea": "Trường học và gia đình cần xử lý cả môi trường học tập lẫn thói quen ảnh hưởng đến sự",
        "words": [
-        "families should address both",
+        "families should address both the learning environment and the routines that shape students’ attention",
         "learning environment"
        ],
        "structure": "[Chủ thể] + [khẳng định chính: families should address both …] + [phạm vi/điều kiện]."
@@ -5664,7 +5664,7 @@
        "vi": "Nhiều môn mạo hiểm có thể an toàn hơn đáng kể nhờ hướng dẫn chuyên nghiệp và thiết bị hiện đại, giống như các hoạt động rủi ro khác được quản lý thay vì cấm.",
        "idea": "Nhiều môn mạo hiểm có thể an toàn hơn đáng kể nhờ hướng dẫn chuyên nghiệp",
        "words": [
-        "just as other risky",
+        "just as other risky activities",
         "extreme sports"
        ],
        "structure": "[Lựa chọn A: just as other risky …] rather than [lựa chọn B]."
@@ -5867,7 +5867,7 @@
        "vi": "Nhiều môn mạo hiểm có thể an toàn hơn đáng kể nhờ hướng dẫn chuyên nghiệp và thiết bị hiện đại, giống như các hoạt động rủi ro khác được quản lý thay vì cấm.",
        "idea": "Nhiều môn mạo hiểm có thể an toàn hơn đáng kể nhờ hướng dẫn chuyên nghiệp",
        "words": [
-        "just as other risky",
+        "just as other risky activities",
         "extreme sports"
        ],
        "structure": "[Lựa chọn A: just as other risky …] rather than [lựa chọn B]."
@@ -6400,7 +6400,7 @@
        "vi": "Đào tạo, cấp phép, thiết bị an toàn và giám sát chuyên nghiệp có thể giảm nguy hiểm mà không cần loại bỏ hoàn toàn hoạt động.",
        "idea": "Thiết bị an toàn và giám sát chuyên nghiệp có thể giảm nguy hiểm",
        "words": [
-        "reduce danger without removing"
+        "reduce danger without removing the activity completely"
        ],
        "structure": "[Lý do trực tiếp: reduce danger without removing …] + [mệnh đề đầy đủ S+V]."
       },
@@ -6603,7 +6603,7 @@
        "vi": "Đào tạo, cấp phép, thiết bị an toàn và giám sát chuyên nghiệp có thể giảm nguy hiểm mà không cần loại bỏ hoàn toàn hoạt động.",
        "idea": "Thiết bị an toàn và giám sát chuyên nghiệp có thể giảm nguy hiểm",
        "words": [
-        "reduce danger without removing"
+        "reduce danger without removing the activity completely"
        ],
        "structure": "[Lý do trực tiếp: reduce danger without removing …] + [mệnh đề đầy đủ S+V]."
       },
@@ -6944,7 +6944,7 @@
        "vi": "Đào tạo, cấp phép, thiết bị an toàn và giám sát chuyên nghiệp có thể giảm nguy hiểm mà không cần loại bỏ hoàn toàn hoạt động.",
        "idea": "Thiết bị an toàn và giám sát chuyên nghiệp có thể giảm nguy hiểm",
        "words": [
-        "reduce danger without removing"
+        "reduce danger without removing the activity completely"
        ],
        "structure": "[Lý do trực tiếp: reduce danger without removing …] + [mệnh đề đầy đủ S+V]."
       },
@@ -8454,7 +8454,7 @@
        "vi": "Việc chờ đợi có thể khiến những người dự định có con còn ít thời gian điều chỉnh kế hoạch nếu công việc thay đổi hoặc phương án trông trẻ đổ vỡ.",
        "idea": "Việc chờ đợi có thể khiến những người dự định có con còn ít thời gian điều chỉnh kế hoạch",
        "words": [
-        "leave prospective parents less time",
+        "leave prospective parents less time to revise their plans",
         "childcare arrangement"
        ],
        "structure": "[Cơ chế đã nêu] → [hệ quả: leave prospective parents less time …]."
@@ -8469,7 +8469,7 @@
        "idea": "Việc sinh con muộn phần lớn xuất phát từ áp lực sự nghiệp và tài chính",
        "words": [
         "largely driven by career and financial pressures",
-        "generally outweigh"
+        "generally outweigh its disadvantages"
        ],
        "structure": "[Nhắc lại lập trường] + [tóm tắt hai body: largely driven by career and financial pressures …], không thêm ý mới."
       }
@@ -9525,7 +9525,7 @@
        "vi": "Các nhà phê bình cho rằng thay thế công viên bằng vườn rau làm giảm không gian giải trí thiết yếu cho cư dân đô thị.",
        "idea": "Các nhà phê bình cho rằng thay thế công viên bằng vườn rau làm giảm không gian giải trí thiết",
        "words": [
-        "vegetable gardens reduces essential"
+        "replacing parks with vegetable gardens reduces essential recreational spaces"
        ],
        "structure": "[Chủ thể] + [khẳng định chính: vegetable gardens reduces essential …] + [phạm vi/điều kiện]."
       },
@@ -9867,7 +9867,7 @@
        "vi": "Thay thế công viên bằng vườn rau làm giảm không gian giải trí thiết yếu cho cư dân đô thị.",
        "idea": "Thay thế công viên bằng vườn rau làm giảm không gian giải trí thiết yếu cho cư dân đô thị",
        "words": [
-        "vegetable gardens reduces essential"
+        "replacing parks with vegetable gardens reduces essential recreational spaces"
        ],
        "structure": "[Chủ thể] + [khẳng định chính: vegetable gardens reduces essential …] + [phạm vi/điều kiện]."
       },
@@ -10261,7 +10261,7 @@
        "vi": "Tham vọng quan trọng vì nó thúc đẩy cá nhân đặt mục tiêu cao, làm việc chăm chỉ và đạt thành công cá nhân và nghề nghiệp.",
        "idea": "Tham vọng quan trọng vì nó thúc đẩy cá nhân đặt mục tiêu cao",
        "words": [
-        "drives individuals to set",
+        "drives individuals to set high goals",
         "Ambition"
        ],
        "structure": "[Luận điểm] because [lý do: drives individuals to set …]."
@@ -11067,7 +11067,7 @@
        "vi": "Tuy nhiên, tôi phần lớn không đồng ý ưu tiên khoa học trên mọi môn khác, vì chương trình cân bằng tạo ra công dân toàn diện hơn.",
        "idea": "Tôi phần lớn không đồng ý ưu tiên khoa học trên mọi môn khác",
        "words": [
-        "prioritising science above all",
+        "prioritising science above all other subjects",
         "balanced curriculum"
        ],
        "structure": "However/Nevertheless, [luận điểm đối trọng: prioritising science above all …]."
@@ -12085,7 +12085,7 @@
        "vi": "Nếu danh tiếng dường như khiến hành vi hung hăng, thiếu trung thực hoặc liều lĩnh được bỏ qua, thanh thiếu niên có thể bắt đầu xem những hành vi này là dễ chấp nhận hơn.",
        "idea": "Thiếu trung thực hoặc liều lĩnh được bỏ qua",
        "words": [
-        "fame seems to excuse",
+        "fame seems to excuse aggression",
         "aggression"
        ],
        "structure": "If [điều kiện], [hệ quả: fame seems to excuse …]."
@@ -12099,7 +12099,7 @@
        "vi": "Người hâm mộ trẻ có thể học từ phản ứng đối với hành vi của ngôi sao không kém từ chính hành vi đó.",
        "idea": "Người hâm mộ trẻ có thể học từ phản ứng đối với hành vi của ngôi sao không kém",
        "words": [
-        "take their cues from",
+        "take their cues from the response to a star's conduct",
         "a star's conduct"
        ],
        "structure": "[Trường hợp cụ thể: take their cues from …] + [chi tiết nối về luận điểm]."
@@ -12114,7 +12114,7 @@
        "idea": "Người xem có thể ít thấy lý do chất vấn",
        "words": [
         "disrespectful remarks",
-        "see little reason to question"
+        "see little reason to question them"
        ],
        "structure": "If [điều kiện], [hệ quả: disrespectful remarks …]."
       },
@@ -12738,7 +12738,7 @@
        "vi": "Những người ủng hộ quan điểm đối lập cho rằng sách điện tử mang lại sự tiện lợi và khả năng tiếp cận cao hơn cùng chi phí phân phối thấp hơn.",
        "idea": "Những người ủng hộ quan điểm đối lập cho rằng sách điện tử mang lại sự tiện lợi",
        "words": [
-        "electronic books offer greater",
+        "electronic books offer greater convenience",
         "distribution costs"
        ],
        "structure": "[Chủ thể] + [khẳng định chính: electronic books offer greater …] + [phạm vi/điều kiện]."
@@ -12995,10 +12995,10 @@
        "vi": "Văn bản số nên là định dạng chính khi tính di động, khả năng tìm kiếm và truy cập nhanh là quan trọng, còn sách in vẫn nên được duy trì cho việc đọc tập trung, lưu trữ lâu dài và những người đọc phù hợp hơn với định dạng vật lý.",
        "idea": "Văn bản số nên là định dạng chính khi tính di động",
        "words": [
-        "main format where portability",
+        "where portability, search and rapid access matter",
         "portability"
        ],
-       "structure": "[Nhượng bộ ngắn nếu có] + I [mức độ lập trường] + [main format where portability …]."
+       "structure": "[Nhượng bộ ngắn nếu có] + I [mức độ lập trường] + [where portability, search and rapid access matter]."
       },
       {
        "slot": "b1s1",
@@ -13009,7 +13009,7 @@
        "vi": "Những người ủng hộ quan điểm thứ nhất cho rằng sách điện tử mang lại sự tiện lợi và khả năng tiếp cận cao hơn cùng chi phí phân phối thấp hơn.",
        "idea": "Những người ủng hộ quan điểm thứ nhất cho rằng sách điện tử mang lại sự tiện lợi",
        "words": [
-        "electronic books offer greater",
+        "electronic books offer greater convenience",
         "distribution costs"
        ],
        "structure": "[Chủ thể] + [khẳng định chính: electronic books offer greater …] + [phạm vi/điều kiện]."
@@ -13162,7 +13162,7 @@
       {
        "slot": "intro2",
        "function": "Lập trường của bài",
-       "formula": "[Nhượng bộ ngắn nếu có] + I [mức độ lập trường] + [main format where portability …].",
+       "formula": "[Nhượng bộ ngắn nếu có] + I [mức độ lập trường] + [where portability, search and rapid access matter].",
        "example_en": "Digital texts should be the main format where portability, search and rapid access matter. Printed books should remain available for sustained reading, preservation and readers who benefit from a physical format."
       },
       {
@@ -13456,10 +13456,10 @@
        "vi": "Robot nhiều khả năng mang lại lợi ích khi việc triển khai đi kèm giám sát của con người, quy tắc an toàn và chính sách giúp người lao động bị thay thế chuyển sang vai trò mới.",
        "idea": "Robot nhiều khả năng mang lại lợi ích khi việc triển khai đi kèm giám sát của con người",
        "words": [
-        "help displaced workers move",
+        "help displaced workers move into new roles",
         "human oversight"
        ],
-       "structure": "[Nhượng bộ ngắn nếu có] + I [mức độ lập trường] + [help displaced workers move …]."
+       "structure": "[Nhượng bộ ngắn nếu có] + I [mức độ lập trường] + [help displaced workers move into new roles]."
       },
       {
        "slot": "b1s1",
@@ -13553,7 +13553,7 @@
        "vi": "Người lao động bị thay thế nhanh hơn khả năng đào tạo lại có thể mất thu nhập, còn hệ thống tự chủ có thể khuếch đại lỗi thiết kế trên quy mô lớn.",
        "idea": "Người lao động bị thay thế nhanh hơn khả năng đào tạo lại có thể mất thu nhập",
        "words": [
-        "design errors at large",
+        "design errors at large scale",
         "retrain"
        ],
        "structure": "[Lý do trực tiếp: design errors at large …] + [mệnh đề đầy đủ S+V]."
@@ -13624,7 +13624,7 @@
       {
        "slot": "intro2",
        "function": "Lập trường của bài",
-       "formula": "[Nhượng bộ ngắn nếu có] + I [mức độ lập trường] + [help displaced workers move …].",
+       "formula": "[Nhượng bộ ngắn nếu có] + I [mức độ lập trường] + [help displaced workers move into new roles].",
        "example_en": "Robots are likely to be beneficial when deployment is paired with human oversight, safety rules and policies that help displaced workers move into new roles."
       },
       {
@@ -13755,7 +13755,7 @@
        "vi": "Người lao động bị thay thế nhanh hơn khả năng đào tạo lại có thể mất thu nhập, còn hệ thống tự chủ có thể khuếch đại lỗi thiết kế trên quy mô lớn.",
        "idea": "Người lao động bị thay thế nhanh hơn khả năng đào tạo lại có thể mất thu nhập",
        "words": [
-        "design errors at large",
+        "design errors at large scale",
         "retrain"
        ],
        "structure": "[Lý do trực tiếp: design errors at large …] + [mệnh đề đầy đủ S+V]."
@@ -14095,7 +14095,7 @@
        "vi": "Người lao động bị thay thế nhanh hơn khả năng đào tạo lại có thể mất thu nhập, còn hệ thống tự chủ có thể khuếch đại lỗi thiết kế trên quy mô lớn.",
        "idea": "Người lao động bị thay thế nhanh hơn khả năng đào tạo lại có thể mất thu nhập",
        "words": [
-        "design errors at large",
+        "design errors at large scale",
         "retrain"
        ],
        "structure": "[Lý do trực tiếp: design errors at large …] + [mệnh đề đầy đủ S+V]."
@@ -14559,7 +14559,7 @@
        "vi": "Phá hủy sinh cảnh, ô nhiễm, khai thác quá mức và loài ngoại lai có thể xóa sổ quần thể nhanh hơn khả năng thích nghi của hệ sinh thái.",
        "idea": "Khai thác quá mức và loài ngoại lai có thể xóa sổ quần thể nhanh hơn khả năng thích nghi",
        "words": [
-        "introduced species can remove",
+        "introduced species can remove populations",
         "species"
        ],
        "structure": "[Lý do trực tiếp: introduced species can remove …] + [mệnh đề đầy đủ S+V]."

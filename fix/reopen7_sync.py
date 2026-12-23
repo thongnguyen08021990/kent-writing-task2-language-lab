@@ -108,7 +108,7 @@ FRAGMENT_CUE_PINS = {
     ('public-service information hard to use independently', 'make routine health and public-service information hard to use independently'): 0,
     ('could produce faster', 'could produce faster environmental gains'): 0,
     ('requires less energy overall, the longer', 'requires less energy overall'): 0,
-    ('If the coach sees only', 'If the coach sees only that the child continues practising'): 0,
+    ('If the coach sees only', 'If the coach sees only that the child continues practising'): 2,  # CONFIRM10FIX fragment copies
 }
 # de48 record EN pins: old EN stays x1 in overlay (primary copy),
 # x0 in fragments; new alt EN x0 in both.

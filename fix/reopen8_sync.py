@@ -62,7 +62,7 @@ FRAGMENT_CUE_PINS = {
     ('current evidence alone cannot explain', 'current evidence alone cannot explain why institutions and inequalities take their present form'): 0,
     ('a public promise months', 'return to a public promise months after it was first announced'): 0,
     ('expect serious violence', 'expect serious violence to be detected and prosecuted'): 0,
-    ('online reference tools reduce the need for people', 'online reference tools reduce the need for people to visit a building'): 0,
+    ('online reference tools reduce the need for people', 'online reference tools reduce the need for people to visit a building'): 2,  # CONFIRM10FIX fragment copies
     ('bias still needs', 'bias still needs controls'): 0,
 }
 

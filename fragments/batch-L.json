@@ -321,7 +321,7 @@
               "vi": "Cha mẹ có kinh nghiệm có thể nhận ít lợi ích từ các buổi chung lặp lại, còn gia đình gặp khó khăn nghiêm trọng thường cần hỗ trợ chuyên môn cá nhân hóa thay vì lớp tiêu chuẩn.",
               "idea": "Cha mẹ có kinh nghiệm có thể nhận ít lợi ích từ các buổi chung lặp",
               "words": [
-                "serious difficulties often need",
+                "serious difficulties often need tailored professional support",
                 "need tailored professional support"
               ],
               "structure": "Experienced [NP] may gain [NP] from repeated [NP], while [NP] with serious difficulties often need tailored professional support [NP] than a [NP]."
@@ -526,7 +526,7 @@
               "vi": "Cha mẹ có kinh nghiệm có thể nhận ít lợi ích từ các buổi chung lặp lại, còn gia đình gặp khó khăn nghiêm trọng thường cần hỗ trợ chuyên môn cá nhân hóa thay vì lớp tiêu chuẩn.",
               "idea": "Cha mẹ có kinh nghiệm có thể nhận ít lợi ích từ các buổi chung lặp",
               "words": [
-                "serious difficulties often need",
+                "serious difficulties often need tailored professional support",
                 "need tailored professional support"
               ],
               "structure": "Experienced [NP] may gain [NP] from repeated [NP], while [NP] with serious difficulties often need tailored professional support [NP] than a [NP]."
@@ -653,7 +653,7 @@
               "idea": "Cha mẹ nên học khóa ngắn hằng năm",
               "words": [
                 "anticipate difficulties",
-                "standard class cannot guarantee"
+                "standard class cannot guarantee a happy home or replace individual support"
               ],
               "structure": "I [NP] agree that [NP] should take a [NP] each [NP] if [NP] changes with [NP] needs and [NP] is [NP]. [NP] can help [NP] anticipate difficulties, [NP] a standard class cannot guarantee a [NP] or replace [NP] support."
             }
@@ -992,7 +992,7 @@
               "vi": "Loại bỏ rào cản học phí cho phép sinh viên có năng lực nhưng thu nhập thấp học tập và có thể tạo ra lực lượng lao động có trình độ cao hơn cho xã hội.",
               "idea": "Loại bỏ rào cản học phí cho phép sinh viên có năng lực",
               "words": [
-                "Removing tuition barriers allows",
+                "Removing tuition barriers allows capable low-income students to study",
                 "better-qualified workforce"
               ],
               "structure": "Removing tuition barriers allows [NP] to study and can produce a better-qualified workforce for [NP]."
@@ -1062,7 +1062,7 @@
               "vi": "Người tốt nghiệp thường kiếm được nhiều hơn trong sự nghiệp, nên bắt mọi người nộp thuế tài trợ toàn bộ chi phí có thể chuyển nguồn lực sang những người sau này tương đối khá giả.",
               "idea": "Người tốt nghiệp thường kiếm được nhiều hơn trong sự nghiệp",
               "words": [
-                "making all taxpayers fund",
+                "making all taxpayers fund the full cost",
                 "later become relatively well-off"
               ],
               "structure": "[NP] earn more over [NP], so making all taxpayers fund [NP] can [NP] to [NP] who later become relatively well-off."
@@ -1267,7 +1267,7 @@
               "vi": "Người tốt nghiệp thường kiếm được nhiều hơn trong sự nghiệp, nên bắt mọi người nộp thuế tài trợ toàn bộ chi phí có thể chuyển nguồn lực sang những người sau này tương đối khá giả.",
               "idea": "Người tốt nghiệp thường kiếm được nhiều hơn trong sự nghiệp",
               "words": [
-                "making all taxpayers fund",
+                "making all taxpayers fund the full cost",
                 "later become relatively well-off"
               ],
               "structure": "[NP] earn more over [NP], so making all taxpayers fund [NP] can [NP] to [NP] who later become relatively well-off."
@@ -1337,7 +1337,7 @@
               "vi": "Loại bỏ rào cản học phí cho phép sinh viên có năng lực nhưng thu nhập thấp học tập và có thể tạo ra lực lượng lao động có trình độ cao hơn cho xã hội.",
               "idea": "Loại bỏ rào cản học phí cho phép sinh viên có năng lực",
               "words": [
-                "Removing tuition barriers allows",
+                "Removing tuition barriers allows capable low-income students to study",
                 "better-qualified workforce"
               ],
               "structure": "Removing tuition barriers allows [NP] to study and can produce a better-qualified workforce for [NP]."
@@ -1542,7 +1542,7 @@
               "vi": "Loại bỏ rào cản học phí cho phép sinh viên có năng lực nhưng thu nhập thấp học tập và có thể tạo ra lực lượng lao động có trình độ cao hơn cho xã hội.",
               "idea": "Loại bỏ rào cản học phí cho phép sinh viên có năng lực",
               "words": [
-                "Removing tuition barriers allows",
+                "Removing tuition barriers allows capable low-income students to study",
                 "better-qualified workforce"
               ],
               "structure": "Removing tuition barriers allows [NP] to study and can produce a better-qualified workforce for [NP]."
@@ -1612,7 +1612,7 @@
               "vi": "Người tốt nghiệp thường kiếm được nhiều hơn trong sự nghiệp, nên bắt mọi người nộp thuế tài trợ toàn bộ chi phí có thể chuyển nguồn lực sang những người sau này tương đối khá giả.",
               "idea": "Người tốt nghiệp thường kiếm được nhiều hơn trong sự nghiệp",
               "words": [
-                "making all taxpayers fund",
+                "making all taxpayers fund the full cost",
                 "later become relatively well-off"
               ],
               "structure": "[NP] earn more over [NP], so making all taxpayers fund [NP] can [NP] to [NP] who later become relatively well-off."
@@ -2009,7 +2009,7 @@
               "idea": "Mức phạt đáng kể, tạm đình chỉ giấy phép lái xe",
               "words": [
                 "penalties for repeat drink-driving",
-                "repeat drink-driving raise"
+                "repeat drink-driving raise the cost of risky choices"
               ],
               "structure": "[NP], [NP] and penalties for repeat drink-driving raise [NP] of [NP] and can deter some [NP]."
             },
@@ -2121,7 +2121,7 @@
               "idea": "Tốc độ thấp hơn cũng làm giảm lực va chạm",
               "words": [
                 "reduces the force of an impact",
-                "makes a"
+                "makes a mistake"
               ],
               "structure": "It [NP] reduces the force of an impact if [NP] makes a [NP]."
             },
@@ -2270,7 +2270,7 @@
               "idea": "Thiết kế đường, an toàn phương tiện",
               "words": [
                 "vehicle safety",
-                "penalties cannot eliminate"
+                "penalties cannot eliminate every risk"
               ],
               "structure": "Admittedly, [NP], vehicle safety and [NP] to [NP], so penalties cannot eliminate every [NP]."
             },
@@ -2326,7 +2326,7 @@
               "idea": "Tốc độ thấp hơn cũng làm giảm lực va chạm",
               "words": [
                 "reduces the force of an impact",
-                "makes a"
+                "makes a mistake"
               ],
               "structure": "It [NP] reduces the force of an impact if [NP] makes a [NP]."
             },
@@ -2340,7 +2340,7 @@
               "idea": "Hình phạt nghiêm khắc hơn nhiều là biện pháp chung hiệu quả nhất",
               "words": [
                 "effective general measure",
-                "is often a"
+                "is often a choice"
               ],
               "structure": "Much [NP] are [NP] most effective general measure because [NP] is often a [NP], and a [NP] can deter that [NP] a [NP] occurs."
             },
@@ -2354,7 +2354,7 @@
               "idea": "Mức phạt đáng kể, tạm đình chỉ giấy phép lái xe",
               "words": [
                 "penalties for repeat drink-driving",
-                "repeat drink-driving raise"
+                "repeat drink-driving raise the cost of risky choices"
               ],
               "structure": "[NP], [NP] and penalties for repeat drink-driving raise [NP] of [NP] and can deter some [NP]."
             },
@@ -2707,7 +2707,7 @@
               "vi": "Việc cha mẹ có nên khuyến khích con dành ít thời gian học và nhiều thời gian hơn cho các hoạt động thể chất hay không vẫn là một chủ đề gây tranh luận.",
               "idea": "Việc cha mẹ có nên khuyến khích con dành ít thời gian học",
               "words": [
-                "encourage children",
+                "encourage children to spend less time studying",
                 "physical activities"
               ],
               "structure": "[NP] should encourage children to spend less [NP] studying and more [NP] on physical activities remains a [NP] of [NP]."
@@ -2982,7 +2982,7 @@
               "vi": "Việc cha mẹ có nên khuyến khích con dành ít thời gian học và nhiều thời gian hơn cho các hoạt động thể chất hay không vẫn là một chủ đề gây tranh luận.",
               "idea": "Việc cha mẹ có nên khuyến khích con dành ít thời gian học",
               "words": [
-                "encourage children",
+                "encourage children to spend less time studying",
                 "physical activities"
               ],
               "structure": "[NP] should encourage children to spend less [NP] studying and more [NP] on physical activities remains a [NP] of [NP]."
@@ -3150,7 +3150,7 @@
               "vi": "Tôi phần lớn không đồng ý chỉ dẫn chung phải học ít đi. Vận động xứng đáng có chỗ thường xuyên trong đời trẻ, nhưng gia đình thường có thể sắp xếp mà không bỏ giờ học xử lý nhu cầu giáo dục rõ.",
               "idea": "Chỉ dẫn chung phải học ít đi",
               "words": [
-                "Physical activity deserves",
+                "Physical activity deserves a regular place in children’s lives",
                 "a clear educational need"
               ],
               "structure": "I [NP] disagree with a [NP] to study less. Physical activity deserves a [NP] in [NP] lives, but [NP] can [NP] make [NP] for it without removing study [NP] that addresses a clear educational need."
@@ -3490,7 +3490,7 @@
               "vi": "Các nước thu nhập thấp có lưới điện và vốn hạn chế có thể cần quá trình chuyển đổi dài hơn cùng hỗ trợ bên ngoài để tránh thiếu năng lượng hoặc gián đoạn kinh tế nghiêm trọng.",
               "idea": "Các nước thu nhập thấp có lưới điện",
               "words": [
-                "external support to avoid",
+                "external support to avoid energy shortages or severe economic disruption",
                 "severe economic disruption"
               ],
               "structure": "[NP] with limited [NP] and [NP] may need [NP] and external support to avoid [NP] or severe economic disruption."
@@ -3807,7 +3807,7 @@
               "vi": "Vì vậy người ủng hộ cho rằng chỉ cam kết chung mới hạn chế rò rỉ này và làm mức giảm có ý nghĩa.",
               "idea": "Vì vậy người ủng hộ cho rằng chỉ cam kết chung mới hạn chế rò rỉ",
               "words": [
-                "only a",
+                "only a shared commitment",
                 "make reductions count"
               ],
               "structure": "[NP] therefore argue that only a shared [NP] can [NP] this [NP] and make reductions count."
@@ -3835,7 +3835,7 @@
               "vi": "Các nước thu nhập thấp có lưới điện và vốn hạn chế có thể cần quá trình chuyển đổi dài hơn cùng hỗ trợ bên ngoài để tránh thiếu năng lượng hoặc gián đoạn kinh tế nghiêm trọng.",
               "idea": "Các nước thu nhập thấp có lưới điện",
               "words": [
-                "external support to avoid",
+                "external support to avoid energy shortages or severe economic disruption",
                 "severe economic disruption"
               ],
               "structure": "[NP] with limited [NP] and [NP] may need [NP] and external support to avoid [NP] or severe economic disruption."
@@ -4190,7 +4190,7 @@
               "idea": "Một số người cho rằng lịch sử ít hoặc không có gì",
               "words": [
                 "people think history",
-                "others think studying"
+                "others think studying the past helps us understand the present"
               ],
               "structure": "Some people think history has [NP] or nothing to [NP], while others think studying [NP] helps [NP] present."
             },
@@ -4231,7 +4231,7 @@
               "vi": "Một ví dụ lịch sử không thể đơn giản được sao chép khi điều kiện kinh tế, kiến thức khoa học và kỳ vọng xã hội đã thay đổi.",
               "idea": "Một ví dụ lịch sử không thể đơn giản được sao chép",
               "words": [
-                "historical example cannot simply",
+                "historical example cannot simply be copied",
                 "scientific knowledge"
               ],
               "structure": "A historical example cannot simply be copied when [NP], scientific knowledge and [NP] have changed."
@@ -4246,7 +4246,7 @@
               "idea": "Một thành phố có thể từng giảm ùn tắc bằng cách mở rộng đường chính",
               "words": [
                 "eased congestion",
-                "by widening a"
+                "by widening a main road"
               ],
               "structure": "A [NP] may [NP] have eased congestion by widening a [NP] when [NP] owned [NP]."
             },
@@ -4302,7 +4302,7 @@
               "idea": "Hiểu cách chính sách, biên giới",
               "words": [
                 "Understanding how policies",
-                "social attitudes developed helps"
+                "policies, borders and social attitudes developed helps people"
               ],
               "structure": "Understanding how policies, [NP] and social attitudes developed helps [NP] explain [NP]."
             },
@@ -4465,7 +4465,7 @@
               "idea": "Một số người cho rằng lịch sử ít hoặc không có gì",
               "words": [
                 "people think history",
-                "others think studying"
+                "others think studying the past helps us understand the present"
               ],
               "structure": "Some people think history has [NP] or nothing to [NP], while others think studying [NP] helps [NP] present."
             },
@@ -4507,7 +4507,7 @@
               "idea": "Hiểu cách chính sách, biên giới",
               "words": [
                 "Understanding how policies",
-                "social attitudes developed helps"
+                "policies, borders and social attitudes developed helps people"
               ],
               "structure": "Understanding how policies, [NP] and social attitudes developed helps [NP] explain [NP]."
             },
@@ -4576,7 +4576,7 @@
               "vi": "Một ví dụ lịch sử không thể đơn giản được sao chép khi điều kiện kinh tế, kiến thức khoa học và kỳ vọng xã hội đã thay đổi.",
               "idea": "Một ví dụ lịch sử không thể đơn giản được sao chép",
               "words": [
-                "historical example cannot simply",
+                "historical example cannot simply be copied",
                 "scientific knowledge"
               ],
               "structure": "A historical example cannot simply be copied when [NP], scientific knowledge and [NP] have changed."
@@ -4591,7 +4591,7 @@
               "idea": "Một thành phố có thể từng giảm ùn tắc bằng cách mở rộng đường chính",
               "words": [
                 "eased congestion",
-                "by widening a"
+                "by widening a main road"
               ],
               "structure": "A [NP] may [NP] have eased congestion by widening a [NP] when [NP] owned [NP]."
             },
@@ -4740,7 +4740,7 @@
               "idea": "Một số người cho rằng lịch sử ít hoặc không có gì",
               "words": [
                 "people think history",
-                "others think studying"
+                "others think studying the past helps us understand the present"
               ],
               "structure": "Some people think history has [NP] or nothing to [NP], while others think studying [NP] helps [NP] present."
             },
@@ -4781,7 +4781,7 @@
               "vi": "Một ví dụ lịch sử không thể đơn giản được sao chép khi điều kiện kinh tế, kiến thức khoa học và kỳ vọng xã hội đã thay đổi.",
               "idea": "Một ví dụ lịch sử không thể đơn giản được sao chép",
               "words": [
-                "historical example cannot simply",
+                "historical example cannot simply be copied",
                 "scientific knowledge"
               ],
               "structure": "A historical example cannot simply be copied when [NP], scientific knowledge and [NP] have changed."
@@ -4796,7 +4796,7 @@
               "idea": "Một thành phố có thể từng giảm ùn tắc bằng cách mở rộng đường chính",
               "words": [
                 "eased congestion",
-                "by widening a"
+                "by widening a main road"
               ],
               "structure": "A [NP] may [NP] have eased congestion by widening a [NP] when [NP] owned [NP]."
             },
@@ -4852,7 +4852,7 @@
               "idea": "Hiểu cách chính sách, biên giới",
               "words": [
                 "Understanding how policies",
-                "social attitudes developed helps"
+                "policies, borders and social attitudes developed helps people"
               ],
               "structure": "Understanding how policies, [NP] and social attitudes developed helps [NP] explain [NP]."
             },
@@ -5219,7 +5219,7 @@
               "vi": "Dù công nghệ số đã thay thế một số lượt tra cứu và mượn tài liệu thông thường, tôi phần lớn không đồng ý rằng nó khiến thư viện công trở nên lỗi thời, vì thư viện giúp người dân sử dụng dịch vụ số và đánh giá thông tin tìm được.",
               "idea": "Nó khiến thư viện công trở nên lỗi thời",
               "words": [
-                "digital technology has replaced",
+                "digital technology has replaced some routine searches and loans",
                 "libraries make digital services usable"
               ],
               "structure": "Although digital technology has replaced some [NP] and [NP], I [NP] disagree that it makes [NP], because libraries make digital services usable and help [NP] find."
@@ -5234,7 +5234,7 @@
               "idea": "Công nghệ số đã thay thế một số chức năng truyền thống của thư viện",
               "words": [
                 "traditional library functions",
-                "searched remotely at low"
+                "searched remotely at low marginal cost"
               ],
               "structure": "Admittedly, [NP] has replaced some traditional library functions because [NP] can [NP] be searched remotely at low [NP]."
             },
@@ -5247,7 +5247,7 @@
               "vi": "Sách điện tử, cơ sở dữ liệu và công cụ tra cứu trực tuyến làm giảm nhu cầu tới một tòa nhà chỉ để tìm thông tin cơ bản hoặc mượn tài liệu phổ biến.",
               "idea": "Sách điện tử, cơ sở dữ liệu",
               "words": [
-                "online reference tools reduce",
+                "online reference tools reduce the need for people to visit a building",
                 "locate basic information"
               ],
               "structure": "[NP], [NP] and online reference tools reduce [NP] need for [NP] to [NP] a building [NP] to locate basic information or [NP]."
@@ -5592,7 +5592,7 @@
               "vi": "Sách điện tử, cơ sở dữ liệu và công cụ tra cứu trực tuyến làm giảm nhu cầu tới một tòa nhà chỉ để tìm thông tin cơ bản hoặc mượn tài liệu phổ biến.",
               "idea": "Sách điện tử, cơ sở dữ liệu",
               "words": [
-                "online reference tools reduce",
+                "online reference tools reduce the need for people to visit a building",
                 "locate basic information"
               ],
               "structure": "[NP], [NP] and online reference tools reduce [NP] need for [NP] to [NP] a building [NP] to locate basic information or [NP]."
@@ -5960,7 +5960,7 @@
               "vi": "Tỷ lệ tái chế thấp thường do việc đem vật liệu đi trả tốn thêm công sức hoặc quy định phân loại chưa rõ. Vì vậy, chính phủ nên đơn giản hóa việc thu gom và tạo động lực để người dân đem trả những vật dụng phổ biến.",
               "idea": "Tỷ lệ tái chế thấp thường do việc đem vật liệu đi trả tốn thêm công",
               "words": [
-                "Low recycling usually reflects",
+                "Low recycling usually reflects the extra effort of returning materials",
                 "uncertainty about sorting rules"
               ],
               "structure": "Low recycling usually reflects [NP] of returning [NP] or uncertainty about sorting rules, so [NP] should [NP] and make it [NP] to [NP]."
@@ -6058,7 +6058,7 @@
               "vi": "Thu gom tận nơi, nhãn phân loại thống nhất và chương trình hoàn tiền đặt cọc có thể kết hợp sự tiện lợi với động lực tài chính trực tiếp.",
               "idea": "Thu gom tận nơi, nhãn phân loại thống nhất",
               "words": [
-                "deposit-return schemes can combine",
+                "deposit-return schemes can combine convenience with a direct financial incentive",
                 "direct financial incentive"
               ],
               "structure": "[NP], standardised [NP] and deposit-return schemes can combine [NP] with a direct financial incentive."
@@ -7252,7 +7252,7 @@
               "idea": "Người cha nên có quyền nghỉ chăm con",
               "words": [
                 "parental leave",
-                "period after birth creates"
+                "period after birth creates intensive care needs"
               ],
               "structure": "[NP] should be entitled to parental leave because [NP] period after birth creates [NP] needs that should not fall [NP] on [NP]."
             },
@@ -7265,8 +7265,8 @@
               "vi": "Thời gian ở nhà cho phép người cha chia sẻ chăm sóc ban đêm, khám bệnh và việc nhà đồng thời hình thành gắn kết sớm với con.",
               "idea": "Thời gian ở nhà cho phép người cha chia sẻ chăm sóc ban đêm",
               "words": [
-                "Time at home allows",
-                "home allows fathers"
+                "Time at home allows fathers to share night care",
+                "home allows fathers to share night care"
               ],
               "structure": "Time at home allows fathers to share [NP], [NP] and [NP] while forming [NP] with [NP]."
             },
@@ -7456,7 +7456,7 @@
               "vi": "Phải thừa nhận giai đoạn sau sinh tạo nhu cầu chăm sóc cao không nên dồn hoàn toàn lên người mẹ, và nhiều người cha muốn ở nhà khi đó.",
               "idea": "Phải thừa nhận giai đoạn sau sinh tạo nhu cầu chăm sóc cao không nên dồn",
               "words": [
-                "period after birth creates",
+                "period after birth creates intensive care needs",
                 "fall entirely"
               ],
               "structure": "Admittedly, [NP] period after birth creates [NP] needs that should not fall entirely on [NP], and many [NP] want to be at [NP]."
@@ -7470,8 +7470,8 @@
               "vi": "Thời gian ở nhà cho phép người cha chia sẻ chăm sóc ban đêm, khám bệnh và việc nhà đồng thời hình thành gắn kết sớm với con.",
               "idea": "Thời gian ở nhà cho phép người cha chia sẻ chăm sóc ban đêm",
               "words": [
-                "Time at home allows",
-                "home allows fathers"
+                "Time at home allows fathers to share night care",
+                "home allows fathers to share night care"
               ],
               "structure": "Time at home allows fathers to share [NP], [NP] and [NP] while forming [NP] with [NP]."
             },
@@ -8062,7 +8062,7 @@
               "vi": "Nhìn chung, bất lợi nặng hơn lợi ích xét tổng thể. Tiện lợi giao dịch ngắn, trong khi thiếu hụt lặp lại và lãi tích lũy ảnh hưởng hộ gia đình lâu hơn nhiều.",
               "idea": "Bất lợi nặng hơn lợi ích xét tổng thể",
               "words": [
-                "disadvantages outweigh",
+                "disadvantages outweigh the advantages overall",
                 "accumulating interest"
               ],
               "structure": "On balance, [NP] disadvantages outweigh [NP] overall. [NP] of a [NP] is [NP], while a recurring [NP] and accumulating interest can affect a [NP] for much [NP]."
@@ -8677,7 +8677,7 @@
               "vi": "Hợp tác thường xuyên tạo cơ hội lặp lại để niềm tin, tình bạn và hỗ trợ lẫn nhau phát triển tự nhiên.",
               "idea": "Hợp tác thường xuyên tạo cơ hội lặp lại",
               "words": [
-                "Regular collaboration creates repeated",
+                "Regular collaboration creates repeated opportunities",
                 "develop naturally"
               ],
               "structure": "Regular collaboration creates repeated [NP] for [NP], [NP] and [NP] support to develop naturally."
@@ -8691,7 +8691,7 @@
               "vi": "Trong dự án dài, đồng nghiệp có thể thấy ai giữ cam kết, chia sẻ thông tin và hỗ trợ khi thành viên khác chậm tiến độ.",
               "idea": "Trong dự án dài, đồng nghiệp có thể thấy ai giữ cam kết",
               "words": [
-                "a",
+                "a long project",
                 "meets commitments"
               ],
               "structure": "On a [NP], [NP] can [NP] who meets commitments, shares [NP] and helps when [NP] falls [NP]."
@@ -9022,7 +9022,7 @@
               "vi": "Hợp tác thường xuyên tạo cơ hội lặp lại để niềm tin, tình bạn và hỗ trợ lẫn nhau phát triển tự nhiên.",
               "idea": "Hợp tác thường xuyên tạo cơ hội lặp lại",
               "words": [
-                "Regular collaboration creates repeated",
+                "Regular collaboration creates repeated opportunities",
                 "develop naturally"
               ],
               "structure": "Regular collaboration creates repeated [NP] for [NP], [NP] and [NP] support to develop naturally."
@@ -9036,7 +9036,7 @@
               "vi": "Trong dự án dài, đồng nghiệp có thể thấy ai giữ cam kết, chia sẻ thông tin và hỗ trợ khi thành viên khác chậm tiến độ.",
               "idea": "Trong dự án dài, đồng nghiệp có thể thấy ai giữ cam kết",
               "words": [
-                "a",
+                "a long project",
                 "meets commitments"
               ],
               "structure": "On a [NP], [NP] can [NP] who meets commitments, shares [NP] and helps when [NP] falls [NP]."
@@ -9227,7 +9227,7 @@
               "vi": "Hợp tác thường xuyên tạo cơ hội lặp lại để niềm tin, tình bạn và hỗ trợ lẫn nhau phát triển tự nhiên.",
               "idea": "Hợp tác thường xuyên tạo cơ hội lặp lại",
               "words": [
-                "Regular collaboration creates repeated",
+                "Regular collaboration creates repeated opportunities",
                 "develop naturally"
               ],
               "structure": "Regular collaboration creates repeated [NP] for [NP], [NP] and [NP] support to develop naturally."
@@ -9241,7 +9241,7 @@
               "vi": "Trong dự án dài, đồng nghiệp có thể thấy ai giữ cam kết, chia sẻ thông tin và hỗ trợ khi thành viên khác chậm tiến độ.",
               "idea": "Trong dự án dài, đồng nghiệp có thể thấy ai giữ cam kết",
               "words": [
-                "a",
+                "a long project",
                 "meets commitments"
               ],
               "structure": "On a [NP], [NP] can [NP] who meets commitments, shares [NP] and helps when [NP] falls [NP]."
@@ -9694,7 +9694,7 @@
               "idea": "Trẻ em tự nhiên bắt chước cha mẹ",
               "words": [
                 "Children naturally imitate",
-                "reusing containers build lasting"
+                "reusing containers build lasting habits at home"
               ],
               "structure": "Children naturally imitate [NP], so [NP] as sorting [NP] and reusing containers build lasting [NP] at [NP]."
             },
@@ -10039,7 +10039,7 @@
               "idea": "Trẻ em tự nhiên bắt chước cha mẹ",
               "words": [
                 "Children naturally imitate",
-                "reusing containers build lasting"
+                "reusing containers build lasting habits at home"
               ],
               "structure": "Children naturally imitate [NP], so [NP] as sorting [NP] and reusing containers build lasting [NP] at [NP]."
             },
@@ -10314,7 +10314,7 @@
               "idea": "Trẻ em tự nhiên bắt chước cha mẹ",
               "words": [
                 "Children naturally imitate",
-                "reusing containers build lasting"
+                "reusing containers build lasting habits at home"
               ],
               "structure": "Children naturally imitate [NP], so [NP] as sorting [NP] and reusing containers build lasting [NP] at [NP]."
             },
@@ -10695,7 +10695,7 @@
               "vi": "Phải thừa nhận rằng kiểm tra định kỳ có thể nhận diện người lái có kiến thức, thị lực hoặc kỹ năng thực hành suy giảm và cập nhật nhận thức về quy tắc giao thông thay đổi.",
               "idea": "Kiểm tra định kỳ có thể nhận diện người lái có kiến thức",
               "words": [
-                "identify drivers whose knowledge",
+                "identify drivers whose knowledge, eyesight or practical skills have deteriorated",
                 "changing road rules"
               ],
               "structure": "Admittedly, [NP] testing can identify drivers whose knowledge, [NP] or [NP] have deteriorated and can [NP] of changing road rules."
@@ -11040,7 +11040,7 @@
               "vi": "Kiểm tra hằng năm mọi người lái là biện pháp bảo vệ tốt nhất vì kiểm tra định kỳ phát hiện người lái suy giảm kiến thức, thị lực hoặc kỹ năng và làm mới nhận thức luật thay đổi.",
               "idea": "Kiểm tra hằng năm mọi người lái là biện pháp bảo vệ tốt nhất",
               "words": [
-                "identify drivers whose knowledge",
+                "identify drivers whose knowledge, eyesight or practical skills have deteriorated",
                 "changing road rules"
               ],
               "structure": "[NP] testing of every [NP] is [NP] because [NP] testing can identify drivers whose knowledge, [NP] or [NP] have deteriorated and can [NP] of changing road rules."
@@ -11507,7 +11507,7 @@
               "idea": "Người ủng hộ hướng dẫn trong lớp cho rằng giáo viên tốt hơn cho kỹ năng",
               "words": [
                 "classroom instruction argue",
-                "learners often cannot diagnose"
+                "learners often cannot diagnose their own errors"
               ],
               "structure": "[NP] of classroom instruction argue that a [NP] is [NP] for [NP] or [NP] because learners often cannot diagnose [NP]."
             },
@@ -11712,7 +11712,7 @@
               "idea": "Người ủng hộ hướng dẫn trong lớp cho rằng giáo viên tốt hơn cho kỹ năng",
               "words": [
                 "classroom instruction argue",
-                "learners often cannot diagnose"
+                "learners often cannot diagnose their own errors"
               ],
               "structure": "[NP] of classroom instruction argue that a [NP] is [NP] for [NP] or [NP] because learners often cannot diagnose [NP]."
             },
@@ -12056,7 +12056,7 @@
               "vi": "Giáo viên trong lớp nói chung tốt hơn vì người học thường không tự chẩn đoán lỗi, và phản hồi có cấu trúc sắp xếp luyện tập an toàn.",
               "idea": "Giáo viên trong lớp nói chung tốt hơn",
               "words": [
-                "learners often cannot diagnose",
+                "learners often cannot diagnose their own errors",
                 "structured feedback sequences practice safely"
               ],
               "structure": "A [NP] in a [NP] is [NP] because learners often cannot diagnose [NP], and structured feedback sequences practice safely."
@@ -13207,7 +13207,7 @@
               "vi": "Người lái và doanh nghiệp có động lực mạnh hơn để dùng xe tiết kiệm, giảm chuyến không cần thiết và áp dụng công nghệ ít năng lượng khi giá nhiên liệu tăng.",
               "idea": "Người lái và doanh nghiệp có động lực mạnh hơn",
               "words": [
-                "stronger incentives to use",
+                "stronger incentives to use efficient vehicles",
                 "adopt lower-energy technologies"
               ],
               "structure": "[NP] and [NP] have stronger incentives to use [NP], reduce [NP] and adopt lower-energy technologies when [NP] rise."
@@ -13334,7 +13334,7 @@
               "idea": "Tăng giá nhiên liệu là giải pháp chung tốt nhất",
               "words": [
                 "avoidable fuel use",
-                "limited where people cannot change"
+                "limited where people cannot change their behaviour"
               ],
               "structure": "I [NP] disagree that raising [NP] is [NP] overall [NP]. It can discourage avoidable fuel use, but [NP] reach is limited where people cannot change [NP] or [NP] cause of [NP] is a [NP] than [NP]."
             }
@@ -13454,7 +13454,7 @@
               "vi": "Mặc dù định giá nhiên liệu không xử lý mọi vấn đề môi trường, tôi phần lớn đồng ý tăng giá nhiên liệu là cách tốt nhất giải quyết vấn đề môi trường thế giới, vì nó liên tục ngăn dùng năng lượng lãng phí trên nhiều hoạt động cùng lúc.",
               "idea": "Tăng giá nhiên liệu là cách tốt nhất giải quyết vấn đề môi trường thế giới",
               "words": [
-                "fuel pricing cannot address",
+                "fuel pricing cannot address every environmental problem",
                 "wasteful energy use"
               ],
               "structure": "Although fuel pricing cannot address every [NP], I [NP] agree that increasing [NP] of [NP] is [NP] to [NP], because it [NP] discourages wasteful energy use [NP] many [NP] at [NP]."
@@ -13552,7 +13552,7 @@
               "vi": "Người lái và doanh nghiệp có động lực mạnh hơn để dùng xe tiết kiệm, giảm chuyến không cần thiết và áp dụng công nghệ ít năng lượng khi giá nhiên liệu tăng.",
               "idea": "Người lái và doanh nghiệp có động lực mạnh hơn",
               "words": [
-                "stronger incentives to use",
+                "stronger incentives to use efficient vehicles",
                 "adopt lower-energy technologies"
               ],
               "structure": "[NP] and [NP] have stronger incentives to use [NP], reduce [NP] and adopt lower-energy technologies when [NP] rise."
@@ -14018,7 +14018,7 @@
               "vi": "Học ngoại ngữ thường cần phản hồi cá nhân lặp lại về phát âm, từ vựng và ngữ pháp, điều khó thực hiện trong lớp đông và chênh lệch trình độ.",
               "idea": "Học ngoại ngữ thường cần phản hồi cá nhân lặp lại về phát âm",
               "words": [
-                "Language learning often requires",
+                "Language learning often requires repeated individual feedback on pronunciation",
                 "requires repeated individual feedback"
               ],
               "structure": "Language learning often requires repeated individual feedback on [NP], [NP] and [NP], which is [NP] in [NP]."
@@ -14209,7 +14209,7 @@
               "vi": "Phải thừa nhận rằng yêu cầu tất cả học sinh học ngoại ngữ cùng một tốc độ có thể làm nản lòng những em cần nhiều thời gian hơn để tiến bộ.",
               "idea": "Yêu cầu tất cả học sinh học ngoại ngữ cùng một tốc độ có thể làm",
               "words": [
-                "all students to study",
+                "all students to study a foreign language at the same pace",
                 "foreign language"
               ],
               "structure": "Admittedly, requiring all students to study a foreign language at [NP] same [NP] can discourage those who need more [NP] to make [NP]."
@@ -14689,7 +14689,7 @@
               "vi": "Nếu không có giới hạn pháp lý, người lao động có thể cảm thấy không thể từ chối giờ làm dài dù mệt mỏi làm hại sức khỏe, đời sống gia đình và an toàn.",
               "idea": "Nếu không có giới hạn pháp lý",
               "words": [
-                "feel unable to refuse",
+                "feel unable to refuse long hours",
                 "fatigue damages health"
               ],
               "structure": "Without [NP], [NP] may feel unable to refuse [NP] when fatigue damages health, [NP] and [NP]."
@@ -14759,7 +14759,7 @@
               "vi": "Giới hạn hợp lý khuyến khích doanh nghiệp lập kế hoạch nhân sự và năng suất thay vì thường xuyên xử lý thiếu người bằng làm thêm không trả công hoặc quá mức.",
               "idea": "Giới hạn hợp lý khuyến khích doanh nghiệp lập kế hoạch nhân sự",
               "words": [
-                "Reasonable limits encourage firms",
+                "Reasonable limits encourage firms to plan staffing and productivity",
                 "routinely solving shortages through unpaid"
               ],
               "structure": "Reasonable limits encourage firms to [NP] staffing and [NP] of routinely solving shortages through unpaid or [NP]."
@@ -14964,7 +14964,7 @@
               "vi": "Nếu không có giới hạn pháp lý, người lao động có thể cảm thấy không thể từ chối giờ làm dài dù mệt mỏi làm hại sức khỏe, đời sống gia đình và an toàn.",
               "idea": "Nếu không có giới hạn pháp lý",
               "words": [
-                "feel unable to refuse",
+                "feel unable to refuse long hours",
                 "fatigue damages health"
               ],
               "structure": "Without [NP], [NP] may feel unable to refuse [NP] when fatigue damages health, [NP] and [NP]."
@@ -15676,7 +15676,7 @@
               "vi": "Dù ý nghĩa công việc và điều kiện làm việc có giá trị, tôi phần lớn đồng ý rằng tiền vẫn là lý do tổng thể quan trọng nhất khiến con người tiếp tục làm việc có trả lương, vì chi phí thiết yếu và sự an toàn tương lai phụ thuộc thu nhập đáng tin cậy.",
               "idea": "Tiền vẫn là lý do tổng thể quan trọng nhất khiến con người tiếp tục làm",
               "words": [
-                "remains the most important overall",
+                "remains the most important overall reason people stay in paid employment",
                 "a reliable income"
               ],
               "structure": "Although meaning and working [NP] matter, I [NP] agree that [NP] remains the most important overall [NP] stay in [NP], [NP] and [NP] depend on a reliable income."

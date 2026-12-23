@@ -1943,7 +1943,7 @@
       "vi": "Ví dụ, nhân viên đã hứa hoàn thành báo cáo trước thứ Sáu có thể ở lại muộn để làm xong, để đồng nghiệp dựa vào kế hoạch đã thỏa thuận.",
       "idea": "Ví dụ giữ cam kết dù tốn công sức",
       "words": [
-       "promised to finish",
+       "promised to finish a report by Friday",
        "rely on the agreed plan"
       ],
       "title": "Minh họa",
@@ -6542,7 +6542,7 @@
       "idea": "Hệ quả nhượng bộ: đi cùng, không thay thế",
       "words": [
        "accompany a test",
-       "rather than replace"
+       "rather than replace the requirement to pass one"
       ],
       "title": "Hệ quả",
       "structure": "[Biện pháp hỗ trợ] should accompany [mệnh đề] rather than replace it.",
@@ -10287,7 +10287,7 @@
       "idea": "Luận điểm Body 2 nguyên mệnh đề, tiêu chí vai trò xã hội",
       "words": [
        "nothing more than a leisure activity",
-       "personal rather than"
+       "personal rather than an important role in society"
       ],
       "title": "Luận điểm chính",
       "structure": "I regard [đối tượng] as [mệnh đề B], because [tiêu chí].",
@@ -11052,7 +11052,7 @@
       "idea": "Khẳng định có giới hạn về đi học đều",
       "words": [
        "attend school regularly",
-       "less likely to determine"
+       "less likely to determine whether some children attend regularly"
       ],
       "title": "Hệ quả",
       "structure": "[Dịch vụ] can help [đối tượng] attend regularly, so [giới hạn nhân quả].",

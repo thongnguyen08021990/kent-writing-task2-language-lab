@@ -658,7 +658,7 @@
        "vi": "Hành động của chính phủ thiết yếu, nhưng không thể một mình giải quyết thiếu nhà đô thị; nhà cung cấp tư nhân và cộng đồng cũng là bên đóng góp cần thiết.",
        "idea": "Không chỉ chính phủ: cần tư nhân và cộng đồng",
        "words": [
-        "cannot solve",
+        "cannot solve city housing shortages alone",
         "alone"
        ],
        "title": "Khép lập luận",
@@ -701,7 +701,7 @@
        "vi": "Ví dụ, một nhóm nhân viên dịch vụ địa phương có thể cùng tài trợ một khu căn hộ vừa phải với quy định hạn chế bán đầu cơ.",
        "idea": "Minh họa hợp tác xã nhà ở",
        "words": [
-        "jointly finance",
+        "jointly finance a modest apartment block with rules limiting speculative sales",
         "speculative sales"
        ],
        "title": "Minh họa",
@@ -1331,7 +1331,7 @@
        "idea": "Hai xu hướng ngược nhau giữa các thành phố",
        "words": [
         "instead of bicycles",
-        "cycling is replacing"
+        "cycling is replacing car travel"
        ],
        "title": "Diễn đạt lại đề",
        "structure": "In some cities, [xu hướng A], while in other cities [xu hướng B].",
@@ -1612,7 +1612,7 @@
        "idea": "Quyền dùng tuỳ ý vs kiểm soát nghiêm",
        "words": [
         "right to use fresh water as they like",
-        "strictly control"
+        "strictly control its use"
        ],
        "title": "Diễn đạt lại đề",
        "structure": "Some people think [view A], while others believe [view B].",
@@ -1730,7 +1730,7 @@
        "idea": "Quyền dùng tuỳ ý vs kiểm soát nghiêm",
        "words": [
         "right to use fresh water as they like",
-        "strictly control"
+        "strictly control its use"
        ],
        "title": "Diễn đạt lại đề",
        "structure": "Some people think [view A], while others believe [view B].",
@@ -1775,7 +1775,7 @@
        "idea": "Quyền dùng tuỳ ý vs kiểm soát nghiêm",
        "words": [
         "right to use fresh water as they like",
-        "strictly control"
+        "strictly control its use"
        ],
        "title": "Diễn đạt lại đề",
        "structure": "Some people think [view A], while others believe [view B].",
@@ -2412,7 +2412,7 @@
        "vi": "Một số người cho rằng trẻ nên được dạy ở trường cách tái chế vật liệu và tránh lãng phí, trong khi người khác tin trẻ nên được dạy điều này ở nhà.",
        "idea": "Dạy tái chế ở trường vs ở nhà",
        "words": [
-        "taught at school",
+        "taught at school to recycle materials",
         "taught this at home"
        ],
        "title": "Diễn đạt lại đề",
@@ -2475,7 +2475,7 @@
        "vi": "Một số người cho rằng trẻ nên được dạy ở trường cách tái chế vật liệu và tránh lãng phí, trong khi người khác tin trẻ nên được dạy điều này ở nhà.",
        "idea": "Dạy tái chế ở trường vs ở nhà",
        "words": [
-        "taught at school",
+        "taught at school to recycle materials",
         "taught this at home"
        ],
        "title": "Diễn đạt lại đề",
@@ -2522,7 +2522,7 @@
        "vi": "Một số người cho rằng trẻ nên được dạy ở trường cách tái chế vật liệu và tránh lãng phí, trong khi người khác tin trẻ nên được dạy điều này ở nhà.",
        "idea": "Dạy tái chế ở trường vs ở nhà",
        "words": [
-        "taught at school",
+        "taught at school to recycle materials",
         "taught this at home"
        ],
        "title": "Diễn đạt lại đề",
@@ -5245,7 +5245,7 @@
        "idea": "Sức khoẻ quan trọng; tư nhân lợi hay hại hơn?",
        "words": [
         "profit-making companies",
-        "advantages of private healthcare outweigh"
+        "advantages of private healthcare outweigh the disadvantages"
        ],
        "title": "Diễn đạt lại đề",
        "structure": "[Tiền đề], so some argue [phản đối]; the question is whether advantages outweigh disadvantages.",

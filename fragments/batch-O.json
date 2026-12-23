@@ -237,9 +237,9 @@
               "vi": "Phải thừa nhận rằng phương tiện số và nghe nhìn có thể cải thiện học tập khi minh họa quá trình, cung cấp mô phỏng và cho phép luyện tập tương tác.",
               "idea": "Phải thừa nhận rằng phương tiện số và nghe nhìn có thể cải thiện học tập khi minh",
               "words": [
-                "audiovisual media can improve"
+                "audiovisual media can improve learning"
               ],
-              "structure": "Admittedly, digital and [audiovisual media can improve] learning when they visualise processes, provide simulation and allow interactive practice."
+              "structure": "Admittedly, digital and [audiovisual media can improve learning] when they visualise processes, provide simulation and allow interactive practice."
             },
             {
               "slot": "b1s2",
@@ -250,9 +250,9 @@
               "vi": "Hoạt hình, video minh họa và phần mềm giáo dục có thể làm nội dung trừu tượng cụ thể hơn và cung cấp phản hồi ngay.",
               "idea": "Hoạt hình, video minh họa và phần mềm giáo dục có thể làm nội dung trừu tượng cụ thể",
               "words": [
-                "educational software can make"
+                "educational software can make abstract material more concrete"
               ],
-              "structure": "Animations, video demonstrations and [educational software can make] abstract material more concrete and give immediate feedback."
+              "structure": "Animations, video demonstrations and [educational software can make abstract material more concrete] and give immediate feedback."
             },
             {
               "slot": "b1_six_p_branch",
@@ -396,13 +396,13 @@
             {
               "slot": "b1s1",
               "function": "Luận điểm chính",
-              "formula": "Admittedly, digital and [audiovisual media can improve] learning when they visualise processes, provide simulation and allow interactive practice.",
+              "formula": "Admittedly, digital and [audiovisual media can improve learning] when they visualise processes, provide simulation and allow interactive practice.",
               "example_en": "Admittedly, digital and audiovisual media can improve learning when they visualise processes, provide simulation and allow interactive practice."
             },
             {
               "slot": "b1s2",
               "function": "Lý do trực tiếp",
-              "formula": "Animations, video demonstrations and [educational software can make] abstract material more concrete and give immediate feedback.",
+              "formula": "Animations, video demonstrations and [educational software can make abstract material more concrete] and give immediate feedback.",
               "example_en": "Animations, video demonstrations and educational software can make abstract material more concrete and give immediate feedback."
             },
             {
@@ -714,9 +714,9 @@
               "vi": "Hành khách trả tiền tạo ra thị trường khuyến khích doanh nghiệp cải thiện khả năng tái sử dụng, an toàn và hiệu quả chi phí.",
               "idea": "Hành khách trả tiền tạo ra thị trường khuyến khích doanh nghiệp cải thiện khả năng",
               "words": [
-                "encourages firms to improve"
+                "encourages firms to improve reusability"
               ],
-              "structure": "Paying passengers create a market that [encourages firms to improve] reusability, safety and cost efficiency."
+              "structure": "Paying passengers create a market that [encourages firms to improve reusability], safety and cost efficiency."
             },
             {
               "slot": "b1_six_p_branch",
@@ -865,7 +865,7 @@
             {
               "slot": "b1s2",
               "function": "Lý do trực tiếp",
-              "formula": "Paying passengers create a market that [encourages firms to improve] reusability, safety and cost efficiency.",
+              "formula": "Paying passengers create a market that [encourages firms to improve reusability], safety and cost efficiency.",
               "example_en": "Paying passengers create a market that encourages firms to improve reusability, safety and cost efficiency."
             },
             {
@@ -973,9 +973,9 @@
               "vi": "Phải thừa nhận rằng du lịch vũ trụ hiện sử dụng nguồn lực lớn cho một hoạt động xa xỉ có chi phí đáng kể về môi trường và an toàn.",
               "idea": "Phải thừa nhận rằng du lịch vũ trụ hiện sử dụng nguồn lực lớn cho một hoạt động xa",
               "words": [
-                "space tourism currently uses"
+                "space tourism currently uses large resources"
               ],
-              "structure": "Admittedly, [space tourism currently uses] large resources for a luxury activity with substantial environmental and safety costs."
+              "structure": "Admittedly, [space tourism currently uses large resources] for a luxury activity with substantial environmental and safety costs."
             },
             {
               "slot": "b1s2",
@@ -1054,9 +1054,9 @@
               "vi": "Hành khách trả tiền tạo ra thị trường khuyến khích doanh nghiệp cải thiện khả năng tái sử dụng, an toàn và hiệu quả chi phí.",
               "idea": "Hành khách trả tiền tạo ra thị trường khuyến khích doanh nghiệp cải thiện khả năng",
               "words": [
-                "encourages firms to improve"
+                "encourages firms to improve reusability"
               ],
-              "structure": "Paying passengers create a market that [encourages firms to improve] reusability, safety and cost efficiency."
+              "structure": "Paying passengers create a market that [encourages firms to improve reusability], safety and cost efficiency."
             },
             {
               "slot": "b2_six_p_branch",
@@ -1131,7 +1131,7 @@
             {
               "slot": "b1s1",
               "function": "Luận điểm chính",
-              "formula": "Admittedly, [space tourism currently uses] large resources for a luxury activity with substantial environmental and safety costs.",
+              "formula": "Admittedly, [space tourism currently uses large resources] for a luxury activity with substantial environmental and safety costs.",
               "example_en": "Admittedly, space tourism currently uses large resources for a luxury activity with substantial environmental and safety costs."
             },
             {
@@ -1167,7 +1167,7 @@
             {
               "slot": "b2s2",
               "function": "Lý do trực tiếp",
-              "formula": "Paying passengers create a market that [encourages firms to improve] reusability, safety and cost efficiency.",
+              "formula": "Paying passengers create a market that [encourages firms to improve reusability], safety and cost efficiency.",
               "example_en": "Paying passengers create a market that encourages firms to improve reusability, safety and cost efficiency."
             },
             {
@@ -1503,9 +1503,9 @@
               "vi": "Phát triển kinh tế có thể nâng mức sống thông qua thu nhập cao hơn, hạ tầng tốt hơn và dịch vụ công mạnh hơn.",
               "idea": "Phát triển kinh tế có thể nâng mức sống thông qua thu nhập cao hơn",
               "words": [
-                "Economic development can raise"
+                "Economic development can raise living standards"
               ],
-              "structure": "[Economic development can raise] living standards through higher incomes, better infrastructure and stronger public services."
+              "structure": "[Economic development can raise living standards] through higher incomes, better infrastructure and stronger public services."
             },
             {
               "slot": "b2s2",
@@ -1516,9 +1516,9 @@
               "vi": "Một nền kinh tế sản xuất lớn hơn đem lại an toàn vật chất cho hộ gia đình và tạo cơ sở thuế rộng hơn cho giáo dục, y tế và giao thông.",
               "idea": "Một nền kinh tế sản xuất lớn hơn đem lại an toàn vật chất cho hộ gia đình và tạo cơ",
               "words": [
-                "larger productive economy gives"
+                "larger productive economy gives households more material security"
               ],
-              "structure": "A [larger productive economy gives] households more material security and gives governments a broader tax base for education, health and transport."
+              "structure": "A [larger productive economy gives households more material security] and gives governments a broader tax base for education, health and transport."
             },
             {
               "slot": "b2_six_p_branch",
@@ -1623,13 +1623,13 @@
             {
               "slot": "b2s1",
               "function": "Luận điểm chính",
-              "formula": "[Economic development can raise] living standards through higher incomes, better infrastructure and stronger public services.",
+              "formula": "[Economic development can raise living standards] through higher incomes, better infrastructure and stronger public services.",
               "example_en": "Economic development can raise living standards through higher incomes, better infrastructure and stronger public services."
             },
             {
               "slot": "b2s2",
               "function": "Lý do trực tiếp",
-              "formula": "A [larger productive economy gives] households more material security and gives governments a broader tax base for education, health and transport.",
+              "formula": "A [larger productive economy gives households more material security] and gives governments a broader tax base for education, health and transport.",
               "example_en": "A larger productive economy gives households more material security and gives governments a broader tax base for education, health and transport."
             },
             {
@@ -1706,9 +1706,9 @@
               "vi": "Phải thừa nhận rằng phát triển kinh tế có thể nâng mức sống thông qua thu nhập cao hơn, hạ tầng tốt hơn và dịch vụ công mạnh hơn.",
               "idea": "Phải thừa nhận rằng phát triển kinh tế có thể nâng mức sống thông qua thu nhập cao",
               "words": [
-                "economic development can raise"
+                "economic development can raise living standards"
               ],
-              "structure": "Admittedly, [economic development can raise] living standards through higher incomes, better infrastructure and stronger public services."
+              "structure": "Admittedly, [economic development can raise living standards] through higher incomes, better infrastructure and stronger public services."
             },
             {
               "slot": "b1s2",
@@ -1719,9 +1719,9 @@
               "vi": "Một nền kinh tế sản xuất lớn hơn đem lại an toàn vật chất cho hộ gia đình và tạo cơ sở thuế rộng hơn cho giáo dục, y tế và giao thông.",
               "idea": "Một nền kinh tế sản xuất lớn hơn đem lại an toàn vật chất cho hộ gia đình và tạo cơ",
               "words": [
-                "larger productive economy gives"
+                "larger productive economy gives households more material security"
               ],
-              "structure": "A [larger productive economy gives] households more material security and gives governments a broader tax base for education, health and transport."
+              "structure": "A [larger productive economy gives households more material security] and gives governments a broader tax base for education, health and transport."
             },
             {
               "slot": "b1_six_p_branch",
@@ -1864,13 +1864,13 @@
             {
               "slot": "b1s1",
               "function": "Luận điểm chính",
-              "formula": "Admittedly, [economic development can raise] living standards through higher incomes, better infrastructure and stronger public services.",
+              "formula": "Admittedly, [economic development can raise living standards] through higher incomes, better infrastructure and stronger public services.",
               "example_en": "Admittedly, economic development can raise living standards through higher incomes, better infrastructure and stronger public services."
             },
             {
               "slot": "b1s2",
               "function": "Lý do trực tiếp",
-              "formula": "A [larger productive economy gives] households more material security and gives governments a broader tax base for education, health and transport.",
+              "formula": "A [larger productive economy gives households more material security] and gives governments a broader tax base for education, health and transport.",
               "example_en": "A larger productive economy gives households more material security and gives governments a broader tax base for education, health and transport."
             },
             {
@@ -2248,9 +2248,9 @@
               "vi": "Làn xe đạp được bảo vệ, chỗ đỗ an toàn và kết nối với giao thông công cộng làm giảm cả lo ngại an toàn lẫn giới hạn thực tế của việc đi xe đạp.",
               "idea": "Làn xe đạp được bảo vệ, chỗ đỗ an toàn và kết nối với giao thông công cộng làm giảm",
               "words": [
-                "public transport reduce both"
+                "links to public transport reduce both safety concerns"
               ],
-              "structure": "Protected cycle lanes, secure parking and links to [public transport reduce both] safety concerns and the practical limits of cycling."
+              "structure": "Protected cycle lanes, secure parking and [links to public transport reduce both safety concerns] and the practical limits of cycling."
             },
             {
               "slot": "b2_six_p_branch",
@@ -2361,7 +2361,7 @@
             {
               "slot": "b2s2",
               "function": "Lý do trực tiếp",
-              "formula": "Protected cycle lanes, secure parking and links to [public transport reduce both] safety concerns and the practical limits of cycling.",
+              "formula": "Protected cycle lanes, secure parking and [links to public transport reduce both safety concerns] and the practical limits of cycling.",
               "example_en": "Protected cycle lanes, secure parking and links to public transport reduce both safety concerns and the practical limits of cycling."
             },
             {
@@ -2765,10 +2765,10 @@
               "vi": "Tuổi già vẫn có những khó khăn thực tế, nhưng nhờ hỗ trợ thiết thực và kết nối tốt hơn, suy giảm thể chất ít dẫn đến mất quyền tự chủ trong sinh hoạt hoặc mất liên lạc với gia đình hơn so với thời những lựa chọn đó khó tiếp cận.",
               "idea": "Tuổi già vẫn có những khó khăn thực tế",
               "words": [
-                "connectivity make decline far",
+                "connectivity make decline far less likely",
                 "losing control of daily routines"
               ],
-              "structure": "Later life still brings real difficulties, but practical support and better [connectivity make decline far] less likely to mean [losing control of daily routines] or contact with family than in the past, when those options were harder to obtain."
+              "structure": "Later life still brings real difficulties, but practical support and better [connectivity make decline far less likely] to mean [losing control of daily routines] or contact with family than in the past, when those options were harder to obtain."
             }
           ],
           "tab3_sentence_structure": [
@@ -2847,7 +2847,7 @@
             {
               "slot": "conclusion",
               "function": "Khép lập luận",
-              "formula": "Later life still brings real difficulties, but practical support and better [connectivity make decline far] less likely to mean [losing control of daily routines] or contact with family than in the past, when those options were harder to obtain.",
+              "formula": "Later life still brings real difficulties, but practical support and better [connectivity make decline far less likely] to mean [losing control of daily routines] or contact with family than in the past, when those options were harder to obtain.",
               "example_en": "Later life still brings real difficulties, but practical support and better connectivity make decline far less likely to mean losing control of daily routines or contact with family than in the past, when those options were harder to obtain."
             }
           ],
@@ -3444,9 +3444,9 @@
               "vi": "Con người có thể giảm rác và năng lượng, chọn phương tiện ít tác động, ủng hộ chính sách môi trường và ưu tiên doanh nghiệp có thực hành tốt hơn.",
               "idea": "Con người có thể giảm rác và năng lượng, chọn phương tiện ít tác động",
               "words": [
-                "reward firms with better"
+                "reward firms with better practices"
               ],
-              "structure": "People can reduce waste and energy use, choose lower-impact transport, support environmental policies and [reward firms with better] practices."
+              "structure": "People can reduce waste and energy use, choose lower-impact transport, support environmental policies and [reward firms with better practices]."
             },
             {
               "slot": "b2_six_p_branch",
@@ -3556,7 +3556,7 @@
             {
               "slot": "b2s2",
               "function": "Lý do trực tiếp",
-              "formula": "People can reduce waste and energy use, choose lower-impact transport, support environmental policies and [reward firms with better] practices.",
+              "formula": "People can reduce waste and energy use, choose lower-impact transport, support environmental policies and [reward firms with better practices].",
               "example_en": "People can reduce waste and energy use, choose lower-impact transport, support environmental policies and reward firms with better practices."
             },
             {
@@ -3838,9 +3838,9 @@
               "vi": "Chi phí tăng khi chương trình chi cho người trả được một phần hoặc toàn bộ phí mà vẫn học đại học.",
               "idea": "Chi phí tăng khi chương trình chi cho người trả được một phần hoặc toàn bộ phí mà",
               "words": [
-                "without giving up"
+                "without giving up a university place"
               ],
-              "structure": "The cost increases when a scheme covers people who could pay some or all of their fees [without giving up] a university place."
+              "structure": "The cost increases when a scheme covers people who could pay some or all of their fees [without giving up a university place]."
             },
             {
               "slot": "b1_six_p_branch",
@@ -3988,7 +3988,7 @@
             {
               "slot": "b1s2",
               "function": "Lý do trực tiếp",
-              "formula": "The cost increases when a scheme covers people who could pay some or all of their fees [without giving up] a university place.",
+              "formula": "The cost increases when a scheme covers people who could pay some or all of their fees [without giving up a university place].",
               "example_en": "The cost increases when a scheme covers people who could pay some or all of their fees without giving up a university place."
             },
             {
@@ -4096,9 +4096,9 @@
               "vi": "Phải thừa nhận rằng giáo dục đại học miễn phí thúc đẩy cơ hội bình đẳng và cho phép sinh viên tài năng từ hoàn cảnh nghèo thành công.",
               "idea": "Phải thừa nhận rằng giáo dục đại học miễn phí thúc đẩy cơ hội bình đẳng và cho phép",
               "words": [
-                "free university education promotes"
+                "free university education promotes equal opportunity"
               ],
-              "structure": "Admittedly, [free university education promotes] equal opportunity and allows talented students from poor backgrounds to succeed."
+              "structure": "Admittedly, [free university education promotes equal opportunity] and allows talented students from poor backgrounds to succeed."
             },
             {
               "slot": "b1s2",
@@ -4177,9 +4177,9 @@
               "vi": "Chi phí tăng khi chương trình chi cho người trả được một phần hoặc toàn bộ phí mà vẫn học đại học.",
               "idea": "Chi phí tăng khi chương trình chi cho người trả được một phần hoặc toàn bộ phí mà",
               "words": [
-                "without giving up"
+                "without giving up a university place"
               ],
-              "structure": "The cost increases when a scheme covers people who could pay some or all of their fees [without giving up] a university place."
+              "structure": "The cost increases when a scheme covers people who could pay some or all of their fees [without giving up a university place]."
             },
             {
               "slot": "b2_six_p_branch",
@@ -4253,7 +4253,7 @@
             {
               "slot": "b1s1",
               "function": "Luận điểm chính",
-              "formula": "Admittedly, [free university education promotes] equal opportunity and allows talented students from poor backgrounds to succeed.",
+              "formula": "Admittedly, [free university education promotes equal opportunity] and allows talented students from poor backgrounds to succeed.",
               "example_en": "Admittedly, free university education promotes equal opportunity and allows talented students from poor backgrounds to succeed."
             },
             {
@@ -4289,7 +4289,7 @@
             {
               "slot": "b2s2",
               "function": "Lý do trực tiếp",
-              "formula": "The cost increases when a scheme covers people who could pay some or all of their fees [without giving up] a university place.",
+              "formula": "The cost increases when a scheme covers people who could pay some or all of their fees [without giving up a university place].",
               "example_en": "The cost increases when a scheme covers people who could pay some or all of their fees without giving up a university place."
             },
             {
@@ -4624,10 +4624,10 @@
               "vi": "Tôi hoàn toàn không đồng ý với việc tự động trả toàn bộ học phí cho mọi sinh viên: trả tiền cho những sinh viên có thể tự đóng góp là lãng phí ngân sách công cần cho các dịch vụ thiết yếu khác.",
               "idea": "Tôi hoàn toàn không đồng ý với việc tự động trả toàn bộ học phí cho mọi sinh viên:",
               "words": [
-                "contribute themselves wastes",
+                "paying for students who could contribute themselves wastes public funds",
                 "disagree with automatically"
               ],
-              "structure": "I completely [disagree with automatically] paying every student’s full course fees: paying for students who could [contribute themselves wastes] public funds needed for other essential services."
+              "structure": "I completely [disagree with automatically] paying every student’s full course fees: [paying for students who could contribute themselves wastes public funds] needed for other essential services."
             },
             {
               "slot": "b1s1",
@@ -4651,9 +4651,9 @@
               "vi": "Chi phí tăng khi chương trình chi cho người trả được một phần hoặc toàn bộ phí mà vẫn học đại học.",
               "idea": "Chi phí tăng khi chương trình chi cho người trả được một phần hoặc toàn bộ phí mà",
               "words": [
-                "without giving up"
+                "without giving up a university place"
               ],
-              "structure": "The cost increases when a scheme covers people who could pay some or all of their fees [without giving up] a university place."
+              "structure": "The cost increases when a scheme covers people who could pay some or all of their fees [without giving up a university place]."
             },
             {
               "slot": "b1_six_p_branch",
@@ -4788,7 +4788,7 @@
             {
               "slot": "intro2",
               "function": "Lập trường của bài",
-              "formula": "I completely [disagree with automatically] paying every student’s full course fees: paying for students who could [contribute themselves wastes] public funds needed for other essential services.",
+              "formula": "I completely [disagree with automatically] paying every student’s full course fees: [paying for students who could contribute themselves wastes public funds] needed for other essential services.",
               "example_en": "I completely disagree with automatically paying every student’s full course fees: paying for students who could contribute themselves wastes public funds needed for other essential services."
             },
             {
@@ -4800,7 +4800,7 @@
             {
               "slot": "b1s2",
               "function": "Lý do trực tiếp",
-              "formula": "The cost increases when a scheme covers people who could pay some or all of their fees [without giving up] a university place.",
+              "formula": "The cost increases when a scheme covers people who could pay some or all of their fees [without giving up a university place].",
               "example_en": "The cost increases when a scheme covers people who could pay some or all of their fees without giving up a university place."
             },
             {
@@ -5180,9 +5180,9 @@
               "vi": "Camera, hồ sơ số, bảo mật sinh trắc và phân tích dữ liệu có thể cung cấp bằng chứng, nhận diện mô hình và răn đe vi phạm trong môi trường được giám sát.",
               "idea": "Camera, hồ sơ số, bảo mật sinh trắc và phân tích dữ liệu có thể cung cấp bằng chứng",
               "words": [
-                "deter offences in monitored"
+                "deter offences in monitored settings"
               ],
-              "structure": "Cameras, digital records, biometric security and data analysis can provide evidence, identify patterns and [deter offences in monitored] settings."
+              "structure": "Cameras, digital records, biometric security and data analysis can provide evidence, identify patterns and [deter offences in monitored settings]."
             },
             {
               "slot": "b2_six_p_branch",
@@ -5291,7 +5291,7 @@
             {
               "slot": "b2s2",
               "function": "Lý do trực tiếp",
-              "formula": "Cameras, digital records, biometric security and data analysis can provide evidence, identify patterns and [deter offences in monitored] settings.",
+              "formula": "Cameras, digital records, biometric security and data analysis can provide evidence, identify patterns and [deter offences in monitored settings].",
               "example_en": "Cameras, digital records, biometric security and data analysis can provide evidence, identify patterns and deter offences in monitored settings."
             },
             {
@@ -5382,9 +5382,9 @@
               "vi": "Camera, hồ sơ số, bảo mật sinh trắc và phân tích dữ liệu có thể cung cấp bằng chứng, nhận diện mô hình và răn đe vi phạm trong môi trường được giám sát.",
               "idea": "Camera, hồ sơ số, bảo mật sinh trắc và phân tích dữ liệu có thể cung cấp bằng chứng",
               "words": [
-                "deter offences in monitored"
+                "deter offences in monitored settings"
               ],
-              "structure": "Cameras, digital records, biometric security and data analysis can provide evidence, identify patterns and [deter offences in monitored] settings."
+              "structure": "Cameras, digital records, biometric security and data analysis can provide evidence, identify patterns and [deter offences in monitored settings]."
             },
             {
               "slot": "b1_six_p_branch",
@@ -5532,7 +5532,7 @@
             {
               "slot": "b1s2",
               "function": "Lý do trực tiếp",
-              "formula": "Cameras, digital records, biometric security and data analysis can provide evidence, identify patterns and [deter offences in monitored] settings.",
+              "formula": "Cameras, digital records, biometric security and data analysis can provide evidence, identify patterns and [deter offences in monitored settings].",
               "example_en": "Cameras, digital records, biometric security and data analysis can provide evidence, identify patterns and deter offences in monitored settings."
             },
             {
@@ -5831,9 +5831,9 @@
               "vi": "Các địa điểm trở nên giống nhau hơn vì doanh nghiệp toàn cầu, truyền thông đại chúng và phát triển đô thị tiêu chuẩn hóa lan truyền cùng sản phẩm, kiến trúc và thói quen tiêu dùng.",
               "idea": "Các địa điểm trở nên giống nhau hơn vì doanh nghiệp toàn cầu",
               "words": [
-                "standardised urban development spread"
+                "standardised urban development spread the same products"
               ],
-              "structure": "Places become more similar because global companies, mass media and [standardised urban development spread] the same products, architecture and consumer habits."
+              "structure": "Places become more similar because global companies, mass media and [standardised urban development spread the same products], architecture and consumer habits."
             },
             {
               "slot": "b1s2",
@@ -5987,7 +5987,7 @@
             {
               "slot": "b1s1",
               "function": "Luận điểm chính",
-              "formula": "Places become more similar because global companies, mass media and [standardised urban development spread] the same products, architecture and consumer habits.",
+              "formula": "Places become more similar because global companies, mass media and [standardised urban development spread the same products], architecture and consumer habits.",
               "example_en": "Places become more similar because global companies, mass media and standardised urban development spread the same products, architecture and consumer habits."
             },
             {
@@ -6101,9 +6101,9 @@
               "vi": "Các địa điểm trở nên giống nhau hơn vì doanh nghiệp toàn cầu, truyền thông đại chúng và phát triển đô thị tiêu chuẩn hóa lan truyền cùng sản phẩm, kiến trúc và thói quen tiêu dùng.",
               "idea": "Các địa điểm trở nên giống nhau hơn vì doanh nghiệp toàn cầu",
               "words": [
-                "standardised urban development spread"
+                "standardised urban development spread the same products"
               ],
-              "structure": "Places become more similar because global companies, mass media and [standardised urban development spread] the same products, architecture and consumer habits."
+              "structure": "Places become more similar because global companies, mass media and [standardised urban development spread the same products], architecture and consumer habits."
             },
             {
               "slot": "b1s2",
@@ -6257,7 +6257,7 @@
             {
               "slot": "b1s1",
               "function": "Luận điểm chính",
-              "formula": "Places become more similar because global companies, mass media and [standardised urban development spread] the same products, architecture and consumer habits.",
+              "formula": "Places become more similar because global companies, mass media and [standardised urban development spread the same products], architecture and consumer habits.",
               "example_en": "Places become more similar because global companies, mass media and standardised urban development spread the same products, architecture and consumer habits."
             },
             {
@@ -8304,9 +8304,9 @@
               "vi": "Những người ủng hộ quan điểm này cho rằng tăng trưởng kinh tế có thể giảm đói nghèo vì mở rộng việc làm, nguồn thu thuế và nguồn lực dành cho dịch vụ cơ bản.",
               "idea": "Những người ủng hộ quan điểm này cho rằng tăng trưởng kinh tế có thể giảm đói nghèo",
               "words": [
-                "resources available for basic"
+                "resources available for basic services"
               ],
-              "structure": "Supporters of economic growth argue that it can reduce hunger and poverty because it expands employment, tax revenue and the [resources available for basic] services."
+              "structure": "Supporters of economic growth argue that it can reduce hunger and poverty because it expands employment, tax revenue and the [resources available for basic services]."
             },
             {
               "slot": "b1s2",
@@ -8317,9 +8317,9 @@
               "vi": "Khi năng suất và đầu tư tăng, nhiều hộ gia đình có thể có thu nhập ổn định và chính phủ có thể tài trợ y tế, giáo dục và hạ tầng.",
               "idea": "Khi năng suất và đầu tư tăng, nhiều hộ gia đình có thể có thu nhập ổn định và chính",
               "words": [
-                "households can earn stable"
+                "households can earn stable incomes"
               ],
-              "structure": "When productivity and investment rise, more [households can earn stable] incomes and governments can finance health, education and infrastructure."
+              "structure": "When productivity and investment rise, more [households can earn stable incomes] and governments can finance health, education and infrastructure."
             },
             {
               "slot": "b1_six_p_branch",
@@ -8461,13 +8461,13 @@
             {
               "slot": "b1s1",
               "function": "Luận điểm chính",
-              "formula": "Supporters of economic growth argue that it can reduce hunger and poverty because it expands employment, tax revenue and the [resources available for basic] services.",
+              "formula": "Supporters of economic growth argue that it can reduce hunger and poverty because it expands employment, tax revenue and the [resources available for basic services].",
               "example_en": "Supporters of economic growth argue that it can reduce hunger and poverty because it expands employment, tax revenue and the resources available for basic services."
             },
             {
               "slot": "b1s2",
               "function": "Lý do trực tiếp",
-              "formula": "When productivity and investment rise, more [households can earn stable] incomes and governments can finance health, education and infrastructure.",
+              "formula": "When productivity and investment rise, more [households can earn stable incomes] and governments can finance health, education and infrastructure.",
               "example_en": "When productivity and investment rise, more households can earn stable incomes and governments can finance health, education and infrastructure."
             },
             {
@@ -8643,9 +8643,9 @@
               "vi": "Tăng trưởng kinh tế có thể giảm đói nghèo vì mở rộng việc làm, nguồn thu thuế và nguồn lực dành cho dịch vụ cơ bản.",
               "idea": "Tăng trưởng kinh tế có thể giảm đói nghèo vì mở rộng việc làm",
               "words": [
-                "resources available for basic"
+                "resources available for basic services"
               ],
-              "structure": "Economic growth can reduce hunger and poverty because it expands employment, tax revenue and the [resources available for basic] services."
+              "structure": "Economic growth can reduce hunger and poverty because it expands employment, tax revenue and the [resources available for basic services]."
             },
             {
               "slot": "b2s2",
@@ -8656,9 +8656,9 @@
               "vi": "Khi năng suất và đầu tư tăng, nhiều hộ gia đình có thể có thu nhập ổn định và chính phủ có thể tài trợ y tế, giáo dục và hạ tầng.",
               "idea": "Khi năng suất và đầu tư tăng, nhiều hộ gia đình có thể có thu nhập ổn định và chính",
               "words": [
-                "households can earn stable"
+                "households can earn stable incomes"
               ],
-              "structure": "When productivity and investment rise, more [households can earn stable] incomes and governments can finance health, education and infrastructure."
+              "structure": "When productivity and investment rise, more [households can earn stable incomes] and governments can finance health, education and infrastructure."
             },
             {
               "slot": "b2_six_p_branch",
@@ -8762,13 +8762,13 @@
             {
               "slot": "b2s1",
               "function": "Luận điểm chính",
-              "formula": "Economic growth can reduce hunger and poverty because it expands employment, tax revenue and the [resources available for basic] services.",
+              "formula": "Economic growth can reduce hunger and poverty because it expands employment, tax revenue and the [resources available for basic services].",
               "example_en": "Economic growth can reduce hunger and poverty because it expands employment, tax revenue and the resources available for basic services."
             },
             {
               "slot": "b2s2",
               "function": "Lý do trực tiếp",
-              "formula": "When productivity and investment rise, more [households can earn stable] incomes and governments can finance health, education and infrastructure.",
+              "formula": "When productivity and investment rise, more [households can earn stable incomes] and governments can finance health, education and infrastructure.",
               "example_en": "When productivity and investment rise, more households can earn stable incomes and governments can finance health, education and infrastructure."
             },
             {
@@ -8846,9 +8846,9 @@
               "vi": "Những người ủng hộ quan điểm này cho rằng tăng trưởng kinh tế có thể giảm đói nghèo vì mở rộng việc làm, nguồn thu thuế và nguồn lực dành cho dịch vụ cơ bản.",
               "idea": "Những người ủng hộ quan điểm này cho rằng tăng trưởng kinh tế có thể giảm đói nghèo",
               "words": [
-                "resources available for basic"
+                "resources available for basic services"
               ],
-              "structure": "Supporters of economic growth argue that it can reduce hunger and poverty because it expands employment, tax revenue and the [resources available for basic] services."
+              "structure": "Supporters of economic growth argue that it can reduce hunger and poverty because it expands employment, tax revenue and the [resources available for basic services]."
             },
             {
               "slot": "b1s2",
@@ -8859,9 +8859,9 @@
               "vi": "Khi năng suất và đầu tư tăng, nhiều hộ gia đình có thể có thu nhập ổn định và chính phủ có thể tài trợ y tế, giáo dục và hạ tầng.",
               "idea": "Khi năng suất và đầu tư tăng, nhiều hộ gia đình có thể có thu nhập ổn định và chính",
               "words": [
-                "households can earn stable"
+                "households can earn stable incomes"
               ],
-              "structure": "When productivity and investment rise, more [households can earn stable] incomes and governments can finance health, education and infrastructure."
+              "structure": "When productivity and investment rise, more [households can earn stable incomes] and governments can finance health, education and infrastructure."
             },
             {
               "slot": "b1_six_p_branch",
@@ -9003,13 +9003,13 @@
             {
               "slot": "b1s1",
               "function": "Luận điểm chính",
-              "formula": "Supporters of economic growth argue that it can reduce hunger and poverty because it expands employment, tax revenue and the [resources available for basic] services.",
+              "formula": "Supporters of economic growth argue that it can reduce hunger and poverty because it expands employment, tax revenue and the [resources available for basic services].",
               "example_en": "Supporters of economic growth argue that it can reduce hunger and poverty because it expands employment, tax revenue and the resources available for basic services."
             },
             {
               "slot": "b1s2",
               "function": "Lý do trực tiếp",
-              "formula": "When productivity and investment rise, more [households can earn stable] incomes and governments can finance health, education and infrastructure.",
+              "formula": "When productivity and investment rise, more [households can earn stable incomes] and governments can finance health, education and infrastructure.",
               "example_en": "When productivity and investment rise, more households can earn stable incomes and governments can finance health, education and infrastructure."
             },
             {
@@ -9376,9 +9376,9 @@
               "vi": "Những người ủng hộ quan điểm thứ hai cho rằng sản xuất trong nước quan trọng vì phim và truyền hình giúp gìn giữ ngôn ngữ, câu chuyện và góc nhìn địa phương.",
               "idea": "Những người ủng hộ quan điểm thứ hai cho rằng sản xuất trong nước quan trọng vì phim",
               "words": [
-                "television help preserve local"
+                "film and television help preserve local language"
               ],
-              "structure": "Supporters of the second view argue that domestic production matters because film and [television help preserve local] language, stories and perspectives."
+              "structure": "Supporters of the second view argue that domestic production matters because [film and television help preserve local language], stories and perspectives."
             },
             {
               "slot": "b2s2",
@@ -9496,7 +9496,7 @@
             {
               "slot": "b2s1",
               "function": "Luận điểm chính",
-              "formula": "Supporters of the second view argue that domestic production matters because film and [television help preserve local] language, stories and perspectives.",
+              "formula": "Supporters of the second view argue that domestic production matters because [film and television help preserve local language], stories and perspectives.",
               "example_en": "Supporters of the second view argue that domestic production matters because film and television help preserve local language, stories and perspectives."
             },
             {
@@ -9580,9 +9580,9 @@
               "vi": "Những người ủng hộ quan điểm này cho rằng sản xuất trong nước quan trọng vì phim và truyền hình giúp gìn giữ ngôn ngữ, câu chuyện và góc nhìn địa phương.",
               "idea": "Những người ủng hộ quan điểm này cho rằng sản xuất trong nước quan trọng vì phim và",
               "words": [
-                "television help preserve local"
+                "film and television help preserve local language"
               ],
-              "structure": "Supporters of domestic production argue that it matters because film and [television help preserve local] language, stories and perspectives."
+              "structure": "Supporters of domestic production argue that it matters because [film and television help preserve local language], stories and perspectives."
             },
             {
               "slot": "b1s2",
@@ -9738,7 +9738,7 @@
             {
               "slot": "b1s1",
               "function": "Luận điểm chính",
-              "formula": "Supporters of domestic production argue that it matters because film and [television help preserve local] language, stories and perspectives.",
+              "formula": "Supporters of domestic production argue that it matters because [film and television help preserve local language], stories and perspectives.",
               "example_en": "Supporters of domestic production argue that it matters because film and television help preserve local language, stories and perspectives."
             },
             {
@@ -9920,9 +9920,9 @@
               "vi": "Sản xuất trong nước quan trọng vì phim và truyền hình giúp gìn giữ ngôn ngữ, câu chuyện và góc nhìn địa phương.",
               "idea": "Sản xuất trong nước quan trọng vì phim và truyền hình giúp gìn giữ ngôn ngữ",
               "words": [
-                "television help preserve local"
+                "film and television help preserve local language"
               ],
-              "structure": "Domestic production matters because film and [television help preserve local] language, stories and perspectives."
+              "structure": "Domestic production matters because [film and television help preserve local language], stories and perspectives."
             },
             {
               "slot": "b2s2",
@@ -10040,7 +10040,7 @@
             {
               "slot": "b2s1",
               "function": "Luận điểm chính",
-              "formula": "Domestic production matters because film and [television help preserve local] language, stories and perspectives.",
+              "formula": "Domestic production matters because [film and television help preserve local language], stories and perspectives.",
               "example_en": "Domestic production matters because film and television help preserve local language, stories and perspectives."
             },
             {
@@ -10382,9 +10382,9 @@
               "vi": "Điều này chủ yếu tích cực vì người tiêu dùng kiểm soát quyết định tốt hơn và doanh nghiệp phải cạnh tranh nhiều hơn bằng giá trị thực, dù quảng cáo ẩn qua người ảnh hưởng — mà ảnh hưởng của nó đã dịch chuyển chứ không biến mất — có thể tạo ra rủi ro mới.",
               "idea": "Điều này chủ yếu tích cực vì người tiêu dùng kiểm soát quyết định tốt hơn và doanh",
               "words": [
-                "firms must compete more"
+                "firms must compete more on real value"
               ],
-              "structure": "This is mainly positive because consumers have more control over decisions and [firms must compete more] on real value, although hidden influencer advertising, whose influence has shifted rather than disappeared, can create new risks."
+              "structure": "This is mainly positive because consumers have more control over decisions and [firms must compete more on real value], although hidden influencer advertising, whose influence has shifted rather than disappeared, can create new risks."
             },
             {
               "slot": "b2s2",
@@ -10501,7 +10501,7 @@
             {
               "slot": "b2s1",
               "function": "Luận điểm chính",
-              "formula": "This is mainly positive because consumers have more control over decisions and [firms must compete more] on real value, although hidden influencer advertising, whose influence has shifted rather than disappeared, can create new risks.",
+              "formula": "This is mainly positive because consumers have more control over decisions and [firms must compete more on real value], although hidden influencer advertising, whose influence has shifted rather than disappeared, can create new risks.",
               "example_en": "This is mainly positive because consumers have more control over decisions and firms must compete more on real value, although hidden influencer advertising, whose influence has shifted rather than disappeared, can create new risks."
             },
             {
@@ -10841,9 +10841,9 @@
               "vi": "Các khóa đại học trực tuyến mở rộng khả năng tiếp cận và cho phép sinh viên học linh hoạt quanh công việc, gia đình và hạn chế về địa lý.",
               "idea": "Các khóa đại học trực tuyến mở rộng khả năng tiếp cận và cho phép sinh viên học linh",
               "words": [
-                "Online university courses expand"
+                "Online university courses expand access"
               ],
-              "structure": "[Online university courses expand] access and allow students to learn around work, family and geographic constraints."
+              "structure": "[Online university courses expand access] and allow students to learn around work, family and geographic constraints."
             },
             {
               "slot": "b2s2",
@@ -10961,7 +10961,7 @@
             {
               "slot": "b2s1",
               "function": "Luận điểm chính",
-              "formula": "[Online university courses expand] access and allow students to learn around work, family and geographic constraints.",
+              "formula": "[Online university courses expand access] and allow students to learn around work, family and geographic constraints.",
               "example_en": "Online university courses expand access and allow students to learn around work, family and geographic constraints."
             },
             {
@@ -11044,9 +11044,9 @@
               "vi": "Phải thừa nhận rằng các khóa đại học trực tuyến mở rộng khả năng tiếp cận và cho phép sinh viên học linh hoạt quanh công việc, gia đình và hạn chế về địa lý.",
               "idea": "Phải thừa nhận rằng các khóa đại học trực tuyến mở rộng khả năng tiếp cận và cho",
               "words": [
-                "online university courses expand"
+                "online university courses expand access"
               ],
-              "structure": "Admittedly, [online university courses expand] access and allow students to learn around work, family and geographic constraints."
+              "structure": "Admittedly, [online university courses expand access] and allow students to learn around work, family and geographic constraints."
             },
             {
               "slot": "b1s2",
@@ -11200,7 +11200,7 @@
             {
               "slot": "b1s1",
               "function": "Luận điểm chính",
-              "formula": "Admittedly, [online university courses expand] access and allow students to learn around work, family and geographic constraints.",
+              "formula": "Admittedly, [online university courses expand access] and allow students to learn around work, family and geographic constraints.",
               "example_en": "Admittedly, online university courses expand access and allow students to learn around work, family and geographic constraints."
             },
             {
@@ -11518,9 +11518,9 @@
               "vi": "Mọi người không còn phải chủ động tìm báo hoặc chờ chương trình phát sóng; tiêu đề xuất hiện qua điện thoại, mạng xã hội và thông báo suốt ngày.",
               "idea": "Mọi người không còn phải chủ động tìm báo hoặc chờ chương trình phát sóng",
               "words": [
-                "longer need to seek"
+                "longer need to seek a newspaper or scheduled broadcast"
               ],
-              "structure": "People no [longer need to seek] a newspaper or scheduled broadcast; headlines appear through phones, social feeds and notifications throughout the day."
+              "structure": "People no [longer need to seek a newspaper or scheduled broadcast]; headlines appear through phones, social feeds and notifications throughout the day."
             },
             {
               "slot": "b1_six_p_branch",
@@ -11585,9 +11585,9 @@
               "vi": "Tin tức có nguồn đáng tin giúp công dân phản ứng với sự kiện quan trọng, trong khi câu chuyện giật gân hoặc sai có thể lan rộng trước khi việc kiểm chứng theo kịp.",
               "idea": "Tin tức có nguồn đáng tin giúp công dân phản ứng với sự kiện quan trọng",
               "words": [
-                "spread before verification catches"
+                "spread before verification catches up"
               ],
-              "structure": "Well-sourced reporting helps citizens respond to important events, whereas sensational or false stories can [spread before verification catches] up."
+              "structure": "Well-sourced reporting helps citizens respond to important events, whereas sensational or false stories can [spread before verification catches up]."
             },
             {
               "slot": "b2_six_p_branch",
@@ -11668,7 +11668,7 @@
             {
               "slot": "b1s2",
               "function": "Lý do trực tiếp",
-              "formula": "People no [longer need to seek] a newspaper or scheduled broadcast; headlines appear through phones, social feeds and notifications throughout the day.",
+              "formula": "People no [longer need to seek a newspaper or scheduled broadcast]; headlines appear through phones, social feeds and notifications throughout the day.",
               "example_en": "People no longer need to seek a newspaper or scheduled broadcast; headlines appear through phones, social feeds and notifications throughout the day."
             },
             {
@@ -11698,7 +11698,7 @@
             {
               "slot": "b2s2",
               "function": "Lý do trực tiếp",
-              "formula": "Well-sourced reporting helps citizens respond to important events, whereas sensational or false stories can [spread before verification catches] up.",
+              "formula": "Well-sourced reporting helps citizens respond to important events, whereas sensational or false stories can [spread before verification catches up].",
               "example_en": "Well-sourced reporting helps citizens respond to important events, whereas sensational or false stories can spread before verification catches up."
             },
             {
@@ -13991,9 +13991,9 @@
               "vi": "Chi phí học tập cao, trường chọn lọc và sự so sánh rõ rệt trên mạng xã hội có thể khiến thành tích có vẻ là con đường chính tới sự ổn định và địa vị.",
               "idea": "Chi phí học tập cao, trường chọn lọc và sự so sánh rõ rệt trên mạng xã hội có thể",
               "words": [
-                "make achievement feel like"
+                "make achievement feel like the main route to security and status"
               ],
-              "structure": "High tuition costs, selective schools and visible comparisons on social media can [make achievement feel like] the main route to security and status."
+              "structure": "High tuition costs, selective schools and visible comparisons on social media can [make achievement feel like the main route to security and status]."
             },
             {
               "slot": "b1_six_p_branch",
@@ -14141,7 +14141,7 @@
             {
               "slot": "b1s2",
               "function": "Lý do trực tiếp",
-              "formula": "High tuition costs, selective schools and visible comparisons on social media can [make achievement feel like] the main route to security and status.",
+              "formula": "High tuition costs, selective schools and visible comparisons on social media can [make achievement feel like the main route to security and status].",
               "example_en": "High tuition costs, selective schools and visible comparisons on social media can make achievement feel like the main route to security and status."
             },
             {
@@ -14426,10 +14426,10 @@
               "vi": "Giáo dục nên cung cấp nền tảng công dân và thực tiễn chung, đồng thời để lại không gian đáng kể cho cá nhân theo đuổi tham vọng riêng vì phát triển cá nhân và đóng góp xã hội thường hỗ trợ lẫn nhau.",
               "idea": "Giáo dục nên cung cấp nền tảng công dân và thực tiễn chung",
               "words": [
-                "social contribution often reinforce",
+                "social contribution often reinforce each other",
                 "personal development"
               ],
-              "structure": "Education should provide common civic and practical foundations while leaving substantial room for individuals to pursue their own ambitions, since [personal development] and [social contribution often reinforce] each other."
+              "structure": "Education should provide common civic and practical foundations while leaving substantial room for individuals to pursue their own ambitions, since [personal development] and [social contribution often reinforce each other]."
             },
             {
               "slot": "b1s1",
@@ -14521,9 +14521,9 @@
               "vi": "Cho phép lựa chọn có thể tăng động lực và giúp con người phát triển tài năng chuyên biệt mà nhà hoạch định trung tâm không thể dự đoán.",
               "idea": "Cho phép lựa chọn có thể tăng động lực và giúp con người phát triển tài năng chuyên",
               "words": [
-                "enable people to develop"
+                "enable people to develop specialised talents that central planners could not predict"
               ],
-              "structure": "Allowing choice can increase motivation and [enable people to develop] specialised talents that central planners could not predict."
+              "structure": "Allowing choice can increase motivation and [enable people to develop specialised talents that central planners could not predict]."
             },
             {
               "slot": "b2_six_p_branch",
@@ -14591,7 +14591,7 @@
             {
               "slot": "intro2",
               "function": "Lập trường của bài",
-              "formula": "Education should provide common civic and practical foundations while leaving substantial room for individuals to pursue their own ambitions, since [personal development] and [social contribution often reinforce] each other.",
+              "formula": "Education should provide common civic and practical foundations while leaving substantial room for individuals to pursue their own ambitions, since [personal development] and [social contribution often reinforce each other].",
               "example_en": "Education should provide common civic and practical foundations while leaving substantial room for individuals to pursue their own ambitions, since personal development and social contribution often reinforce each other."
             },
             {
@@ -14633,7 +14633,7 @@
             {
               "slot": "b2s2",
               "function": "Lý do trực tiếp",
-              "formula": "Allowing choice can increase motivation and [enable people to develop] specialised talents that central planners could not predict.",
+              "formula": "Allowing choice can increase motivation and [enable people to develop specialised talents that central planners could not predict].",
               "example_en": "Allowing choice can increase motivation and enable people to develop specialised talents that central planners could not predict."
             },
             {
@@ -14724,9 +14724,9 @@
               "vi": "Cho phép lựa chọn có thể tăng động lực và giúp con người phát triển tài năng chuyên biệt mà nhà hoạch định trung tâm không thể dự đoán.",
               "idea": "Cho phép lựa chọn có thể tăng động lực và giúp con người phát triển tài năng chuyên",
               "words": [
-                "enable people to develop"
+                "enable people to develop specialised talents that central planners could not predict"
               ],
-              "structure": "Allowing choice can increase motivation and [enable people to develop] specialised talents that central planners could not predict."
+              "structure": "Allowing choice can increase motivation and [enable people to develop specialised talents that central planners could not predict]."
             },
             {
               "slot": "b1_six_p_branch",
@@ -14874,7 +14874,7 @@
             {
               "slot": "b1s2",
               "function": "Lý do trực tiếp",
-              "formula": "Allowing choice can increase motivation and [enable people to develop] specialised talents that central planners could not predict.",
+              "formula": "Allowing choice can increase motivation and [enable people to develop specialised talents that central planners could not predict].",
               "example_en": "Allowing choice can increase motivation and enable people to develop specialised talents that central planners could not predict."
             },
             {
@@ -15051,7 +15051,7 @@
               "idea": "Giáo dục nên ưu tiên giúp cá nhân theo đuổi tham vọng riêng vì người học khác nhau",
               "words": [
                 "individuals pursue personal",
-                "helping individuals pursue"
+                "helping individuals pursue personal ambitions"
               ],
               "structure": "Education should give priority to helping [individuals pursue personal] ambitions because learners differ in strengths, interests and definitions of a worthwhile life."
             },
@@ -15064,9 +15064,9 @@
               "vi": "Cho phép lựa chọn có thể tăng động lực và giúp con người phát triển tài năng chuyên biệt mà nhà hoạch định trung tâm không thể dự đoán.",
               "idea": "Cho phép lựa chọn có thể tăng động lực và giúp con người phát triển tài năng chuyên",
               "words": [
-                "enable people to develop"
+                "enable people to develop specialised talents that central planners could not predict"
               ],
-              "structure": "Allowing choice can increase motivation and [enable people to develop] specialised talents that central planners could not predict."
+              "structure": "Allowing choice can increase motivation and [enable people to develop specialised talents that central planners could not predict]."
             },
             {
               "slot": "b2_six_p_branch",
@@ -15176,7 +15176,7 @@
             {
               "slot": "b2s2",
               "function": "Lý do trực tiếp",
-              "formula": "Allowing choice can increase motivation and [enable people to develop] specialised talents that central planners could not predict.",
+              "formula": "Allowing choice can increase motivation and [enable people to develop specialised talents that central planners could not predict].",
               "example_en": "Allowing choice can increase motivation and enable people to develop specialised talents that central planners could not predict."
             },
             {
