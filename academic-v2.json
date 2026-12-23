@@ -135245,13 +135245,13 @@
        "route": "-",
        "mark": "S1",
        "title": "Khép lập luận",
-       "en": "On balance, printed books still play an important role for readers who prefer a physical reading experience, need device-independent access or wish to preserve culturally significant editions, even though digital texts are convenient to distribute.",
-       "vi": "Xét tổng thể, sách in vẫn đóng vai trò quan trọng đối với người thích trải nghiệm đọc trực tiếp, cần sử dụng không phụ thuộc thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa, dù sách số tiện lợi và dễ phân phối.",
-       "idea": "Khép lập luận: Xét tổng thể, sách in vẫn đóng vai trò quan trọng đối với người thích trải nghiệm đọc trực tiếp, cần sử dụng không phụ thuộc thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa, dù sách số tiện lợi và dễ phân phối",
+       "en": "On balance, printed books still play an important role for readers who prefer a physical reading experience, need device-free access or wish to preserve culturally significant editions, even though digital texts are convenient to distribute.",
+       "vi": "Xét tổng thể, sách in vẫn đóng vai trò quan trọng đối với người thích trải nghiệm đọc trực tiếp, cần tiếp cận không cần thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa, dù sách số tiện lợi và dễ phân phối.",
+       "idea": "Khép lập luận: Xét tổng thể, sách in vẫn đóng vai trò quan trọng đối với người thích trải nghiệm đọc trực tiếp, cần tiếp cận không cần thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa, dù sách số tiện lợi và dễ phân phối",
        "words": [
-        "device-independent access"
+        "device-free access"
        ],
-       "structure": "On balance, printed books still play an important [nội dung] for readers who prefer a physical reading experience, need device-independent [nội dung] or wish to preserve culturally significant editions, even though digital texts are convenient to distribute."
+       "structure": "On balance, printed books still play an important [nội dung] for readers who prefer a physical reading experience, need device-free [nội dung] or wish to preserve culturally significant editions, even though digital texts are convenient to distribute."
       }
      ],
      "tab3_sentence_structure": [
@@ -135913,8 +135913,8 @@
       {
        "slot": "conclusion",
        "function": "Khép lập luận",
-       "formula": "On balance, printed books still play an important [nội dung] for readers who prefer a physical reading experience, need device-independent [nội dung] or wish to preserve culturally significant editions, even though digital texts are convenient to distribute.",
-       "example_en": "On balance, printed books still play an important role for readers who prefer a physical reading experience, need device-independent access or wish to preserve culturally significant editions, even though digital texts are convenient to distribute.",
+       "formula": "On balance, printed books still play an important [nội dung] for readers who prefer a physical reading experience, need device-free [nội dung] or wish to preserve culturally significant editions, even though digital texts are convenient to distribute.",
+       "example_en": "On balance, printed books still play an important role for readers who prefer a physical reading experience, need device-free access or wish to preserve culturally significant editions, even though digital texts are convenient to distribute.",
        "cloze": {
         "span": {
          "start": 0,
@@ -135949,7 +135949,7 @@
          {
           "id": "c4",
           "role": "complement",
-          "text": "an important role for readers who prefer a physical reading experience, need device-independent access or wish to preserve culturally significant editions,"
+          "text": "an important role for readers who prefer a physical reading experience, need device-free access or wish to preserve culturally significant editions,"
          },
          {
           "id": "c5",
@@ -135992,7 +135992,7 @@
       "Mở bài: Trong thời đại văn bản có thể được lưu ở dạng điện tử, một số người cho rằng sách in không còn cần thiết, trong khi những người khác khẳng định sách in vẫn có vai trò quan trọng → Dù sách số tiện lợi và có chi phí phân phối thấp, tôi tin sách in vẫn đóng vai trò quan trọng vì mang lại trải nghiệm đọc khác, khả năng sử dụng không cần thiết bị và giá trị văn hóa.",
       "Thân bài 1: Người ủng hộ sách điện tử cho rằng sách điện tử mang lại sự tiện lợi vượt trội, khả năng tiếp cận và chi phí phân phối thấp hơn → Độc giả có thể lưu trữ hàng nghìn cuốn sách trên một thiết bị duy nhất, tìm kiếm thông tin ngay lập tức và truy cập thư viện số từ bất cứ đâu trên thế giới → Phân phối điện tử cũng tránh được nhiều chi phí in ấn, vận chuyển và lưu kho gắn với sách giấy → Vì vậy, sách điện tử có thể tiếp cận số lượng lớn độc giả với chi phí phân phối tương đối thấp → Ví dụ, một trường có thể gửi sổ tay học tập bản số đã cập nhật đến hàng trăm học sinh mà không phải in và vận chuyển từng bản riêng.",
       "Thân bài 2: Tôi tin sách in vẫn đóng vai trò quan trọng trong giáo dục và đọc cá nhân vì có thể sử dụng mà không cần thiết bị dùng điện và mang lại trải nghiệm đọc riêng → Đọc sách giấy có thể giúp người đọc tập trung vì tránh được thông báo và các yếu tố gây xao nhãng trên thiết bị số → Khác với màn hình đa chức năng, trang sách in không khiến người đọc liên tục chuyển sang tin nhắn hoặc ứng dụng khác khi đang đọc một đoạn dài → Đọc liên tục không bị gián đoạn như vậy có thể giúp người đọc nhớ được nhiều hơn những gì đã đọc và theo dõi một lập luận dài từ đầu đến cuối → Ví dụ, một số trường tiếp tục dùng sách in cho nhiệm vụ đọc tập trung, đồng thời dùng tài liệu số để tìm kiếm, kết hợp đa phương tiện và cập nhật nhanh.",
-      "Kết bài: Xét tổng thể, sách in vẫn đóng vai trò quan trọng đối với người thích trải nghiệm đọc trực tiếp, cần sử dụng không phụ thuộc thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa, dù sách số tiện lợi và dễ phân phối."
+      "Kết bài: Xét tổng thể, sách in vẫn đóng vai trò quan trọng đối với người thích trải nghiệm đọc trực tiếp, cần tiếp cận không cần thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa, dù sách số tiện lợi và dễ phân phối."
      ]
     },
     "integrated": {
@@ -448608,17 +448608,17 @@
      "source_name": "Cambridge Dictionary (UK) — exact headword"
     },
     {
-     "term": "device-independent access",
-     "ipa_br": "/dɪˈvaɪs ˌɪndɪˈpendənt ˈækses/",
+     "term": "device-free access",
+     "ipa_br": "/dɪˈvaɪs friː ˈækses/",
      "pos": "noun phrase",
-     "vi": "truy cập không phụ thuộc thiết bị",
-     "near_synonym": "free access",
-     "near_synonym_conditions": "Free access là miễn phí; device-independent là không phụ thuộc một thiết bị cụ thể — vẫn có thể cần một thiết bị nào đó — không phải không cần thiết bị (device-free), và không nói về tài khoản hay chi phí.",
-     "example_en": "Device-independent access lets readers use the same text on a phone, tablet or computer.",
-     "example_vi": "Truy cập không phụ thuộc thiết bị cho phép người đọc dùng cùng một văn bản trên điện thoại, máy tính bảng hoặc máy tính.",
+     "vi": "tiếp cận không cần thiết bị",
+     "near_synonym": "device-independent access",
+     "near_synonym_conditions": "Device-independent access là dùng cùng một văn bản trên điện thoại, máy tính bảng hoặc máy tính — vẫn cần một thiết bị nào đó; device-free access là tiếp cận không cần thiết bị nào, như sách in. Free access là miễn phí, không nói về thiết bị.",
+     "example_en": "Printed books offer device-free access on a train or in a village without power.",
+     "example_vi": "Sách in cho phép tiếp cận không cần thiết bị trên tàu hoặc ở nơi không có điện.",
      "usage_kind": "in_sentence",
-     "source_url": "https://dictionary.cambridge.org/dictionary/english/independent",
-     "source_name": "Cambridge Dictionary (UK) — component/lemma headword: independent"
+     "source_url": "https://dictionary.cambridge.org/dictionary/english/device",
+     "source_name": "Cambridge Dictionary (UK) — component/lemma headword: device"
     },
     {
      "term": "culturally significant",
@@ -449660,7 +449660,7 @@
     },
     "view_b_stronger": {
      "label": "Quan điểm B mạnh hơn: giữ sách in cho đọc sâu và truy cập độc lập",
-     "position": "Dù sách điện tử thuận tiện, tôi vẫn ưu tiên giữ sách in vì chúng hỗ trợ việc đọc tập trung và khả năng tiếp cận không phụ thuộc thiết bị hay tài khoản số.",
+     "position": "Dù sách điện tử thuận tiện, tôi vẫn ưu tiên giữ sách in vì chúng hỗ trợ việc đọc tập trung và khả năng tiếp cận không cần thiết bị hay tài khoản số.",
      "slots": [
       {
        "slot": "intro1",
@@ -449684,8 +449684,8 @@
        "mark": "S2",
        "title": "Lập trường của bài",
        "en": "Although electronic books are convenient, I give greater weight to retaining printed books for sustained reading and access that does not depend on a device or digital account.",
-       "vi": "Dù sách điện tử thuận tiện, tôi vẫn ưu tiên giữ sách in vì chúng hỗ trợ việc đọc tập trung và khả năng tiếp cận không phụ thuộc thiết bị hay tài khoản số.",
-       "idea": "Lập trường của bài: Dù sách điện tử thuận tiện, tôi vẫn ưu tiên giữ sách in vì chúng hỗ trợ việc đọc tập trung và khả năng tiếp cận không phụ thuộc thiết bị hay tài khoản số",
+       "vi": "Dù sách điện tử thuận tiện, tôi vẫn ưu tiên giữ sách in vì chúng hỗ trợ việc đọc tập trung và khả năng tiếp cận không cần thiết bị hay tài khoản số.",
+       "idea": "Lập trường của bài: Dù sách điện tử thuận tiện, tôi vẫn ưu tiên giữ sách in vì chúng hỗ trợ việc đọc tập trung và khả năng tiếp cận không cần thiết bị hay tài khoản số",
        "words": [
         "sustained reading",
         "retaining printed books"
@@ -449845,15 +449845,15 @@
        "route": "-",
        "mark": "S1",
        "title": "Khép lập luận",
-       "en": "On balance, retaining printed books carries greater weight than relying on digital convenience alone, because printed books remain valuable for readers who prefer a physical reading experience, need device-independent access or wish to preserve culturally significant editions.",
-       "vi": "Xét tổng thể, việc giữ sách in nặng hơn việc chỉ dựa vào sự tiện lợi của sách số, vì sách in vẫn có giá trị đối với người thích trải nghiệm đọc trực tiếp, cần sử dụng không phụ thuộc thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa.",
+       "en": "On balance, retaining printed books carries greater weight than relying on digital convenience alone, because printed books remain valuable for readers who prefer a physical reading experience, need device-free access or wish to preserve culturally significant editions.",
+       "vi": "Xét tổng thể, việc giữ sách in nặng hơn việc chỉ dựa vào sự tiện lợi của sách số, vì sách in vẫn có giá trị đối với người thích trải nghiệm đọc trực tiếp, cần tiếp cận không cần thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa.",
        "idea": "Khép lập luận: Giữ sách in nặng hơn chỉ dựa vào tiện lợi sách số",
        "words": [
         "retaining printed books",
         "greater weight than relying on digital convenience alone",
-        "device-independent access"
+        "device-free access"
        ],
-       "structure": "On balance, retaining printed books carries greater [nội dung] than relying on digital [nội dung] alone, because printed books remain valuable for readers who prefer a physical reading experience, need device-independent [nội dung] or wish to preserve culturally significant editions."
+       "structure": "On balance, retaining printed books carries greater [nội dung] than relying on digital [nội dung] alone, because printed books remain valuable for readers who prefer a physical reading experience, need device-free [nội dung] or wish to preserve culturally significant editions."
       }
      ],
      "tab3_sentence_structure": [
@@ -450584,8 +450584,8 @@
       {
        "slot": "conclusion",
        "function": "Khép lập luận",
-       "formula": "On balance, retaining printed books carries greater [nội dung] than relying on digital [nội dung] alone, because printed books remain valuable for readers who prefer a physical reading experience, need device-independent [nội dung] or wish to preserve culturally significant editions.",
-       "example_en": "On balance, retaining printed books carries greater weight than relying on digital convenience alone, because printed books remain valuable for readers who prefer a physical reading experience, need device-independent access or wish to preserve culturally significant editions.",
+       "formula": "On balance, retaining printed books carries greater [nội dung] than relying on digital [nội dung] alone, because printed books remain valuable for readers who prefer a physical reading experience, need device-free [nội dung] or wish to preserve culturally significant editions.",
+       "example_en": "On balance, retaining printed books carries greater weight than relying on digital convenience alone, because printed books remain valuable for readers who prefer a physical reading experience, need device-free access or wish to preserve culturally significant editions.",
        "cloze": {
         "span": {
          "start": 0,
@@ -450625,7 +450625,7 @@
          {
           "id": "c5",
           "role": "subordinate_clause",
-          "text": "because printed books remain valuable for readers who prefer a physical reading experience, need device-independent access or wish to preserve culturally significant editions."
+          "text": "because printed books remain valuable for readers who prefer a physical reading experience, need device-free access or wish to preserve culturally significant editions."
          }
         ],
         "precedence": [
@@ -450649,8 +450649,8 @@
           ],
           "variants": {
            "c5": {
-            "initial": "Because printed books remain valuable for readers who prefer a physical reading experience, need device-independent access or wish to preserve culturally significant editions,",
-            "final": "because printed books remain valuable for readers who prefer a physical reading experience, need device-independent access or wish to preserve culturally significant editions"
+            "initial": "Because printed books remain valuable for readers who prefer a physical reading experience, need device-free access or wish to preserve culturally significant editions,",
+            "final": "because printed books remain valuable for readers who prefer a physical reading experience, need device-free access or wish to preserve culturally significant editions"
            }
           }
          }
@@ -450660,10 +450660,10 @@
       }
      ],
      "tab4_argument_chain": [
-      "Mở bài: Việc sách in có còn cần thiết trong thời đại số hay có thể được thay thế hoàn toàn bằng định dạng điện tử vẫn là chủ đề tranh luận → Dù sách điện tử thuận tiện, tôi vẫn ưu tiên giữ sách in vì chúng hỗ trợ việc đọc tập trung và khả năng tiếp cận không phụ thuộc thiết bị hay tài khoản số.",
+      "Mở bài: Việc sách in có còn cần thiết trong thời đại số hay có thể được thay thế hoàn toàn bằng định dạng điện tử vẫn là chủ đề tranh luận → Dù sách điện tử thuận tiện, tôi vẫn ưu tiên giữ sách in vì chúng hỗ trợ việc đọc tập trung và khả năng tiếp cận không cần thiết bị hay tài khoản số.",
       "Thân bài 1: Người ủng hộ lưu trữ điện tử cho rằng sách in không còn cần thiết trong kỷ nguyên số vì văn bản có thể lưu điện tử và truy cập thuận tiện hơn với chi phí phân phối thấp hơn → Người đọc có thể mang theo nhiều sách trên một thiết bị, tìm thông tin ngay và tải những ấn bản khó tìm tại địa phương → Bản điện tử có thể hữu ích khi độc giả cần tìm nhanh một thông tin cụ thể → Chẳng hạn, sinh viên ôn môn có thể tìm một thuật ngữ trong sách tham khảo rồi so cách dùng ở vài chương → Chức năng tìm kiếm giảm thời gian dò tài liệu và chừa thêm thời gian xem nội dung nói gì.",
       "Thân bài 2: Tôi coi trọng sách in hơn vì nó có thể hỗ trợ đọc kỹ và vẫn dùng được khi thiết bị hoặc tài khoản không còn sử dụng được → Một số người thấy sách giấy thuận tiện hơn cho việc đọc lâu vì định dạng này không đòi hỏi chuyển ứng dụng hoặc xử lý thông báo trên màn hình → Sách in có thể giúp người đọc theo một đoạn khó mà không phải chuyển qua lại giữa các ứng dụng → Chẳng hạn, sinh viên có thể đánh dấu một trang và quay lại phần giải thích trước đó khi đọc chương sau → Đặt các đoạn đó trong tầm mắt giúp người đọc dễ theo dõi mạch lập luận xuyên suốt cuốn sách.",
-      "Kết bài: Xét tổng thể, việc giữ sách in nặng hơn việc chỉ dựa vào sự tiện lợi của sách số, vì sách in vẫn có giá trị đối với người thích trải nghiệm đọc trực tiếp, cần sử dụng không phụ thuộc thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa."
+      "Kết bài: Xét tổng thể, việc giữ sách in nặng hơn việc chỉ dựa vào sự tiện lợi của sách số, vì sách in vẫn có giá trị đối với người thích trải nghiệm đọc trực tiếp, cần tiếp cận không cần thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa."
      ]
     },
     "integrated": {

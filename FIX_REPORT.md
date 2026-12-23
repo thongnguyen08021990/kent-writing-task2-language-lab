@@ -1,7 +1,49 @@
 # Language Lab academic-v2 — fix report
 
 Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
-Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) was pushed as `b88af31`; reopen7 integration (confirmation6 samples reopened C18/C19, C25/C26, C28, C31) was pushed as `7856db5`; reopen8 integration (confirmation7 samples reopened C18, C24, C28) was pushed as `87bb821`; confirm9fix integration (confirmation9 samples reopened C18, C24, C25, C28, plus C25+59 to-infinitive scan) was pushed as `f9d1b10`; confirm10fix integration (confirmation10 samples reopened C18, C24, C25/C26, C28) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) was pushed as `b88af31`; reopen7 integration (confirmation6 samples reopened C18/C19, C25/C26, C28, C31) was pushed as `7856db5`; reopen8 integration (confirmation7 samples reopened C18, C24, C28) was pushed as `87bb821`; confirm9fix integration (confirmation9 samples reopened C18, C24, C25, C28, plus C25+59 to-infinitive scan) was pushed as `f9d1b10`; confirm10fix integration (confirmation10 samples reopened C18, C24, C25/C26, C28) was pushed as `4b9afdd`; confirm11fix integration (confirmation11 samples reopened C15, C18, C22, C24, C25/C26/C27) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+
+## Confirm11fix integration (2026-12-23, base `4b9afdd`)
+
+Owner authorisations verbatim: "Xác nhận, cứ xử lý repo Language
+Lab tiếp đi"; "Tao xác nhận"; "Xử lý cho tao xong cái Language
+Lab đi"; "Nâng tiến độ lên"; "Language Lab này quá lâu rồi".
+Confirmation11 samples reopened C15/C18/C22/C24/C25/C26/C27; two
+slices integrated A (C18/C24/C15) -> B (C22/C25/C26/C27), both
+patches applied clean on `4b9afdd`, no anchor conflict, pins
+recounted exact by the slices and verified merged. No merge, no
+deploy.
+
+| Class | Candidates (corpus scan, hand-read) | Fixed | Guard | Residual |
+|---|---|---|---|---|
+| C18 PP-head object label | 163 narrow candidates (prep + article + 1-3 modifiers before object/subject/complement slot) hand-read; 14 true (level x3 de49, task de52, teacher time x2 de75, passage x3 de58-2026, society de11, system x3 de55, message de136-2026), 149 rejected (gerund object, phrasal verb, because/where/whether clause, adjective complement) | 14/14 derivation post-pass in `fullreadRelabel` (phrasal-verb particles excluded); labels object-head 2721->2709, PP-head 3405->3417; rescan 163->149, 0 overreach | 7 true + 2 keep fixtures (take on stage, spending money); label pins recount exact | — |
+| C24 participle hint finite verb | 222 hints with "phân từ" + 104 wide -ed/-en spans hand-read; only moved x2 (de83-2026) wrong | 2/2: finite-verb exclusion only counts auxiliaries in the same clause segment as the span (wh-clause boundary), hint idempotent vs Homes-built rule; participle hints 222->220 | moved + 3 participle-keep fixtures + de83 corpus key | Remaining candidates hand-read true participle/passive/perfect/modifier |
+| C15 device-independent vs Tab 2 | 45 Tab 2 terms with "không phải ..." condition vs model sentence hand-read; only device-independent access wrong (de58-2026 conclusion + same shape de50-2025) | `fix/confirm11_c15.py` (apply + `--check`, wired into check.js): conclusions all layers -> "need device-free access"; Tab 2 de58-2026 term -> device-free access with device-independent access as distinguished near-synonym; "không phụ thuộc thiết bị" 0 in 4 files | confirm11_c15 CHECK OK in check.js | device-independent remains only as distinguished near-synonym |
+| C26 reporting parenthetical final | 20 copies / 7 sentences medial reporting chunk not movable hand-read | 17 copies / 6 sentences movable initial/medial/final, subject comma dropped when parenthetical leaves medial position; final order accepted 17/17, render clean | de59 final accept + render exact fixture | de54-2025 "some people believe," x3 after complement before while kept not movable (final scope ambiguous, minor) |
+| C22 gerund subject coordination cut | Shape scan exactly 1 part (de57-2025 b2s2; de70 false positive PP) | Derivation relabels first chunk role adverbial -> subject_np (chunk copy, no data edit); only original order accepted | de57 role subject_np fixture | — |
+| C25 rather/without severed | 220 rather + 208 without movable parts; governing-clause pool rather 78/65 sentences, without 46/38 hand-read in full | 40 bound groups (adjunct bound to governing because/while/when/if/since/where clause) + bans where governing clause is that-clause / second main clause / just-as / when-who complement / main-VP-swallowing chunk; 46 pool copies kept (main-clause governed, grammatical scope-reattach = minor per CONFIRM9) | de49/de127 fronting reject, de3 bound accept + split reject fixtures | 46 kept scope-reattach minor, not chased |
+| C25+C27 medial subordinate + PP closing comma | 25 orders/20 parts (E2) + 49 orders/38 parts (E3) hand-read; blocking when PP attaches to subordinate clause (de113 for-space et al.) | Medial comma-closed form in UI `movableForm` + checker `renderedTextParts`, derivation adds medial form when part has movable PP, `assembleChunkText` keeps closing comma before PP while subordinate clause open; E2 rescan 1 false positive (de53-2026 original order) | de113 closing-comma render exact fixture | de113 missing opening comma minor; frame-PP sentence-final minor |
+
+Pins recounted exact, no threshold loosened: movable groups
+5,988->5,921, precedence pairs 19,027->18,991, final/initial/
+medial forms 6,122/6,193/3,832 -> 6,095/6,167/3,821; labels
+object-head 2,709 / PP-head 3,417; altOrdersChecked 2,367->2,372;
+cloze 5,125 / answers 9,420, frame slots 23,644, cue entries
+14,610, chips 2,938 unchanged.
+Verification: `node check.js` exit 0 first merged run (log read
+to end, `check.js: OK` + `exit=0`; confirm11_c15 CHECK OK;
+confirm10 C18/C24 corpus guard nmodCoord 37 / hintHeads 13;
+confirm9 + confirm10 C25/C26 guards OK); `node qa/ui-qa.mjs`
+exit 0 at 390/1440 (console clean, no overflow, tab3 exercise,
+de108/de113 pairing, guided, bad-hash; screenshots unchanged,
+report refreshed); mutation suite 59 official — real holes 0
+(I15/I16 check-layer only, declared runtime residual; I17
+superseded by I17b REJECT), fake-valid 9 declared (I10 I11 I12
+I13d I14 I18 I20 I25 I28), C32 mutations 7/7 + 5/5 + 13/13 +
+17/17 = 42/42 rejected in this check run.
+Not merged, not deployed; independent confirmation sample
+(60 Tab3 + 24 alt) and separate Owner approval gate
+merge/deploy.
 
 ## Confirm10fix integration (2026-12-23, base `f9d1b10`)
 

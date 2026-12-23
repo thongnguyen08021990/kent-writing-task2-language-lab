@@ -12398,16 +12398,16 @@
      "source_name": "Cambridge Dictionary (UK)"
     },
     {
-     "term": "device-independent access",
-     "ipa_br": "/dɪˈvaɪs ˌɪndɪˈpendənt ˈækses/",
+     "term": "device-free access",
+     "ipa_br": "/dɪˈvaɪs friː ˈækses/",
      "pos": "noun phrase",
-     "vi": "truy cập không phụ thuộc thiết bị",
-     "near_synonym": "free access",
-     "near_synonym_conditions": "Free access là miễn phí; device-independent nhấn không cần máy/tài khoản.",
-     "example_en": "Print offers device-independent access.",
-     "example_vi": "Sách in đem lại truy cập không phụ thuộc thiết bị.",
+     "vi": "tiếp cận không cần thiết bị",
+     "near_synonym": "device-independent access",
+     "near_synonym_conditions": "Device-independent access là dùng cùng một văn bản trên điện thoại, máy tính bảng hoặc máy tính — vẫn cần một thiết bị nào đó; device-free access là tiếp cận không cần thiết bị nào, như sách in. Free access là miễn phí, không nói về thiết bị.",
+     "example_en": "Printed books offer device-free access on a train or in a village without power.",
+     "example_vi": "Sách in cho phép tiếp cận không cần thiết bị trên tàu hoặc ở nơi không có điện.",
      "usage_kind": "in_sentence",
-     "source_url": "https://dictionary.cambridge.org/dictionary/english/independent",
+     "source_url": "https://dictionary.cambridge.org/dictionary/english/device",
      "source_name": "Cambridge Dictionary (UK)"
     },
     {
@@ -12699,7 +12699,7 @@
     },
     "view_b_stronger": {
      "label": "Quan điểm B mạnh hơn: giữ sách in cho đọc sâu và truy cập độc lập",
-     "position": "Body 1 phía điện tử đối lập; Body 2 đọc sâu, không phụ thuộc thiết bị/tài khoản.",
+     "position": "Body 1 phía điện tử đối lập; Body 2 đọc sâu, không cần thiết bị/tài khoản.",
      "slots": [
       {
        "slot": "intro1",
@@ -12721,7 +12721,7 @@
        "mark": "S2",
        "title": "Lập trường của bài",
        "en": "Although electronic books are convenient, I give greater weight to retaining printed books for sustained reading and access that does not depend on a device or digital account.",
-       "vi": "Dù sách điện tử thuận tiện, tôi vẫn ưu tiên giữ sách in vì chúng hỗ trợ việc đọc tập trung và khả năng tiếp cận không phụ thuộc thiết bị hay tài khoản số.",
+       "vi": "Dù sách điện tử thuận tiện, tôi vẫn ưu tiên giữ sách in vì chúng hỗ trợ việc đọc tập trung và khả năng tiếp cận không cần thiết bị hay tài khoản số.",
        "idea": "Tôi vẫn ưu tiên giữ sách in vì chúng hỗ trợ việc đọc tập trung",
        "words": [
         "sustained reading",
@@ -12871,14 +12871,14 @@
        "section": "conclusion",
        "mark": "S1",
        "title": "Khép lập luận",
-       "en": "On balance, printed books remain valuable for readers who prefer a physical reading experience, need device-independent access or wish to preserve culturally significant editions, even though digital texts are convenient to distribute.",
-       "vi": "Xét tổng thể, sách in vẫn có giá trị đối với người thích trải nghiệm đọc trực tiếp, cần sử dụng không phụ thuộc thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa, dù sách số tiện lợi và dễ phân phối.",
+       "en": "On balance, printed books remain valuable for readers who prefer a physical reading experience, need device-free access or wish to preserve culturally significant editions, even though digital texts are convenient to distribute.",
+       "vi": "Xét tổng thể, sách in vẫn có giá trị đối với người thích trải nghiệm đọc trực tiếp, cần tiếp cận không cần thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa, dù sách số tiện lợi và dễ phân phối.",
        "idea": "Sách in vẫn có giá trị đối với người thích trải nghiệm đọc trực tiếp",
        "words": [
-        "device-independent access",
+        "device-free access",
         "culturally significant"
        ],
-       "structure": "[Nhắc lại lập trường] + [tóm tắt hai body: device-independent access …], không thêm ý mới."
+       "structure": "[Nhắc lại lập trường] + [tóm tắt hai body: device-free access …], không thêm ý mới."
       }
      ],
      "tab3_sentence_structure": [
@@ -12957,14 +12957,14 @@
       {
        "slot": "conclusion",
        "function": "Khép lập luận",
-       "formula": "[Nhắc lại lập trường] + [tóm tắt hai body: device-independent access …], không thêm ý mới.",
-       "example_en": "On balance, printed books remain valuable for readers who prefer a physical reading experience, need device-independent access or wish to preserve culturally significant editions, even though digital texts are convenient to distribute."
+       "formula": "[Nhắc lại lập trường] + [tóm tắt hai body: device-free access …], không thêm ý mới.",
+       "example_en": "On balance, printed books remain valuable for readers who prefer a physical reading experience, need device-free access or wish to preserve culturally significant editions, even though digital texts are convenient to distribute."
       }
      ],
      "tab4_argument_chain": [
       "Body 1: Những người ủng hộ quan điểm đối lập cho rằng sách điện tử mang lại sự tiện lợi → Người đọc có thể mang theo nhiều sách trên một thiết bị → Bản điện tử có thể hữu ích khi độc giả cần tìm nhanh một thông tin cụ thể → Sinh viên ôn môn có thể tìm một thuật ngữ trong sách tham khảo rồi so cách dùng ở vài → Chức năng tìm kiếm giảm thời gian dò tài liệu và chừa thêm thời gian xem nội dung nói gì",
       "Body 2: Tôi coi trọng sách in hơn vì nó có thể hỗ trợ đọc kỹ → Một số người thấy sách giấy thuận tiện hơn cho việc đọc lâu vì định dạng này không đòi hỏi → Sách in có thể giúp người đọc theo một đoạn khó mà không phải chuyển qua lại giữa các ứng → Sinh viên có thể đánh dấu một trang và quay lại phần giải thích trước đó khi đọc chương sau → Đặt các đoạn đó trong tầm mắt giúp người đọc dễ theo dõi mạch lập luận xuyên suốt cuốn sách",
-      "Liên kết hai body: Body 1 phía điện tử đối lập; Body 2 đọc sâu, không phụ thuộc thiết bị/tài khoản.",
+      "Liên kết hai body: Body 1 phía điện tử đối lập; Body 2 đọc sâu, không cần thiết bị/tài khoản.",
       "Kết bài khép lại lập trường ở intro2, không thêm luận điểm mới: Sách in vẫn có giá trị đối với người thích trải nghiệm đọc trực tiếp"
      ]
     },

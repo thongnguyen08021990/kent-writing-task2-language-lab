@@ -312,7 +312,7 @@ function checkAssembly(assembly, en, where) {
       && chunks[positions[1] + 1]?.role === 'main_clause'
     const reopenMedial44 = positions.length
       && positions.every((pos, i) => pos === positions[0] + i)
-      && /^(because|although|even though|even when|even if|whereas|when|while|since|unless|where|so that|before|after|rather than|instead of|without|by|with|in|on|at|for|through|among|during|despite|under|over|between|across|within|upon|against|towards?|to|if|as|once|provided|however|overall|on balance|admittedly|nevertheless|for example|for instance|by contrast|in contrast|more importantly|it is (argued|claimed|believed|suggested|said)|[a-z]+ing|[a-z]+(?:ed|en)\s+by)\b/i
+      && /^(because|although|even though|even when|even if|whereas|when|while|since|unless|where|so that|before|after|rather than|instead of|without|by|with|in|on|at|for|through|among|during|despite|under|over|between|across|within|upon|against|towards?|to|if|as|once|provided|however|overall|on balance|admittedly|nevertheless|for example|for instance|by contrast|in contrast|more importantly|it is (argued|claimed|believed|suggested|said)|(?:some|many|others|critics|supporters|opponents|proponents|advocates|detractors|some people|many people)\s+(?:maintain|argue|claim|contend|assert|believe|say|suggest|hold|stress)|[a-z]+ing|[a-z]+(?:ed|en)\s+by)\b/i
         .test(String(chunks[positions[0]]?.text || '').trim())
       && gids.every(id => {
         const form = (group?.variants || group?.forms)?.[id]
@@ -5097,7 +5097,7 @@ if (overlay) {
   if (multiRecords24 !== 289 || multiParts24 !== 587
       || renderParts24 !== 8592 || movableGroups24 !== 2495
       || mainAdjunctMovable24 !== 426
-      || altOrdersChecked24 !== 2367 // CONFIRM9FIX recount exact (2364->2367: C25 bound so-that+wh/rather+continuation fronting alt orders, net of C25+59 to-complement bans)
+      || altOrdersChecked24 !== 2372 // CONFIRM11 C25/C26 recount exact (2367->2372: reporting parenthetical alt orders + ban/bound rather-without)
       || ratherThanTotal24 !== 184 || conclusions24 !== 308
       || attIn24 !== 2534 || attExp24 !== 706
       || exampleTotal24 !== 3240
@@ -11064,12 +11064,12 @@ assert.equal(deriveRelation({
       // REOPEN C32/C26: pin exact sau derivation (precedence
       // thực base 21310, pin cũ 21308 làm mutation -1 lọt;
       // derivation C26 lọc cặp chạm nhóm movable mới).
-      || counts40.movableGroups40 !== 5988 // CONFIRM10 C25 recount exact (5996-2 bound at-a-time|when -5 ban when hạn định -1 ban gerund subject)
-      || counts40.precedencePairs40 !== 19027 // CONFIRM9 C25+59 recount exact (19147-2-118)
+      || counts40.movableGroups40 !== 5921 // CONFIRM11 C25/C26 recount exact (5988-67 ban/bound rather-without + reporting parenthetical)
+      || counts40.precedencePairs40 !== 18991 // CONFIRM11 C25/C26 recount exact (19027-36)
       || counts40.recordVocab40 < 7376
-      || counts40.finalForms41 !== 6122 // CONFIRM10 C25 recount exact (6128-6)
-      || counts40.initialForms42 !== 6193 // CONFIRM10 C25 recount exact (6199-6)
-      || counts40.medialForms42 !== 3832 // CONFIRM10 C25+C26 recount exact (3790+48-6)
+      || counts40.finalForms41 !== 6095 // CONFIRM11 C25/C26 recount exact (6122-27)
+      || counts40.initialForms42 !== 6167 // CONFIRM11 C25/C26 recount exact (6193-26)
+      || counts40.medialForms42 !== 3821 // CONFIRM11 C25/C26/C27 recount exact (3832-11)
       || counts40.substitutionTests42 < 108
       || counts40.guidedStances42 !== 2
       || counts40.severedCoord41 !== 0
@@ -11078,6 +11078,89 @@ assert.equal(deriveRelation({
     fail(`round40 guards ${JSON.stringify(counts40)}`)
   }
   console.log('round40 guards:', counts40)
+
+  // CONFIRM11 C22/C25/C26/C27 guards (de57/de59-2025,
+  // de49/de127/de3/de113-2026): rather/without cắt khỏi mệnh đề
+  // chi phối không movable độc lập (bound cả cụm hoặc ban),
+  // reporting parenthetical xuống cuối câu được nhận và render
+  // sạch, gerund conjunct chủ ngữ không ghi adverbial, mệnh đề
+  // phụ medial trước PP giữ phẩy đóng.
+  const asm11 = (chunks, movable, precedence = []) => ({
+    chunks: chunks.map(([id, role, text]) => ({ id, role, text })),
+    precedence, movable, equivalent: [] })
+  const mov11 = (id, initial, medial, final) =>
+    ({ ids: [id], variants: { [id]: { initial, medial, final } } })
+  const de49asm11 = asm11([
+    ['c1', 'subject_np', 'Many extreme sports'],
+    ['c2', 'verb_phrase', 'can be'],
+    ['c3', 'complement', 'made substantially safer through professional instruction and modern equipment, just as other risky activities are regulated'],
+    ['c4', 'adverbial', 'rather than prohibited.']],
+    [mov11('c4', 'Rather than prohibited,', 'rather than prohibited,',
+      'rather than prohibited')], [['c1', 'c2'], ['c2', 'c3']])
+  assert(!checkAssemblyOrder(de49asm11,
+    ['c4', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM11 C25 rather than prohibited không đưa lên đầu tách just-as')
+  assert(checkAssemblyOrder(de49asm11,
+    ['c1', 'c2', 'c3', 'c4']).ok,
+    'CONFIRM11 C25 rather than prohibited trật tự gốc được nhận')
+  const de127asm11 = asm11([
+    ['c1', 'subject_np', 'The cost'], ['c2', 'verb_phrase', 'increases'],
+    ['c3', 'complement', 'when a scheme covers people who could pay some or all of their fees'],
+    ['c4', 'adverbial', 'without giving up a university place.']],
+    [mov11('c4', 'Without giving up a university place,',
+      'without giving up a university place,',
+      'without giving up a university place')],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(!checkAssemblyOrder(de127asm11,
+    ['c4', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM11 C25 without giving up không đưa lên đầu dangling')
+  const de3asm11 = asm11([
+    ['c1', 'subject_np', 'Employers'], ['c2', 'verb_phrase', 'can protect'],
+    ['c3', 'complement', 'meal breaks'],
+    ['c4', 'verb_phrase', 'and limit excessive overtime,'],
+    ['c5', 'concession_clause', 'while schools and public-health campaigns can teach practical meal planning'],
+    ['c6', 'adverbial', 'rather than abstract nutrition advice.']],
+    [mov11('c5', 'While schools and public-health campaigns can teach practical meal planning',
+      'while schools and public-health campaigns can teach practical meal planning',
+      'while schools and public-health campaigns can teach practical meal planning'),
+     mov11('c6', 'Rather than abstract nutrition advice,',
+      'rather than abstract nutrition advice,',
+      'rather than abstract nutrition advice')],
+    [['c1', 'c2'], ['c2', 'c3'], ['c3', 'c4']])
+  assert(!checkAssemblyOrder(de3asm11,
+    ['c6', 'c1', 'c2', 'c3', 'c4', 'c5']).ok,
+    'CONFIRM11 C25 rather than advice không tách while đưa lên đầu')
+  assert(checkAssemblyOrder(de3asm11,
+    ['c5', 'c6', 'c1', 'c2', 'c3', 'c4']).ok,
+    'CONFIRM11 C25 while+rather bound đưa cả cụm lên đầu được nhận')
+  const de59asm11 = asm11([
+    ['c1', 'subject_np', 'Film and video,'],
+    ['c2', 'main_clause', 'some maintain,'],
+    ['c3', 'verb_phrase', 'reveal'],
+    ['c4', 'complement', 'past ways of life better than written documents do.']],
+    [], [['c1', 'c2'], ['c2', 'c3'], ['c3', 'c4']])
+  assert(checkAssemblyOrder(de59asm11,
+    ['c1', 'c3', 'c4', 'c2']).ok,
+    'CONFIRM11 C26 reporting parenthetical xuống cuối được nhận')
+  assert.strictEqual(assembleChunkText(
+    ['Film and video,', 'reveal past ways of life better than written documents do.', ', some maintain'],
+    'Film and video, some maintain, reveal past ways of life better than written documents do.'),
+    'Film and video reveal past ways of life better than written documents do, some maintain.',
+    'CONFIRM11 C26 reporting final render bỏ phẩy chủ ngữ')
+  const de57derived11 = deriveMovableAdjuncts(asm11([
+    ['c1', 'adverbial', 'Monitoring pollution,'],
+    ['c2', 'subject_np', 'protecting ecosystems and adapting to climate change'],
+    ['c3', 'verb_phrase', 'can require'],
+    ['c4', 'complement', "technical knowledge and funding beyond a low-income government's capacity."]],
+    [], [['c1', 'c2'], ['c2', 'c3'], ['c3', 'c4']]))
+  assert.strictEqual(de57derived11.chunks[0].role, 'subject_np',
+    'CONFIRM11 C22 gerund conjunct chủ ngữ ghi subject_np')
+  assert.strictEqual(assembleChunkText(
+    ['New households compete', 'if workers arrive before housing and services expand,',
+      'for the same limited space.'],
+    'If workers arrive before housing and services expand, new households compete for the same limited space.'),
+    'New households compete if workers arrive before housing and services expand, for the same limited space.',
+    'CONFIRM11 C27 if medial giữ phẩy đóng trước PP')
 
   // Ca đặt tên round 40 (E/D): slot-label.
   const chip40 = (pattern, en, index = 0) =>
@@ -12555,10 +12638,13 @@ assert.equal(deriveRelation({
     // CONFIRM10 C18 recount: 136 slot diffs hand-read (đầu cụm
     // phối hợp bị nhãn bổ nghĩa: sau giới từ +63, tân ngữ +49,
     // chủ ngữ +24, bổ nghĩa -136; 37 ca shared-head giữ nguyên).
+    // CONFIRM11 C18 recount: 14 slot diffs hand-read (đầu cụm PP
+    // nhãn tân ngữ: tân ngữ đầu cụm -12, sau giới từ +12;
+    // teacher time x2 cụm danh từ tân ngữ -> sau giới từ).
     const expectedLabels46 = {
       'trạng ngữ': 191, 'danh từ đầu cụm chủ ngữ': 3055,
-      'danh từ đầu cụm tân ngữ': 2721, 'danh từ bổ nghĩa': 1477,
-      'danh từ đầu cụm sau giới từ': 3405,
+      'danh từ đầu cụm tân ngữ': 2709, 'danh từ bổ nghĩa': 1477,
+      'danh từ đầu cụm sau giới từ': 3417,
       'tính từ bổ ngữ': 70, 'tính từ bổ nghĩa': 1809,
       'danh từ đầu cụm bổ ngữ': 267,
       'danh từ đầu cụm đồng vị': 3,
@@ -13347,6 +13433,10 @@ for (const [script, args] of [
   // final, fragments-only universe) 335 edits/541 copies +
   // 84 bracket syncs, old cue absent, new copy pins, pool pin.
   ['fix/confirm10_c28.py', ['--check']],
+  // CONFIRM11FIX C15 guards: device-free access ở câu mẫu
+  // 2025 de50 + 2026 de58 mọi lớp (source/overlay/fragments),
+  // device-independent chỉ còn trong điều kiện phân biệt Tab 2.
+  ['fix/confirm11_c15.py', ['--check']],
 ]) {
   try {
     const out = execFileSync('python3', [script, ...args],
@@ -13527,6 +13617,41 @@ assert.match(hint('Focused study gives learners technical depth.','Focused','Tí
 assert.match(hint('Competition for limited rentals force workers to live far away.','limited','Tính từ đứng trước “rentals” trong cụm danh từ của câu mẫu.'),/bổ nghĩa cho “rentals”/,'CONFIRM10 C24 limited rentals head stays')
 assert.match(hint('Reducing repeated tests makes it easier for a small retailer.','repeated','Tính từ đứng trước “tests” trong cụm danh từ của câu mẫu.'),/bổ nghĩa cho “tests”/,'CONFIRM10 C24 repeated tests head stays')
 assert.match(hint('Supervised paid employment combined with study should be available.','Supervised','Tính từ đứng trước “paid employment” trong cụm danh từ của câu mẫu.'),/bổ nghĩa cho “paid employment”/,'CONFIRM10 C24 supervised employment NP stays')
+// CONFIRM11 C18 (de49 level): giới từ + mạo từ + tính từ ngay
+// trước slot thì slot là đầu cụm sau giới từ, không tân ngữ.
+// Quét toàn corpus 731 ứng viên -> 32 hình mạo từ, đọc tay:
+// 14 ca thật sửa, phrasal verb/mệnh đề giữ nguyên.
+assert.equal(label('For example, a selective [nội dung] can set [nội dung] work at a demanding [nội dung] for pupils admitted with [tính từ bổ nghĩa] results, instead of pitching every [nội dung] at the [nội dung] of a [nội dung] range.','For example, a selective school can set mathematics work at a demanding level for pupils admitted with strong results, instead of pitching every lesson at the middle of a wide ability range.',2),'danh từ đầu cụm sau giới từ','CONFIRM11 C18 level at-PP head')
+assert.equal(label('Each [nội dung] interrupts the mental [nội dung] needed for a demanding [nội dung], so repeated checking can slow progress.','Each switch interrupts the mental context needed for a demanding task, so repeated checking can slow progress.',2),'danh từ đầu cụm sau giới từ','CONFIRM11 C18 task for-PP head')
+assert.equal(label('A printed book can make it easier to stay with a demanding [nội dung] without switching between applications.','A printed book can make it easier to stay with a demanding passage without switching between applications.'),'danh từ đầu cụm sau giới từ','CONFIRM11 C18 passage with-PP head')
+assert.equal(label('However, I firmly believe that [nội dung] is indispensable for any functioning modern [nội dung].','However, I firmly believe that taxation is indispensable for any functioning modern society.',1),'danh từ đầu cụm sau giới từ','CONFIRM11 C18 society for-PP head')
+assert.equal(label('Whether the [nội dung] would benefit from a single unified legal [nội dung] or whether each [nội dung] should retain its own laws remains a [nội dung] of debate.','Whether the world would benefit from a single unified legal system or whether each nation should retain its own laws remains a subject of debate.',1),'danh từ đầu cụm sau giới từ','CONFIRM11 C18 system from-PP head')
+assert.equal(label('Independent resources can compensate for the limited individual [nội dung] available in a [nội dung].','Independent resources can compensate for the limited individual teacher time available in a large class.'),'cụm danh từ sau giới từ','CONFIRM11 C18 teacher time for-PP NP')
+assert.equal(label('Someone checking a [nội dung] for a work [nội dung] may also see a [nội dung] sent as a [nội dung].','Someone checking a phone for a work message may also see a headline sent as a notification.',1),'danh từ đầu cụm sau giới từ','CONFIRM11 C18 message for-PP head')
+assert.equal(label('A [nội dung] can take on the first [nội dung] of a [nội dung] when entering an [nội dung] would expose a [nội dung] to danger.','A robot can take on the first stage of a task when entering an area would expose a worker to danger.',1),'danh từ đầu cụm tân ngữ','CONFIRM11 C18 take on stage phrasal object stays')
+assert.equal(label('I disagree with spending government [nội dung] on public art until essential infrastructure is funded.','I disagree with spending government money on public art until essential infrastructure is funded.'),'danh từ đầu cụm tân ngữ','CONFIRM11 C18 spending money gerund object stays')
+// CONFIRM11 C24 (de83 moved): động từ quá khứ hữu hạn của mệnh
+// đề how không phải phân từ bổ nghĩa; trợ động từ mệnh đề chính
+// trước wh-word không chi phối span. Quét 222 hint phân từ +
+// 104 span -ed/-en, đọc tay: chỉ moved x2 sai.
+assert.match(hint('Visitors can see how artistic styles, technologies and ideas moved across borders and can challenge the assumption that cultures developed in isolation.','moved','Phân từ bổ nghĩa đi với “across borders” trong câu mẫu.'),/^Động từ quá khứ/,'CONFIRM11 C24 moved finite verb')
+assert.match(hint('A parent offered a raise may still leave paid employment.','offered','Phân từ bổ nghĩa đi với “a raise” trong câu mẫu.'),/^Phân từ bổ nghĩa/,'CONFIRM11 C24 offered reduced participle stays')
+assert.match(hint('Waste released into a river upstream can reach farms.','released','Phân từ bổ nghĩa đi với “into a river” trong câu mẫu.'),/^Phân từ bổ nghĩa/,'CONFIRM11 C24 released reduced participle stays')
+assert.match(hint('Most offenders released from prison go on to commit further crimes.','released','Phân từ quá khứ bổ nghĩa cho offenders, đi với “from prison” trong câu mẫu.'),/^Phân từ quá khứ bổ nghĩa/,'CONFIRM11 C24 offenders released stays')
+// CONFIRM11 C15 corpus: câu kết printed books dùng device-free
+// access (2025 de50 + 2026 de58), khớp điều kiện Tab 2.
+if (overlay) {
+  for (const key11 of [
+    '2025/de50/view_b_stronger/conclusion/-/conclusion',
+    '2026/de58/view_b_stronger/conclusion/-/conclusion']) {
+    assert.match(overlay.records[key11].corrected.en,
+      /need device-free access/, `CONFIRM11 C15 ${key11}`)
+  }
+  const de83 = overlay.records[
+    '2026/de83/largely_agree/body1/primary/b1s2']
+  assert.match(correctClozeHintVi(de83.cloze, de83.corrected.en),
+    /^Động từ quá khứ/, 'CONFIRM11 C24 de83 corpus hint')
+}
 // Guard toàn corpus CONFIRM10: đúng 37 slot bổ nghĩa + and/or
 // còn lại (shared-head đã đọc tay) và 13 gợi ý compound-head đã
 // sửa nêu đúng đầu cụm; de26 agriculture là đầu cụm sau giới từ.

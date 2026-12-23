@@ -43595,8 +43595,8 @@
           "intro2": {
             "section": "intro",
             "en": "Although electronic books are convenient, I give greater weight to retaining printed books for sustained reading and access that does not depend on a device or digital account.",
-            "vi": "Dù sách điện tử thuận tiện, tôi vẫn ưu tiên giữ sách in vì chúng hỗ trợ việc đọc tập trung và khả năng tiếp cận không phụ thuộc thiết bị hay tài khoản số.",
-            "idea": "Lập trường của bài: Dù sách điện tử thuận tiện, tôi vẫn ưu tiên giữ sách in vì chúng hỗ trợ việc đọc tập trung và khả năng tiếp cận không phụ thuộc thiết bị hay tài khoản số",
+            "vi": "Dù sách điện tử thuận tiện, tôi vẫn ưu tiên giữ sách in vì chúng hỗ trợ việc đọc tập trung và khả năng tiếp cận không cần thiết bị hay tài khoản số.",
+            "idea": "Lập trường của bài: Dù sách điện tử thuận tiện, tôi vẫn ưu tiên giữ sách in vì chúng hỗ trợ việc đọc tập trung và khả năng tiếp cận không cần thiết bị hay tài khoản số",
             "words": [
               "sustained reading",
               "retaining printed books"
@@ -43609,17 +43609,17 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, retaining printed books carries greater weight than relying on digital convenience alone, because printed books remain valuable for readers who prefer a physical reading experience, need device-independent access or wish to preserve culturally significant editions.",
-            "vi": "Xét tổng thể, việc giữ sách in nặng hơn việc chỉ dựa vào sự tiện lợi của sách số, vì sách in vẫn có giá trị đối với người thích trải nghiệm đọc trực tiếp, cần sử dụng không phụ thuộc thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa.",
+            "en": "On balance, retaining printed books carries greater weight than relying on digital convenience alone, because printed books remain valuable for readers who prefer a physical reading experience, need device-free access or wish to preserve culturally significant editions.",
+            "vi": "Xét tổng thể, việc giữ sách in nặng hơn việc chỉ dựa vào sự tiện lợi của sách số, vì sách in vẫn có giá trị đối với người thích trải nghiệm đọc trực tiếp, cần tiếp cận không cần thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa.",
             "idea": "Khép lập luận: Giữ sách in nặng hơn chỉ dựa vào tiện lợi sách số",
             "words": [
               "retaining printed books",
               "greater weight than relying on digital convenience alone",
-              "device-independent access"
+              "device-free access"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, retaining printed books carries greater [nội dung] than relying on digital [nội dung] alone, because printed books remain valuable for readers who prefer a physical reading experience, need device-independent [nội dung] or wish to preserve culturally significant editions."
+            "structure": "On balance, retaining printed books carries greater [nội dung] than relying on digital [nội dung] alone, because printed books remain valuable for readers who prefer a physical reading experience, need device-free [nội dung] or wish to preserve culturally significant editions."
           }
         },
         "route_labels": {

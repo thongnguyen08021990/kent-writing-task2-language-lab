@@ -49097,15 +49097,15 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, printed books still play an important role for readers who prefer a physical reading experience, need device-independent access or wish to preserve culturally significant editions, even though digital texts are convenient to distribute.",
-            "vi": "Xét tổng thể, sách in vẫn đóng vai trò quan trọng đối với người thích trải nghiệm đọc trực tiếp, cần sử dụng không phụ thuộc thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa, dù sách số tiện lợi và dễ phân phối.",
-            "idea": "Khép lập luận: Xét tổng thể, sách in vẫn đóng vai trò quan trọng đối với người thích trải nghiệm đọc trực tiếp, cần sử dụng không phụ thuộc thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa, dù sách số tiện lợi và dễ phân phối",
+            "en": "On balance, printed books still play an important role for readers who prefer a physical reading experience, need device-free access or wish to preserve culturally significant editions, even though digital texts are convenient to distribute.",
+            "vi": "Xét tổng thể, sách in vẫn đóng vai trò quan trọng đối với người thích trải nghiệm đọc trực tiếp, cần tiếp cận không cần thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa, dù sách số tiện lợi và dễ phân phối.",
+            "idea": "Khép lập luận: Xét tổng thể, sách in vẫn đóng vai trò quan trọng đối với người thích trải nghiệm đọc trực tiếp, cần tiếp cận không cần thiết bị hoặc muốn giữ những ấn bản có ý nghĩa văn hóa, dù sách số tiện lợi và dễ phân phối",
             "words": [
-              "device-independent access"
+              "device-free access"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, printed books still play an important [nội dung] for readers who prefer a physical reading experience, need device-independent [nội dung] or wish to preserve culturally significant editions, even though digital texts are convenient to distribute."
+            "structure": "On balance, printed books still play an important [nội dung] for readers who prefer a physical reading experience, need device-free [nội dung] or wish to preserve culturally significant editions, even though digital texts are convenient to distribute."
           }
         },
         "route_labels": {
