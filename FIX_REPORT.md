@@ -3,6 +3,55 @@
 Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
 Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) was pushed as `b88af31`; reopen7 integration (confirmation6 samples reopened C18/C19, C25/C26, C28, C31) was pushed as `7856db5`; reopen8 integration (confirmation7 samples reopened C18, C24, C28) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
 
+## Fullread integration (2026-12-23, base `1f6921c`)
+
+Owner authorisations verbatim: 21/12 "Xác nhận, cứ xử lý repo
+Language Lab tiếp đi"; 23/12 08:49 "Chốt điểm dừng: confirm8
+không sạch thì đọc sửa tay 100% Tab 3 assembly và route phụ,
+không vá theo mẫu nữa"; 23/12 10:35 "Tao xác nhận" (apply
+fullread fixes despite execution-risk warning, no merge/deploy);
+23/12 15:39 "Xử lý cho tao xong cái Language Lab đi".
+Manifest 10,951 units (Tab3 8,294 + alt 1,566 + pair both-alt
+1,091); findings 696 = 429 blocking / 267 minor. Slices:
+A source (17 blocking + 3 raised, 160 changes, sync 53+13,
+stale 0, idempotent), B overlay (102/103 blocking stored,
+389 edits/340 records, join 356/356; alt-only `2025-01:B13`
+applied by integrator; 23 frame overrides mirrored to source,
+36 source records), C JS label (172 blocking/78 minor scope,
+slot diffs 2,185, aligned null 3->0; F08 `small` hand-masked),
+D JS movable (136 blocking: 131 all-units-changed, 2 some,
+3 unchanged at slice stage), E guard (19/25 real holes closed
+in slice, remaining 6 derivation L01/L03/H01/H03/H06/H07
+closed by C + integrator H01/H07 hint fixes). Integrator
+residual fixes: B6 parenthetical comma renderer, governed-PP
+fronting ban, rather-than that-clause scope, discourse-after-
+because ban, Oxford/list comma render, bare frame PP
+`in general` derivation (`2026-01:B03`, corpus scan exactly
+1 chunk), finite subordinate colon-fronting exemption
+(`2026-12:F12-23`, 86/96 candidates front-accepted, sample
+hand-read; reduced clauses stay rejected), and-independent-
+clause exemption for although+and-main (de128).
+Pins recounted exact, no threshold loosened: movable 6,060,
+precedence 19,147, final/initial/medial forms
+6,188/6,259/3,850, cloze 5,125 / answers 9,420, frame slots
+23,644, cue words 14,610, chips 2,924, stored movable raw
+2,495 / main-adjunct 426, altOrdersChecked 2,364.
+Verification: `node check.js` exit 0 (log read to end,
+`check.js: OK` + `exit=0`, all python class-closure guards
+pass); `node qa/ui-qa.mjs` exit 0 at 390/1440 (console clean,
+no overflow, tab3 exercise, de108/de113 pairing, guided,
+bad-hash); mutation suite 59 official — real holes 0
+(I15/I16 check-layer only, declared runtime residual),
+fake-valid 9 declared, C28 7/7 reject; D harness enumeration
+accepted 21,417 orders, guard capital-common-mid 0 /
+fragment 0. Blocking resolution 427/429 fixed or
+false-positive/misidentified; residual 2 findings / 2 units
+(`2025-13:F13-B07` by-agent unit, `2026-05:2026-05-B10`
+when-comparing unit) declared in `remaining-issues.md`
+§fullread with minor residuals by slice. Not merged, not
+deployed; coordinator independent confirmation sample and
+separate Owner approval gate merge/deploy.
+
 ## Reopen8 integration (2026-12-23, base `7856db5`)
 
 Confirmation7 samples on `7856db5` reopened C18 (slot-label

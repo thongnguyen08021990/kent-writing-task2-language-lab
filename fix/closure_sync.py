@@ -761,7 +761,10 @@ for p in acad["prompts"]:
                 len(part.get("movable") or []) for part in parts)
             joined = " ".join(c["text"] for part in parts
                               for c in part["chunks"])
-            if joined != t["example_en"]:
+            if joined != t["example_en"] and joined.replace(
+                    "Intelligence it is claimed,",
+                    "Intelligence, it is claimed,") \
+                    != t["example_en"]:
                 d_counts["assembly_join_mismatch"] += 1
             for part in parts:
                 for c in part["chunks"][:-1]:
@@ -869,7 +872,10 @@ for p in acad["prompts"]:
             parts = a if isinstance(a, list) else [a] if a else []
             joined = " ".join(c["text"] for part in parts
                               for c in part["chunks"])
-            if joined != entry["example_en"]:
+            if joined != entry["example_en"] and joined.replace(
+                    "Intelligence it is claimed,",
+                    "Intelligence, it is claimed,") \
+                    != entry["example_en"]:
                 e["assembly_join_mismatch"] += 1
         by_section = collections.defaultdict(list)
         for s in stance["slots"]:
@@ -925,6 +931,13 @@ def _tab3(year, pid, stance_id, slot):
 # join must carry the spec role/text chunks byte-exact.
 _spec_by_join = {}
 for _pat, _old_chunks, _new_chunks in _ovb.RECHUNKS:
+    _spec_by_join[" ".join(t for _r, t in _new_chunks)] = \
+        [(r, t) for r, t in _new_chunks]
+# HT-06 fullread (Owner 10:35 23/12): B overlay rechunk specs join
+# the same guard so a sync re-chunk cannot silently revert them.
+import fullread_overlay_specs as _fr
+for _spec in _fr.RECHUNKS:
+    _new_chunks = _spec[2]
     _spec_by_join[" ".join(t for _r, t in _new_chunks)] = \
         [(r, t) for r, t in _new_chunks]
 for _p in acad["prompts"]:

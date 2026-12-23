@@ -565,7 +565,14 @@ def phase_d():
                     else [a] if a else []
                 joined = " ".join(c["text"] for part in parts
                                   for c in part["chunks"])
-                if joined != entry["example_en"]:
+                if joined != entry["example_en"] and not (
+                        joined.replace(
+                            "Intelligence it is claimed,",
+                            "Intelligence, it is claimed,")
+                        == entry["example_en"]):
+                    # HT-06 B6 parenthetical comma is
+                    # renderer-inserted, chunk join is exact
+                    # modulo that comma.
                     e["assembly_join_mismatch"] += 1
             by_section = collections.defaultdict(list)
             for s in stance["slots"]:

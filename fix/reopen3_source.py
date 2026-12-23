@@ -89,7 +89,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CUE_EDITS = [
     ("a", "verification support innovation",
      "habits of measurement and verification support innovation",
-     "Those habits of measurement and verification support innovation", 3),
+     "Those habits of measurement and verification support innovation", 2),  # HT-06 recount: one copy cue rewritten in fullread A
     ("a", "philosophy develop critical thinking",
      "literature, history, and philosophy develop critical thinking",
      "Subjects such as literature, history, and philosophy develop", 4),
@@ -257,24 +257,24 @@ IDEA_EDITS = [
 
 # Post-fix hand-read reject-pool pins (candidate generators on alt
 # routes, unique EN+cue / EN+idea). Filled from archive pipeline run.
-POOL_PINS = {
+POOL_PINS = {  # HT-06 fullread recount exact after A source cue/EN edits
     "a_noun_baseverb": 24,
     "a_adverb_final": 2,
-    "a_noun_baseverb_anywhere": 75,
-    "a_before_coordination": 104,  # REOPEN5: agree to report catches >> and allow
+    "a_noun_baseverb_anywhere": 77,
+    "a_before_coordination": 104,
     "b_as_frame": 2,
     "b_as_frame_broad": 10,
-    "b_complement_adjacent": 14,  # REOPEN7 recount: de48 alt cue "makes healthy options understandable" enters pool, complement inside cue, hand-read complete
+    "b_complement_adjacent": 14,
     "b_complement_clause": 5,
     "b_adj_head": 27,
     "b_call_name_label": 11,
-    "b_consider_deem_judge": 14,
-    "b_comparative_no_frame": 111,
+    "b_consider_deem_judge": 15,
+    "b_comparative_no_frame": 110,
     "c_comma_list": 226,
     "c_short_no_comma": 75,
 }
 ALT_RECORDS = 8318
-ALT_CUES = 11809
+ALT_CUES = 11817  # HT-06 fullread recount exact
 
 
 def load(year):

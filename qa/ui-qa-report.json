@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:39069/index.html",
+  "base": "http://127.0.0.1:36707/index.html",
   "shots": {
     "390-tab1-paraphrase.png": {
       "innerWidth": 390,
@@ -56,7 +56,7 @@
     "390-tab3-structure.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 5969,
+      "scrollHeight": 5998,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -108,7 +108,7 @@
     "390-tab3-exercise.png": {
       "innerWidth": 390,
       "scrollWidth": 390,
-      "scrollHeight": 6078,
+      "scrollHeight": 6106,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -213,7 +213,7 @@
     "1440-tab3-structure.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 3996,
+      "scrollHeight": 4024,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -265,7 +265,7 @@
     "1440-tab3-exercise.png": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
-      "scrollHeight": 4055,
+      "scrollHeight": 4083,
       "hOverflow": false,
       "overflowEls": [],
       "hash": "#2025/de1/view_a_stronger/primary/primary/structure/body1",
@@ -533,7 +533,7 @@
         "g7_9_alt",
         "g7_9_alt"
       ],
-      "notice": "Không ghép “Thay thế — chăm sóc người đang mắc bệnh là nghĩa vụ đạo đức và xã hội cơ bản” ở Body 1 với “Chính — điều trị không thể bị bỏ bê, vì người đã bệnh cần trợ giúp ngay bây giờ” ở Body 2 vì cả hai đều nói về chăm sóc và điều trị người đang bệnh, bài sẽ thiếu lập luận vì sao khuyến khích lối sống lành mạnh quan trọng hơn. Đã chuyển Body 2 sang “Thay thế — chương trình dinh dưỡng và vận động có bằng chứng tốt có thể giảm một phần gánh nặng bệnh tật và những đợt điều trị có thể tránh được”.",
+      "notice": "Không ghép “Thay thế — phòng ngừa nhận phần lớn hơn, năng lực điều trị bệnh không tránh được vẫn được bảo vệ” ở Body 1 với “Chính — điều trị không thể bị bỏ bê, vì người đã bệnh cần trợ giúp ngay bây giờ” ở Body 2 vì cả hai đều nói về chăm sóc và điều trị người đang bệnh, bài sẽ thiếu lập luận vì sao khuyến khích lối sống lành mạnh quan trọng hơn. Đã chuyển Body 2 sang “Thay thế — chương trình dinh dưỡng và vận động có bằng chứng tốt có thể giảm một phần gánh nặng bệnh tật và những đợt điều trị có thể tránh được”.",
       "guidance": "Cách ghép hai thân bài: dùng hướng Chính ở cả hai thân bài, hoặc mở đầu bằng hướng Thay thế nhượng bộ ở thân bài 1 (chăm sóc người đang bệnh là nghĩa vụ đạo đức và xã hội) rồi dùng hướng Thay thế ở thân bài 2 (chương trình dinh dưỡng và vận động giảm gánh nặng bệnh tật). Tránh ghép hướng Thay thế ở thân bài 1 với hướng Chính ở thân bài 2, vì cả hai đều nói về điều trị người đang bệnh và bài sẽ thiếu lập luận vì sao khuyến khích lối sống lành mạnh quan trọng hơn.",
       "guidanceHidden": false,
       "body2Disabled": [

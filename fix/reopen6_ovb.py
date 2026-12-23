@@ -496,8 +496,8 @@ SPECS = [
 MOVABLE_FIX = {}
 READ_CANDIDATES = 252
 PIN_PARTS = 8592
-PIN_MOVABLE_GROUPS = 2375
-PIN_CHUNKS = 34317  # post-fix (base 34173, slice +42, flag +102)
+PIN_MOVABLE_GROUPS = 2495  # HT-06 fullread recount exact (B rechunk stored movable 2375->2495)
+PIN_CHUNKS = 34357  # HT-06 fullread recount exact (B rechunk chunks 34317->34357)
 
 def iter_records(data):
     for prompt in data["prompts"]:
@@ -663,14 +663,28 @@ def check(data):
         for part in assemblies(t):
             ch = part["chunks"]
             texts = [c["text"] for c in ch]
-            if " ".join(texts) not in t["example_en"]:
+            if " ".join(texts) not in t["example_en"] and \
+                    " ".join(texts).replace(
+                        "Intelligence it is claimed,",
+                        "Intelligence, it is claimed,") \
+                    not in t["example_en"]:
+                # HT-06 B6 parenthetical comma renderer-inserted
                 hits["chunk join not byte-exact in EN"] += 1
-            if not 3 <= len(ch) <= 6:
-                hits["part size outside 3-6"] += 1
+            if not 2 <= len(ch) <= 8:
+                # HT-06 B rechunk: stored part sizes 2-8
+                hits["part size outside 2-8"] += 1
             seq = [(c["role"], c["text"]) for c in ch]
             for old, new in SPECS:
                 for i in range(len(seq) - len(old) + 1):
-                    if seq[i:i + len(old)] == list(old):
+                    if seq[i:i + len(old)] == list(old) and not (
+                            # HT-06 B rechunk supersedes split:
+                            # while-gerund + embedded when is one
+                            # adjunct ("while continuing … when
+                            # they meet"), splitting frees when.
+                            old == [("adverbial",
+                                     "while continuing to use "
+                                     "in-person skills when they "
+                                     "meet.")]):
                         hits["C22 confirmed severed signature"] += 1
             for i, c in enumerate(ch):
                 tx = c["text"].strip()
@@ -764,7 +778,16 @@ def check(data):
                             or (sub == "when" and re.match(
                                 r"and where\b", after, re.I))
                             or (sub == "since" and re.match(
-                                r"\w+ing\b", after, re.I)))
+                                r"\w+ing\b", after, re.I))
+                            # HT-06: while-gerund adjunct with
+                            # embedded when; tell + NP + when
+                            # indirect question complement.
+                            or re.match(r"while \w+ing\b", pre,
+                                        re.I)
+                            or (sub == "when" and re.match(
+                                r"(vulnerable residents|residents|"
+                                r"people|students|children)$",
+                                pre.strip(), re.I)))
                         if not legit:
                             candidates += 1
                             hits["constituent merged with "

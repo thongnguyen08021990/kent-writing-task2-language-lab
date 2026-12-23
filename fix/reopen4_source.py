@@ -189,15 +189,15 @@ CUE_EDITS = [
 
 # Post-fix hand-read reject-pool pins (candidate generators on alt
 # routes, unique EN+cue): count + sha256 of sorted "EN\tcue" lines.
-POOL_PINS = {
-    "sub_in_last6": (209, "8fcfb182f38cb3754b8e31c02532533d6bb115af73e64a91b78ff36edcf7b380"),  # REOPEN7 recount 208 (4 completed relative-NP cues enter); REOPEN8 recount 209: completed cues "return to a public promise months after it was first announced" + "tell readers where incidents are concentrated" enter, hand-read complete, completed "misinterpret a question until the teacher asks them to explain..." leaves
-    "sub_broad": (93, "96eeffa05a3ba0af74085d1530206aa91edb985bd0db7dcc4d6bcc874cddbdc8"),  # REOPEN8 recount: completed until-cue leaves pool (see sub_in_last6)
+POOL_PINS = {  # HT-06 fullread recount exact after A source cue/EN edits
+    "sub_in_last6": (217, "76ab50e806a4c3897c5c44e44b7e3653180106b0fea34216a654edee2267e008"),
+    "sub_broad": (96, "731bd2e4a2b29c2d08f6e1fa86e1177ea7ba6e04649e7b1a8424f44fb04d75ac"),
     "ing_frame": (30, "75fb5429c4b6b5295c0393b14d341aed896ed081af9ac8bbf75d0f47abaff52e"),
-    "frame_any": (195, "91c4b770657e862e07104552e5e5ce630d2e3903f463931e4b00bd41540b776f"),  # REOPEN7 recount: completed make-frame cues + de48 EN rewrite net +1, hand-read complete
-    "object_cut": (219, "55df557589be5264d238b08311eddffe499f7f6649b9614bd9e4ad5a52adfc26"),
+    "frame_any": (195, "91c4b770657e862e07104552e5e5ce630d2e3903f463931e4b00bd41540b776f"),
+    "object_cut": (220, "e5aef221944e7d9ff1d9c3e1cfba54f0f95241bc1f0d16f76ad35180e5214ff6"),
 }
 ALT_RECORDS = 8318
-ALT_CUES = 11809
+ALT_CUES = 11817  # HT-06 fullread recount exact
 
 
 def load(year):

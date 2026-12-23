@@ -12523,7 +12523,7 @@
               "idea": "Một ngôn ngữ quốc tế dùng rộng rãi làm giảm chi phí giao tiếp trong thương",
               "words": [
                 "widely shared international language",
-                "communication"
+                "communication costs"
               ],
               "structure": "A widely shared international language reduces communication [NP] in [NP], [NP], [NP] and [NP]."
             },
@@ -12728,7 +12728,7 @@
               "idea": "Một ngôn ngữ quốc tế dùng rộng rãi làm giảm chi phí giao tiếp trong thương",
               "words": [
                 "widely shared international language",
-                "communication"
+                "communication costs"
               ],
               "structure": "Admittedly, a widely shared international language reduces communication [NP] in [NP], [NP], [NP] and [NP]."
             },
@@ -15062,8 +15062,7 @@
               "vi": "Mức trả thêm tồn tại vì ít tài xế sẵn sàng làm những giờ đó, nên giờ làm thêm của tài xế lấp khoảng trống mà nếu không đơn hàng sẽ không được giao.",
               "idea": "Mức trả thêm tồn tại",
               "words": [
-                "extra work",
-                "fills a gap"
+                "extra work"
               ],
               "structure": "[NP] exists because [NP] are [NP] at those [NP], so [NP] extra work fills a gap that would [NP] leave [NP] undelivered."
             },
@@ -15459,7 +15458,7 @@
               "idea": "Rời lực lượng lao động sẽ khiến khó chi trả các khoản đó hơn",
               "words": [
                 "Leaving the workforce",
-                "harder to meet"
+                "those bills harder to meet"
               ],
               "structure": "Leaving the workforce would make those [NP] harder to meet as [NP] are used [NP]."
             },
@@ -15804,7 +15803,7 @@
               "idea": "Rời lực lượng lao động sẽ khiến khó chi trả các khoản đó hơn",
               "words": [
                 "Leaving the workforce",
-                "harder to meet"
+                "those bills harder to meet"
               ],
               "structure": "Leaving the workforce would make those [NP] harder to meet as [NP] are used [NP]."
             },

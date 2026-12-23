@@ -494,7 +494,7 @@ SPECS = [
 # overlap; see docstring). Fixed = record instances rechunked.
 READ_CANDIDATES = 700
 PIN_PARTS = 8592
-PIN_MOVABLE_GROUPS = 2375
+PIN_MOVABLE_GROUPS = 2495  # HT-06 fullread recount exact (B rechunk stored movable 2375->2495)
 
 
 def iter_records(data):
@@ -630,7 +630,12 @@ def check(data):
     for prompt, stance_id, stance, t in iter_records(data):
         for part in assemblies(t):
             texts = [c["text"] for c in part["chunks"]]
-            if " ".join(texts) not in t["example_en"]:
+            if " ".join(texts) not in t["example_en"] and \
+                    " ".join(texts).replace(
+                        "Intelligence it is claimed,",
+                        "Intelligence, it is claimed,") \
+                    not in t["example_en"]:
+                # HT-06 B6 parenthetical comma renderer-inserted
                 hits["chunk join not byte-exact in EN"] += 1
             for old, new in SPECS:
                 for i in range(len(texts) - len(old) + 1):

@@ -529,12 +529,15 @@ SPECS = [
       "remove tone of voice, facial expression and pauses, so "
       "people who rely on them get little practice in reading the "
       "signals that guide a real conversation."],
+     # HT-06 fullread B rechunk supersedes: complement split
+     # from the so-main-clause (was one merged complement).
      [("subject_np", "Text messages"),
       ("verb_phrase", "remove"),
       ("complement",
-       "tone of voice, facial expression and pauses, so people "
-       "who rely on them get little practice in reading the "
-       "signals that guide a real conversation.")]),
+       "tone of voice, facial expression and pauses,"),
+      ("main_clause",
+       "so people who rely on them get little practice in "
+       "reading the signals that guide a real conversation.")]),
     ("S2",
      ["These", "harms", "are greatest"],
      [("subject_np", "These harms"),
@@ -594,9 +597,10 @@ SPECS = [
      [("subject_np", "Text exchanges"),
       ("verb_phrase", "usually remove"),
       ("complement",
-       "tone of voice and facial expressions, so people who rely "
-       "on them get little practice in reading the signals that "
-       "guide a live conversation.")]),
+       "tone of voice and facial expressions,"),
+      ("main_clause",
+       "so people who rely on them get little practice in "
+       "reading the signals that guide a live conversation.")]),
     ("S2",
      ["Every case", "prevented", "also saves treatment,"],
      [("subject_np", "Every case prevented"),
@@ -911,7 +915,14 @@ def check(data):
         for part in assemblies(t):
             chunks = part["chunks"]
             texts = [c["text"] for c in chunks]
-            if " ".join(texts) not in en:
+            joined = " ".join(texts)
+            # HT-06 B6: subject chunk carries no comma;
+            # renderer inserts parenthetical comma pair
+            # ("Intelligence, it is claimed, is…").
+            if joined not in en and not (
+                    joined.replace(
+                        "Intelligence it is claimed,",
+                        "Intelligence, it is claimed,") == en):
                 hits["join not byte-exact in EN"] += 1
             for i, txt in enumerate(texts):
                 for si in BY_FIRST.get(txt, []):

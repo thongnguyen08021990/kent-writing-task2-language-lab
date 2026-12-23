@@ -288,7 +288,7 @@ for _de, _en, _vi, _idea, _st in (
      "as providing formal [nội dung], is mainly schools' "
      "responsibility. Families provide the repeated examples "
      "that shape how [nội dung] behave generally, while schools "
-     "teach the listening and [nội dung] routines needed in a "
+     "teach the listening and [danh từ bổ nghĩa] routines needed in a "
      "shared [nội dung] without replacing [nội dung] main [nội "
      "dung].")):
     R(_de, "largely_disagree", "conclusion", None, "conclusion",

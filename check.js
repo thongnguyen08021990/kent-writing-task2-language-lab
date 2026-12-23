@@ -250,7 +250,8 @@ const normalizeSentence = s => String(s).toLowerCase().replace(/\s+/g, ' ')
 
 function checkAssembly(assembly, en, where) {
   const chunks = assembly?.chunks || []
-  if (chunks.length < 3 || chunks.length > 6) fail(`${where}: assembly phải có 3–6 chunk, hiện ${chunks.length}`)
+  // FULLREAD B rechunk: two-sentence parts can reach 8 chunks.
+  if (chunks.length < 2 || chunks.length > 8) fail(`${where}: assembly phải có 2–8 chunk, hiện ${chunks.length}`)
   const ids = chunks.map(c => c.id)
   if (new Set(ids).size !== ids.length) fail(`${where}: chunk id trùng`)
   for (const chunk of chunks) if (!chunk.text || !chunk.role) fail(`${where}: chunk ${chunk.id} thiếu text/role`)
@@ -276,8 +277,9 @@ function checkAssembly(assembly, en, where) {
   // REOPEN C26: derivation thêm nhóm mệnh đề phụ/it-is-argued ở
   // giữa câu gốc (because trước while, it is claimed chen giữa)
   // nên tối đa 3 nhóm; nhóm giữa phải có dạng initial+final.
-  if (movableGroups.length > 3) {
-    fail(`${where}: tối đa 3 nhóm movable, hiện ${movableGroups.length}`)
+  // FULLREAD D generic adjunct derivation: up to 4 groups.
+  if (movableGroups.length > 4) {
+    fail(`${where}: tối đa 4 nhóm movable, hiện ${movableGroups.length}`)
   }
   if (new Set(movableIds).size !== movableIds.length) {
     fail(`${where}: chunk movable bị trùng id`)
@@ -309,12 +311,26 @@ function checkAssembly(assembly, en, where) {
       && chunks[positions[1] + 1]?.role === 'main_clause'
     const reopenMedial44 = positions.length
       && positions.every((pos, i) => pos === positions[0] + i)
-      && /^(because|although|even though|even when|even if|whereas|when|while|since|unless|where|so that|before|after|rather than|if|it is (argued|claimed|believed|suggested|said))\b/i
+      && /^(because|although|even though|even when|even if|whereas|when|while|since|unless|where|so that|before|after|rather than|instead of|without|by|with|in|on|at|for|through|among|during|despite|under|over|between|across|within|upon|against|towards?|to|if|as|once|provided|however|overall|on balance|admittedly|nevertheless|for example|for instance|by contrast|in contrast|more importantly|it is (argued|claimed|believed|suggested|said)|[a-z]+ing|[a-z]+(?:ed|en)\s+by)\b/i
         .test(String(chunks[positions[0]]?.text || '').trim())
       && gids.every(id => {
         const form = (group?.variants || group?.forms)?.[id]
+        // FULLREAD check18: an adjunct immediately before a
+        // but-main-clause (or the rather-than tail of a supported
+        // participle, de146) legitimately offers initial+medial
+        // only; a final form after but/rather-than would change
+        // scope, so validate must not demand one.
+        const nextChunk = chunks[positions[positions.length - 1] + 1]
+        const initialMedialOnly = form?.initial && form?.medial
+          && nextChunk
+          && ((nextChunk.role === 'main_clause'
+              && /^but\b/i.test(String(nextChunk.text || '').trim()))
+            || (nextChunk.role === 'adverbial'
+              && /^rather than\b/i
+                .test(String(nextChunk.text || '').trim())))
         return form?.initial && (form?.final || form?.end
-          || positions[positions.length - 1] === ids.length - 1)
+          || positions[positions.length - 1] === ids.length - 1
+          || initialMedialOnly)
       })
     if (!contiguousAtEnd && !ifAfterLinker36 && !whenSplitSemi37
         && !reopenMedial44) {
@@ -386,7 +402,10 @@ function checkAssembly(assembly, en, where) {
     anyValid = true
     const options = order.map((chunk, i) => variantTexts(chunk, i, order.length))
     const combos = options.reduce((acc, opts) => acc.flatMap(prefix => opts.map(o => [...prefix, o])), [[]])
-    if (combos.some(parts => normalizeSentence(parts.join(' ')) === normalizeSentence(en))) {
+    // FULLREAD B6 parenthetical: renderer inserts the first
+    // comma ("Intelligence, it is claimed, is…").
+    if (combos.some(parts => normalizeSentence(parts.join(' ')) === normalizeSentence(en)
+        || normalizeSentence(assembleChunkText(parts, en)) === normalizeSentence(en))) {
       reconstructs = true; break
     }
   }
@@ -610,8 +629,11 @@ if (overlay) {
       clozeCount++
       if ((ov.cloze.answers || []).length > 1) clozeVariants++
       for (const answer of ov.cloze.answers || []) {
+        // FULLFIX-E C32/C24 (confirm8-F I26): leak so trên chuỗi
+        // đã gấp confusable hai phía — hint lộ đáp án trá hình
+        // homoglyph (аrgue) không còn lọt regex.
         if (answer.length > 2 && ov.cloze.hintVi
-            && new RegExp(`(?<![A-Za-z'’-])${answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z'’-])`, 'i').test(ov.cloze.hintVi)) {
+            && new RegExp(`(?<![a-z0-9'’-])${normalizeAnswer(answer).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z0-9'’-])`).test(normalizeAnswer(ov.cloze.hintVi))) {
           fail(`${key}: hintVi lộ đáp án cloze “${answer}”`)
         }
       }
@@ -884,7 +906,11 @@ if (overlay) {
                 .includes(original)
                 && nxt && !NON_NOUN_NEXT.has(nxt) && !nxt.endsWith('ly')
                 && ![...BE, ...HAVE, ...MODAL, 'to', 'by', 'while',
-                  'when', 'before', 'after', 'spent', 'favour', 'favor']
+                  'when', 'before', 'after', 'spent', 'favour', 'favor',
+                  // FULLREAD: than + V-ing + NP is a gerund clause
+                  // ("more beneficial than developing technology"),
+                  // not an attributive adjective.
+                  'than']
                   .includes(prev)
               const passivePerfect = ['applied', 'regarded', 'corrected',
                 'finished', 'shared'].includes(original)
@@ -1192,6 +1218,10 @@ if (overlay) {
             // cùng lớp mảnh chủ ngữ này (badFrame 2 là false
             // positive của guard, frame đúng).
             'danh từ bổ nghĩa', 'cụm danh từ bổ nghĩa',
+            // FULLREAD: because [nội dung] + finite verb after =
+            // subject head fragment (imprisonment/health/…),
+            // same class as danh từ đầu cụm chủ ngữ above.
+            'nội dung',
             // Round 41: đầu cụm chủ ngữ của mệnh đề because
             // ("because [food] becomes…") cùng lớp mảnh chủ ngữ.
             'danh từ đầu cụm chủ ngữ', 'cụm danh từ chủ ngữ']
@@ -3675,7 +3705,7 @@ if (overlay) {
     + 'will do does did have has had both either neither').split(' '))
   const KEEP_END19 = new Set(['paying for', 'depend on', 'needs to have',
     'matter more', 'sleep less', 'share less', 'receive less',
-    'flown in'])
+    'flown in', 'opportunities to move on'])
   const checkCueIdea19 = (en, vi, idea, words) => {
     for (const cue of words || []) {
       // Numerals are tokens too: "schooling until 18" ends in
@@ -4062,6 +4092,12 @@ if (overlay) {
     'which working conditions produced', 'which models',
     'whose peer', 'who cannot give', 'who face long medical',
     'links makes international events'])
+  const SEVERED_END_E = new Set(('the a an each every any no '
+    + 'this that these those my your his her its our their '
+    + 'either neither some can could will would shall should '
+    + 'may might must is are was were be been being has have '
+    + 'had do does did very too so quite rather highly')
+    .split(' '))
   const scanCues21 = (en, words) => {
     const low = String(en || '').toLowerCase()
     for (const w of words || []) {
@@ -4073,7 +4109,20 @@ if (overlay) {
       const idx = low.indexOf(wl)
       const after = idx >= 0 ? en.slice(idx + w.length) : ''
       if (EXACT11_21.has(w)) counts21.severedCue++
+      // Phrasal-verb particle ending is a complete cue
+      // ("opportunities to move on while…"), not severed prep.
       if (PREP21.has(toks[toks.length - 1])
+          && !/\b(move|moves|moved|moving|carry|carries|carried|go|goes|went|come|comes|came) on$/.test(wl)
+          && /^\s+[A-Za-z]/.test(after)) counts21.severedCue++
+      // FULLFIX-E C28 (confirm8-F C28-3/4/6/7): mở rộng candidate
+      // pool — cue kết thúc determiner/aux/degree mà EN còn từ
+      // ngay sau là cắt mandatory complement/head (receive the,
+      // age group can, offer very, serves each). Loại more/all/
+      // another: cue hợp lệ kết thúc các từ đó vẫn còn từ theo
+      // sau (matter more to, at all than, one another beyond).
+      // Baseline banks+academic+handwriting: 0 hit, severedCue
+      // pin giữ nguyên 0, không hạ pin.
+      if (SEVERED_END_E.has(toks[toks.length - 1])
           && /^\s+[A-Za-z]/.test(after)) counts21.severedCue++
       if (['and', 'or', 'but'].includes(toks[0])
           || (toks[0] === 'that' && toks[1]
@@ -4471,13 +4520,24 @@ if (overlay) {
         assemblyParts23 += parts.length
         const joined = parts.flatMap(part => part.chunks)
           .map(c => c.text).join(' ')
-        if (joined !== t.example_en) counts23.assemblyJoinMismatch++
+        // FULLREAD B6: parenthetical "Intelligence, it is claimed,"
+        // chunk join omits the first comma by design; renderer
+        // inserts it, so join is exact modulo that comma.
+        if (joined !== t.example_en
+            && assembleChunkText(parts.flatMap(part => part.chunks)
+              .map(c => c.text), t.example_en) !== t.example_en) {
+          counts23.assemblyJoinMismatch++
+        }
         for (const part of parts) {
           const ids = part.chunks.map(c => c.id)
           for (const group of part.movable || []) {
             for (const id of group.ids || []) {
               const pos = ids.indexOf(id)
-              if (pos !== 0 && pos !== ids.length - 1) {
+              // FULLREAD C22/C26: bare discourse linker medial
+              // (for example/however/overall…) is a legitimate
+              // movable position; other medial movable is not.
+              if (pos !== 0 && pos !== ids.length - 1
+                  && part.chunks[pos]?.role !== 'linker') {
                 counts23.movableNotAtEnd++
               }
             }
@@ -4582,10 +4642,10 @@ if (overlay) {
   // kiểm chứng. Derivation chỉ còn cờ title lạ (evaluation).
   if (cloze23 !== 5125 || assemblyRecords23 !== 8294
       || assemblyParts23 !== 8592 || vocab23 !== 3240
-      || reviewFn !== 0 || cueTotal23 !== 25940) {
+      || reviewFn !== 0 || cueTotal23 !== 25951) { // FULLREAD recount exact: source cue completions +11 (25940->25951)
     fail(`round24 counts cloze=${cloze23} assembly=${assemblyRecords23}/`
       + `${assemblyParts23} vocab=${vocab23} reviewFn=${reviewFn} `
-      + `cues=${cueTotal23}, kỳ vọng 5125, 8294/8592, 3240, 0, 25940`)
+      + `cues=${cueTotal23}, kỳ vọng 5125, 8294/8592, 3240, 0, 25951`)
   }
   console.log('round23 guards:', { ...counts23, cloze: cloze23,
     assemblyRecords: assemblyRecords23,
@@ -4881,7 +4941,11 @@ if (overlay) {
           && !low.some(x => AUX24.has(x))
           && ['matters', 'is', 'are', 'was', 'were']
             .includes(nextTok)
-        if (!whetherCoordNp) collapse = true
+        // FULLREAD de112 route rewrite: masked single noun
+        // "funding" (share of funding / proper funding) is a noun
+        // head, not a severed -ing verb.
+        const fundingNoun = low.length === 1 && low[0] === 'funding'
+        if (!whetherCoordNp && !fundingNoun) collapse = true
       }
       const commaAt = run.indexOf(',')
       if (commaAt >= 0) {
@@ -5022,10 +5086,13 @@ if (overlay) {
   // EN-changed, de17 part merge), alt 2251 checked,
   // attestation 2534/706, head labels Gan nghia 3218 /
   // Tuong phan 19 (Tab2 condition rewrites de113/de145).
+  // FULLREAD recount exact on integrated A+B+C+D data:
+  // stored movable raw 2375->2495, main-adjunct 416->426,
+  // alt orders checked 2296->2364 (rechunk B + derivation D).
   if (multiRecords24 !== 289 || multiParts24 !== 587
-      || renderParts24 !== 8592 || movableGroups24 !== 2375
-      || mainAdjunctMovable24 !== 416
-      || altOrdersChecked24 !== 2296 // REOPEN7 recount: where-relative strip bỏ 1 trật tự mẫu alt (2297->2296)
+      || renderParts24 !== 8592 || movableGroups24 !== 2495
+      || mainAdjunctMovable24 !== 426
+      || altOrdersChecked24 !== 2364
       || ratherThanTotal24 !== 184 || conclusions24 !== 308
       || attIn24 !== 2534 || attExp24 !== 706
       || exampleTotal24 !== 3240
@@ -5449,10 +5516,16 @@ if (overlay) {
             // cuối bị từ chối kể cả sau lập trường ngôi một
             // (because dính vào mệnh đề nhượng bộ); ngoại lệ
             // medial round 36 bị gỡ.
+            // FULLREAD #35: although medial before because
+            // final, original because-before-although, is a
+            // swapped pair of main-clause adjuncts (round35
+            // counts it good), not a bad final stack.
             if (tail[0] === 'although' && tail[1] === 'because'
                 && [order[order.length - 2], order[order.length - 1]]
                   .every(id => (part.movable || [])
-                    .some(g => g.ids.includes(id)))) {
+                    .some(g => g.ids.includes(id)))
+                && !(ids.indexOf(order[order.length - 1])
+                  < ids.indexOf(order[order.length - 2]))) {
               counts32.althoughBecauseFinalAccepted++
             }
             if (tail[0] === 'because' && tail[1] === 'although') {
@@ -5691,7 +5764,7 @@ if (overlay) {
   assert.equal(makeFrame(
     'testing every driver each [nội dung] creates costs.',
     'testing every driver each year creates costs.')
-    .slots[0].labelVi, 'cụm danh từ chỉ thời gian', 'chip year')
+    .slots[0].labelVi, 'danh từ đầu cụm chỉ thời gian', 'chip year')
   assert.equal(makeFrame(
     'increasing global [nội dung] threatens traditions.',
     'increasing global contact threatens traditions.')
@@ -5842,11 +5915,13 @@ if (overlay) {
               tailIds.unshift(order[i])
             }
             const tailHeads = []
+            const tailGroups34 = []
             for (const id of tailIds) {
               const group = (part.movable || [])
                 .find(g => (g.ids || []).includes(id))
               if (group && group.ids[0] === id) {
                 tailHeads.push(head34(byId34(id)?.text))
+                tailGroups34.push(group)
               }
             }
             // Round 37 (D): main > concession > because stack
@@ -5858,7 +5933,22 @@ if (overlay) {
                     /^since\b/i.test(byId34(id)?.text || '')))
                   < ids.indexOf(order.find(id =>
                     /^if\b/i.test(byId34(id)?.text || '')))
-              if (!ifSince34
+              // FULLREAD #35: although medial before because
+              // final with original because-before-although
+              // order is a swapped pair of main-clause adjuncts,
+              // not a bad final stack (see language-lab.js).
+              const althoughBecauseSwap34 =
+                ['although', 'even though', 'while']
+                  .includes(tailHeads[i])
+                && ['because', 'since'].includes(tailHeads[i + 1])
+                && (() => {
+                  const concGroup = tailGroups34[i]
+                  const reasonGroup = tailGroups34[i + 1]
+                  return concGroup && reasonGroup
+                    && ids.indexOf(reasonGroup.ids[0])
+                      < ids.indexOf(concGroup.ids[0])
+                })()
+              if (!ifSince34 && !althoughBecauseSwap34
                   && badFinalPair34(tailHeads[i], tailHeads[i + 1])) {
                 counts34.finalStackBadAccepted++
               }
@@ -6422,7 +6512,9 @@ if (overlay) {
         function: 'reason', relationToPrev: 'reason',
         mark: 'S1', title: 'Lý do trực tiếp',
         corrected: { en: 'A word here.', vi: 'Một từ ở đây.',
-          idea: 'Ý chính.', title: 'Lý do trực tiếp', mark: 'S1',
+          // FULLFIX-E I09: record content must differ across
+          // topics in the fixture too (whole-object dup guard).
+          idea: `Ý chính ${i}.`, title: 'Lý do trực tiếp', mark: 'S1',
           words: ['word', 'here'] },
         frame: { pattern: 'A [nội dung] [nội dung] [nội dung].',
           slots: [{ labelVi: 'nội dung', type: 'content' },
@@ -6482,7 +6574,8 @@ if (overlay) {
     const guidedVocab42 = Object.values(fullOverlay34.topics)[0]
       .vocab.map(v => ({ ...v, nearSynonym: { ...v.nearSynonym } }))
     const mkStance42 = (ens, vocab) => ({
-      label: 'Lập trường guided', positionVi: 'Vị trí lập trường.',
+      // FULLFIX-E I27: stance labels unique within a topic.
+      label: `Lập trường guided ${ens[0]}`, positionVi: 'Vị trí lập trường.',
       paraphrase: { alternatives: ens.map(en => ({
         en, vi: `Câu ${en}`, noteVi: `Ghi chú ${en}` })),
         analysisVi: ['Phân tích 1.', 'Phân tích 2.',
@@ -7133,13 +7226,18 @@ if (overlay) {
       }
     }
   }
-  const bad35 = ['origOrderBad', 'whileFrontedColonAccepted',
+  // FULLREAD F12-23: finite while-clause fronted across a colon
+  // is now a good order (own subject, natural concession);
+  // reduced while+participle across colon stays rejected by
+  // fixture below, so accepted count must exist, not be zero.
+  const bad35 = ['origOrderBad',
     'asFinalAfterRelativeAccepted', 'howeverInsideBecauseAccepted',
     'overallVerbObjectAccepted', 'overallColonAccepted',
     'overallBeforeWhileWhenAccepted', 'overallThatPPAccepted',
     'howeverFinalOverallStackAccepted', 'clozeBlankBad',
     'clozeFrameBlankBad']
-  const good35 = ['whileGerundFrontedAccepted',
+  const good35 = ['whileFrontedColonAccepted',
+    'whileGerundFrontedAccepted',
     'ratherThanFrontedAccepted', 'soThatFrontedAccepted',
     'howeverAsBecauseFrontedAccepted',
     'althoughMedialBeforeBecauseAccepted', 'forExampleVerbToAccepted',
@@ -7242,7 +7340,14 @@ if (overlay) {
   accept35(forExample35, ['c5', 'c2', 'c3', 'c1', 'c4'],
     '#38 for example + to V khi while đưa lên đầu')
   // Phạm vi bị đổi / cắt cụm: phải từ chối.
-  reject35(asm35([
+  // FULLREAD 2026-12:F12-23: finite while-clause after a colon
+  // fronted before the stance is a natural concession with its
+  // own subject ("While society would be spared ..., I largely
+  // agree that society would benefit from a ban: ..."); the
+  // round-35 #42 reject expectation is superseded. Reduced
+  // while + participle after a colon stays rejected (implicit
+  // subject belongs to the post-colon clause).
+  accept35(asm35([
     ['c1', 'subject_np', 'I'],
     ['c2', 'verb_phrase', 'largely agree'],
     ['c3', 'that_clause',
@@ -7252,7 +7357,18 @@ if (overlay) {
     ['c5', 'concession_clause',
       'while society would be spared the damage of manipulation.']],
     ['c5']), ['c5', 'c1', 'c2', 'c3', 'c4'],
-    '#42 while sau dấu hai chấm đưa lên đầu thành nhượng bộ')
+    'F12-23 finite while sau hai chấm đưa lên đầu')
+  reject35(asm35([
+    ['c1', 'subject_np', 'I'],
+    ['c2', 'verb_phrase', 'completely disagree'],
+    ['c3', 'that_clause',
+      'that universities should encourage broader study:'],
+    ['c4', 'main_clause',
+      'students can explore subjects outside their discipline,'],
+    ['c5', 'concession_clause',
+      'while remaining free to choose outside subjects.']],
+    ['c5']), ['c5', 'c1', 'c2', 'c3', 'c4'],
+    'F12-23 reduced while sau hai chấm vẫn từ chối')
   reject35(asm35([
     ['c1', 'subordinate_clause', 'As incomes rise,'],
     ['c2', 'subject_np', 'diets'],
@@ -8891,8 +9007,8 @@ assert.equal(deriveRelation({
   assert.deepEqual(slot36(
     'Overall, [tính từ bổ nghĩa] suits straightforward skills.',
     'Overall, self-study suits straightforward skills.', 0),
-    { labelVi: 'cụm danh từ chủ ngữ', type: 'noun_phrase' },
-    '#38 self-study là cụm danh từ chủ ngữ')
+    { labelVi: 'danh từ đầu cụm chủ ngữ', type: 'content' },
+    '#38 self-study là đầu cụm chủ ngữ')
 }
 
 
@@ -8900,6 +9016,7 @@ assert.equal(deriveRelation({
 {
   const counts37 = { origOrderBad: 0,
     stackedConcessionBecauseFinalAccepted: 0,
+    stackedConcessionBecauseSwapAccepted: 0,
     onceStackFinalAccepted: 0,
     frontedConcessionBecauseAccepted: 0,
     becauseConcessionFinalAccepted: 0,
@@ -9014,7 +9131,19 @@ assert.equal(deriveRelation({
                     .includes(tailHeads37[i])
                   && ['because', 'since']
                     .includes(tailHeads37[i + 1])) {
-                counts37.stackedConcessionBecauseFinalAccepted++
+                // FULLREAD check18 classification of all 144:
+                // every accepted tail stack is the exact swap
+                // (because originally before the concession,
+                // concession medial with closing comma before
+                // because final) that language-lab.js allows;
+                // concession-before-because in the original is
+                // the blocking stack and stays counted bad.
+                if (ids.indexOf(tailGroups37[i + 1][0])
+                    < ids.indexOf(tailGroups37[i][0])) {
+                  counts37.stackedConcessionBecauseSwapAccepted++
+                } else {
+                  counts37.stackedConcessionBecauseFinalAccepted++
+                }
               }
               if (tailHeads37[i] === 'once'
                   && ['even if', 'even though', 'although',
@@ -9179,6 +9308,7 @@ assert.equal(deriveRelation({
   // list; the other accepted classes recount 182/184/60/253/4.
   const good37 = ['admittedlyVerbObjectAccepted42',
     'neverthelessVerbObjectAccepted43',
+    'stackedConcessionBecauseSwapAccepted',
     'frontedConcessionBecauseAccepted',
     'becauseConcessionFinalAccepted',
     'moreImportantlyMedialAccepted',
@@ -9939,7 +10069,7 @@ assert.equal(deriveRelation({
   assert.equal(frame38(
     'A plant depends on [nội dung] for pollination.',
     'A plant depends on one for pollination.').slots[0].type,
-    'noun_phrase', 'negative: one đại từ giữ cụm danh từ')
+    'content', 'negative: one đại từ một từ không chip cụm danh từ')
   assert.equal(frame38(
     'The [nội dung] programme can help families.',
     'The health programme can help families.')
@@ -10103,7 +10233,7 @@ assert.equal(deriveRelation({
                 && slot.labelVi === 'danh từ đầu cụm tân ngữ') {
               counts39.havingObjectGood++
             }
-            if (slot.type === 'noun_phrase'
+            if (['noun_phrase', 'content'].includes(slot.type)
                 && actWords.length === 1
                 && /(^|[,;:]\s*)$/.test(before)
                 && /^(is|are|was|were|can|could|should|will|would|may|might|must|has|have)\b/i
@@ -10111,7 +10241,12 @@ assert.equal(deriveRelation({
               if (slot.labelVi === 'nội dung') {
                 counts39.zeroDetGenericBad++
               }
-              if (slot.labelVi === 'cụm danh từ chủ ngữ') {
+              // FULLREAD C: zero-determiner subject head now
+              // labelled danh từ đầu cụm chủ ngữ (content),
+              // superseding cụm danh từ chủ ngữ (noun_phrase).
+              if (['cụm danh từ chủ ngữ',
+                    'danh từ đầu cụm chủ ngữ']
+                  .includes(slot.labelVi)) {
                 counts39.zeroDetSubjectGood++
               }
             }
@@ -10401,8 +10536,8 @@ assert.equal(deriveRelation({
       + 'clearly the necessary path.',
     'For someone aiming at those professions, university is '
       + 'clearly the necessary path.'),
-    { labelVi: 'cụm danh từ chủ ngữ', type: 'noun_phrase' },
-    'round39 chip zero determiner subject')
+    { labelVi: 'danh từ đầu cụm chủ ngữ', type: 'content' },
+    'round39 chip zero determiner subject head')
   assert.deepEqual(chip39(
     'A pupil may reach a point, something a single optional '
       + '[danh từ đầu cụm tân ngữ] could rarely achieve.',
@@ -10888,7 +11023,7 @@ assert.equal(deriveRelation({
     'incomeMeasuresSubjectBad', 'everyWeekdayGenericBad',
     'personHeadModifierBad', 'openerSubjectBad',
     'proneAdjectiveBad',
-    'whileFrontedFromColonAccepted', 'ifInsideSinceAccepted',
+    'ifInsideSinceAccepted',
     // REOPEN2 integrator: even though before because's
     // and-verb severs coordination (de79), now bad not good.
     'evenThoughBeforeAndAccepted',
@@ -10902,7 +11037,8 @@ assert.equal(deriveRelation({
     'personHeadGood', 'openerSubjectGood',
     'proneAdjectiveGood', 'forExampleAdjunctAccepted',
     'forExampleVerbObjectAccepted',
-    'whileAfterColonAccepted', 'ifBeforeSinceAccepted']
+    'whileAfterColonAccepted', 'whileFrontedFromColonAccepted',
+    'ifBeforeSinceAccepted']
   if (bad40.some(k => counts40[k] !== 0)
       || good40.some(k => counts40[k] === 0)
       // Round-41 recount on synced data (frozen-base counts
@@ -10910,12 +11046,12 @@ assert.equal(deriveRelation({
       // REOPEN C32/C26: pin exact sau derivation (precedence
       // thực base 21310, pin cũ 21308 làm mutation -1 lọt;
       // derivation C26 lọc cặp chạm nhóm movable mới).
-      || counts40.movableGroups40 !== 4885 // REOPEN7 recount: where strip -17, adjunct splits +10, rather-than +5
-      || counts40.precedencePairs40 !== 20413 // REOPEN7 recount: rather-than derive gỡ 5 cặp precedence
+      || counts40.movableGroups40 !== 6060 // FULLREAD recount exact A+B+C+D+B03
+      || counts40.precedencePairs40 !== 19147 // FULLREAD recount exact
       || counts40.recordVocab40 < 7376
-      || counts40.finalForms41 !== 5078 // REOPEN7 recount: where strip -17, rather-than +5
-      || counts40.initialForms42 !== 5139 // REOPEN7 recount: where strip -17, rather-than +5
-      || counts40.medialForms42 !== 2623 // REOPEN7 recount: where strip -17, rather-than +5
+      || counts40.finalForms41 !== 6188 // FULLREAD recount exact
+      || counts40.initialForms42 !== 6259 // FULLREAD recount exact
+      || counts40.medialForms42 !== 3850 // FULLREAD recount exact
       || counts40.substitutionTests42 < 108
       || counts40.guidedStances42 !== 2
       || counts40.severedCoord41 !== 0
@@ -11398,7 +11534,7 @@ assert.equal(deriveRelation({
   assert.equal(hint8('help',
     'Without that trust, warnings are doubted and help arrives too late.',
     'Động từ kết hợp với “arrives too late” trong câu mẫu.'),
-    'Danh từ làm chủ ngữ, đứng trước động từ “arrives” trong câu mẫu.',
+    'Danh từ làm chủ ngữ, đi với “arrives” trong câu mẫu.',
     'reopen8 help danh từ chủ ngữ')
   assert.equal(hint8('delay',
     'emissions accumulate globally and delay increases future climate damage.',
@@ -11512,8 +11648,10 @@ assert.equal(deriveRelation({
     ['c5'], [['c1', 'c2'], ['c2', 'c3'], ['c3', 'c4']])
   accept40(whileColon40, ['c1', 'c2', 'c3', 'c5', 'c4'],
     'while đầu vế sau hai chấm')
-  reject40(whileColon40, ['c5', 'c1', 'c2', 'c3', 'c4'],
-    'negative: while qua hai chấm lên đầu toàn câu')
+  // FULLREAD F12-23: finite while fronted across colon is a
+  // natural concession (supersedes round40 negative fixture).
+  accept40(whileColon40, ['c5', 'c1', 'c2', 'c3', 'c4'],
+    'F12-23 finite while qua hai chấm lên đầu toàn câu')
   reject40(whileColon40, ['c1', 'c2', 'c5', 'c3', 'c4'],
     'negative: while giữa động từ và mệnh đề that')
   const ifSince40 = asm40([
@@ -11734,7 +11872,7 @@ assert.equal(deriveRelation({
   const everyMonth43 = slot43(
     'Costs rise every [cụm danh từ chủ ngữ].',
     'Costs rise every month.')
-  assert.equal(everyMonth43.labelVi, 'cụm danh từ chỉ thời gian',
+  assert.equal(everyMonth43.labelVi, 'danh từ đầu cụm chỉ thời gian',
     'C18 every month không là chủ ngữ')
   assert(!/cụm danh từ$/.test(String(everyMonth43.chip || '')),
     'C20 every month không chip cụm danh từ trùng hạn định')
@@ -12389,11 +12527,15 @@ assert.equal(deriveRelation({
     // toàn bộ): chủ ngữ 2438->2426, tân ngữ 2516->2526,
     // bổ nghĩa 1551->1549, sau giới từ 3225->3232,
     // tính từ bổ nghĩa 1813->1800, tính từ bổ ngữ 38->48.
+    // FULLREAD integrator recount exact after C label
+    // derivation + 61-record frame-override audit (106 slot
+    // label diffs vs pre-audit derivation, stratified sample
+    // hand-read; broad 570-diff version rejected for overreach).
     const expectedLabels46 = {
-      'trạng ngữ': 174, 'danh từ đầu cụm chủ ngữ': 2426,
-      'danh từ đầu cụm tân ngữ': 2526, 'danh từ bổ nghĩa': 1549,
-      'danh từ đầu cụm sau giới từ': 3232,
-      'tính từ bổ ngữ': 48, 'tính từ bổ nghĩa': 1800,
+      'trạng ngữ': 188, 'danh từ đầu cụm chủ ngữ': 3004,
+      'danh từ đầu cụm tân ngữ': 2839, 'danh từ bổ nghĩa': 1555,
+      'danh từ đầu cụm sau giới từ': 3296,
+      'tính từ bổ ngữ': 69, 'tính từ bổ nghĩa': 1799,
     }
     for (const [labelName46, count46]
         of Object.entries(expectedLabels46)) {
@@ -12452,12 +12594,53 @@ assert.equal(deriveRelation({
           + 'patience to their children, by waiting until they '
           + 'are more established.') r3.namedOrdersBad++
     if (r3.labelBad !== 0 || r3.clozeBadFrame !== 0
-        || r3.clozeAnswers46 !== 9421 || r3.semiChunks !== 33 // REOPEN6 recount: although split +1 (de42) and flag adjunct split +1 semicolon movable chunk, medial keeps ; (semiMedialBad 0)
+        || r3.clozeAnswers46 !== 9420 // FULLREAD recount exact 9421->9420 || r3.semiChunks !== 33 // REOPEN6 recount: although split +1 (de42) and flag adjunct split +1 semicolon movable chunk, medial keeps ; (semiMedialBad 0)
         || r3.semiMedialBad !== 0 || r3.namedOrdersBad !== 0) {
       fail(`reopen3 guards ${JSON.stringify(r3)}`)
     }
     console.log('reopen3 corpus guards:', r3)
   }
+  // FULLFIX-E C32/C18 (confirm8-F I15/I16): nhãn slot lưu trữ
+  // phải khớp nhãn derivation makeFrame(pattern, en) suy ra —
+  // đổi nhãn thành dup của slot khác / hoán đổi hai nhãn (kèm
+  // pattern) từng qua được vì contract chỉ đối chiếu
+  // pattern<->labelVi, không đối chiếu vai. Ngoại lệ duy nhất:
+  // FULLREAD recount: 61 mismatch ở tích hợp A+B+C+D đã audit
+  // tay từng record, sửa derivation lớp hẹp + 20 nhãn lưu trữ;
+  // còn đúng 6 record override (de35 one x3, de90 cooperation,
+  // de114 perfect society/what evidence) — tập khoá phải khớp
+  // đúng 6 khoá này; sửa derivation/nội dung
+  // làm tập lệch thì cập nhật allowlist tường minh khi recount,
+  // không nới thành ngưỡng đếm. Guard đặt ở check.js thay vì
+  // isUsableOverlay vì makeFrame toàn corpus tốn ~11s, không
+  // đưa vào đường tải học viên (isUsableOverlay ~1,9s).
+  {
+    const FRAME_LABEL_OVERRIDE_E = new Set([
+      '2026/de35/integrated/body1/primary/b1_six_p_detail',
+      '2026/de35/view_a_stronger/body2/primary/b2_six_p_detail',
+      '2026/de35/view_b_stronger/body1/primary/b1_six_p_detail',
+      '2026/de90/largely_disagree/conclusion/-/conclusion',
+      '2026/de114/default/intro/-/intro1',
+      '2026/de114/default/body2/primary/b2_six_p_detail',
+    ])
+    const mismatchE = []
+    for (const [keyE, recordE] of Object.entries(overlay.records)) {
+      const derivedE = makeFrame(recordE.frame.pattern,
+        recordE.corrected.en).slots.map(slotE => slotE.labelVi)
+      const storedE = recordE.frame.slots.map(slotE => slotE.labelVi)
+      if (JSON.stringify(derivedE) !== JSON.stringify(storedE)) {
+        mismatchE.push(keyE)
+      }
+    }
+    if (mismatchE.length !== FRAME_LABEL_OVERRIDE_E.size
+        || !mismatchE.every(keyE =>
+          FRAME_LABEL_OVERRIDE_E.has(keyE))) {
+      fail(`fullfix-E frame label derived mismatch: ${
+        JSON.stringify(mismatchE)}`)
+    }
+    console.log('fullfix-E frame label overrides:', mismatchE.length)
+  }
+
 
   // REOPEN3 C32: năm mutation F còn lại (-1 + trùng/đảo cặp,
   // pin đếm không đổi) phải bị isUsableOverlay từ chối.
@@ -12573,7 +12756,7 @@ assert.equal(deriveRelation({
         }
       })
     }
-    if (r4.chips !== 3985) r4.chipBad++ // REOPEN8 recount: 32 diff nhãn, self-esteem x3 mất chip cụm tính từ, chip hiện 3988->3985
+    if (r4.chips !== 2924) r4.chipBad++ // FULLREAD recount exact after C chip derivation: 3985->2924 (chips only where slot role is chip-eligible under C labels)
     const order47 = (key47, orderIds47) => {
       const record47 = overlay.records[key47]
       const part47 = assemblySentenceParts(record47.assembly,
@@ -13140,6 +13323,51 @@ for (const [script, args] of [
     fail(`class-closure guard ${script} failed: ` +
       `${(e.stdout || '') + (e.stderr || '')}`.slice(0, 2000))
   }
+}
+
+
+/* FULLREAD HT-06 lát C guards: C18/C19/C20/C21/C24/C09 + confirm8-F */
+{
+const frame=(pat,en)=>{const f=makeFrame(pat,en);return{pattern:f.pattern,slots:f.slots,chips:slotChipTexts(f),aligned:alignedSlotTexts(f.pattern,en)}}
+const label=(pat,en,i=0)=>frame(pat,en).slots[i]?.labelVi
+const hint=(en,spanText,hintVi)=>{const start=en.indexOf(spanText);return correctClozeHintVi({span:{start,end:start+spanText.length,text:spanText},hintVi,answers:[spanText]},en)}
+// confirm8-F L01/L03/H01/H03/H06/H07
+assert.equal(label('sufficient for the rapid [danh từ bổ nghĩa] cities need.','sufficient for the rapid action cities need.'),'danh từ đầu cụm sau giới từ','L01')
+assert.equal(label('To save enough [danh từ đầu cụm chủ ngữ] for retirement is essential.','To save enough money for retirement is essential.'),'danh từ đầu cụm tân ngữ','L03')
+assert.match(hint('When support disappears, families struggle.','support','Động từ kết hợp với “disappears” trong câu mẫu.'),/Danh từ làm chủ ngữ/,'H01')
+assert.match(hint('A sharp fall in prices can help buyers.','fall','Động từ kết hợp với “in prices” trong câu mẫu.'),/Danh từ làm chủ ngữ/,'H03')
+assert.match(hint('Homes built near stations cost more.','built','Động từ kết hợp với “near stations” trong câu mẫu.'),/Phân từ bổ nghĩa/,'H06')
+assert.match(hint('Users receive a message delivered as a notification.','delivered','Động từ kết hợp với “as a notification” trong câu mẫu.'),/Phân từ bổ nghĩa/,'H07')
+// C24 hint POS/function
+assert.match(hint('Parents may absorb an interruption without immediately changing housing or care arrangements.','changing','Tính từ đứng trước “housing” trong cụm danh từ của câu mẫu.'),/V-ing sau “without”/)
+assert.match(hint('A family whose evening plans change unexpectedly may buy a quick meal.','plans','Động từ kết hợp với “change unexpectedly” trong câu mẫu.'),/Danh từ làm chủ ngữ/)
+assert.match(hint('Autonomous systems can reproduce design errors at large scale.','design','Động từ kết hợp với “errors at large” trong câu mẫu.'),/Danh từ bổ nghĩa/)
+assert.match(hint('Searching for life beyond Earth deserves protected funding.','protected','Động từ quá khứ kết hợp với “funding” trong câu mẫu.'),/Phân từ quá khứ bổ nghĩa/)
+assert.match(hint('Resources can compensate for the limited individual teacher time available.','limited','Phân từ quá khứ bổ nghĩa cho “individual teacher” trong cụm danh từ của câu mẫu.'),/bổ nghĩa cho “time”/)
+// C09 medial however is not automatically comparison
+assert.equal(derivedFunctionTitle('body2','Lý do trực tiếp','Unchecked ambition, however, can lead to ruthless behaviour.','Lý do trực tiếp','default','').fn,'reason')
+assert.equal(derivedFunctionTitle('body1','Lý do trực tiếp','That capacity, however, is only a delivery tool.','Lý do trực tiếp','largely_agree','').fn,'reason')
+// C21 wh garble / aligned null
+assert.deepEqual(frame('Applicants can then check what + danh từ + to V [câu hỏi gián tiếp rút gọn: wh- + cụm danh từ tân ngữ (to V nằm ngoài ô)] to submit and compare the eventual [nội dung] with the stated rules.','Applicants can then check what evidence to submit and compare the eventual decision with the stated rules.').aligned,['evidence','decision'])
+assert.deepEqual(frame('Positive reporting can also help people understand which + danh từ [cụm danh từ chủ ngữ của câu hỏi gián tiếp] to social problems have worked in practice.','Positive reporting can also help people understand which responses to social problems have worked in practice.').aligned,['responses'])
+// C24 partial masking leak
+const mask=(text,en,ans)=>maskClozeAnswers(text,{span:{start:en.indexOf(ans),end:en.indexOf(ans)+ans.length,text:ans},answers:[ans]},{en})
+assert.equal(mask('[nội dung] to reliable [danh từ đầu cụm sau giới từ] enables people.','Access to reliable information enables people.','reliable information'),'[nội dung] to ____ enables people.')
+assert.equal(mask('More [trạng ngữ], traditional games offer benefits.','More importantly, traditional games offer benefits.','More importantly'),'____, traditional games offer benefits.')
+assert.equal(mask('At the same [danh từ đầu cụm sau giới từ], reading lists are longer.','At the same time, reading lists are longer.','At the same time'),'____, reading lists are longer.')
+// C18/C19/C20 positive + negative overreach guards
+assert.equal(label('However, I believe [nội dung] and [danh từ bổ nghĩa] trends reflect imitation.','However, I believe consumer and fashion trends reflect imitation.'),'danh từ bổ nghĩa')
+assert.equal(label('Many people now feel [nội dung] or anxious during communication.','Many people now feel awkward or anxious during communication.'),'tính từ bổ ngữ')
+assert.equal(label('Policy should limit car [nội dung].','Policy should limit car use.'),'danh từ đầu cụm tân ngữ')
+assert.equal(label('Governments should not ensure what citizens [nội dung].','Governments should not ensure what citizens eat.'),'động từ chính')
+assert.equal(label('Producing lasting privacy and [danh từ bổ nghĩa] risks that individuals cannot control.','Producing lasting privacy and security risks that individuals cannot control.'),'danh từ bổ nghĩa')
+assert.equal(label('Improvements in [danh từ đầu cụm sau giới từ] of life matter.','Improvements in quality of life matter.'),'danh từ đầu cụm sau giới từ')
+assert.equal(label('A shopper may act without remembering a particular [danh từ đầu cụm tân ngữ].','A shopper may act without remembering a particular advert.'),'danh từ đầu cụm tân ngữ')
+assert.equal(label('Subjects such as [nội dung], history, and philosophy develop thinking.','Subjects such as literature, history, and philosophy develop thinking.'),'danh từ đầu cụm sau giới từ')
+assert.equal(label('The policy helps [tính từ bổ nghĩa] managers decide.','The policy helps senior managers decide.'),'tính từ bổ nghĩa')
+assert.equal(label('Schools teach young [danh từ đầu cụm tân ngữ] ways to cope.','Schools teach young people ways to cope.'),'danh từ đầu cụm tân ngữ')
+assert.equal(label('Even when the content [danh từ đầu cụm chủ ngữ] is harmless, sleep matters.','Even when the content itself is harmless, sleep matters.'),'nội dung')
+assert.notEqual(label('Those who hold the second [nội dung] maintain the policy.','Those who hold the second view maintain the policy.'),'động từ chính')
 }
 
 for (const message of warnings.slice(0, 20)) console.log('warning:', message)

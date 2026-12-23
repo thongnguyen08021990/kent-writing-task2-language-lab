@@ -130,15 +130,15 @@ CUE_EDITS = [
 
 # Post-fix hand-read reject-pool pins (candidate generators on
 # alt+primary, unique EN+cue): count + sha256 of sorted lines.
-POOL_PINS = {
-    "g1_gerund_particle_next": (57, "d069f4c9b9acf6463a44c568bd1400104b25210f787258532616a38551e94344"),
+POOL_PINS = {  # HT-06 fullread recount exact after A source cue/EN edits
+    "g1_gerund_particle_next": (56, "bc6aedd38a22d54af0b4e4d1a48be40d3e242f06d980e04c6d481a0da460767c"),
     "p1_prep_gerund_end": (10, "29c1a019255b981e953a078c98c03071a31f65711ffcb96336a4658f32bdb235"),
-    "p2_gerund_particle_end": (3, "6536267c79881b9c03e10b9aa0d6bcca236d21feda45ce4483f0281710480ece"),
-    "p3_prep_gerund_inside": (28, "f2d3e8c19b13e35f60d8c4fa37b2ebbaf94108e0cd6e73c4e813ad0337bcae30"),
-    "g3_gerund_object_next": (18, "04bdb694818dfa9bd12238f0b88a5ec0e83aa4a0d0f89bac6b60b5ec77f7beef"),
+    "p2_gerund_particle_end": (4, "9d53384cad49cb19e75df96c1c8f3c33a71d87f0c2a5ae48b7fe300dc7f192b6"),
+    "p3_prep_gerund_inside": (29, "5416d5f03210e75935c57f382022cad19b142251307228b0f03bc579c9b32973"),
+    "g3_gerund_object_next": (20, "b7eabfcd8c9ba0ae01cae5e0243f8da834946e92cdce87081948b6d935a9e1d7"),
 }
 TOTAL_RECORDS = 14374
-TOTAL_CUES = 22253
+TOTAL_CUES = 22264  # HT-06 fullread recount exact
 
 PART = {"through", "with", "for", "on", "in", "into", "over",
         "about", "across", "under", "around", "beyond", "against",

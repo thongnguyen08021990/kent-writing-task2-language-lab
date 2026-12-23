@@ -17,6 +17,7 @@ Kết quả máy đọc: `ui-qa-report.json`. Ảnh full-page trong thư mục n
 
 ## Kết quả
 
+- Chạy lại 2026-12-23 trên dữ liệu/code fullread (HT-06, base `1f6921c`): `node qa/ui-qa.mjs` exit 0 ở 390/1440px, không tràn ngang, console sạch (`consoleErrors: []`), tab3 exercise OK cả 2 bề rộng, de108 + de113 pairing locks/guidance OK, guided de1 positive/negative OK cả 2 bề rộng, bad-hash token dài/malformed percent/extra parts ở 390 overflow 0; 5 ảnh + `ui-qa-report.json` cập nhật (tab3 structure/exercise 390/1440, de113 pairing 390). Số fullread (`node check.js` exit 0): overlay 8,294 records; cloze 5,125, answers 9,420; assembly 8,592 parts; pins movable 6,060 / precedence 19,147 / forms 6,188+6,259+3,850 / frame slots 23,644 / cue words 14,610 / chips 2,924 / altOrdersChecked 2,364.
 - Chạy lại 2026-12-21 trên dữ liệu/code ở vòng 32: `node qa/ui-qa.mjs`
   exit 0, 14/14 ảnh đã chụp lại (refresh), không tràn ngang
   (scrollWidth = innerWidth, 0 phần tử vượt viewport), không notice lỗi,

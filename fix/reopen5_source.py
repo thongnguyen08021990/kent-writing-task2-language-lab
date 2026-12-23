@@ -134,7 +134,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # (class, old cue, new cue, EN anchor, pinned source copies of new)
 CUE_EDITS = [
     ("a", "A television", "A television report",
-     "A television report may repeat", 2),
+     "A television report may repeat", 0),  # HT-06 recount: cue rewritten in fullread A/B, old form absent
     ("a", "analytical ability to compare the long-term",
      "analytical ability to compare the long-term trade-offs",
      "compare the long-term trade-offs of competing investments", 1),
@@ -221,19 +221,19 @@ CUE_EDITS = [
 
 # Post-fix hand-read reject-pool pins (candidate generators on alt
 # routes, unique EN+cue): count + sha256 of sorted "EN\tcue" lines.
-POOL_PINS = {
-    "a_content_next": (480, "a6180a33f9cc68e1dad18a1dd9c3c8e9dda7bead6ed2247a3690f54bd25a7880"),  # REOPEN6 recount: completed cue "find a relevant section without working through every page" >> manually, hand-read complete
-    "a_ambig_next": (97, "65b00bf7c67f2cbee48110a281e401785a08dbd07c952d45f1da7bfe62643302"),
-    "a_more_next": (56, "4bdc8813e18e189a6b1c18a1aba5518bdcc3adea933c586e177f0edab074a057"),
+POOL_PINS = {  # HT-06 fullread recount exact after A source cue/EN edits
+    "a_content_next": (470, "6154d4f9cc653eec8be655b1213e0d64a697e1658e7897955dbbf5ad439abe8e"),
+    "a_ambig_next": (96, "744d37418598df7c72949b9bf4cee89f3b34e77a7bcfd279bf4a9dd7272192a6"),
+    "a_more_next": (55, "a536eeba943692f1255d28d925a9597ca7c6f653c9016258e361dc4565312bee"),
     "b_turn_convert_transform": (18, "8f2d5d9f8b70ac770c493e54a90326c76848269641c36fb88228062512a09aba"),
     "c_true_particle": (11, "b97909ef26bc0ca32b820de766bbd28dcd6df0c97c04eb0a7fd5553bf715d243"),
-    "c_verb_particle": (66, "f5bb97c2c27da598d81cac47a0e34d6746e8a8360dd0a8455c8786ac10ee96c6"),  # REOPEN6 recount: same completed cue leaves pool (through now inside cue)
+    "c_verb_particle": (66, "f5bb97c2c27da598d81cac47a0e34d6746e8a8360dd0a8455c8786ac10ee96c6"),
     "c_particle_prep": (2, "4defbd14ceae2f383e041fbc9a51ab1c24a6cb5744acc2c663b23ceb69e1155c"),
-    "d_give_offer_show": (78, "fa0e28faab87bc3ecfc9b1544800c3a5eee711b27bf46736c7b9b58c64fc7c75"),  # REOPEN7 recount: completed cue "give a pupil the same ear for sounds" enters pool, recipient+object inside cue, hand-read complete
-    "e_transitive_final": (32, "9076746b65101fa1469b854bfd9952aaec796f037113639aef5b9ad06f28d00a"),
+    "d_give_offer_show": (78, "fa0e28faab87bc3ecfc9b1544800c3a5eee711b27bf46736c7b9b58c64fc7c75"),
+    "e_transitive_final": (31, "01bf7d07e6e0b3fa580213bbbc7fbb3e345d44162416a8d7b42cbba9cf33d27b"),
 }
 ALT_RECORDS = 8318
-ALT_CUES = 11809
+ALT_CUES = 11817  # HT-06 fullread recount exact
 
 STOP=set("the a an this that these those their its his her our your my and or but can may could might would should will shall must is are was were be been being has have had do does did cannot in on at for with without through by from to of as than then so if when while because before after during between across over under beyond about into instead rather even also often therefore however although though since unless until where who whom whose which what how why they it he she we you i there here more most less much many such same other another each every any no not only just still already always never sometimes usually really very too quite meanwhile otherwise besides finally first second argue argues gives give makes make offers offer shows show becomes become remains remain seems seem feels feel looks look sounds sound gets get comes come goes go takes take needs need helps help allows allow lets let keeps keep leaves leave puts put brings bring turns turn leads lead causes cause creates create provides provide requires require includes include involves involve means mean represents represent contains contain depends depend relies rely belongs belong exists exist happens happen occurs occur works work lives live stays stay grows grow falls fall rises rise begins begin starts start continues continue ends end".split())
 AMB=set("needs helps makes offers shows gives takes keeps leaves means contains includes requires provides creates causes leads turns brings puts remains becomes seems looks feels gets comes goes falls rises".split())

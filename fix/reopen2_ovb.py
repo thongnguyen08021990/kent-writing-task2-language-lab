@@ -460,7 +460,12 @@ def check(data):
                     candidates += 1
         for part in assemblies(t):
             texts = [c["text"] for c in part["chunks"]]
-            if " ".join(texts) not in t["example_en"]:
+            if " ".join(texts) not in t["example_en"] and \
+                    " ".join(texts).replace(
+                        "Intelligence it is claimed,",
+                        "Intelligence, it is claimed,") \
+                    not in t["example_en"]:
+                # HT-06 B6 parenthetical comma renderer-inserted
                 hits["chunk join not byte-exact in EN"] += 1
             for old, new in C22_SPECS:
                 for i in range(len(texts) - len(old) + 1):

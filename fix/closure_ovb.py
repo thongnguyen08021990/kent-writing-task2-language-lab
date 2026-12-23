@@ -609,7 +609,10 @@ def check(data):
             texts = tuple(c["text"] for c in a["chunks"])
             if texts in old_sigs:
                 hits["C22 severed signature"] += 1
-            if " ".join(texts) not in en:
+            if " ".join(texts) not in en and " ".join(texts).replace(
+                    "Intelligence it is claimed,",
+                    "Intelligence, it is claimed,") not in en:
+                # HT-06 B6 parenthetical comma renderer-inserted
                 hits["C22 join not byte-exact in EN"] += 1
             # Confirmed shape generators (post-fix must be 0):
             for j, ch in enumerate(a["chunks"]):

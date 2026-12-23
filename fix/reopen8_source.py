@@ -177,7 +177,7 @@ CUE_EDITS = [
 ]
 
 # Post-fix hand-read reject-pool pins: count + sha256 of sorted lines.
-POOL_PINS = {
+POOL_PINS = {  # HT-06 fullread recount exact after A source cue/EN edits
     "a1_ditr_wh_after": (6, "fde8f8cdbceefb8fd6e0f4c704435b154bc175372bdd854c8ed20e96454a9f3a"),
     "a2_ditr_to_if_after": (1, "2be14cd9d786f788d1443a6163a068d53fe4a079d19b0cbb3dc7b27c0af6c4c9"),
     "b1_time_final": (18, "ee80fbb5059163ff073cad38f5bca74baa730f35e7d133c5c0881b63938ddcf7"),
@@ -187,7 +187,7 @@ POOL_PINS = {
     "a6_wh_content_after": (66, "cc5f3e83b8c092c3bedffec8fbd63535d6fe3468d29c2aff577e0146f5f13482"),
 }
 TOTAL_RECORDS = 14374
-TOTAL_CUES = 22253
+TOTAL_CUES = 22264  # HT-06 fullread recount exact
 
 DITR = {"tell", "tells", "told", "show", "shows", "showed",
         "shown", "teach", "teaches", "taught", "ask", "asks",

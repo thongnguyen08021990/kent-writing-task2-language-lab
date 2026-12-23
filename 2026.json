@@ -1636,7 +1636,7 @@
               "section": "body1",
               "en": "Doctors, engineers and other regulated professionals cannot compensate for missing technical expertise merely by being personable.",
               "vi": "Bác sĩ, kỹ sư và các nghề được quản lý khác không thể bù đắp thiếu hụt chuyên môn chỉ bằng sự thân thiện.",
-              "idea": "Lý do trực tiếp: Kỹ sư và các nghề được quản lý khác không thể bù đắp thiếu hụt chuyên môn chỉ bằng sự thân thiện",
+              "idea": "Lý do trực tiếp: Bác sĩ, kỹ sư và các nghề được quản lý khác không thể bù đắp thiếu hụt chuyên môn chỉ bằng sự thân thiện",
               "words": [
                 "other regulated professionals cannot compensate"
               ],
@@ -2082,7 +2082,7 @@
               "section": "body2",
               "en": "Doctors, engineers and other regulated professionals cannot compensate for missing technical expertise merely by being personable.",
               "vi": "Bác sĩ, kỹ sư và các nghề được quản lý khác không thể bù đắp thiếu hụt chuyên môn chỉ bằng sự thân thiện.",
-              "idea": "Lý do trực tiếp: Kỹ sư và các nghề được quản lý khác không thể bù đắp thiếu hụt chuyên môn chỉ bằng sự thân thiện",
+              "idea": "Lý do trực tiếp: Bác sĩ, kỹ sư và các nghề được quản lý khác không thể bù đắp thiếu hụt chuyên môn chỉ bằng sự thân thiện",
               "words": [
                 "other regulated professionals cannot compensate"
               ],
@@ -3580,13 +3580,13 @@
               "section": "body1",
               "en": "For example, a family leaving temporary accommodation may have no way to pay the deposit due before it can move in.",
               "vi": "Chẳng hạn, một gia đình sắp rời chỗ ở tạm có thể không có cách trả tiền đặt cọc bắt buộc trước khi dọn vào.",
-              "idea": "Cụ thể hóa: Chẳng hạn, một gia đình sắp rời chỗ ở tạm có thể không có cách trả tiền đặt cọc bắt buộc trước khi dọn vào",
+              "idea": "Minh họa: Chẳng hạn, một gia đình sắp rời chỗ ở tạm có thể không có cách trả tiền đặt cọc bắt buộc trước khi dọn vào",
               "words": [
                 "leaving temporary accommodation",
                 "pay the deposit due"
               ],
               "mark": "S4",
-              "title": "Cụ thể hóa",
+              "title": "Minh họa",
               "structure": "For example, a family leaving temporary [nội dung] may have no [nội dung] to pay the [nội dung] before it can move in."
             },
             "b1_six_p_result": {
@@ -4196,7 +4196,7 @@
               "section": "body1",
               "en": "Teenagers, parents with young children and retirees typically allocate money to different products and use different shopping channels.",
               "vi": "Thanh thiếu niên, cha mẹ có con nhỏ và người nghỉ hưu thường phân bổ tiền cho các sản phẩm khác nhau và sử dụng các kênh mua sắm khác nhau.",
-              "idea": "Lý do trực tiếp: Cha mẹ có con nhỏ và người nghỉ hưu thường phân bổ tiền cho các sản phẩm khác nhau và sử dụng các kênh mua sắm khác nhau",
+              "idea": "Lý do trực tiếp: Thanh thiếu niên, cha mẹ có con nhỏ và người nghỉ hưu thường phân bổ tiền cho các sản phẩm khác nhau và sử dụng các kênh mua sắm khác nhau",
               "words": [
                 "retirees typically allocate money"
               ],
@@ -6371,13 +6371,13 @@
               "section": "body2",
               "en": "For example, a family that can obtain timely treatment for an infected wound is less likely to face a prolonged emergency.",
               "vi": "Chẳng hạn, gia đình có thể chữa kịp thời một vết thương nhiễm trùng ít có nguy cơ phải đối mặt với tình huống khẩn cấp kéo dài.",
-              "idea": "Cụ thể hóa: Gia đình có thể chữa kịp thời một vết thương nhiễm trùng ít có nguy cơ phải đối mặt với tình huống khẩn cấp kéo dài",
+              "idea": "Minh họa: Gia đình có thể chữa kịp thời một vết thương nhiễm trùng ít có nguy cơ phải đối mặt với tình huống khẩn cấp kéo dài",
               "words": [
                 "face a prolonged emergency",
                 "obtain timely treatment"
               ],
               "mark": "S4",
-              "title": "Cụ thể hóa",
+              "title": "Minh họa",
               "structure": "For example, a family that can obtain timely treatment for an infected [nội dung] is less likely to face a prolonged [nội dung]."
             },
             "b2_six_p_result": {
@@ -6564,7 +6564,7 @@
                 "obtain timely treatment"
               ],
               "mark": "S4",
-              "title": "Cụ thể hóa",
+              "title": "Minh họa",
               "structure": "For example, a family that can obtain timely treatment for an infected [nội dung] is less likely to face a prolonged [nội dung]."
             },
             "b1_six_p_result": {
@@ -8702,8 +8702,8 @@
             "b2_six_a_detail": {
               "section": "body2",
               "en": "A space-exploration launch can require fuel, testing equipment and facilities that remain unavailable for other work while the mission is being prepared.",
-              "vi": "Một lần phóng bổ sung có thể cần nhiên liệu, thiết bị thử nghiệm và cơ sở vật chất không thể dùng cho công việc khác trong thời gian chuẩn bị nhiệm vụ.",
-              "idea": "Cụ thể hóa: Một lần phóng bổ sung có thể cần nhiên liệu, thiết bị thử nghiệm và cơ sở vật chất không thể dùng cho công việc khác trong thời gian chuẩn bị nhiệm vụ",
+              "vi": "Một lần phóng tàu khám phá không gian có thể cần nhiên liệu, thiết bị thử nghiệm và cơ sở vật chất không thể dùng cho công việc khác trong thời gian chuẩn bị nhiệm vụ.",
+              "idea": "Cụ thể hóa: Một lần phóng tàu khám phá không gian có thể cần nhiên liệu, thiết bị thử nghiệm và cơ sở vật chất không thể dùng cho công việc khác trong thời gian chuẩn bị nhiệm vụ",
               "words": [
                 "testing equipment"
               ],
@@ -8887,8 +8887,8 @@
             "b1_six_a_detail": {
               "section": "body1",
               "en": "A space-exploration launch can require fuel, testing equipment and facilities that remain unavailable for other work while the mission is being prepared.",
-              "vi": "Một lần phóng bổ sung có thể cần nhiên liệu, thiết bị thử nghiệm và cơ sở vật chất không thể dùng cho công việc khác trong thời gian chuẩn bị nhiệm vụ.",
-              "idea": "Cụ thể hóa: Một lần phóng bổ sung có thể cần nhiên liệu, thiết bị thử nghiệm và cơ sở vật chất không thể dùng cho công việc khác trong thời gian chuẩn bị nhiệm vụ",
+              "vi": "Một lần phóng tàu khám phá không gian có thể cần nhiên liệu, thiết bị thử nghiệm và cơ sở vật chất không thể dùng cho công việc khác trong thời gian chuẩn bị nhiệm vụ.",
+              "idea": "Cụ thể hóa: Một lần phóng tàu khám phá không gian có thể cần nhiên liệu, thiết bị thử nghiệm và cơ sở vật chất không thể dùng cho công việc khác trong thời gian chuẩn bị nhiệm vụ",
               "words": [
                 "testing equipment"
               ],
@@ -9214,8 +9214,8 @@
             "b1_six_a_detail": {
               "section": "body1",
               "en": "A space-exploration launch can require fuel, testing equipment and facilities that remain unavailable for other work while the mission is being prepared.",
-              "vi": "Một lần phóng bổ sung có thể cần nhiên liệu, thiết bị thử nghiệm và cơ sở vật chất không thể dùng cho công việc khác trong thời gian chuẩn bị nhiệm vụ.",
-              "idea": "Cụ thể hóa: Một lần phóng bổ sung có thể cần nhiên liệu, thiết bị thử nghiệm và cơ sở vật chất không thể dùng cho công việc khác trong thời gian chuẩn bị nhiệm vụ",
+              "vi": "Một lần phóng tàu khám phá không gian có thể cần nhiên liệu, thiết bị thử nghiệm và cơ sở vật chất không thể dùng cho công việc khác trong thời gian chuẩn bị nhiệm vụ.",
+              "idea": "Cụ thể hóa: Một lần phóng tàu khám phá không gian có thể cần nhiên liệu, thiết bị thử nghiệm và cơ sở vật chất không thể dùng cho công việc khác trong thời gian chuẩn bị nhiệm vụ",
               "words": [
                 "testing equipment"
               ],
@@ -13070,7 +13070,7 @@
               ],
               "mark": "S5",
               "title": "Minh họa",
-              "structure": "For example, [nội dung] neighbouring countries might sign an agreement to cut [nội dung] in a shared [nội dung] yet leave the work [nội dung] because neither [nội dung] has appointed the [nội dung] or set aside the funds to monitor the [nội dung]."
+              "structure": "For example, [nội dung] neighbouring countries might sign an agreement to cut [nội dung] in a shared [nội dung] yet leave the work [tính từ bổ ngữ] because neither [nội dung] has appointed the [nội dung] or set aside the funds to monitor the [nội dung]."
             },
             "b1_six_p_result": {
               "section": "body1",
@@ -17319,8 +17319,8 @@
             "b1s1": {
               "section": "body1",
               "en": "Supporters of public libraries argue that libraries remain valuable when they provide guidance, shared equipment or study space that a personal computer alone cannot guarantee.",
-              "vi": "Người ủng hộ thư viện công cộng cho rằng thư viện vẫn có giá trị khi cung cấp hướng dẫn, thiết bị dùng chung hoặc chỗ học mà chỉ sở hữu máy tính cá nhân chưa chắc bảo đảm.",
-              "idea": "Quan điểm này: Người ủng hộ thư viện công cộng cho rằng thư viện vẫn có giá trị khi cung cấp hướng dẫn, thiết bị dùng chung hoặc chỗ học mà chỉ sở hữu máy tính cá nhân chưa chắc bảo đảm",
+              "vi": "Người ủng hộ thư viện công cộng cho rằng thư viện vẫn có giá trị khi cung cấp hướng dẫn, thiết bị dùng chung hoặc chỗ học mà chỉ một máy tính cá nhân không thể bảo đảm.",
+              "idea": "Quan điểm này: Người ủng hộ thư viện công cộng cho rằng thư viện vẫn có giá trị khi cung cấp hướng dẫn, thiết bị dùng chung hoặc chỗ học mà chỉ một máy tính cá nhân không thể bảo đảm",
               "words": [
                 "provide guidance, shared equipment or study space"
               ],
@@ -17384,8 +17384,8 @@
             "b1s1": {
               "section": "body1",
               "en": "Supporters of public libraries argue that libraries remain valuable when they provide guidance, shared equipment or study space that a personal computer alone cannot guarantee.",
-              "vi": "Người ủng hộ thư viện công cộng cho rằng thư viện vẫn có giá trị khi cung cấp hướng dẫn, thiết bị dùng chung hoặc chỗ học mà chỉ sở hữu máy tính cá nhân chưa chắc bảo đảm.",
-              "idea": "Quan điểm này: Người ủng hộ thư viện công cộng cho rằng thư viện vẫn có giá trị khi cung cấp hướng dẫn, thiết bị dùng chung hoặc chỗ học mà chỉ sở hữu máy tính cá nhân chưa chắc bảo đảm",
+              "vi": "Người ủng hộ thư viện công cộng cho rằng thư viện vẫn có giá trị khi cung cấp hướng dẫn, thiết bị dùng chung hoặc chỗ học mà chỉ một máy tính cá nhân không thể bảo đảm.",
+              "idea": "Quan điểm này: Người ủng hộ thư viện công cộng cho rằng thư viện vẫn có giá trị khi cung cấp hướng dẫn, thiết bị dùng chung hoặc chỗ học mà chỉ một máy tính cá nhân không thể bảo đảm",
               "words": [
                 "provide guidance, shared equipment or study space"
               ],
@@ -22337,7 +22337,7 @@
               "idea": "Lý do trực tiếp: Hiểu biết tài chính và tiếp xúc môi trường làm việc có thể giúp quá trình từ trường học sang việc làm bớt đột ngột",
               "words": [
                 "exposure to workplaces",
-                "financial literacy and exposure"
+                "financial literacy and exposure to workplaces"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -22470,7 +22470,7 @@
               "idea": "Lý do trực tiếp: Ngôn ngữ và nhân văn phát triển nền tảng phân tích và giao tiếp hỗ trợ học tiếp và thích ứng khi nghề nghiệp thay đổi",
               "words": [
                 "adaptation as occupations change",
-                "languages and humanities develop analytical"
+                "develop analytical and communication foundations"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -22656,7 +22656,7 @@
               "idea": "Lý do trực tiếp: Ngôn ngữ và nhân văn phát triển nền tảng phân tích và giao tiếp hỗ trợ học tiếp và thích ứng khi nghề nghiệp thay đổi",
               "words": [
                 "adaptation as occupations change",
-                "languages and humanities develop analytical"
+                "develop analytical and communication foundations"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -22787,7 +22787,7 @@
               "idea": "Lý do trực tiếp: Hiểu biết tài chính và tiếp xúc môi trường làm việc có thể giúp quá trình từ trường học sang việc làm bớt đột ngột",
               "words": [
                 "exposure to workplaces",
-                "financial literacy and exposure"
+                "financial literacy and exposure to workplaces"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -30565,7 +30565,7 @@
               "vi": "Giải trí như trò chơi điện tử trên thiết bị cầm tay gây hại cho cá nhân và xã hội vì khả năng tiếp cận liên tục khiến việc chơi dễ bắt đầu và khó dừng.",
               "idea": "Luận điểm chính: Giải trí như trò chơi điện tử trên thiết bị cầm tay gây hại cho cá nhân và xã hội vì khả năng tiếp cận liên tục khiến việc chơi dễ bắt đầu và khó dừng (ý chính)",
               "words": [
-                "to stop"
+                "hard to stop"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -30630,7 +30630,7 @@
               "vi": "Giải trí như trò chơi điện tử trên thiết bị cầm tay gây hại cho cá nhân và xã hội vì khả năng tiếp cận liên tục khiến việc chơi dễ bắt đầu và khó dừng.",
               "idea": "Luận điểm chính: Giải trí như trò chơi điện tử trên thiết bị cầm tay gây hại cho cá nhân và xã hội vì khả năng tiếp cận liên tục khiến việc chơi dễ bắt đầu và khó dừng (ý chính)",
               "words": [
-                "to stop"
+                "hard to stop"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -31091,7 +31091,7 @@
               "vi": "Áo sơ mi, quần và đồ thể thao sản xuất hàng loạt có sẵn rộng rãi, giá rẻ và phù hợp với trường học hoặc công sở hơn một số trang phục nghi lễ.",
               "idea": "Lý do trực tiếp: Áo sơ mi, quần và đồ thể thao sản xuất hàng loạt có sẵn rộng rãi, giá rẻ và phù hợp với trường học hoặc công sở hơn một số trang phục nghi lễ",
               "words": [
-                "office life in ways",
+                "suitable for school or office life",
                 "trousers and sportswear"
               ],
               "mark": "S2",
@@ -31157,7 +31157,7 @@
               "vi": "Áo sơ mi, quần và đồ thể thao sản xuất hàng loạt có sẵn rộng rãi, giá rẻ và phù hợp với trường học hoặc công sở hơn một số trang phục nghi lễ.",
               "idea": "Lý do trực tiếp: Áo sơ mi, quần và đồ thể thao sản xuất hàng loạt có sẵn rộng rãi, giá rẻ và phù hợp với trường học hoặc công sở hơn một số trang phục nghi lễ",
               "words": [
-                "office life in ways"
+                "suitable for school or office life"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -31429,7 +31429,7 @@
               "section": "body1",
               "en": "Low wages, unemployment, disability and unpaid caring responsibilities can severely limit a person’s ability to build a private pension.",
               "vi": "Lương thấp, thất nghiệp, khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân.",
-              "idea": "Lý do trực tiếp: Khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân",
+              "idea": "Lý do trực tiếp: Lương thấp, thất nghiệp, khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân",
               "words": [
                 "disability and unpaid caring responsibilities"
               ],
@@ -31494,7 +31494,7 @@
               "section": "body1",
               "en": "Low wages, unemployment, disability and unpaid caring responsibilities can severely limit a person’s ability to build a private pension.",
               "vi": "Lương thấp, thất nghiệp, khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân.",
-              "idea": "Lý do trực tiếp: Khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân",
+              "idea": "Lý do trực tiếp: Lương thấp, thất nghiệp, khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân",
               "words": [
                 "unpaid caring responsibilities"
               ],
@@ -31878,7 +31878,7 @@
               "section": "body2",
               "en": "Low wages, unemployment, disability and unpaid caring responsibilities can severely limit a person’s ability to build a private pension.",
               "vi": "Lương thấp, thất nghiệp, khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân.",
-              "idea": "Lý do trực tiếp: Khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân",
+              "idea": "Lý do trực tiếp: Lương thấp, thất nghiệp, khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân",
               "words": [
                 "disability and unpaid caring responsibilities"
               ],
@@ -31943,7 +31943,7 @@
               "section": "body2",
               "en": "Low wages, unemployment, disability and unpaid caring responsibilities can severely limit a person’s ability to build a private pension.",
               "vi": "Lương thấp, thất nghiệp, khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân.",
-              "idea": "Lý do trực tiếp: Khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân",
+              "idea": "Lý do trực tiếp: Lương thấp, thất nghiệp, khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân",
               "words": [
                 "unpaid caring responsibilities"
               ],
@@ -32063,7 +32063,7 @@
               "section": "body1",
               "en": "Low wages, unemployment, disability and unpaid caring responsibilities can severely limit a person’s ability to build a private pension.",
               "vi": "Lương thấp, thất nghiệp, khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân.",
-              "idea": "Lý do trực tiếp: Khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân",
+              "idea": "Lý do trực tiếp: Lương thấp, thất nghiệp, khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân",
               "words": [
                 "disability and unpaid caring responsibilities"
               ],
@@ -32128,7 +32128,7 @@
               "section": "body1",
               "en": "Low wages, unemployment, disability and unpaid caring responsibilities can severely limit a person’s ability to build a private pension.",
               "vi": "Lương thấp, thất nghiệp, khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân.",
-              "idea": "Lý do trực tiếp: Khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân",
+              "idea": "Lý do trực tiếp: Lương thấp, thất nghiệp, khuyết tật và trách nhiệm chăm sóc không lương có thể hạn chế nghiêm trọng khả năng xây dựng quỹ hưu trí cá nhân",
               "words": [
                 "unpaid caring responsibilities"
               ],
@@ -32754,7 +32754,7 @@
               "idea": "Hệ quả: Đối chiếu vài mục có thể cho biết ngày tháng và địa điểm nào liên quan mà không phải đến từng kho lưu trữ (ý chính)",
               "words": [
                 "Comparing several entries",
-                "requiring a trip"
+                "without requiring a trip to every archive"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -35886,7 +35886,7 @@
             "vi": "Tôi phần lớn không đồng ý rằng nhiều người thà thất nghiệp còn hơn làm công việc họ không thích: việc làm có thể duy trì thu nhập, nề nếp và cơ hội chuyển việc trong khi họ tìm lựa chọn tốt hơn, dù sự hài lòng nghề nghiệp vẫn quan trọng.",
             "idea": "Khép lập luận: Tôi phần lớn không đồng ý rằng nhiều người thà thất nghiệp còn hơn làm công việc họ không thích: việc làm có thể duy trì thu nhập, nề nếp và cơ hội chuyển việc trong khi họ tìm lựa chọn tốt hơn, dù sự hài lòng nghề nghiệp vẫn quan trọng",
             "words": [
-              "opportunities to move"
+              "opportunities to move on"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
@@ -39594,7 +39594,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe the advantages of later [nội dung] generally outweigh its drawbacks when additional [nội dung] gives parents greater financial [nội dung] and more reliable [nội dung] arrangements."
+              "structure": "I believe the advantages of later [nội dung] generally outweigh its drawbacks when additional [nội dung] gives parents greater financial [nội dung] and more reliable [danh từ bổ nghĩa] arrangements."
             },
             "b2s2": {
               "section": "body2",
@@ -39659,7 +39659,7 @@
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
-              "structure": "I believe the advantages of later [nội dung] generally outweigh its drawbacks when additional [nội dung] gives parents greater financial [nội dung] and more reliable [nội dung] arrangements."
+              "structure": "I believe the advantages of later [nội dung] generally outweigh its drawbacks when additional [nội dung] gives parents greater financial [nội dung] and more reliable [danh từ bổ nghĩa] arrangements."
             },
             "b2s2": {
               "section": "body2",
@@ -39860,7 +39860,7 @@
               "vi": "Các cơ chế tài trợ có thể khuyến khích số lượng công bố hoặc chủ đề thời thượng thay vì xem kết quả có thể được lặp lại và nghiên cứu có thực sự hữu ích hay không.",
               "idea": "Lý do trực tiếp: Các cơ chế tài trợ có thể khuyến khích số lượng công bố hoặc chủ đề thời thượng thay vì xem kết quả có thể được lặp lại và nghiên cứu có thực sự hữu ích hay không (ý chính)",
               "words": [
-                "is genuinely useful"
+                "research is genuinely useful"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -40030,7 +40030,7 @@
               "vi": "Báo cáo kết quả có thể giúp người nghiên cứu sau tránh đầu tư vào giả định đã được kiểm tra.",
               "idea": "Hệ quả: Báo cáo kết quả có thể giúp người nghiên cứu sau tránh đầu tư vào giả định đã được kiểm tra (ý chính)",
               "words": [
-                "researchers from investing in an assumption"
+                "save later researchers from investing in an assumption"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -40216,7 +40216,7 @@
               "vi": "Báo cáo kết quả có thể giúp người nghiên cứu sau tránh đầu tư vào giả định đã được kiểm tra.",
               "idea": "Hệ quả: Báo cáo kết quả có thể giúp người nghiên cứu sau tránh đầu tư vào giả định đã được kiểm tra (ý chính)",
               "words": [
-                "researchers from investing in an assumption"
+                "save later researchers from investing in an assumption"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -40232,7 +40232,7 @@
               "vi": "Lập luận thuyết phục nhất về lãng phí nghiên cứu quy mô lớn nằm ở những sai lầm tài trợ lặp lại trên nhiều dự án, chứ không phải vài nghiên cứu đơn lẻ có kết quả không như kỳ vọng.",
               "idea": "Luận điểm chính: Lập luận thuyết phục nhất về lãng phí nghiên cứu quy mô lớn nằm ở những sai lầm tài trợ lặp lại trên nhiều dự án, chứ không phải vài nghiên cứu đơn lẻ có kết quả không như kỳ vọng",
               "words": [
-                "substantial research waste concerns",
+                "concerns funding mistakes repeated across many projects",
                 "funding mistakes"
               ],
               "mark": "S1",
@@ -40298,7 +40298,7 @@
               "vi": "Lập luận thuyết phục nhất về lãng phí nghiên cứu quy mô lớn nằm ở những sai lầm tài trợ lặp lại trên nhiều dự án, chứ không phải vài nghiên cứu đơn lẻ có kết quả không như kỳ vọng.",
               "idea": "Luận điểm chính: Lập luận thuyết phục nhất về lãng phí nghiên cứu quy mô lớn nằm ở những sai lầm tài trợ lặp lại trên nhiều dự án, chứ không phải vài nghiên cứu đơn lẻ có kết quả không như kỳ vọng",
               "words": [
-                "substantial research waste concerns",
+                "concerns funding mistakes repeated across many projects",
                 "funding mistakes"
               ],
               "mark": "S1",
@@ -45458,7 +45458,7 @@
               "vi": "Cha mẹ có kinh nghiệm có thể nhận ít lợi ích từ các buổi chung lặp lại, còn gia đình gặp khó khăn nghiêm trọng thường cần hỗ trợ chuyên môn cá nhân hóa thay vì lớp tiêu chuẩn.",
               "idea": "Lý do trực tiếp: Cha mẹ có kinh nghiệm có thể nhận ít lợi ích từ các buổi chung lặp lại, còn gia đình gặp khó khăn nghiêm trọng thường cần hỗ trợ chuyên môn cá nhân hóa thay vì lớp tiêu chuẩn",
               "words": [
-                "difficulties often need tailored professional support"
+                "families with serious difficulties often need tailored professional support"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -45644,7 +45644,7 @@
               "vi": "Cha mẹ có kinh nghiệm có thể nhận ít lợi ích từ các buổi chung lặp lại, còn gia đình gặp khó khăn nghiêm trọng thường cần hỗ trợ chuyên môn cá nhân hóa thay vì lớp tiêu chuẩn.",
               "idea": "Lý do trực tiếp: Cha mẹ có kinh nghiệm có thể nhận ít lợi ích từ các buổi chung lặp lại, còn gia đình gặp khó khăn nghiêm trọng thường cần hỗ trợ chuyên môn cá nhân hóa thay vì lớp tiêu chuẩn",
               "words": [
-                "difficulties often need tailored professional support"
+                "families with serious difficulties often need tailored professional support"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -45763,7 +45763,7 @@
               "vi": "Tôi phần lớn đồng ý rằng cha mẹ nên tham gia khóa học làm cha mẹ mỗi năm vì trẻ phát triển nhanh và cơ hội được hướng dẫn đều đặn có thể giúp cha mẹ xử lý khó khăn trước khi chúng nghiêm trọng hơn.",
               "idea": "Luận điểm chính: Tôi phần lớn đồng ý rằng cha mẹ nên tham gia khóa học làm cha mẹ mỗi năm vì trẻ phát triển nhanh và cơ hội được hướng dẫn đều đặn có thể giúp cha mẹ xử lý khó khăn trước khi chúng nghiêm trọng hơn (ý chính)",
               "words": [
-                "changes rapidly and a regular opportunity"
+                "child development changes rapidly"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -55257,7 +55257,7 @@
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although universal retesting has administrative costs, I largely agree that requiring drivers to take a driving test every [nội dung] is the best [nội dung] to make [nội dung] transport safer, because it checks every [nội dung] competence before [nội dung] causes harm."
+            "structure": "Although universal retesting has administrative costs, I largely agree that requiring drivers to take a driving test every [nội dung] is the best [nội dung] to make [nội dung] transport safer, because it checks every [nội dung] competence before [danh từ đầu cụm chủ ngữ] causes harm."
           }
         },
         "conclusion": {
@@ -55419,7 +55419,7 @@
               "vi": "Người nấu có thể học trong một buổi tối bình thường mà không lặp lại nội dung đã biết trong một khóa tổng quát.",
               "idea": "Hệ quả: Người nấu có thể học trong một buổi tối bình thường mà không lặp lại nội dung đã biết trong một khóa tổng quát (ý chính)",
               "words": [
-                "fit the lesson",
+                "fit the lesson into an ordinary evening",
                 "repeating material already mastered"
               ],
               "mark": "S5",
@@ -55502,7 +55502,7 @@
               "vi": "Người ủng hộ hướng dẫn trong lớp cho rằng học từ giáo viên trong lớp tốt hơn vì người học thường không tự chẩn đoán được lỗi của mình, còn giáo viên có thể sắp xếp trình tự luyện tập và sửa kỹ thuật trước khi lỗi thành thói quen.",
               "idea": "Luận điểm chính: Học từ giáo viên trong lớp tốt hơn vì giáo viên chẩn đoán lỗi và sắp xếp luyện tập",
               "words": [
-                "often cannot diagnose their own errors"
+                "cannot diagnose their own errors"
               ],
               "mark": "S1",
               "title": "Luận điểm chính (phía được nêu tên)",
@@ -55690,7 +55690,7 @@
               "vi": "Người ủng hộ hướng dẫn trong lớp cho rằng học từ giáo viên trong lớp tốt hơn vì người học thường không tự chẩn đoán được lỗi của mình, còn giáo viên có thể sắp xếp trình tự luyện tập và sửa kỹ thuật trước khi lỗi thành thói quen.",
               "idea": "Luận điểm chính: Học từ giáo viên trong lớp tốt hơn vì giáo viên chẩn đoán lỗi và sắp xếp luyện tập",
               "words": [
-                "often cannot diagnose their own errors"
+                "cannot diagnose their own errors"
               ],
               "mark": "S1",
               "title": "Luận điểm chính (phía được nêu tên)",
@@ -55875,7 +55875,7 @@
               "vi": "Người nấu có thể học trong một buổi tối bình thường mà không lặp lại nội dung đã biết trong một khóa tổng quát.",
               "idea": "Hệ quả: Người nấu có thể học trong một buổi tối bình thường mà không lặp lại nội dung đã biết trong một khóa tổng quát (ý chính)",
               "words": [
-                "fit the lesson",
+                "fit the lesson into an ordinary evening",
                 "repeating material already mastered"
               ],
               "mark": "S5",
@@ -56065,7 +56065,7 @@
               "vi": "Người nấu có thể học trong một buổi tối bình thường mà không lặp lại nội dung đã biết trong một khóa tổng quát.",
               "idea": "Hệ quả: Người nấu có thể học trong một buổi tối bình thường mà không lặp lại nội dung đã biết trong một khóa tổng quát (ý chính)",
               "words": [
-                "fit the lesson",
+                "fit the lesson into an ordinary evening",
                 "repeating material already mastered"
               ],
               "mark": "S5",
@@ -56148,7 +56148,7 @@
               "vi": "Giáo viên trong lớp nói chung tốt hơn vì người học thường không tự chẩn đoán lỗi, và phản hồi có cấu trúc sắp xếp luyện tập theo đúng trình tự.",
               "idea": "Luận điểm chính: Giáo viên trong lớp nói chung tốt hơn vì người học thường không tự chẩn đoán lỗi, và phản hồi có cấu trúc sắp xếp luyện tập theo đúng trình tự",
               "words": [
-                "often cannot diagnose their own errors"
+                "cannot diagnose their own errors"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -56329,7 +56329,7 @@
               "idea": "Hệ quả: Khi những đứa trẻ đó làm cha mẹ, các em có thể thiếu tự tin để truyền ngôn ngữ ấy cho thế hệ tiếp theo",
               "words": [
                 "lack the confidence",
-                "pass the language"
+                "pass the language on to another generation"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -56413,7 +56413,7 @@
               "idea": "Luận điểm chính: Một ngôn ngữ quốc tế dùng rộng rãi làm giảm chi phí giao tiếp trong thương mại, khoa học, du lịch và giáo dục",
               "words": [
                 "widely shared international language",
-                "communication"
+                "communication costs"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -56503,7 +56503,7 @@
               "vi": "Sổ tay kỹ thuật xuất bản bằng tiếng Anh có thể được chuyên gia ở các nước sử dụng, kể cả nơi xuất bản bản dịch có thể không khả thi về thương mại.",
               "idea": "Cơ chế: Sổ tay kỹ thuật xuất bản bằng tiếng Anh có thể được chuyên gia ở các nước sử dụng, kể cả nơi xuất bản bản dịch có thể không khả thi về thương mại",
               "words": [
-                "technical manual published",
+                "technical manual published in English",
                 "commercially viable"
               ],
               "mark": "S3",
@@ -56603,7 +56603,7 @@
               "idea": "Luận điểm chính (nhượng bộ): Một ngôn ngữ quốc tế dùng rộng rãi làm giảm chi phí giao tiếp trong thương mại, khoa học, du lịch và giáo dục",
               "words": [
                 "widely shared international language",
-                "communication"
+                "communication costs"
               ],
               "mark": "S1",
               "title": "Luận điểm chính (nhượng bộ)",
@@ -56693,7 +56693,7 @@
               "vi": "Sổ tay kỹ thuật xuất bản bằng tiếng Anh có thể được chuyên gia ở các nước sử dụng, kể cả nơi xuất bản bản dịch có thể không khả thi về thương mại.",
               "idea": "Cơ chế: Sổ tay kỹ thuật xuất bản bằng tiếng Anh có thể được chuyên gia ở các nước sử dụng, kể cả nơi xuất bản bản dịch có thể không khả thi về thương mại",
               "words": [
-                "technical manual published",
+                "technical manual published in English",
                 "commercially viable"
               ],
               "mark": "S3",
@@ -57621,7 +57621,7 @@
               "idea": "Cụ thể hóa: Thất bại lặp lại như vậy dùng số giờ có thể dành cho môn học mà học sinh phù hợp hơn.",
               "words": [
                 "repeated lack of progress",
-                "better suited to"
+                "a subject the pupil is better suited to"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
@@ -57880,7 +57880,7 @@
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I agree that schools should not force pupils without a natural [nội dung] for languages to study a foreign [nội dung], because their progress is often slow and the [nội dung] gained is often small for the [nội dung] spent, so that [nội dung] is usually better used where they can make [nội dung] progress."
+            "structure": "I agree that schools should not force pupils without a natural [nội dung] for languages to study a foreign [nội dung], because their progress is often slow and the [nội dung] gained is often [tính từ bổ ngữ] for the [nội dung] spent, so that [nội dung] is usually better used where they can make [nội dung] progress."
           }
         },
         "route_labels": {
@@ -58700,7 +58700,7 @@
               "vi": "Nhiều người lao động dựa vào tiền làm thêm để trang trải tiền thuê nhà và chi phí gia đình, nên một mức trần cứng nhắc có thể khiến họ khó khăn hơn dù nó bảo vệ sức khỏe của họ.",
               "idea": "Lý do trực tiếp: Nhiều người lao động dựa vào tiền làm thêm để trang trải tiền thuê nhà và chi phí gia đình, nên một mức trần cứng nhắc có thể khiến họ khó khăn hơn dù nó bảo vệ sức khỏe của họ",
               "words": [
-                "workers rely on overtime",
+                "cover rent and family costs",
                 "overtime pay"
               ],
               "mark": "S2",
@@ -58726,8 +58726,7 @@
               "vi": "Mức trả thêm tồn tại vì ít tài xế sẵn sàng làm những giờ đó, nên giờ làm thêm của tài xế lấp khoảng trống mà nếu không đơn hàng sẽ không được giao.",
               "idea": "Cụ thể hóa: Mức trả thêm tồn tại vì ít tài xế sẵn sàng làm những giờ đó, nên giờ làm thêm của tài xế lấp khoảng trống mà nếu không đơn hàng sẽ không được giao",
               "words": [
-                "extra work fills",
-                "fills a gap"
+                "extra work fills a gap"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
@@ -58918,7 +58917,7 @@
               "idea": "Cụ thể hóa: Rời lực lượng lao động sẽ khiến khó chi trả các khoản đó hơn khi tiền tiết kiệm dần cạn (ý chính)",
               "words": [
                 "Leaving the workforce",
-                "harder to meet"
+                "those bills harder to meet"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
@@ -59103,7 +59102,7 @@
               "vi": "Người làm cùng các nhiệm vụ lặp lại nhiều năm có thể mất hứng tiếp tục nếu không có cơ hội học điều mới.",
               "idea": "Cơ chế: Người làm cùng các nhiệm vụ lặp lại nhiều năm có thể mất hứng tiếp tục nếu không có cơ hội học điều mới (ý chính)",
               "words": [
-                "lose interest",
+                "lose interest in continuing",
                 "same routine tasks"
               ],
               "mark": "S3",
@@ -59292,7 +59291,7 @@
               "vi": "Người làm cùng các nhiệm vụ lặp lại nhiều năm có thể mất hứng tiếp tục nếu không có cơ hội học điều mới.",
               "idea": "Cơ chế: Người làm cùng các nhiệm vụ lặp lại nhiều năm có thể mất hứng tiếp tục nếu không có cơ hội học điều mới (ý chính)",
               "words": [
-                "lose interest",
+                "lose interest in continuing",
                 "same routine tasks"
               ],
               "mark": "S3",
@@ -59374,7 +59373,7 @@
               "idea": "Cụ thể hóa: Rời lực lượng lao động sẽ khiến khó chi trả các khoản đó hơn khi tiền tiết kiệm dần cạn (ý chính)",
               "words": [
                 "Leaving the workforce",
-                "harder to meet"
+                "those bills harder to meet"
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
@@ -59586,7 +59585,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "The [nội dung] can gradually take on harder assignments because the work [nội dung] meets a [nội dung] that was previously out of reach."
+              "structure": "The [nội dung] can gradually take on harder assignments because the work [trạng ngữ] meets a [nội dung] that was previously out of reach."
             }
           },
           "editorial_2026_alternative": {
@@ -59782,7 +59781,7 @@
               "idea": "Hệ quả: Người bị loại ở vòng đầu có thể không bao giờ có dịp thể hiện mình sẽ làm công việc tốt đến đâu (ý chính)",
               "words": [
                 "first cut",
-                "get a chance"
+                "get a chance to show how well they would do the work"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -59971,7 +59970,7 @@
               "idea": "Hệ quả: Người bị loại ở vòng đầu có thể không bao giờ có dịp thể hiện mình sẽ làm công việc tốt đến đâu (ý chính)",
               "words": [
                 "first cut",
-                "get a chance"
+                "get a chance to show how well they would do the work"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -60044,7 +60043,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "The [nội dung] can gradually take on harder assignments because the work [nội dung] meets a [nội dung] that was previously out of reach."
+              "structure": "The [nội dung] can gradually take on harder assignments because the work [trạng ngữ] meets a [nội dung] that was previously out of reach."
             }
           },
           "editorial_2026_alternative": {
@@ -60234,7 +60233,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "The [nội dung] can gradually take on harder assignments because the work [nội dung] meets a [nội dung] that was previously out of reach."
+              "structure": "The [nội dung] can gradually take on harder assignments because the work [trạng ngữ] meets a [nội dung] that was previously out of reach."
             }
           },
           "editorial_2026_alternative": {
@@ -60312,7 +60311,7 @@
               "vi": "Tiền bạc và ngoại hình thường quan trọng hơn nỗ lực đơn thuần vì chúng quyết định ai được tiếp cận cơ hội trước khi sự chăm chỉ được ghi nhận.",
               "idea": "Quan điểm B nặng hơn: quyết định tiếp cận trước nỗ lực",
               "words": [
-                "often matter",
+                "matter more than effort alone",
                 "decide who gets access to opportunities"
               ],
               "mark": "S1",
@@ -60430,7 +60429,7 @@
               "idea": "Hệ quả: Người bị loại ở vòng đầu có thể không bao giờ có dịp thể hiện mình sẽ làm công việc tốt đến đâu (ý chính)",
               "words": [
                 "first cut",
-                "get a chance"
+                "get a chance to show how well they would do the work"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -63285,7 +63284,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Demand can grow for renewable [nội dung], energy-efficient buildings, resilient [nội dung], cooling systems and [nội dung]."
+              "structure": "Demand can grow for renewable [nội dung], energy-efficient buildings, resilient [nội dung: danh từ đầu cụm sau giới từ], cooling systems and [nội dung]."
             },
             "b2_six_p_branch": {
               "section": "body2",
@@ -63346,11 +63345,11 @@
               "vi": "Nhu cầu có thể tăng đối với năng lượng tái tạo, công trình tiết kiệm năng lượng, nông nghiệp chống chịu, hệ thống làm mát và phân tích rủi ro khí hậu.",
               "idea": "Nhu cầu có thể tăng với năng lượng tái tạo, công trình tiết kiệm năng lượng, nông nghiệp chống chịu",
               "words": [
-                "grow for renewable energy"
+                "Demand can grow for renewable energy"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Demand can grow for renewable [nội dung], energy-efficient buildings, resilient [nội dung], cooling systems and [nội dung]."
+              "structure": "Demand can grow for renewable [nội dung], energy-efficient buildings, resilient [nội dung: danh từ đầu cụm sau giới từ], cooling systems and [nội dung]."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -63474,7 +63473,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Demand can grow for renewable [nội dung], energy-efficient buildings, resilient [nội dung], cooling systems and [nội dung]."
+              "structure": "Demand can grow for renewable [nội dung], energy-efficient buildings, resilient [nội dung: danh từ đầu cụm sau giới từ], cooling systems and [nội dung]."
             },
             "b1_six_p_branch": {
               "section": "body1",
@@ -63535,11 +63534,11 @@
               "vi": "Nhu cầu có thể tăng đối với năng lượng tái tạo, công trình tiết kiệm năng lượng, nông nghiệp chống chịu, hệ thống làm mát và phân tích rủi ro khí hậu.",
               "idea": "Nhu cầu có thể tăng với năng lượng tái tạo, công trình tiết kiệm năng lượng, nông nghiệp chống chịu",
               "words": [
-                "grow for renewable energy"
+                "Demand can grow for renewable energy"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Demand can grow for renewable [nội dung], energy-efficient buildings, resilient [nội dung], cooling systems and [nội dung]."
+              "structure": "Demand can grow for renewable [nội dung], energy-efficient buildings, resilient [nội dung: danh từ đầu cụm sau giới từ], cooling systems and [nội dung]."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -63933,7 +63932,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Demand can grow for renewable [nội dung], energy-efficient buildings, resilient [nội dung], cooling systems and [nội dung]."
+              "structure": "Demand can grow for renewable [nội dung], energy-efficient buildings, resilient [nội dung: danh từ đầu cụm sau giới từ], cooling systems and [nội dung]."
             },
             "b2_six_p_branch": {
               "section": "body2",
@@ -63996,11 +63995,11 @@
               "vi": "Nhu cầu có thể tăng đối với năng lượng tái tạo, công trình tiết kiệm năng lượng, nông nghiệp chống chịu, hệ thống làm mát và phân tích rủi ro khí hậu.",
               "idea": "Nhu cầu có thể tăng với năng lượng tái tạo, công trình tiết kiệm năng lượng, nông nghiệp chống chịu",
               "words": [
-                "grow for renewable energy"
+                "Demand can grow for renewable energy"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Demand can grow for renewable [nội dung], energy-efficient buildings, resilient [nội dung], cooling systems and [nội dung]."
+              "structure": "Demand can grow for renewable [nội dung], energy-efficient buildings, resilient [nội dung: danh từ đầu cụm sau giới từ], cooling systems and [nội dung]."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -64330,7 +64329,7 @@
               "vi": "Công bố danh tính, phương thức hoặc cáo buộc chưa được xác minh trước khi quy trình pháp lý kết thúc có thể gây tổn hại danh tiếng không thể đảo ngược và cản trở điều tra.",
               "idea": "Công bố sớm gây hại danh tiếng, cản điều tra",
               "words": [
-                "legal processes"
+                "before legal processes are complete"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -64343,7 +64342,7 @@
               "idea": "Cơ chế: Bản tin truyền hình có thể nhắc lại cáo buộc chưa kiểm chứng của nhân chứng trong tiêu đề nhưng dành ít chú ý hơn cho sự thiếu chắc chắn (ý chính)",
               "words": [
                 "unverified claim in a headline",
-                "A television report"
+                "giving the uncertainty much less attention"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -64520,7 +64519,7 @@
               "vi": "Công bố danh tính, phương thức hoặc cáo buộc chưa được xác minh trước khi quy trình pháp lý kết thúc có thể gây tổn hại danh tiếng không thể đảo ngược và cản trở điều tra.",
               "idea": "Công bố sớm gây hại danh tiếng, cản điều tra",
               "words": [
-                "legal processes"
+                "before legal processes are complete"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -64533,7 +64532,7 @@
               "idea": "Cơ chế: Bản tin truyền hình có thể nhắc lại cáo buộc chưa kiểm chứng của nhân chứng trong tiêu đề nhưng dành ít chú ý hơn cho sự thiếu chắc chắn (ý chính)",
               "words": [
                 "unverified claim in a headline",
-                "A television report"
+                "giving the uncertainty much less attention"
               ],
               "mark": "S3",
               "title": "Cơ chế",
@@ -64642,7 +64641,7 @@
               "vi": "Hạn chế mức độ chi tiết là rủi ro vì giám sát công khai đối với tội phạm và hoạt động cảnh sát quan trọng cho trách nhiệm giải trình.",
               "idea": "Luận điểm chính: Hạn chế mức độ chi tiết là rủi ro vì giám sát công khai đối với tội phạm và hoạt động cảnh sát quan trọng cho trách nhiệm giải trình.",
               "words": [
-                "is reported",
+                "how much detail is reported",
                 "public scrutiny of crime and policing"
               ],
               "mark": "S1",
@@ -64901,7 +64900,7 @@
               "vi": "Dành phần lớn bản tin cho chuyện như vậy có thể lấn chỗ tin hữu ích hơn cho khán giả.",
               "idea": "Hệ quả: Dành phần lớn bản tin cho chuyện như vậy có thể lấn chỗ tin hữu ích hơn cho khán giả (ý chính)",
               "words": [
-                "bulletin on such stories"
+                "crowd out reporting"
               ],
               "mark": "S6",
               "title": "Hệ quả",
@@ -64961,7 +64960,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "By checking the dates and the replacement [nội dung] stops, a [nội dung] can choose a different [nội dung] before leaving [nội dung]."
+              "structure": "By checking the dates and the replacement [nội dung: danh từ bổ nghĩa] stops, a [nội dung] can choose a different [nội dung] before leaving [nội dung]."
             },
             "b2_six_p_result": {
               "section": "body2",
@@ -65034,7 +65033,7 @@
               "vi": "Người dân có thể tham gia với đầy đủ thông tin hơn vì biết vấn đề nào đang được quyết định và nó có thể ảnh hưởng đến mình ra sao.",
               "idea": "Hệ quả: Người dân có thể tham gia với đầy đủ thông tin hơn vì biết vấn đề nào đang được quyết định và nó có thể ảnh hưởng đến mình ra sao (ý chính)",
               "words": [
-                "more informed"
+                "know what is being decided"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -66056,7 +66055,7 @@
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I largely disagree that teaching good behaviour, as well as providing formal [nội dung], is mainly schools' responsibility. Families provide the repeated examples that shape how [nội dung] behave generally, while schools teach the listening and [nội dung] routines needed in a shared [nội dung] without replacing [nội dung] main [nội dung]."
+            "structure": "I largely disagree that teaching good behaviour, as well as providing formal [nội dung], is mainly schools' responsibility. Families provide the repeated examples that shape how [nội dung] behave generally, while schools teach the listening and [danh từ bổ nghĩa] routines needed in a shared [nội dung] without replacing [nội dung] main [nội dung]."
           }
         },
         "route_labels": {
@@ -66480,7 +66479,7 @@
               "vi": "Phải thừa nhận rằng công nghệ số cũng có thể tăng kỹ năng đọc viết bằng cách làm lượng văn bản con người tiếp xúc và tạo ra tăng mạnh.",
               "idea": "Nhượng bộ: công nghệ số củng cố đọc viết nhờ tăng văn bản tiếp xúc và tạo ra",
               "words": [
-                "much text"
+                "how much text people encounter and produce"
               ],
               "mark": "S1",
               "title": "Luận điểm chính (nhượng bộ)",
@@ -66934,7 +66933,7 @@
               "vi": "Công nghệ số cũng có thể tăng kỹ năng đọc viết bằng cách làm lượng văn bản con người tiếp xúc và tạo ra tăng mạnh.",
               "idea": "Công nghệ số củng cố đọc viết nhờ tăng văn bản tiếp xúc và tạo ra",
               "words": [
-                "much text"
+                "how much text people encounter and produce"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -67153,7 +67152,7 @@
               "vi": "Nếu khách bị tính tiền hai lần, công ty có thể đối chiếu lịch sử giao dịch với thời điểm và số tiền trên biên lai.",
               "idea": "Cơ chế: Nếu khách bị tính tiền hai lần, công ty có thể đối chiếu lịch sử giao dịch với thời điểm và số tiền trên biên lai",
               "words": [
-                "transaction history with the time",
+                "transaction history",
                 "shown on the customer's receipt"
               ],
               "mark": "S3",
@@ -67213,7 +67212,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "A [nội dung] or unauthorised reuse can expose financial, medical or behavioural [nội dung] to criminals or organisations with very different interests from the [nội dung]."
+              "structure": "A [nội dung: danh từ đầu cụm chủ ngữ] or unauthorised reuse can expose financial, medical or behavioural [nội dung] to criminals or organisations with very different interests from the [nội dung]."
             },
             "b2_six_p_branch": {
               "section": "body2",
@@ -67278,7 +67277,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "A [nội dung] or unauthorised reuse can expose financial, medical or behavioural [nội dung] to criminals or organisations with very different interests from the [nội dung]."
+              "structure": "A [nội dung: danh từ đầu cụm chủ ngữ] or unauthorised reuse can expose financial, medical or behavioural [nội dung] to criminals or organisations with very different interests from the [nội dung]."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -67345,7 +67344,7 @@
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Keeping personal [nội dung] digitally can improve [nội dung] and help resolve errors, but I believe the disadvantages outweigh those gains, because [nội dung] creates copied records and decisions a [nội dung] cannot challenge, producing lasting [nội dung] and [nội dung] risks that individuals cannot control."
+            "structure": "Keeping personal [nội dung] digitally can improve [nội dung] and help resolve errors, but I believe the disadvantages outweigh those gains, because [nội dung] creates copied records and decisions a [nội dung] cannot challenge, producing lasting [nội dung: danh từ bổ nghĩa] and [nội dung] risks that individuals cannot control."
           }
         },
         "conclusion": {
@@ -67401,7 +67400,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "A [nội dung] or unauthorised reuse can expose financial, medical or behavioural [nội dung] to criminals or organisations with very different interests from the [nội dung]."
+              "structure": "A [nội dung: danh từ đầu cụm chủ ngữ] or unauthorised reuse can expose financial, medical or behavioural [nội dung] to criminals or organisations with very different interests from the [nội dung]."
             },
             "b1_six_p_branch": {
               "section": "body1",
@@ -67466,7 +67465,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "A [nội dung] or unauthorised reuse can expose financial, medical or behavioural [nội dung] to criminals or organisations with very different interests from the [nội dung]."
+              "structure": "A [nội dung: danh từ đầu cụm chủ ngữ] or unauthorised reuse can expose financial, medical or behavioural [nội dung] to criminals or organisations with very different interests from the [nội dung]."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -67609,7 +67608,7 @@
               "vi": "Nếu khách bị tính tiền hai lần, công ty có thể đối chiếu lịch sử giao dịch với thời điểm và số tiền trên biên lai.",
               "idea": "Cơ chế: Nếu khách bị tính tiền hai lần, công ty có thể đối chiếu lịch sử giao dịch với thời điểm và số tiền trên biên lai",
               "words": [
-                "transaction history with the time",
+                "transaction history",
                 "shown on the customer's receipt"
               ],
               "mark": "S3",
@@ -67683,7 +67682,7 @@
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, the advantages are greater overall. [nội dung] and a shared record for correcting errors outweigh the remaining [nội dung] and [nội dung] risks of holding personal [nội dung] on computers. Authorised access and [nội dung], current records add to that benefit."
+            "structure": "On balance, the advantages are greater overall. [nội dung] and a shared record for correcting errors outweigh the remaining [nội dung: danh từ bổ nghĩa] and [nội dung] risks of holding personal [nội dung] on computers. Authorised access and [nội dung], current records add to that benefit."
           }
         },
         "route_labels": {
@@ -67830,7 +67829,7 @@
               "idea": "Hệ quả: Khách sau này có thể dựa vào hiện vật để hiểu nghề và cộng đồng sống nhờ nghề đó (ý chính)",
               "words": [
                 "use the object",
-                "Future visitors"
+                "understand a craft and the community that relied on it"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -67938,7 +67937,7 @@
               "idea": "Lý do bổ sung: Khách lần đầu có thể không biết bắt đầu ở đâu trong tòa nhà đầy nhãn chuyên môn và hiện vật xa lạ (ý chính)",
               "words": [
                 "first-time visitor",
-                "begin in a building"
+                "unsure where to begin"
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
@@ -68128,7 +68127,7 @@
               "idea": "Lý do bổ sung: Khách lần đầu có thể không biết bắt đầu ở đâu trong tòa nhà đầy nhãn chuyên môn và hiện vật xa lạ (ý chính)",
               "words": [
                 "first-time visitor",
-                "begin in a building"
+                "unsure where to begin"
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
@@ -68289,7 +68288,7 @@
               "idea": "Hệ quả: Khách sau này có thể dựa vào hiện vật để hiểu nghề và cộng đồng sống nhờ nghề đó (ý chính)",
               "words": [
                 "use the object",
-                "Future visitors"
+                "understand a craft and the community that relied on it"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -68453,7 +68452,7 @@
               "idea": "Lý do bổ sung: Khách lần đầu có thể không biết bắt đầu ở đâu trong tòa nhà đầy nhãn chuyên môn và hiện vật xa lạ (ý chính)",
               "words": [
                 "first-time visitor",
-                "begin in a building"
+                "unsure where to begin"
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
@@ -68614,7 +68613,7 @@
               "idea": "Hệ quả: Khách sau này có thể dựa vào hiện vật để hiểu nghề và cộng đồng sống nhờ nghề đó (ý chính)",
               "words": [
                 "use the object",
-                "Future visitors"
+                "understand a craft and the community that relied on it"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -68864,7 +68863,7 @@
               ],
               "mark": "S3",
               "title": "Minh họa",
-              "structure": "An advertisement may display a [nội dung] for a [nội dung] while omitting a mandatory charge until the final [nội dung] of booking."
+              "structure": "An advertisement may display a [nội dung] for a [nội dung] while omitting a mandatory charge until the final [nội dung: danh từ đầu cụm sau giới từ] of booking."
             },
             "b2_six_p_detail": {
               "section": "body2",
@@ -69058,7 +69057,7 @@
               ],
               "mark": "S3",
               "title": "Minh họa",
-              "structure": "An advertisement may display a [nội dung] for a [nội dung] while omitting a mandatory charge until the final [nội dung] of booking."
+              "structure": "An advertisement may display a [nội dung] for a [nội dung] while omitting a mandatory charge until the final [nội dung: danh từ đầu cụm sau giới từ] of booking."
             },
             "b1_six_p_detail": {
               "section": "body1",
@@ -72644,7 +72643,7 @@
             "idea": "Kết phần lớn đồng ý: bắt chước lý do chính, vẫn bản sắc",
             "words": [
               "largely agree",
-              "major reason trends",
+              "a major reason trends become popular",
               "express identity"
             ],
             "mark": "S1",
@@ -73606,7 +73605,7 @@
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "Although free public transport can reduce [nội dung] use, I largely disagree with making an entire [nội dung] around the [nội dung] because [nội dung] and targeted support may reduce [nội dung] more efficiently within limited budgets."
+            "structure": "Although free public transport can reduce [nội dung] use, I largely disagree with making an entire [nội dung] around the [nội dung] because [cụm danh từ chủ ngữ] and targeted support may reduce [nội dung] more efficiently within limited budgets."
           }
         },
         "conclusion": {
@@ -73869,7 +73868,7 @@
               "section": "body2",
               "en": "Hospital, warehouse and hospitality workers in different districts may reach an evening shift by bus but find that the last service leaves before the shift ends.",
               "vi": "Nhân viên bệnh viện, kho hàng và dịch vụ ở các khu vực khác nhau có thể đến ca tối bằng xe buýt nhưng thấy chuyến cuối rời đi trước lúc hết ca.",
-              "idea": "Cơ chế: Kho hàng và dịch vụ ở các khu vực khác nhau có thể đến ca tối bằng xe buýt nhưng thấy chuyến cuối rời đi trước lúc hết ca",
+              "idea": "Cơ chế: Nhân viên bệnh viện, kho hàng và dịch vụ ở các khu vực khác nhau có thể đến ca tối bằng xe buýt nhưng thấy chuyến cuối rời đi trước lúc hết ca",
               "words": [
                 "different districts",
                 "last service"
@@ -77118,7 +77117,7 @@
               ],
               "mark": "S5",
               "title": "Hệ quả",
-              "structure": "In the second [nội dung], even a costly [nội dung] may provide only [nội dung] before [nội dung] shifts to another [nội dung]."
+              "structure": "In the second [nội dung], even a costly [nội dung] may provide only [nội dung] before [danh từ đầu cụm chủ ngữ] shifts to another [nội dung]."
             }
           },
           "editorial_2026_alternative": {
@@ -84296,7 +84295,8 @@
               "vi": "Người mới chống được áp lực đó tốt hơn có thể tránh nguy hiểm mà riêng kỹ năng điều khiển xe không ngăn được. Ưu thế đó so với đào tạo, thực thi và thiết kế giao lộ là lý do quy định tuổi có thể là biện pháp tốt nhất xét tổng thể: nó loại bỏ tổ hợp rủi ro cao nhất khỏi việc lái độc lập thay vì chỉ giảm hệ quả của tổ hợp ấy.",
               "idea": "Hệ quả: quy định tuổi tốt nhất xét tổng thể vì loại bỏ tổ hợp rủi ro cao nhất khỏi lái độc lập, hơn đào tạo/thực thi/thiết kế giao lộ",
               "words": [
-                "resist that pressure may avoid a danger that vehicle-handling skills alone",
+                "resist that pressure",
+                "vehicle-handling skills alone would not prevent",
                 "best overall measure"
               ],
               "mark": "S5",
@@ -84485,7 +84485,8 @@
               "vi": "Người mới chống được áp lực đó tốt hơn có thể tránh nguy hiểm mà riêng kỹ năng điều khiển xe không ngăn được.",
               "idea": "Chống áp lực tránh nguy hiểm kỹ năng không ngăn",
               "words": [
-                "resist that pressure may avoid a danger that vehicle-handling skills alone"
+                "resist that pressure",
+                "vehicle-handling skills alone would not prevent"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -84807,7 +84808,8 @@
               "vi": "Người mới chống được áp lực đó tốt hơn có thể tránh nguy hiểm mà riêng kỹ năng điều khiển xe không ngăn được.",
               "idea": "Chống áp lực tránh nguy hiểm kỹ năng không ngăn",
               "words": [
-                "resist that pressure may avoid a danger that vehicle-handling skills alone"
+                "resist that pressure",
+                "vehicle-handling skills alone would not prevent"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -90326,7 +90328,7 @@
               "vi": "Một quy định ngành điện hoặc thiết kế lại chuỗi cung ứng có thể giảm phát thải trên hàng triệu giao dịch mà không yêu cầu từng người tiêu dùng tự giải quyết hệ thống.",
               "idea": "Lý do trực tiếp: Một quy định ngành điện hoặc thiết kế lại chuỗi cung ứng có thể giảm phát thải trên hàng triệu giao dịch mà không yêu cầu từng người tiêu dùng tự giải quyết hệ thống (ý chính)",
               "words": [
-                "cut emissions across millions"
+                "cut emissions across millions of transactions"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -90379,7 +90381,7 @@
               "vi": "Phải thừa nhận rằng chính phủ và doanh nghiệp lớn có đòn bẩy lớn hơn vì kiểm soát hạ tầng, tiêu chuẩn sản xuất và đầu tư ở quy mô cá nhân không thể sánh được.",
               "idea": "Luận điểm chính: Phải thừa nhận rằng chính phủ và doanh nghiệp lớn có đòn bẩy lớn hơn vì kiểm soát hạ tầng, tiêu chuẩn sản xuất và đầu tư ở quy mô cá nhân không thể sánh được",
               "words": [
-                "investment at scales"
+                "investment at scales individuals cannot match"
               ],
               "mark": "S1",
               "title": "Luận điểm chính",
@@ -90391,7 +90393,7 @@
               "vi": "Một quy định ngành điện hoặc thiết kế lại chuỗi cung ứng có thể giảm phát thải trên hàng triệu giao dịch mà không yêu cầu từng người tiêu dùng tự giải quyết hệ thống.",
               "idea": "Lý do trực tiếp: Một quy định ngành điện hoặc thiết kế lại chuỗi cung ứng có thể giảm phát thải trên hàng triệu giao dịch mà không yêu cầu từng người tiêu dùng tự giải quyết hệ thống (ý chính)",
               "words": [
-                "cut emissions across millions"
+                "cut emissions across millions of transactions"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -90859,7 +90861,7 @@
               "idea": "Lý do bổ sung: Ứng viên có thể đủ điều kiện vay học phí mà vẫn do dự vì chưa chắc thu nhập sau tốt nghiệp (ý chính)",
               "words": [
                 "qualify for a tuition loan",
-                "the income"
+                "the income available after graduation"
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
@@ -91048,7 +91050,7 @@
               "idea": "Lý do bổ sung: Ứng viên có thể đủ điều kiện vay học phí mà vẫn do dự vì chưa chắc thu nhập sau tốt nghiệp (ý chính)",
               "words": [
                 "qualify for a tuition loan",
-                "the income"
+                "the income available after graduation"
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
@@ -91367,7 +91369,7 @@
               "idea": "Lý do bổ sung: Ứng viên có thể đủ điều kiện vay học phí mà vẫn do dự vì chưa chắc thu nhập sau tốt nghiệp (ý chính)",
               "words": [
                 "qualify for a tuition loan",
-                "the income"
+                "the income available after graduation"
               ],
               "mark": "S3",
               "title": "Lý do bổ sung",
@@ -93670,7 +93672,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Programmes supporting [nội dung], balanced [nội dung] and smoking [nội dung] can reduce risks of some chronic conditions, although effects vary with design and [nội dung]."
+              "structure": "Programmes supporting [nội dung], balanced [nội dung] and smoking [nội dung] can reduce risks of some chronic conditions, although effects vary with design and [tính từ bổ nghĩa]."
             },
             "b2_six_p_branch": {
               "section": "body2",
@@ -93736,7 +93738,7 @@
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Programmes supporting [nội dung], balanced [nội dung] and smoking [nội dung] can reduce risks of some chronic conditions, although effects vary with design and [nội dung]."
+              "structure": "Programmes supporting [nội dung], balanced [nội dung] and smoking [nội dung] can reduce risks of some chronic conditions, although effects vary with design and [tính từ bổ nghĩa]."
             },
             "b2_six_a_branch": {
               "section": "body2",
@@ -93871,7 +93873,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "A local [nội dung] can offer [nội dung] exercise sessions at times when [nội dung] who work [nội dung] shifts can attend."
+              "structure": "A local [nội dung] can offer [nội dung] exercise sessions at times when [nội dung] who work [tính từ bổ nghĩa] shifts can attend."
             },
             "b1_six_p_detail": {
               "section": "body1",
@@ -94122,7 +94124,7 @@
             ],
             "mark": "S2",
             "title": "Lập trường của bài",
-            "structure": "While I acknowledge that [nội dung] programmes can offer [nội dung] value, I largely oppose a general funding [nội dung] over treatment because the urgent needs of people already [nội dung] cannot wait for preventive benefits."
+            "structure": "While I acknowledge that [nội dung] programmes can offer [tính từ bổ nghĩa] value, I largely oppose a general funding [nội dung] over treatment because the urgent needs of people already [nội dung] cannot wait for preventive benefits."
           }
         },
         "conclusion": {
@@ -94190,7 +94192,7 @@
               ],
               "mark": "S3",
               "title": "Cơ chế",
-              "structure": "A local [nội dung] can offer [nội dung] exercise sessions at times when [nội dung] who work [nội dung] shifts can attend."
+              "structure": "A local [nội dung] can offer [nội dung] exercise sessions at times when [nội dung] who work [tính từ bổ nghĩa] shifts can attend."
             },
             "b1_six_p_detail": {
               "section": "body1",
@@ -97084,7 +97086,7 @@
               "vi": "Thực hành phòng thí nghiệm, thảo luận tự phát và phản hồi sát sao khó tái tạo qua màn hình.",
               "idea": "Lý do trực tiếp: Thực hành phòng thí nghiệm, thảo luận tự phát và phản hồi sát sao khó tái tạo qua màn hình",
               "words": [
-                "close feedback are harder"
+                "close feedback"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -97532,7 +97534,7 @@
               "vi": "Thực hành phòng thí nghiệm, thảo luận tự phát và phản hồi sát sao khó tái tạo qua màn hình.",
               "idea": "Lý do trực tiếp: Thực hành phòng thí nghiệm, thảo luận tự phát và phản hồi sát sao khó tái tạo qua màn hình",
               "words": [
-                "close feedback are harder"
+                "close feedback"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -97759,7 +97761,7 @@
               "vi": "Gặp tin theo cách này nhiều lần có thể khiến thời sự xuất hiện trong nhiều thời điểm vốn không liên quan trong ngày.",
               "idea": "Hệ quả: Gặp tin theo cách này nhiều lần có thể khiến thời sự xuất hiện trong nhiều thời điểm vốn không liên quan trong ngày (ý chính)",
               "words": [
-                "current events part of many otherwise"
+                "part of many otherwise unrelated moments"
               ],
               "mark": "S5",
               "title": "Hệ quả",
@@ -97970,7 +97972,7 @@
             "vi": "Tin tức đóng vai trò then chốt ngày nay và ảnh hưởng đến mọi người nhiều hơn trước đây.",
             "idea": "Diễn đạt lại đề: Tin tức đóng vai trò then chốt ngày nay và ảnh hưởng đến mọi người nhiều hơn trước đây (ý chính)",
             "words": [
-              "today and influences people"
+              "influences people"
             ],
             "mark": "S1",
             "title": "Diễn đạt lại đề",
