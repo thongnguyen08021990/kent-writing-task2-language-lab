@@ -2,307 +2,363 @@
   "positive": {
     "intro1": {
       "section": "intro",
+      "en": "In everyday life, writing by hand with a pen, pencil or brush is becoming less and less common.",
+      "vi": "Trong đời sống hằng ngày, việc viết tay bằng một cây bút, bút chì hay bút lông đang ngày càng ít phổ biến.",
+      "idea": "Viết tay bằng một cây bút, bút chì hay bút lông ngày càng ít phổ biến",
+      "words": [
+        "writing by hand with a pen, pencil or brush",
+        "becoming less and less common"
+      ],
       "mark": "S1",
       "title": "Diễn đạt lại đề",
-      "en": "In everyday life, writing by hand with a pen, pencil or brush is becoming less and less common.",
-      "vi": "Viết tay bằng bút mực, bút chì hay cọ vẽ đang ngày càng ít phổ biến trong đời sống hằng ngày.",
-      "idea": "Viết tay bằng bút mực, bút chì hay cọ vẽ đang ngày càng ít phổ biến trong đời sống hằng ngày.",
-      "words": [
-        "writing by hand",
-        "everyday life"
-      ],
-      "structure": "Hướng 1 — Direct restatement — đổi cấu trúc và từ khóa nhưng giữ nguyên nghĩa"
-    },
-    "b1s1": {
-      "section": "body1",
-      "mark": "S1",
-      "title": "Luận điểm chính",
-      "en": "Handwriting has declined mainly because digital devices are faster for communication, study and routine paperwork.",
-      "vi": "Viết tay suy giảm chủ yếu vì thiết bị số nhanh hơn cho giao tiếp, học tập và các thủ tục hằng ngày.",
-      "idea": "Viết tay suy giảm chủ yếu vì thiết bị số nhanh hơn cho giao tiếp, học tập và các thủ tục hằng ngày.",
-      "words": [
-        "digital devices are faster"
-      ],
-      "structure": "Một luận điểm rõ ràng mà toàn đoạn sẽ bảo vệ"
-    },
-    "b1s2": {
-      "section": "body1",
-      "mark": "S2",
-      "title": "Lý do trực tiếp",
-      "en": "Messages, forms and documents can now be typed, edited, copied and shared instantly, whereas handwriting is slower and harder to search or store.",
-      "vi": "Tin nhắn, biểu mẫu và tài liệu hiện có thể được gõ, chỉnh sửa, sao chép và chia sẻ ngay lập tức, trong khi viết tay chậm hơn và khó tìm kiếm hay lưu trữ.",
-      "idea": "Tin nhắn, biểu mẫu và tài liệu hiện có thể được gõ, chỉnh sửa, sao chép và chia sẻ ngay lập tức, trong khi viết tay chậm hơn và khó tìm kiếm hay lưu trữ.",
-      "words": [
-        "can now be typed"
-      ],
-      "structure": "Luận điểm chính → lý do trực tiếp giải thích vì sao luận điểm đáng tin"
-    },
-    "b1_six_p_branch": {
-      "section": "body1",
-      "mark": "S3",
-      "title": "Minh họa",
-      "en": "A school that replaces paper permission slips with an online portal shows how a routine use of handwriting can disappear.",
-      "vi": "Một trường chuyển từ phiếu xin phép bằng giấy sang cổng trực tuyến cho thấy một việc thường ngày vốn cần viết tay có thể biến mất như thế nào.",
-      "idea": "Một trường chuyển từ phiếu xin phép bằng giấy sang cổng trực tuyến cho thấy một việc thường ngày vốn cần viết tay có thể biến mất như thế nào.",
-      "words": [
-        "replaces paper permission slips",
-        "routine use of handwriting"
-      ],
-      "structure": "Lập luận khái quát → tình huống cụ thể minh họa đúng logic"
-    },
-    "b1_six_p_detail": {
-      "section": "body1",
-      "mark": "S4",
-      "title": "Cụ thể hóa",
-      "en": "Parents can sign as soon as they receive the form, and staff can identify missing replies without sorting through stacks of paper.",
-      "vi": "Phụ huynh có thể ký ngay khi nhận được biểu mẫu, còn nhân viên có thể biết ai chưa phản hồi mà không phải lục tìm trong nhiều chồng giấy.",
-      "idea": "Phụ huynh có thể ký ngay khi nhận được biểu mẫu, còn nhân viên có thể biết ai chưa phản hồi mà không phải lục tìm trong nhiều chồng giấy.",
-      "words": [
-        "identify missing replies",
-        "receive the form"
-      ],
-      "structure": "Ý chung → thành phần, điều kiện hoặc khía cạnh cụ thể"
-    },
-    "b1_six_p_result": {
-      "section": "body1",
-      "mark": "S5",
-      "title": "Hệ quả",
-      "en": "Once the school stores its records in the portal, it can send the next round of forms through the same system with little additional work.",
-      "vi": "Sau khi lưu hồ sơ trên cổng trực tuyến, nhà trường có thể gửi đợt biểu mẫu tiếp theo qua cùng hệ thống mà không tốn thêm nhiều công sức.",
-      "idea": "Sau khi lưu hồ sơ trên cổng trực tuyến, nhà trường có thể gửi đợt biểu mẫu tiếp theo qua cùng hệ thống mà không tốn thêm nhiều công sức.",
-      "words": [
-        "little additional work",
-        "next round of forms"
-      ],
-      "structure": "Chuỗi lập luận đã có → hệ quả trực tiếp tiếp theo"
+      "structure": "In [nội dung], writing by [nội dung] with a [nội dung], [nội dung] or [nội dung] is becoming less and less common."
     },
     "intro2": {
       "section": "intro",
+      "en": "People increasingly type because digital tools are faster and easier to share, and I see this shift as mainly positive because it saves time in study, administration and teamwork.",
+      "vi": "Mọi người ngày càng đánh máy vì công cụ số nhanh hơn và dễ chia sẻ hơn, và tôi cho rằng thay đổi này chủ yếu tích cực vì tiết kiệm thời gian trong học tập, hành chính và làm việc nhóm.",
+      "idea": "Lập trường của bài: Công cụ số nhanh hơn và dễ chia sẻ hơn, và xu hướng này chủ yếu tích cực vì tiết kiệm thời gian trong học tập, hành chính và làm việc nhóm",
+      "words": [
+        "see this shift as mainly positive",
+        "saves time in study, administration and teamwork"
+      ],
       "mark": "S2",
       "title": "Lập trường của bài",
-      "en": "People type because it is convenient, and I see this shift as positive because it helps teams save time.",
-      "vi": "Người ta gõ máy vì tiện lợi. Tôi cho rằng thay đổi này tích cực vì giúp các nhóm tiết kiệm thời gian.",
-      "idea": "Người ta gõ máy vì tiện lợi. Tôi cho rằng thay đổi này tích cực vì giúp các nhóm tiết kiệm thời gian."
+      "structure": "People increasingly type because digital tools are faster and easier to share, and I see this shift as mainly positive because it saves time in study, [nội dung] and [nội dung]."
     },
-    "benefit": {
-      "section": "body2",
+    "b1s1": {
+      "section": "body1",
+      "en": "Handwriting has declined mainly because digital devices are faster for communication, study and routine paperwork.",
+      "vi": "Viết tay suy giảm chủ yếu vì thiết bị số nhanh hơn cho giao tiếp, học tập và các thủ tục hằng ngày.",
+      "idea": "Nguyên nhân: Viết tay suy giảm chủ yếu vì thiết bị số nhanh hơn cho giao tiếp, học tập và các thủ tục hằng ngày",
+      "words": [
+        "digital devices are faster for communication, study and routine paperwork"
+      ],
       "mark": "S1",
       "title": "Luận điểm chính",
-      "en": "Typing helps teams save time when editing and sharing documents.",
-      "vi": "Gõ máy giúp các nhóm tiết kiệm thời gian khi sửa và chia sẻ tài liệu.",
-      "idea": "Gõ máy giúp các nhóm tiết kiệm thời gian khi sửa và chia sẻ tài liệu."
+      "structure": "Handwriting has declined mainly because digital devices are faster for [nội dung], study and [nội dung]."
     },
-    "concede": {
-      "section": "body2",
+    "b1s2": {
+      "section": "body1",
+      "en": "Messages, forms and documents can now be typed, edited, copied and shared instantly, whereas handwriting is slower and harder to search or store.",
+      "vi": "Tin nhắn, biểu mẫu và tài liệu hiện có thể được gõ, chỉnh sửa, sao chép và chia sẻ ngay lập tức, trong khi viết tay chậm hơn và khó tìm kiếm hay lưu trữ.",
+      "idea": "Lý do trực tiếp: Tin nhắn, biểu mẫu và tài liệu hiện có thể được gõ, chỉnh sửa, sao chép và chia sẻ ngay lập tức, trong khi viết tay chậm hơn và khó tìm kiếm hay lưu trữ",
+      "words": [
+        "can now be typed, edited, copied and shared instantly"
+      ],
       "mark": "S2",
-      "title": "Nhượng bộ",
-      "en": "Admittedly, a handwritten note can add a personal touch.",
-      "vi": "Phải thừa nhận rằng lời nhắn viết tay có thể mang dấu ấn cá nhân.",
-      "idea": "Phải thừa nhận rằng lời nhắn viết tay có thể mang dấu ấn cá nhân."
+      "title": "Lý do trực tiếp",
+      "structure": "Messages, forms and [nội dung] can now be typed, edited, copied and shared instantly, whereas handwriting is slower and harder to search or store."
     },
-    "compare": {
-      "section": "body2",
+    "b1_six_p_branch": {
+      "section": "body1",
+      "en": "A school that replaces paper permission slips with an online portal shows how a routine use of handwriting can disappear.",
+      "vi": "Một trường chuyển từ phiếu xin phép bằng giấy sang cổng trực tuyến cho thấy một việc thường ngày vốn cần viết tay có thể biến mất như thế nào.",
+      "idea": "Ví dụ trường thay phiếu giấy bằng cổng trực tuyến",
+      "words": [
+        "replaces paper permission slips with an online portal",
+        "routine use of handwriting can disappear"
+      ],
       "mark": "S3",
-      "title": "So sánh",
-      "en": "However, teams that update a shared document every day benefit more from speed than from a personal touch.",
-      "vi": "Tuy nhiên, với các nhóm cập nhật tài liệu chung hằng ngày, tốc độ có giá trị hơn dấu ấn cá nhân.",
-      "idea": "Tuy nhiên, với các nhóm cập nhật tài liệu chung hằng ngày, tốc độ có giá trị hơn dấu ấn cá nhân."
+      "title": "Minh họa",
+      "structure": "A [nội dung] that replaces paper [nội dung] slips with an [nội dung] portal shows how a [nội dung] use of handwriting can disappear."
     },
-    "overall": {
-      "section": "conclusion",
+    "b1_six_p_detail": {
+      "section": "body1",
+      "en": "Parents can sign as soon as they receive the form, and staff can identify missing replies without sorting through stacks of paper.",
+      "vi": "Phụ huynh có thể ký ngay khi nhận được biểu mẫu, còn nhân viên có thể biết ai chưa phản hồi mà không phải lục tìm trong nhiều chồng giấy.",
+      "idea": "Ký ngay, biết ai chưa phản hồi",
+      "words": [
+        "identify missing replies",
+        "sorting through stacks of paper"
+      ],
+      "mark": "S4",
+      "title": "Cụ thể hóa",
+      "structure": "Parents can sign as soon as they receive the form, and [nội dung] can identify missing replies without sorting through stacks of [nội dung]."
+    },
+    "b1_six_p_result": {
+      "section": "body1",
+      "en": "Once the school stores its records in the portal, it can send the next round of forms through the same system with little additional work.",
+      "vi": "Sau khi lưu hồ sơ trên cổng trực tuyến, nhà trường có thể gửi đợt biểu mẫu tiếp theo qua cùng hệ thống mà không tốn thêm nhiều công sức.",
+      "idea": "Hồ sơ số tái sử dụng, ít việc phát sinh",
+      "words": [
+        "stores its records in the portal",
+        "send the next round of forms through the same system with little additional work"
+      ],
+      "mark": "S5",
+      "title": "Hệ quả",
+      "structure": "Once the [nội dung] stores its records in the portal, it can send the next round of forms through the same [nội dung] with little additional work."
+    },
+    "b2s1": {
+      "section": "body2",
+      "en": "This shift is mainly positive because typing saves time and reduces routine paperwork in schools, offices and public services.",
+      "vi": "Thay đổi này chủ yếu tích cực vì đánh máy tiết kiệm thời gian và giảm thủ tục giấy tờ thường ngày ở trường học, văn phòng và dịch vụ công.",
+      "idea": "Luận điểm chính: Thay đổi này chủ yếu tích cực vì đánh máy tiết kiệm thời gian và giảm thủ tục giấy tờ thường ngày ở trường học, văn phòng và dịch vụ công",
+      "words": [
+        "This shift is mainly positive because typing saves time",
+        "reduces routine paperwork"
+      ],
       "mark": "S1",
-      "title": "Kết luận",
-      "en": "Overall, people type because it is convenient, and the time they save makes this a positive change.",
-      "vi": "Nhìn chung, người ta chọn gõ máy vì tiện lợi và thời gian tiết kiệm được khiến đây trở thành thay đổi tích cực.",
-      "idea": "Nhìn chung, người ta chọn gõ máy vì tiện lợi và thời gian tiết kiệm được khiến đây trở thành thay đổi tích cực."
+      "title": "Luận điểm chính",
+      "structure": "This shift is mainly positive because typing saves time and reduces routine [nội dung] in schools, offices and public services."
+    },
+    "b2s2": {
+      "section": "body2",
+      "en": "Typed text can be corrected, searched and sent to many people at once, so the same information does not have to be written out repeatedly.",
+      "vi": "Văn bản đánh máy có thể sửa, tìm kiếm và gửi cho nhiều người cùng lúc, nên cùng một thông tin không phải viết lại nhiều lần.",
+      "idea": "Sửa/tìm/gửi hàng loạt, không viết lại",
+      "words": [
+        "corrected, searched and sent to many people at once",
+        "does not have to be written out repeatedly"
+      ],
+      "mark": "S2",
+      "title": "Lý do trực tiếp",
+      "structure": "Typed [nội dung] can be corrected, searched and sent to many [nội dung] at once, so the same [nội dung] does not have to be written out repeatedly."
+    },
+    "b2s3": {
+      "section": "body2",
+      "en": "For example, a student can revise an essay and submit it online, while an office team updates one shared document instead of passing handwritten drafts around.",
+      "vi": "Chẳng hạn, học sinh có thể sửa bài luận và nộp trực tuyến, trong khi nhóm văn phòng cập nhật một tài liệu dùng chung thay vì chuyền tay các bản nháp viết tay.",
+      "idea": "Ví dụ học sinh và nhóm văn phòng",
+      "words": [
+        "submit it online",
+        "updates one shared document instead of passing handwritten drafts around"
+      ],
+      "mark": "S3",
+      "title": "Minh họa",
+      "structure": "For example, a student can revise an [nội dung] and submit it [nội dung], while an [nội dung] updates one shared document instead of passing [nội dung] drafts around."
+    },
+    "b2s4": {
+      "section": "body2",
+      "en": "Admittedly, a handwritten note can add a personal touch, but that benefit matters mainly in personal messages rather than everyday study or administration.",
+      "vi": "Phải thừa nhận lời nhắn viết tay có thể mang dấu ấn cá nhân, nhưng lợi ích đó chủ yếu quan trọng trong tin nhắn cá nhân chứ không phải học tập hay hành chính hằng ngày.",
+      "idea": "Nhượng bộ dấu ấn cá nhân của lời nhắn viết tay, giới hạn ở tin nhắn cá nhân",
+      "words": [
+        "add a personal touch",
+        "matters mainly in personal messages rather than everyday study or administration"
+      ],
+      "mark": "S4",
+      "title": "Nhượng bộ và giới hạn",
+      "structure": "Admittedly, a [nội dung] note can add a personal touch, but that benefit matters mainly in personal messages rather than [nội dung] study or [nội dung]."
+    },
+    "b2s5": {
+      "section": "body2",
+      "en": "As a result, people can spend less time copying and filing information and more time on the work itself.",
+      "vi": "Kết quả là mọi người tốn ít thời gian sao chép và lưu hồ sơ hơn, dành nhiều thời gian hơn cho chính công việc.",
+      "idea": "Ít sao chép/lưu trữ, nhiều thời gian cho việc chính",
+      "words": [
+        "spend less time copying and filing information",
+        "more time on the work itself"
+      ],
+      "mark": "S5",
+      "title": "Hệ quả",
+      "structure": "As a result, people can spend less [nội dung] copying and filing [nội dung] and more [nội dung] on the work [nội dung]."
+    },
+    "conclusion": {
+      "section": "conclusion",
+      "en": "Overall, handwriting is declining because digital tools are faster and easier to share, and this is mainly a positive development because it saves time across study, administration and teamwork.",
+      "vi": "Nhìn chung, viết tay suy giảm vì công cụ số nhanh hơn và dễ chia sẻ hơn, và đây chủ yếu là thay đổi tích cực vì tiết kiệm thời gian trong học tập, hành chính và làm việc nhóm.",
+      "idea": "Khép lập luận: Viết tay suy giảm vì công cụ số nhanh hơn, dễ chia sẻ hơn và chủ yếu tích cực nhờ tiết kiệm thời gian",
+      "words": [
+        "saves time across study, administration and teamwork"
+      ],
+      "mark": "S1",
+      "title": "Khép lập luận",
+      "structure": "Overall, handwriting is declining because digital tools are faster and easier to share, and this is mainly a positive development because it saves time across study, [nội dung] and [nội dung]."
     }
   },
   "negative": {
     "intro1": {
       "section": "intro",
+      "en": "In everyday life, writing by hand with a pen, pencil or brush is becoming less and less common.",
+      "vi": "Trong đời sống hằng ngày, việc viết tay bằng một cây bút, bút chì hay bút lông đang ngày càng ít phổ biến.",
+      "idea": "Viết tay bằng một cây bút, bút chì hay bút lông ngày càng ít phổ biến",
+      "words": [
+        "writing by hand with a pen, pencil or brush",
+        "becoming less and less common"
+      ],
       "mark": "S1",
       "title": "Diễn đạt lại đề",
-      "en": "In everyday life, writing by hand with a pen, pencil or brush is becoming less and less common.",
-      "vi": "Viết tay bằng bút mực, bút chì hay cọ vẽ đang ngày càng ít phổ biến trong đời sống hằng ngày.",
-      "idea": "Viết tay bằng bút mực, bút chì hay cọ vẽ đang ngày càng ít phổ biến trong đời sống hằng ngày.",
-      "words": [
-        "writing by hand",
-        "everyday life"
-      ],
-      "structure": "Hướng 1 — Direct restatement — đổi cấu trúc và từ khóa nhưng giữ nguyên nghĩa"
-    },
-    "b1s1": {
-      "section": "body1",
-      "mark": "S1",
-      "title": "Luận điểm chính",
-      "en": "Handwriting has declined mainly because digital devices are faster for communication, study and routine paperwork.",
-      "vi": "Viết tay suy giảm chủ yếu vì thiết bị số nhanh hơn cho giao tiếp, học tập và các thủ tục hằng ngày.",
-      "idea": "Viết tay suy giảm chủ yếu vì thiết bị số nhanh hơn cho giao tiếp, học tập và các thủ tục hằng ngày.",
-      "words": [
-        "digital devices are faster"
-      ],
-      "structure": "Một luận điểm rõ ràng mà toàn đoạn sẽ bảo vệ"
-    },
-    "b1s2": {
-      "section": "body1",
-      "mark": "S2",
-      "title": "Lý do trực tiếp",
-      "en": "Messages, forms and documents can now be typed, edited, copied and shared instantly, whereas handwriting is slower and harder to search or store.",
-      "vi": "Tin nhắn, biểu mẫu và tài liệu hiện có thể được gõ, chỉnh sửa, sao chép và chia sẻ ngay lập tức, trong khi viết tay chậm hơn và khó tìm kiếm hay lưu trữ.",
-      "idea": "Tin nhắn, biểu mẫu và tài liệu hiện có thể được gõ, chỉnh sửa, sao chép và chia sẻ ngay lập tức, trong khi viết tay chậm hơn và khó tìm kiếm hay lưu trữ.",
-      "words": [
-        "can now be typed"
-      ],
-      "structure": "Luận điểm chính → lý do trực tiếp giải thích vì sao luận điểm đáng tin"
-    },
-    "b1_six_a_branch": {
-      "section": "body1",
-      "mark": "S3",
-      "title": "Lý do bổ sung",
-      "en": "Shared digital documents make typing especially practical when several people need to develop the same piece of work.",
-      "vi": "Tài liệu số dùng chung giúp việc đánh máy đặc biệt thuận tiện khi nhiều người cần cùng làm một công việc.",
-      "idea": "Tài liệu số dùng chung giúp việc đánh máy đặc biệt thuận tiện khi nhiều người cần cùng làm một công việc.",
-      "words": [
-        "shared digital documents",
-        "same piece of work"
-      ],
-      "structure": "Cùng lập trường → một lý do độc lập khác, không lặp lại lý do cũ"
-    },
-    "b1_six_a_detail": {
-      "section": "body1",
-      "mark": "S4",
-      "title": "Cụ thể hóa",
-      "en": "For instance, colleagues in different places can enter comments in one file and respond to each other without transcribing separate handwritten notes.",
-      "vi": "Chẳng hạn, đồng nghiệp ở các nơi khác nhau có thể bình luận trong cùng một tệp và phản hồi cho nhau mà không phải đánh máy lại từng bản ghi chú viết tay.",
-      "idea": "Chẳng hạn, đồng nghiệp ở các nơi khác nhau có thể bình luận trong cùng một tệp và phản hồi cho nhau mà không phải đánh máy lại từng bản ghi chú viết tay.",
-      "words": [
-        "transcribing separate handwritten notes",
-        "enter comments"
-      ],
-      "structure": "Ý chung → thành phần, điều kiện hoặc khía cạnh cụ thể"
-    },
-    "b1_six_a_result": {
-      "section": "body1",
-      "mark": "S5",
-      "title": "Hệ quả",
-      "en": "Because each person works from the current version, the team has a reason to begin typing well before the final document is ready.",
-      "vi": "Vì mọi người đều làm việc trên phiên bản hiện hành, cả nhóm có lý do để bắt đầu đánh máy từ lâu trước khi tài liệu cuối cùng hoàn tất.",
-      "idea": "Vì mọi người đều làm việc trên phiên bản hiện hành, cả nhóm có lý do để bắt đầu đánh máy từ lâu trước khi tài liệu cuối cùng hoàn tất.",
-      "words": [
-        "current version",
-        "final document"
-      ],
-      "structure": "Chuỗi lập luận đã có → hệ quả trực tiếp tiếp theo"
-    },
-    "b1_six_a_implication": {
-      "section": "body1",
-      "mark": "S6",
-      "title": "Ý nghĩa rộng hơn",
-      "en": "As this way of working becomes routine, fewer stages of collaborative writing take place on paper.",
-      "vi": "Khi cách làm này trở thành thông lệ, ít công đoạn soạn thảo chung còn được thực hiện trên giấy.",
-      "idea": "Khi cách làm này trở thành thông lệ, ít công đoạn soạn thảo chung còn được thực hiện trên giấy.",
-      "words": [
-        "collaborative writing",
-        "take place on paper"
-      ],
-      "structure": "Hệ quả trực tiếp → ý nghĩa rộng hơn"
-    },
-    "b2s1": {
-      "section": "body2",
-      "mark": "S1",
-      "title": "Luận điểm chính",
-      "en": "Overall, this is mainly a negative development because handwriting still supports fine motor skills and some forms of learning.",
-      "vi": "Nhìn chung, đây chủ yếu là một xu hướng tiêu cực vì viết tay vẫn hỗ trợ kỹ năng vận động tinh và một số hình thức học tập.",
-      "idea": "Nhìn chung, đây chủ yếu là một xu hướng tiêu cực vì viết tay vẫn hỗ trợ kỹ năng vận động tinh và một số hình thức học tập.",
-      "words": [
-        "handwriting still supports fine"
-      ],
-      "structure": "Một luận điểm rõ ràng mà toàn đoạn sẽ bảo vệ"
-    },
-    "b2s2": {
-      "section": "body2",
-      "mark": "S2",
-      "title": "Lý do trực tiếp",
-      "en": "Writing by hand can help learners organise information as they take notes or practise the controlled movements needed to form letters.",
-      "vi": "Viết tay có thể giúp người học sắp xếp thông tin khi ghi chép hoặc luyện các chuyển động có kiểm soát để tạo hình chữ.",
-      "idea": "Viết tay có thể giúp người học sắp xếp thông tin khi ghi chép hoặc luyện các chuyển động có kiểm soát để tạo hình chữ.",
-      "words": [
-        "controlled movements"
-      ],
-      "structure": "Luận điểm chính → lý do trực tiếp giải thích vì sao luận điểm đáng tin"
-    },
-    "b2_six_a_branch": {
-      "section": "body2",
-      "mark": "S3",
-      "title": "Cơ chế",
-      "en": "For younger pupils, forming letters by hand involves a different kind of learning because it requires control over the movement of the pen.",
-      "vi": "Với học sinh nhỏ tuổi, viết chữ bằng tay là một dạng học khác vì các em phải kiểm soát chuyển động của bút.",
-      "idea": "Với học sinh nhỏ tuổi, viết chữ bằng tay là một dạng học khác vì các em phải kiểm soát chuyển động của bút.",
-      "words": [
-        "different kind of learning",
-        "movement of the pen"
-      ],
-      "structure": "Nguyên nhân/điều kiện → mắt xích giải thích → kết quả"
-    },
-    "b2_six_a_detail": {
-      "section": "body2",
-      "mark": "S4",
-      "title": "Cụ thể hóa",
-      "en": "A child writing a curved letter must guide the pen while watching the shape, whereas selecting the letter on a keyboard removes that particular demand.",
-      "vi": "Khi viết một chữ có nét cong, trẻ phải điều khiển bút đồng thời quan sát hình dạng chữ, còn chọn chữ trên bàn phím không đòi hỏi kỹ năng đó.",
-      "idea": "Khi viết một chữ có nét cong, trẻ phải điều khiển bút đồng thời quan sát hình dạng chữ, còn chọn chữ trên bàn phím không đòi hỏi kỹ năng đó.",
-      "words": [
-        "watching the shape",
-        "selecting the letter"
-      ],
-      "structure": "Ý chung → thành phần, điều kiện hoặc khía cạnh cụ thể"
-    },
-    "b2_six_a_result": {
-      "section": "body2",
-      "mark": "S5",
-      "title": "Hệ quả",
-      "en": "If most lessons move directly to a keyboard, pupils have fewer chances to repeat these movements as part of ordinary classroom work.",
-      "vi": "Nếu phần lớn tiết học chuyển thẳng sang dùng bàn phím, học sinh ít có dịp lặp lại các động tác này trong hoạt động trên lớp hằng ngày.",
-      "idea": "Nếu phần lớn tiết học chuyển thẳng sang dùng bàn phím, học sinh ít có dịp lặp lại các động tác này trong hoạt động trên lớp hằng ngày.",
-      "words": [
-        "ordinary classroom work",
-        "move directly"
-      ],
-      "structure": "Chuỗi lập luận đã có → hệ quả trực tiếp tiếp theo"
-    },
-    "b2_six_a_implication": {
-      "section": "body2",
-      "mark": "S6",
-      "title": "Giới hạn/điều kiện",
-      "en": "The educational cost is therefore clearest in the early years, when pupils are still learning to form letters fluently.",
-      "vi": "Vì vậy, tổn thất về mặt học tập rõ nhất ở những năm đầu, khi học sinh vẫn đang tập viết chữ thành thạo.",
-      "idea": "Vì vậy, tổn thất về mặt học tập rõ nhất ở những năm đầu, khi học sinh vẫn đang tập viết chữ thành thạo.",
-      "words": [
-        "form letters fluently",
-        "the early years"
-      ],
-      "structure": "Luận điểm → giới hạn hoặc điều kiện để luận điểm chính xác hơn"
-    },
-    "conclusion": {
-      "section": "conclusion",
-      "mark": "Câu kết",
-      "title": "Khép lập luận",
-      "en": "Digital communication has reduced the practical need to write by hand, but the decline is mainly negative when it removes useful opportunities to practise writing and process information actively.",
-      "vi": "Giao tiếp số đã làm giảm nhu cầu viết tay trong thực tế, nhưng xu hướng này chủ yếu tiêu cực khi nó làm mất những cơ hội hữu ích để luyện viết và chủ động xử lý thông tin.",
-      "idea": "Giao tiếp số đã làm giảm nhu cầu viết tay trong thực tế, nhưng xu hướng này chủ yếu tiêu cực khi nó làm mất những cơ hội hữu ích để luyện viết và chủ động xử lý thông tin.",
-      "words": [
-        "process information actively",
-        "removes useful opportunities"
-      ],
-      "structure": "Hai body + thesis → một act of closure hoàn chỉnh, không thêm reasoning mới"
+      "structure": "In [nội dung], writing by [nội dung] with a [nội dung], [nội dung] or [nội dung] is becoming less and less common."
     },
     "intro2": {
       "section": "intro",
+      "en": "Although typing is convenient, I believe the decline of handwriting is mainly a negative development because it removes valuable practice in forming letters and organising ideas.",
+      "vi": "Dù đánh máy tiện lợi, tôi cho rằng sự suy giảm của viết tay chủ yếu là thay đổi tiêu cực vì nó loại bỏ việc luyện tập quý giá trong việc tạo hình chữ và sắp xếp ý tưởng.",
+      "idea": "Lập trường của bài: Tôi cho rằng sự suy giảm của viết tay chủ yếu là thay đổi tiêu cực vì nó loại bỏ việc luyện tập quý giá trong việc tạo hình chữ và sắp xếp ý tưởng",
+      "words": [
+        "forming letters and organising ideas"
+      ],
       "mark": "S2",
       "title": "Lập trường của bài",
-      "en": "Although typing is convenient, I believe the decline of handwriting deprives children of valuable practice.",
-      "vi": "Dù gõ máy tiện lợi, tôi cho rằng việc ít viết tay khiến trẻ mất cơ hội rèn luyện quý giá.",
-      "idea": "Dù gõ máy tiện lợi, tôi cho rằng việc ít viết tay khiến trẻ mất cơ hội rèn luyện quý giá."
+      "structure": "Although typing is convenient, I believe the decline of handwriting is mainly a negative [nội dung] because it removes valuable practice in forming letters and organising ideas."
+    },
+    "b1s1": {
+      "section": "body1",
+      "en": "Handwriting has declined mainly because digital devices are faster for communication, study and routine paperwork.",
+      "vi": "Viết tay suy giảm chủ yếu vì thiết bị số nhanh hơn cho giao tiếp, học tập và các thủ tục hằng ngày.",
+      "idea": "Nguyên nhân: Viết tay suy giảm chủ yếu vì thiết bị số nhanh hơn cho giao tiếp, học tập và các thủ tục hằng ngày",
+      "words": [
+        "digital devices are faster for communication, study and routine paperwork"
+      ],
+      "mark": "S1",
+      "title": "Luận điểm chính",
+      "structure": "Handwriting has declined mainly because digital devices are faster for [nội dung], study and [nội dung]."
+    },
+    "b1s2": {
+      "section": "body1",
+      "en": "Messages, forms and documents can now be typed, edited, copied and shared instantly, whereas handwriting is slower and harder to search or store.",
+      "vi": "Tin nhắn, biểu mẫu và tài liệu hiện có thể được gõ, chỉnh sửa, sao chép và chia sẻ ngay lập tức, trong khi viết tay chậm hơn và khó tìm kiếm hay lưu trữ.",
+      "idea": "Lý do trực tiếp: Tin nhắn, biểu mẫu và tài liệu hiện có thể được gõ, chỉnh sửa, sao chép và chia sẻ ngay lập tức, trong khi viết tay chậm hơn và khó tìm kiếm hay lưu trữ",
+      "words": [
+        "can now be typed, edited, copied and shared instantly"
+      ],
+      "mark": "S2",
+      "title": "Lý do trực tiếp",
+      "structure": "Messages, forms and [nội dung] can now be typed, edited, copied and shared instantly, whereas handwriting is slower and harder to search or store."
+    },
+    "b1_six_a_branch": {
+      "section": "body1",
+      "en": "Shared digital documents make typing especially practical when several people need to develop the same piece of work.",
+      "vi": "Tài liệu số dùng chung giúp việc đánh máy đặc biệt thuận tiện khi nhiều người cần cùng làm một công việc.",
+      "idea": "Tài liệu chung khiến đánh máy tiện cho nhóm",
+      "words": [
+        "Shared digital documents make typing especially practical",
+        "develop the same piece of work"
+      ],
+      "mark": "S3",
+      "title": "Lý do bổ sung",
+      "structure": "Shared digital documents make typing especially practical when several people need to develop the same [nội dung] of work."
+    },
+    "b1_six_a_detail": {
+      "section": "body1",
+      "en": "For instance, colleagues in different places can enter comments in one file and respond to each other without transcribing separate handwritten notes.",
+      "vi": "Chẳng hạn, đồng nghiệp ở các nơi khác nhau có thể bình luận trong cùng một tệp và phản hồi cho nhau mà không phải đánh máy lại từng bản ghi chú viết tay.",
+      "idea": "Ví dụ đồng nghiệp bình luận cùng một tệp",
+      "words": [
+        "enter comments in one file",
+        "transcribing separate handwritten notes"
+      ],
+      "mark": "S4",
+      "title": "Minh họa",
+      "structure": "For instance, colleagues in different places can enter comments in [nội dung] and respond to each other without transcribing separate [nội dung] notes."
+    },
+    "b1_six_a_result": {
+      "section": "body1",
+      "en": "Because each person works from the current version, the team has a reason to begin typing well before the final document is ready.",
+      "vi": "Vì mọi người đều làm việc trên phiên bản hiện hành, cả nhóm có lý do để bắt đầu đánh máy từ lâu trước khi tài liệu cuối cùng hoàn tất.",
+      "idea": "Làm trên phiên bản hiện hành từ sớm",
+      "words": [
+        "works from the current version",
+        "begin typing well before the final document is ready"
+      ],
+      "mark": "S5",
+      "title": "Hệ quả",
+      "structure": "Because each [nội dung] works from the current [nội dung], the [nội dung] has a [nội dung] to begin typing well before the final document is ready."
+    },
+    "b1_six_a_implication": {
+      "section": "body1",
+      "en": "As this way of working becomes routine, fewer stages of collaborative writing take place on paper.",
+      "vi": "Khi cách làm này trở thành thông lệ, ít công đoạn soạn thảo chung còn được thực hiện trên giấy.",
+      "idea": "Ít công đoạn soạn thảo chung trên giấy",
+      "words": [
+        "fewer stages of collaborative writing",
+        "As this way of working becomes routine"
+      ],
+      "mark": "S6",
+      "title": "Ý nghĩa rộng hơn",
+      "structure": "As this [nội dung] of working becomes routine, fewer stages of collaborative writing take place on [nội dung]."
+    },
+    "b2s1": {
+      "section": "body2",
+      "en": "This decline is mainly negative because handwriting still supports fine motor skills and some forms of learning.",
+      "vi": "Sự suy giảm này chủ yếu tiêu cực vì viết tay vẫn hỗ trợ kỹ năng vận động tinh và một số hình thức học tập.",
+      "idea": "Luận điểm chính: Sự suy giảm này chủ yếu tiêu cực vì viết tay vẫn hỗ trợ kỹ năng vận động tinh và một số hình thức học tập (ý chính)",
+      "words": [
+        "This decline is mainly negative",
+        "supports fine motor skills and some forms of learning"
+      ],
+      "mark": "S1",
+      "title": "Luận điểm chính",
+      "structure": "This decline is mainly negative because handwriting still supports fine [nội dung] skills and some forms of learning."
+    },
+    "b2s2": {
+      "section": "body2",
+      "en": "Writing by hand can help learners organise information as they take notes or practise the controlled movements needed to form letters.",
+      "vi": "Viết tay có thể giúp người học sắp xếp thông tin khi ghi chép hoặc luyện các chuyển động có kiểm soát để tạo hình chữ.",
+      "idea": "Sắp xếp thông tin và luyện chuyển động tạo chữ",
+      "words": [
+        "organise information as they take notes",
+        "controlled movements needed to form letters"
+      ],
+      "mark": "S2",
+      "title": "Lý do trực tiếp",
+      "structure": "Writing by [nội dung] can help learners organise [nội dung] as they take notes or practise the controlled movements needed to form letters."
+    },
+    "b2_six_a_branch": {
+      "section": "body2",
+      "en": "For younger pupils, forming letters by hand involves a different kind of learning because it requires control over the movement of the pen.",
+      "vi": "Với học sinh nhỏ tuổi, viết chữ bằng tay là một dạng học khác vì các em phải kiểm soát chuyển động của bút.",
+      "idea": "Trẻ nhỏ học qua kiểm soát chuyển động bút",
+      "words": [
+        "forming letters by hand",
+        "control over the movement of the pen"
+      ],
+      "mark": "S3",
+      "title": "Cơ chế",
+      "structure": "For younger pupils, forming letters by [nội dung] involves a different [nội dung] of learning because it requires control over the movement of the [nội dung]."
+    },
+    "b2_six_a_detail": {
+      "section": "body2",
+      "en": "A child writing a curved letter must guide the pen while watching the shape, whereas selecting the letter on a keyboard removes that particular demand.",
+      "vi": "Khi viết một chữ có nét cong, trẻ phải điều khiển bút đồng thời quan sát hình dạng chữ, còn chọn chữ trên bàn phím không đòi hỏi kỹ năng đó.",
+      "idea": "Cụ thể hóa: Khi viết một chữ có nét cong, trẻ phải điều khiển bút đồng thời quan sát hình dạng chữ, còn chọn chữ trên bàn phím không đòi hỏi kỹ năng đó",
+      "words": [
+        "guide the pen while watching the shape",
+        "selecting the letter on a keyboard"
+      ],
+      "mark": "S4",
+      "title": "Cụ thể hóa",
+      "structure": "A [nội dung] writing a curved [nội dung] must guide the [nội dung] while watching the shape, whereas selecting the [nội dung] on a [nội dung] removes that particular demand."
+    },
+    "b2_six_a_result": {
+      "section": "body2",
+      "en": "If most lessons move directly to a keyboard, pupils have fewer chances to repeat these movements as part of ordinary classroom work.",
+      "vi": "Nếu phần lớn tiết học chuyển thẳng sang dùng bàn phím, học sinh ít có dịp lặp lại các động tác này trong hoạt động trên lớp hằng ngày.",
+      "idea": "Học thẳng trên bàn phím, ít cơ hội luyện chuyển động",
+      "words": [
+        "move directly to a keyboard",
+        "repeat these movements as part of ordinary classroom work"
+      ],
+      "mark": "S5",
+      "title": "Hệ quả",
+      "structure": "If most lessons move directly to a [nội dung], pupils have fewer chances to repeat these movements as [nội dung] of ordinary [nội dung] work."
+    },
+    "b2_six_a_implication": {
+      "section": "body2",
+      "en": "The educational cost is therefore clearest in the early years, when pupils are still learning to form letters fluently.",
+      "vi": "Vì vậy, tổn thất về mặt học tập rõ nhất ở những năm đầu, khi học sinh vẫn đang tập viết chữ thành thạo.",
+      "idea": "Chi phí rõ nhất ở những năm đầu",
+      "words": [
+        "educational cost is therefore clearest in the early years",
+        "form letters fluently"
+      ],
+      "mark": "S6",
+      "title": "Ý nghĩa rộng hơn",
+      "structure": "The [nội dung] cost is therefore clearest in the early years, when pupils are still learning to form letters fluently."
+    },
+    "conclusion": {
+      "section": "conclusion",
+      "en": "Digital communication has reduced the practical need to write by hand, but the decline is mainly negative because it removes useful opportunities to practise writing and process information actively.",
+      "vi": "Giao tiếp số đã làm giảm nhu cầu viết tay trong thực tế, nhưng xu hướng này chủ yếu tiêu cực vì nó làm mất những cơ hội hữu ích để luyện viết tay và chủ động xử lý thông tin.",
+      "idea": "Khép lập luận: Giao tiếp số đã làm giảm nhu cầu viết tay trong thực tế, nhưng xu hướng này chủ yếu tiêu cực vì nó làm mất những cơ hội hữu ích để luyện viết và chủ động xử lý thông tin",
+      "words": [
+        "removes useful opportunities to practise writing",
+        "process information actively"
+      ],
+      "mark": "S1",
+      "title": "Khép lập luận",
+      "structure": "Digital [nội dung] has reduced the practical need to write by [nội dung], but the decline is mainly negative because it removes useful opportunities to practise writing and [nội dung] information actively."
     }
   }
 }
