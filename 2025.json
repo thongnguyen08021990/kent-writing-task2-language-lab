@@ -29821,7 +29821,7 @@
               "vi": "Người ta có xu hướng cân nhắc nguy cơ bị trừng phạt hơn nếu tin rằng hành vi bạo lực nghiêm trọng sẽ bị phát hiện và truy tố.",
               "idea": "Lý do trực tiếp: Người ta có xu hướng cân nhắc nguy cơ bị trừng phạt hơn nếu tin rằng hành vi bạo lực nghiêm trọng sẽ bị phát hiện và truy tố (ý chính)",
               "words": [
-                "expect serious violence"
+                "expect serious violence to be detected and prosecuted"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -29883,7 +29883,7 @@
               "vi": "Người ta có xu hướng cân nhắc nguy cơ bị trừng phạt hơn nếu tin rằng hành vi bạo lực nghiêm trọng sẽ bị phát hiện và truy tố.",
               "idea": "Lý do trực tiếp: Người ta có xu hướng cân nhắc nguy cơ bị trừng phạt hơn nếu tin rằng hành vi bạo lực nghiêm trọng sẽ bị phát hiện và truy tố (ý chính)",
               "words": [
-                "expect serious violence"
+                "expect serious violence to be detected and prosecuted"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
@@ -89148,7 +89148,7 @@
               "vi": "Trong giờ đọc, một học sinh có thể liên tục hiểu sai câu hỏi cho đến khi giáo viên yêu cầu giải thích cách suy luận.",
               "idea": "Minh họa: Một học sinh có thể liên tục hiểu sai câu hỏi cho đến khi giáo viên yêu cầu giải thích cách suy luận",
               "words": [
-                "misinterpret a question until the teacher asks them"
+                "misinterpret a question until the teacher asks them to explain their reasoning aloud"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -89790,7 +89790,7 @@
               "vi": "Trong giờ đọc, một học sinh có thể liên tục hiểu sai câu hỏi cho đến khi giáo viên yêu cầu giải thích cách suy luận.",
               "idea": "Minh họa: Một học sinh có thể liên tục hiểu sai câu hỏi cho đến khi giáo viên yêu cầu giải thích cách suy luận",
               "words": [
-                "misinterpret a question until the teacher asks them"
+                "misinterpret a question until the teacher asks them to explain their reasoning aloud"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -90112,7 +90112,7 @@
               "vi": "Trong giờ đọc, một học sinh có thể liên tục hiểu sai câu hỏi cho đến khi giáo viên yêu cầu giải thích cách suy luận.",
               "idea": "Minh họa: Một học sinh có thể liên tục hiểu sai câu hỏi cho đến khi giáo viên yêu cầu giải thích cách suy luận",
               "words": [
-                "misinterpret a question until the teacher asks them"
+                "misinterpret a question until the teacher asks them to explain their reasoning aloud"
               ],
               "mark": "S4",
               "title": "Minh họa",
@@ -104413,7 +104413,7 @@
             "idea": "Khép lập luận: Tôi phần lớn phản đối việc coi phỏng vấn nhìn chung không đáng tin, vì cách hỏi và chấm có cấu trúc có thể tạo bằng chứng so sánh hữu ích, dù vẫn cần kiểm soát thiên vị và đối chiếu nguồn khác",
             "words": [
               "provide useful comparable evidence",
-              "bias still needs"
+              "bias still needs controls"
             ],
             "mark": "S1",
             "title": "Khép lập luận",

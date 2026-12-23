@@ -1,7 +1,97 @@
 # Language Lab academic-v2 — fix report
 
 Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
-Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) was pushed as `b88af31`; reopen7 integration (confirmation6 samples reopened C18/C19, C25/C26, C28, C31) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) was pushed as `b88af31`; reopen7 integration (confirmation6 samples reopened C18/C19, C25/C26, C28, C31) was pushed as `7856db5`; reopen8 integration (confirmation7 samples reopened C18, C24, C28) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+
+## Reopen8 integration (2026-12-23, base `7856db5`)
+
+Confirmation7 samples on `7856db5` reopened C18 (slot-label
+derivation: Tab3 4/60 blocking, PP-head/object labelled
+modifier/subject), C24 (cloze hint POS/function mismatch, in
+the same 4/60) and C28 (alt cue fragment, alt route 2/24);
+guided 0/2. Owner confirmation verbatim: "Xác nhận, cứ xử lý
+repo Language Lab tiếp đi" — authorised; Owner 2026-12-23
+08:49: "Chốt điểm dừng: confirm8 không sạch thì đọc sửa tay
+100% Tab 3 assembly và route phụ, không vá theo mẫu nữa".
+Blocking only per the 39 frozen classes; minor residuals in
+`remaining-issues.md` §0.8. No ovb slice this round. Slices:
+JS label derivation in `language-lab.js` (PP head labelled
+modifier after prep+determiner+participle/adjective, subject
+head labelled modifier before finite verb, predicative
+adjective labelled modifier, modifier labelled subject,
+PP head labelled subject, object labelled subject after
+governing verb) — integrator recount on synced data (old vs
+new derivation over the synced overlay): exactly 32 label
+diffs (modifier -> PP head 5, modifier -> subject 3,
+adjective-modifier -> predicative 10, subject -> modifier 2,
+subject -> PP head 3, subject -> object 9), every diff
+hand-read in EN context, negative controls school buses /
+university graduates / root causes / delivery address /
+embedded-clause subjects kept, 19 positive + 6 negative named
+label asserts in `check.js`; JS cloze-hint derivation
+(verb hint on subject noun, adjective hint on perfect
+participle, verb hint on participle modifier) — exactly 12
+hint diffs (help/delay/decline -> subject noun,
+demonstrated x2/caused -> perfect participle,
+offered x2/added x2/sent/caught -> participle modifier),
+every diff hand-read, negative controls has disadvantaged
+citizens / have limited time / generate costs kept, 9
+positive + 3 negative named hint asserts in `check.js`;
+source `fix/reopen8_source.py` (13 unique cues / 23 source
+copies: (a) ditransitive/content-verb complement cut 9,
+(b) NP + bare time adjunct 1, (c) expect/need complement cut
+3 — candidate pools hand-read over body+intro+conclusion
+14,374 records / 22,253 cues, reject pools pinned; de34
+"expect serious violence" graded minor in confirmation7,
+hand-checked blocking (standalone suggests expecting
+violence, opposite of expecting detection), fixed),
+integrator `fix/reopen8_sync.py` (19 mirrors: overlay 14 cue
+fields, fragments 5; alt-only records declared 0). Pins
+recounted exact on synced data: label pins subject 2,426 /
+object 2,526 / noun-modifier 1,549 / PP-head 3,232 /
+adjective-modifier 1,800 / predicative 48 / adverbial 174,
+chips 3,985 (3,988; self-esteem x3 loses adjective-phrase
+chip); movable groups 4,885 / precedence pairs 20,413 /
+record vocab 7,376 / final+initial+medial forms
+5,078+5,139+2,623 / frame slots 23,643 / cue words 14,607 /
+cloze answers 9,421 / analysis 1,854 / pitfalls 1,943 /
+substitutionTest 108 / chain 2,520 / guided 2 / equivalent
+groups 0 unchanged; altOrdersChecked 2,296, cloze 5,125
+(variants 2,177, null 3,169), assembly 8,592 parts (movable
+4,094, alt orders 4,021, chunks 34,317), attestation
+2,534/706, classifier 16,286 records unknownFn 0 reviewFn 0,
+cues 12,085+13,855, semiChunks 33 (semiMedialBad 0). Older
+guard reconciled narrowly, entrants/leaver hand-read
+complete, not loosened: reopen4_source sub_in_last6
+208 -> 209 (completed cues "return to a public promise
+months after it was first announced" and "tell readers where
+incidents are concentrated" enter, hand-read complete;
+completed "misinterpret a question until the teacher asks
+them to explain their reasoning aloud" leaves) and sub_broad
+94 -> 93 (same completed until-cue leaves). Pipeline
+`reopen8_source -> reopen8_sync` (no ovb) from the `7856db5`
+archive reproduces 2025/2026/academic-v2/fragments
+byte-exact; re-run zero-hash. Integrator hand-read on synced
+data: all 32 label diffs + all 12 hint diffs in EN context,
+all 13 unique cue EN contexts (23 copies), reopen4 pool
+entrants/leaver — all correct/faithful. `node check.js`
+exit 0 (reopen8 python guards wired in and 0, labelBad 0,
+chipBad 0); UI QA exit 0 at 390/1440 incl. guided + bad-hash
++ de108/de113 pairing locks, screenshots byte-identical
+(only `qa/ui-qa-report.json` refreshed). Not
+complete/merge-ready: confirmation8 sample of the reopened
+classes gates merge/deploy; per Owner 2026-12-23, if
+confirm8 is not clean the next step is a 100% hand-read fix
+of Tab3 assembly and alt routes, not another sample patch.
+No merge/deploy/main.
+
+### Per-class reopen8 table
+
+| Class | Candidates hand-read (corpus scan) | Fixed (hand-edited) | Guard | Residual |
+|---|---|---|---|---|
+| C18 slot labels | PP-head/object modifier/subject detectors (modifier-in-PP 73, modifier-before-finite 98, subject PP-chain 52+49, subject verb-governed 22, subject to-inf 31, modifier complement 22, subject after-adv/comma 34, reduced-relative 6, modifier object-head 9, clause-initial finite 19) over 8,294 records / 23,643 slots, every label diff hand-confirmed | JS derivation fixed 32 slots (PP head 8, subject 3, predicative 10, modifier 2, object 9), negative controls kept | 19 positive + 6 negative named asserts + expectedLabels46/chips recount in check.js | object label for PP head after `for` is existing convention; heuristic POS ambiguities remain (§0.8) |
+| C24 cloze hint POS | hint derivation vs slot-role detectors over 5,125 cloze (verb-hint subject-noun 7, adj/part-hint after have 17 / after be 28, verb-hint after det 98, noun-hint verb-position 8, adj-hint prev-nounish 51, verb-hint NP-internal 82, others 0-3), every hint diff hand-confirmed | JS derivation fixed 12 hints (subject noun 3, perfect participle 3, participle modifier 6), negative controls kept | 9 positive + 3 negative named hint asserts in check.js | shapes outside the scanned derivation patterns not claimed (§0.8) |
+| C28 alt cue fragment | body+intro+conclusion 14,374 records / 22,253 cues; pools (a) ditransitive wh/that/to/if + content-verb control + wh-content control, (b) time-adjunct final/inside + days/hours control, (c) expect/want/need to/that/wh/participle, all hand-read | 13 unique cues / 23 source copies completed verbatim; overlay 14 + fragment 5 mirrors | reopen8_source `--check` old absent / exact counts / pool pins + reopen8_sync `--check`, in check.js; reopen4 pool pins reconciled (entrants/leaver hand-read) | complete NP/VP cues legit (reject pools pinned); "I give priority" + to-PP minor left (§0.8) |
 
 ## Reopen7 integration (2026-12-23, base `b88af31`)
 

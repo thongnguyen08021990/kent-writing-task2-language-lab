@@ -11277,6 +11277,184 @@ assert.equal(deriveRelation({
     'Leaders who prioritise empathy and ethics can support others.'),
     'danh từ đầu cụm tân ngữ',
     'negative reopen7: ethics tân ngữ của prioritise')
+
+  // Ca đặt tên REOPEN8 (confirmation7 D #28/#33, C18): đầu cụm
+  // PP/tân ngữ bị ghi bổ nghĩa/chủ ngữ, chủ ngữ bị ghi bổ nghĩa,
+  // tính từ bổ ngữ bị ghi bổ nghĩa.
+  assert.equal(label42(
+    'Goodwill is thus neither necessary nor sufficient for the coordinated [danh từ bổ nghĩa] global problems require.',
+    'Goodwill is thus neither necessary nor sufficient for the coordinated action global problems require.'),
+    'danh từ đầu cụm sau giới từ', 'reopen8 action đầu cụm sau giới từ')
+  assert.equal(label42(
+    'To use that limited [danh từ đầu cụm chủ ngữ] well, the pupil must decide.',
+    'To use that limited time well, the pupil must decide.'),
+    'danh từ đầu cụm tân ngữ', 'reopen8 time tân ngữ của use')
+  assert.equal(label42(
+    'whether [danh từ bổ nghĩa] happens.',
+    'whether cooperation happens.'),
+    'danh từ đầu cụm chủ ngữ', 'reopen8 cooperation chủ ngữ whether')
+  assert.equal(label42(
+    'because that [danh từ bổ nghĩa] demands unpredictable performance.',
+    'because that role demands unpredictable performance.'),
+    'danh từ đầu cụm chủ ngữ', 'reopen8 role chủ ngữ that')
+  assert.equal(label42(
+    'which sentence a [danh từ bổ nghĩa] happens to choose.',
+    'which sentence a court happens to choose.'),
+    'danh từ đầu cụm chủ ngữ', 'reopen8 court chủ ngữ mệnh đề rút gọn')
+  assert.equal(label42(
+    'Excessive exposure is linked to low [tính từ bổ nghĩa], anxiety and patterns.',
+    'Excessive exposure is linked to low self-esteem, anxiety and patterns.'),
+    'danh từ đầu cụm sau giới từ', 'reopen8 self-esteem đầu cụm sau giới từ')
+  assert.equal(label42(
+    'In a [danh từ đầu cụm chủ ngữ] setting, parents can tailor lessons.',
+    'In a home setting, parents can tailor lessons.'),
+    'danh từ bổ nghĩa', 'reopen8 home bổ nghĩa cho setting')
+  assert.equal(label42(
+    'possible [danh từ đầu cụm chủ ngữ] gains for some retailers.',
+    'possible turnover gains for some retailers.'),
+    'danh từ bổ nghĩa', 'reopen8 turnover bổ nghĩa cho gains')
+  assert.equal(label42(
+    'algorithms reward the trend with even more [danh từ đầu cụm chủ ngữ], encouraging copying.',
+    'algorithms reward the trend with even more exposure, encouraging copying.'),
+    'danh từ đầu cụm sau giới từ', 'reopen8 exposure đầu cụm sau giới từ')
+  assert.equal(label42(
+    'how much [danh từ đầu cụm chủ ngữ] to use.',
+    'how much water to use.'),
+    'danh từ đầu cụm tân ngữ', 'reopen8 water tân ngữ của use')
+  assert.equal(label42(
+    'where they secure [danh từ đầu cụm chủ ngữ], study space and services.',
+    'where they secure access, study space and services.'),
+    'danh từ đầu cụm tân ngữ', 'reopen8 access tân ngữ của secure')
+  assert.equal(label42(
+    'who cannot obtain a first [danh từ đầu cụm chủ ngữ] may find it harder.',
+    'who cannot obtain a first job may find it harder.'),
+    'danh từ đầu cụm tân ngữ', 'reopen8 job tân ngữ của obtain')
+  assert.equal(label42(
+    'lessons that demand passive [danh từ đầu cụm chủ ngữ] for too long.',
+    'lessons that demand passive attention for too long.'),
+    'danh từ đầu cụm tân ngữ', 'reopen8 attention tân ngữ của demand')
+  assert.equal(label42(
+    'even if it detects no [danh từ đầu cụm chủ ngữ] of life.',
+    'even if it detects no sign of life.'),
+    'danh từ đầu cụm tân ngữ', 'reopen8 sign tân ngữ của detects')
+  assert.equal(label42(
+    'seen by some as [tính từ bổ nghĩa] for a country.',
+    'seen by some as good for a country.'),
+    'tính từ bổ ngữ', 'reopen8 good bổ ngữ sau as')
+  assert.equal(label42(
+    'growing old is entirely [tính từ bổ nghĩa] or better.',
+    'growing old is entirely bad or better.'),
+    'tính từ bổ ngữ', 'reopen8 bad bổ ngữ sau entirely')
+  assert.equal(label42(
+    'making centres largely [tính từ bổ nghĩa], because restrictions create problems.',
+    'making centres largely car-free, because restrictions create problems.'),
+    'tính từ bổ ngữ', 'reopen8 car-free bổ ngữ tân ngữ')
+  assert.equal(label42(
+    'seem routine and [tính từ bổ nghĩa], lowering the barrier.',
+    'seem routine and low-risk, lowering the barrier.'),
+    'tính từ bổ ngữ', 'reopen8 low-risk bổ ngữ sau seem')
+  assert.equal(label42(
+    'leaves basic needs [tính từ bổ nghĩa] is the exception.',
+    'leaves basic needs unmet is the exception.'),
+    'tính từ bổ ngữ', 'reopen8 unmet bổ ngữ tân ngữ')
+  assert.equal(label42(
+    'By providing reliable [danh từ bổ nghĩa] buses, governments can reduce traffic.',
+    'By providing reliable school buses, governments can reduce traffic.'),
+    'danh từ bổ nghĩa',
+    'negative reopen8: school bổ nghĩa thật cho buses')
+  assert.equal(label42(
+    'the number of [danh từ bổ nghĩa] graduates is rising.',
+    'the number of university graduates is rising.'),
+    'danh từ bổ nghĩa',
+    'negative reopen8: university bổ nghĩa thật cho graduates')
+  assert.equal(label42(
+    'they address the [danh từ bổ nghĩa] causes of behaviour.',
+    'they address the root causes of behaviour.'),
+    'danh từ bổ nghĩa',
+    'negative reopen8: root bổ nghĩa thật cho causes')
+  assert.equal(label42(
+    'some argue medical [danh từ đầu cụm tân ngữ] should not be run by companies.',
+    'some argue medical services should not be run by companies.'),
+    'danh từ đầu cụm chủ ngữ',
+    'negative reopen8: services chủ ngữ mệnh đề lồng')
+  assert.equal(label42(
+    'when a [danh từ đầu cụm chủ ngữ] begins to develop problems.',
+    'when a teenager begins to develop problems.'),
+    'danh từ đầu cụm chủ ngữ',
+    'negative reopen8: teenager chủ ngữ mệnh đề when')
+  assert.equal(label42(
+    'storing a [danh từ bổ nghĩa] address removes the need.',
+    'storing a delivery address removes the need.'),
+    'danh từ bổ nghĩa',
+    'negative reopen8: delivery bổ nghĩa thật cho address')
+  // Ca đặt tên REOPEN8 (confirmation7 D #15/#29, C24): gợi ý
+  // cloze sai loại từ/chức năng so với đáp án trong khung.
+  const hint8 = (spanText, en, hintVi) => {
+    const start = en.indexOf(spanText)
+    return correctClozeHintVi(
+      { span: { start, end: start + spanText.length,
+        text: spanText }, hintVi }, en)
+  }
+  assert.equal(hint8('help',
+    'Without that trust, warnings are doubted and help arrives too late.',
+    'Động từ kết hợp với “arrives too late” trong câu mẫu.'),
+    'Danh từ làm chủ ngữ, đứng trước động từ “arrives” trong câu mẫu.',
+    'reopen8 help danh từ chủ ngữ')
+  assert.equal(hint8('delay',
+    'emissions accumulate globally and delay increases future climate damage.',
+    'Động từ kết hợp với “increases future climate” trong câu mẫu.'),
+    'Danh từ làm chủ ngữ, đứng trước động từ “increases” trong câu mẫu.',
+    'reopen8 delay danh từ chủ ngữ')
+  assert.equal(hint8('decline',
+    'A lasting decline in births can eventually leave fewer workers.',
+    'Động từ kết hợp với “in births” trong câu mẫu.'),
+    'Danh từ làm chủ ngữ, đi với “in” trong câu mẫu.',
+    'reopen8 decline danh từ chủ ngữ')
+  assert.equal(hint8('demonstrated',
+    'people who have recently demonstrated safe driving and show no signs.',
+    'Tính từ đứng trước “safe driving” trong cụm danh từ của câu mẫu.'),
+    'Phân từ quá khứ trong cấu trúc hoàn thành, đi với “safe driving” trong câu mẫu.',
+    'reopen8 demonstrated phân từ hoàn thành')
+  assert.equal(hint8('caused',
+    'when an activity has previously caused discomfort.',
+    'Tính từ đứng trước “discomfort” trong cụm danh từ của câu mẫu.'),
+    'Phân từ quá khứ trong cấu trúc hoàn thành, đi với “discomfort” trong câu mẫu.',
+    'reopen8 caused phân từ hoàn thành')
+  assert.equal(hint8('offered',
+    'A parent offered a raise may still leave paid employment.',
+    'Động từ kết hợp với “a raise” trong câu mẫu.'),
+    'Phân từ bổ nghĩa đi với “a raise” trong câu mẫu.',
+    'reopen8 offered phân từ bổ nghĩa')
+  assert.equal(hint8('added',
+    'A flight added solely for sightseeing requires fuel.',
+    'Động từ kết hợp với “solely” trong câu mẫu.'),
+    'Phân từ bổ nghĩa đi với “solely” trong câu mẫu.',
+    'reopen8 added phân từ bổ nghĩa')
+  assert.equal(hint8('sent',
+    'may also see a headline sent as a notification.',
+    'Động từ kết hợp với “as a notification” trong câu mẫu.'),
+    'Phân từ bổ nghĩa đi với “as a notification” trong câu mẫu.',
+    'reopen8 sent phân từ bổ nghĩa')
+  assert.equal(hint8('caught',
+    'including passengers on a bus caught in the queue.',
+    'Động từ kết hợp với “in the queue” trong câu mẫu.'),
+    'Phân từ bổ nghĩa đi với “in the queue” trong câu mẫu.',
+    'reopen8 caught phân từ bổ nghĩa')
+  assert.equal(hint8('limited',
+    'Teachers have limited time and cannot compensate fully.',
+    'Tính từ đứng trước “time” trong cụm danh từ của câu mẫu.'),
+    'Tính từ đứng trước “time” trong cụm danh từ của câu mẫu.',
+    'negative reopen8: limited tính từ bổ nghĩa thật')
+  assert.equal(hint8('disadvantaged',
+    'Every country has disadvantaged citizens, including the homeless.',
+    'Tính từ đứng trước “citizens” trong cụm danh từ của câu mẫu.'),
+    'Tính từ đứng trước “citizens” trong cụm danh từ của câu mẫu.',
+    'negative reopen8: disadvantaged tính từ bổ nghĩa thật')
+  assert.equal(hint8('generate',
+    'Practical science lessons generate costs every time a class uses a laboratory.',
+    'Động từ kết hợp với “costs every time” trong câu mẫu.'),
+    'Động từ kết hợp với “costs every time” trong câu mẫu.',
+    'negative reopen8: generate động từ thật')
   // Ca đặt tên round 40 (D): movable + variant render khớp.
   const asm40 = (chunks, movableIds = [], precedence = []) => ({
     chunks: chunks.map(([id, role, text]) => ({ id, role, text })),
@@ -12206,16 +12384,16 @@ assert.equal(deriveRelation({
         }
       }
     }
-    // REOPEN7 recount: coordinated-verb/subject-head/PP-head
-    // derivation (80 slot diffs normalized-frame, đọc tay
-    // toàn bộ): chủ ngữ 2402->2438, tân ngữ 2565->2516,
-    // bổ nghĩa 1554->1551, sau giới từ 3205->3225,
-    // tính từ bổ nghĩa 1823->1813.
+    // REOPEN8 recount: PP-head/object nhãn modifier/subject
+    // derivation (32 slot diffs normalized-frame, đọc tay
+    // toàn bộ): chủ ngữ 2438->2426, tân ngữ 2516->2526,
+    // bổ nghĩa 1551->1549, sau giới từ 3225->3232,
+    // tính từ bổ nghĩa 1813->1800, tính từ bổ ngữ 38->48.
     const expectedLabels46 = {
-      'trạng ngữ': 174, 'danh từ đầu cụm chủ ngữ': 2438,
-      'danh từ đầu cụm tân ngữ': 2516, 'danh từ bổ nghĩa': 1551,
-      'danh từ đầu cụm sau giới từ': 3225,
-      'tính từ bổ ngữ': 38, 'tính từ bổ nghĩa': 1813,
+      'trạng ngữ': 174, 'danh từ đầu cụm chủ ngữ': 2426,
+      'danh từ đầu cụm tân ngữ': 2526, 'danh từ bổ nghĩa': 1549,
+      'danh từ đầu cụm sau giới từ': 3232,
+      'tính từ bổ ngữ': 48, 'tính từ bổ nghĩa': 1800,
     }
     for (const [labelName46, count46]
         of Object.entries(expectedLabels46)) {
@@ -12395,7 +12573,7 @@ assert.equal(deriveRelation({
         }
       })
     }
-    if (r4.chips !== 3988) r4.chipBad++ // REOPEN7 recount: 80 diff nhãn, chip hiện 3998->3988
+    if (r4.chips !== 3985) r4.chipBad++ // REOPEN8 recount: 32 diff nhãn, self-esteem x3 mất chip cụm tính từ, chip hiện 3988->3985
     const order47 = (key47, orderIds47) => {
       const record47 = overlay.records[key47]
       const part47 = assemblySentenceParts(record47.assembly,
@@ -12945,6 +13123,13 @@ for (const [script, args] of [
   // derivation named guards/pins live in the JS blocks above.
   ['fix/reopen7_source.py', ['--check']],
   ['fix/reopen7_sync.py', ['--check']],
+  // REOPEN8 guards: C28 alt cue old strings + exact copy
+  // counts + candidate-pool pins (reopen8_source --check),
+  // overlay + fragment cue mirror parity (reopen8_sync
+  // --check). C18 label + C24 cloze-hint derivation named
+  // guards/pins live in the JS blocks above.
+  ['fix/reopen8_source.py', ['--check']],
+  ['fix/reopen8_sync.py', ['--check']],
 ]) {
   try {
     const out = execFileSync('python3', [script, ...args],

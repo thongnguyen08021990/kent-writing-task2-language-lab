@@ -1,5 +1,7 @@
 # Remaining issues — Language Lab academic-v2
 
+Status at reopen8 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `7856db5` (reopen7); confirmation7 samples reopened C18, C24, C28 (Tab3 4/60 blocking, alt route 2/24, guided 0/2) — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen8 table"), no ovb slice, committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen8 python guards 0, labelBad/chipBad 0; pins exact on synced data: labels subject 2,426 / object 2,526 / noun-modifier 1,549 / PP-head 3,232 / adjective-modifier 1,800 / predicative 48, chips 3,985, movable 4,885 / precedence 20,413 / record vocab 7,376 / forms 5,078+5,139+2,623 / frame slots 23,643 / cue words 14,607 / cloze answers 9,421 / altOrdersChecked 2,296 / chunks 34,317 / equivalent groups 0; label diffs 32 + hint diffs 12 exact recount, all hand-read); pipeline `reopen8_source -> reopen8_sync` from the `7856db5` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0, screenshots byte-identical. Minor residuals §0.8 below; confirmation8 sample gates merge/deploy, and per Owner 2026-12-23 08:49, if confirm8 is not clean the next step is a 100% hand-read fix of Tab3 assembly and alt routes, not another sample patch.
+
 Status at reopen7 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `b88af31` (reopen6); confirmation6 samples reopened C18/C19, C25/C26, C28, C31 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen7 table"), no ovb slice, committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen7 python guards 0; pins exact on synced data: movable 4,885 / precedence 20,413 / record vocab 7,376 / forms 5,078+5,139+2,623 / frame slots 23,643 / cue words 14,607 / cloze answers 9,421 / chips 3,998 / altOrdersChecked 2,296 / chunks 34,317 / equivalent groups 0; label diffs 79 exact recount); pipeline `reopen7_source -> reopen7_sync` from the `b88af31` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0. Minor residuals §0.7 below; a confirmation sample of the reopened classes gates merge/deploy.
 
 Status at reopen6 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `3e375f4` (reopen5); confirmation5 samples reopened C22, C18/C19, C28 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen6 table"), including the integrator flag pool because/when/if/since adjunct merges (same blocking shape as contrastive splits, fixed corpus-wide; legit designs §0.6), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen6 python guards 0; pins exact on synced data: movable 4,887 / precedence 20,418 / record vocab 7,376 / forms 5,090+5,151+2,635 / frame slots 23,643 / cue words 14,607 / cloze answers 9,421 / chips 3,998 / altOrdersChecked 2,297 / chunks 34,317 / equivalent groups 0); pipeline `reopen6_source -> reopen6_ovb -> reopen6_sync` from the `3e375f4` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0. Minor residuals §0.6 below; a confirmation sample of the reopened classes gates merge/deploy.
@@ -27,6 +29,38 @@ Status at class closure (2026-12-22) on `fix/language-lab-academic-v2`: round 42
 - **C24 cloze nulls**: 120/3,169 null records demonstrably contain a safe element; stored reason is now the honest rendered constant, no cloze added (5,125 pin kept).
 - **C25/C27 assembly**: final comma before by/when/if remains stylistic/scope-soft in some accepted orders; fronted without/by abstract-agent cases heuristic.
 - **C01/C06/C07/C08 kept pools**: nearest stance pair jac 0.33 distinct on hand-read; can→được implicit VI; 30 factual-premise intro1; de127 short conclusion restatement.
+
+## 0.8 Reopen8 minor residuals (record, do not chase)
+
+- **C18 object label after `for`**: head noun after `for`
+  (demand for [products]) labelled object is the existing
+  guard convention, outside this slice; not changed.
+- **C18/C24 scanned shapes only**: no claim outside the two
+  scanned shapes (PP-head/object labelled modifier/subject;
+  hint POS/function mismatch per the derivation-vs-slot-role
+  patterns listed in `FIX_REPORT.md`). Heuristic POS
+  ambiguities where context does not determine role remain
+  (§0). The §0.7 predicative-adjective residual (low-risk,
+  unmet) is closed by reopen8 for the scanned shapes
+  (low-risk, unmet, car-free, good x3, bad x4 now predicative).
+- **C24 negative controls kept**: has disadvantaged citizens /
+  have limited time / have increasing agency (possessive have,
+  not perfect) and generate costs (real verb) hand-read and
+  left unchanged.
+- **C28 reject pools + give-priority minor**: complete NP/VP
+  cues hand-read standalone (teach/show/ask with complete
+  VP/NP or relative adjunct, quantified time NPs, needs-noun
+  NPs); reject pools pinned in reopen8_source. "social life
+  outside work remains useful, I give priority" + to-PP is a
+  complete clause standalone, graded minor, left.
+- **Integrator hand-read**: all 32 label diffs + all 12 hint
+  diffs in EN context, all 13 unique cue EN contexts (23
+  copies), reopen4_source pool entrants (2 completed cues)
+  and leaver (1 completed until-cue) hand-read, no finding;
+  not a completeness claim. Slice hand-samples: 25 labels
+  (seed 8808; 1 blocking sign x3 caught pre-fix and fixed +
+  guarded, 24/25 correct after) + 25 hints (seed 8809, 0
+  blocking).
 
 ## 0.7 Reopen7 minor residuals (record, do not chase)
 

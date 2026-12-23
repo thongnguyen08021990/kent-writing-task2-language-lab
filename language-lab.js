@@ -8154,6 +8154,217 @@ export function makeFrame(pattern, en = '') {
         labelVi = 'danh từ đầu cụm sau giới từ'; type = 'content'
       }
     }
+    // REOPEN8 (confirmation7 D #28/#33, C18): đầu cụm sau giới
+    // từ/tân ngữ bị ghi bổ nghĩa/chủ ngữ, quét toàn corpus theo
+    // các mẫu PP-head/object + nhãn modifier/subject, đọc tay
+    // mọi ứng viên:
+    // - Đầu cụm PP bị ghi bổ nghĩa khi slot đứng sau giới từ +
+    //   mạo từ + phân từ/tính từ và mệnh đề quan hệ rút gọn theo
+    //   sau ("for the coordinated [action] global problems
+    //   require") hoặc sau giới từ + tính từ rồi dấu phẩy ("linked
+    //   to low [self-esteem], …"): từ theo sau không phải đầu cụm.
+    //   Bổ nghĩa thật ("reliable [school] buses, …", "of
+    //   [university] graduates") không có chuỗi giới từ + mạo từ
+    //   + tính từ ngay trước slot kèm dấu hiệu đầu cụm theo sau.
+    // - Đầu cụm chủ ngữ bị ghi bổ nghĩa ("whether [cooperation]
+    //   happens", "because that [role] demands…", "a [court]
+    //   happens to choose"): động từ hữu hạn ngay sau slot, trước
+    //   slot chỉ từ hạn định/liên từ phụ thuộc. Đầu cụm danh từ
+    //   đồng hình động từ theo sau ("[root] causes of…", "[key]
+    //   demands for…") giữ nguyên: từ theo sau là danh từ đầu cụm
+    //   đi với giới từ, không phải động từ lấy tân ngữ.
+    // - Tính từ bổ ngữ bị ghi bổ nghĩa ("seen as [good] for…",
+    //   "entirely [bad] or/because…", "making centres largely
+    //   [car-free], …", "seem routine and [low-risk], …",
+    //   "leaves basic needs [unmet] is…").
+    // - Bổ nghĩa bị ghi đầu cụm chủ ngữ ("In a [home] setting",
+    //   "possible [turnover] gains for…"): danh từ đầu cụm nằm
+    //   ngoài ô ngay sau slot.
+    // - Đầu cụm PP bị ghi chủ ngữ ("with even more [exposure],",
+    //   "of that predictable [failure] without…", "need for
+    //   sports and social [space] were greater").
+    // - Tân ngữ bị ghi chủ ngữ ("To use that limited [time]
+    //   well", "how much [water] to use", "secure [access],",
+    //   "obtain a first [job] may…", "demand passive [attention]
+    //   for…", "mean unequal [quality],"): động từ chi phối +
+    //   chuỗi mạo từ/tính từ ngay trước slot, không liên từ phụ
+    //   thuộc/động từ quy chiếu chen giữa (chủ ngữ mệnh đề lồng
+    //   "argue medical [services] should…", "when a [teenager]
+    //   begins…" giữ nguyên).
+    {
+      const actual8 = alignedActuals
+        ? alignedActuals[slots.length] : null
+      const words8 = complementTokens(actual8 || '')
+      const single8 = words8.length === 1 ? words8[0] : ''
+      const followTrim8 = following.trimStart()
+      const followWords8 = /^[A-Za-z]/.test(followTrim8)
+        ? complementTokens(followTrim8) : []
+      const follow8 = followWords8[0] || ''
+      const follow2_8 = followWords8[1] || ''
+      let beforeEn8 = ''
+      {
+        let rest8 = fullBefore, idx8 = 0
+        while (rest8) {
+          const open8 = rest8.indexOf('[')
+          if (open8 < 0) { beforeEn8 += rest8; break }
+          beforeEn8 += rest8.slice(0, open8)
+          const close8 = rest8.indexOf(']', open8)
+          if (close8 < 0) break
+          beforeEn8 += ` ${alignedActuals?.[idx8] || ''} `
+          idx8++
+          rest8 = rest8.slice(close8 + 1)
+        }
+      }
+      const beforeLow8 = beforeEn8.trim().toLowerCase()
+      const tail8 = beforeLow8.split(/[,;:]/).pop().trim()
+      const labelMod8 = ['danh từ bổ nghĩa', 'tính từ bổ nghĩa',
+        'cụm danh từ bổ nghĩa'].includes(labelVi)
+      const labelSubj8 = labelVi === 'danh từ đầu cụm chủ ngữ'
+      const HEAD_NOUN8 = ['needs', 'costs', 'demands', 'changes',
+        'gains', 'increases', 'checks', 'causes', 'offers',
+        'controls', 'values', 'visits', 'records', 'measures',
+        'limits', 'plans', 'prices', 'rules', 'conditions',
+        'services', 'systems', 'standards', 'problems',
+        'requirements', 'lessons', 'courses', 'classes',
+        'groups', 'areas', 'places', 'benefits', 'risks', 'address',
+        'setting', 'programmes', 'programs', 'opportunities',
+        'funds', 'studies', 'posts', 'encounters', 'purchases']
+      const finiteFollow8 = !!follow8
+        && (['demands', 'needs', 'requires'].includes(follow8)
+            ? !!follow2_8 && !PREPOSITION_WORDS.has(follow2_8)
+              && !['and', 'or', 'but'].includes(follow2_8)
+            : !HEAD_NOUN8.includes(follow8)
+              && (AUXILIARY_WORDS.has(follow8)
+                || isFiniteVerb(follow8)
+          || ['happens', 'depends', 'supplies', 'provides',
+            'turns', 'requires', 'treats', 'causes', 'commits',
+            'outweighs', 'differs', 'remains', 'becomes',
+            'exists', 'matters', 'arises', 'occurs', 'deserves',
+            'belongs', 'seems', 'appears', 'arrives', 'leads',
+            'creates', 'makes', 'gives', 'takes', 'shows',
+            'means', 'allows', 'needs', 'supports', 'offers',
+            'brings', 'keeps', 'comes', 'goes', 'works',
+            'helps', 'encourages', 'enables', 'prevents',
+            'reduces', 'increases', 'improves', 'affects',
+            'influences', 'determines', 'shapes', 'drives',
+            'protects', 'promotes', 'ensures', 'expects',
+            'seeks', 'lacks', 'contains', 'begins', 'ends',
+            'starts', 'changes', 'develops', 'expands',
+            'declines', 'emerges', 'survives', 'thrives',
+            'struggles', 'fails', 'succeeds', 'grows', 'rises',
+            'falls', 'continues', 'lasts', 'costs', 'involves',
+            'includes', 'represents', 'reflects', 'suggests',
+            'indicates', 'reveals', 'proves'].includes(follow8)
+          || (['demands', 'needs', 'requires'].includes(follow8)
+            && follow2_8
+            && !PREPOSITION_WORDS.has(follow2_8)
+            && !['and', 'or', 'but'].includes(follow2_8))))
+      if (single8 && labelMod8
+          && (/\b(?:in|on|at|for|with|without|by|from|of|into|through|during|between|among|against|under|over|within|across|towards|toward|upon|about|behind|beyond)\s+(?:the|a|an|this|that|these|those|their|its|his|her|our|your|my)\s+[a-z][a-z'-]*(?:ed|ing)\s+$/
+              .test(`${beforeLow8} `)
+            && /^[a-z][a-z'-]*\s+[a-z][a-z'-]*s\s+(?:require|need|want|expect|face|enjoy|receive|use|make|take|give|show|have|see|find|get|keep|bring|offer|provide|support|create|cause|help|lead|allow|enable|prevent|reduce|increase|improve|affect|influence|determine|shape|drive|protect|promote|ensure|demand|seek|lack|deserve|differ|remain|become|exist|matter|arise|occur|belong|seem|appear|grow|rise|fall|work|live|struggle|fail|succeed|change|develop|expand|decline|emerge)\b/i
+              .test(followTrim8)
+            || /\b(?:to|in|on|at|for|with|without|by|from|of|into|through|during|between|among|against|under|over|within|across|towards|toward|upon|about|behind|beyond)\s+(?:low|high|great|greater|limited|restricted|severe|serious|significant|substantial|considerable|extreme|intense|deep|strong|weak|poor|good|bad|full|complete|total|overall|general|particular|specific|certain|real|true|free|open|common|special|main|major|key|central|basic|essential|necessary|sufficient|adequate|proper|appropriate|suitable|available|accessible|affordable|reliable|effective|efficient|successful|popular|famous|important|valuable|useful|helpful|harmful|dangerous|difficult|easy|simple|hard|tough|rough|smooth|sharp|steep|wide|narrow|broad|thick|thin|heavy|light|dark|bright|clear|obvious|evident|apparent|visible|hidden|secret|private|public|personal|social|economic|political|cultural|historical|natural|physical|mental|emotional|financial|commercial|industrial|agricultural|environmental|international|national|local|global|modern|traditional|contemporary|current|recent|future|early|late|new|old|young|long|short|large|small|big|huge|enormous|massive|tiny|minor|slight|mild|moderate|medium|average|normal|typical|usual|regular|standard|ordinary|special|unique|rare|common|frequent|occasional|constant|continuous|steady|rapid|quick|fast|slow|gradual|sudden|immediate|instant|direct|indirect|formal|informal|official|legal|illegal|moral|ethical|religious|spiritual|intellectual|academic|scientific|technical|practical|theoretical|abstract|concrete|specific|general|particular|certain|sure|likely|unlikely|possible|impossible|necessary|essential|vital|crucial|critical|important|significant|serious|severe|extreme|intense|deep|strong|weak)\s+$/
+              .test(`${beforeLow8} `)
+            && /^[,.;:]/.test(followTrim8))) {
+        labelVi = 'danh từ đầu cụm sau giới từ'; type = 'content'
+      } else if (single8 && labelMod8 && finiteFollow8
+          && (/\b(?:whether|that|a|an|the|this|that|each|every|any|no)\s+$/
+              .test(`${beforeLow8} `)
+            || /\bwhich\s+[a-z][a-z'-]*\s+(?:a|an|the)\s+$/
+              .test(`${beforeLow8} `))
+          && !/\b(?:in|on|at|for|with|without|by|from|of|into|through|during|between|among|against|under|over|within|across|towards|toward|upon|about|behind|beyond)\s+(?:the|a|an|this|that|these|those)\s+$/
+            .test(`${beforeLow8} `)) {
+        labelVi = 'danh từ đầu cụm chủ ngữ'; type = 'content'
+      } else if (single8 && labelVi === 'tính từ bổ nghĩa'
+          && ((/\bas\s+$/.test(`${beforeLow8} `)
+              && PREPOSITION_WORDS.has(follow8))
+            || (/\b(?:entirely|largely|mostly|mainly|fully|partly|wholly|completely|totally|increasingly|relatively|fairly|particularly|especially)\s+$/
+                .test(`${beforeLow8} `)
+              && (/^[,.;:]/.test(followTrim8)
+                || ['or', 'because', 'although', 'while', 'when',
+                  'if', 'but'].includes(follow8)
+                || PREPOSITION_WORDS.has(follow8)))
+            || (/\b(?:seem|seems|seemed|be|is|are|was|were|remain|remains|remained|become|becomes|became|feel|feels|felt|look|looks|looked)\b[^,;:]*\band\s*$/
+                .test(tail8)
+              && /^[,.;:]/.test(followTrim8))
+            || (AUXILIARY_WORDS.has(follow8)
+              && /\b(?:leaves|leave|left|keeps|keep|kept|makes|make|made|finds|find|found)\s+(?:[a-z][a-z'-]*\s+){1,3}$/
+                .test(`${beforeLow8} `)))) {
+        labelVi = 'tính từ bổ ngữ'; type = 'adjective_phrase'
+      } else if (single8 && labelSubj8
+          && follow8 && !AUXILIARY_WORDS.has(follow8)
+          && !PREPOSITION_WORDS.has(follow8)
+          && !finiteFollow8
+          && !(isFiniteVerb(follow8) && !HEAD_NOUN8.includes(follow8))
+          && !['began', 'came', 'causes', 'proceeds', 'stays',
+            'applies', 'spreads', 'returns', 'recovers',
+            'undermines', 'peaks', 'responds', 'relies', 'moves',
+            'stops', 'ends', 'starts', 'changes', 'develops',
+            'expands', 'declines', 'emerges', 'survives',
+            'thrives', 'struggles', 'fails', 'succeeds', 'grows',
+            'rises', 'falls', 'continues', 'arrives', 'remains',
+            'seems', 'becomes', 'matters', 'depends', 'exists',
+            'occurs', 'happens', 'belongs', 'differs', 'lasts',
+            'costs', 'involves', 'includes', 'leads', 'creates',
+            'makes', 'gives', 'takes', 'shows', 'means',
+            'allows', 'requires', 'needs', 'provides',
+            'supports', 'offers', 'brings', 'keeps', 'comes',
+            'goes', 'works', 'helps', 'encourages', 'enables',
+            'prevents', 'reduces', 'increases', 'improves',
+            'affects', 'influences', 'determines', 'shapes',
+            'drives', 'protects', 'promotes', 'ensures',
+            'demands', 'expects', 'seeks', 'lacks', 'wants',
+            'contains', 'deserves', 'appears', 'arises',
+            'turns', 'supplies', 'treats'].includes(follow8)
+          && !!follow2_8
+          && (!/(ing|ed)$/.test(follow8)
+            || HEAD_NOUN8.includes(follow8))
+          && !['that', 'who', 'which', 'where', 'when', 'while',
+            'because', 'although', 'if', 'and', 'or', 'but',
+            'than', 'to', 'as', 'alone', 'well', 'often',
+            'still', 'also', 'now', 'then', 'together', 'apart',
+            'forward', 'back', 'out', 'up', 'down', 'off',
+            'over', 'again', 'earlier', 'later', 'more', 'less',
+            'better', 'too', 'very', 'so'].includes(follow8)
+          && !/ly$/.test(follow8)
+          && (PREPOSITION_WORDS.has(follow2_8)
+            || AUXILIARY_WORDS.has(follow2_8)
+            || /^[,.;:]/.test(followTrim8.slice(follow8.length).trimStart())
+            || ['can', 'could', 'should', 'will', 'would', 'may',
+              'might', 'must'].includes(follow2_8))
+          && /\b(?:a|an|the|this|that|these|those|their|its|his|her|our|your|my|each|every|possible|potential|likely|probable|certain|particular|specific|general|overall|total|complete|full|real|true|actual|genuine|serious|significant|substantial|considerable|major|minor|main|key|central|basic|essential|necessary|sufficient|adequate|proper|appropriate|suitable|available|accessible|affordable|reliable|effective|efficient|successful|popular|important|valuable|useful|helpful|harmful|dangerous|difficult|easy|simple|hard|wide|narrow|broad|large|small|big|huge|enormous|massive|tiny|slight|mild|moderate|medium|average|normal|typical|usual|regular|standard|ordinary|special|unique|rare|common|frequent|occasional|constant|continuous|steady|rapid|quick|fast|slow|gradual|sudden|immediate|direct|indirect|formal|informal|official|legal|moral|ethical|religious|intellectual|academic|scientific|technical|practical|theoretical|abstract|concrete|likely|unlikely|possible|impossible|vital|crucial|critical|severe|extreme|intense|deep|strong|weak|low|high|great|greater|limited|restricted|poor|good|bad|free|open|private|public|personal|social|economic|political|cultural|historical|natural|physical|mental|emotional|financial|commercial|industrial|environmental|international|national|local|global|modern|traditional|current|recent|future|early|late|new|old|young|long|short)\s+$/
+            .test(`${beforeLow8} `)) {
+        labelVi = 'danh từ bổ nghĩa'; type = 'content'
+      } else if (single8 && labelSubj8
+          && ((/\b(?:with|without|by|from|of|into|through|during|between|among|against|under|over|within|across|towards|toward|upon|about|behind|beyond|in|on|at|for)\s+(?:even\s+more|that\s+[a-z][a-z'-]*|this\s+[a-z][a-z'-]*|the\s+[a-z][a-z'-]*|a\s+[a-z][a-z'-]*|an\s+[a-z][a-z'-]*|[a-z][a-z'-]*\s+and\s+[a-z][a-z'-]*)\s+$/
+              .test(`${beforeLow8} `)
+            && (/^[,.;:]/.test(followTrim8)
+              || PREPOSITION_WORDS.has(follow8)
+              || /ly$/.test(follow8)
+              || ['were', 'was'].includes(follow8)))
+            && !/\band\s+(?:that|who|which)\s+$/.test(`${beforeLow8} `)
+            || /\bhow\s+(?:much|many)\s+$/.test(`${beforeLow8} `)
+              && follow8 === 'to')) {
+        labelVi = follow8 === 'to'
+          ? 'danh từ đầu cụm tân ngữ'
+          : 'danh từ đầu cụm sau giới từ'
+        type = 'content'
+      } else if (single8 && labelSubj8
+          && /\b(?:use|uses|using|spend|spends|spending|save|saves|saving|waste|wastes|wasting|need|needs|needing|require|requires|requiring|give|gives|giving|take|takes|taking|make|makes|making|keep|keeps|keeping|protect|protects|protecting|support|supports|supporting|provide|provides|providing|offer|offers|offering|devote|devotes|devoting|allocate|allocates|allocating|invest|invests|investing|consume|consumes|earn|earns|lose|loses|gain|gains|build|builds|create|creates|develop|develops|improve|improves|reduce|reduces|increase|increases|affect|affects|influence|influences|determine|determines|shape|shapes|drive|drives|ensure|ensures|demand|demands|seek|seeks|lack|lacks|want|wants|expect|expects|receive|receives|obtain|obtains|acquire|acquires|buy|buys|sell|sells|pay|pays|fund|funds|employ|employs|hire|hires|train|trains|educate|educates|teach|teaches|help|helps|helping|allow|allows|enable|enables|prevent|prevents|promote|promotes|encourage|encourages|secure|secures|mean|means|meant|detect|detects|detecting|notice|notices|noticing|observe|observes|observing|identify|identifies|identifying|recognise|recognises|recognising|recognize|recognizes|recognizing|discover|discovers|discovering|find|finds|finding)\s+(?:(?:the|a|an|this|that|these|those|their|its|his|her|our|your|my|each|every|any|some|no|another|first|second|third|passive|active|limited|restricted|unequal|equal|full|complete|total|overall|general|particular|specific|certain|real|true|actual|genuine|serious|significant|substantial|considerable|major|minor|main|key|central|basic|essential|necessary|sufficient|adequate|proper|appropriate|suitable|available|accessible|affordable|reliable|effective|efficient|successful|popular|important|valuable|useful|helpful|harmful|dangerous|difficult|easy|simple|hard|wide|narrow|broad|large|small|big|huge|enormous|massive|tiny|slight|mild|moderate|medium|average|normal|typical|usual|regular|standard|ordinary|special|unique|rare|common|frequent|occasional|constant|continuous|steady|rapid|quick|fast|slow|gradual|sudden|immediate|direct|indirect|formal|informal|official|legal|moral|ethical|religious|intellectual|academic|scientific|technical|practical|theoretical|abstract|concrete|likely|unlikely|possible|impossible|vital|crucial|critical|severe|extreme|intense|deep|strong|weak|low|high|great|greater|poor|good|bad|free|open|private|public|personal|social|economic|political|cultural|historical|natural|physical|mental|emotional|financial|commercial|industrial|environmental|international|national|local|global|modern|traditional|current|recent|future|early|late|new|old|young|long|short)\s+){0,3}$/
+            .test(`${beforeLow8} `)
+          && (/^[,.;:]/.test(followTrim8)
+            || PREPOSITION_WORDS.has(follow8)
+            || /ly$/.test(follow8)
+            || ['well', 'often', 'still', 'also', 'now', 'then',
+              'alone', 'together', 'apart', 'forward', 'back',
+              'out', 'up', 'down', 'off', 'over', 'again',
+              'earlier', 'later', 'more', 'less', 'better',
+              'can', 'could', 'should', 'will', 'would', 'may',
+              'might', 'must', 'to'].includes(follow8))) {
+        labelVi = 'danh từ đầu cụm tân ngữ'; type = 'content'
+      }
+    }
     slots.push({ labelVi, type })
     rebuilt += `[${labelVi}]`
     offset = end + 1
@@ -9807,6 +10018,111 @@ export function correctClozeHintVi(cloze, en) {
     return 'Cụm giới thiệu lựa chọn bị loại trừ; lựa chọn được ưu tiên đứng trước chỗ trống.'
   }
   const quoted = (hint.match(/“([^”]+)”/) || [])[1] || ''
+  // REOPEN8 (confirmation7 D #15/#29, C24): gợi ý sai loại từ/
+  // chức năng so với đáp án trong khung, quét toàn corpus theo
+  // các mẫu hint derivation vs slot role, đọc tay mọi ứng viên:
+  // - Phân từ quá khứ động từ chính bị ghi tính từ bổ nghĩa khi
+  //   trợ động từ have/has/had + trạng từ đứng trước chỗ trống
+  //   ("have recently [demonstrated] safe driving", "has
+  //   previously [caused] discomfort"): trạng từ chen giữa ép
+  //   cấu trúc hoàn thành. Tính từ bổ nghĩa thật sau have sở hữu
+  //   không trạng từ ("has [disadvantaged] citizens", "have
+  //   [limited] time", "have [increasing] agency") giữ nguyên.
+  // - Danh từ chủ ngữ đồng hình động từ bị ghi động từ khi liên
+  //   từ phối hợp + chỗ trống dạng gốc + động từ hữu hạn ngôi ba
+  //   ("warnings are doubted and [help] arrives too late",
+  //   "emissions accumulate globally and [delay] increases
+  //   future climate damage") hoặc mạo từ + tính từ + chỗ trống
+  //   + giới từ ("A lasting [decline] in births can…"). Động từ
+  //   phối hợp thật ("can raise … and [improve]…", "lessons
+  //   [generate] costs") không có động từ hữu hạn ngay sau chỗ
+  //   trống dạng gốc trong mẫu liên từ này.
+  // - Phân từ quá khứ bổ nghĩa bị ghi động từ chính ("A parent
+  //   [offered] a raise may still leave…", "A flight [added]
+  //   solely for sightseeing requires…", "a headline [sent] as
+  //   a notification", "passengers on a bus [caught] in the
+  //   queue"): chủ ngữ danh từ đứng trước, không trợ động từ,
+  //   động từ chính/modal nằm sau tân ngữ hoặc câu kết thúc ở
+  //   cụm danh từ + phân từ. Động từ quá khứ hữu hạn có chủ ngữ
+  //   + tân ngữ rồi hết mệnh đề ("that specific change
+  //   [improved] performance") giữ gợi ý động từ: tân ngữ trần
+  //   không mạo từ/giới từ/trạng từ ngay sau chỗ trống.
+  {
+    const before8 = String(en).slice(0, span.start)
+    const after8 = String(en).slice(span.end).trim()
+    const spanWord8 = String(span.text || '').toLowerCase()
+    const afterWord8 = (after8.match(/^[A-Za-z-]+/) || [''])[0]
+      .toLowerCase()
+    if (/^(Tính từ|Phân từ quá khứ bổ nghĩa|Động từ quá khứ)/
+          .test(hint)
+        && /(ed|en)$/.test(spanWord8)
+        && /\b(has|have|had)\s+(?:[a-z]+ly|recently|previously|already|just|now|also|often|never|always|ever|recently|previously)\s+$/i
+          .test(before8)) {
+      return `Phân từ quá khứ trong cấu trúc hoàn thành, đi với “${quoted || afterWord8}” trong câu mẫu.`
+    }
+    if (/^Động từ/.test(hint)
+        && /^[a-z][a-z'-]*$/.test(spanWord8)
+        && !/(s|ed|ing)$/.test(spanWord8)
+        && /\b(and|but|so|yet)\s+$/i.test(before8)
+        && ['arrives', 'remains', 'seems', 'becomes', 'matters',
+          'depends', 'exists', 'occurs', 'continues', 'grows',
+          'rises', 'falls', 'helps', 'leads', 'causes',
+          'creates', 'makes', 'gives', 'takes', 'shows',
+          'means', 'allows', 'requires', 'needs', 'provides',
+          'supports', 'offers', 'brings', 'keeps', 'comes',
+          'goes', 'works', 'happens', 'belongs', 'differs',
+          'lasts', 'costs', 'involves', 'includes',
+          'represents', 'reflects', 'suggests', 'indicates',
+          'reveals', 'proves', 'turns', 'supplies', 'treats',
+          'deserves', 'appears', 'arises', 'encourages',
+          'enables', 'prevents', 'reduces', 'increases',
+          'improves', 'affects', 'influences', 'determines',
+          'shapes', 'drives', 'protects', 'promotes',
+          'ensures', 'demands', 'expects', 'seeks', 'lacks',
+          'wants', 'contains', 'begins', 'ends', 'starts',
+          'changes', 'develops', 'expands', 'declines',
+          'emerges', 'survives', 'thrives', 'struggles',
+          'fails', 'succeeds', 'is', 'are', 'was', 'were']
+          .includes(afterWord8)) {
+      return `Danh từ làm chủ ngữ, đứng trước động từ “${afterWord8}” trong câu mẫu.`
+    }
+    if (/^Động từ/.test(hint)
+        && /^[a-z][a-z'-]*$/.test(spanWord8)
+        && /\b(the|a|an|this|that|these|those)\s+[a-z][a-z'-]*(?:ing|ed|ous|ive|ical|ful|less|able|ible|al|ic|ary|ory|ant|ent)\s+$/i
+          .test(before8)
+        && PREPOSITION_WORDS.has(afterWord8)
+        && /\b(can|could|should|will|would|may|might|must|is|are|was|were|has|have)\b/i
+          .test(after8)) {
+      return `Danh từ làm chủ ngữ, đi với “${afterWord8}” trong câu mẫu.`
+    }
+    if (/^Động từ kết hợp với/.test(hint)
+        && (/(ed|en)$/.test(spanWord8)
+          || ['sent', 'caught', 'taken', 'given', 'shown',
+            'written', 'chosen', 'broken', 'hidden', 'built',
+            'made', 'left', 'kept', 'brought', 'taught',
+            'spent', 'paid', 'held', 'found', 'thought',
+            'bought', 'lost', 'met', 'read', 'known', 'seen',
+            'grown', 'drawn', 'driven', 'spoken', 'forgotten',
+            'beaten'].includes(spanWord8))
+        && (['the', 'a', 'an', 'this', 'that', 'these', 'those',
+            'as', 'than']
+            .includes(afterWord8)
+          || PREPOSITION_WORDS.has(afterWord8)
+          || /ly$/.test(afterWord8))
+        && (/(ed|en)$/.test(spanWord8)
+          ? !/\b(is|are|was|were|be|been|being|has|have|had|can|could|should|will|would|may|might|must|do|does|did)\b[^,;:]*$/i
+              .test(before8)
+          : true)
+        && /\b(?:a|an|the|this|that|these|those)\s+[a-z][a-z'-]*\s+$/i
+          .test(before8)
+        && (!/(ed|en)$/.test(spanWord8)
+          || /\b(can|could|should|will|would|may|might|must|is|are|was|were|has|have|requires|needs|means|allows|helps|leads|causes|creates|makes|gives|takes|shows|provides|supports|offers|brings|keeps|comes|goes|works|happens|belongs|differs|lasts|costs|involves|includes|represents|reflects|suggests|indicates|reveals|proves|turns|supplies|treats|deserves|appears|arises|encourages|enables|prevents|reduces|increases|improves|affects|influences|determines|shapes|drives|protects|promotes|ensures|demands|expects|seeks|lacks|wants|contains|begins|ends|starts|changes|develops|expands|declines|emerges|survives|thrives|struggles|fails|succeeds|grows|rises|falls|continues|arrives|remains|seems|becomes|matters|depends|exists|occurs)\b/i
+            .test(after8)
+          || !/\b(is|are|was|were|be|been|being|has|have|had|can|could|should|will|would|may|might|must|do|does|did)\b/i
+            .test(before8))) {
+      return `Phân từ bổ nghĩa đi với “${quoted || afterWord8}” trong câu mẫu.`
+    }
+  }
   // Round 32: danh từ đồng hình động từ bị gợi ý ghi động từ
   // ("which requires trust built through…", de108: trust là tân
   // ngữ của requires, built là phân từ bổ nghĩa; "affect supply
