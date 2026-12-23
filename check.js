@@ -5097,7 +5097,7 @@ if (overlay) {
   if (multiRecords24 !== 289 || multiParts24 !== 587
       || renderParts24 !== 8592 || movableGroups24 !== 2495
       || mainAdjunctMovable24 !== 426
-      || altOrdersChecked24 !== 2373 // CONFIRM12FIX C25 recount exact (2372->2373: ban instead-of de1 guided mở trật tự cuối "for example" tự nhiên)
+      || altOrdersChecked24 !== 2371 // CONFIRM13 C25 recount exact (2373->2371: ban adjunct gộp vế and độc lập)
       || ratherThanTotal24 !== 184 || conclusions24 !== 308
       || attIn24 !== 2534 || attExp24 !== 706
       || exampleTotal24 !== 3240
@@ -11064,12 +11064,12 @@ assert.equal(deriveRelation({
       // REOPEN C32/C26: pin exact sau derivation (precedence
       // thực base 21310, pin cũ 21308 làm mutation -1 lọt;
       // derivation C26 lọc cặp chạm nhóm movable mới).
-      || counts40.movableGroups40 !== 5860 // CONFIRM12FIX C25 recount exact (5921-31 colon/relative-30 instead/because/and-clause)
+      || counts40.movableGroups40 !== 5849 // CONFIRM13 C25 recount exact (5860-11 adjunct gộp complement/vế and độc lập)
       || counts40.precedencePairs40 !== 18991 // CONFIRM11 C25/C26 recount exact (19027-36)
       || counts40.recordVocab40 < 7376
-      || counts40.finalForms41 !== 6039 // CONFIRM12FIX C25 recount exact (6095-26-30)
-      || counts40.initialForms42 !== 6111 // CONFIRM12FIX C25 recount exact (6167-26-30)
-      || counts40.medialForms42 !== 3768 // CONFIRM12FIX C25 recount exact (3821-26-27)
+      || counts40.finalForms41 !== 6024 // CONFIRM13 C25 recount exact (6039-15)
+      || counts40.initialForms42 !== 6096 // CONFIRM13 C25 recount exact (6111-15)
+      || counts40.medialForms42 !== 3756 // CONFIRM13 C25 recount exact (3768-12)
       || counts40.substitutionTests42 < 108
       || counts40.guidedStances42 !== 2
       || counts40.severedCoord41 !== 0
@@ -11284,6 +11284,113 @@ assert.equal(deriveRelation({
   assert(checkAssemblyOrder(de101asm12b,
     ['c1', 'c2', 'c4', 'c3']).ok,
     'CONFIRM12FIX C25 PP scope giãn trước vế and giữ movable xuống cuối')
+
+  // CONFIRM13 C25 guards (de100-2025 and-that, de62/de64-2026
+  // because + vế and độc lập, de53-2025 while+which sentential,
+  // de28-2026 rather-than+so-that; giữ de66-2025 and-that trong
+  // phạm vi argue, de12-2026 and-because, danh sách Oxford):
+  // adjunct gộp complement/vế phối hợp độc lập không movable.
+  const de100asm13 = asm11([
+    ['c1', 'subject_np', 'I'], ['c2', 'verb_phrase', 'argue'],
+    ['c3', 'that_clause', 'that quality of life in large cities is worsening because population growth outpaces housing and services'],
+    ['c4', 'concession_clause', 'while car-dependent planning lengthens journeys, and that planning reform, public-service investment and jobs beyond the largest cities can address both causes.']],
+    [mov11('c4', 'While car-dependent planning lengthens journeys, and that planning reform, public-service investment and jobs beyond the largest cities can address both causes,',
+      'while car-dependent planning lengthens journeys, and that planning reform, public-service investment and jobs beyond the largest cities can address both causes,',
+      'while car-dependent planning lengthens journeys, and that planning reform, public-service investment and jobs beyond the largest cities can address both causes')],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(!checkAssemblyOrder(de100asm13,
+    ['c4', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM13 C25 while+and-that không đưa lên đầu treo complement của argue')
+  assert(checkAssemblyOrder(de100asm13,
+    ['c1', 'c2', 'c3', 'c4']).ok,
+    'CONFIRM13 C25 while+and-that trật tự gốc được nhận')
+  const de62asm13 = asm11([
+    ['c1', 'subject_np', 'Free education'],
+    ['c2', 'verb_phrase', 'can widen'],
+    ['c3', 'complement', 'opportunity'],
+    ['c4', 'subordinate_clause', 'because ability is not distributed according to family income,'],
+    ['c5', 'main_clause', 'and this principle applies to university as much as to earlier schooling.']],
+    [{ ids: ['c4', 'c5'], variants: {
+      c4: { initial: 'Because ability is not distributed according to family income,',
+        medial: 'because ability is not distributed according to family income,',
+        final: 'because ability is not distributed according to family income' },
+      c5: { initial: 'And this principle applies to university as much as to earlier schooling,',
+        medial: 'and this principle applies to university as much as to earlier schooling,',
+        final: 'and this principle applies to university as much as to earlier schooling' } } }],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(!checkAssemblyOrder(de62asm13,
+    ['c4', 'c5', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM13 C25 because+main_clause and không bound đưa lên đầu')
+  assert(checkAssemblyOrder(de62asm13,
+    ['c1', 'c2', 'c3', 'c4', 'c5']).ok,
+    'CONFIRM13 C25 because+main_clause and trật tự gốc được nhận')
+  const de64asm13 = asm11([
+    ['c1', 'subject_np', 'I'], ['c2', 'verb_phrase', 'largely disagree'],
+    ['c3', 'subordinate_clause', 'because children differ in workload, health and educational needs, and some still require additional study to master essential literacy and numeracy.']],
+    [mov11('c3', 'Because children differ in workload, health and educational needs, and some still require additional study to master essential literacy and numeracy,',
+      'because children differ in workload, health and educational needs, and some still require additional study to master essential literacy and numeracy,',
+      'because children differ in workload, health and educational needs, and some still require additional study to master essential literacy and numeracy')],
+    [['c1', 'c2']])
+  assert(!checkAssemblyOrder(de64asm13, ['c3', 'c1', 'c2']).ok,
+    'CONFIRM13 C25 because+vế and động từ từ vựng không đưa lên đầu')
+  assert(checkAssemblyOrder(de64asm13, ['c1', 'c2', 'c3']).ok,
+    'CONFIRM13 C25 because+vế and trật tự gốc được nhận')
+  const de53asm13 = asm11([
+    ['c1', 'main_clause', 'Poverty can therefore fall'],
+    ['c2', 'concession_clause', 'while total production stays within ecological limits,'],
+    ['c3', 'relative_clause', 'which disproves the claim that growth is the only way.']],
+    [{ ids: ['c2', 'c3'], variants: {
+      c2: { initial: 'While total production stays within ecological limits',
+        medial: 'while total production stays within ecological limits',
+        final: 'while total production stays within ecological limits' },
+      c3: { initial: 'Which disproves the claim that growth is the only way,',
+        medial: 'which disproves the claim that growth is the only way,',
+        final: 'which disproves the claim that growth is the only way' } } }],
+    [])
+  assert(!checkAssemblyOrder(de53asm13, ['c2', 'c3', 'c1']).ok,
+    'CONFIRM13 C25 while+which sentential không đưa lên đầu mất tiền lệ')
+  assert(checkAssemblyOrder(de53asm13, ['c1', 'c2', 'c3']).ok,
+    'CONFIRM13 C25 while+which trật tự gốc được nhận')
+  const de66asm13 = asm11([
+    ['c1', 'concession_clause', 'While some argue that this is no longer true and that alternatives now serve most people as well as or better than university,'],
+    ['c2', 'subject_np', 'I'], ['c3', 'verb_phrase', 'believe'],
+    ['c4', 'complement', 'a university education remains the best way to become successful in life in general.']],
+    [mov11('c1', 'While some argue that this is no longer true and that alternatives now serve most people as well as or better than university,',
+      'while some argue that this is no longer true and that alternatives now serve most people as well as or better than university,',
+      'while some argue that this is no longer true and that alternatives now serve most people as well as or better than university')],
+    [['c2', 'c3'], ['c3', 'c4']])
+  assert(checkAssemblyOrder(de66asm13,
+    ['c2', 'c3', 'c4', 'c1']).ok,
+    'CONFIRM13 C25 and-that trong phạm vi argue giữ movable xuống cuối')
+  const de12asm13 = asm11([
+    ['c1', 'subject_np', 'I'],
+    ['c2', 'verb_phrase', 'completely agree'],
+    ['c3', 'that_clause', 'that money spent on developing technology for space exploration is not justified'],
+    ['c4', 'subordinate_clause', 'because there are more beneficial ways to spend it, such as improving basic services,'],
+    ['c5', 'subordinate_clause', 'and because the benefits of many missions are uncertain and may take years to appear.']],
+    [{ ids: ['c4', 'c5'], variants: {
+      c4: { initial: 'Because there are more beneficial ways to spend it, such as improving basic services,',
+        medial: 'because there are more beneficial ways to spend it, such as improving basic services,',
+        final: 'because there are more beneficial ways to spend it, such as improving basic services' },
+      c5: { initial: 'And because the benefits of many missions are uncertain and may take years to appear,',
+        medial: 'and because the benefits of many missions are uncertain and may take years to appear,',
+        final: 'and because the benefits of many missions are uncertain and may take years to appear' } } }],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(checkAssemblyOrder(de12asm13,
+    ['c4', 'c5', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM13 C25 because+and-because giữ movable đưa lên đầu')
+  const de71asm13 = asm11([
+    ['c1', 'adverbial', 'By promoting electric vehicles, public transport, and urban planning that reduces car dependence,'],
+    ['c2', 'subject_np', 'governments'],
+    ['c3', 'verb_phrase', 'can cut'],
+    ['c4', 'complement', 'overall emissions more effectively.']],
+    [mov11('c1', 'By promoting electric vehicles, public transport, and urban planning that reduces car dependence,',
+      'by promoting electric vehicles, public transport, and urban planning that reduces car dependence,',
+      'by promoting electric vehicles, public transport, and urban planning that reduces car dependence')],
+    [['c2', 'c3'], ['c3', 'c4']])
+  assert(checkAssemblyOrder(de71asm13,
+    ['c2', 'c3', 'c4', 'c1']).ok,
+    'CONFIRM13 C25 danh sách Oxford trong by-gerund giữ movable xuống cuối')
 
   // Ca đặt tên round 40 (E/D): slot-label.
   const chip40 = (pattern, en, index = 0) =>
@@ -12764,12 +12871,17 @@ assert.equal(deriveRelation({
     // CONFIRM11 C18 recount: 14 slot diffs hand-read (đầu cụm PP
     // nhãn tân ngữ: tân ngữ đầu cụm -12, sau giới từ +12;
     // teacher time x2 cụm danh từ tân ngữ -> sau giới từ).
+    // CONFIRM13 C18 recount: 73 slot diffs hand-read (nhãn vai
+    // lệch mọi hình: chủ ngữ 3055->3071, tân ngữ 2709->2708,
+    // bổ nghĩa 1477->1485, sau giới từ 3417->3398, tính từ bổ
+    // nghĩa 1809->1807, tính từ bổ ngữ 70->69, bổ ngữ
+    // 267->266; chips 2938->2934).
     const expectedLabels46 = {
-      'trạng ngữ': 191, 'danh từ đầu cụm chủ ngữ': 3055,
-      'danh từ đầu cụm tân ngữ': 2709, 'danh từ bổ nghĩa': 1477,
-      'danh từ đầu cụm sau giới từ': 3417,
-      'tính từ bổ ngữ': 70, 'tính từ bổ nghĩa': 1809,
-      'danh từ đầu cụm bổ ngữ': 267,
+      'trạng ngữ': 191, 'danh từ đầu cụm chủ ngữ': 3071,
+      'danh từ đầu cụm tân ngữ': 2708, 'danh từ bổ nghĩa': 1485,
+      'danh từ đầu cụm sau giới từ': 3398,
+      'tính từ bổ ngữ': 69, 'tính từ bổ nghĩa': 1807,
+      'danh từ đầu cụm bổ ngữ': 266,
       'danh từ đầu cụm đồng vị': 3,
     }
     for (const [labelName46, count46]
@@ -12842,15 +12954,18 @@ assert.equal(deriveRelation({
   // pattern<->labelVi, không đối chiếu vai. Ngoại lệ duy nhất:
   // FULLREAD recount: 61 mismatch ở tích hợp A+B+C+D đã audit
   // tay từng record, sửa derivation lớp hẹp + 20 nhãn lưu trữ;
-  // còn đúng 6 record override (de35 one x3, de90 cooperation,
-  // de114 perfect society/what evidence) — tập khoá phải khớp
-  // đúng 6 khoá này; sửa derivation/nội dung
+  // còn đúng 6 record override (de35 one x3, de114 perfect
+  // society/what evidence, de66-2025 opposing view: CONFIRM13
+  // C18 derivation sửa động từ chính -> đầu cụm tân ngữ, nhãn
+  // lưu trữ còn động từ chính) — tập khoá phải khớp đúng 6
+  // khoá này; sửa derivation/nội dung
   // làm tập lệch thì cập nhật allowlist tường minh khi recount,
   // không nới thành ngưỡng đếm. Guard đặt ở check.js thay vì
   // isUsableOverlay vì makeFrame toàn corpus tốn ~11s, không
   // đưa vào đường tải học viên (isUsableOverlay ~1,9s).
   {
     const FRAME_LABEL_OVERRIDE_E = new Set([
+      '2025/de66/view_a_stronger/body1/primary/b1s1',
       '2026/de35/integrated/body1/primary/b1_six_p_detail',
       '2026/de35/view_a_stronger/body2/primary/b2_six_p_detail',
       '2026/de35/view_b_stronger/body1/primary/b1_six_p_detail',
@@ -12990,7 +13105,7 @@ assert.equal(deriveRelation({
         }
       })
     }
-    if (r4.chips !== 2938) r4.chipBad++ // CONFIRM9 C18 recount exact: 2924->2938 (215 label diffs, chip-eligible roles recount)
+    if (r4.chips !== 2934) r4.chipBad++ // CONFIRM13 C18 recount exact: 2938->2934 (73 label diffs, chip-eligible roles recount)
     const order47 = (key47, orderIds47) => {
       const record47 = overlay.records[key47]
       const part47 = assemblySentenceParts(record47.assembly,
@@ -13758,6 +13873,51 @@ assert.equal(label('Independent resources can compensate for the limited individ
 assert.equal(label('Someone checking a [nội dung] for a work [nội dung] may also see a [nội dung] sent as a [nội dung].','Someone checking a phone for a work message may also see a headline sent as a notification.',1),'danh từ đầu cụm sau giới từ','CONFIRM11 C18 message for-PP head')
 assert.equal(label('A [nội dung] can take on the first [nội dung] of a [nội dung] when entering an [nội dung] would expose a [nội dung] to danger.','A robot can take on the first stage of a task when entering an area would expose a worker to danger.',1),'danh từ đầu cụm tân ngữ','CONFIRM11 C18 take on stage phrasal object stays')
 assert.equal(label('I disagree with spending government [nội dung] on public art until essential infrastructure is funded.','I disagree with spending government money on public art until essential infrastructure is funded.'),'danh từ đầu cụm tân ngữ','CONFIRM11 C18 spending money gerund object stays')
+// CONFIRM13 C18 (de38 daytime / de86 retailer / de38 session):
+// nhãn vai lệch mọi hình. Quét toàn corpus 23.644 slot, 743
+// slot ứng viên (531 unique) + 204 unique pool bổ sung đọc tay:
+// 73 slot thật (62 unique) sửa, còn lại giữ nguyên (gerund
+// object, mệnh đề before/after/since/as/than, phrasal verb,
+// conjunct thừa hưởng chi phối, shared-head, ditransitive
+// recipient, danh từ đầu đồng hình động từ).
+assert.equal(label('A learner could begin with supervised [danh từ đầu cụm sau giới từ] journeys before being allowed to drive alone.','A learner could begin with supervised daytime journeys before being allowed to drive alone.'),'tính từ bổ nghĩa','CONFIRM13 C18 daytime modifier journeys')
+assert.equal(label('If the system reduces the amount of stock a [danh từ đầu cụm sau giới từ] has to replace, the retailer has a reason.','If the system reduces the amount of stock a retailer has to replace, the retailer has a reason.'),'danh từ đầu cụm chủ ngữ','CONFIRM13 C18 retailer relative subject')
+assert.equal(label('A reminder may make one more [danh từ đầu cụm chủ ngữ] seem worthwhile.','A reminder may make one more session seem worthwhile.'),'danh từ đầu cụm tân ngữ','CONFIRM13 C18 session causative object')
+assert.equal(label('It can weaken [danh từ đầu cụm tân ngữ] ties.','It can weaken community ties.'),'danh từ bổ nghĩa','CONFIRM13 C18 community modifier ties')
+assert.equal(label('Supporters of increasing [danh từ đầu cụm sau giới từ] and cultural contact argue.','Supporters of increasing business and cultural contact argue.'),'danh từ bổ nghĩa','CONFIRM13 C18 business modifier contact')
+assert.equal(label('Protected [danh từ đầu cụm sau giới từ] study leads to the same goal.','Protected part-time study leads to the same goal.'),'tính từ bổ nghĩa','CONFIRM13 C18 part-time modifier study')
+assert.equal(label('Loss of [tính từ bổ nghĩa], and isolation.','Loss of routine, and isolation.'),'danh từ đầu cụm sau giới từ','CONFIRM13 C18 routine PP head')
+assert.equal(label('Children practise the [tính từ bổ nghĩa] where waste is produced.','Children practise the routine where waste is produced.'),'danh từ đầu cụm tân ngữ','CONFIRM13 C18 routine object head')
+assert.equal(label('Learning how [danh từ bổ nghĩa] live chiefly requires practice.','Learning how people live chiefly requires practice.'),'danh từ đầu cụm chủ ngữ','CONFIRM13 C18 people subject head')
+assert.equal(label('Price, availability and [danh từ bổ nghĩa] encourage imported purchases.','Price, availability and variety encourage imported purchases.'),'danh từ đầu cụm chủ ngữ','CONFIRM13 C18 variety subject head')
+assert.equal(label('The period after [danh từ đầu cụm chủ ngữ] creates care needs.','The period after birth creates care needs.'),'danh từ đầu cụm sau giới từ','CONFIRM13 C18 birth PP head')
+assert.equal(label('Trees planted along that [danh từ đầu cụm chủ ngữ] can shade the pavement.','Trees planted along that route can shade the pavement.'),'danh từ đầu cụm sau giới từ','CONFIRM13 C18 route along PP head')
+assert.equal(label('Gains, such as useful [danh từ đầu cụm chủ ngữ] or additional tourism, justify the cost.','Gains, such as useful infrastructure or additional tourism, justify the cost.'),'danh từ đầu cụm sau giới từ','CONFIRM13 C18 infrastructure such-as PP head')
+assert.equal(label('Students do not have ability for languages and [danh từ đầu cụm sau giới từ] can damage confidence.','Students do not have ability for languages and compulsion can damage confidence.'),'danh từ đầu cụm chủ ngữ','CONFIRM13 C18 compulsion coordinated subject')
+assert.equal(label('In some countries, men and [danh từ đầu cụm sau giới từ] are waiting longer.','In some countries, men and women are waiting longer.'),'danh từ đầu cụm chủ ngữ','CONFIRM13 C18 women coordinated subject')
+assert.equal(label('Hazards affect drivers of all ages and [danh từ đầu cụm sau giới từ] alone does not measure experience.','Hazards affect drivers of all ages and age alone does not measure experience.'),'danh từ đầu cụm chủ ngữ','CONFIRM13 C18 age alone subject')
+assert.equal(label('Informed [danh từ đầu cụm tân ngữ] routinely accept risk.','Informed people routinely accept risk.'),'danh từ đầu cụm chủ ngữ','CONFIRM13 C18 people subject before adverb')
+assert.equal(label('Tax [danh từ đầu cụm tân ngữ] also enables governments to build roads.','Tax revenue also enables governments to build roads.'),'danh từ đầu cụm chủ ngữ','CONFIRM13 C18 revenue subject before also')
+assert.equal(label('Students adapt to rapidly changing job [danh từ đầu cụm tân ngữ] and emerging industries.','Students adapt to rapidly changing job markets and emerging industries.'),'danh từ đầu cụm sau giới từ','CONFIRM13 C18 markets adapt-to PP head')
+assert.equal(label('A point from which to explore the [danh từ đầu cụm sau giới từ].','A point from which to explore the area.'),'danh từ đầu cụm tân ngữ','CONFIRM13 C18 area object head')
+assert.equal(label('The claim therefore [danh từ đầu cụm sau giới từ] a real change.','The claim therefore exaggerates a real change.'),'động từ chính','CONFIRM13 C18 exaggerates finite verb')
+assert.equal(label('Pressures reduce the [danh từ đầu cụm chủ ngữ] and freedom people have.','Pressures reduce the time and freedom people have.'),'danh từ đầu cụm tân ngữ','CONFIRM13 C18 time object head')
+assert.equal(label('Advertisements are less effective and [tính từ bổ ngữ] products are easier to expose.','Advertisements are less effective and poor products are easier to expose.'),'tính từ bổ nghĩa','CONFIRM13 C18 poor attributive modifier')
+assert.equal(label('Threats make [danh từ bổ nghĩa] vital today.','Threats make cooperation vital today.'),'danh từ đầu cụm tân ngữ','CONFIRM13 C18 cooperation make object')
+assert.equal(label('Those who hold the opposing [động từ chính] argue that university is no longer best.','Those who hold the opposing view argue that university is no longer best.'),'danh từ đầu cụm tân ngữ','CONFIRM13 C18 view object head')
+assert.equal(label('Schools teach young [danh từ đầu cụm tân ngữ] ways to cope.','Schools teach young people ways to cope.'),'danh từ đầu cụm tân ngữ','CONFIRM13 C18 young people recipient stays object')
+assert.equal(label('Testing is the best [danh từ bổ nghĩa] measure.','Testing is the best road-safety measure.'),'danh từ bổ nghĩa','CONFIRM13 C18 road-safety shared-head modifier stays')
+assert.equal(label('After [danh từ đầu cụm chủ ngữ] begins, I disagree.','After school begins, I disagree.'),'danh từ đầu cụm chủ ngữ','CONFIRM13 C18 after-clause subject stays')
+assert.equal(label('Use of mobile phones and [danh từ đầu cụm sau giới từ] is causing harm.','Use of mobile phones and computers is causing harm.'),'danh từ đầu cụm sau giới từ','CONFIRM13 C18 coordinated PP computers stays')
+assert.equal(label('Spending to prevent [danh từ đầu cụm tân ngữ] is important.','Spending to prevent illness is important.'),'danh từ đầu cụm tân ngữ','CONFIRM13 C18 infinitive object illness stays')
+assert.equal(label('Streets are pedestrian-only during the [danh từ đầu cụm sau giới từ].','Streets are pedestrian-only during the day.'),'danh từ đầu cụm sau giới từ','CONFIRM13 C18 during day PP head stays')
+assert.equal(label('It can look like the [danh từ đầu cụm sau giới từ] of an opportunity.','It can look like the loss of an opportunity.'),'danh từ đầu cụm sau giới từ','CONFIRM13 C18 look-like loss stays PP')
+assert.equal(label('Sharing data can make [tính từ bổ nghĩa] banking faster.','Sharing data can make online banking faster.'),'tính từ bổ nghĩa','CONFIRM13 C18 online modifier banking stays')
+assert.equal(label('Platforms both [động từ chính] visible trends.','Platforms both amplify visible trends.'),'động từ chính','CONFIRM13 C18 amplify verb stays')
+assert.equal(label('Libraries remain [tính từ bổ ngữ] funding.','Libraries remain worth funding.'),'tính từ bổ ngữ','CONFIRM13 C18 worth predicative stays')
+assert.equal(label('Removing trips each [danh từ đầu cụm chỉ thời gian] can reduce traffic.','Removing trips each week can reduce traffic.'),'danh từ đầu cụm chỉ thời gian','CONFIRM13 C18 each week time stays')
+assert.equal(label('A student drafting an [danh từ đầu cụm tân ngữ] may need minutes.','A student drafting an essay may need minutes.'),'danh từ đầu cụm tân ngữ','CONFIRM13 C18 gerund object essay stays')
+assert.equal(label('Continuing local [danh từ đầu cụm chủ ngữ] deserve a protected share.','Continuing local services deserve a protected share.'),'danh từ đầu cụm chủ ngữ','CONFIRM13 C18 continuing services subject stays')
 // CONFIRM11 C24 (de83 moved): động từ quá khứ hữu hạn của mệnh
 // đề how không phải phân từ bổ nghĩa; trợ động từ mệnh đề chính
 // trước wh-word không chi phối span. Quét 222 hint phân từ +
@@ -13800,7 +13960,9 @@ if (overlay) {
       }
     })
   }
-  assert.equal(nmodCoord10, 37,
+  // CONFIRM13 C18 recount exact 37->41: increasing [business]
+  // and cultural contact x4 là bổ nghĩa shared-head thật.
+  assert.equal(nmodCoord10, 41,
     'CONFIRM10 C18 corpus nmod+coordination recount')
   const de26 = overlay.records['2025/de26/default/body1/primary/b1s2']
   assert.equal(normalizeFrame(de26.frame, de26.corrected.en)

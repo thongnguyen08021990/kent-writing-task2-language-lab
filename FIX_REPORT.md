@@ -1,7 +1,39 @@
 # Language Lab academic-v2 — fix report
 
 Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
-Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) was pushed as `b88af31`; reopen7 integration (confirmation6 samples reopened C18/C19, C25/C26, C28, C31) was pushed as `7856db5`; reopen8 integration (confirmation7 samples reopened C18, C24, C28) was pushed as `87bb821`; confirm9fix integration (confirmation9 samples reopened C18, C24, C25, C28, plus C25+59 to-infinitive scan) was pushed as `f9d1b10`; confirm10fix integration (confirmation10 samples reopened C18, C24, C25/C26, C28) was pushed as `4b9afdd`; confirm11fix integration (confirmation11 samples reopened C15, C18, C22, C24, C25/C26/C27) was pushed as `b1a2823`; confirm12fix integration (confirmation12 samples reopened C01/C08/C11, C25, plus integrator C25 extension) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) was pushed as `b88af31`; reopen7 integration (confirmation6 samples reopened C18/C19, C25/C26, C28, C31) was pushed as `7856db5`; reopen8 integration (confirmation7 samples reopened C18, C24, C28) was pushed as `87bb821`; confirm9fix integration (confirmation9 samples reopened C18, C24, C25, C28, plus C25+59 to-infinitive scan) was pushed as `f9d1b10`; confirm10fix integration (confirmation10 samples reopened C18, C24, C25/C26, C28) was pushed as `4b9afdd`; confirm11fix integration (confirmation11 samples reopened C15, C18, C22, C24, C25/C26/C27) was pushed as `b1a2823`; confirm12fix integration (confirmation12 samples reopened C01/C08/C11, C25, plus integrator C25 extension) was pushed as `70eef50`; confirm13fix integration (confirmation13 samples reopened C18, C25) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+
+## Confirm13fix integration (2026-12-23, base `70eef50`)
+
+Owner authorisations verbatim: "Xác nhận, cứ xử lý repo Language
+Lab tiếp đi"; "Tao xác nhận"; "Xử lý cho tao xong cái Language
+Lab đi"; "Nâng tiến độ lên". Confirmation13 samples reopened
+C18 (label-role mismatch) and C25 (adjunct chunk swallowing a
+coordinated complement/main clause, movable); two slices
+integrated (C18 patch -> C25 patch, both clean on `70eef50`).
+No merge, no deploy.
+
+| Class | Candidates (corpus scan, hand-read) | Fixed | Guard | Residual |
+|---|---|---|---|---|
+| C18 label-role mismatch | 8,294 overlay records / 23,644 frame slots; 12 context-shape pools every role direction, narrowed by linguistic exclusions to 743 candidate slots / 531 unique hand-read in full, plus supplementary pools 204 unique hand-read (caught life cycle, job interview x2, attendance alone, informed people routinely, tax revenue also, vaccine supply, make cooperation vital, opposing view argue) and small exclusion pools hand-read in full | 73 slots / 62 unique relabelled in derivation post-pass (reduced-relative subject, routine head, nmod subject before finite verb, along/such-as PP, alone/adv subject, adapt/contribute-to PP, object after governing verb, finite verb, causative/transitive object, apred->amod, make-object, verb-label object + hand-read pairs/triples for ambiguous shapes); corpus diff exactly those 73/62, 0 diffs outside the hand-read list, rescan 0 remaining; seeds de38-2025 daytime, de86-2026 retailer, de38-2026 session included | check.js 38 fixtures (25 positive + 13 negative); pins recount exact: subject 3,055->3,071, object 2,709->2,708, modifier 1,477->1,485, PP-head 3,417->3,398, amod 1,809->1,807, acomp 70->69, complement 267->266, chips 2,938->2,934, nmod+coordination 37->41 | Remaining candidates hand-read as correct labels (gerund/infinitive objects, before/after/since/as/than clauses, phrasal particles, shared-head, ditransitive recipients, possessives) |
+| C25 adjunct chunk + coordinated complement/main clause movable | 8,592 assembly parts / 5,860 movable groups; pools hand-read in full: adjunct+", and that/whether" 1/1, adjunct+"and that" 1/1 keep, adjunct+", and/but/so/yet" 61/41, bound adjunct+main_clause 3/3, adjunct+that_clause 14/7 keep, adjunct+relative 13 sentences, semicolon 33/29 keep, whether 6/5 keep, coord+pronoun+finite 5/5 keep | Ban 11 groups / 11 records: de100-2025 while+and-that orphaned from argue, de23/de64/de97/de110-2026 because+and-main, de62/de63/de75-2026 bound because+main_clause, de120-2026 when+gerund-subject and-clause, de53-2025 sentential which, de28-2026 rather-than+so-that dead movable; corpus diff exactly those 11, 0 false-ban (Oxford-list, shared-subject VP, and-because, reporting-verb and-that de66-2025 kept) | check.js 13 synthetic asserts (de100/de62/de64/de53 fronted rejected + original accepted; de66 trailing, de12-2026 and-because fronted, de71-2025 Oxford by-gerund trailing accepted); pins recount exact: movable 5,860->5,849, initial/medial/final forms 6,111/3,768/6,039 -> 6,096/3,756/6,024, precedence 18,991 unchanged, altOrdersChecked 2,373->2,371 | Minor kept: de60-2025 if+main merged chunk (C22, accepted order keeps scope); merged chunks generally where accepted order is scope-correct |
+
+Pins recounted exact, no threshold loosened (combined C18+C25
+pins as above; both patches applied clean in sequence and the
+merged tree passed first full check run).
+
+Verification: `node check.js` exit 0 on the merged tree (log
+read to end, 594 lines, `check.js: OK` + `exit=0`; confirm10
+C18/C24 corpus guard nmodCoord 41 / hintHeads 13, confirm9 +
+confirm10 C25/C26 guards OK, movableGroups40 5,849,
+altOrdersChecked 2,371); `node qa/ui-qa.mjs` exit 0 at
+390/1440 (console clean, no overflow, tab3 exercise, de108/de113
+pairing, guided, bad-hash); C32 mutations 7/7 + 5/5 + 13/13 +
+17/17 = 42/42 rejected in this check run, directBad 0 — real
+mutation holes 0 (I15/I16 check-layer only and fake-valid 9
+remain declared runtime residuals as before). Not merged, not
+deployed; independent confirmation sample (60 Tab3 + 24 alt)
+and separate Owner approval gate merge/deploy.
 
 ## Confirm12fix integration (2026-12-23, base `b1a2823`)
 

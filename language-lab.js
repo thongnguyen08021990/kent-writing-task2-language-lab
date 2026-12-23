@@ -3325,6 +3325,44 @@ const FR_NEW = { subj:'danh từ đầu cụm chủ ngữ', obj:'danh từ đầ
   content:'nội dung', adv:'trạng ngữ', quant:'từ chỉ số lượng bổ nghĩa',
   app:'danh từ đầu cụm đồng vị',
   verb:'động từ chính' }
+const C13_ADJ = new Set(['single','direct','early','later','elderly','separate',
+          'common','daily','weekly','monthly','yearly','likely',
+          'available','accessible','main','certain','public',
+          'private','general','special','major','minor','key',
+          'central','essential','necessary','important','serious',
+          'significant','particular','specific','real','true',
+          'actual','genuine','full','complete','total','overall',
+          'local','national','international','global','modern',
+          'traditional','current','recent','future','new','old',
+          'young','long','short','high','low','large','small','big',
+          'good','bad','poor','free','open','social','economic',
+          'political','cultural','historical','natural','physical',
+          'mental','financial','commercial','industrial',
+          'environmental','academic','scientific','technical',
+          'practical','theoretical','abstract','concrete','possible',
+          'vital','crucial','critical','severe','extreme','intense',
+          'deep','strong','weak','great','easy','simple','hard',
+          'wide','narrow','broad','huge','enormous','massive','tiny',
+          'slight','mild','moderate','medium','average','normal',
+          'typical','usual','regular','standard','ordinary','unique',
+          'rare','frequent','occasional','constant','continuous',
+          'steady','rapid','quick','fast','slow','gradual','sudden',
+          'immediate','indirect','formal','informal','official',
+          'legal','moral','ethical','religious','intellectual',
+          'daytime'])
+const C13_PAIR = {
+        'daytime|journeys': 'tính từ bổ nghĩa',
+        'community|ties': 'danh từ bổ nghĩa',
+        'neighbourhood|ties': 'danh từ bổ nghĩa',
+        'collection|point': 'danh từ bổ nghĩa',
+        'policy|failures': 'danh từ bổ nghĩa',
+        'safe|riding': 'tính từ bổ nghĩa',
+        'public-interest|work': 'tính từ bổ nghĩa',
+        'life|cycle': 'danh từ bổ nghĩa',
+        'job|interview': 'danh từ bổ nghĩa',
+        'vaccine|supply': 'danh từ bổ nghĩa',
+        'part-time|study': 'tính từ bổ nghĩa',
+      }
 const frToks = t => String(t || '').toLowerCase()
   .match(/[a-z][a-z'-]*|[,;:!?.]/g) || []
 function frStemS(w) {
@@ -5206,6 +5244,286 @@ function fullreadRelabel(display, slots, sentence, alignedActuals) {
           : 'cụm danh từ sau giới từ'
         type = single ? 'content' : 'noun_phrase'
         break
+      }
+    }
+    // CONFIRM13 C18 (de38 daytime / de86 retailer / de38 session):
+    // nhãn vai lệch mọi hình — bổ nghĩa nhãn đầu cụm, đầu cụm
+    // nhãn bổ nghĩa, chủ ngữ/tân ngữ/sau giới từ/bổ ngữ hoán
+    // đổi. Quét toàn corpus 23.644 slot bằng 12 pool hình ngữ
+    // cảnh (modifier-as-head, head-as-modifier, giới từ chi
+    // phối, PP không giới từ, chủ ngữ sau động từ, hình chủ
+    // ngữ, quan hệ rút gọn bỏ that, causative object, tân ngữ
+    // sau copula, bổ ngữ sau động từ, động từ/trạng ngữ/bổ ngữ
+    // trước danh từ, nhãn lạ) + pool bổ sung đơn số/chủ ngữ
+    // trạng từ/causative tính từ: 743 slot ứng viên, 531 unique
+    // đọc tay, cộng 204 unique pool bổ sung đọc tay — 73 slot
+    // thật (62 unique) sửa dưới đây, còn lại giữ nguyên (gerund
+    // object, mệnh đề before/after/since/as/than, phrasal verb,
+    // conjunct thừa hưởng giới từ/động từ chi phối, shared-head
+    // bổ nghĩa, ditransitive recipient, danh từ đầu đồng hình
+    // động từ). Rule hình rõ dùng tổng quát; hình mơ hồ chỉ
+    // cặp/triple đã đọc tay (như CONFIRM10 sharedTriple).
+    {
+      const cur13 = FR_ROLE[label] || 'other'
+      const adj13 = w => frAdj(w) || frConfAdj(w) || /(ing|ed)$/.test(w)
+        || C13_ADJ.has(w)
+      const nounish13 = w => !!w && !FR_PREP.has(w) && !FR_DET.has(w)
+        && !FR_QUANT.has(w) && !FR_CONJ.has(w) && !FR_SUBORD.has(w)
+        && !FR_PRON.has(w) && !FR_AUX.has(w) && !FR_MODAL.has(w)
+        && !',;:!?.'.includes(w) && !w.endsWith('ly')
+        && !['that','who','which','where','when','while','because',
+          'although','if','to','as','than','rather','instead',
+          'however','therefore','more','less','very','so','too',
+          'also','still','only','even','just','now','then','today',
+          'together','alone','again','earlier','later','well','hard',
+          'home','abroad','overseas','upfront','alongside','out',
+          'up','down','off','away','back'].includes(w)
+      const verb13 = w => frVerbForm(w)
+        || ['explore','explores','research','force','forces',
+          'coordinate','coordinates','examine','examines',
+          'investigate','investigates'].includes(w)
+      let j13 = prev.length - 1
+      const chain13 = []
+      while (j13 >= 0) {
+        const w13 = prev[j13]
+        if (FR_DET.has(w13) || FR_QUANT.has(w13) || adj13(w13)
+            || FR_NOUN_MOD.has(w13) || w13.endsWith('ly')
+            || ['their','its','his','her','our','your','my','more',
+              'most','less','fewer','several','many','much','few',
+              'little','other','another','each','every','any','some',
+              'no','all','both','either','neither','such','same',
+              'only','own','one','two','three','first','second',
+              'third'].includes(w13)) {
+          chain13.unshift(w13); j13--; continue
+        }
+        break
+      }
+      const term13 = j13 >= 0 ? prev[j13] : ''
+      const set13 = (l13, t13 = 'content') => { label = l13; type = t13 }
+      // Bổ nghĩa nhãn đầu cụm: cặp bổ nghĩa + đầu cụm ngoài ô
+      // đã đọc tay ("supervised [daytime] journeys", "weaken
+      // [community] ties", "a [collection] point", "disasters
+      // and [policy] failures", "rules and [safe] riding",
+      // "the [public-interest] work", "the [life] cycle",
+      // "a [job] interview", "rules and [vaccine] supply").
+      const pair13 = C13_PAIR[`${a}|${nw}`]
+      if (single && ['subj','obj','pp','comp','app','posshead']
+            .includes(cur13) && pair13) {
+        set13(pair13, pair13 === 'tính từ bổ nghĩa'
+          ? 'adjective_phrase' : 'content')
+      } else if (single && cur13 === 'pp' && pw === 'increasing'
+          && a === 'business' && nw === 'and') {
+        set13('danh từ bổ nghĩa')
+      // Chủ ngữ mệnh đề quan hệ rút gọn bỏ that nhãn sau giới
+      // từ/tân ngữ: danh từ + mạo từ + slot + động từ hữu hạn
+      // ("stock a [retailer] has", "teamwork the [job] requires",
+      // "consideration an [operation] requires", "actions the
+      // [pupil] can", "activities the [person] previously
+      // enjoyed", "sources a [country] relies", "point the
+      // [town] may", "trip the [traveller] can"). Danh từ thời
+      // gian ("trips each [week] can") là trạng ngữ thời gian,
+      // giữ nguyên.
+      } else if (single && ['pp','obj'].includes(cur13)
+          && ['a','an','the','their','its','his','her','our','your',
+            'my','this','that','each','every','any','some','no',
+            'another','other'].includes(pw)
+          && prev.length >= 2 && nounish13(prev[prev.length - 2])
+          && !verb13(prev[prev.length - 2])
+          && !adj13(prev[prev.length - 2])
+          && (frFinite(nw) || FR_MODAL.has(nw)
+            || (nw.endsWith('ly') && (frFinite(nw2)
+              || FR_MODAL.has(nw2) || verb13(nw2))))
+          && !['week','year','day','month'].includes(a)) {
+        set13('danh từ đầu cụm chủ ngữ')
+      // "goals the practical [route] matches": danh từ + mạo từ
+      // + tính từ + slot + động từ hữu hạn, nhãn sau giới từ.
+      } else if (single && cur13 === 'pp' && adj13(pw)
+          && prev.length >= 3
+          && ['a','an','the','their','its','his','her','our','your',
+            'my','this','that'].includes(prev[prev.length - 2])
+          && nounish13(prev[prev.length - 3])
+          && !verb13(prev[prev.length - 3])
+          && (frFinite(nw) || FR_MODAL.has(nw))) {
+        set13('danh từ đầu cụm chủ ngữ')
+      // Đầu cụm routine nhãn tính từ bổ nghĩa khi không có đầu
+      // cụm sau ô ("loss of [routine],", "practise the [routine]
+      // where", "part of the weekly [routine].", "without an
+      // address or a predictable [routine],"): vai theo chi
+      // phối thật. "routine searches" bổ nghĩa thật giữ nguyên.
+      } else if (label === 'tính từ bổ nghĩa' && a === 'routine'
+          && (FR_PREP.has(nw) || ',;:!?.'.includes(nw)
+            || ['where','that','who','which'].includes(nw)
+            || nw === '')) {
+        set13(term13 === 'practise'
+          ? 'danh từ đầu cụm tân ngữ'
+          : 'danh từ đầu cụm sau giới từ')
+      // Đầu cụm chủ ngữ nhãn danh từ bổ nghĩa trước động từ
+      // thật ("how [people] live chiefly", "[responsibility]
+      // means reducing", "availability and [variety] encourage
+      // imported"): động từ sau ô không phải danh từ đầu đồng
+      // hình ("road-safety measure,", "Air links", "Career
+      // plans", "community ties" giữ bổ nghĩa).
+      } else if (cur13 === 'nmod' && single
+          && (FR_BASE.has(nw) || frFinite(nw))
+          && (nw === 'means' || !FR_HEAD_NOUN.has(nw))
+          && !['measure','measures','links','plans','ties','labels',
+            'feeds','contracts','costs','needs','risks','benefits',
+            'causes','limits','changes','records','trends','services',
+            'systems','areas','places','lessons','courses','classes',
+            'checks','funds','people','person','work','support',
+            'change','control','use','access','care','health',
+            'learning','teaching','spending','housing','transport',
+            'food','water','information','communication',
+            'advertising','tourism','trade','investment','funding',
+            'education','development','management','production',
+            'growth','employment'].includes(nw)
+          && (nw2.endsWith('ly') || nw2.endsWith('ing')
+            || adj13(nw2)
+            || ['a','an','the','their','its','his','her','our',
+              'your','my','this','that','each','every','any','some',
+              'no','another','other','more','most'].includes(nw2))) {
+        set13('danh từ đầu cụm chủ ngữ')
+      // Đầu cụm sau giới từ nhãn chủ ngữ: along + NP ("planted
+      // along that [route] can shade" — can thuộc trees), such
+      // as + NP liệt kê ("gains, such as useful [infrastructure]
+      // or additional tourism, justify" — justify thuộc gains),
+      // và after + danh từ trần trong NP chủ ngữ đã có đầu cụm
+      // ("period after [birth] creates", "necessity after
+      // [illness] does", "finishing after [midnight] may",
+      // "correction after [correction] can"; mệnh đề "after
+      // school begins, I…" chủ ngữ thật giữ nguyên).
+      } else if (cur13 === 'subj' && term13 === 'along') {
+        set13('danh từ đầu cụm sau giới từ')
+      } else if (cur13 === 'subj' && single
+          && prev.slice(-5).some((w13, k13, arr13) =>
+            w13 === 'such' && arr13[k13 + 1] === 'as')
+          && ['and','or'].includes(nw)) {
+        set13('danh từ đầu cụm sau giới từ')
+      } else if (cur13 === 'subj' && prev.length >= 2
+          && ['period|after|birth','necessity|after|illness',
+            'finishing|after|midnight','correction|after|correction']
+            .includes(`${prev[prev.length - 2]}|${pw}|${a}`)) {
+        set13('danh từ đầu cụm sau giới từ')
+      // Chủ ngữ mệnh đề phối hợp nhãn sau giới từ/tân ngữ, triple
+      // đã đọc tay ("languages and [compulsion] can", "beginners
+      // and [eligibility] is", "parents and cultural [expression]
+      // becomes", "species, and [extinction] permanently",
+      // "men and [women] are", "need and [homelessness] can";
+      // conjunct thừa hưởng giới từ như "phones and [computers]
+      // is causing" giữ sau giới từ). "[age]/[attendance] alone
+      // does/cannot" cùng hình chủ ngữ + alone.
+      } else if (single && ['pp','obj'].includes(cur13)
+          && ['and|compulsion|can','and|eligibility|is',
+            'cultural|expression|becomes',
+            'and|extinction|permanently','and|women|are',
+            'and|homelessness|can']
+            .includes(`${pw}|${a}|${nw}`)) {
+        set13('danh từ đầu cụm chủ ngữ')
+      } else if (single && ['pp','obj'].includes(cur13)
+          && pw === 'and' && nw === 'alone'
+          && (frFinite(nw2) || FR_MODAL.has(nw2))) {
+        set13('danh từ đầu cụm chủ ngữ')
+      // Chủ ngữ nhãn tân ngữ trước trạng từ + động từ ("informed
+      // [people] routinely accept", "tax [revenue] also
+      // enables").
+      } else if (cur13 === 'obj' && single
+          && (adj13(pw) || FR_NOUN_MOD.has(pw))
+          && (nw.endsWith('ly')
+            || ['also','still','now','then','often','usually',
+              'generally'].includes(nw))
+          && (frFinite(nw2) || FR_MODAL.has(nw2)
+            || FR_BASE.has(nw2))) {
+        set13('danh từ đầu cụm chủ ngữ')
+      // Đầu cụm sau giới từ nhãn tân ngữ sau động từ + to + NP
+      // ("adapt to rapidly changing job [markets]", "contribute
+      // to advanced [research]"; to + động từ + tân ngữ như "to
+      // prevent [illness]", "to train [people]" giữ tân ngữ).
+      } else if (cur13 === 'obj' && term13 === 'to'
+          && chain13.length && j13 > 0
+          && ['adapt','adapts','adapted','contribute','contributes',
+            'contributed','lead','leads','led','refer','refers',
+            'respond','responds','belong','belongs','relate',
+            'relates'].includes(prev[j13 - 1])
+          && chain13.every(w13 => adj13(w13)
+            || FR_NOUN_MOD.has(w13) || w13.endsWith('ly')
+            || w13.endsWith('ing'))) {
+        set13('danh từ đầu cụm sau giới từ')
+      // Tân ngữ nhãn sau giới từ sau động từ chi phối ("explore
+      // the [area]", "research every [part]", "forces young
+      // [people] to", "coordinate a global [response]"; chuỗi
+      // có giới từ như "during the [day]", "look like the [loss]"
+      // giữ sau giới từ).
+      } else if (cur13 === 'pp' && single && verb13(term13)
+          && !['look','looks','feel','feels','seem','seems']
+            .includes(term13)
+          && !chain13.some(w13 => FR_PREP.has(w13)
+            || ['like','as','during'].includes(w13))
+          && chain13.every(w13 => FR_DET.has(w13)
+            || FR_QUANT.has(w13) || adj13(w13)
+            || FR_NOUN_MOD.has(w13)
+            || ['their','its','his','her','our','your','my','more',
+              'most','other','another','each','every','any','some',
+              'no','all'].includes(w13))) {
+        set13('danh từ đầu cụm tân ngữ')
+      // Động từ hữu hạn nhãn sau giới từ ("claim therefore
+      // [exaggerates] a real change").
+      } else if (['pp','obj','subj'].includes(cur13) && single
+          && a.endsWith('s')
+          && ['therefore','however','thus','consequently','moreover',
+            'furthermore','nevertheless','nonetheless'].includes(pw)
+          && ['a','an','the','this','that','their','its','his',
+            'her','our','your','my'].includes(nw)) {
+        set13('động từ chính')
+      // Tân ngữ nhãn chủ ngữ sau động từ chuyển tác/causative
+      // ("make one more [session] seem", "reduce the [time] and
+      // freedom"; mệnh đề that sau động từ nhận thức như
+      // "believe that [quality] of life is" giữ chủ ngữ).
+      } else if (cur13 === 'subj' && single
+          && ((['make','makes','made','making','let','lets','help',
+              'helps','keep','keeps','leave','leaves','see','sees',
+              'hear','hears','watch','watches','get','gets']
+              .includes(term13)
+              && (FR_BASE.has(nw) || adj13(nw)))
+            || (verb13(term13) && !/(ing|ed)$/.test(term13)
+              && !FR_COGNITION.has(term13)
+              && !['argue','acknowledge','believe','think','claim',
+                'suggest','know','consider','expect','assume','show',
+                'mean','is','are','was','were','be','direct',
+                'separate','feel','sees','see','notice','discover',
+                'fear'].includes(term13)
+              && !chain13.includes('that') && pw !== 'that'
+              && ['and','or'].includes(nw)
+              && chain13.some(w13 => FR_DET.has(w13)
+                || FR_QUANT.has(w13))))) {
+        set13('danh từ đầu cụm tân ngữ')
+      // Tính từ bổ nghĩa nhãn bổ ngữ trước danh từ đầu ("and
+      // [poor] products are"; "[ill] need", "[worth] funding"
+      // bổ ngữ thật giữ nguyên).
+      } else if (label === 'tính từ bổ ngữ' && single
+          && nounish13(nw) && !adj13(nw) && !/(ing|ed)$/.test(nw)
+          && (FR_HEAD_NOUN.has(nw) || nw === 'products')) {
+        set13('tính từ bổ nghĩa', 'adjective_phrase')
+      // Tân ngữ nhãn bổ nghĩa sau make + slot + tính từ bổ ngữ
+      // ("make [cooperation] vital today"; "make [online]
+      // banking", "make [strong] academic progress" bổ nghĩa
+      // thật giữ nguyên).
+      } else if (['nmod','amod'].includes(cur13) && single
+          && ['make','makes','made','making','keep','keeps','find',
+            'finds','consider','considers'].includes(pw)
+          && adj13(nw) && !nw.endsWith('ing') && !nw.endsWith('ed')
+          && (',;:!?.'.includes(nw2) || nw2.endsWith('ly')
+            || ['today','now','then'].includes(nw2)
+            || FR_PREP.has(nw2))) {
+        set13('danh từ đầu cụm tân ngữ')
+      // Tân ngữ nhãn động từ chính sau tính từ/mạo từ ("hold the
+      // opposing [view] argue"; "both [amplify]", "each
+      // [express]", "regions that [harvest]" động từ thật giữ
+      // nguyên).
+      } else if (label === 'động từ chính' && single
+          && (adj13(pw) || FR_DET.has(pw))
+          && (frFinite(nw) || FR_MODAL.has(nw)
+            || FR_BASE.has(nw))) {
+        set13('danh từ đầu cụm tân ngữ')
       }
     }
     return { ...slot, labelVi: label, type }
@@ -13063,7 +13381,7 @@ export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 // học viên mất bài đổi vị trí/ràng buộc thứ tự và mục từ trong
 // câu mà không có banner/thử lại. counts khai các trường này
 // cao hơn thì overlay phải đạt số đã khai (max hai nguồn).
-export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 5860 // CONFIRM12FIX C25 recount exact (5921 -> 5890 ban adjunct/PP colon/relative + bound where+without -> 5860 ban 30 instead-of đổi chủ thể/because-of tách mệnh đề/adjunct-PP trước vế and-so)
+export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 5849 // CONFIRM13 C25 recount exact (5860 -> 5849 ban 11 adjunct gộp complement/vế and độc lập/so-that/which sentential)
 export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 18991 // CONFIRM11 C25/C26 recount exact (19027 -> 18991; precedence counted AFTER derivation); -1 mutation must reject
 export const EXPECTED_OVERLAY_RECORD_VOCAB = 7376 // REOPEN integrator recount exact on synced data (de86 EN rewrite net +5 in-sentence vocab occurrences)
 // Round 41 (F): dạng final của movable variants cũng là hợp đồng
@@ -13071,7 +13389,7 @@ export const EXPECTED_OVERLAY_RECORD_VOCAB = 7376 // REOPEN integrator recount e
 // nên từng được nhận là overlay nguyên vẹn, học viên mất dạng cuối
 // câu của mọi adjunct. Ngưỡng recount trên dữ liệu đã sync
 // round-41 (derivation while-block/once/rather-than + sync).
-export const EXPECTED_OVERLAY_FINAL_FORMS = 6039 // CONFIRM12FIX C25 recount exact (6095 -> 6069 -> 6039)
+export const EXPECTED_OVERLAY_FINAL_FORMS = 6024 // CONFIRM13 C25 recount exact (6039 -> 6024)
 // Round 42 (F): dạng initial/medial của movable variants và
 // nearSynonym.substitutionTest cũng là hợp đồng đếm như final —
 // tước một dạng (hoặc toàn bộ lớp) vẫn đủ nhóm movable/vocab nên
@@ -13079,8 +13397,8 @@ export const EXPECTED_OVERLAY_FINAL_FORMS = 6039 // CONFIRM12FIX C25 recount exa
 // giữa câu của adjunct hoặc bài kiểm tra thay thế từ gần nghĩa.
 // Ngưỡng recount trên base đóng băng 01bf6a0 (integrator recount
 // lại sau khi data slices hạ cánh).
-export const EXPECTED_OVERLAY_INITIAL_FORMS = 6111 // CONFIRM12FIX C25 recount exact (6167 -> 6141 -> 6111)
-export const EXPECTED_OVERLAY_MEDIAL_FORMS = 3768 // CONFIRM12FIX C25 recount exact (3821 -> 3795 -> 3768)
+export const EXPECTED_OVERLAY_INITIAL_FORMS = 6096 // CONFIRM13 C25 recount exact (6111 -> 6096)
+export const EXPECTED_OVERLAY_MEDIAL_FORMS = 3756 // CONFIRM13 C25 recount exact (3768 -> 3756)
 export const EXPECTED_OVERLAY_SUBSTITUTION_TESTS = 108 // round-42 recount: topic vocab 33 + topicVocab 7 + record vocab 68, guided 0
 export const EXPECTED_OVERLAY_GUIDED_STANCES = 2 // 2026/de1 guided-positive + guided-negative
 // Class-closure C32: danh sách nội dung học viên (analysis/
@@ -17720,6 +18038,142 @@ function deriveMovableAdjunctsUncached(rawAssembly) {
           !(group?.ids || []).some(id => banC12b.has(id))),
         precedence: (assembly.precedence || []).filter(
           ([a, b]) => !banC12b.has(a) && !banC12b.has(b)) }
+    }
+  }
+  // CONFIRM13 C25 (de100-2025 intro2): chunk/nhóm adjunct gộp
+  // complement hoặc vế phối hợp độc lập thuộc mệnh đề chính rồi
+  // movable độc lập: đưa cả cụm lên đầu thì complement/vế and bị
+  // treo khỏi động từ chi phối ("While car-dependent planning
+  // lengthens journeys, and that planning reform ... can address
+  // both causes, I argue that ..."). Round 38 chỉ bắt vế and có
+  // chủ ngữ <=3 từ + modal/trợ động từ và phần adjunct có
+  // modal/trợ động từ, nên lọt: and-that chủ ngữ dài (de100),
+  // vế and động từ từ vựng (de23/de64/de97/de110-2026), when +
+  // vế and chủ ngữ gerund (de120-2026), nhóm bound because +
+  // main_clause and (de62/de63/de75-2026), rather-than gộp
+  // so-that (de28-2026, movable chết), while bound which
+  // sentential (de53-2025). Quét toàn corpus 8.592 part/5.860
+  // nhóm movable: pool ", and/but/so/yet" 61 bản/41 câu, and-that
+  // 2, group main_clause 3, relative bound 13 câu, semicolon 33,
+  // whether 6; đọc tay toàn bộ pool. Ban nhóm movable các hình
+  // dưới; giữ nguyên: danh sách Oxford trong adjunct (phần trước
+  // ", and" chưa trọn mệnh đề / vế and là NP), VP phối hợp chung
+  // chủ ngữ, and-because (hai adjunct), and-that trong phạm vi
+  // động từ quy chiếu của chính adjunct (de66-2025 "While some
+  // argue that ... and that ..."), whether bổ ngữ trong adjunct,
+  // relative who/where/that gắn NP trong adjunct.
+  {
+    const banC13 = new Set()
+    const adjunctHeadC13 = /^(while|when|if|although|though|even though|even if|even when|even while|because|since|as|unless|whereas|provided|once|whenever|wherever|despite|in spite of|because of|due to|by|without|instead of|rather than|faced with|depending on|with|to)\b/i
+    const finiteAtC13 = words => words.findIndex((w, i) =>
+      AUXILIARY_WORDS.has(w)
+      || ['can', 'could', 'should', 'will', 'would', 'may', 'might',
+        'must', 'shall', 'cannot'].includes(w)
+      || isFiniteVerb(w)
+      || (i > 0 && BASE_VERBS.has(w)
+        && !PREPOSITION_WORDS.has(words[i - 1])
+        && !DETERMINER_WORDS.has(words[i - 1])
+        && words[i - 1] !== 'to'))
+    // Vế sau coordinator là mệnh đề độc lập: có chủ ngữ riêng
+    // trước động từ hữu hạn (modal/trợ/từ vựng), không phải VP
+    // phối hợp chung chủ ngữ ("and achieve ...", "and easily
+    // rehearsed", "and still require ...").
+    const independentC13 = text => {
+      const words = complementTokens(text)
+      const fi = finiteAtC13(words)
+      if (fi < 1) return false
+      // Chủ ngữ một từ + động từ từ vựng trần ("and cultural
+      // value", "and social values") là mục danh sách Oxford,
+      // danh từ -s/base-verb nhập nhằng; mệnh đề độc lập chủ
+      // ngữ một từ phải có modal/trợ động từ ("and readers can
+      // judge" dạng fi=1 với can, hoặc trạng từ chen fi>=2).
+      if (fi === 1 && !AUXILIARY_WORDS.has(words[1])
+          && !['can', 'could', 'should', 'will', 'would', 'may',
+            'might', 'must', 'shall', 'cannot'].includes(words[1])) {
+        return false
+      }
+      const subj = words.slice(0, fi)
+      if (subj.length === 1
+          && /^(also|then|therefore|thus|consequently|however|nevertheless|still|often|easily|quickly|simply|merely|only|even|just)$/i
+            .test(subj[0])) return false
+      if (BASE_VERBS.has(subj[0]) || AUXILIARY_WORDS.has(subj[0])) {
+        return false
+      }
+      return true
+    }
+    for (const group of assembly.movable || []) {
+      const ids = group?.ids || []
+      if (!ids.length) continue
+      const texts = ids.map(id =>
+        textOf(chunks.find(c => c.id === id)))
+      const roles = ids.map(id =>
+        chunks.find(c => c.id === id)?.role)
+      const joined = texts.join(' ')
+      let ban = false
+      // (a) Adjunct + ", and that/whether" complement của động từ
+      // mệnh đề chính; and-that sau động từ quy chiếu + that của
+      // chính adjunct thì complement vẫn trong phạm vi adjunct.
+      const andThatC13 = joined.match(/^(.+?),\s+and\s+(that|whether)\b/i)
+      if (andThatC13 && adjunctHeadC13.test(joined)
+          && !/\b(argue|argues|believe|believes|think|thinks|claim|claims|maintain|maintains|contend|contends|assert|asserts|say|says|suggest|suggests|hold|holds|stress|stresses)\s+that\b/i
+            .test(andThatC13[1])) ban = true
+      // (b) Adjunct trọn (hữu hạn, hoặc while/when/although +
+      // V-ing) + ", and/but/so/yet" + mệnh đề độc lập chủ ngữ
+      // riêng: vế phối hợp thuộc mệnh đề chính, không thuộc
+      // adjunct. Vế and mở đầu bằng adjunct khác (and because)
+      // là hai adjunct phối hợp, giữ movable.
+      if (!ban && adjunctHeadC13.test(joined)) {
+        for (const m of joined.matchAll(/,\s+(and|but|so|yet)\s+/gi)) {
+          const before = joined.slice(0, m.index)
+          const after = joined.slice(m.index + m[0].length)
+          if (/^(because|when|if|although|though|while|since|unless|whereas|that|whether)\b/i
+              .test(after)) continue
+          const beforeComplete = hasFinite30(before)
+            || /^(while|when|although|though)\s+(?:\w+ly\s+)?[a-z]+ing\b/i
+              .test(before.trim())
+          if (beforeComplete && independentC13(after)) {
+            ban = true; break
+          }
+        }
+      }
+      // (c) Rather-than/instead-of tương phản gộp mệnh đề mục
+      // đích so-that của mệnh đề chính: đưa lên đầu treo cả cặp
+      // tương phản lẫn so-that (de28-2026).
+      if (!ban && /^(rather than|instead of)\b/i.test(joined)
+          && /,\s+so\s+that\b[^.;]*\b(can|could|should|will|would|may|might|must|is|are|was|were)\b/i
+            .test(joined)) ban = true
+      // (d) Nhóm bound adjunct + main_clause and tách bằng dấu
+      // phẩy: main clause không di chuyển cùng adjunct được
+      // (de62/de63/de75-2026). Because cắt hai mảnh không phẩy
+      // ("because practical services support independence | and
+      // modern communication helps ...") vế and vẫn trong phạm
+      // vi because, giữ bound movable.
+      if (!ban && ids.length > 1
+          && texts.some(t => adjunctHeadC13.test(t.trim()))
+          && roles.some((role, i) => role === 'main_clause'
+            && /^(and|but|so|yet)\b/i.test(texts[i].trim())
+            && /,\s*$/.test(texts[i - 1] || ''))) {
+        ban = true
+      }
+      // (e) Nhóm bound adjunct + which sentential: which bình
+      // luận cả mệnh đề trước, đưa lên đầu mất tiền lệ
+      // (de53-2025). Relative who/where/that gắn NP trong
+      // adjunct giữ nguyên.
+      if (!ban && ids.length > 1) {
+        const relIdx = roles.indexOf('relative_clause')
+        if (relIdx > 0 && /^,?\s*which\b/i.test(texts[relIdx])
+            && adjunctHeadC13.test(texts[relIdx - 1].trim())) {
+          ban = true
+        }
+      }
+      if (ban) for (const id of ids) banC13.add(id)
+    }
+    if (banC13.size) {
+      assembly = { ...assembly,
+        movable: (assembly.movable || []).filter(group =>
+          !(group?.ids || []).some(id => banC13.has(id))),
+        precedence: (assembly.precedence || []).filter(
+          ([a, b]) => !banC13.has(a) && !banC13.has(b)) }
     }
   }
   // CONFIRM11 C22 (de57-2025): chunk đầu là conjunct gerund thứ
