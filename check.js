@@ -5025,7 +5025,7 @@ if (overlay) {
   if (multiRecords24 !== 289 || multiParts24 !== 587
       || renderParts24 !== 8592 || movableGroups24 !== 2375
       || mainAdjunctMovable24 !== 416
-      || altOrdersChecked24 !== 2297 // REOPEN3 C26: although cuối sau because+while tách nhóm bị từ chối (2 trật tự xếp chồng nhượng bộ)
+      || altOrdersChecked24 !== 2296 // REOPEN7 recount: where-relative strip bỏ 1 trật tự mẫu alt (2297->2296)
       || ratherThanTotal24 !== 184 || conclusions24 !== 308
       || attIn24 !== 2534 || attExp24 !== 706
       || exampleTotal24 !== 3240
@@ -10910,12 +10910,12 @@ assert.equal(deriveRelation({
       // REOPEN C32/C26: pin exact sau derivation (precedence
       // thực base 21310, pin cũ 21308 làm mutation -1 lọt;
       // derivation C26 lọc cặp chạm nhóm movable mới).
-      || counts40.movableGroups40 !== 4887 // REOPEN6 integrator recount incl. flag pool (slice pin 4806, because/when/if/since splits +81)
-      || counts40.precedencePairs40 !== 20418 // REOPEN6 integrator recount incl. flag pool (slice pin 20403, flag net +15)
+      || counts40.movableGroups40 !== 4885 // REOPEN7 recount: where strip -17, adjunct splits +10, rather-than +5
+      || counts40.precedencePairs40 !== 20413 // REOPEN7 recount: rather-than derive gỡ 5 cặp precedence
       || counts40.recordVocab40 < 7376
-      || counts40.finalForms41 !== 5090 // REOPEN6 flag recount (slice 5005 +85)
-      || counts40.initialForms42 !== 5151 // REOPEN6 flag recount (slice 5066 +85)
-      || counts40.medialForms42 !== 2635 // REOPEN6 flag recount (slice 2573 +62)
+      || counts40.finalForms41 !== 5078 // REOPEN7 recount: where strip -17, rather-than +5
+      || counts40.initialForms42 !== 5139 // REOPEN7 recount: where strip -17, rather-than +5
+      || counts40.medialForms42 !== 2623 // REOPEN7 recount: where strip -17, rather-than +5
       || counts40.substitutionTests42 < 108
       || counts40.guidedStances42 !== 2
       || counts40.severedCoord41 !== 0
@@ -10971,8 +10971,11 @@ assert.equal(deriveRelation({
       + 'willing to enter a competition.',
     'A viewer who understands that sequence may be more '
       + 'willing to enter a competition.'),
-    { labelVi: 'danh từ đầu cụm tân ngữ', type: 'content' },
-    'round40 chip sequence object')
+    // REOPEN7: sequence là chủ ngữ mệnh đề that ("understands
+    // that sequence may be…"), không phải tân ngữ của
+    // understands; assert round40 cũ ghi sai vai.
+    { labelVi: 'danh từ đầu cụm chủ ngữ', type: 'content' },
+    'reopen7 chip sequence that-subject')
   assert.deepEqual(chip40(
     'Money sent [nội dung] can cover some expenses.',
     'Money sent home can cover some expenses.'),
@@ -11207,6 +11210,73 @@ assert.equal(deriveRelation({
     'because disease risks and living circumstances differ.'),
     'danh từ bổ nghĩa',
     'negative reopen6: disease bổ nghĩa thật cho risks')
+
+  // Ca đặt tên REOPEN7 (confirmation6 D #10/#14/#44, C18/C19):
+  // động từ phối hợp, đầu cụm chủ ngữ/cụm giới từ bị ghi bổ
+  // nghĩa/tân ngữ, bổ nghĩa bị ghi tân ngữ, danh từ thời gian.
+  assert.equal(label42(
+    'Children who specialise too early may train through [nội dung], [danh từ bổ nghĩa] study and friendships, or feel that [tính từ bổ nghĩa] depends on results.',
+    'Children who specialise too early may train through pain, sacrifice study and friendships, or feel that self-worth depends on results.', 1),
+    'động từ chính', 'reopen7 sacrifice động từ phối hợp')
+  assert.equal(label42(
+    'Children who specialise too early may train through [nội dung], [danh từ bổ nghĩa] study and friendships, or feel that [tính từ bổ nghĩa] depends on results.',
+    'Children who specialise too early may train through pain, sacrifice study and friendships, or feel that self-worth depends on results.', 2),
+    'danh từ đầu cụm chủ ngữ', 'reopen7 self-worth chủ ngữ that')
+  assert.equal(label42(
+    'when projects are poorly designed, [tính từ bổ nghĩa] existing work or pursue weak questions.',
+    'when projects are poorly designed, duplicate existing work or pursue weak questions.'),
+    'động từ chính', 'reopen7 duplicate động từ phối hợp')
+  assert.equal(label42(
+    'For example, a young [danh từ đầu cụm tân ngữ] arranging accommodation abroad may gain confidence.',
+    'For example, a young person arranging accommodation abroad may gain confidence.'),
+    'danh từ đầu cụm chủ ngữ', 'reopen7 person đầu cụm chủ ngữ')
+  assert.equal(label42(
+    'For example, an [danh từ đầu cụm tân ngữ] required by a sponsor would face a conflict.',
+    'For example, an athlete required by a sponsor would face a conflict.'),
+    'danh từ đầu cụm chủ ngữ', 'reopen7 athlete đầu cụm chủ ngữ')
+  assert.equal(label42(
+    'Feedback on that [danh từ bổ nghĩa] turns a broad expectation into actions.',
+    'Feedback on that sequence turns a broad expectation into actions.'),
+    'danh từ đầu cụm sau giới từ', 'reopen7 sequence đầu cụm sau giới từ')
+  assert.equal(label42(
+    'an exhibition on [danh từ bổ nghĩa] combining objects can help visitors.',
+    'an exhibition on migration combining objects can help visitors.'),
+    'danh từ đầu cụm sau giới từ', 'reopen7 migration đầu cụm sau giới từ')
+  assert.equal(label42(
+    'The daily routine of drop-off and [tính từ bổ nghĩa] provides opportunities.',
+    'The daily routine of drop-off and pick-up provides opportunities.'),
+    'danh từ đầu cụm sau giới từ', 'reopen7 pick-up đầu cụm sau giới từ')
+  assert.equal(label42(
+    'some argue medical [danh từ đầu cụm tân ngữ] should not be run by companies.',
+    'some argue medical services should not be run by companies.'),
+    'danh từ đầu cụm chủ ngữ', 'reopen7 services chủ ngữ mệnh đề lồng')
+  assert.equal(label42(
+    'I believe every [danh từ đầu cụm tân ngữ], including minor offenders, should receive a sentence.',
+    'I believe every lawbreaker, including minor offenders, should receive a sentence.'),
+    'danh từ đầu cụm chủ ngữ', 'reopen7 lawbreaker chủ ngữ mệnh đề lồng')
+  assert.equal(label42(
+    'they address the [danh từ đầu cụm tân ngữ] causes of criminal behaviour.',
+    'they address the root causes of criminal behaviour.'),
+    'danh từ bổ nghĩa', 'reopen7 root bổ nghĩa cho causes')
+  assert.equal(label42(
+    'a worker who practises painting every [danh từ đầu cụm tân ngữ] can learn.',
+    'a worker who practises painting every weekend can learn.'),
+    'danh từ đầu cụm chỉ thời gian', 'reopen7 weekend chỉ thời gian')
+  assert.equal(label42(
+    'the number of [danh từ bổ nghĩa] graduates is rising.',
+    'the number of university graduates is rising.'),
+    'danh từ bổ nghĩa',
+    'negative reopen7: university bổ nghĩa thật cho graduates')
+  assert.equal(label42(
+    'Frequent transport, [tính từ bổ nghĩa] walking routes change convenience.',
+    'Frequent transport, safe walking routes change convenience.'),
+    'tính từ bổ nghĩa',
+    'negative reopen7: safe bổ nghĩa thật cho walking routes')
+  assert.equal(label42(
+    'Leaders who prioritise empathy and [danh từ đầu cụm tân ngữ] can support others.',
+    'Leaders who prioritise empathy and ethics can support others.'),
+    'danh từ đầu cụm tân ngữ',
+    'negative reopen7: ethics tân ngữ của prioritise')
   // Ca đặt tên round 40 (D): movable + variant render khớp.
   const asm40 = (chunks, movableIds = [], precedence = []) => ({
     chunks: chunks.map(([id, role, text]) => ({ id, role, text })),
@@ -12136,14 +12206,16 @@ assert.equal(deriveRelation({
         }
       }
     }
-    // REOPEN6 recount: gerund-object + verb/head-as-modifier
-    // derivation (44 slot diffs): chủ ngữ +6, tân ngữ +28,
-    // bổ nghĩa -27, sau giới từ -17.
+    // REOPEN7 recount: coordinated-verb/subject-head/PP-head
+    // derivation (80 slot diffs normalized-frame, đọc tay
+    // toàn bộ): chủ ngữ 2402->2438, tân ngữ 2565->2516,
+    // bổ nghĩa 1554->1551, sau giới từ 3205->3225,
+    // tính từ bổ nghĩa 1823->1813.
     const expectedLabels46 = {
-      'trạng ngữ': 174, 'danh từ đầu cụm chủ ngữ': 2402,
-      'danh từ đầu cụm tân ngữ': 2565, 'danh từ bổ nghĩa': 1554,
-      'danh từ đầu cụm sau giới từ': 3205,
-      'tính từ bổ ngữ': 38, 'tính từ bổ nghĩa': 1823,
+      'trạng ngữ': 174, 'danh từ đầu cụm chủ ngữ': 2438,
+      'danh từ đầu cụm tân ngữ': 2516, 'danh từ bổ nghĩa': 1551,
+      'danh từ đầu cụm sau giới từ': 3225,
+      'tính từ bổ ngữ': 38, 'tính từ bổ nghĩa': 1813,
     }
     for (const [labelName46, count46]
         of Object.entries(expectedLabels46)) {
@@ -12166,6 +12238,23 @@ assert.equal(deriveRelation({
       order46('2026/de106/largely_agree/conclusion/-/conclusion', 2, ['c4', 'c1', 'c2', 'c3']),
       order46('2025/de47/view_b_stronger/intro/-/intro1', 0, ['c4', 'c1', 'c2', 'c3']),
       order46('2026/de84/integrated/body2/primary/b2_six_p_result', 0, ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']),
+      // REOPEN7 C25/C26 (confirmation6 D #28/#40/#53): where
+      // quan hệ không đưa lên đầu; even-when/when tách nhóm
+      // đưa lên đầu từng adjunct; rather-than đưa lên đầu khi
+      // while ở cuối; whereas/while tách nhóm tương tự.
+      !order46('2026/de153/view_b_stronger/conclusion/-/conclusion', 0, ['c5', 'c1', 'c2', 'c3', 'c4']),
+      order46('2026/de153/view_b_stronger/conclusion/-/conclusion', 0, ['c1', 'c2', 'c3', 'c4', 'c5']),
+      order46('2025/de63/view_b_stronger/body2/primary/b2s4', 0, ['c5', 'c1', 'c2', 'c3', 'c4']),
+      order46('2025/de63/view_b_stronger/body2/primary/b2s4', 0, ['c4', 'c1', 'c2', 'c3', 'c5']),
+      order46('2025/de71/completely_agree/conclusion/-/conclusion', 0, ['c4', 'c1', 'c2', 'c3', 'c5']),
+      order46('2025/de26/default/body2/primary/b2s4', 0, ['c4', 'c1', 'c2', 'c3', 'c5']),
+      order46('2025/de73/largely_agree/body1/primary/b1s5', 0, ['c4', 'c1', 'c2', 'c3']),
+      order46('2026/de29/view_a_stronger/body1/primary/b1_six_p_branch', 0, ['c4', 'c1', 'c2', 'c3']),
+      order46('2026/de29/view_a_stronger/body1/primary/b1_six_p_branch', 0, ['c3', 'c1', 'c2', 'c4']),
+      order46('2025/de45/integrated/intro/-/intro2', 0, ['c4', 'c1', 'c2', 'c3', 'c5', 'c6']),
+      order46('2025/de41/view_a_stronger/conclusion/-/conclusion', 0, ['c5', 'c1', 'c2', 'c3', 'c4']),
+      !order46('2025/de14/default/intro/-/intro1', 0, ['c3', 'c1', 'c2']),
+      !order46('2026/de52/default/body1/primary/b1_six_p_detail', 0, ['c4', 'c1', 'c2', 'c3']),
     ]
     r3.namedOrdersBad = namedOrders46.filter(ok46 => !ok46).length
     // Integrator hand-sample C27: dấu chấm của mảnh chính trước
@@ -12306,7 +12395,7 @@ assert.equal(deriveRelation({
         }
       })
     }
-    if (r4.chips !== 3998) r4.chipBad++
+    if (r4.chips !== 3988) r4.chipBad++ // REOPEN7 recount: 80 diff nhãn, chip hiện 3998->3988
     const order47 = (key47, orderIds47) => {
       const record47 = overlay.records[key47]
       const part47 = assemblySentenceParts(record47.assembly,
@@ -12848,6 +12937,14 @@ for (const [script, args] of [
   ['fix/reopen6_source.py', ['--check']],
   ['fix/reopen6_ovb.py', ['--check', 'academic-v2.json']],
   ['fix/reopen6_sync.py', ['--check']],
+  // REOPEN7 guards: C28/C31 alt cue old strings + exact copy
+  // counts + candidate-pool pins + de48 record pins
+  // (reopen7_source --check), overlay + fragment cue mirror
+  // parity + de48 primary-copy pins (reopen7_sync --check).
+  // No ovb slice this round; C18/C19 label + C25/C26 movable
+  // derivation named guards/pins live in the JS blocks above.
+  ['fix/reopen7_source.py', ['--check']],
+  ['fix/reopen7_sync.py', ['--check']],
 ]) {
   try {
     const out = execFileSync('python3', [script, ...args],

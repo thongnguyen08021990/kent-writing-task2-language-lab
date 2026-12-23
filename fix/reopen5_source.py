@@ -229,7 +229,7 @@ POOL_PINS = {
     "c_true_particle": (11, "b97909ef26bc0ca32b820de766bbd28dcd6df0c97c04eb0a7fd5553bf715d243"),
     "c_verb_particle": (66, "f5bb97c2c27da598d81cac47a0e34d6746e8a8360dd0a8455c8786ac10ee96c6"),  # REOPEN6 recount: same completed cue leaves pool (through now inside cue)
     "c_particle_prep": (2, "4defbd14ceae2f383e041fbc9a51ab1c24a6cb5744acc2c663b23ceb69e1155c"),
-    "d_give_offer_show": (77, "48b61fddeef9c1bdbb8cf776a48b1871c3b350dab979ccbcd088c5ce58702e93"),
+    "d_give_offer_show": (78, "fa0e28faab87bc3ecfc9b1544800c3a5eee711b27bf46736c7b9b58c64fc7c75"),  # REOPEN7 recount: completed cue "give a pupil the same ear for sounds" enters pool, recipient+object inside cue, hand-read complete
     "e_transitive_final": (32, "9076746b65101fa1469b854bfd9952aaec796f037113639aef5b9ad06f28d00a"),
 }
 ALT_RECORDS = 8318

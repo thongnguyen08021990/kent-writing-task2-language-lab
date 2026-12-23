@@ -1,7 +1,88 @@
 # Language Lab academic-v2 — fix report
 
 Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
-Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) was pushed as `b88af31`; reopen7 integration (confirmation6 samples reopened C18/C19, C25/C26, C28, C31) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+
+## Reopen7 integration (2026-12-23, base `b88af31`)
+
+Confirmation6 samples on `b88af31` reopened C18/C19 (slot-label
+derivation), C25/C26 (movable adjunct derivation/order acceptance),
+C28 (alt cue fragment) and C31 (alt-route stale mechanism). Owner
+confirmation verbatim: "Xác nhận, cứ xử lý repo Language Lab
+tiếp đi" — authorised. Blocking only per the 39 frozen classes;
+minor residuals in `remaining-issues.md` §0.7. No ovb slice this
+round. Slices: JS label derivation in `language-lab.js`
+(coordinated verb after comma; clause-initial / reporting-verb /
+relative / before-clause subject head; PP head before participle /
+adverb / relative postmodifier; modifier labelled object-head
+before causes/address/setting/spending/gains; every+time-noun) —
+integrator recount on synced data: exactly 79 label diffs
+(object-head -> subject 28, noun-modifier -> subject 5,
+adjective-modifier -> subject 3, noun-modifier -> PP head 14,
+adjective-modifier -> PP head 6, object-head -> noun modifier 17,
+object-head -> time head 4, modifier -> main verb 2; slice
+reported 80 on base data, pin deltas match 79 exact; negative
+controls property/ethics/university graduates/safe walking/
+library building/disease risks kept), 15 named label asserts in
+`check.js`; JS movable derivation (where-relative/complement
+strip 17 groups, adjunct-group splits 10 groups -> +10,
+rather-than derive +5 groups / -5 precedence pairs) — exactly 32
+parts changed, hand-read all, 13 named order asserts (accept +
+reject) in `check.js`; source `fix/reopen7_source.py` (30 unique
+cues / 44 source cue copies: (a) relative-clause transitive-verb
+object cut 12, (b) comparative than-fragment 1, (c) NP+NP /
+NP+adverb verb cut 17 — candidate pools hand-read over
+alt+primary 14,374 records / 22,253 cues, reject pools pinned —
+plus 3 de48-2025 alt-route record edits: S4 stale cost claim
+rewritten to the school-lessons mechanism in both alt copies,
+integrated alt S6 synthesis affordability claim removed;
+EN/VI/idea/words/structure, primary copies pinned unchanged),
+integrator `fix/reopen7_sync.py` (31 mirrors: overlay 22 cue
+fields, fragments 9; de48 alt records not mirrored, primary/new
+EN pins exact). Pins recounted exact on synced data: movable
+groups 4,885 (reopen6 pin 4,887; where strip -17, adjunct splits
++10, rather-than +5) / precedence pairs 20,413 (20,418, net -5;
+counted AFTER derivation) / record vocab 7,376 /
+final+initial+medial forms 5,078+5,139+2,623 / frame slots
+23,643 / cue words 14,607 / cloze answers 9,421 / analysis 1,854
+/ pitfalls 1,943 / substitutionTest 108 / chain 2,520 / guided 2
+/ equivalent groups 0; altOrdersChecked 2,296, chips 3,998,
+cloze 5,125 (variants 2,177, null 3,169), assembly 8,592 parts
+(movable 4,094, alt orders 4,021, chunks 34,317), attestation
+2,534/706, classifier 16,286 records unknownFn 0 reviewFn 0,
+cues 12,085+13,855, semiChunks 33 (semiMedialBad 0), label pins
+subject 2,438 / object 2,516 / noun-modifier 1,551 / PP-head
+3,225 / adjective-modifier 1,813. Older guards reconciled
+narrowly, each entrant hand-read complete, none loosened:
+reopen3_source b_complement_adjacent 13 -> 14 (de48 alt cue
+"makes healthy options understandable", complement inside cue),
+reopen4_source sub_in_last6 204 -> 208 (4 completed relative-NP
+cues risks/networks/barriers that ...) and frame_any 194 -> 195
+(completed make-frame cues + de48 EN rewrite net +1),
+reopen5_source d_give_offer_show 77 -> 78 (completed cue "give a
+pupil the same ear for sounds", recipient+object inside cue).
+Pipeline `reopen7_source -> reopen7_sync` (no ovb) from the
+`b88af31` archive reproduces 2025/2026/academic-v2/fragments
+byte-exact; re-run zero-hash. Integrator hand-sample on synced
+data: 25 label diffs (seed7002, of 79), 25 movable-changed parts
+with fronting accept/reject tests (seed7003, of 32), 25 edited
+cue copies (seed7001) — all correct/faithful; de48 alt routes
+read assembled (lessons S3 -> lessons-understanding S4 -> pupil
+label example S5 -> synthesis without affordability claim;
+primary route untouched and correct). `node check.js` exit 0
+(reopen7 python guards wired in and 0); UI QA exit 0 at 390/1440
+incl. guided + bad-hash + de108/de113 pairing locks. Not
+complete/merge-ready: a confirmation sample of the reopened
+classes gates merge/deploy. No merge/deploy/main.
+
+### Per-class reopen7 table
+
+| Class | Candidates hand-read (corpus scan) | Fixed (hand-edited) | Guard | Residual |
+|---|---|---|---|---|
+| C18/C19 slot labels | modifier/object-head before finite/participle, modifier after prep+determiner, coordinated verb after comma detectors (91/255/225/112 raw hits) over 8,294 records, every label diff hand-confirmed | JS derivation fixed 79 slots (subject 36, PP head 20, noun modifier 17, time head 4, main verb 2), negative controls kept | 15 named asserts incl. 3 negative controls + expectedLabels46 recount in check.js | predicative adjective labelled modifier + heuristic POS ambiguities remain (§0.7) |
+| C25/C26 movable/order | 154 where-initial chunks, 257 multi-id groups (71 with >=2 adjunct heads), 274 rather-than chunks hand-read | 32 parts changed (17 where strip, 10 adjunct splits, 5 rather-than derive), order acceptance verified per changed shape | 13 named order asserts + movable/precedence/forms/chips pin recounts in check.js | because+even-when x4 kept bound; rather-than merely/only+V-ing not derived (§0.7) |
+| C28 alt cue fragment | alt+primary 14,374 records / 22,253 cues; pools (a) 83+167+6, (b) 1+33, (c) 31+5+4+25+28+178 unique hand-read | 30 unique cues / 44 source copies completed verbatim; overlay 22 + fragment 9 mirrors | reopen7_source `--check` old absent / exact counts / pool pins + reopen7_sync `--check`, in check.js | complete NP/VP cues legit (reject pools pinned); de78 S1 minor left (§0.7) |
+| C31 alt stale mechanism | alt S4-S7 pools D 9 / D3 220 / D2 54 / D4 34 records hand-read against route S3 | de48-2025 only: 3 alt records rewritten to lessons mechanism (S4 x2, S6 synthesis), primary copies pinned unchanged | reopen7_source `--check` record/route-label/primary pins + reopen7_sync de48 pins, in check.js | alt-route systemic residual §0/§2 remains |
 
 ## Reopen6 integration (2026-12-23, base `3e375f4`)
 

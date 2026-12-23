@@ -264,7 +264,7 @@ POOL_PINS = {
     "a_before_coordination": 104,  # REOPEN5: agree to report catches >> and allow
     "b_as_frame": 2,
     "b_as_frame_broad": 10,
-    "b_complement_adjacent": 13,
+    "b_complement_adjacent": 14,  # REOPEN7 recount: de48 alt cue "makes healthy options understandable" enters pool, complement inside cue, hand-read complete
     "b_complement_clause": 5,
     "b_adj_head": 27,
     "b_call_name_label": 11,

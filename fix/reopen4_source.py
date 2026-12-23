@@ -190,10 +190,10 @@ CUE_EDITS = [
 # Post-fix hand-read reject-pool pins (candidate generators on alt
 # routes, unique EN+cue): count + sha256 of sorted "EN\tcue" lines.
 POOL_PINS = {
-    "sub_in_last6": (204, "a07818cb37f31b82a97dd371cdb76e043ad602b4e8f576a7d1d904a284822838"),  # REOPEN6 recount: completed cue "write a short message confirming when they can attend" enters pool, hand-read complete
+    "sub_in_last6": (208, "37df55f274060b74830cce562442c229d07abd668e113e4dd98219fcc1375f89"),  # REOPEN7 recount: 4 completed relative-NP cues enter pool (risks/networks/barriers that ...), hand-read complete
     "sub_broad": (94, "7120ef260aad0455717b7b3217fbda0550f91226b9d4bf8aba031e16b2ebc5bb"),
     "ing_frame": (30, "75fb5429c4b6b5295c0393b14d341aed896ed081af9ac8bbf75d0f47abaff52e"),
-    "frame_any": (194, "b3743085b7a6f4667cb9ecd18cd2f3e91fb525e83583a85ee7f508183268e363"),
+    "frame_any": (195, "91c4b770657e862e07104552e5e5ce630d2e3903f463931e4b00bd41540b776f"),  # REOPEN7 recount: completed make-frame cues + de48 EN rewrite net +1, hand-read complete
     "object_cut": (219, "55df557589be5264d238b08311eddffe499f7f6649b9614bd9e4ad5a52adfc26"),
 }
 ALT_RECORDS = 8318

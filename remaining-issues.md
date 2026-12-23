@@ -1,5 +1,7 @@
 # Remaining issues — Language Lab academic-v2
 
+Status at reopen7 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `b88af31` (reopen6); confirmation6 samples reopened C18/C19, C25/C26, C28, C31 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen7 table"), no ovb slice, committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen7 python guards 0; pins exact on synced data: movable 4,885 / precedence 20,413 / record vocab 7,376 / forms 5,078+5,139+2,623 / frame slots 23,643 / cue words 14,607 / cloze answers 9,421 / chips 3,998 / altOrdersChecked 2,296 / chunks 34,317 / equivalent groups 0; label diffs 79 exact recount); pipeline `reopen7_source -> reopen7_sync` from the `b88af31` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0. Minor residuals §0.7 below; a confirmation sample of the reopened classes gates merge/deploy.
+
 Status at reopen6 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `3e375f4` (reopen5); confirmation5 samples reopened C22, C18/C19, C28 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen6 table"), including the integrator flag pool because/when/if/since adjunct merges (same blocking shape as contrastive splits, fixed corpus-wide; legit designs §0.6), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (reopen6 python guards 0; pins exact on synced data: movable 4,887 / precedence 20,418 / record vocab 7,376 / forms 5,090+5,151+2,635 / frame slots 23,643 / cue words 14,607 / cloze answers 9,421 / chips 3,998 / altOrdersChecked 2,297 / chunks 34,317 / equivalent groups 0); pipeline `reopen6_source -> reopen6_ovb -> reopen6_sync` from the `3e375f4` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0. Minor residuals §0.6 below; a confirmation sample of the reopened classes gates merge/deploy.
 
 Status at reopen5 integration (2026-12-23) on `fix/language-lab-academic-v2`: base `24cf57c` (reopen4); confirmation4 samples reopened C22, C28, C32 — fixed corpus-wide with guards (per-class table in `FIX_REPORT.md` "Per-class reopen5 table"), committed and pushed to the PR #1 branch in this commit, not merged/deployed, NOT complete/merge-ready. `node check.js` exit 0 (C32 mutations 17/17, reopen5 python guards 0; pins exact on synced data: movable 4,768 / precedence 20,410 / record vocab 7,376 / forms 4,956+5,017+2,524 / frame slots 23,643 / cue words 14,607 / cloze answers 9,421 / chips 3,998 / altOrdersChecked 2,297 / chunks 34,173 / equivalent groups 0); pipeline `reopen5_source -> reopen5_ovb -> reopen5_sync` from the `24cf57c` archive byte-exact, rerun zero-hash; UI QA 390/1440 incl. guided/bad-hash/de113 pairing locks exit 0. Minor residuals §0.5 below; a confirmation sample of the reopened classes gates merge/deploy.
@@ -25,6 +27,37 @@ Status at class closure (2026-12-22) on `fix/language-lab-academic-v2`: round 42
 - **C24 cloze nulls**: 120/3,169 null records demonstrably contain a safe element; stored reason is now the honest rendered constant, no cloze added (5,125 pin kept).
 - **C25/C27 assembly**: final comma before by/when/if remains stylistic/scope-soft in some accepted orders; fronted without/by abstract-agent cases heuristic.
 - **C01/C06/C07/C08 kept pools**: nearest stance pair jac 0.33 distinct on hand-read; can→được implicit VI; 30 factual-premise intro1; de127 short conclusion restatement.
+
+## 0.7 Reopen7 minor residuals (record, do not chase)
+
+- **C25/C26 because+even-when kept bound x4**: even-when scopes
+  over the because predicate; single fronting shifts scope
+  (minor, slice-declared). Nested adjuncts otherwise kept bound
+  (because+rather-than, while+since/where, de27 because+and/while
+  no comma).
+- **C25/C26 rather-than not derived**: rather-than merely/only+
+  V-ing final (de78 replacing, de48 advising x3, de18/de36/de37/
+  de144) subject control ambiguous, not derived; rather-than NP
+  contrast complements not broadened.
+- **C18/C19 predicative adjective labelled modifier** (low-risk,
+  unmet): minor in confirmation sampling, untouched; heuristic
+  POS ambiguities where context does not determine role remain
+  (§0).
+- **C28 reject pools + de78 minor**: complete NP/VP/gerund cues
+  hand-read standalone (subject-gap relative VP, that-clause
+  complements, NP-headed reduced relatives, tough-construction
+  AdjP, PP cues); reject pools pinned in reopen7_source. de78
+  S1 "little usable skill for the time" graded minor in
+  confirmation6, left.
+- **C31 other alt routes**: D/D2/D3/D4 pools hand-read against
+  route S3, only de48 confirmed blocking; alt-route systemic
+  residual §0/§2 (4,437 `issue` coverage rows) remains.
+- **Integrator sample**: 25 label diffs (seed7002) + 25
+  movable-changed parts fronting tests (seed7003) + 25 cue copies
+  (seed7001) + de48 alt routes assembled hand-read, no finding;
+  not a completeness claim. Label diff recount 79 exact on
+  synced data (slice reported 80 on base data; pin deltas match
+  79).
 
 ## 0.6 Reopen6 minor residuals (record, do not chase)
 

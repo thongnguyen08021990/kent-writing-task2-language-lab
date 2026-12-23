@@ -7915,6 +7915,245 @@ export function makeFrame(pattern, en = '') {
         }
       }
     }
+    // REOPEN7 (confirmation6 D #10/#14/#44, C18/C19): đầu cụm
+    // chủ ngữ/cụm giới từ và động từ phối hợp bị ghi bổ nghĩa/
+    // tân ngữ, quét toàn corpus theo bốn mẫu (modifier trước
+    // động từ hữu hạn/phân từ, object-head trước động từ hữu
+    // hạn/phân từ, modifier sau giới từ+mạo từ, động từ phối
+    // hợp sau dấu phẩy), đọc tay mọi ứng viên:
+    // - Động từ phối hợp sau dấu phẩy ("may train through
+    //   pain, [sacrifice] study and friendships, or feel…",
+    //   "poorly designed, [duplicate] existing work or
+    //   pursue…"): slot là động từ chính phối hợp, không phải
+    //   bổ nghĩa cho danh từ theo sau.
+    // - Đầu cụm chủ ngữ bị ghi bổ nghĩa/tân ngữ khi slot đứng
+    //   đầu mệnh đề (sau dấu phẩy/hai chấm/that, chỉ mạo từ/
+    //   tính từ đứng trước: "a young [person] arranging… may
+    //   gain", "that [self-worth] depends…", ": [content]
+    //   supplies…", "equal [opportunity] requires…"), là chủ
+    //   ngữ mệnh đề lồng sau động từ quy chiếu ("argue medical
+    //   [services] should…", "assuming a [host] is…", "shows
+    //   the [law] treats…", "believe every [lawbreaker],
+    //   including…, should…"), chủ ngữ mệnh đề quan hệ rút gọn
+    //   ("the harm a [hotel] causes…", "support that [science]
+    //   requires…") hoặc chủ ngữ mệnh đề before ("before the
+    //   [company] commits…"). Tân ngữ thật của gerund/động từ
+    //   chi phối trong cùng đoạn ("drafting an [essay] may…",
+    //   "sponsoring a local [playground] can…", "prioritise
+    //   empathy and [ethics] can…", "covering trade, contracts
+    //   and intellectual [property] would…") giữ nguyên: đoạn
+    //   trước slot chứa động từ chi phối.
+    // - Đầu cụm sau giới từ bị ghi bổ nghĩa ("on that
+    //   [sequence] turns…", "exhibition on [migration]
+    //   combining objects…", "with voluntary [conservation]
+    //   preferred to…", "by a [message] halfway…", "after a
+    //   [disaster] alongside…", "at a [scale] unavailable…",
+    //   "on the [scale] poverty requires…", "beyond the
+    //   [minimum] needed…", "routine of drop-off and
+    //   [pick-up] provides…"): từ theo sau là phân từ/trạng
+    //   từ/mệnh đề quan hệ, không phải đầu cụm danh từ.
+    // - Bổ nghĩa bị ghi đầu cụm tân ngữ khi đầu cụm nằm ngoài
+    //   ô ("[root] causes of…", "[delivery] address removes…",
+    //   "[machine] setting is…", "[household] spending…",
+    //   "[productivity] gains do…", "[visitor]/[art]
+    //   spending") và danh từ thời gian sau every bị ghi tân
+    //   ngữ ("every [weekend] can…", "every [winter] might…").
+    {
+      const actual7 = alignedActuals
+        ? alignedActuals[slots.length] : null
+      const words7 = complementTokens(actual7 || '')
+      const single7 = words7.length === 1 ? words7[0] : ''
+      const followTrim7 = following.trimStart()
+      const followWords7 = /^[A-Za-z]/.test(followTrim7)
+        ? complementTokens(followTrim7) : []
+      const follow7 = followWords7[0] || ''
+      const follow2_7 = followWords7[1] || ''
+      // Văn bản EN trước slot: literal pattern + span thật của
+      // các slot trước, để xét động từ chi phối trong đoạn.
+      let beforeEn7 = ''
+      {
+        let rest7 = fullBefore, idx7 = 0
+        while (rest7) {
+          const open7 = rest7.indexOf('[')
+          if (open7 < 0) { beforeEn7 += rest7; break }
+          beforeEn7 += rest7.slice(0, open7)
+          const close7 = rest7.indexOf(']', open7)
+          if (close7 < 0) break
+          beforeEn7 += ` ${alignedActuals?.[idx7] || ''} `
+          idx7++
+          rest7 = rest7.slice(close7 + 1)
+        }
+      }
+      const beforeLow7 = beforeEn7.trim().toLowerCase()
+      const labelMod7 = ['danh từ bổ nghĩa', 'tính từ bổ nghĩa',
+        'cụm danh từ bổ nghĩa'].includes(labelVi)
+      const labelObj7 = labelVi === 'danh từ đầu cụm tân ngữ'
+      const HEAD_NOUN7 = ['needs', 'benefits', 'risks', 'records',
+        'measures', 'limits', 'changes', 'purchases', 'offers',
+        'controls', 'values', 'visits', 'encounters', 'posts',
+        'studies', 'funds', 'plans', 'prices', 'rules',
+        'conditions', 'services', 'systems', 'standards',
+        'problems', 'requirements', 'lessons', 'courses',
+        'classes', 'groups', 'areas', 'places', 'programmes',
+        'programs', 'rewards', 'waste', 'damage', 'learning',
+        'training', 'funding', 'qualities', 'support', 'time',
+        'costs', 'skills', 'jobs', 'use', 'work', 'travel',
+        'play', 'form', 'demand', 'supply', 'risk', 'value',
+        'view', 'experience', 'influence', 'control', 'plan',
+        'hope', 'help', 'answer', 'visit', 'move', 'approach',
+        'process', 'report', 'benefit', 'exercise', 'research',
+        'care', 'news', 'trust', 'equipment', 'clothing', 'size',
+        'transport', 'development', 'space', 'session', 'book',
+        'resources', 'spending', 'building', 'housing',
+        'messaging', 'viewing', 'setting', 'driving', 'eating',
+        'suffering', 'meaning', 'feeling', 'teaching',
+        'shopping', 'coaching', 'screening', 'forecasting',
+        'offending', 'socialising', 'banking', 'recycling', 'walking',
+        'cycling', 'caring', 'booking', 'gaming', 'pricing',
+        'advertising', 'reoffending', 'screen', 'need', 'gains',
+        'checks', 'increases', 'children', 'women', 'men', 'people',
+        'clothing', 'packaging', 'staffing', 'decision-making']
+      const finiteFollow7 = !!follow7
+        && (AUXILIARY_WORDS.has(follow7)
+          || (isFiniteVerb(follow7)
+            && !HEAD_NOUN7.includes(follow7))
+          || ['depends', 'supplies', 'provides', 'turns',
+            'requires', 'treats', 'causes', 'began', 'commits',
+            'outweigh', 'outweighs', 'differ', 'differs',
+            'remain', 'remains', 'become', 'becomes', 'exist',
+            'exists', 'matter', 'matters', 'arise', 'arises',
+            'occur', 'occurs', 'deserve', 'deserves', 'belong',
+            'belongs', 'seem', 'seems', 'appear', 'appears']
+            .includes(follow7))
+        && !PREPOSITION_WORDS.has(follow7)
+        && !(follow7 === 'causes' && follow2_7 === 'of')
+        && !(['causes', 'checks', 'increases', 'gains']
+          .includes(follow7)
+          && ['and', 'or'].includes(follow2_7))
+      const participleFollow7 = !!follow7
+        && !follow7.includes('-')
+        && (/(ing|ed)$/.test(follow7)
+          || ['given', 'taken', 'shown', 'written', 'chosen',
+            'driven', 'broken', 'spoken', 'hidden', 'forgotten']
+            .includes(follow7))
+        && !HEAD_NOUN7.includes(follow7)
+        && !['during', 'morning', 'evening', 'following',
+          'existing', 'remaining', 'leading', 'growing',
+          'increasing', 'lasting', 'working', 'living',
+          'competing', 'surrounding'].includes(follow7)
+      // Đoạn mệnh đề ngay trước slot (sau biên ,;: hoặc từ nối
+      // mệnh đề): chỉ mạo từ/tính từ/danh từ bổ nghĩa thì slot
+      // là đầu cụm chủ ngữ; có động từ chi phối thì là tân ngữ.
+      const tail7 = beforeLow7
+        .split(/[,;:]|\b(?:that|who|which|when|because|although|while|if|so|but|where|whereas|unless|since|as)\b/)
+        .pop().trim()
+      const tailWords7 = complementTokens(tail7)
+      const tailVerb7 = tailWords7.some(w =>
+        AUXILIARY_WORDS.has(w) || isFiniteVerb(w)
+        || ['prioritise', 'prioritises', 'demonstrate',
+          'demonstrates', 'covering', 'misses', 'lacks',
+          'resist', 'resists', 'show', 'shows'].includes(w)
+        || BASE_VERBS.has(w.replace(/ise$/, 'ize'))
+        || (/(ed)$/.test(w)
+          && (BASE_VERBS.has(w.replace(/ed$/, ''))
+            || BASE_VERBS.has(w.replace(/d$/, ''))
+            || w === 'owned'))
+        || (/(ing)$/.test(w) && !HEAD_NOUN7.includes(w)
+          && !['during', 'morning', 'evening'].includes(w))
+        || BASE_VERBS.has(w))
+      const clauseInitial7 = tailWords7.length <= 4 && !tailVerb7
+        && !['and', 'or', 'unlike'].includes(tailWords7[0])
+        && !tailWords7.some(w => w === 'and' || w === 'or')
+        && !/(ing)$/.test(tailWords7[0] || '')
+        && !/\b(?:[a-z]+ing|lacks|resist|misses)\s+that\s+(?:[a-z][a-z'-]*\s+)?$/
+          .test(`${beforeLow7} `)
+        && !tailWords7.some(w => PREPOSITION_WORDS.has(w)
+          || w === 'unlike')
+      const reporting7 = /\b(argue|argues|believe|believes|think|thinks|claim|claims|maintain|maintains|contend|contends|assert|asserts|say|says|see|sees|show|shows|assuming|believing|arguing|claiming)\s+(?:(?:a|an|the|this|that|these|those|every|each|medical|voluntary)\s+)?(?:[a-z][a-z'-]*\s+)?$/
+        .test(`${beforeLow7} `)
+        && !/\bthat\s+$/.test(`${beforeLow7} `)
+      const ppHead7 = /\b(on|by|at|with|beyond|in|for|from|of|to|through|during|without|within|under|over|against|between|among|into|across|after)\s+(?:(?:a|an|the|this|that|these|those|their|its|his|her|our|your|my|voluntary|essential|local|public|private|social|economic|international|equal|same|wider|young|industrial|technical|persistent|accessible|unnecessary|permanent|foreign|advanced|targeted|efficient|clear|genuine|basic|formal|informal)\s+)?$/
+        .test(`${beforeLow7} `)
+      if (single7 && labelMod7
+          && /,\s*$/.test(preceding)
+          && (() => {
+            const m7 = followTrim7.match(
+              /^((?:[a-z][a-z'-]*[,\s]+){0,5}?)(or|and)\s+([a-z][a-z'-]*)\s+(?:\[[^\]]*\]\s*)?([a-z][a-z'-]*)\b/i)
+            return m7 && BASE_VERBS.has(m7[3].toLowerCase())
+              && !/(ing)$/.test(m7[4].toLowerCase())
+              && !complementTokens(m7[1]).some(w =>
+                AUXILIARY_WORDS.has(w) || isFiniteVerb(w))
+              && /\b(can|could|should|will|would|may|might|must|is|are|was|were|has|have|does|did)\b/
+                .test(beforeLow7)
+          })()) {
+        labelVi = 'động từ chính'; type = 'content'
+      } else if (single7 && labelObj7
+          && ['weekend', 'winter', 'morning', 'evening', 'night',
+            'day', 'week', 'month', 'year', 'summer', 'spring',
+            'autumn', 'thursday', 'monday', 'tuesday', 'wednesday',
+            'friday', 'saturday', 'sunday'].includes(single7)
+          && /\b(every|each)\s+$/.test(`${beforeLow7} `)
+          && finiteFollow7) {
+        labelVi = 'danh từ đầu cụm chỉ thời gian'; type = 'content'
+      } else if (single7 && labelObj7
+          && ['causes', 'address', 'setting', 'spending', 'gains']
+            .includes(follow7)
+          && (follow7 === 'spending'
+            || ['of', 'is', 'are', 'was', 'were', 'can', 'could',
+              'should', 'will', 'would', 'may', 'might', 'must',
+              'do', 'does', 'removes', 'remove', 'at', 'in', 'on',
+              'for', 'with', 'from', 'that', 'which', 'and', 'or']
+              .includes(follow2_7)
+            || !follow2_7)) {
+        labelVi = 'danh từ bổ nghĩa'; type = 'content'
+      } else if (single7 && (labelMod7 || labelObj7)
+          && clauseInitial7
+          && /^,\s+[a-z][a-z'-]*(?:\s+(?:\[[^\]]*\]|[a-z][a-z'-]*)){0,3}\s+and\s+[a-z][a-z'-]*(?:\s+(?:\[[^\]]*\]|[a-z][a-z'-]*)){0,3}\s+(outweigh|outweighs|matter|matters|remain|remains)\b/i
+            .test(followTrim7)) {
+        // Đầu cụm chủ ngữ phối hợp ("because wider [choice],
+        // saved time and local adaptation outweigh…").
+        labelVi = 'danh từ đầu cụm chủ ngữ'; type = 'content'
+      } else if (single7 && (labelMod7 || labelObj7)
+          && (finiteFollow7 || participleFollow7
+            || (followTrim7.startsWith(',')
+              && /^,\s+including\b[^,]*,\s+(can|could|should|will|would|may|might|must)\b/i
+                .test(followTrim7)))) {
+        const beforeClause7 = /\b(before|after)\s+(?:the|a|an|this|that)\s+$/
+          .test(`${beforeLow7} `) && finiteFollow7
+        const relativeSubject7 = (/\bthat\s+$/.test(`${beforeLow7} `)
+          && !/\b(?:[a-z]+ing|lacks|resist|misses)\s+that\s+$/
+            .test(`${beforeLow7} `))
+          || /\b(?:the|a|an)\s+[a-z][a-z'-]*\s+(?:a|an|the)\s+$/
+            .test(`${beforeLow7} `) && finiteFollow7
+            && !AUXILIARY_WORDS.has(follow7)
+        const ppCoord7 = /\bof\s+(?:[a-z][a-z'-]*\s+){1,3}and\s+$/
+          .test(`${beforeLow7} `)
+        if ((ppCoord7 && finiteFollow7) || (ppHead7 && !beforeClause7
+            && (['combining', 'preferred', 'needed'].includes(follow7)
+              || ['halfway', 'alongside', 'unavailable'].includes(follow7)
+              || (finiteFollow7
+                && /\b(on|by|at|with|beyond)\s+(?:(?:a|an|the|this|that|voluntary)\s+)?$/
+                  .test(`${beforeLow7} `))))) {
+          labelVi = 'danh từ đầu cụm sau giới từ'; type = 'content'
+        } else if (beforeClause7 || relativeSubject7 || reporting7
+            || clauseInitial7) {
+          labelVi = 'danh từ đầu cụm chủ ngữ'; type = 'content'
+        }
+      } else if (single7 && labelMod7 && ppHead7
+          && (['halfway', 'alongside', 'unavailable'].includes(follow7)
+            || (['scale', 'contribution'].includes(single7)
+              && follow7 && !HEAD_NOUN7.includes(follow7)
+              && (isFiniteVerb(follow2_7)
+                || AUXILIARY_WORDS.has(follow2_7)
+                || ['requires', 'require', 'needs', 'need']
+                  .includes(follow2_7))))) {
+        // Đầu cụm sau giới từ + mệnh đề quan hệ rút gọn/trạng
+        // từ theo sau ("on the [scale] poverty requires…",
+        // "by a [message] halfway…", "at a [scale]
+        // unavailable…"): từ theo sau không phải đầu cụm.
+        labelVi = 'danh từ đầu cụm sau giới từ'; type = 'content'
+      }
+    }
     slots.push({ labelVi, type })
     rebuilt += `[${labelVi}]`
     offset = end + 1
@@ -10196,15 +10435,15 @@ export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 // học viên mất bài đổi vị trí/ràng buộc thứ tự và mục từ trong
 // câu mà không có banner/thử lại. counts khai các trường này
 // cao hơn thì overlay phải đạt số đã khai (max hai nguồn).
-export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 4887 // REOPEN6 integrator recount exact: reopen5 pin 4768, C22 splits incl. flag because/when/if/since pool (chunks 34173->34317) derivation net +119
-export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 20418 // REOPEN6 integrator recount exact: reopen5 pin 20410, C22 rechunk incl. flag pool net +8 pairs; precedence counted AFTER derivation; -1 mutation must reject
+export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 4885 // REOPEN7 recount exact: reopen6 pin 4887, where-relative strip -17, adjunct splits +10, rather-than derive +5
+export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 20413 // REOPEN7 recount exact: reopen6 pin 20418, rather-than derive gỡ 5 cặp chạm chunk; precedence counted AFTER derivation; -1 mutation must reject
 export const EXPECTED_OVERLAY_RECORD_VOCAB = 7376 // REOPEN integrator recount exact on synced data (de86 EN rewrite net +5 in-sentence vocab occurrences)
 // Round 41 (F): dạng final của movable variants cũng là hợp đồng
 // đếm — tước toàn bộ variants.*.final vẫn đủ nhóm movable/chunks
 // nên từng được nhận là overlay nguyên vẹn, học viên mất dạng cuối
 // câu của mọi adjunct. Ngưỡng recount trên dữ liệu đã sync
 // round-41 (derivation while-block/once/rather-than + sync).
-export const EXPECTED_OVERLAY_FINAL_FORMS = 5090 // REOPEN6 integrator recount exact: reopen5 pin 4956, C22 rechunk incl. flag pool net +134
+export const EXPECTED_OVERLAY_FINAL_FORMS = 5078 // REOPEN7 recount exact: reopen6 pin 5090, where strip -17, rather-than +5
 // Round 42 (F): dạng initial/medial của movable variants và
 // nearSynonym.substitutionTest cũng là hợp đồng đếm như final —
 // tước một dạng (hoặc toàn bộ lớp) vẫn đủ nhóm movable/vocab nên
@@ -10212,8 +10451,8 @@ export const EXPECTED_OVERLAY_FINAL_FORMS = 5090 // REOPEN6 integrator recount e
 // giữa câu của adjunct hoặc bài kiểm tra thay thế từ gần nghĩa.
 // Ngưỡng recount trên base đóng băng 01bf6a0 (integrator recount
 // lại sau khi data slices hạ cánh).
-export const EXPECTED_OVERLAY_INITIAL_FORMS = 5151 // REOPEN6 integrator recount exact: reopen5 pin 5017, C22 rechunk incl. flag pool net +134
-export const EXPECTED_OVERLAY_MEDIAL_FORMS = 2635 // REOPEN6 integrator recount exact: reopen5 pin 2524, C22 rechunk incl. flag pool net +111
+export const EXPECTED_OVERLAY_INITIAL_FORMS = 5139 // REOPEN7 recount exact: reopen6 pin 5151, where strip -17, rather-than +5
+export const EXPECTED_OVERLAY_MEDIAL_FORMS = 2623 // REOPEN7 recount exact: reopen6 pin 2635, where strip -17, rather-than +5
 export const EXPECTED_OVERLAY_SUBSTITUTION_TESTS = 108 // round-42 recount: topic vocab 33 + topicVocab 7 + record vocab 68, guided 0
 export const EXPECTED_OVERLAY_GUIDED_STANCES = 2 // 2026/de1 guided-positive + guided-negative
 // Class-closure C32: danh sách nội dung học viên (analysis/
@@ -13516,6 +13755,116 @@ function deriveMovableAdjunctsUncached(rawAssembly) {
     }
     assembly = { ...assembly, movable: kept47 }
   }
+  // REOPEN7 (confirmation6 D #28/#40/#53, C25/C26): ba lớp
+  // movable quét toàn corpus, đọc tay mọi ứng viên:
+  // - Where quan hệ/bổ ngữ đơn lẻ sau danh từ tiền lệ
+  //   ("exceptional cases where…", de153; "gardens/places/
+  //   buildings/communities/exchanges/routine/areas/sectors/
+  //   format/junction where…", "little idea where…",
+  //   "spending should go where…", quét 61 where movable,
+  //   17 ca): đưa lên đầu tách where khỏi tiền lệ và đổi
+  //   attachment thành điều kiện của mệnh đề chính. Bỏ nhóm;
+  //   where điều kiện sau vị ngữ trọn ("essential where…",
+  //   "only where…", "justified where…", "investment where
+  //   employers…") và where trong khối bound giữ nguyên.
+  // - Nhóm bound hai adjunct độc lập cùng bổ nghĩa mệnh đề
+  //   chính chặn fronting từng adjunct (de63 when+even when
+  //   x3, de29 when+whereas x3, de8 because+whereas,
+  //   de45 when+while/where, de41/de94 because+and/while
+  //   với dấu phẩy trước while): tách nhóm, variant initial
+  //   viết hoa + dấu phẩy như REOPEN3. Adjunct lồng nhau
+  //   (because+rather than, while+since/where, because+even
+  //   when, de27 because+and/while không dấu phẩy) giữ bound.
+  // - Rather than + V-ing không ở cuối vì adjunct while theo
+  //   sau (de71 "rather than imposing…, while developing…",
+  //   de26 "rather than safeguarding…, while emissions…")
+  //   và rather than simply + V-ing cuối câu (de73 imitating
+  //   x2, de20 restricting) bị derivation bỏ sót trong khi
+  //   dạng tương đương ở mảnh khác được nhận: thêm nhóm đơn,
+  //   gỡ precedence chạm chunk rather như addGroup30.
+  {
+    const head7 = id => (String(chunks.find(c => c.id === id)
+      ?.text || '').trim().match(
+      /^(even though|even when|even if|rather than|instead of|whereas|when|while|although|because|since|unless|where|if|and)\b/i)
+      || [])[1]?.toLowerCase() || ''
+    const text7 = id => String(
+      chunks.find(c => c.id === id)?.text || '').trim()
+    const splitForm7 = (group, id) => {
+      const form = { ...(group.variants?.[id] || {}) }
+      if (form.initial) {
+        form.initial = upperFirst(form.initial)
+        if (!/[,;:]\s*$/.test(form.initial)) {
+          form.initial = `${form.initial},`
+        }
+      }
+      return form
+    }
+    const movable7 = []
+    for (const group of assembly.movable || []) {
+      const ids7 = group?.ids || []
+      const heads7 = ids7.map(head7)
+      if (ids7.length === 1 && heads7[0] === 'where') {
+        const idx7 = chunks.findIndex(c => c.id === ids7[0])
+        const prev7 = idx7 > 0
+          ? String(chunks[idx7 - 1].text || '').trim() : ''
+        if (/\b(gardens|places|buildings|communities|exchanges|routine|areas|sectors|format|junction|cases|idea)\s*\.?$/i
+              .test(prev7)
+            || /\bshould go\s*$/i.test(prev7)) continue
+      }
+      let parts7 = null
+      if (ids7.length === 2
+          && ((heads7[0] === 'when'
+              && ['even when', 'whereas'].includes(heads7[1]))
+            || (heads7[0] === 'because'
+              && heads7[1] === 'whereas'))) {
+        parts7 = [[ids7[0]], [ids7[1]]]
+      } else if (ids7.length === 3
+          && heads7.join('+') === 'when+while+where') {
+        parts7 = [[ids7[0]], [ids7[1], ids7[2]]]
+      } else if (ids7.length === 3
+          && heads7.join('+') === 'because+and+while'
+          && /,\s*$/.test(text7(ids7[1]))) {
+        parts7 = [[ids7[0], ids7[1]], [ids7[2]]]
+      }
+      if (parts7) {
+        for (const part7 of parts7) {
+          movable7.push({ ids: part7, variants: Object.fromEntries(
+            part7.map(id => [id, splitForm7(group, id)])) })
+        }
+      } else {
+        movable7.push(group)
+      }
+    }
+    assembly = { ...assembly, movable: movable7 }
+    const movableIds7 = new Set(movable7.flatMap(g => g.ids || []))
+    chunks.forEach((chunk7, idx7) => {
+      if (movableIds7.has(chunk7.id)) return
+      const text = text7(chunk7.id)
+      const nextText7 = idx7 + 1 < chunks.length
+        ? text7(chunks[idx7 + 1].id) : ''
+      const ratherWhile7 = /^rather than [a-z][a-z'-]*ing\b/i
+          .test(text)
+        && /^while\b/i.test(nextText7)
+      const ratherSimply7 = /^rather than simply [a-z][a-z'-]*ing\b/i
+          .test(text)
+        && idx7 === chunks.length - 1
+      if (!ratherWhile7 && !ratherSimply7) return
+      const before7 = chunks.slice(0, idx7)
+        .map(c => c.text || '').join(' ')
+      if (/\b(agree|disagree|believe|argue|argues|claim|claims|think|thinks|maintain|maintains|contend|contends|assert|asserts|say|says)\s+(?:\w+ly\s+)?that\b/i
+          .test(before7)) return
+      const core7 = text.replace(/[.,;]\s*$/, '')
+      assembly = { ...assembly,
+        movable: [...(assembly.movable || []), {
+          ids: [chunk7.id],
+          variants: { [chunk7.id]: {
+            initial: `${upperFirst(core7)},`,
+            final: lowerFirst(core7),
+            medial: `${lowerFirst(core7)},` } } }],
+        precedence: (assembly.precedence || []).filter(
+          ([a, b]) => a !== chunk7.id && b !== chunk7.id) }
+    })
+  }
   return assembly
 }
 
@@ -15322,7 +15671,25 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
                 && /^(when|while)\b/i
                   .test(String(trailing36.text || '').trim())
                 && order.indexOf(trailing36.id)
-                  === order.length - 1)) {
+                  === order.length - 1)
+              // REOPEN7 C26: adjunct đuôi độc lập ở cuối câu
+              // vẫn bổ nghĩa cho mệnh đề chính khi adjunct
+              // trước đưa lên đầu một mình (de63 when đưa lên
+              // đầu, even when ở cuối; de71/de26 rather than
+              // đưa lên đầu, while ở cuối; de29 when/whereas;
+              // de45 when/while+where; de8 because/whereas) —
+              // phạm vi giữ nguyên như because+when/while.
+              && !(((/^when\b/i.test(gText36)
+                    && /^(even when|whereas|while)\b/i
+                      .test(String(trailing36.text || '').trim()))
+                  || (/^rather than\b/i.test(gText36)
+                    && /^while\b/i
+                      .test(String(trailing36.text || '').trim()))
+                  || (/^because\b/i.test(gText36)
+                    && /^whereas\b/i
+                      .test(String(trailing36.text || '').trim())))
+                && order.slice(order.indexOf(trailing36.id))
+                  .every(id36 => movable.has(id36)))) {
             return true
           }
         }
