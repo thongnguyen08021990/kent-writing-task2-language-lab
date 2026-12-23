@@ -1,7 +1,46 @@
 # Language Lab academic-v2 — fix report
 
 Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
-Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) was pushed as `b88af31`; reopen7 integration (confirmation6 samples reopened C18/C19, C25/C26, C28, C31) was pushed as `7856db5`; reopen8 integration (confirmation7 samples reopened C18, C24, C28) was pushed as `87bb821`; confirm9fix integration (confirmation9 samples reopened C18, C24, C25, C28, plus C25+59 to-infinitive scan) was pushed as `f9d1b10`; confirm10fix integration (confirmation10 samples reopened C18, C24, C25/C26, C28) was pushed as `4b9afdd`; confirm11fix integration (confirmation11 samples reopened C15, C18, C22, C24, C25/C26/C27) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) was pushed as `b88af31`; reopen7 integration (confirmation6 samples reopened C18/C19, C25/C26, C28, C31) was pushed as `7856db5`; reopen8 integration (confirmation7 samples reopened C18, C24, C28) was pushed as `87bb821`; confirm9fix integration (confirmation9 samples reopened C18, C24, C25, C28, plus C25+59 to-infinitive scan) was pushed as `f9d1b10`; confirm10fix integration (confirmation10 samples reopened C18, C24, C25/C26, C28) was pushed as `4b9afdd`; confirm11fix integration (confirmation11 samples reopened C15, C18, C22, C24, C25/C26/C27) was pushed as `b1a2823`; confirm12fix integration (confirmation12 samples reopened C01/C08/C11, C25, plus integrator C25 extension) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+
+## Confirm12fix integration (2026-12-23, base `b1a2823`)
+
+Owner authorisations verbatim: "Xác nhận, cứ xử lý repo Language
+Lab tiếp đi"; "Tao xác nhận"; "Xử lý cho tao xong cái Language
+Lab đi"; "Nâng tiến độ lên". Confirmation12 samples reopened
+C01/C08/C11 (Tab 1 integrated definition) and C25 (adjunct/PP
+severed from colon/relative clause); two slices integrated
+(C01 patch -> C25 patch, both clean on `b1a2823`), plus the
+integrator extension of the C25 out-of-scope pool the slice
+declared. No merge, no deploy.
+
+| Class | Candidates (corpus scan, hand-read) | Fixed | Guard | Residual |
+|---|---|---|---|---|
+| C01/C08/C11 Tab 1 integrated definition | 65 prompts with stance `integrated`, 70 analysis/pitfalls lines mentioning "tích hợp" (49 prompts) hand-read in full incl. label/position; hierarchy keyword scan over academic + all fragments | 10 edits / 3 clusters: de94-2026 analysis+label+position (education = goal, storytelling = means -> shared purpose, neither side merely a means), de41-2025 fragments analysis (education = core -> matches academic equal split), de63-2025 analysis+pitfalls+label (stronger-factor judgement -> neither stronger in general + mechanism roles); 62/65 already consistent | `fix/confirm12_c01.py --check` wired into check.js: pin 65 prompts/70 lines, hierarchy-definition regex banned on every Tab 1 line, old strings absent academic+fragments, de94/de41/de63 pins; pre-check FAIL on unfixed, CHECK OK after | Minor kept: de73-2026 foundation/reinforcement wording (matches label/position), de146-2026 "quy mô giới hạn" vs significant share each side |
+| C25 adjunct/PP severed from colon/relative clause | Pool hand-read in full: colon adjunct/PP 25 copies/22 sentences, relative adjunct/PP 82/54 (that-clause complement excluded), PP/adjunct before second main clause 51/28, instead-of corpus-wide 75/55, finite-verb adverbial 23/18 | Ban independent movable 29 copies (instead-of governed by colon clause de117/de89/de108, without-gerund de132, by-participle de153/de146, finite-verb-swallowing adverbial de61/de31/de97 x3, relative-clause complement PP de14 x2/de4 x2/de2 x2/de47/de56/de111 x3, nested non-finite PP de94/de35 x3, to-infinitive complement de17/de154 x2); bound where+without 5 copies (de43 x3, de118 x2) as one movable group | check.js CONFIRM12 fixtures: de117 front reject + original accept, de14 front/final reject + original accept, de43 split reject + bound accept, de141 during frame-PP keep front accept; rescan colon 25->12 / relative 82->59, all keep, 0 blocking colon/relative left in pool | Keep hand-read minor: main-clause-governed adjunct, frame PP during/under, rather/without same-subject contrast, finite while/because fronting scope-widening |
+| C25 extension (integrator): instead-of subject change / because-of severed / adjunct-PP before and-so clause | Movable single-chunk corpus scan hand-read in full: instead-of 69 copies/51 sentences, because-of 18/14, adjunct/PP immediately before and/so/but main clause 14/9; named de6/de97/de50/de36/de73/de19/de67/de131 all hand-read | Ban 30 copies: instead-of implicit subject != main subject or broken contrast pair 19 (de6-2025 reusing, de15 trend appositive, de35 limiting, de58 rumours, de59 memorising, de71 addressing x2, de15-2026 limiting car use, de73 copying x2, de79-2025 driving entire way, de97 entering low-paid work, de112 experiments, de1 passing drafts, de6-2026 rebuilding, de79-2026 solving shortages, de100 driving); because-of swallowing so-clause / severing relative that-clause 2 (de47, de56); adjunct/PP before second and/so clause reattaching to second clause at final position 9 (de36 messaging group, de73 by observing x3, de19 for its gains, de67 without travelling, de131 through lifestyle x3); rescan banned still movable 0 | check.js CONFIRM12FIX fixtures: de6 front reject + original accept, de50 because-of after that-clause keep front accept, de73 final reject + original accept, de101 among-people keep final accept | Keep hand-read minor: instead-of same-subject 35 sentences, because-of after that-clause scope-widening (de50/de69), de101 among people / de121 reporting "it is claimed" / de46 after-change (final already rejected) |
+
+Pins recounted exact, no threshold loosened: movable groups
+5,921->5,890 (C25 slice) ->5,860 (extension -30), precedence
+pairs 18,991 unchanged, final/initial/medial forms
+6,095/6,167/3,821 -> 6,039/6,111/3,768; altOrdersChecked
+2,372->2,373 (ban de1 guided instead-of opens the natural
+final "for example" order, hand-read). Cloze/frame/cue/chip
+pins unchanged.
+
+Verification: `node check.js` exit 0 first merged run (log read
+to end, `check.js: OK` + `exit=0`; confirm12_c01 CHECK OK,
+confirm11_c15 CHECK OK, confirm10 C18/C24 corpus guard
+nmodCoord 37 / hintHeads 13, confirm9 + confirm10 C25/C26
+guards OK); `node qa/ui-qa.mjs` exit 0 at 390/1440 (console
+clean, no overflow, tab3 exercise, de108/de113 pairing,
+guided, bad-hash); C32 mutations 7/7 + 5/5 + 13/13 + 17/17 =
+42/42 rejected in this check run, directBad 0 — real mutation
+holes 0 (pins exact, -1 mutation rejects; I15/I16 check-layer
+only and fake-valid 9 remain declared runtime residuals as
+before). Not merged, not deployed; independent confirmation
+sample (60 Tab3 + 24 alt) and separate Owner approval gate
+merge/deploy.
 
 ## Confirm11fix integration (2026-12-23, base `4b9afdd`)
 

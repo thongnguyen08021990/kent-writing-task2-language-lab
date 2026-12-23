@@ -5097,7 +5097,7 @@ if (overlay) {
   if (multiRecords24 !== 289 || multiParts24 !== 587
       || renderParts24 !== 8592 || movableGroups24 !== 2495
       || mainAdjunctMovable24 !== 426
-      || altOrdersChecked24 !== 2372 // CONFIRM11 C25/C26 recount exact (2367->2372: reporting parenthetical alt orders + ban/bound rather-without)
+      || altOrdersChecked24 !== 2373 // CONFIRM12FIX C25 recount exact (2372->2373: ban instead-of de1 guided mở trật tự cuối "for example" tự nhiên)
       || ratherThanTotal24 !== 184 || conclusions24 !== 308
       || attIn24 !== 2534 || attExp24 !== 706
       || exampleTotal24 !== 3240
@@ -11064,12 +11064,12 @@ assert.equal(deriveRelation({
       // REOPEN C32/C26: pin exact sau derivation (precedence
       // thực base 21310, pin cũ 21308 làm mutation -1 lọt;
       // derivation C26 lọc cặp chạm nhóm movable mới).
-      || counts40.movableGroups40 !== 5921 // CONFIRM11 C25/C26 recount exact (5988-67 ban/bound rather-without + reporting parenthetical)
+      || counts40.movableGroups40 !== 5860 // CONFIRM12FIX C25 recount exact (5921-31 colon/relative-30 instead/because/and-clause)
       || counts40.precedencePairs40 !== 18991 // CONFIRM11 C25/C26 recount exact (19027-36)
       || counts40.recordVocab40 < 7376
-      || counts40.finalForms41 !== 6095 // CONFIRM11 C25/C26 recount exact (6122-27)
-      || counts40.initialForms42 !== 6167 // CONFIRM11 C25/C26 recount exact (6193-26)
-      || counts40.medialForms42 !== 3821 // CONFIRM11 C25/C26/C27 recount exact (3832-11)
+      || counts40.finalForms41 !== 6039 // CONFIRM12FIX C25 recount exact (6095-26-30)
+      || counts40.initialForms42 !== 6111 // CONFIRM12FIX C25 recount exact (6167-26-30)
+      || counts40.medialForms42 !== 3768 // CONFIRM12FIX C25 recount exact (3821-26-27)
       || counts40.substitutionTests42 < 108
       || counts40.guidedStances42 !== 2
       || counts40.severedCoord41 !== 0
@@ -11161,6 +11161,129 @@ assert.equal(deriveRelation({
     'If workers arrive before housing and services expand, new households compete for the same limited space.'),
     'New households compete if workers arrive before housing and services expand, for the same limited space.',
     'CONFIRM11 C27 if medial giữ phẩy đóng trước PP')
+
+
+  // CONFIRM12 C25 guards (de117/de14-2026, de43-2025, de141-2026):
+  // adjunct/PP cắt khỏi mệnh đề sau colon/mệnh đề quan hệ không
+  // movable độc lập (ban), without bound với mệnh đề where chi
+  // phối, PP khung during giữ movable.
+  const de117asm12 = asm11([
+    ['c1', 'subject_np', 'That advantage over training, enforcement and junction design'],
+    ['c2', 'complement', 'is'],
+    ['c3', 'complement', 'why the age rule can be the best overall measure:'],
+    ['c4', 'main_clause', 'it removes the highest-risk combination from independent driving'],
+    ['c5', 'adverbial', 'instead of only reducing its effects.']],
+    [mov11('c5', 'Instead of only reducing its effects,',
+      'instead of only reducing its effects,',
+      'instead of only reducing its effects')],
+    [['c1', 'c2'], ['c2', 'c3'], ['c3', 'c4']])
+  assert(!checkAssemblyOrder(de117asm12,
+    ['c5', 'c1', 'c2', 'c3', 'c4']).ok,
+    'CONFIRM12 C25 instead-of sau colon không đưa lên đầu tách mệnh đề chi phối')
+  assert(checkAssemblyOrder(de117asm12,
+    ['c1', 'c2', 'c3', 'c4', 'c5']).ok,
+    'CONFIRM12 C25 instead-of sau colon trật tự gốc được nhận')
+  const de14asm12 = asm11([
+    ['c1', 'subject_np', 'Texts'], ['c2', 'verb_phrase', 'can explain'],
+    ['c3', 'complement', 'history, motives, institutions and statistical patterns that may not be visible'],
+    ['c4', 'prepositional_phrase', 'in a short film,'],
+    ['c5', 'main_clause', 'and readers can compare multiple sources closely.']],
+    [mov11('c4', 'In a short film,', 'in a short film,',
+      'in a short film')], [['c1', 'c2'], ['c2', 'c3']])
+  assert(!checkAssemblyOrder(de14asm12,
+    ['c4', 'c1', 'c2', 'c3', 'c5']).ok,
+    'CONFIRM12 C25 PP trong mệnh đề quan hệ không đưa lên đầu')
+  assert(!checkAssemblyOrder(de14asm12,
+    ['c1', 'c2', 'c3', 'c5', 'c4']).ok,
+    'CONFIRM12 C25 PP trong mệnh đề quan hệ không xuống cuối gắn vế and')
+  assert(checkAssemblyOrder(de14asm12,
+    ['c1', 'c2', 'c3', 'c4', 'c5']).ok,
+    'CONFIRM12 C25 PP trong mệnh đề quan hệ trật tự gốc được nhận')
+  const de43asm12 = asm11([
+    ['c1', 'main_clause', 'Cities should use a mixed urban form:'],
+    ['c2', 'main_clause', 'high-density development is preferable around transport and employment hubs,'],
+    ['c3', 'concession_clause', 'while lower-rise neighbourhoods and open space remain appropriate'],
+    ['c4', 'subordinate_clause', 'where land is plentiful and existing roads and local services can support dispersed homes'],
+    ['c5', 'adverbial', 'without long car journeys.']],
+    [mov11('c4', 'Where land is plentiful and existing roads and local services can support dispersed homes,',
+      'where land is plentiful and existing roads and local services can support dispersed homes,',
+      'where land is plentiful and existing roads and local services can support dispersed homes'),
+     mov11('c5', 'Without long car journeys,',
+      'without long car journeys,', 'without long car journeys')],
+    [['c1', 'c2']])
+  assert(!checkAssemblyOrder(de43asm12,
+    ['c5', 'c1', 'c2', 'c3', 'c4']).ok,
+    'CONFIRM12 C25 without không tách where đưa lên đầu')
+  assert(checkAssemblyOrder(de43asm12,
+    ['c4', 'c5', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM12 C25 where+without bound đưa cả cụm lên đầu được nhận')
+  const de141asm12 = asm11([
+    ['c1', 'subject_np', 'People'], ['c2', 'verb_phrase', 'can use'],
+    ['c3', 'complement', 'the street in ways that would be difficult'],
+    ['c4', 'prepositional_phrase', 'during a normal day of through traffic.']],
+    [mov11('c4', 'During a normal day of through traffic,',
+      'during a normal day of through traffic,',
+      'during a normal day of through traffic')],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(checkAssemblyOrder(de141asm12,
+    ['c4', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM12 C25 PP khung during giữ movable đưa lên đầu')
+
+  // CONFIRM12FIX C25 mở rộng guards (de6-2025 instead-of đổi chủ
+  // thể, de50-2025 because-of sau that-clause giữ scope, de73-2025
+  // by-gerund trước vế and, de101-2025 PP scope giãn giữ movable).
+  const de6asm12b = asm11([
+    ['c1', 'subject_np', 'A second cause'], ['c2', 'verb_phrase', 'is'],
+    ['c3', 'complement', 'that packaging which local collection systems cannot recycle leaves households discarding more material'],
+    ['c4', 'adverbial', 'instead of reusing or recycling it.']],
+    [mov11('c4', 'Instead of reusing or recycling it,',
+      'instead of reusing or recycling it,',
+      'instead of reusing or recycling it')],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(!checkAssemblyOrder(de6asm12b,
+    ['c4', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM12FIX C25 instead-of đổi chủ thể không đưa lên đầu')
+  assert(checkAssemblyOrder(de6asm12b,
+    ['c1', 'c2', 'c3', 'c4']).ok,
+    'CONFIRM12FIX C25 instead-of đổi chủ thể trật tự gốc được nhận')
+  const de50asm12b = asm11([
+    ['c1', 'subject_np', 'Supporters of printed books'],
+    ['c2', 'verb_phrase', 'argue'],
+    ['c3', 'complement', 'that printed books still play an important role'],
+    ['c4', 'adverbial', 'because of their physical reading experience, device-free access and cultural significance.']],
+    [mov11('c4', 'Because of their physical reading experience, device-free access and cultural significance,',
+      'because of their physical reading experience, device-free access and cultural significance,',
+      'because of their physical reading experience, device-free access and cultural significance')],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(checkAssemblyOrder(de50asm12b,
+    ['c4', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM12FIX C25 because-of sau that-clause giữ scope đưa lên đầu được nhận')
+  const de73asm12b = asm11([
+    ['c1', 'subject_np', 'Children'], ['c2', 'verb_phrase', 'learn'],
+    ['c3', 'complement', 'language, behaviour, and values'],
+    ['c4', 'adverbial', 'by observing and copying adults,'],
+    ['c5', 'main_clause', 'and this tendency continues throughout life.']],
+    [mov11('c4', 'By observing and copying adults,',
+      'by observing and copying adults,',
+      'by observing and copying adults')],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(!checkAssemblyOrder(de73asm12b,
+    ['c1', 'c2', 'c3', 'c5', 'c4']).ok,
+    'CONFIRM12FIX C25 by-gerund trước vế and không xuống cuối gắn vế hai')
+  assert(checkAssemblyOrder(de73asm12b,
+    ['c1', 'c2', 'c3', 'c4', 'c5']).ok,
+    'CONFIRM12FIX C25 by-gerund trước vế and trật tự gốc được nhận')
+  const de101asm12b = asm11([
+    ['c1', 'subject_np', 'Effort'], ['c2', 'verb_phrase', 'varies'],
+    ['c3', 'prepositional_phrase', 'among people in study and work,'],
+    ['c4', 'main_clause', 'and both the reasons for that variation and whether hard work is invariably beneficial need to be considered.']],
+    [mov11('c3', 'Among people in study and work,',
+      'among people in study and work,',
+      'among people in study and work')],
+    [['c1', 'c2']])
+  assert(checkAssemblyOrder(de101asm12b,
+    ['c1', 'c2', 'c4', 'c3']).ok,
+    'CONFIRM12FIX C25 PP scope giãn trước vế and giữ movable xuống cuối')
 
   // Ca đặt tên round 40 (E/D): slot-label.
   const chip40 = (pattern, en, index = 0) =>
@@ -13437,6 +13560,11 @@ for (const [script, args] of [
   // 2025 de50 + 2026 de58 mọi lớp (source/overlay/fragments),
   // device-independent chỉ còn trong điều kiện phân biệt Tab 2.
   ['fix/confirm11_c15.py', ['--check']],
+  // CONFIRM12FIX C01/C08/C11 guards: Tab 1 định nghĩa integrated
+  // khớp stance integrated (de94-2026/de41-2025 ngang phần, không
+  // phân cấp mục tiêu/phương tiện; de63-2025 không bên nào mạnh
+  // hơn nói chung + phân vai), 65 đề/70 dòng pin, fragments sync.
+  ['fix/confirm12_c01.py', ['--check']],
 ]) {
   try {
     const out = execFileSync('python3', [script, ...args],

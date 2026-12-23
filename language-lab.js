@@ -13063,7 +13063,7 @@ export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 // học viên mất bài đổi vị trí/ràng buộc thứ tự và mục từ trong
 // câu mà không có banner/thử lại. counts khai các trường này
 // cao hơn thì overlay phải đạt số đã khai (max hai nguồn).
-export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 5921 // CONFIRM11 C25/C26 recount exact (5988 -> 5921: ban/bound rather-without cắt khỏi mệnh đề chi phối, +17 nhóm reporting parenthetical)
+export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 5860 // CONFIRM12FIX C25 recount exact (5921 -> 5890 ban adjunct/PP colon/relative + bound where+without -> 5860 ban 30 instead-of đổi chủ thể/because-of tách mệnh đề/adjunct-PP trước vế and-so)
 export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 18991 // CONFIRM11 C25/C26 recount exact (19027 -> 18991; precedence counted AFTER derivation); -1 mutation must reject
 export const EXPECTED_OVERLAY_RECORD_VOCAB = 7376 // REOPEN integrator recount exact on synced data (de86 EN rewrite net +5 in-sentence vocab occurrences)
 // Round 41 (F): dạng final của movable variants cũng là hợp đồng
@@ -13071,7 +13071,7 @@ export const EXPECTED_OVERLAY_RECORD_VOCAB = 7376 // REOPEN integrator recount e
 // nên từng được nhận là overlay nguyên vẹn, học viên mất dạng cuối
 // câu của mọi adjunct. Ngưỡng recount trên dữ liệu đã sync
 // round-41 (derivation while-block/once/rather-than + sync).
-export const EXPECTED_OVERLAY_FINAL_FORMS = 6095 // CONFIRM11 C25/C26 recount exact (6122 -> 6095)
+export const EXPECTED_OVERLAY_FINAL_FORMS = 6039 // CONFIRM12FIX C25 recount exact (6095 -> 6069 -> 6039)
 // Round 42 (F): dạng initial/medial của movable variants và
 // nearSynonym.substitutionTest cũng là hợp đồng đếm như final —
 // tước một dạng (hoặc toàn bộ lớp) vẫn đủ nhóm movable/vocab nên
@@ -13079,8 +13079,8 @@ export const EXPECTED_OVERLAY_FINAL_FORMS = 6095 // CONFIRM11 C25/C26 recount ex
 // giữa câu của adjunct hoặc bài kiểm tra thay thế từ gần nghĩa.
 // Ngưỡng recount trên base đóng băng 01bf6a0 (integrator recount
 // lại sau khi data slices hạ cánh).
-export const EXPECTED_OVERLAY_INITIAL_FORMS = 6167 // CONFIRM11 C25/C26 recount exact (6193 -> 6167)
-export const EXPECTED_OVERLAY_MEDIAL_FORMS = 3821 // CONFIRM11 C25/C26/C27 recount exact (3832 -> 3821: ban rather-without, +medial mệnh đề phụ trước PP, +reporting)
+export const EXPECTED_OVERLAY_INITIAL_FORMS = 6111 // CONFIRM12FIX C25 recount exact (6167 -> 6141 -> 6111)
+export const EXPECTED_OVERLAY_MEDIAL_FORMS = 3768 // CONFIRM12FIX C25 recount exact (3821 -> 3795 -> 3768)
 export const EXPECTED_OVERLAY_SUBSTITUTION_TESTS = 108 // round-42 recount: topic vocab 33 + topicVocab 7 + record vocab 68, guided 0
 export const EXPECTED_OVERLAY_GUIDED_STANCES = 2 // 2026/de1 guided-positive + guided-negative
 // Class-closure C32: danh sách nội dung học viên (analysis/
@@ -17495,6 +17495,231 @@ function deriveMovableAdjunctsUncached(rawAssembly) {
         precedence: (assembly.precedence || []).filter(
           ([a, b]) => !banC25.has(a) && !banC25.has(b)
             && !boundIdsC25.has(a) && !boundIdsC25.has(b)) }
+    }
+  }
+  // CONFIRM12 C25 (de117-2026 instead-of, de14-2026 PP): adjunct/PP
+  // chunk bị cắt khỏi mệnh đề chi phối là mệnh đề sau dấu hai chấm
+  // hoặc mệnh đề quan hệ rồi movable độc lập: đưa lên đầu/xuống cuối
+  // nó gắn vào chủ ngữ/động từ mệnh đề chính hoặc vế chính thứ hai,
+  // đổi phạm vi ("Instead of only reducing its effects, that
+  // advantage ... is why the age rule can be the best overall
+  // measure: it removes ..."; "...patterns that may not be visible
+  // and readers can compare multiple sources closely in a short
+  // film"). Quét toàn corpus 8.592 part: pool colon adjunct/PP 25
+  // bản/22 câu + pool relative adjunct/PP 82 bản/54 câu (loại
+  // that-clause bổ ngữ) + pool PP/adjunct trước main_clause thứ hai
+  // 51 bản + instead-of toàn corpus 75 bản, đọc tay toàn bộ pool.
+  // Xử lý: ban movable độc lập các hình blocking dưới đây; bound
+  // without với mệnh đề where chi phối thành một nhóm (đưa cả cụm
+  // lên đầu vẫn tự nhiên). Adjunct chi phối bởi mệnh đề chính
+  // (relative clause chỉ nằm trong chủ ngữ), PP khung thời gian/
+  // điều kiện (during a normal day, under realistic conditions),
+  // rather/without tương phản giữ chủ thể (keep-list CONFIRM11,
+  // rather than ensuring) và mệnh đề phụ hữu hạn while/because
+  // đưa lên đầu (scope giãn = minor) giữ nguyên.
+  {
+    const banC12 = new Set()
+    const boundC12 = []
+    const idxOfC12 = id => chunks.findIndex(c => c.id === id)
+    chunks.forEach((chunk, idx) => {
+      if (!movableIds30().includes(chunk.id)) return
+      // Chỉ nhóm movable một chunk mới tách độc lập được; nhóm đã
+      // bound với chunk khác không thuộc lớp này.
+      if (!(assembly.movable || []).some(g12 =>
+          (g12?.ids || []).length === 1 && g12.ids[0] === chunk.id)) {
+        return
+      }
+      const text = textOf(chunk)
+      const prev = chunks[idx - 1]
+      const prevText = prev ? textOf(prev) : ''
+      const beforeText12 = chunks.slice(0, idx)
+        .map(c => c.text || '').join(' ')
+      const colonBefore12 = beforeText12.includes(':')
+      // (a) instead-of chi phối bởi mệnh đề sau colon (de117
+      // reducing, de89 driving, de108 returning): đưa lên đầu/
+      // chen sau discourse marker thì chủ thể ngầm đổi sang mệnh
+      // đề trước colon.
+      if (/^instead of\b/i.test(text) && colonBefore12) {
+        banC12.add(chunk.id)
+      }
+      // (b) without chi phối bởi mệnh đề where sau colon (de43
+      // without long car journeys x3): bound cả cụm where +
+      // without; without-gerund sau chunk adverbial chứa mệnh đề
+      // colon (de132 without destroying livelihoods) thì ban vì
+      // chunk chi phối không bound-move được.
+      if (/^without\b/i.test(text) && colonBefore12 && prev) {
+        if (prev.role === 'subordinate_clause'
+            && /^where\b/i.test(prevText)) {
+          boundC12.push([prev.id, chunk.id])
+        } else if (prev.role === 'adverbial'
+            && prevText.includes(':')) {
+          banC12.add(chunk.id)
+        }
+      }
+      // (c) Cụm phân từ by- sau colon (de153 divided by how
+      // practical..., de146 judged by what each share achieves):
+      // đưa lên đầu nó bổ nghĩa cho chủ ngữ trước colon.
+      if (/^(divided|judged) by\b/i.test(text) && colonBefore12) {
+        banC12.add(chunk.id)
+      }
+      // (d) Chunk adverbial nuốt vị ngữ hữu hạn của mệnh đề chi
+      // phối (de61 while seeking a better position preserves...,
+      // de31 restricting those posts is justified, de97 instead
+      // of leaving at 16 gains...): di chuyển chunk là tách vị
+      // ngữ khỏi chủ ngữ của nó, trật tự được nhận thành fragment/
+      // sai chủ thể.
+      if (chunk.role === 'adverbial'
+          && (/^(while|instead of)\s+[a-z]+ing\b[^.;]*\b(preserves|gains)\b/i
+              .test(text)
+            || /^[a-z]+ing\b[^.;]*\bis justified\b/i.test(text))) {
+        banC12.add(chunk.id)
+      }
+      // (e) PP là bổ ngữ trong mệnh đề quan hệ ở chunk trước
+      // (de14 visible in a short film, de4 communicates clearly
+      // with a patient, de2 difficult to communicate through
+      // factual subjects, de47 demand passive attention for too
+      // long, de56 cannot be built through inexpensive
+      // instruction, de111 could create through a personal
+      // decision): PP movable độc lập thì gắn vào động từ mệnh
+      // đề chính/vế and thứ hai. PP khung during/under giữ
+      // nguyên (scope giãn ngữ pháp đúng = minor).
+      if (chunk.role === 'prepositional_phrase' && prev
+          && ['complement', 'adverbial', 'main_clause',
+              'subordinate_clause'].includes(prev.role)
+          && /\b(that|who|whom|which|whose)\b/i.test(prevText)
+          && !/,\s*$/.test(prevText)
+          && /^(in|with|through|for)\b/i.test(text)) {
+        banC12.add(chunk.id)
+      }
+      // (f) PP bổ ngữ của động từ trong cụm phi hữu hạn lồng
+      // (de94 than concentrating it on a small group, de35 to
+      // compare a recognised route with the one they first
+      // considered): tách PP treo động từ concentrating/compare.
+      if (chunk.role === 'prepositional_phrase' && prev
+          && prev.role === 'adverbial'
+          && /^(on|with)\b/i.test(text)
+          && /\b(?:than\s+[a-z]+ing\s+it|to\s+compare\s+a\s+recognised\s+route)\s*$/i
+            .test(prevText)) {
+        banC12.add(chunk.id)
+      }
+      // (g) To-infinitive bổ ngữ bị cắt khỏi mệnh đề quan hệ/
+      // cấu trúc so sánh ở chunk trước (de17 that led them to
+      // seek surgery, de154 makes it easier to use ingredients):
+      // đưa lên đầu thành adjunct mục đích của mệnh đề chính,
+      // chunk trước treo led them/easier.
+      if (/^to\s+[a-z]+\b/i.test(text) && prev
+          && (/\bthat led them\s*$/i.test(prevText)
+            || /\bmakes it easier\s*$/i.test(prevText))) {
+        banC12.add(chunk.id)
+      }
+    })
+    if (banC12.size || boundC12.length) {
+      const boundIdsC12 = new Set(boundC12.flat())
+      const keptC12 = []
+      for (const group of assembly.movable || []) {
+        const gids = group?.ids || []
+        if (gids.some(id => banC12.has(id))) continue
+        if (gids.some(id => boundIdsC12.has(id))) continue
+        keptC12.push(group)
+      }
+      for (const [firstId, secondId] of boundC12) {
+        if (banC12.has(firstId) || banC12.has(secondId)) continue
+        const variants = {}
+        for (const id of [firstId, secondId]) {
+          const chunkText = textOf(chunks[idxOfC12(id)])
+          const core = chunkText.replace(/[.,;]\s*$/, '')
+          variants[id] = id === firstId
+            ? { initial: upperFirst(core),
+                medial: lowerFirst(core),
+                final: `${lowerFirst(core)}${/,\s*$/.test(chunkText)
+                  ? ',' : ''}` }
+            : { initial: `${core},`,
+                medial: `${lowerFirst(core)},`,
+                final: lowerFirst(core) }
+        }
+        keptC12.push({ ids: [firstId, secondId], variants })
+      }
+      assembly = { ...assembly, movable: keptC12,
+        precedence: (assembly.precedence || []).filter(
+          ([a, b]) => !banC12.has(a) && !banC12.has(b)
+            && !boundIdsC12.has(a) && !boundIdsC12.has(b)) }
+    }
+  }
+  // CONFIRM12FIX C25 mở rộng (integrator, ngoài phạm vi lát C25
+  // colon/relative): cùng họ severed-adjunct, mệnh đề chi phối
+  // không phải colon/relative. Quét toàn corpus movable 1 chunk:
+  // instead-of 69 bản/51 câu, because-of 18/14, adjunct/PP ngay
+  // trước main_clause and/so/but 14/9; đọc tay toàn bộ pool.
+  // (a) instead-of chủ thể ngầm khác chủ ngữ mệnh đề chính:
+  // đưa lên đầu chủ thể đổi sang mệnh đề chính (de6-2025
+  // "Instead of reusing or recycling it, a second cause is...",
+  // de35 destinations limiting, de58 verified information
+  // relying, de59 details memorising, de73 approach copying,
+  // de79-2025 routes driving, de97 continued access entering,
+  // de1 student passing drafts, de6-2026 home rebuilding,
+  // de79-2026 limits solving, de100 removing fares driving);
+  // chunk nuốt appositive "a trend" (de15) treo relative clause;
+  // tương phản "disagree with X-ing instead of Y" (de71/de15)
+  // và "taught from textbooks instead of experiments" (de112)
+  // đưa lên đầu phá cặp tương phản. instead-of giữ chủ thể
+  // (household/parents/worker/teenager/pupil/shoppers...) và
+  // instead-of NP tương phản còn nguyên (traditional clothes,
+  // other areas of study, separate task) giữ movable.
+  // (b) because-of chunk nuốt mệnh đề so (de47) hoặc cắt
+  // relative that-clause (de56 "expensive work | that private
+  // markets may underfund"): đưa lên đầu treo mệnh đề sau.
+  // because-of sau that-clause giữ scope (de50/de69: lý do của
+  // mệnh đề chính = nội dung that-clause, giãn scope ngữ pháp
+  // đúng) giữ movable = minor.
+  // (c) adjunct/PP ngay trước vế and/so thứ hai: xuống cuối
+  // gắn sang vế hai (de36 correction reach through messaging
+  // group, de73 tendency continues by observing, de19 protect
+  // languages for its gains, de67 needs require building
+  // without travelling, de131 need treatment through lifestyle
+  // changes). de101 among people (scope giãn) và de121
+  // reporting "it is claimed" giữ movable = minor.
+  {
+    const banC12b = new Set()
+    const banTextC12b = [
+      /^instead of reusing or recycling it\b/i,
+      /^instead of sending them to school, a trend\b/i,
+      /^instead of limiting environmental pressure\b/i,
+      /^instead of relying on rumours\b/i,
+      /^instead of simply memorising what happened\b/i,
+      /^instead of addressing car use\b/i,
+      /^instead of limiting car use\b/i,
+      /^instead of simply copying them\b/i,
+      /^instead of driving the entire way\b/i,
+      /^instead of entering low-paid work immediately\b/i,
+      /^instead of experiments\b/i,
+      /^instead of passing handwritten drafts around\b/i,
+      /^instead of rebuilding that arrangement\b/i,
+      /^instead of routinely solving shortages\b/i,
+      /^instead of driving\.?$/i,
+      /^because of tiredness, digital distraction and passive lessons, so\b/i,
+      /^because of its large public benefits and expensive work\b/i,
+      /^through a parents' messaging group\b/i,
+      /^by observing and copying adults\b/i,
+      /^for its economic and social gains\b/i,
+      /^without travelling to a branch,?$/i,
+      /^through lifestyle changes\b/i,
+    ]
+    chunks.forEach(chunk => {
+      if (!movableIds30().includes(chunk.id)) return
+      if (!(assembly.movable || []).some(g12b =>
+          (g12b?.ids || []).length === 1 && g12b.ids[0] === chunk.id)) {
+        return
+      }
+      if (banTextC12b.some(re12b => re12b.test(textOf(chunk)))) {
+        banC12b.add(chunk.id)
+      }
+    })
+    if (banC12b.size) {
+      assembly = { ...assembly,
+        movable: (assembly.movable || []).filter(group =>
+          !(group?.ids || []).some(id => banC12b.has(id))),
+        precedence: (assembly.precedence || []).filter(
+          ([a, b]) => !banC12b.has(a) && !banC12b.has(b)) }
     }
   }
   // CONFIRM11 C22 (de57-2025): chunk đầu là conjunct gerund thứ

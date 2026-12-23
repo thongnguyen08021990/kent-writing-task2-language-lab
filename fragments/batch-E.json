@@ -996,12 +996,12 @@
     ],
     "analysis": [
      "Hai biến phải tách: content (what) và duration (how long), cùng trong phạm vi television.",
-     "Integrated vẫn phải phán đoán so sánh, không chỉ nói both matter.",
+     "Integrated: không yếu tố nào mạnh hơn nói chung; nội dung định hình hành vi bắt chước, thời lượng quyết định mức củng cố/lấn át.",
      "Cơ chế nội dung là bắt chước/chuẩn hóa; cơ chế thời lượng là chiếm chỗ ngủ, vận động, giao tiếp."
     ],
     "pitfalls": [
      "Screen time/tablet mở rộng sang mọi màn hình, đổi phạm vi đề.",
-     "Both matter mà không nói yếu tố nào mạnh hơn ở điều kiện nào là chưa trả lời greater influence.",
+     "Chỉ nói cả hai đều quan trọng mà không phân vai nội dung/thời lượng là chưa trả lời greater influence: phải nói rõ mỗi yếu tố quyết định phần nào.",
      "Internalise không dịch nội tâm hóa; trẻ tiếp thu/thấm nhuần thái độ."
     ]
    },
@@ -1426,7 +1426,7 @@
      ]
     },
     "integrated": {
-     "label": "Tích hợp có phán đoán: nội dung mạnh hơn ở cùng thời lượng, thời lượng đặt mức tiếp xúc",
+     "label": "Tích hợp: nội dung và thời lượng tác động cùng nhau, không yếu tố nào mạnh hơn nói chung",
      "position": "Cả hai đều quan trọng, nhưng ở thời lượng tương đương nội dung quyết định mạnh hơn; thời lượng quá mức vẫn gây hại qua displacement.",
      "slot_patches": [
       {

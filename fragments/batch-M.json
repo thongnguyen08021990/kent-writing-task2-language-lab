@@ -9387,7 +9387,7 @@
     "analysis": [
      "View A cơ chế: trải nghiệm hấp dẫn thu hút công chúng rộng, người mới quay lại.",
      "View B cơ chế: bảo tồn, truyền di sản; hiện vật, hồ sơ cho bằng chứng để cân nhắc.",
-     "Integrated: giáo dục là mục tiêu, kể chuyện/tương tác là phương tiện tiếp cận bằng chứng."
+     "Integrated: giáo dục và thưởng thức chia sẻ mục đích, mỗi bên một phần đáng kể; không mục tiêu nào chỉ là phương tiện của mục tiêu kia."
     ],
     "pitfalls": [
      "Nói museums should be engaging experiences: lỗi phạm trù, bảo tàng là nơi/tổ chức (finding P2).",
@@ -10105,8 +10105,8 @@
      ]
     },
     "integrated": {
-     "label": "Tích hợp: giáo dục là mục tiêu, hấp dẫn là phương tiện",
-     "position": "Body 1 view A, Body 2 view B; intro2/conclusion đặt giáo dục trung tâm, kể chuyện, tương tác giúp tiếp cận bằng chứng.",
+     "label": "Tích hợp: giáo dục và thưởng thức chia sẻ mục đích",
+     "position": "Body 1 view A, Body 2 view B; intro2/conclusion cho giáo dục và thưởng thức mỗi bên một phần đáng kể của mục đích, không mục tiêu nào nuốt mục tiêu kia.",
      "slots": [
       {
        "slot": "intro1",
