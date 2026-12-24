@@ -3490,9 +3490,16 @@ function fullreadRelabel(display, slots, sentence, alignedActuals) {
         return { ...slot, labelVi: 'tính từ bổ ngữ',
           type: 'adjective_phrase' }
       }
-      if (tailPrev.endsWith('such as') || pw === 'alongside'
+      // CONFIRM14 C18: triple dùng chung đầu cụm đã đọc tay
+      // ("such as [solar] and wind power", "alongside
+      // [literature] and history classes") không qua early
+      // return này; post-pass cuối gán nhãn bổ nghĩa đúng loại.
+      if ((tailPrev.endsWith('such as') || pw === 'alongside'
           || /\balongside\s+(essential|basic|core|further)$/
-            .test(tailPrev)) {
+            .test(tailPrev))
+          && !['solar|and|wind|power',
+            'literature|and|history|classes']
+            .includes(`${a}|${nw}|${nw2}|${nxt[2] || ''}`)) {
         // "such as time management / climate change": slot
         // modifies the head noun after it, not PP head.
         // CONFIRM10 C18: phối hợp sau such as chỉ là bổ nghĩa khi
@@ -3576,6 +3583,15 @@ function fullreadRelabel(display, slots, sentence, alignedActuals) {
       if (['and', 'or'].includes(nw)
           && !frConfAdj(a)
           && !['solar', 'complex'].includes(a)
+          // CONFIRM14 C18: triple dùng chung đầu cụm đã đọc tay
+          // ("[puzzle] and strategy games require", "when
+          // [ticket] or membership income is", "when
+          // [promotion] or workload decisions are") là bổ nghĩa,
+          // không phải chủ ngữ phối hợp; post-pass cuối gán nhãn.
+          && !['puzzle|and|strategy|games',
+            'ticket|or|membership|income',
+            'promotion|or|workload|decisions']
+            .includes(`${a}|${nw}|${nw2}|${nxt[2] || ''}`)
           && (['where', 'while', 'although', 'because', 'if',
                 'when', 'whereas', 'so', 'whose']
               .includes(pw)
@@ -5524,6 +5540,147 @@ function fullreadRelabel(display, slots, sentence, alignedActuals) {
           && (frFinite(nw) || FR_MODAL.has(nw)
             || FR_BASE.has(nw))) {
         set13('danh từ đầu cụm tân ngữ')
+      }
+    }
+    // CONFIRM14 C18 (de112 art / de95 persuasion): bổ nghĩa nhãn
+    // đầu cụm và đầu cụm nhãn bổ nghĩa còn sót sau confirm13.
+    // Quét toàn corpus 23.644 slot bằng pool hình ngữ cảnh hai
+    // chiều (bổ nghĩa + động từ/giới từ/dấu câu/phối hợp sau ô;
+    // đầu cụm + từ nội dung/phối hợp/liệt kê sau ô; bổ sung
+    // tính từ nhãn đầu cụm + ditransitive): 1.591 slot ứng viên
+    // đọc tay theo 1.118 unique-context — 46 slot thật sửa dưới đây,
+    // còn lại giữ nguyên (đầu cụm đồng hình động từ như climate
+    // change/car use, conjunct đầu cụm như trade or technical
+    // occupation, shared-head bổ nghĩa đúng như health and
+    // environmental benefits, ditransitive recipient, phân từ
+    // hậu bổ nghĩa, mệnh đề quan hệ bỏ that). Hình rõ dùng rule
+    // tổng quát; hình mơ hồ chỉ cặp/triple đã đọc tay (như
+    // C13_PAIR / CONFIRM10 sharedTriple).
+    {
+      const cur14 = FR_ROLE[label] || 'other'
+      const adj14 = w => frAdj(w) || frConfAdj(w) || C13_ADJ.has(w)
+      // Đầu cụm chủ ngữ nhãn danh từ bổ nghĩa: tính từ trần ngay
+      // trước ô (không mạo từ/từ hạn định trong chuỗi bổ nghĩa),
+      // động từ hữu hạn đồng hình danh từ ngay sau ô + tân ngữ
+      // nội dung ("while commercial [persuasion] causes harm",
+      // "although uncertain or sensitive [information] needs
+      // careful handling"). Bổ nghĩa thật giữ nguyên: mạo từ
+      // trước chuỗi ("the [root] causes of crime" — causes là
+      // đầu cụm, of sau ô), động từ sau đầu cụm đồng hình
+      // ("unrestricted [car] use imposes", "clear [origin]
+      // labels show" — từ sau ô là đầu cụm, động từ ở vị trí
+      // kế tiếp), tính từ trong ô ("[online] study enables"
+      // nhãn tính từ bổ nghĩa, không phải danh từ bổ nghĩa).
+      if (cur14 === 'nmod' && single && adj14(pw)
+          && frFinite(nw) && !FR_AUX.has(nw) && !FR_MODAL.has(nw)
+          && nw2 && !frFinite(nw2)
+          // Tân ngữ đồng hình động từ ("causes harm through")
+          // vẫn là danh từ khi từ kế là giới từ/liên từ/dấu câu;
+          // động từ thật sau đầu cụm ("labels show shoppers")
+          // đi với tân ngữ nội dung nên bị loại.
+          && !(FR_BASE.has(nw2) && nxt[2]
+            && !FR_PREP.has(nxt[2]) && !FR_CONJ.has(nxt[2])
+            && !',;:!?.'.includes(nxt[2]))
+          && !FR_PREP.has(nw2) && !FR_DET.has(nw2)
+          && !FR_CONJ.has(nw2) && !FR_SUBORD.has(nw2)
+          && !FR_PRON.has(nw2) && !',;:!?.'.includes(nw2)
+          && !nw2.endsWith('ly')) {
+        let j14 = prev.length - 1
+        while (j14 >= 0 && (adj14(prev[j14])
+            || ['and', 'or', 'very', 'more', 'most', 'less']
+              .includes(prev[j14]))) j14--
+        const term14 = j14 >= 0 ? prev[j14] : ''
+        if (!FR_DET.has(term14) && !FR_QUANT.has(term14)
+            && !['their', 'its', 'his', 'her', 'our', 'your', 'my']
+              .includes(term14)) {
+          label = FR_PREP.has(term14)
+            ? 'danh từ đầu cụm sau giới từ'
+            : 'danh từ đầu cụm chủ ngữ'
+          type = 'content'
+        }
+      }
+      // Bổ nghĩa nhãn đầu cụm: cặp bổ nghĩa + đầu cụm ngoài ô
+      // đã đọc tay ("increasing [foot] traffic", "shared
+      // [community] event", "its [meat] component", "digitised
+      // [newspaper] archive", "the [profit] motive",
+      // "supporters of [workplace] social life", "regular
+      // [blood-pressure] screening", "in [language] learning",
+      // "investment in [specialist] coaching systems", "same
+      // [chain] outlets", "import [citrus] fruit", "advantages
+      // of [community] gardens", "fund [community] venues",
+      // "single [distribution] point", "edited [film] account",
+      // "traditional [food] stalls", "supporters of [job]
+      // interviews", "offering [job] placement services",
+      // "voting and [lifestyle] choices", "more [refill]
+      // options", "equipment and [specialist] teachers cost",
+      // "sharing of [virus] data", "or [large] overseas
+      // suppliers can").
+      const pair14 = {
+        'foot|traffic': 'danh từ bổ nghĩa',
+        'community|event': 'danh từ bổ nghĩa',
+        'meat|component': 'danh từ bổ nghĩa',
+        'newspaper|archive': 'danh từ bổ nghĩa',
+        'profit|motive': 'danh từ bổ nghĩa',
+        'workplace|social': 'danh từ bổ nghĩa',
+        'blood-pressure|screening': 'danh từ bổ nghĩa',
+        'language|learning': 'danh từ bổ nghĩa',
+        'specialist|coaching': 'danh từ bổ nghĩa',
+        'chain|outlets': 'danh từ bổ nghĩa',
+        'citrus|fruit': 'danh từ bổ nghĩa',
+        'community|gardens': 'danh từ bổ nghĩa',
+        'community|venues': 'danh từ bổ nghĩa',
+        'distribution|point': 'danh từ bổ nghĩa',
+        'film|account': 'danh từ bổ nghĩa',
+        'food|stalls': 'danh từ bổ nghĩa',
+        'job|interviews': 'danh từ bổ nghĩa',
+        'job|placement': 'danh từ bổ nghĩa',
+        'lifestyle|choices': 'danh từ bổ nghĩa',
+        'refill|options': 'danh từ bổ nghĩa',
+        'specialist|teachers': 'danh từ bổ nghĩa',
+        'virus|data': 'danh từ bổ nghĩa',
+        'large|overseas': 'tính từ bổ nghĩa',
+      }[`${a}|${nw}`]
+      if (single && ['subj', 'obj', 'pp', 'comp', 'app', 'posshead']
+            .includes(cur14) && pair14) {
+        label = pair14
+        type = pair14 === 'tính từ bổ nghĩa'
+          ? 'adjective_phrase' : 'content'
+      }
+      // Bổ nghĩa dùng chung đầu cụm sau and/or nhãn đầu cụm,
+      // triple đã đọc tay ("keeping its [art] and humanities
+      // timetable intact", "domestic [film] and television
+      // production", "alongside [literature] and history
+      // classes", "such as [solar] and wind power", "[puzzle]
+      // and strategy games require", "suitable for [school] or
+      // office life", "that [television] and computer games
+      // are", "when [ticket] or membership income is", "when
+      // [promotion] or workload decisions are", "period of
+      // [school] or workplace closure"). Conjunct đầu cụm thật
+      // giữ nguyên ("enter a [trade] or technical occupation",
+      // "cleared for [agriculture] and housing", "funding
+      // [media] and online services", "popularity of [fashion]
+      // and consumer goods").
+      const triple14 = {
+        'art|and|humanities|timetable': 'danh từ bổ nghĩa',
+        'film|and|television|production': 'danh từ bổ nghĩa',
+        'literature|and|history|classes': 'danh từ bổ nghĩa',
+        'solar|and|wind|power': 'tính từ bổ nghĩa',
+        'puzzle|and|strategy|games': 'danh từ bổ nghĩa',
+        'school|or|office|life': 'danh từ bổ nghĩa',
+        'television|and|computer|games': 'danh từ bổ nghĩa',
+        'ticket|or|membership|income': 'danh từ bổ nghĩa',
+        'promotion|or|workload|decisions': 'danh từ bổ nghĩa',
+        'school|or|workplace|closure': 'danh từ bổ nghĩa',
+      }[`${a}|${nw}|${nw2}|${nxt[2] || ''}`]
+      // 'content' gồm ca governing scan hạ nhãn chủ ngữ phối
+      // hợp xuống nội dung sau khi early return bị chặn ở trên
+      // (puzzle/ticket/promotion); triple đã đọc tay nên gán
+      // thẳng nhãn bổ nghĩa.
+      if (single && ['subj', 'obj', 'pp', 'comp', 'app', 'posshead',
+            'content'].includes(cur14) && triple14) {
+        label = triple14
+        type = triple14 === 'tính từ bổ nghĩa'
+          ? 'adjective_phrase' : 'content'
       }
     }
     return { ...slot, labelVi: label, type }
@@ -11639,6 +11796,31 @@ function isProperStarter(word, originalEn) {
   return false
 }
 export function assembleChunkText(parts, originalEn = '') {
+  // CONFIRM14 C27: parenthetical diễn ngôn chen giữa câu
+  // (overall/on balance/for example/it is argued/in my view/
+  // quy chiếu some maintain…) phải render đủ cặp dấu phẩy.
+  // Quét toàn corpus 8.294 record/8.592 part: 47 trật tự được
+  // nhận thiếu phẩy mở hoặc đóng (seed de61-2025 ", on balance
+  // where…"), do quy tắc bỏ phẩy cắt mệnh đề hạn định/PP ở
+  // dưới xoá phẩy đóng, dạng final ", it is argued" đứng trước
+  // since/while, và quy tắc chèn phẩy mở bị chặn bởi dạng cuối
+  // mệnh đề cùng từ nối ở chỗ khác trong câu gốc / từ trước
+  // kết thúc bằng số ("until 18 more importantly, can…").
+  const paren14 = '(?:overall|on balance|all things considered'
+    + '|however|admittedly|nevertheless|more importantly'
+    + '|by contrast|in contrast|for example|for instance'
+    + '|in my view|therefore|consequently|as a result'
+    + '|in other words|in fact|moreover|furthermore'
+    + '|it is (?:argued|claimed|said|suggested|believed)'
+    + '|(?:some|many|others|critics|supporters|opponents'
+    + '|proponents|advocates|detractors|some people|many people)'
+    + '(?:\\s+\\w+ly)?\\s+(?:maintain|maintains|argue|argues'
+    + '|claim|claims|contend|contends|assert|asserts|believe'
+    + '|believes|say|says|suggest|suggests|hold|holds|stress'
+    + '|stresses))'
+  const closesParen14 = (whole, offset) =>
+    new RegExp(`(?:^|[,;:])\\s*${paren14}$`, 'i')
+      .test(String(whole).slice(0, offset).trimEnd())
   let text = (parts || []).join(' ')
     // Round 32: từ nối chen giữa câu phải có dấu phẩy hai phía
     // ("climate change, overall, is…", "I, however, largely
@@ -11654,13 +11836,23 @@ export function assembleChunkText(parts, originalEn = '') {
     // FULLREAD B6: parenthetical "Intelligence, it is claimed, is…"
     // chunk subject carries no comma; renderer inserts it when the
     // original sentence has the parenthetical comma pair.
-    .replace(/([A-Za-z][A-Za-z'-]*)\s+(it is (?:claimed|argued|said|suggested|believed),)\s+/gi,
-      (m, before, paren) => new RegExp(
-          `${before},\\s+${paren.replace(/,/g, ',')}`, 'i')
-        .test(String(originalEn || '')) ? `${before}, ${paren} ` : m)
-    .replace(/([A-Za-z][A-Za-z'-]*)\s+(overall|on balance|however|admittedly|nevertheless|more importantly|by contrast|in contrast|for example|for instance),\s+/gi,
+    // CONFIRM14 C27: phẩy mở parenthetical it-is/quy chiếu chen
+    // giữa chủ ngữ và động từ ("Intelligence, it is claimed,
+    // is…") chèn kể cả khi originalEn là chuỗi mảnh ghép (chưa
+    // có phẩy chủ ngữ), trừ sau từ phụ thuộc (as/that/which…).
+    .replace(/([A-Za-z0-9][A-Za-z0-9'-]*)\s+((?:it is (?:claimed|argued|said|suggested|believed)|(?:some|many|others|critics|supporters|opponents|proponents|advocates|detractors|some people|many people)(?:\s+\w+ly)?\s+(?:maintain|maintains|argue|argues|claim|claims|contend|contends|assert|asserts|believe|believes|say|says|suggest|suggests|hold|holds|stress|stresses)),)\s+/gi,
+      (m, before, paren) => /^(as|that|which|who|where|when|because|since|although|while|if|and|but|or)$/i
+          .test(before)
+        ? m : `${before}, ${paren} `)
+    // CONFIRM14 C27: chỉ giữ dạng cuối mệnh đề không phẩy mở
+    // khi chính cặp "<từ trước> <từ nối>," đó có trong câu gốc
+    // ("positive overall, because…"); từ nối chen chỗ khác
+    // ("I overall, believe…") và từ trước kết thúc bằng số
+    // ("until 18 more importantly, can…", "in 1974 for
+    // example, cannot…") vẫn được chèn phẩy mở.
+    .replace(/([A-Za-z0-9][A-Za-z0-9'-]*)\s+(overall|on balance|all things considered|however|admittedly|nevertheless|more importantly|by contrast|in contrast|for example|for instance|in my view|therefore|consequently|as a result|in other words|in fact|moreover|furthermore),\s+/gi,
       (m, before, word) => before.toLowerCase() === word.toLowerCase()
-        || new RegExp(`[A-Za-z] ${word},`, 'i')
+        || new RegExp(`\\b${before.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} ${word},`, 'i')
           .test(String(originalEn || ''))
         ? m : `${before}, ${word.toLowerCase()}, `)
     // Round 34 finisher: từ nối trần xuống cuối câu sau mệnh đề phụ
@@ -11721,6 +11913,16 @@ export function assembleChunkText(parts, originalEn = '') {
           .test(before)
         ? `${before} ${word.toLowerCase()}`
         : `${before}, ${word.toLowerCase()}`)
+    // CONFIRM14 C27: dạng final parenthetical (", it is argued"
+    // / ", in my view") đứng giữa câu trước mệnh đề phụ/PP
+    // ("…school, it is argued since…", "…each other, in my
+    // view because…") thiếu phẩy đóng của cặp parenthetical:
+    // chèn phẩy đóng. Các quy tắc bỏ phẩy ở dưới không được
+    // xoá phẩy đóng này (closesParen14).
+    .replace(new RegExp(
+        `([,;:]\\s*)(${paren14})\\s+(where|which|who|when|since|because|while|although|with|on|to|in|for|and|or)\\b`,
+        'gi'),
+      (m, lead, paren, next) => `${lead}${paren}, ${next}`)
     // FULLREAD C27: comma severing restrictive which/where/who
     // continuation ("affect, which jobs…", "industries, where
     // image…") comes from the bound-group initial variant / the
@@ -11731,7 +11933,8 @@ export function assembleChunkText(parts, originalEn = '') {
     // (because … pollution, or manage…; impose costs, on
     // attention) khi câu gốc không có dấu phẩy ở đó.
     .replace(/,\s+(or|and)\s+([a-z]+)\b/g,
-      (m, conj, verb) => new RegExp(`, ${conj} ${verb}\\b`, 'i')
+      (m, conj, verb, offset, whole) => closesParen14(whole, offset)
+        || new RegExp(`, ${conj} ${verb}\\b`, 'i')
           .test(String(originalEn || ''))
         || !(BASE_VERBS.has(verb.toLowerCase())
           || /^(can|could|should|will|would|may|might|must|is|are|was|were|has|have)$/i
@@ -11745,17 +11948,23 @@ export function assembleChunkText(parts, originalEn = '') {
     // same space"). Chỉ bỏ phẩy khi trước đó không có mệnh đề phụ
     // if/when/while/although/because/since/unless/whereas đang mở.
     .replace(/,\s+(on|to|for|in|with)\s+(attention|activity|access|support|funding|health|education|work|life|society|the|a|an|their|its|this|that)\b/g,
-      (m, prep, noun, offset, whole) => new RegExp(`, ${prep} ${noun}\\b`, 'i')
+      (m, prep, noun, offset, whole) => closesParen14(whole, offset)
+        || new RegExp(`, ${prep} ${noun}\\b`, 'i')
           .test(String(originalEn || ''))
         || /\b(if|when|while|although|because|since|unless|whereas)\b[^.;]*$/i
           .test(String(whole).slice(0, offset))
         ? m : ` ${prep} ${noun}`)
     .replace(/,\s+when and where\b/gi,
-      m => /, when and where\b/i.test(String(originalEn || ''))
+      (m, offset, whole) => closesParen14(whole, offset)
+        || /, when and where\b/i.test(String(originalEn || ''))
         ? m : ' when and where')
     .replace(/,\s+(which|where|who)\b/gi,
-      (m, w) => {
+      (m, w, offset, whole) => {
         const orig = String(originalEn || '')
+        // CONFIRM14 C27: phẩy đóng parenthetical medial (seed
+        // ", on balance, where…") không phải phẩy cắt mệnh đề
+        // hạn định; xoá nó làm parenthetical dính vào where.
+        if (closesParen14(whole, offset)) return m
         if (new RegExp(`, ${w}\\b`, 'i').test(orig)) return m
         // Only drop the comma when the original itself has the
         // restrictive clause without one; a stacked subordinate
@@ -13381,7 +13590,7 @@ export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 // học viên mất bài đổi vị trí/ràng buộc thứ tự và mục từ trong
 // câu mà không có banner/thử lại. counts khai các trường này
 // cao hơn thì overlay phải đạt số đã khai (max hai nguồn).
-export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 5849 // CONFIRM13 C25 recount exact (5860 -> 5849 ban 11 adjunct gộp complement/vế and độc lập/so-that/which sentential)
+export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 5757 // CONFIRM14 C25+residual recount exact (5849 -> 5757 ban 83 adjunct dangling + 9 when/while+V-ing đổi chủ thể ngầm)
 export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 18991 // CONFIRM11 C25/C26 recount exact (19027 -> 18991; precedence counted AFTER derivation); -1 mutation must reject
 export const EXPECTED_OVERLAY_RECORD_VOCAB = 7376 // REOPEN integrator recount exact on synced data (de86 EN rewrite net +5 in-sentence vocab occurrences)
 // Round 41 (F): dạng final của movable variants cũng là hợp đồng
@@ -13389,7 +13598,7 @@ export const EXPECTED_OVERLAY_RECORD_VOCAB = 7376 // REOPEN integrator recount e
 // nên từng được nhận là overlay nguyên vẹn, học viên mất dạng cuối
 // câu của mọi adjunct. Ngưỡng recount trên dữ liệu đã sync
 // round-41 (derivation while-block/once/rather-than + sync).
-export const EXPECTED_OVERLAY_FINAL_FORMS = 6024 // CONFIRM13 C25 recount exact (6039 -> 6024)
+export const EXPECTED_OVERLAY_FINAL_FORMS = 5929 // CONFIRM14 C25+residual recount exact (6024 -> 5929)
 // Round 42 (F): dạng initial/medial của movable variants và
 // nearSynonym.substitutionTest cũng là hợp đồng đếm như final —
 // tước một dạng (hoặc toàn bộ lớp) vẫn đủ nhóm movable/vocab nên
@@ -13397,8 +13606,8 @@ export const EXPECTED_OVERLAY_FINAL_FORMS = 6024 // CONFIRM13 C25 recount exact 
 // giữa câu của adjunct hoặc bài kiểm tra thay thế từ gần nghĩa.
 // Ngưỡng recount trên base đóng băng 01bf6a0 (integrator recount
 // lại sau khi data slices hạ cánh).
-export const EXPECTED_OVERLAY_INITIAL_FORMS = 6096 // CONFIRM13 C25 recount exact (6111 -> 6096)
-export const EXPECTED_OVERLAY_MEDIAL_FORMS = 3756 // CONFIRM13 C25 recount exact (3768 -> 3756)
+export const EXPECTED_OVERLAY_INITIAL_FORMS = 6001 // CONFIRM14 C25+residual recount exact (6096 -> 6001)
+export const EXPECTED_OVERLAY_MEDIAL_FORMS = 3675 // CONFIRM14 C25+residual recount exact (3756 -> 3675)
 export const EXPECTED_OVERLAY_SUBSTITUTION_TESTS = 108 // round-42 recount: topic vocab 33 + topicVocab 7 + record vocab 68, guided 0
 export const EXPECTED_OVERLAY_GUIDED_STANCES = 2 // 2026/de1 guided-positive + guided-negative
 // Class-closure C32: danh sách nội dung học viên (analysis/
@@ -18176,6 +18385,113 @@ function deriveMovableAdjunctsUncached(rawAssembly) {
           ([a, b]) => !banC13.has(a) && !banC13.has(b)) }
     }
   }
+  // CONFIRM14 C25 (de4-2026 b2_six_p_result): adjunct rather-than/
+  // instead-of/without/by/with movable mà chủ thể ngầm thuộc mệnh
+  // đề nhúng (allow/let/help/force/ask/train/motivate + tân ngữ +
+  // to-V, give X reason/time/way to-V, make it easier for X,
+  // that-clause sau I believe/agree, vế chính thứ hai sau colon/
+  // semicolon/so/and) chứ không phải chủ ngữ mệnh đề chính: đưa
+  // lên đầu/chen giữa thì adjunct dangling gắn sang chủ ngữ chính
+  // không thực hiện được hành động ("Rather than replacing a part
+  // that works properly, that information allows the technician
+  // to choose..."; "Without buying a new device, clear model
+  // information lets the traveller check..."; "By widening access,
+  // I believe the same shops can benefit consumers"), hoặc cắt
+  // cặp tương phản/bổ ngữ (rather than whether/as a reason/a
+  // decision, with direct improvements sau comparison, chunk cắt
+  // "without resolving...led them" / "by improving how...
+  // explain" bỏ rơi mảnh tiếp nối). Quét toàn corpus 8.294
+  // record/8.592 part/5.849 nhóm movable: pool rather/instead/
+  // without/by/with 738 bản/477 câu duy nhất, fronted được nhận
+  // 681 bản; đọc tay toàn bộ 283 câu duy nhất fronted không ở vị
+  // trí gốc (rather/instead 146, without 96, by/with 41) cộng
+  // hình fronted-false/đầu câu. Ban 83 nhóm/55 hình đọc tay dưới
+  // đây (danh sách hand-read, rule chỉ tìm ứng viên). Giữ nguyên:
+  // rather/without/by cùng chủ thể mệnh đề chính (strategy
+  // singling out, shoppers focus rather than brand image,
+  // governments by expanding), NP tương phản còn nguyên cặp khi
+  // đưa lên đầu (privilege rather than a right, work rather than
+  // qualifications), chủ ngữ trừu tượng thực hiện được động từ
+  // adjunct (ban relying on consumers, information leaving the
+  // student, benefit requiring a trip), passive generic by
+  // (developed by testing evidence), instead-of cùng chủ thể còn
+  // lại sau CONFIRM12. Trật tự gốc (canonical) luôn được nhận.
+  {
+    const banTextC14 = [
+      /^rather\ than\ treating\ art\ as\ an\ open\-ended\ claim\b/i,
+      /^rather\ than\ repeat\ the\ same\ action\ quickly\b/i,
+      /^rather\ than\ an\ overall\ comparison\ of\ physical\ strength\b/i,
+      /^rather\ than\ returning\ any\ offender\b/i,
+      /^rather\ than\ simply\ read\ isolated\ headlines\b/i,
+      /^rather\ than\ responding\ only\ to\ immediate\ pressure\b/i,
+      /^rather\ than\ only\ serving\ a\ penalty\b/i,
+      /^rather\ than\ preserve\ inherited\ barriers\b/i,
+      /^rather\ than\ a\ decision\ requiring\ careful\ consideration\b/i,
+      /^rather\ than\ lose\ all\ work\ connections\b/i,
+      /^rather\ than\ merely\ knowing\ the\ dates\b/i,
+      /^rather\ than\ whether\ findings\ can\ be\ repeated\b/i,
+      /^rather\ than\ treated\ as\ a\ luxury\b/i,
+      /^rather\ than\ compulsory\ taxation\b/i,
+      /^rather\ than\ be\ displaced\b/i,
+      /^rather\ than\ removing\ responsibility\ for\ shelter\b/i,
+      /^rather\ than\ accept\ mediocre\ performance\b/i,
+      /^rather\ than\ fix\ them\b/i,
+      /^rather\ than\ as\ a\ reason\ to\ preserve\ libraries\b/i,
+      /^rather\ than\ relying\ on\ a\ single\ substitute\b/i,
+      /^rather\ than\ relying\ entirely\ on\ trial\ and\ error\b/i,
+      /^rather\ than\ rehabilitation,\ failing\ to\ provide\b/i,
+      /^rather\ than\ replacing\ a\ part\ that\ works\ properly\b/i,
+      /^rather\ than\ accept\ them\ without\ evidence\b/i,
+      /^rather\ than\ replacing\ every\ manageable\ family\ school\ run\b/i,
+      /^rather\ than\ relying\ on\ a\ polished\ narrative\b/i,
+      /^rather\ than\ withdrawing\ from\ it\ out\ of\ fatigue\b/i,
+      /^rather\ than\ depending\ only\ on\ an\ inborn\ gift\b/i,
+      /^rather\ than\ merely\ opening\ the\ material\b/i,
+      /^rather\ than\ merely\ describe\ them\b/i,
+      /^without\ switching\ between\ applications\b/i,
+      /^without\ travelling\ to\ a\ nearby\ facility\b/i,
+      /^without\ carrying\ several\ printed\ books\b/i,
+      /^without\ moving\ home\ or\ giving\ up\ employment\b/i,
+      /^without\ moving\ again\ or\ leaving\ the\ profession\b/i,
+      /^without\ buying\ an\ entirely\ new\ device\b/i,
+      /^without\ retyping\ them\b/i,
+      /^without\ waiting\ for\ another\ in\-person\ lesson\b/i,
+      /^without\ sharing\ space\ with\ fast\-moving\ cars\b/i,
+      /^without\ travelling\ to\ a\ museum\b/i,
+      /^without\ being\ penalised\ for\ using\b/i,
+      /^without\ increasing\ its\ production\ budget\b/i,
+      /^without\ resolving\ the\ insecurity\ that\ led\ them\b/i,
+      /^without\ falling\ permanently\ behind\b/i,
+      /^without\ leaving\ home\b/i,
+      /^by\ completing\ a\ task\ reliably\b/i,
+      /^by\ widening\ access\ to\ reliable\ goods\b/i,
+      /^by\ giving\ each\ learner\ more\ speaking\ time\b/i,
+      /^by\ displacing\ the\ small\ businesses\b/i,
+      /^by\ speeding,\ alcohol,\ road\ design\b/i,
+      /^by\ walking\ or\ cycling\b/i,
+      /^by\ improving\ how\ public\ institutions\ explain\b/i,
+      /^by\ giving\ optional\ goods\ emotional\ significance\b/i,
+      /^by\ providing\ free\ basic\ housing\b/i,
+      /^with\ direct\ improvements\ in\ living\ conditions\b/i,
+    ]
+    const banC14 = new Set()
+    for (const group of assembly.movable || []) {
+      const ids = group?.ids || []
+      if (!ids.length) continue
+      const joined = ids.map(id =>
+        textOf(chunks.find(c => c.id === id))).join(' ').trim()
+      if (banTextC14.some(re14 => re14.test(joined))) {
+        for (const id of ids) banC14.add(id)
+      }
+    }
+    if (banC14.size) {
+      assembly = { ...assembly,
+        movable: (assembly.movable || []).filter(group =>
+          !(group?.ids || []).some(id => banC14.has(id))),
+        precedence: (assembly.precedence || []).filter(
+          ([a, b]) => !banC14.has(a) && !banC14.has(b)) }
+    }
+  }
   // CONFIRM11 C22 (de57-2025): chunk đầu là conjunct gerund thứ
   // nhất của chủ ngữ phối hợp ("Monitoring pollution, |
   // protecting ecosystems and adapting to climate change | can
@@ -18312,6 +18628,59 @@ function deriveMovableAdjunctsUncached(rawAssembly) {
         return group.variants ? { ...group, variants: variants50 }
           : { ...group, forms: variants50 }
       }) }
+    }
+  }
+  // CONFIRM14 residual fullread (Owner 24/12 "Sửa tiếp cả 2 chỗ"):
+  // (a) by-agent PP sau động từ bị động (de104-2025 "can be
+  // influenced / by personal impressions..."): đưa PP lên đầu
+  // treo động từ bị động/đổi scope nên không movable. Quét corpus
+  // chunk by-NP movable: 7 bản đều by contrast/by the same
+  // criterion/by+adv+V-ing (giữ), by-agent sau passive movable 0;
+  // rule này chặn cả khai sẵn lẫn suy diễn cho hình đó.
+  // (b) when/while+V-ing mà chủ thể ngầm thuộc mệnh đề lồng/tân
+  // ngữ (buyers look for when comparing products; people use
+  // buyers as examples when making choices; governments must
+  // control... while ensuring; fathers... while forming a bond;
+  // people maintain... while continuing to use skills; charities
+  // ... when allocating aid): đưa lên đầu trước chủ ngữ chính
+  // (I completely disagree / fashion and goods / severity...)
+  // đổi chủ thể ngầm, nên ban movable (de44-2026 còn là movable
+  // chết: khai initial nhưng mọi trật tự thay thế bị từ chối).
+  // Quét 182 bản/131 câu when/while+V-ing movable đọc tay: 9 bản/
+  // 6 câu trên là confirmed blocking; còn lại chủ thể ngầm trùng
+  // chủ ngữ chính hoặc gerund có chủ ngữ riêng (when comparing
+  // it with alternatives = viewer, when shopping = child...) giữ.
+  {
+    const banC14 = new Set()
+    const banTextC14 = [
+      /^when comparing products\.?$/i,
+      /^when making choices\.?$/i,
+      /^when allocating the rest of their aid\.?$/i,
+      /^while ensuring enough water for basic needs\.?$/i,
+      /^while forming an early bond with the child\.?$/i,
+      /^while continuing to use in-person skills when they meet\.?$/i,
+    ]
+    ;(assembly.movable || []).forEach(group => {
+      const ids = group?.ids || []
+      if (ids.length !== 1) return
+      const idx = chunks.findIndex(c => c.id === ids[0])
+      if (idx < 0) return
+      const text = textOf(chunks[idx])
+      if (banTextC14.some(re14 => re14.test(text))) {
+        banC14.add(ids[0]); return
+      }
+      const prevText = idx > 0 ? textOf(chunks[idx - 1]) : ''
+      if (/^by\s+(?!(?:\w+ly\s+)?[a-z]+ing\b|contrast\b|definition\b|the same criterion\b|\d)/i
+            .test(text)
+          && /\b(?:am|is|are|was|were|be|been|being)\b[^.;]*\b[a-z]+(?:ed|en)\s*$/i
+            .test(prevText)) banC14.add(ids[0])
+    })
+    if (banC14.size) {
+      assembly = { ...assembly,
+        movable: (assembly.movable || []).filter(group =>
+          !(group?.ids || []).some(id => banC14.has(id))),
+        precedence: (assembly.precedence || []).filter(
+          ([a, b]) => !banC14.has(a) && !banC14.has(b)) }
     }
   }
   return assembly
@@ -19835,8 +20204,11 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
         // ngay trước adjunct khác; dạng final ", on balance" ở vị
         // trí đó vừa xếp chồng dấu phẩy với mảnh trước vừa thiếu
         // dấu phẩy sau ("…backgrounds, , on balance although…").
+        // CONFIRM14 C27: it is argued/in my view/quy chiếu cùng
+        // hình parenthetical (", it is argued since…" thiếu
+        // phẩy đóng) nên cùng dùng dạng medial phẩy đóng.
         const bareDiscourse = String(chunk?.text || '').trim()
-          .match(/^(overall|on balance|however|admittedly|nevertheless|more importantly|by contrast|in contrast|for example|for instance),?$/i)
+          .match(/^(overall|on balance|all things considered|however|admittedly|nevertheless|more importantly|by contrast|in contrast|for example|for instance|in my view|therefore|consequently|as a result|in other words|in fact|moreover|furthermore|it is (?:argued|claimed|said|suggested|believed)|(?:some|many|others|critics|supporters|opponents|proponents|advocates|detractors|some people|many people)(?:\s+\w+ly)?\s+(?:maintain|maintains|argue|argues|claim|claims|contend|contends|assert|asserts|believe|believes|say|says|suggest|suggests|hold|holds|stress|stresses)),?$/i)
         if (bareDiscourse && position > 0
             && position < order.length - 1) {
           return form.medial || `${bareDiscourse[1].toLowerCase()},`
@@ -22305,8 +22677,10 @@ export function languageLab(root, topic, records, sections, current, year, optio
         // đủ mảnh dùng dạng medial "overall," kể cả trong stack
         // cuối ngay trước adjunct khác; dạng final ", on balance"
         // ở đó xếp chồng dấu phẩy và thiếu dấu phẩy sau.
+        // CONFIRM14 C27: it is argued/in my view/quy chiếu cùng
+        // hình parenthetical nên cùng dùng dạng medial.
         const bare = String(chunk.text || '').trim()
-          .match(/^(overall|on balance|however|admittedly|nevertheless|more importantly|by contrast|in contrast|for example|for instance),?$/i)
+          .match(/^(overall|on balance|all things considered|however|admittedly|nevertheless|more importantly|by contrast|in contrast|for example|for instance|in my view|therefore|consequently|as a result|in other words|in fact|moreover|furthermore|it is (?:argued|claimed|said|suggested|believed)|(?:some|many|others|critics|supporters|opponents|proponents|advocates|detractors|some people|many people)(?:\s+\w+ly)?\s+(?:maintain|maintains|argue|argues|claim|claims|contend|contends|assert|asserts|believe|believes|say|says|suggest|suggests|hold|holds|stress|stresses)),?$/i)
         if (bare && position > 0
             && chosen.length === chunks.length
             && position < chosen.length - 1) {

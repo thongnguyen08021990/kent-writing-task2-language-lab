@@ -1,7 +1,51 @@
 # Language Lab academic-v2 — fix report
 
 Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
-Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) was pushed as `b88af31`; reopen7 integration (confirmation6 samples reopened C18/C19, C25/C26, C28, C31) was pushed as `7856db5`; reopen8 integration (confirmation7 samples reopened C18, C24, C28) was pushed as `87bb821`; confirm9fix integration (confirmation9 samples reopened C18, C24, C25, C28, plus C25+59 to-infinitive scan) was pushed as `f9d1b10`; confirm10fix integration (confirmation10 samples reopened C18, C24, C25/C26, C28) was pushed as `4b9afdd`; confirm11fix integration (confirmation11 samples reopened C15, C18, C22, C24, C25/C26/C27) was pushed as `b1a2823`; confirm12fix integration (confirmation12 samples reopened C01/C08/C11, C25, plus integrator C25 extension) was pushed as `70eef50`; confirm13fix integration (confirmation13 samples reopened C18, C25) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) was pushed as `b88af31`; reopen7 integration (confirmation6 samples reopened C18/C19, C25/C26, C28, C31) was pushed as `7856db5`; reopen8 integration (confirmation7 samples reopened C18, C24, C28) was pushed as `87bb821`; confirm9fix integration (confirmation9 samples reopened C18, C24, C25, C28, plus C25+59 to-infinitive scan) was pushed as `f9d1b10`; confirm10fix integration (confirmation10 samples reopened C18, C24, C25/C26, C28) was pushed as `4b9afdd`; confirm11fix integration (confirmation11 samples reopened C15, C18, C22, C24, C25/C26/C27) was pushed as `b1a2823`; confirm12fix integration (confirmation12 samples reopened C01/C08/C11, C25, plus integrator C25 extension) was pushed as `70eef50`; confirm13fix integration (confirmation13 samples reopened C18, C25) was pushed as `1c78feb`; confirm14fix integration (confirmation14 samples reopened C18, C25, C27, plus both fullread residuals) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
+
+
+## Confirm14fix integration (2026-12-24, base `1c78feb`)
+
+Confirmation14 on `1c78feb`: B stance/Tab1/Tab2/Tab4 0/30, D Tab3 4/60
+blocking (C18x2, C25, C27), E alt routes clean, guided 0/2. Owner via
+Clark 09:09 24/12 confirmed running the C25/C27 slice; 09:12 ordered
+fixing both fullread residuals ("Sua tiep ca 2 cho"). Four slices
+integrated C18 -> C25 -> C27 -> residual (residual pin hunks recounted
+by integrator after C25 overlap):
+
+- C18 modifier-as-head/head-as-modifier: 1,591 candidates hand-read,
+  46 slots fixed (44 modifier-as-head + 2 head-as-modifier), 24 guard
+  asserts; labels subject 3,071->3,068 object 2,708->2,691 PP-head
+  3,398->3,376 modifier 1,485->1,523 amod 1,807->1,811, chips
+  2,934->2,938, nmodCoord 41->53.
+- C25 dangling rather-than family: 738 movable copies/477 sentences,
+  283 unique fronted-accepted sentences hand-read, 83 groups/55
+  adjunct shapes banned movable (seed 2026/de4 technician vs that
+  information), canonical kept, 16 guard asserts.
+- C27 parenthetical medial punctuation: 45 blocking orders/43 records
+  (33 missing closing comma, 12 missing opening comma) fixed in
+  render derivation, acceptance unchanged, rescan blocking 0, corpus
+  guard checked 1,796/accepted 1,368/bad 0.
+- Fullread residuals closed: 2025/de104 b1s1 by-agent PP after passive
+  (rule ban movable by+NP after passive VP + guard) and 2026/de44
+  conclusion when-comparing-products dead movable (9 when/while+V-ing
+  implicit-subject-change groups banned corpus-wide, 182 copies/131
+  sentences hand-read, diff exactly 9 parts, 0 false-ban).
+
+Pins recounted exact, no threshold loosened: movable 5,849->5,757 /
+precedence 18,991 / forms final 6,024->5,929 initial 6,096->6,001
+medial 3,756->3,675 / altOrdersChecked 2,371->2,374. `node check.js`
+exit 0 merged run read to end of log (595 lines, `check.js: OK`;
+confirm14 C27 guards OK, C32 mutations 42/42 rejected, directBad 0,
+real mutation holes 0, I15/I16 check-layer only, fake-valid 9
+declared); UI QA 390/1440 exit 0, no horizontal overflow, console
+clean. Bright Tab4/guided audit on `1c78feb` (HT-09, TAB 09): 0 new
+blocking, 9 minor recorded in remaining-issues. NOT merged/deployed;
+confirm15 independent sample by Bright (60 Tab3 seed 20261225 + 24
+alt routes seed 20261226, TAB 10, 90 minutes from snapshot, residuals
+not excluded) gates merge/deploy, which still needs separate Owner
+approval.
+
 
 ## Confirm13fix integration (2026-12-23, base `70eef50`)
 

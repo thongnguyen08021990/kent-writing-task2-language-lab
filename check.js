@@ -5097,7 +5097,7 @@ if (overlay) {
   if (multiRecords24 !== 289 || multiParts24 !== 587
       || renderParts24 !== 8592 || movableGroups24 !== 2495
       || mainAdjunctMovable24 !== 426
-      || altOrdersChecked24 !== 2371 // CONFIRM13 C25 recount exact (2373->2371: ban adjunct gộp vế and độc lập)
+      || altOrdersChecked24 !== 2374 // CONFIRM14 C25+residual recount exact (2371->2374)
       || ratherThanTotal24 !== 184 || conclusions24 !== 308
       || attIn24 !== 2534 || attExp24 !== 706
       || exampleTotal24 !== 3240
@@ -11064,12 +11064,12 @@ assert.equal(deriveRelation({
       // REOPEN C32/C26: pin exact sau derivation (precedence
       // thực base 21310, pin cũ 21308 làm mutation -1 lọt;
       // derivation C26 lọc cặp chạm nhóm movable mới).
-      || counts40.movableGroups40 !== 5849 // CONFIRM13 C25 recount exact (5860-11 adjunct gộp complement/vế and độc lập)
+      || counts40.movableGroups40 !== 5757 // CONFIRM14 C25+residual recount exact (5849-83-9)
       || counts40.precedencePairs40 !== 18991 // CONFIRM11 C25/C26 recount exact (19027-36)
       || counts40.recordVocab40 < 7376
-      || counts40.finalForms41 !== 6024 // CONFIRM13 C25 recount exact (6039-15)
-      || counts40.initialForms42 !== 6096 // CONFIRM13 C25 recount exact (6111-15)
-      || counts40.medialForms42 !== 3756 // CONFIRM13 C25 recount exact (3768-12)
+      || counts40.finalForms41 !== 5929 // CONFIRM14 C25+residual recount exact (6024-95)
+      || counts40.initialForms42 !== 6001 // CONFIRM14 C25+residual recount exact (6096-95)
+      || counts40.medialForms42 !== 3675 // CONFIRM14 C25+residual recount exact (3756-81)
       || counts40.substitutionTests42 < 108
       || counts40.guidedStances42 !== 2
       || counts40.severedCoord41 !== 0
@@ -11391,6 +11391,219 @@ assert.equal(deriveRelation({
   assert(checkAssemblyOrder(de71asm13,
     ['c2', 'c3', 'c4', 'c1']).ok,
     'CONFIRM13 C25 danh sách Oxford trong by-gerund giữ movable xuống cuối')
+
+  // CONFIRM14 C25 guards (de4-2026 seed rather-than chủ thể nhúng
+  // technician != that information; variant cùng adjunct khác chủ
+  // ngữ chính; without lets-traveller; by sau I believe that-clause;
+  // with severed sau comparison; giữ rather/instead/without/by
+  // cùng chủ thể đưa lên đầu/xuống cuối được nhận):
+  const de4asm14 = asm11([
+    ['c1', 'subject_np', 'That information'],
+    ['c2', 'verb_phrase', 'allows'],
+    ['c3', 'complement', 'the technician to choose a repair that addresses the actual fault'],
+    ['c4', 'adverbial', 'rather than replacing a part that works properly.']],
+    [mov11('c4', 'Rather than replacing a part that works properly,',
+      'rather than replacing a part that works properly,',
+      'rather than replacing a part that works properly')],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(!checkAssemblyOrder(de4asm14, ['c4', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM14 C25 rather-than replacing không đưa lên đầu dangling technician/information')
+  assert(!checkAssemblyOrder(de4asm14, ['c1', 'c4', 'c2', 'c3']).ok,
+    'CONFIRM14 C25 rather-than replacing không chen giữa chủ ngữ và động từ')
+  assert(checkAssemblyOrder(de4asm14, ['c1', 'c2', 'c3', 'c4']).ok,
+    'CONFIRM14 C25 rather-than replacing trật tự gốc được nhận')
+  const variant14 = asm11([
+    ['c1', 'subject_np', 'The report'],
+    ['c2', 'verb_phrase', 'allows'],
+    ['c3', 'complement', 'the nurse to choose a treatment that addresses the actual cause'],
+    ['c4', 'adverbial', 'rather than replacing a part that works properly.']],
+    [mov11('c4', 'Rather than replacing a part that works properly,',
+      'rather than replacing a part that works properly,',
+      'rather than replacing a part that works properly')],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(!checkAssemblyOrder(variant14, ['c4', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM14 C25 variant rather-than replacing chủ ngữ chính khác vẫn không đưa lên đầu')
+  assert(checkAssemblyOrder(variant14, ['c1', 'c2', 'c3', 'c4']).ok,
+    'CONFIRM14 C25 variant rather-than replacing trật tự gốc được nhận')
+  const de137asm14 = asm11([
+    ['c1', 'subject_np', 'Clear model information'],
+    ['c2', 'verb_phrase', 'lets'],
+    ['c3', 'complement', 'the traveller check compatibility'],
+    ['c4', 'adverbial', 'without buying an entirely new device.']],
+    [mov11('c4', 'Without buying an entirely new device,',
+      'without buying an entirely new device,',
+      'without buying an entirely new device')],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(!checkAssemblyOrder(de137asm14, ['c4', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM14 C25 without buying không đưa lên đầu dangling traveller/information')
+  assert(checkAssemblyOrder(de137asm14, ['c1', 'c2', 'c3', 'c4']).ok,
+    'CONFIRM14 C25 without buying trật tự gốc được nhận')
+  const de137by14 = asm11([
+    ['c1', 'subject_np', 'I'], ['c2', 'verb_phrase', 'believe'],
+    ['c3', 'complement', 'the same shops and products can benefit consumers'],
+    ['c4', 'adverbial', 'by widening access to reliable goods at lower prices.']],
+    [mov11('c4', 'By widening access to reliable goods at lower prices,',
+      'by widening access to reliable goods at lower prices,',
+      'by widening access to reliable goods at lower prices')],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(!checkAssemblyOrder(de137by14, ['c4', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM14 C25 by widening sau that-clause không đưa lên đầu gắn I')
+  assert(checkAssemblyOrder(de137by14, ['c1', 'c2', 'c3', 'c4']).ok,
+    'CONFIRM14 C25 by widening trật tự gốc được nhận')
+  const de12with14 = asm11([
+    ['c1', 'subject_np', 'money spent on developing technology for a space-exploration mission'],
+    ['c2', 'verb_phrase', 'needs'],
+    ['c3', 'complement', 'comparison'],
+    ['c4', 'prepositional_phrase', 'with direct improvements in living conditions and health.']],
+    [mov11('c4', 'With direct improvements in living conditions and health,',
+      'with direct improvements in living conditions and health,',
+      'with direct improvements in living conditions and health')],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(!checkAssemblyOrder(de12with14, ['c4', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM14 C25 with direct improvements không tách comparison đưa lên đầu')
+  assert(checkAssemblyOrder(de12with14, ['c1', 'c2', 'c3', 'c4']).ok,
+    'CONFIRM14 C25 with direct improvements trật tự gốc được nhận')
+  const keepRather14 = asm11([
+    ['c1', 'subject_np', 'A comprehensive environmental strategy'],
+    ['c2', 'verb_phrase', 'should address'],
+    ['c3', 'complement', 'both transport sectors'],
+    ['c4', 'adverbial', 'rather than singling out one.']],
+    [mov11('c4', 'Rather than singling out one,',
+      'rather than singling out one,', 'rather than singling out one')],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(checkAssemblyOrder(keepRather14, ['c4', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM14 C25 rather-than cùng chủ thể giữ movable đưa lên đầu')
+  const keepInstead14 = asm11([
+    ['c1', 'subject_np', 'A parent'],
+    ['c2', 'verb_phrase', 'can complete'],
+    ['c3', 'complement', 'a school form on a phone'],
+    ['c4', 'adverbial', 'instead of travelling to an office to fill it in by hand.']],
+    [mov11('c4', 'Instead of travelling to an office to fill it in by hand,',
+      'instead of travelling to an office to fill it in by hand,',
+      'instead of travelling to an office to fill it in by hand')],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(checkAssemblyOrder(keepInstead14, ['c4', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM14 C25 instead-of cùng chủ thể giữ movable đưa lên đầu')
+  const keepWithout14 = asm11([
+    ['c1', 'subject_np', 'Ambitious people'],
+    ['c2', 'verb_phrase', 'can pursue'],
+    ['c3', 'complement', 'achievement'],
+    ['c4', 'adverbial', 'without sacrificing ethical standards or social responsibility.']],
+    [mov11('c4', 'Without sacrificing ethical standards or social responsibility,',
+      'without sacrificing ethical standards or social responsibility,',
+      'without sacrificing ethical standards or social responsibility')],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(checkAssemblyOrder(keepWithout14, ['c4', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM14 C25 without cùng chủ thể giữ movable đưa lên đầu')
+  const keepBy14 = asm11([
+    ['c1', 'adverbial', 'By promoting electric vehicles, public transport, and urban planning that reduces car dependence,'],
+    ['c2', 'subject_np', 'governments'],
+    ['c3', 'verb_phrase', 'can cut'],
+    ['c4', 'complement', 'overall emissions more effectively.']],
+    [mov11('c1', 'By promoting electric vehicles, public transport, and urban planning that reduces car dependence,',
+      'by promoting electric vehicles, public transport, and urban planning that reduces car dependence,',
+      'by promoting electric vehicles, public transport, and urban planning that reduces car dependence')],
+    [['c2', 'c3'], ['c3', 'c4']])
+  assert(checkAssemblyOrder(keepBy14, ['c2', 'c3', 'c4', 'c1']).ok,
+    'CONFIRM14 C25 by-gerund cùng chủ thể giữ movable xuống cuối')
+
+  // CONFIRM14 residual fullread guards (de104-2025 by-agent PP
+  // sau passive, de44-2026 when comparing products; variants
+  // when making choices/while ensuring; negatives when comparing
+  // it = viewer, when shopping = child, by contrast, by+adv+
+  // V-ing giữ movable): by-agent/when-while+V-ing đổi chủ thể
+  // ngầm không movable, trật tự gốc được nhận.
+  const de104asm14 = asm11([
+    ['c1', 'subject_np', 'unstructured interviews'],
+    ['c2', 'verb_phrase', 'can be influenced'],
+    ['c3', 'prepositional_phrase',
+      'by personal impressions and rehearsed answers.']],
+    [mov11('c3', 'By personal impressions and rehearsed answers,',
+      'by personal impressions and rehearsed answers,',
+      'by personal impressions and rehearsed answers')],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(!checkAssemblyOrder(de104asm14, ['c3', 'c1', 'c2']).ok,
+    'CONFIRM14 by-agent PP sau passive không đưa lên đầu')
+  assert(checkAssemblyOrder(de104asm14, ['c1', 'c2', 'c3']).ok,
+    'CONFIRM14 by-agent PP trật tự gốc được nhận')
+  const de44asm14 = asm11([
+    ['c1', 'subject_np', 'I'],
+    ['c2', 'verb_phrase', 'completely disagree'],
+    ['c3', 'that_clause',
+      'that shoppers are uninfluenced by advertising:'],
+    ['c4', 'main_clause',
+      'advertising can influence shopping without prompting an immediate sale,'],
+    ['c5', 'subordinate_clause',
+      'because it can determine which brands come to mind and which qualities buyers look for'],
+    ['c6', 'adverbial', 'when comparing products.']],
+    [mov11('c6', 'When comparing products,',
+      'when comparing products,', 'when comparing products')],
+    [['c1', 'c2'], ['c2', 'c3'], ['c3', 'c4'], ['c4', 'c5']])
+  assert(!checkAssemblyOrder(de44asm14,
+    ['c6', 'c1', 'c2', 'c3', 'c4', 'c5']).ok,
+    'CONFIRM14 when comparing products không đưa lên đầu đổi chủ thể buyers thành I')
+  assert(checkAssemblyOrder(de44asm14,
+    ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']).ok,
+    'CONFIRM14 when comparing products trật tự gốc được nhận')
+  assert.equal(deriveMovableAdjuncts(de44asm14).movable.length, 0,
+    'CONFIRM14 when comparing products không còn movable chết')
+  const de99asm14 = asm11([
+    ['c1', 'subject_np', 'Fashion and consumer goods'],
+    ['c2', 'verb_phrase', 'show'],
+    ['c3', 'complement', 'how people use other buyers as examples'],
+    ['c4', 'adverbial', 'when making choices.']],
+    [mov11('c4', 'When making choices,', 'when making choices,',
+      'when making choices')], [['c1', 'c2'], ['c2', 'c3']])
+  assert(!checkAssemblyOrder(de99asm14, ['c4', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM14 when making choices không đưa lên đầu đổi chủ thể people thành goods')
+  const viewerAsm14 = asm11([
+    ['c1', 'subject_np', 'A viewer'],
+    ['c2', 'verb_phrase', 'may later associate'],
+    ['c3', 'complement', 'the watch with reliability'],
+    ['c4', 'adverbial',
+      'when comparing it with alternatives that were shown in less striking settings.']],
+    [mov11('c4',
+      'When comparing it with alternatives that were shown in less striking settings,',
+      'when comparing it with alternatives that were shown in less striking settings,',
+      'when comparing it with alternatives that were shown in less striking settings')],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(checkAssemblyOrder(viewerAsm14, ['c4', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM14 when comparing it đúng chủ thể viewer giữ movable đưa lên đầu')
+  const childAsm14 = asm11([
+    ['c1', 'subject_np',
+      'A child who repeatedly sees the same fast-food brand in videos and games'],
+    ['c2', 'verb_phrase', 'may ask for'],
+    ['c3', 'complement', 'that brand'],
+    ['c4', 'adverbial', 'when shopping with their parents.']],
+    [mov11('c4', 'When shopping with their parents,',
+      'when shopping with their parents,',
+      'when shopping with their parents')],
+    [['c1', 'c2'], ['c2', 'c3']])
+  assert(checkAssemblyOrder(childAsm14, ['c4', 'c1', 'c2', 'c3']).ok,
+    'CONFIRM14 when shopping đúng chủ thể child giữ movable đưa lên đầu')
+  const contrastAsm14 = asm11([
+    ['c1', 'adverbial', 'By contrast,'],
+    ['c2', 'subject_np', 'a non-essential flight'],
+    ['c3', 'verb_phrase', 'is'],
+    ['c4', 'complement',
+      'by definition a trip the traveller can postpone.']],
+    [mov11('c1', 'By contrast,', 'by contrast,', ', by contrast')],
+    [['c2', 'c3'], ['c3', 'c4']])
+  assert(checkAssemblyOrder(contrastAsm14,
+    ['c2', 'c3', 'c4', 'c1']).ok,
+    'CONFIRM14 by contrast giữ movable xuống cuối')
+  const transportAsm14 = asm11([
+    ['c1', 'adverbial', 'By personally transporting their children,'],
+    ['c2', 'subject_np', 'parents'],
+    ['c3', 'verb_phrase', 'can respond'],
+    ['c4', 'complement', 'immediately to health issues.']],
+    [mov11('c1', 'By personally transporting their children,',
+      'by personally transporting their children,',
+      'by personally transporting their children')],
+    [['c2', 'c3'], ['c3', 'c4']])
+  assert(checkAssemblyOrder(transportAsm14,
+    ['c2', 'c3', 'c4', 'c1']).ok,
+    'CONFIRM14 by+adv+V-ing giữ movable xuống cuối')
 
   // Ca đặt tên round 40 (E/D): slot-label.
   const chip40 = (pattern, en, index = 0) =>
@@ -12876,11 +13089,16 @@ assert.equal(deriveRelation({
     // bổ nghĩa 1477->1485, sau giới từ 3417->3398, tính từ bổ
     // nghĩa 1809->1807, tính từ bổ ngữ 70->69, bổ ngữ
     // 267->266; chips 2938->2934).
+    // CONFIRM14 C18 recount: 46 slot diffs hand-read (bổ nghĩa
+    // nhãn đầu cụm 44 + đầu cụm chủ ngữ nhãn bổ nghĩa 2: chủ
+    // ngữ 3071->3068, tân ngữ 2708->2691, bổ nghĩa
+    // 1485->1523, sau giới từ 3398->3376, tính từ bổ nghĩa
+    // 1807->1811; chips 2934->2938).
     const expectedLabels46 = {
-      'trạng ngữ': 191, 'danh từ đầu cụm chủ ngữ': 3071,
-      'danh từ đầu cụm tân ngữ': 2708, 'danh từ bổ nghĩa': 1485,
-      'danh từ đầu cụm sau giới từ': 3398,
-      'tính từ bổ ngữ': 69, 'tính từ bổ nghĩa': 1807,
+      'trạng ngữ': 191, 'danh từ đầu cụm chủ ngữ': 3068,
+      'danh từ đầu cụm tân ngữ': 2691, 'danh từ bổ nghĩa': 1523,
+      'danh từ đầu cụm sau giới từ': 3376,
+      'tính từ bổ ngữ': 69, 'tính từ bổ nghĩa': 1811,
       'danh từ đầu cụm bổ ngữ': 266,
       'danh từ đầu cụm đồng vị': 3,
     }
@@ -13105,7 +13323,7 @@ assert.equal(deriveRelation({
         }
       })
     }
-    if (r4.chips !== 2934) r4.chipBad++ // CONFIRM13 C18 recount exact: 2938->2934 (73 label diffs, chip-eligible roles recount)
+    if (r4.chips !== 2938) r4.chipBad++ // CONFIRM14 C18 recount exact: 2934->2938 (46 label diffs, chip-eligible roles recount; CONFIRM13 was 2938->2934)
     const order47 = (key47, orderIds47) => {
       const record47 = overlay.records[key47]
       const part47 = assemblySentenceParts(record47.assembly,
@@ -13918,6 +14136,41 @@ assert.equal(label('Libraries remain [tính từ bổ ngữ] funding.','Librarie
 assert.equal(label('Removing trips each [danh từ đầu cụm chỉ thời gian] can reduce traffic.','Removing trips each week can reduce traffic.'),'danh từ đầu cụm chỉ thời gian','CONFIRM13 C18 each week time stays')
 assert.equal(label('A student drafting an [danh từ đầu cụm tân ngữ] may need minutes.','A student drafting an essay may need minutes.'),'danh từ đầu cụm tân ngữ','CONFIRM13 C18 gerund object essay stays')
 assert.equal(label('Continuing local [danh từ đầu cụm chủ ngữ] deserve a protected share.','Continuing local services deserve a protected share.'),'danh từ đầu cụm chủ ngữ','CONFIRM13 C18 continuing services subject stays')
+// CONFIRM14 C18 (de112 art / de95 persuasion): bổ nghĩa nhãn đầu
+// cụm + đầu cụm nhãn bổ nghĩa hai chiều. Quét toàn corpus
+// 23.644 slot bằng pool hình ngữ cảnh hai chiều + pool bổ sung
+// tính từ nhãn đầu cụm/ditransitive: 1.591 slot ứng viên đọc
+// tay theo 1.118 unique-context, 46 slot thật sửa (44 bổ nghĩa nhãn
+// đầu cụm: cặp bổ nghĩa + đầu cụm ngoài ô và triple dùng chung
+// đầu cụm sau and/or; 2 đầu cụm chủ ngữ nhãn bổ nghĩa: tính từ
+// trần trước ô + động từ hữu hạn đồng hình + tân ngữ nội dung),
+// còn lại giữ nguyên (đầu cụm đồng hình động từ, conjunct đầu
+// cụm, shared-head bổ nghĩa đúng, ditransitive recipient, phân
+// từ hậu bổ nghĩa, quan hệ bỏ that).
+assert.equal(label('while commercial [danh từ bổ nghĩa] causes harm through manipulation.','while commercial persuasion causes harm through manipulation.'),'danh từ đầu cụm chủ ngữ','CONFIRM14 C18 persuasion subject head')
+assert.equal(label('although uncertain or sensitive [danh từ bổ nghĩa] needs careful handling.','although uncertain or sensitive information needs careful handling.'),'danh từ đầu cụm chủ ngữ','CONFIRM14 C18 information subject head')
+assert.equal(label('while digital [danh từ bổ nghĩa] causes harm through pressure.','while digital advertising causes harm through pressure.'),'danh từ đầu cụm chủ ngữ','CONFIRM14 C18 bare-adj subject head shape')
+assert.equal(label('because they address the [danh từ bổ nghĩa] causes of crime.','because they address the root causes of crime.'),'danh từ bổ nghĩa','CONFIRM14 C18 root causes modifier stays')
+assert.equal(label('unrestricted [danh từ bổ nghĩa] use imposes delays.','unrestricted car use imposes delays.'),'danh từ bổ nghĩa','CONFIRM14 C18 car use modifier stays')
+assert.equal(label('lets clear [danh từ bổ nghĩa] labels show shoppers.','lets clear origin labels show shoppers.'),'danh từ bổ nghĩa','CONFIRM14 C18 origin labels modifier stays')
+assert.equal(label('because [tính từ bổ nghĩa] study enables people.','because online study enables people.'),'tính từ bổ nghĩa','CONFIRM14 C18 online modifier stays')
+assert.equal(label('although [danh từ bổ nghĩa] change creates risks.','although climate change creates risks.'),'danh từ bổ nghĩa','CONFIRM14 C18 climate modifier stays')
+assert.equal(label('increasing [danh từ đầu cụm tân ngữ] traffic for businesses.','increasing foot traffic for businesses.'),'danh từ bổ nghĩa','CONFIRM14 C18 foot modifier traffic')
+assert.equal(label('classes for [danh từ đầu cụm sau giới từ] learning because they help.','classes for language learning because they help.'),'danh từ bổ nghĩa','CONFIRM14 C18 language modifier learning')
+assert.equal(label('or [danh từ đầu cụm tân ngữ] overseas suppliers can displace farms.','or large overseas suppliers can displace farms.'),'tính từ bổ nghĩa','CONFIRM14 C18 large modifier suppliers')
+assert.equal(label('teach young [danh từ đầu cụm tân ngữ] ways to cope.','teach young people ways to cope.'),'danh từ đầu cụm tân ngữ','CONFIRM14 C18 ditransitive recipient stays')
+assert.equal(label('reduce the [danh từ đầu cụm tân ngữ] available for rent.','reduce the money available for rent.'),'danh từ đầu cụm tân ngữ','CONFIRM14 C18 postmod adjective head stays')
+assert.equal(label('keeping its [danh từ đầu cụm tân ngữ] and humanities timetable intact.','keeping its art and humanities timetable intact.'),'danh từ bổ nghĩa','CONFIRM14 C18 art shared-head modifier')
+assert.equal(label('such as [danh từ đầu cụm sau giới từ] and wind power can reduce emissions.','such as solar and wind power can reduce emissions.'),'tính từ bổ nghĩa','CONFIRM14 C18 solar shared-head modifier')
+assert.equal(label('[danh từ đầu cụm chủ ngữ] and strategy games require planning.','Puzzle and strategy games require planning.'),'danh từ bổ nghĩa','CONFIRM14 C18 puzzle shared-head modifier')
+assert.equal(label('during a period of [danh từ đầu cụm sau giới từ] or workplace closure devices distract.','during a period of school or workplace closure devices distract.'),'danh từ bổ nghĩa','CONFIRM14 C18 school shared-head modifier')
+assert.equal(label('when [danh từ đầu cụm chủ ngữ] or membership income is insufficient.','when ticket or membership income is insufficient.'),'danh từ bổ nghĩa','CONFIRM14 C18 ticket shared-head modifier')
+assert.equal(label('alongside [danh từ đầu cụm sau giới từ] and history classes.','alongside literature and history classes.'),'danh từ bổ nghĩa','CONFIRM14 C18 literature shared-head modifier')
+assert.equal(label('enter a [danh từ đầu cụm tân ngữ] or technical occupation.','enter a trade or technical occupation.'),'danh từ đầu cụm tân ngữ','CONFIRM14 C18 trade conjunct head stays')
+assert.equal(label('cleared for [danh từ đầu cụm sau giới từ] and housing, species lose homes.','cleared for agriculture and housing, species lose homes.'),'danh từ đầu cụm sau giới từ','CONFIRM14 C18 agriculture conjunct head stays')
+assert.equal(label('funding [danh từ đầu cụm tân ngữ] and online services.','funding media and online services.'),'danh từ đầu cụm tân ngữ','CONFIRM14 C18 media conjunct head stays')
+assert.equal(label('popularity of [danh từ đầu cụm sau giới từ] and consumer goods demonstrates imitation.','popularity of fashion and consumer goods demonstrates imitation.'),'danh từ đầu cụm sau giới từ','CONFIRM14 C18 fashion conjunct head stays')
+assert.equal(label('offers significant [danh từ bổ nghĩa] and environmental benefits.','offers significant health and environmental benefits.'),'danh từ bổ nghĩa','CONFIRM14 C18 health shared-head modifier stays')
 // CONFIRM11 C24 (de83 moved): động từ quá khứ hữu hạn của mệnh
 // đề how không phải phân từ bổ nghĩa; trợ động từ mệnh đề chính
 // trước wh-word không chi phối span. Quét 222 hint phân từ +
@@ -13962,7 +14215,11 @@ if (overlay) {
   }
   // CONFIRM13 C18 recount exact 37->41: increasing [business]
   // and cultural contact x4 là bổ nghĩa shared-head thật.
-  assert.equal(nmodCoord10, 41,
+  // CONFIRM14 C18 recount exact 41->53: +12 triple dùng chung
+  // đầu cụm nhãn bổ nghĩa (art/film/literature/puzzle x2/
+  // school-office/television/ticket/promotion/school-closure
+  // x3; solar là tính từ bổ nghĩa nên không vào đếm này).
+  assert.equal(nmodCoord10, 53,
     'CONFIRM10 C18 corpus nmod+coordination recount')
   const de26 = overlay.records['2025/de26/default/body1/primary/b1s2']
   assert.equal(normalizeFrame(de26.frame, de26.corrected.en)
@@ -14064,8 +14321,12 @@ if (overlay) {
     ['adverbial',
       'including a dangerous one, to the community with no controls in place.']],
     [['c5'], ['c6']])
-  okC25('C25 de22 bound rather+including fronted', a,
-    ['c5', 'c6', 'c1', 'c2', 'c3', 'c4'], true)
+  // CONFIRM14 C25: bound rather+including vẫn dangling khi đưa
+  // lên đầu (chủ thể returning là authorities, không phải a
+  // custodial sentence) nên fronted bị từ chối; bound chỉ còn
+  // ý nghĩa không tách c5/c6 ở trật tự gốc.
+  okC25('C25 de22 bound rather+including fronted dangling', a,
+    ['c5', 'c6', 'c1', 'c2', 'c3', 'c4'], false)
   okC25('C25 de22 rather alone strands including', a,
     ['c5', 'c1', 'c2', 'c3', 'c4', 'c6'], false)
   okC25('C25 de22 including alone', a,
@@ -14303,6 +14564,183 @@ if (overlay) {
   ok50('C25 de85 gerund subject final fragment', a,
     ['c2', 'c3', 'c1'], false)
   console.log('confirm10 C25+C26 guards: OK')
+}
+
+/* CONFIRM14 C27 guards (confirm14 D #30 de61-2025 + quét toàn
+   corpus 8.294 record/8.592 part): parenthetical diễn ngôn
+   medial phải render đủ cặp phẩy — phẩy đóng không bị quy tắc
+   bỏ phẩy cắt mệnh đề hạn định/PP xoá, dạng final ", it is
+   argued" trước since/while được chèn phẩy đóng, phẩy mở
+   không bị chặn bởi dạng cuối mệnh đề cùng từ nối ở chỗ khác
+   hay từ trước kết thúc bằng số. Negative: overall cuối mệnh
+   đề gốc, where hạn định và if+and tích hợp vẫn bỏ phẩy. */
+{
+  const seed14 = overlay.records[
+    '2025/de61/largely_agree/conclusion/-/conclusion']
+  const seedPart14 = Array.isArray(seed14.assembly)
+    ? seed14.assembly[0] : seed14.assembly
+  const seedIds14 = seedPart14.chunks.map(c => c.id)
+  assert(checkAssemblyOrder(seedPart14,
+    ['c2', 'c3', 'c4', 'c1', 'c5', 'c6']).ok,
+    'CONFIRM14 C27 seed on balance medial trước where được nhận')
+  assert(checkAssemblyOrder(seedPart14, seedIds14).ok,
+    'CONFIRM14 C27 seed trật tự gốc được nhận')
+  assert.equal(assembleChunkText([
+    'I largely agree that being unemployed is better than staying in a job one does not enjoy',
+    'on balance,',
+    'where essential living costs can still be met:',
+    'lost income is a real cost.'],
+    'On balance, I largely agree that being unemployed is better than staying in a job one does not enjoy where essential living costs can still be met: lost income is a real cost.'),
+    'I largely agree that being unemployed is better than staying in a job one does not enjoy, on balance, where essential living costs can still be met: lost income is a real cost.',
+    'CONFIRM14 C27 seed render đủ cặp phẩy on balance')
+  // Variants phẩy đóng: for example+PP, on balance+to-PP,
+  // it is argued dạng final+since, in my view+because,
+  // therefore/as a result+where.
+  assert.equal(assembleChunkText([
+    'A pupil may struggle', 'for example,',
+    'with an additional subject.'],
+    'For example, a pupil may struggle with an additional subject.'),
+    'A pupil may struggle, for example, with an additional subject.',
+    'CONFIRM14 C27 for example giữ phẩy đóng trước with-PP')
+  assert.equal(assembleChunkText([
+    'Its benefits do not amount', 'on balance,',
+    'to an important role in society.'],
+    'On balance, its benefits do not amount to an important role in society.'),
+    'Its benefits do not amount, on balance, to an important role in society.',
+    'CONFIRM14 C27 on balance giữ phẩy đóng trước to-PP')
+  assert.equal(assembleChunkText([
+    'Children should not be forced to learn a foreign language at school,',
+    ', it is argued',
+    'since not every pupil has a natural aptitude for languages.'],
+    'Children should not be forced to learn a foreign language at school, it is argued, since not every pupil has a natural aptitude for languages.'),
+    'Children should not be forced to learn a foreign language at school, it is argued, since not every pupil has a natural aptitude for languages.',
+    'CONFIRM14 C27 it is argued final chèn phẩy đóng trước since')
+  assert.equal(assembleChunkText([
+    'Workplace relationships complement each other,',
+    ', in my view',
+    'because colleagues provide daily contact.'],
+    'In my view, workplace relationships complement each other because colleagues provide daily contact.'),
+    'Workplace relationships complement each other, in my view, because colleagues provide daily contact.',
+    'CONFIRM14 C27 in my view chèn phẩy đóng trước because')
+  assert.equal(assembleChunkText([
+    'Costs fall', 'therefore,', 'where supply is plentiful.'],
+    'Therefore, costs fall where supply is plentiful.'),
+    'Costs fall, therefore, where supply is plentiful.',
+    'CONFIRM14 C27 therefore giữ phẩy đóng trước where')
+  assert.equal(assembleChunkText([
+    'Costs fall', 'as a result,', 'where supply is plentiful.'],
+    'As a result, costs fall where supply is plentiful.'),
+    'Costs fall, as a result, where supply is plentiful.',
+    'CONFIRM14 C27 as a result giữ phẩy đóng trước where')
+  // Variants phẩy mở: số đứng trước, overall chen chủ ngữ-động
+  // từ khi câu gốc có overall cuối mệnh đề ở chỗ khác, it is
+  // claimed/quy chiếu chen chủ ngữ-động từ.
+  assert.equal(assembleChunkText([
+    'Remaining in school until 18', 'more importantly,',
+    'can give young people more time.'],
+    'More importantly, remaining in school until 18 can give young people more time.'),
+    'Remaining in school until 18, more importantly, can give young people more time.',
+    'CONFIRM14 C27 phẩy mở sau số 18')
+  assert.equal(assembleChunkText([
+    'Although some admired figures set a poor example,', 'I',
+    'overall,',
+    'believe this trend is largely positive overall,',
+    'because young people admire achievement.'],
+    'Although some admired figures set a poor example, I believe this trend is largely positive overall, because young people admire achievement.'),
+    'Although some admired figures set a poor example, I, overall, believe this trend is largely positive overall, because young people admire achievement.',
+    'CONFIRM14 C27 I overall chèn phẩy mở, positive overall giữ nguyên')
+  assert.equal(assembleChunkText([
+    'Intelligence', 'it is claimed,',
+    'is the most important quality.'],
+    'Intelligence it is claimed, is the most important quality.'),
+    'Intelligence, it is claimed, is the most important quality.',
+    'CONFIRM14 C27 it is claimed chèn phẩy mở')
+  assert.equal(assembleChunkText([
+    'Film and video', 'some maintain,',
+    'reveal more than written documents do.'],
+    'Film and video some maintain, reveal more than written documents do.'),
+    'Film and video, some maintain, reveal more than written documents do.',
+    'CONFIRM14 C27 quy chiếu some maintain chèn phẩy mở')
+  // Negatives: overall cuối mệnh đề gốc không chèn phẩy mở;
+  // where hạn định / if+and tích hợp vẫn bỏ phẩy cắt.
+  assert.equal(assembleChunkText([
+    'I believe this trend is largely positive', 'overall,',
+    'because young people admire achievement.'],
+    'I believe this trend is largely positive overall, because young people admire achievement.'),
+    'I believe this trend is largely positive overall, because young people admire achievement.',
+    'CONFIRM14 C27 negative positive overall cuối mệnh đề giữ nguyên')
+  assert.equal(assembleChunkText([
+    'industries', 'Where image is commercially valuable,',
+    'wealth can grow.'], 'x'),
+    'Industries, where image is commercially valuable, wealth can grow.',
+    'CONFIRM14 C27 negative where xếp chồng giữ phẩy tách mệnh đề')
+  assert.equal(assembleChunkText([
+    'A company may select a poor fit',
+    'if presentation is valued above job-related ability,',
+    'and incur the cost of recruiting again.'],
+    'A company may select a poor fit if presentation is valued above job-related ability and incur the cost of recruiting again.'),
+    'A company may select a poor fit if presentation is valued above job-related ability and incur the cost of recruiting again.',
+    'CONFIRM14 C27 negative if+and tích hợp vẫn bỏ phẩy')
+  // Corpus guard: mọi parenthetical movable chen medial trước
+  // trigger (where/which/PP/subordinate/and-or), sau số, hoặc
+  // giữa chủ ngữ-động từ mà trật tự được nhận thì render không
+  // thiếu phẩy đóng/mở. Pin recount exact 1796/1368/0.
+  const bare14 = /^(overall|on balance|all things considered|however|admittedly|nevertheless|more importantly|by contrast|in contrast|for example|for instance|in my view|therefore|consequently|as a result|in other words|in fact|moreover|furthermore|it is (?:argued|claimed|said|suggested|believed)|(?:some|many|others|critics|supporters|opponents|proponents|advocates|detractors|some people|many people)(?:\s+\w+ly)?\s+(?:maintain|maintains|argue|argues|claim|claims|contend|contends|assert|asserts|believe|believes|say|says|suggest|suggests|hold|holds|stress|stresses)),?$/i
+  const trig14 = /^(where|which|who|when|since|because|while|although|with|on|to|in|for|and|or)\b/i
+  let checked14 = 0, accepted14 = 0, bad14 = 0
+  for (const rec of Object.values(overlay.records)) {
+    const parts14 = Array.isArray(rec.assembly)
+      ? rec.assembly : [rec.assembly]
+    for (const part of parts14) {
+      if (!part?.chunks) continue
+      const movable14 = new Set(
+        (part.movable || []).flatMap(g => g.ids || []))
+      for (const target of part.chunks.filter(c =>
+          movable14.has(c.id) && bare14.test(c.text.trim()))) {
+        const rest14 = part.chunks.map(c => c.id)
+          .filter(id => id !== target.id)
+        for (let pos = 1; pos < rest14.length; pos++) {
+          const prev14 = part.chunks.find(
+            c => c.id === rest14[pos - 1])
+          const next14 = part.chunks.find(c => c.id === rest14[pos])
+          if (!trig14.test(next14.text.trim())
+              && !/\d\s*$/.test(prev14.text.trim())
+              && !(prev14.role === 'subject_np'
+                && next14.role === 'verb_phrase')) continue
+          const order14 = [...rest14.slice(0, pos), target.id,
+            ...rest14.slice(pos)]
+          checked14++
+          if (!checkAssemblyOrder(part, order14).ok) continue
+          accepted14++
+          const group14 = (part.movable || []).find(g =>
+            (g.ids || []).includes(target.id))
+          const form14 = (group14?.variants
+            || group14?.forms)?.[target.id]
+          const disc14 = target.text.trim()
+            .replace(/,$/, '').toLowerCase()
+          const rendered14 = assembleChunkText(order14.map(id =>
+            id === target.id
+              ? (form14?.medial || `${disc14},`)
+              : part.chunks.find(c => c.id === id).text),
+            part.chunks.map(c => c.text).join(' '))
+          const esc14 = disc14
+            .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+          if (new RegExp(`[,;:]\\s*${esc14}\\s+(where|which|who|when|since|because|while|although|with|on|to|in|for|and|or)\\b`, 'i')
+                .test(rendered14)
+              || new RegExp(`\\d\\s+${esc14},`, 'i')
+                .test(rendered14)) bad14++
+        }
+      }
+    }
+  }
+  assert.equal(checked14, 1796,
+    'CONFIRM14 C27 corpus pool recount exact')
+  assert.equal(accepted14, 1368,
+    'CONFIRM14 C27 corpus accepted recount exact')
+  assert.equal(bad14, 0,
+    'CONFIRM14 C27 corpus parenthetical thiếu cặp phẩy')
+  console.log('confirm14 C27 guards: OK',
+    { checked14, accepted14, bad14 })
 }
 
 for (const message of warnings.slice(0, 20)) console.log('warning:', message)
