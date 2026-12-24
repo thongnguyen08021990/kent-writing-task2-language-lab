@@ -104172,16 +104172,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Exceptional salaries should be left to employers and shareholders to judge; a government cap, review or special tax would punish defensible rewards together with unjustified ones.",
-            "vi": "Lương đặc biệt nên để người sử dụng lao động và cổ đông đánh giá; trần, rà soát hay thuế đặc biệt của chính phủ sẽ phạt cả khoản thưởng bảo vệ được lẫn khoản thiếu căn cứ.",
-            "idea": "Khép lập luận A: để doanh nghiệp/cổ đông đánh giá, không trần/rà soát/thuế đặc biệt",
+            "en": "Exceptional salaries should be left to employers and shareholders to judge, because a government cap would also restrict rewards that reflect scarce expertise and exceptional value.",
+            "vi": "Lương đặc biệt nên để người sử dụng lao động và cổ đông đánh giá, vì trần của chính phủ cũng sẽ hạn chế những khoản thưởng phản ánh chuyên môn khan hiếm và giá trị đặc biệt.",
+            "idea": "Khép lập luận A: để doanh nghiệp/cổ đông đánh giá; trần chính phủ cũng hạn chế thưởng phản ánh chuyên môn khan hiếm",
             "words": [
               "left to employers and shareholders to judge",
-              "punish defensible rewards together with unjustified ones"
+              "restrict rewards that reflect scarce expertise and exceptional value"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Exceptional salaries should be left to employers and shareholders to [nội dung]; a government cap, review or special tax would punish defensible rewards together with unjustified [nội dung]."
+            "structure": "Exceptional salaries should be left to employers and shareholders to [nội dung], because a government cap would also restrict rewards that reflect scarce expertise and exceptional [nội dung]."
           }
         },
         "route_labels": {

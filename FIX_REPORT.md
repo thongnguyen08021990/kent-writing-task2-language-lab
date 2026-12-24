@@ -9,6 +9,11 @@ Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d
 Bright confirm15: 3 blocking / 17 minor / 64 clean. Slice A: 202 adverbial to-V candidates hand-read, 179 obligatory complements relabelled + movable removed (14 groups), 23 true purpose kept, guards 15 complement + 9 purpose. Slice B: corpus scan designed/intended/meant/supposed-to-V and analogues, 1 blocking (de38-2025 consequence) rewritten source-only. Nam HT-08: Tab1 630 stances/140 candidates, Tab2 3240 records (candidates 434/652/251), 26 confirmed new integrated (9 conclusions, 7 cond, 10 gloss/POS/example). Check exit 0 read to end, UI QA 390/1440 exit 0, pins recount exact (movable 5744, precedence 18976, forms 5915+5987+3657, parts 8588, frame slots 23638). Open: BAN-SUA-9-BLOCKING-HT08.md not received; Bright final sample gates. Not merged/deployed.
 
 
+## HT-08 9-blocking integration (2026-12-24 night, base `906ac2d`)
+
+Nam BAN-SUA-9-BLOCKING-HT08.md integrated B1-B9 via `fix/ht08_9blocking.py`: de144-2026 conclusion rewritten cap-only (source/overlay/tab3 assembly because-clause movable/tab4 chain synced), Tab2 mainstream/food security/cross-cultural/viable jobs/shared preference/retrain/attract attention/risk assessment fixed per Nam cond/gloss/POS/example, fragments synced, named guards in check.js, c28 pool pins recounted (confirm9 1169 digest, confirm10 1869->1868), pins movable 5745/precedence 18975/forms 5916+5988+3657. Bright final sample gates; not merged/deployed.
+
+
 ## Confirm14fix integration (2026-12-24, base `1c78feb`)
 
 Confirmation14 on `1c78feb`: B stance/Tab1/Tab2/Tab4 0/30, D Tab3 4/60

@@ -37884,7 +37884,7 @@
      "pos": "noun phrase",
      "vi": "khả năng tiếp cận thực phẩm tươi",
      "near_synonym": "food security",
-     "near_synonym_conditions": "Food security là an ninh lương thực hệ thống; access to fresh food là quy mô hộ/cộng đồng.",
+     "near_synonym_conditions": "food security là khái niệm rộng gồm nguồn cung, khả năng tiếp cận, tính ổn định và dinh dưỡng ở cấp cá nhân, hộ, quốc gia hay toàn cầu; access to fresh food chỉ nói khả năng tiếp cận thực phẩm tươi. Không phân biệt hai cụm bằng quy mô hệ thống/hộ.",
      "example_en": "Gardens improve access to fresh food.",
      "example_vi": "Vườn cải thiện khả năng tiếp cận thực phẩm tươi.",
      "usage_kind": "in_sentence",
@@ -40289,9 +40289,9 @@
      "pos": "noun phrase",
      "vi": "giao tiếp xuyên văn hóa",
      "near_synonym": "intercultural communication",
-     "near_synonym_conditions": "Gần như tương đương trong ngữ cảnh này; intercultural phổ biến hơn trong văn phong học thuật.",
-     "example_en": "Cross-cultural communication matters in international workplaces.",
-     "example_vi": "Giao tiếp xuyên văn hóa quan trọng trong môi trường làm việc quốc tế.",
+     "near_synonym_conditions": "cross-cultural communication thường so sánh giao tiếp giữa các nền văn hóa; intercultural communication là tương tác trực tiếp giữa người thuộc các nền văn hóa khác nhau. Trong văn học thuật không thay hai thuật ngữ cho nhau một cách tự do; bối cảnh nơi làm việc quốc tế thuộc intercultural.",
+     "example_en": "Cross-cultural communication research compares styles across cultures, whereas intercultural communication involves direct interaction in international workplaces.",
+     "example_vi": "Nghiên cứu giao tiếp xuyên văn hóa so sánh phong cách giữa các nền văn hóa, trong khi giao tiếp liên văn hóa là tương tác trực tiếp trong môi trường làm việc quốc tế.",
      "usage_kind": "in_sentence",
      "source_url": "https://dictionary.cambridge.org/dictionary/english/communication",
      "source_name": "Cambridge Dictionary (UK) — component/lemma headword: communication"
@@ -204271,12 +204271,12 @@
     {
      "term": "mainstream",
      "ipa_br": "/ˈmeɪnstriːm/",
-     "pos": "noun [U]",
+     "pos": "noun [singular, usually the mainstream]",
      "vi": "dòng chính, xu hướng chủ đạo",
      "near_synonym": "mainstream opinion",
      "near_synonym_conditions": "Mainstream opinion là quan điểm chủ đạo (cụm danh từ); the mainstream rộng hơn, là dòng chính/xu hướng chủ đạo nói chung. Conventional là tính từ (conventional opinion/views).",
-     "example_en": "Movements differ from the mainstream.",
-     "example_vi": "Các phong trào khác với dòng chính.",
+     "example_en": "Some movements remain outside the mainstream.",
+     "example_vi": "Một số phong trào nằm ngoài dòng chính.",
      "usage_kind": "in_sentence",
      "source_url": "https://dictionary.cambridge.org/dictionary/english/mainstream",
      "source_name": "Cambridge Dictionary (UK) — exact headword"
@@ -382346,12 +382346,12 @@
     {
      "term": "retrain",
      "ipa_br": "/ˌriːˈtreɪn/",
-     "pos": "verb",
-     "vi": "đào tạo lại, học nghề mới",
+     "pos": "verb [I, T]",
+     "vi": "[I] học nghề/kỹ năng mới; [T] đào tạo lại ai cho nghề/kỹ năng mới",
      "near_synonym": "reskill",
      "near_synonym_conditions": "Reskill nhấn kỹ năng mới; retrain nhấn đào tạo lại nói chung.",
      "example_en": "Transferable reasoning skills can help graduates retrain when occupations change.",
-     "example_vi": "Kỹ năng tư duy có thể chuyển đổi giúp sinh viên tốt nghiệp đào tạo lại khi nghề nghiệp thay đổi.",
+     "example_vi": "Kỹ năng tư duy có thể chuyển đổi giúp sinh viên tốt nghiệp học nghề mới khi nghề nghiệp thay đổi.",
      "usage_kind": "in_sentence",
      "source_url": "https://dictionary.cambridge.org/dictionary/english/retrain",
      "source_name": "Cambridge Dictionary (UK) — exact headword"
@@ -384615,7 +384615,7 @@
      "pos": "noun phrase",
      "vi": "đánh giá rủi ro",
      "near_synonym": "risk evaluation",
-     "near_synonym_conditions": "Evaluation nhấn phán xét giá trị; assessment nhấn ước lượng mức độ.",
+     "near_synonym_conditions": "Theo ISO 31000, risk assessment là toàn bộ quá trình nhận diện, phân tích và đánh giá rủi ro; risk evaluation là bước đối chiếu mức rủi ro với tiêu chí chấp nhận. Trong dùng phổ thông, hai cụm gần như thay nhau được; không phân biệt bằng ‘phán xét giá trị’ đối lại ‘ước lượng mức độ’.",
      "example_en": "A rigorous risk assessment is needed.",
      "example_vi": "Cần đánh giá rủi ro nghiêm ngặt.",
      "usage_kind": "in_sentence",
@@ -524893,11 +524893,11 @@
      "term": "viable jobs",
      "ipa_br": "/ˈvaɪəbl dʒɒbz/",
      "pos": "noun phrase [pl.]",
-     "vi": "việc làm khả thi, bền vững",
+     "vi": "việc làm có thể duy trì được, đủ sống (về mặt kinh tế)",
      "near_synonym": "sustainable employment",
      "near_synonym_conditions": "Sustainable employment nhấn bền vững môi trường/xã hội; viable jobs là việc làm đủ sống, tồn tại được ở địa phương.",
      "example_en": "Regional cities need viable jobs, not only housing.",
-     "example_vi": "Đô thị vùng cần việc làm khả thi, không chỉ nhà ở.",
+     "example_vi": "Đô thị vùng cần việc làm đủ sống, không chỉ nhà ở.",
      "usage_kind": "in_sentence",
      "source_url": "https://dictionary.cambridge.org/dictionary/english/viable",
      "source_name": "Cambridge Dictionary (UK) — component/lemma headword: viable"
@@ -544530,9 +544530,9 @@
      "pos": "noun phrase",
      "vi": "lựa chọn ưa thích giống nhau",
      "near_synonym": "common choice",
-     "near_synonym_conditions": "Common choice là lựa chọn phổ biến; shared preference nhấn nhiều người cùng thích vì lý do giống nhau.",
-     "example_en": "Fabric and fit account for the shared preference.",
-     "example_vi": "Vải và độ vừa giải thích lựa chọn giống nhau.",
+     "near_synonym_conditions": "shared preference là sở thích chung của nhiều người; không hàm ý họ thích vì cùng một lý do.",
+     "example_en": "Many shoppers show a shared preference for natural fabrics.",
+     "example_vi": "Nhiều người mua sắm cùng ưa thích vải tự nhiên.",
      "usage_kind": "in_sentence",
      "source_url": "https://dictionary.cambridge.org/dictionary/english/preference",
      "source_name": "Cambridge Dictionary (UK) — component/lemma headword: preference"
@@ -646709,14 +646709,14 @@
        "route": "-",
        "mark": "S1",
        "title": "Khép lập luận",
-       "en": "Exceptional salaries should be left to employers and shareholders to judge; a government cap, review or special tax would punish defensible rewards together with unjustified ones.",
-       "vi": "Lương đặc biệt nên để người sử dụng lao động và cổ đông đánh giá; trần, rà soát hay thuế đặc biệt của chính phủ sẽ phạt cả khoản thưởng bảo vệ được lẫn khoản thiếu căn cứ.",
-       "idea": "Khép lập luận A: để doanh nghiệp/cổ đông đánh giá, không trần/rà soát/thuế đặc biệt",
+       "en": "Exceptional salaries should be left to employers and shareholders to judge, because a government cap would also restrict rewards that reflect scarce expertise and exceptional value.",
+       "vi": "Lương đặc biệt nên để người sử dụng lao động và cổ đông đánh giá, vì trần của chính phủ cũng sẽ hạn chế những khoản thưởng phản ánh chuyên môn khan hiếm và giá trị đặc biệt.",
+       "idea": "Khép lập luận A: để doanh nghiệp/cổ đông đánh giá; trần chính phủ cũng hạn chế thưởng phản ánh chuyên môn khan hiếm",
        "words": [
         "left to employers and shareholders to judge",
-        "punish defensible rewards together with unjustified ones"
+        "restrict rewards that reflect scarce expertise and exceptional value"
        ],
-       "structure": "Exceptional salaries should be left to employers and shareholders to [nội dung]; a government cap, review or special tax would punish defensible rewards together with unjustified [nội dung]."
+       "structure": "Exceptional salaries should be left to employers and shareholders to [nội dung], because a government cap would also restrict rewards that reflect scarce expertise and exceptional [nội dung]."
       }
      ],
      "tab3_sentence_structure": [
@@ -647333,8 +647333,8 @@
       {
        "slot": "conclusion",
        "function": "Khép lập luận",
-       "formula": "Exceptional salaries should be left to employers and shareholders to [nội dung]; a government cap, review or special tax would punish defensible rewards together with unjustified [nội dung].",
-       "example_en": "Exceptional salaries should be left to employers and shareholders to judge; a government cap, review or special tax would punish defensible rewards together with unjustified ones.",
+       "formula": "Exceptional salaries should be left to employers and shareholders to [nội dung], because a government cap would also restrict rewards that reflect scarce expertise and exceptional [nội dung].",
+       "example_en": "Exceptional salaries should be left to employers and shareholders to judge, because a government cap would also restrict rewards that reflect scarce expertise and exceptional value.",
        "cloze": null,
        "assembly": {
         "chunks": [
@@ -647351,12 +647351,12 @@
          {
           "id": "c3",
           "role": "prepositional_phrase",
-          "text": "to employers and shareholders to judge;"
+          "text": "to employers and shareholders to judge,"
          },
          {
           "id": "c4",
-          "role": "main_clause",
-          "text": "a government cap, review or special tax would punish defensible rewards together with unjustified ones."
+          "role": "subordinate_clause",
+          "text": "because a government cap would also restrict rewards that reflect scarce expertise and exceptional value."
          }
         ],
         "precedence": [
@@ -647383,7 +647383,7 @@
       "Mở bài: Mọi người có quan điểm khác nhau về việc mức lương cực cao mà một số ít người nhận được có hợp lý hay không, hay chính phủ nên đặt mức trần cho lương → Dù chính phủ có thể muốn giới hạn lương cực cao, tôi cho rằng lương rất cao nên được phép, vì chúng thu hút nhân tài khan hiếm mà quyết định của họ tạo giá trị đặc biệt.",
       "Thân bài 1: Người ủng hộ giới hạn lương cực cao cho rằng chính phủ nên đặt trần cho lương cực cao vì chênh lệch thu nhập quá lớn có thể làm suy yếu cảm nhận công bằng và gắn kết xã hội → Thù lao lãnh đạo không phải lúc nào cũng gắn chặt với hiệu suất dài hạn, đặc biệt khi lãnh đạo cấp cao có ảnh hưởng tới hệ thống quyết định phần thưởng của chính họ → Hội đồng có thể thưởng lớn sau đợt lợi nhuận tăng ngắn dù cải thiện chủ yếu đến từ thị trường thuận lợi bất thường → Nhân viên duy trì hoạt động thường ngày có thể thấy ít liên hệ giữa khoản trả và quyết định của lãnh đạo → Mức thưởng khi đó có thể làm giảm niềm tin rằng thù lao phản ánh đóng góp của từng người.",
       "Thân bài 2: Lương rất cao nên được phép vì giúp tổ chức thu hút và giữ người có quyết định tạo giá trị đặc biệt → Chuyên môn khan hiếm, trách nhiệm với tổ chức lớn và hiệu suất cao có thể khiến một nhân sự hàng đầu có giá trị với doanh nghiệp cao hơn nhiều so với lao động trung bình → Nhiều tổ chức có thể cạnh tranh tuyển người có kinh nghiệm xử lý vấn đề kỹ thuật hiếm và tốn kém → Doanh nghiệp trả lương cao hơn đáng kể có thể cho người đó lý do nhận vai trò khó với trách nhiệm lớn → Nếu việc tuyển giúp tránh hỏng hóc tốn kém, giá trị với tổ chức có thể vượt phần lương thêm.",
-      "Kết bài: Lương đặc biệt nên để người sử dụng lao động và cổ đông đánh giá; trần, rà soát hay thuế đặc biệt của chính phủ sẽ phạt cả khoản thưởng bảo vệ được lẫn khoản thiếu căn cứ."
+      "Kết bài: Lương đặc biệt nên để người sử dụng lao động và cổ đông đánh giá, vì trần của chính phủ cũng sẽ hạn chế những khoản thưởng phản ánh chuyên môn khan hiếm và giá trị đặc biệt."
      ]
     },
     "view_b_stronger": {
@@ -652415,9 +652415,9 @@
      "pos": "verb phrase",
      "vi": "thu hút sự chú ý",
      "near_synonym": "draw interest",
-     "near_synonym_conditions": "Draw interest nhẹ hơn; attract attention dùng cho mối đe dọa/sự kiện nổi bật.",
-     "example_en": "Threats attract attention.",
-     "example_vi": "Mối đe dọa thu hút sự chú ý.",
+     "near_synonym_conditions": "attract attention = khiến người ta để ý tới; draw/attract interest = khiến người ta quan tâm và muốn tìm hiểu thêm. attract attention là collocation trung tính, không chỉ dùng cho mối đe dọa hay sự kiện nổi bật.",
+     "example_en": "Campaigns like this can attract attention from local media.",
+     "example_vi": "Những chiến dịch như thế này có thể thu hút sự chú ý của truyền thông địa phương.",
      "usage_kind": "in_sentence",
      "source_url": "https://dictionary.cambridge.org/dictionary/english/attention",
      "source_name": "Cambridge Dictionary (UK) — component/lemma headword: attention"

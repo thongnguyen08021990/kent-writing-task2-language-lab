@@ -5145,9 +5145,9 @@
           "pos": "verb phrase",
           "vi": "thu hút sự chú ý",
           "near_synonym": "draw interest",
-          "near_synonym_conditions": "Draw interest nhẹ hơn; attract attention dùng cho mối đe dọa/sự kiện nổi bật.",
-          "example_en": "Threats attract attention.",
-          "example_vi": "Mối đe dọa thu hút sự chú ý.",
+          "near_synonym_conditions": "attract attention = khiến người ta để ý tới; draw/attract interest = khiến người ta quan tâm và muốn tìm hiểu thêm. attract attention là collocation trung tính, không chỉ dùng cho mối đe dọa hay sự kiện nổi bật.",
+          "example_en": "Campaigns like this can attract attention from local media.",
+          "example_vi": "Những chiến dịch như thế này có thể thu hút sự chú ý của truyền thông địa phương.",
           "usage_kind": "in_sentence",
           "source_url": "https://dictionary.cambridge.org/dictionary/english/attention",
           "source_name": "Cambridge Dictionary (UK)"

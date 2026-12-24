@@ -2513,7 +2513,10 @@ if (overlay) {
     // HT-08 layer 4 (Nam): 8 single verbs are genuinely [I/T]
     // (retrain/resign/enrol/harmonise/coordinate/annotate);
     // precise label kept instead of flattening back to 'verb'.
-    'verb [I/T]'])
+    'verb [I/T]',
+    // HT-08 9 blocking (Nam): mainstream singular-usually-the
+    // (B2 de73#10) and retrain [I, T] split (B7 de28#8).
+    'noun [singular, usually the mainstream]', 'verb [I, T]'])
   const exampleViSeen = new Map()
   for (const p of academic12.prompts) {
     const q = p.question
@@ -11068,11 +11071,11 @@ assert.equal(deriveRelation({
       // REOPEN C32/C26: pin exact sau derivation (precedence
       // thực base 21310, pin cũ 21308 làm mutation -1 lọt;
       // derivation C26 lọc cặp chạm nhóm movable mới).
-      || counts40.movableGroups40 !== 5744 // CONFIRM15A+HT08L1 recount exact (5757-14+1)
-      || counts40.precedencePairs40 !== 18976 // CONFIRM11 C25/C26 recount exact (19027-36)
+      || counts40.movableGroups40 !== 5745 // HT08-9B recount exact (5744+1 because-clause de144 movable)
+      || counts40.precedencePairs40 !== 18975 // HT08-9B recount exact (18976-1 movable de144)
       || counts40.recordVocab40 < 7376
-      || counts40.finalForms41 !== 5915 // CONFIRM15A recount exact (5929-14)
-      || counts40.initialForms42 !== 5987 // CONFIRM15A recount exact (6001-14)
+      || counts40.finalForms41 !== 5916 // HT08-9B recount exact (5915+1)
+      || counts40.initialForms42 !== 5988 // HT08-9B recount exact (5987+1)
       || counts40.medialForms42 !== 3657 // CONFIRM15A+HT08L1 recount exact (3675-14-4)
       || counts40.substitutionTests42 < 108
       || counts40.guidedStances42 !== 2
@@ -14851,6 +14854,34 @@ if (overlay) {
     'CONFIRM15A initial purpose stays movable')
   console.log('confirm15A guards: OK', {
     complement: complement15.length, purpose: purpose15.length + 1 })
+}
+
+// HT-08 9 blocking (Nam BAN-SUA-9-BLOCKING-HT08, 24/12/2026):
+// named guards so B1-B9 cannot regress silently.
+{
+  const av9 = readJson('academic-v2.json')
+  const prompt9 = (y, id) => av9.prompts.find(p => p.year === y && p.id === id)
+  const vocab9 = (y, id, n) => prompt9(y, id).tab2_vocabulary[n - 1]
+  const concl9 = prompt9(2026, 'de144').stances.view_a_stronger.slots
+    .find(s => s.slot === 'conclusion')
+  assert(!/review or special tax/.test(concl9.en)
+    && /government cap would also restrict rewards/.test(concl9.en),
+    'HT08 B1 de144 conclusion cap-only scope')
+  assert.equal(vocab9(2025, 'de73', 10).pos,
+    'noun [singular, usually the mainstream]', 'HT08 B2 mainstream pos')
+  assert(/Không phân biệt hai cụm bằng quy mô/.test(
+    vocab9(2025, 'de14', 4).near_synonym_conditions), 'HT08 B3 food security cond')
+  assert(/không thay hai thuật ngữ cho nhau/.test(
+    vocab9(2025, 'de16', 6).near_synonym_conditions), 'HT08 B4 cross/intercultural cond')
+  assert(!/bền vững/.test(vocab9(2026, 'de91', 7).vi), 'HT08 B5 viable gloss')
+  assert(/không hàm ý họ thích vì cùng một lý do/.test(
+    vocab9(2026, 'de99', 8).near_synonym_conditions), 'HT08 B6 shared preference cond')
+  assert.equal(vocab9(2026, 'de28', 8).pos, 'verb [I, T]', 'HT08 B7 retrain pos')
+  assert(/collocation trung tính/.test(
+    vocab9(2026, 'de147', 9).near_synonym_conditions), 'HT08 B8 attract attention cond')
+  assert(/ISO 31000/.test(
+    vocab9(2026, 'de29', 7).near_synonym_conditions), 'HT08 B9 risk assessment cond')
+  console.log('ht08-9blocking guards: OK', { items: 9 })
 }
 
 for (const message of warnings.slice(0, 20)) console.log('warning:', message)

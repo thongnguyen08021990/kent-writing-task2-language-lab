@@ -5882,12 +5882,12 @@
     {
      "term": "mainstream",
      "ipa_br": "/ˈmeɪnstriːm/",
-     "pos": "noun/adjective",
+     "pos": "noun [singular, usually the mainstream]",
      "vi": "dòng chính, xu hướng chủ đạo",
      "near_synonym": "conventional",
      "near_synonym_conditions": "Conventional là theo lệ thường; mainstream là được đa số chấp nhận/phổ biến.",
-     "example_en": "Movements differ from the mainstream.",
-     "example_vi": "Các phong trào khác với dòng chính.",
+     "example_en": "Some movements remain outside the mainstream.",
+     "example_vi": "Một số phong trào nằm ngoài dòng chính.",
      "usage_kind": "in_sentence",
      "source_url": "https://dictionary.cambridge.org/dictionary/english/mainstream",
      "source_name": "Cambridge Dictionary (UK)"

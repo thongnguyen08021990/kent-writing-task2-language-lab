@@ -13590,15 +13590,15 @@ export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 // học viên mất bài đổi vị trí/ràng buộc thứ tự và mục từ trong
 // câu mà không có banner/thử lại. counts khai các trường này
 // cao hơn thì overlay phải đạt số đã khai (max hai nguồn).
-export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 5744 // CONFIRM15A recount exact (5757 -> 5743 gỡ movable 14 bổ ngữ nguyên mẫu bắt buộc)
-export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 18976 // CONFIRM11 C25/C26 recount exact (19027 -> 18991; precedence counted AFTER derivation); -1 mutation must reject
+export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 5745 // HT08-9B recount exact (5744+1 because-clause de144 movable)
+export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 18975 // HT08-9B recount exact (18976-1); -1 mutation must reject
 export const EXPECTED_OVERLAY_RECORD_VOCAB = 7376 // REOPEN integrator recount exact on synced data (de86 EN rewrite net +5 in-sentence vocab occurrences)
 // Round 41 (F): dạng final của movable variants cũng là hợp đồng
 // đếm — tước toàn bộ variants.*.final vẫn đủ nhóm movable/chunks
 // nên từng được nhận là overlay nguyên vẹn, học viên mất dạng cuối
 // câu của mọi adjunct. Ngưỡng recount trên dữ liệu đã sync
 // round-41 (derivation while-block/once/rather-than + sync).
-export const EXPECTED_OVERLAY_FINAL_FORMS = 5915 // CONFIRM15A recount exact (5929 -> 5915)
+export const EXPECTED_OVERLAY_FINAL_FORMS = 5916 // HT08-9B recount exact (5915+1)
 // Round 42 (F): dạng initial/medial của movable variants và
 // nearSynonym.substitutionTest cũng là hợp đồng đếm như final —
 // tước một dạng (hoặc toàn bộ lớp) vẫn đủ nhóm movable/vocab nên
@@ -13606,7 +13606,7 @@ export const EXPECTED_OVERLAY_FINAL_FORMS = 5915 // CONFIRM15A recount exact (59
 // giữa câu của adjunct hoặc bài kiểm tra thay thế từ gần nghĩa.
 // Ngưỡng recount trên base đóng băng 01bf6a0 (integrator recount
 // lại sau khi data slices hạ cánh).
-export const EXPECTED_OVERLAY_INITIAL_FORMS = 5987 // CONFIRM15A recount exact (6001 -> 5987)
+export const EXPECTED_OVERLAY_INITIAL_FORMS = 5988 // HT08-9B recount exact (5987+1)
 export const EXPECTED_OVERLAY_MEDIAL_FORMS = 3657 // CONFIRM15A recount exact (3675 -> 3661)
 export const EXPECTED_OVERLAY_SUBSTITUTION_TESTS = 108 // round-42 recount: topic vocab 33 + topicVocab 7 + record vocab 68, guided 0
 export const EXPECTED_OVERLAY_GUIDED_STANCES = 2 // 2026/de1 guided-positive + guided-negative
