@@ -4,6 +4,52 @@ Branch: `fix/language-lab-academic-v2` (Owner confirmed). Base commit `db5ccee`.
 Rounds 7–32 were pushed to the PR #1 branch as `cffbdca`, round 33 as `475352d`, round 34 as `7d275c5`, round 35 as `a546f47` and round 36 as `de22bb0`, round 37 as `80354c4`, round 38 as `bcbe3e3`, round 39 as `2813cae`, round 40 as `024cf88`, round 41 as `01bf6a0`; round 42 (hand-edit + sync + JS + integrator, class-closure base) pushed as `a1362dc`; class closure (39 frozen classes, five slices + integrator) was pushed as `3eb747f`; reopen-classes integration (final samples A–F) was pushed as `00b4d0c`; reopen2 integration (confirmation samples reopened C03/C11, C18/C19, C21, C22, C25–C27, C31–C33) was pushed as `2f9aaee`; reopen3 integration (confirmation2 samples reopened C18–C20, C22, C23, C25–C29, C32) was pushed as `be07042`; reopen4 integration (confirmation3 samples reopened C18–C22, C25–C28, C32) was pushed as `24cf57c`; reopen5 integration (confirmation4 samples reopened C22, C28, C32) was pushed as `3e375f4`; reopen6 integration (confirmation5 samples reopened C22, C18/C19, C28) was pushed as `b88af31`; reopen7 integration (confirmation6 samples reopened C18/C19, C25/C26, C28, C31) was pushed as `7856db5`; reopen8 integration (confirmation7 samples reopened C18, C24, C28) was pushed as `87bb821`; confirm9fix integration (confirmation9 samples reopened C18, C24, C25, C28, plus C25+59 to-infinitive scan) was pushed as `f9d1b10`; confirm10fix integration (confirmation10 samples reopened C18, C24, C25/C26, C28) was pushed as `4b9afdd`; confirm11fix integration (confirmation11 samples reopened C15, C18, C22, C24, C25/C26/C27) was pushed as `b1a2823`; confirm12fix integration (confirmation12 samples reopened C01/C08/C11, C25, plus integrator C25 extension) was pushed as `70eef50`; confirm13fix integration (confirmation13 samples reopened C18, C25) was pushed as `1c78feb`; confirm14fix integration (confirmation14 samples reopened C18, C25, C27, plus both fullread residuals) is committed and pushed to the same PR #1 branch in this commit; no merge to main, no deploy.
 
 
+## HT-06 final integration shape A + B (2026-12-24 night, base `44e37d2`)
+
+Shape A (Poet A01-A13 signature-locked + Bright CONFIRM15 rule
+extended to prepositional_phrase to-V with base-verb gate, 13 ID,
+overlap de68-2025 refuse deduped, pending pin 13 -> 0): render-diff
+vs HEAD over 8,588 parts = 27 role diffs = 26 complement (incl.
+de148-2026 adverbial "create reasons for existing customers | to
+buy again", de33-2025 "asks | to be obeyed", de29-2025 "may be
+encouraged | to progress" caught by integrator diff beyond the
+briefed 26, hand-read true) + 1 adverbial (de91-2025 "just to
+reach a pharmacy", true purpose, not complement); movable diffs
+vs HEAD 0, all 27 not movable; remaining raw PP to-V chunks
+hand-scanned true prepositional. Guards: final-A PP-render 8
+complement + 3 true PP, finalfixA corpus 13 + 13 + 1 = 27.
+
+Shape B (Nam patch `.finalfix-nam-b.patch`, applied with one hunk
+hand-placed after shape A in `deriveMovableAdjunctsUncached`,
+signatures disjoint): 4 tight gerund-subject/main-clause relabels
+de71-2025 (concession + main), de79-2025 (PP scope + subject),
+de85-2026 intro1 (subject), de113-2026 (subject, movable removed)
++ de66-2025 split PP/subject (precedence +1, `checkAssemblyOrder`
+accepts raw original ids and derived c1b order, rejects
+subject-before-PP) + de35-2026 x3 complement -> main_clause.
+Negatives unchanged: 4 fixtures / 6 corpus copies (de85 result,
+de102 Working x2/Banning, de22 Living x2). Guards:
+finalfix-nam-b fixtures 6, negatives 4, corpus counts exact
+(de71/de79/de85intro/de113/de66 x1, de35 x3).
+
+Pins cross-checked A vs B, recount exact, no threshold loosened:
+movable 5745 (A diff 0) - 2 (B de71/de113) = 5743, precedence
+18975 + 1 (de66 split) = 18976, forms 5916/5988/3657 - 2 each =
+5914/5986/3655, assembly parts 8588. `node check.js` exit 0 read
+to end of log (621 lines, `check.js: OK`; finalfixA total27,
+finalfix-nam-b OK, C32 mutations 42/42 in-check). UI QA
+`node qa/ui-qa.mjs` exit 0 at 390/1440 (no overflow, console
+clean, tab3 exercise + de108/de113 pairing + guided + bad-hash
+OK; screenshots byte-identical, only `qa/ui-qa-report.json`
+refreshed). Mutation spot: pin -1 movable/precedence/final/
+initial/medial 5/5 rejected by `isUsableOverlay` (baseline true);
+shape A refuse complement/not-movable and shape B de113
+subject/not-movable + de66 order mutations correct. Committed
+and pushed to PR #1 branch `fix/language-lab-academic-v2` in
+this commit; NOT merged/deployed. Bright final sample still
+gates any complete/merge-ready claim; merge/deploy needs
+separate Owner approval.
+
 ## Confirm15fix + HT-08 integration (2026-12-24 evening, base `0128869`)
 
 Bright confirm15: 3 blocking / 17 minor / 64 clean. Slice A: 202 adverbial to-V candidates hand-read, 179 obligatory complements relabelled + movable removed (14 groups), 23 true purpose kept, guards 15 complement + 9 purpose. Slice B: corpus scan designed/intended/meant/supposed-to-V and analogues, 1 blocking (de38-2025 consequence) rewritten source-only. Nam HT-08: Tab1 630 stances/140 candidates, Tab2 3240 records (candidates 434/652/251), 26 confirmed new integrated (9 conclusions, 7 cond, 10 gloss/POS/example). Check exit 0 read to end, UI QA 390/1440 exit 0, pins recount exact (movable 5744, precedence 18976, forms 5915+5987+3657, parts 8588, frame slots 23638). Open: BAN-SUA-9-BLOCKING-HT08.md not received; Bright final sample gates. Not merged/deployed.

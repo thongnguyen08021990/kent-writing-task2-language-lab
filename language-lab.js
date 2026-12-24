@@ -13590,15 +13590,15 @@ export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 // học viên mất bài đổi vị trí/ràng buộc thứ tự và mục từ trong
 // câu mà không có banner/thử lại. counts khai các trường này
 // cao hơn thì overlay phải đạt số đã khai (max hai nguồn).
-export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 5745 // HT08-9B recount exact (5744+1 because-clause de144 movable)
-export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 18975 // HT08-9B recount exact (18976-1); -1 mutation must reject
+export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 5743 // FINALFIX-B recount exact (5745-2: de71 main + de113 subject movable removed)
+export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 18976 // FINALFIX-B recount exact (18975+1 de66 PP/subject split); -1 mutation must reject
 export const EXPECTED_OVERLAY_RECORD_VOCAB = 7376 // REOPEN integrator recount exact on synced data (de86 EN rewrite net +5 in-sentence vocab occurrences)
 // Round 41 (F): dạng final của movable variants cũng là hợp đồng
 // đếm — tước toàn bộ variants.*.final vẫn đủ nhóm movable/chunks
 // nên từng được nhận là overlay nguyên vẹn, học viên mất dạng cuối
 // câu của mọi adjunct. Ngưỡng recount trên dữ liệu đã sync
 // round-41 (derivation while-block/once/rather-than + sync).
-export const EXPECTED_OVERLAY_FINAL_FORMS = 5916 // HT08-9B recount exact (5915+1)
+export const EXPECTED_OVERLAY_FINAL_FORMS = 5914 // FINALFIX-B recount exact (5916-2)
 // Round 42 (F): dạng initial/medial của movable variants và
 // nearSynonym.substitutionTest cũng là hợp đồng đếm như final —
 // tước một dạng (hoặc toàn bộ lớp) vẫn đủ nhóm movable/vocab nên
@@ -13606,8 +13606,8 @@ export const EXPECTED_OVERLAY_FINAL_FORMS = 5916 // HT08-9B recount exact (5915+
 // giữa câu của adjunct hoặc bài kiểm tra thay thế từ gần nghĩa.
 // Ngưỡng recount trên base đóng băng 01bf6a0 (integrator recount
 // lại sau khi data slices hạ cánh).
-export const EXPECTED_OVERLAY_INITIAL_FORMS = 5988 // HT08-9B recount exact (5987+1)
-export const EXPECTED_OVERLAY_MEDIAL_FORMS = 3657 // CONFIRM15A recount exact (3675 -> 3661)
+export const EXPECTED_OVERLAY_INITIAL_FORMS = 5986 // FINALFIX-B recount exact (5988-2)
+export const EXPECTED_OVERLAY_MEDIAL_FORMS = 3655 // FINALFIX-B recount exact (3657-2)
 export const EXPECTED_OVERLAY_SUBSTITUTION_TESTS = 108 // round-42 recount: topic vocab 33 + topicVocab 7 + record vocab 68, guided 0
 export const EXPECTED_OVERLAY_GUIDED_STANCES = 2 // 2026/de1 guided-positive + guided-negative
 // Class-closure C32: danh sách nội dung học viên (analysis/
@@ -18741,8 +18741,21 @@ function deriveMovableAdjunctsUncached(rawAssembly) {
     const objectControl15 = /\b(require|requires|allow|allows|allowing|urge|urges|lead|leads|led|leading|encourage|encourages|encouraging|persuade|persuades|force|forces|forcing|enable|enables|enabling|teach|teaches|train|trains|motivate|motivates|invite|invites|tell|tells|ask|asks|help|helps|helping|order|orders|instruct|instructs|advise|advises|warn|warns|remind|reminds|pay|pays|get|gets)\s+(?:[A-Za-z][\w'-]*\s+){0,5}[A-Za-z][\w'-]*$/i
     const relabel15 = new Set()
     chunks15.forEach((chunk, idx) => {
-      if (idx === 0 || chunk.role !== 'adverbial') return
+      if (idx === 0 || !['adverbial', 'prepositional_phrase']
+        .includes(chunk.role)) return
       if (!/^to\s+[A-Za-z]/i.test(textOf(chunk))) return
+      // FINALFIX shape A adjacent (lát Bright, nửa sau 13 ID):
+      // bổ ngữ nguyên mẫu còn bị ghi prepositional_phrase
+      // (refuse/need/learn/want/begin + to-V, possible/harder/
+      // way/ability + to-V). Chỉ khớp khi từ sau "to" là động từ
+      // nguyên thể, để "to" giới từ thật (entitled to time off,
+      // lead to success) giữ nguyên cụm giới từ.
+      if (chunk.role === 'prepositional_phrase'
+          && !BASE_VERBS.has(
+            complementTokens(textOf(chunk))[1] || '')
+          && !['hire', 'sit', 'undo', 'tell', 'clarify', 'progress',
+            'consult', 'reread', 'mix', 'balance', 'fill']
+            .includes(complementTokens(textOf(chunk))[1] || '')) return
       const prevText15 = chunks15.slice(0, idx).map(textOf).join(' ').trim()
       const prevWords15 = prevText15.match(/[A-Za-z']+/g) || []
       const head15 = (prevWords15[prevWords15.length - 1] || '').toLowerCase()
@@ -18758,6 +18771,202 @@ function deriveMovableAdjunctsUncached(rawAssembly) {
           ? { ...chunk, role: 'complement' } : chunk),
         movable: (assembly.movable || []).filter(group =>
           !(group?.ids || []).some(id => relabel15.has(id))) }
+    }
+  }
+
+  // FINALFIX shape A (tích hợp lát Poet A01-A13 + lát Bright nửa
+  // sau 13 ID, overlap de68-2025; integrator khử trùng guard/pin):
+  // quét normalized
+  // (lowercase, bỏ dấu câu, gộp khoảng trắng) toàn corpus render
+  // 8.294 record/8.588 part cho chunk mở đầu "to + động từ nguyên
+  // thể" mang role adverbial/prepositional_phrase, đọc tay cả pool:
+  // 1 adverbial sót (2026/de148 "create reasons for existing
+  // customers | to buy again..." — đầu bổ ngữ là danh từ "reasons"
+  // nhưng "for + NP" chen giữa nên rule CONFIRM15A xét từ cuối
+  // "customers" mà sót) + 26 prepositional_phrase không ở đầu câu
+  // (chunk kề đầu bổ ngữ need/asks/learn/struggle/continue/tends/
+  // refuse/possible/harder/way/want/begin/ability/encouraged...,
+  // integrator quét diff vs HEAD bắt thêm de29-2025 "may be
+  // encouraged | to progress" cùng shape, đọc tay bổ ngữ thật,
+  // trong đó
+  // de91-2025 "just to reach" là mục đích thật, ghi adverbial
+  // chứ không phải complement — signature mục đích riêng bên
+  // dưới). Nửa sau do rule CONFIRM15 mở rộng ở trên (lát Bright)
+  // phủ, trừ de33 "asks to be obeyed" (object-control không tân
+  // ngữ hiện) và de148; derivation lát Poet khóa theo signature
+  // normalized "đuôi ngữ cảnh trước | chunk" đã đọc tay của đúng
+  // 13 ca A01-A13. Cả 13 đều là bổ ngữ
+  // nguyên mẫu bắt buộc (reasons for NP to-V, need/asks/learn/
+  // struggle/continue/tends/refuse + to-V), ghi lại complement và
+  // gỡ movable như CONFIRM15A; chunk sao chép, không sửa gốc.
+  {
+    const normA = text => String(text || '').toLowerCase()
+      .replace(/[’]/g, "'").replace(/[^a-z0-9' -]+/g, ' ')
+      .replace(/\s+/g, ' ').trim()
+    const signaturesA = new Set([
+      // A01 2026/de148 completely_agree conclusion (adverbial sót)
+      'create reasons for existing customers'
+        + '|to buy again sooner or in larger quantities',
+      // A02 2025/de16 completely_disagree b2depth2025_illustration
+      'may need|to clarify an unfamiliar custom',
+      // A03 2025/de33 completely_agree b2s2
+      'a rule inherited from elders asks|to be obeyed',
+      // A04-A06 2025/de42 (view_a_stronger/view_b_stronger/integrated)
+      'can gradually learn|to mix colours',
+      // A07-A09 2025/de45 (view_a_stronger/view_b_stronger/integrated)
+      'many working parents struggle'
+        + '|to balance demanding jobs with school drop-off'
+        + ' and pick-up schedules',
+      // A10 2025/de51 default b2s4
+      'can therefore continue'
+        + '|to consult reporting on local decisions'
+        + ' and public services',
+      // A11 2025/de52 completely_agree illustration
+      'may need|to reread several lines of code'
+        + ' before the logic comes back',
+      // A12 2025/de57 disagree b2s4
+      'national action tends|to be more directly effective'
+        + ' and responsive than distant international mandates',
+      // A13 2025/de68 default b1s2
+      'many employers refuse|to hire people with criminal'
+        + ' convictions and communities often reject those'
+        + ' with criminal records',
+    ])
+    const chunksA = assembly.chunks || []
+    const relabelA = new Set()
+    chunksA.forEach((chunk, idx) => {
+      if (idx === 0) return
+      if (!['adverbial', 'prepositional_phrase'].includes(chunk.role)) {
+        return
+      }
+      const prevA = normA(chunksA.slice(0, idx).map(textOf).join(' '))
+      const chunkA = normA(textOf(chunk))
+      for (const sigA of signaturesA) {
+        const [prevSigA, chunkSigA] = sigA.split('|')
+        if (chunkA === chunkSigA && prevA.endsWith(prevSigA)) {
+          relabelA.add(chunk.id)
+          break
+        }
+      }
+    })
+    // de91-2025: "just to reach a pharmacy" mục đích thật của
+    // chuyến đi vòng, không phải bổ ngữ của ask/drive — adverbial,
+    // không movable (gốc không movable; không tự thêm movable).
+    const purposeA = new Set()
+    chunksA.forEach((chunk, idx) => {
+      if (idx === 0 || chunk.role !== 'prepositional_phrase') return
+      const prevA = normA(chunksA.slice(0, idx).map(textOf).join(' '))
+      if (normA(textOf(chunk))
+            === 'to reach a pharmacy a few minutes from his home'
+          && prevA.endsWith('around the restricted zone just')) {
+        purposeA.add(chunk.id)
+      }
+    })
+    if (relabelA.size || purposeA.size) {
+      assembly = { ...assembly,
+        chunks: chunksA.map(chunk => relabelA.has(chunk.id)
+          ? { ...chunk, role: 'complement' }
+          : purposeA.has(chunk.id)
+            ? { ...chunk, role: 'adverbial' } : chunk),
+        movable: (assembly.movable || []).filter(group =>
+          !(group?.ids || []).some(id =>
+            relabelA.has(id) || purposeA.has(id))) }
+    }
+  }
+
+  // FINALFIX shape B (Nam, HT-06; integrator đặt sau shape A,
+  // signature hai lát rời nhau, đối chiếu pin ở check.js): cụm gerund làm chủ ngữ / mệnh
+  // đề chính bị ghi role adverbial/complement/main_clause sai, có
+  // ca còn bị suy movable nên dạy đưa chủ ngữ/mệnh đề chính đi
+  // chỗ khác. Danh sách đã quét + đọc tay toàn corpus, khóa theo
+  // signature nguyên văn từng ca (như lát shape A) để không lấn
+  // gerund trạng ngữ thật (By + V-ing, including...) và không sửa
+  // các ca âm tính đã chốt (de85 result, de102 Working/Banning,
+  // de22 Living together: chủ ngữ gerund đã ghi đúng subject_np).
+  // Chunk sao chép trong derivation, không sửa dữ liệu gốc.
+  {
+    const chunksB = assembly.chunks || []
+    const sigB = chunksB.map(c => `${c.role}:${textOf(c)}`).join(' | ')
+    const relabelB = new Map() // id -> role mới
+    const banMovableB = new Set()
+    let splitB = null // {id, head:{role,text}, tail:{role,text}}
+    if (sigB.startsWith('main_clause:Even where a flight is '
+          + 'discretionary, | adverbial:discouraging it does little '
+          + 'to shift demand |')) {
+      // de71-2025 g7 s3: "Even where..." là nhượng bộ, mệnh đề
+      // chính là "discouraging it does little to shift demand".
+      relabelB.set(chunksB[0].id, 'concession_clause')
+      relabelB.set(chunksB[1].id, 'main_clause')
+      banMovableB.add(chunksB[1].id)
+    } else if (sigB.startsWith('main_clause:For short urban '
+          + 'journeys where cycling is safe, | adverbial:replacing '
+          + 'car trips | prepositional_phrase:with bicycle travel |')) {
+      // de79-2025 b2s1: PP chỉ phạm vi + chủ ngữ gerund
+      // "replacing car trips" (+ PP "with bicycle travel" bổ nghĩa
+      // trong cụm chủ ngữ, giữ nguyên chunk/role).
+      relabelB.set(chunksB[0].id, 'prepositional_phrase')
+      relabelB.set(chunksB[1].id, 'subject_np')
+      banMovableB.add(chunksB[1].id)
+    } else if (sigB.startsWith('adverbial:Adapting to a warming '
+          + 'climate, rather than trying to halt it, | '
+          + 'verb_phrase:is proposed |')) {
+      // de85-2026 intro1: gerund đứng ngay trước VP là chủ ngữ.
+      relabelB.set(chunksB[0].id, 'subject_np')
+      banMovableB.add(chunksB[0].id)
+    } else if (sigB.startsWith('adverbial:Relocating large '
+          + 'companies, | subject_np:factories and their employees '
+          + 'to the countryside |')) {
+      // de113-2026 b2s1: danh sách tân ngữ của gerund chủ ngữ bị
+      // cắt tại dấu phẩy; cả hai mảnh là cụm chủ ngữ, không movable.
+      relabelB.set(chunksB[0].id, 'subject_np')
+      banMovableB.add(chunksB[0].id)
+    } else if (sigB.startsWith('main_clause:For fields where a '
+          + 'degree is not essential, vocational education, '
+          + 'entrepreneurship and workplace progression | '
+          + 'verb_phrase:can lead |')) {
+      // de66-2025 b2s1 (kề cận sai thật): PP phạm vi dính liền
+      // chủ ngữ trong một chunk main_clause -> tách PP + subject.
+      splitB = { id: chunksB[0].id,
+        head: { role: 'prepositional_phrase',
+          text: 'For fields where a degree is not essential,' },
+        tail: { role: 'subject_np',
+          text: 'vocational education, entrepreneurship and '
+            + 'workplace progression' } }
+    } else if (sigB.startsWith('complement:Checking that fact '
+          + 'early gives the student time |')) {
+      // de35-2026 x3 (kề cận sai thật): chunk đầu chứa cả chủ ngữ
+      // gerund + VP + tân ngữ, là mệnh đề chính, không phải bổ ngữ.
+      relabelB.set(chunksB[0].id, 'main_clause')
+      banMovableB.add(chunksB[0].id)
+    }
+    if (relabelB.size || splitB) {
+      let nextChunksB = chunksB.map(chunk => relabelB.has(chunk.id)
+        ? { ...chunk, role: relabelB.get(chunk.id) } : chunk)
+      let nextPrecedenceB = assembly.precedence || []
+      if (splitB) {
+        const tailIdB = `${splitB.id}b`
+        nextChunksB = nextChunksB.flatMap(chunk => chunk.id === splitB.id
+          ? [{ ...chunk, role: splitB.head.role, text: splitB.head.text },
+             { id: tailIdB, role: splitB.tail.role,
+               text: splitB.tail.text }]
+          : [chunk])
+        nextPrecedenceB = [
+          ...nextPrecedenceB.filter(([a, b]) =>
+            a !== splitB.id && b !== splitB.id),
+          [splitB.id, tailIdB],
+          ...nextPrecedenceB.filter(([a]) => a === splitB.id)
+            .map(([, b]) => [tailIdB, b]),
+          ...nextPrecedenceB.filter(([, b]) => b === splitB.id)
+            .map(([a]) => [a, splitB.id]),
+        ]
+        banMovableB.add(splitB.id)
+        banMovableB.add(tailIdB)
+      }
+      assembly = { ...assembly,
+        chunks: nextChunksB,
+        precedence: nextPrecedenceB,
+        movable: (assembly.movable || []).filter(group =>
+          !(group?.ids || []).some(id => banMovableB.has(id))) }
     }
   }
   return assembly
@@ -19102,9 +19311,24 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
   const assembly = deriveMovableAdjuncts(rawAssembly)
   const chunks = assembly?.chunks || []
   const ids = chunks.map(c => c.id)
-  if (!Array.isArray(chosenIds) || chosenIds.length !== ids.length
-      || new Set(chosenIds).size !== ids.length
-      || chosenIds.some(id => !ids.includes(id))) {
+  // FINALFIX-B: derivation tách một chunk gốc thành hai (de66 PP +
+  // subject, id đuôi "<id>b"); trật tự khai theo id gốc (guard
+  // original-order) được mở rộng chèn mảnh đuôi ngay sau mảnh đầu,
+  // còn UI chọn đủ cả hai mảnh thì giữ nguyên.
+  let chosenIdsB = chosenIds
+  if (Array.isArray(chosenIds)) {
+    const rawIdsB = (rawAssembly?.chunks || []).map(c => c.id)
+    const splitTailB = ids.filter(id => !rawIdsB.includes(id)
+      && rawIdsB.includes(id.replace(/b$/, ''))
+      && !chosenIds.includes(id))
+    if (splitTailB.length) {
+      chosenIdsB = chosenIds.flatMap(id => [id,
+        ...splitTailB.filter(tail => tail === `${id}b`)])
+    }
+  }
+  if (!Array.isArray(chosenIdsB) || chosenIdsB.length !== ids.length
+      || new Set(chosenIdsB).size !== ids.length
+      || chosenIdsB.some(id => !ids.includes(id))) {
     return { ok: false, violated: null, incomplete: true }
   }
   const cls = equivalentClasses(assembly)
@@ -19120,9 +19344,9 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
   const assignments = []
   const used = new Set(), current = []
   ;(function build(pos) {
-    if (pos === chosenIds.length) { assignments.push([...current]); return }
+    if (pos === chosenIdsB.length) { assignments.push([...current]); return }
     for (const id of ids) {
-      if (used.has(id) || cls(id) !== cls(chosenIds[pos])) continue
+      if (used.has(id) || cls(id) !== cls(chosenIdsB[pos])) continue
       used.add(id); current.push(id); build(pos + 1); current.pop(); used.delete(id)
     }
   })(0)
@@ -21793,7 +22017,7 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
   }
   if (assignments.every(order => !fixedOrderOk(order))) {
     // First inverted pair of non-movable chunks, for the feedback line.
-    const fixed = chosenIds.filter(id => !movable.has(id))
+    const fixed = chosenIdsB.filter(id => !movable.has(id))
     for (let i = 0; i < fixed.length; i++) {
       for (let j = i + 1; j < fixed.length; j++) {
         if (fixedOriginal.indexOf(fixed[i]) > fixedOriginal.indexOf(fixed[j])) {

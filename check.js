@@ -11071,12 +11071,12 @@ assert.equal(deriveRelation({
       // REOPEN C32/C26: pin exact sau derivation (precedence
       // thực base 21310, pin cũ 21308 làm mutation -1 lọt;
       // derivation C26 lọc cặp chạm nhóm movable mới).
-      || counts40.movableGroups40 !== 5745 // HT08-9B recount exact (5744+1 because-clause de144 movable)
-      || counts40.precedencePairs40 !== 18975 // HT08-9B recount exact (18976-1 movable de144)
+      || counts40.movableGroups40 !== 5743 // FINALFIX-B recount exact (5745-2 de71/de113)
+      || counts40.precedencePairs40 !== 18976 // FINALFIX-B recount exact (18975+1 de66 split)
       || counts40.recordVocab40 < 7376
-      || counts40.finalForms41 !== 5916 // HT08-9B recount exact (5915+1)
-      || counts40.initialForms42 !== 5988 // HT08-9B recount exact (5987+1)
-      || counts40.medialForms42 !== 3657 // CONFIRM15A+HT08L1 recount exact (3675-14-4)
+      || counts40.finalForms41 !== 5914 // FINALFIX-B recount exact (5916-2)
+      || counts40.initialForms42 !== 5986 // FINALFIX-B recount exact (5988-2)
+      || counts40.medialForms42 !== 3655 // FINALFIX-B recount exact (3657-2)
       || counts40.substitutionTests42 < 108
       || counts40.guidedStances42 !== 2
       || counts40.severedCoord41 !== 0
@@ -14852,8 +14852,226 @@ if (overlay) {
     'CONFIRM15A initial purpose stays adverbial')
   assert((initial15.movable || []).some(g => (g.ids || []).includes('c1')),
     'CONFIRM15A initial purpose stays movable')
+  // FINALFIX shape A adjacent: bổ ngữ nguyên mẫu bị ghi
+  // prepositional_phrase (lát Bright 13 ID; refuse đã có ở guard
+  // lát Poet bên dưới nên khử trùng tại đây) phải render
+  // complement; "to" giới từ thật giữ prepositional_phrase.
+  const asmPP = (prev, target) => deriveMovableAdjuncts({
+    chunks: [
+      { id: 'c1', role: 'main_clause', text: prev },
+      { id: 'c2', role: 'prepositional_phrase', text: target },
+      { id: 'c3', role: 'adverbial', text: 'in practice.' },
+    ],
+    precedence: [['c1', 'c2'], ['c2', 'c3']],
+    movable: [{ ids: ['c2'], variants: { c2: {
+      initial: `${target.charAt(0).toUpperCase()}${target.slice(1).replace(/[.,]$/, '')},`,
+      final: target.replace(/[.,]$/, ''),
+    } } }],
+    equivalent: [],
+  })
+  const ppComplement = [
+    ['An operator may need', 'to check equipment under pressure.'],
+    ['A teenager may learn', 'to focus on one movement at a time.'],
+    ['People often want', 'to look younger.'],
+    ['Several ordinary tasks can begin', 'to fill most of the day.'],
+    ['It will be possible', 'to sit down and eat it.'],
+    ['Increasing fuel prices is the best way',
+      "to tackle the world's environmental problems."],
+    ['It preserves the ability', 'to tell local stories.'],
+    ['Harm that is much harder', 'to undo than a missed opportunity.'],
+  ]
+  for (const [prev, target] of ppComplement) {
+    assert.equal(role15(asmPP(prev, target)), 'complement',
+      `FINAL-A PP-render complement role: ${prev} | ${target}`)
+    assert.equal(movable15(asmPP(prev, target)), false,
+      `FINAL-A PP-render complement not movable: ${prev} | ${target}`)
+  }
+  const ppTrue = [
+    ['Parents should be entitled', 'to time off work.'],
+    ['This can lead', 'to success just as reliably.'],
+    ['Workers may return', 'to crime out of desperation.'],
+  ]
+  for (const [prev, target] of ppTrue) {
+    assert.equal(role15(asmPP(prev, target)), 'prepositional_phrase',
+      `FINAL-A true PP stays PP: ${prev} | ${target}`)
+  }
+  console.log('final-A PP-render guards: OK', {
+    complement: ppComplement.length, truePP: ppTrue.length })
   console.log('confirm15A guards: OK', {
     complement: complement15.length, purpose: purpose15.length + 1 })
+}
+
+// FINALFIX shape A guards (tích hợp lát Poet A01-A13 + lát Bright
+// nửa sau 13 ID, overlap de68-2025 refuse; integrator khử trùng
+// guard/pin pending): bổ ngữ nguyên mẫu bắt buộc từng ghi
+// adverbial (de148-2026 sót) hoặc prepositional_phrase kề đầu bổ
+// ngữ phải render complement và không movable; de91-2025 "just
+// to reach" mục đích thật render adverbial, không complement,
+// không movable; mục đích đầu câu và to giới từ + NP giữ nguyên.
+// Corpus guard quét normalized toàn bộ academic-v2: đúng 27 ca =
+// 26 complement (13 lát Poet + 13 lát Bright ngoài overlap, gồm
+// de29-2025 "encouraged to progress" integrator bắt bằng diff
+// render vs HEAD) + 1 adverbial de91, pending 0.
+{
+  const normFA = text => String(text || '').toLowerCase()
+    .replace(/[’]/g, "'").replace(/[^a-z0-9' -]+/g, ' ')
+    .replace(/\s+/g, ' ').trim()
+  const asmFA = (prev, target, role = 'prepositional_phrase') =>
+    deriveMovableAdjuncts({
+      chunks: [
+        { id: 'c1', role: 'main_clause', text: prev },
+        { id: 'c2', role, text: target },
+        { id: 'c3', role: 'adverbial', text: 'in practice.' },
+      ],
+      precedence: [['c1', 'c2'], ['c2', 'c3']],
+      movable: [{ ids: ['c2'], variants: { c2: {
+        initial: `${target.charAt(0).toUpperCase()}${target.slice(1).replace(/[.,]$/, '')},`,
+        final: target.replace(/[.,]$/, ''),
+      } } }],
+      equivalent: [],
+    })
+  const roleFA = part => part.chunks.find(c => c.id === 'c2').role
+  const movableFA = part => (part.movable || [])
+    .some(g => (g.ids || []).includes('c2'))
+  // 9 signature duy nhất phủ 13 ca (de42 x3, de45 x3).
+  const fixedFA = [
+    ['Campaigns can make a working product feel inadequate or '
+      + 'create reasons for existing customers',
+      'to buy again sooner or in larger quantities.', 'adverbial'],
+    ['For example, during a homestay, a student may need',
+      'to clarify an unfamiliar custom'],
+    ['A rule inherited from elders asks', 'to be obeyed'],
+    ['For example, a retired shop worker who practises painting '
+      + 'every weekend can gradually learn', 'to mix colours'],
+    ['Many working parents struggle',
+      'to balance demanding jobs with school drop-off and '
+      + 'pick-up schedules,'],
+    ['Readers who cannot afford a recurring fee can therefore '
+      + 'continue',
+      'to consult reporting on local decisions and public services.'],
+    ['For instance, a programmer interrupted by a message halfway '
+      + 'through a difficult problem may need',
+      'to reread several lines of code before the logic comes back.'],
+    ['National action tends',
+      'to be more directly effective and responsive than distant '
+      + 'international mandates.'],
+    ['Many employers refuse',
+      'to hire people with criminal convictions, and communities '
+      + 'often reject those with criminal records,'],
+  ]
+  for (const [prev, target, role] of fixedFA) {
+    const part = asmFA(prev, target, role)
+    assert.equal(roleFA(part), 'complement',
+      `FINALFIX-A complement role: ${prev} | ${target}`)
+    assert.equal(movableFA(part), false,
+      `FINALFIX-A complement not movable: ${prev} | ${target}`)
+  }
+  // Âm tính: to giới từ + NP giữ PP; de91 mục đích thật thành
+  // adverbial (không complement) và không movable.
+  const keptFA = [
+    ['This can lead', 'to financial strain on households,'],
+  ]
+  for (const [prev, target] of keptFA) {
+    assert.equal(roleFA(asmFA(prev, target)), 'prepositional_phrase',
+      `FINALFIX-A kept PP (prepositional): ${target}`)
+  }
+  const purposeFA = asmFA(
+    'An elderly man might ask a neighbour to drive him in a loop '
+      + 'around the restricted zone just',
+    'to reach a pharmacy a few minutes from his home.')
+  assert.equal(roleFA(purposeFA), 'adverbial',
+    'FINALFIX-A de91 purpose adverbial, not complement')
+  assert.equal(movableFA(purposeFA), false,
+    'FINALFIX-A de91 purpose not movable')
+  const initialFA = deriveMovableAdjuncts({
+    chunks: [
+      { id: 'c1', role: 'prepositional_phrase',
+        text: 'To address this crisis,' },
+      { id: 'c2', role: 'subject_np', text: 'governments' },
+      { id: 'c3', role: 'verb_phrase', text: 'should act now.' },
+    ],
+    precedence: [['c2', 'c3']],
+    movable: [{ ids: ['c1'], variants: { c1: {
+      initial: 'To address this crisis,',
+      final: ', to address this crisis',
+    } } }],
+    equivalent: [],
+  })
+  assert.equal(initialFA.chunks[0].role, 'prepositional_phrase',
+    'FINALFIX-A initial purpose stays prepositional_phrase')
+  // Corpus: liệt kê ứng viên từ chunk gốc normalized, chỉ derive
+  // các part ứng viên (27 ca: 26 complement + de91 adverbial).
+  const poolVerbsFA = new Set(('buy clarify be mix balance consult '
+    + 'reread hire reach sit undo check focus tackle look fill tell '
+    + 'progress')
+    .split(' '))
+  const fixedSigFA = new Set(fixedFA.map(([prev, target]) =>
+    `${normFA(prev)}|${normFA(target)}`))
+  let fixedCorpusFA = 0, brightCorpusFA = 0, purposeCorpusFA = 0
+  const avFA = readJson('academic-v2.json')
+  for (const prompt of avFA.prompts) {
+    for (const stance of Object.values(prompt.stances || {})) {
+      for (const t of stance.tab3_sentence_structure || []) {
+        const parts = Array.isArray(t.assembly) ? t.assembly
+          : t.assembly ? [t.assembly] : []
+        for (const rawPart of parts) {
+          ;(rawPart.chunks || []).forEach((chunk, idx) => {
+            if (idx === 0) return
+            if (!['adverbial', 'prepositional_phrase']
+              .includes(chunk.role)) return
+            const wordsFA = normFA(chunk.text).split(' ')
+            if (wordsFA[0] !== 'to' || !poolVerbsFA.has(wordsFA[1])) {
+              return
+            }
+            const prevFA = normFA((rawPart.chunks || [])
+              .slice(0, idx).map(c => c.text).join(' '))
+            const isFixedFA = [...fixedSigFA].some(sig => {
+              const [prevSig, chunkSig] = sig.split('|')
+              return normFA(chunk.text) === chunkSig
+                && prevFA.endsWith(prevSig.split(' ').slice(-6).join(' '))
+            })
+            const derivedFA = deriveMovableAdjuncts(rawPart)
+            const renderedFA = derivedFA.chunks
+              .find(c => c.id === chunk.id)
+            const renderedMovableFA = (derivedFA.movable || [])
+              .some(g => (g.ids || []).includes(chunk.id))
+            const isPurposeFA = normFA(chunk.text)
+              === 'to reach a pharmacy a few minutes from his home'
+            // adverbial ngoài signature Poet (de112 "to be taught
+            // well" mục đích thật, de35/de57-2026 đã complement từ
+            // CONFIRM15) không thuộc pool shape A này.
+            if (!isPurposeFA && !isFixedFA
+                && chunk.role !== 'prepositional_phrase') return
+            if (isPurposeFA) {
+              purposeCorpusFA++
+              assert.equal(renderedFA.role, 'adverbial',
+                `FINALFIX-A corpus de91 adverbial: ${prompt.year}/`
+                + `${prompt.id} | ${chunk.text}`)
+            } else {
+              if (isFixedFA) fixedCorpusFA++
+              else brightCorpusFA++
+              assert.equal(renderedFA.role, 'complement',
+                `FINALFIX-A corpus complement: ${prompt.year}/`
+                + `${prompt.id} | ${chunk.text}`)
+            }
+            assert.equal(renderedMovableFA, false,
+              `FINALFIX-A corpus not movable: ${prompt.year}/`
+              + `${prompt.id} | ${chunk.text}`)
+          })
+        }
+      }
+    }
+  }
+  assert.equal(fixedCorpusFA, 13,
+    'FINALFIX-A corpus fixed A01-A13 recount exact')
+  assert.equal(brightCorpusFA, 13,
+    'FINALFIX-A corpus Bright half minus de68 overlap + de29 recount')
+  assert.equal(purposeCorpusFA, 1,
+    'FINALFIX-A corpus de91 purpose recount exact')
+  console.log('finalfixA guards: OK', {
+    signatures: fixedFA.length, fixedCorpusFA, brightCorpusFA,
+    purposeCorpusFA, total27: fixedCorpusFA + brightCorpusFA
+      + purposeCorpusFA })
 }
 
 // HT-08 9 blocking (Nam BAN-SUA-9-BLOCKING-HT08, 24/12/2026):
@@ -14882,6 +15100,197 @@ if (overlay) {
   assert(/ISO 31000/.test(
     vocab9(2026, 'de29', 7).near_synonym_conditions), 'HT08 B9 risk assessment cond')
   console.log('ht08-9blocking guards: OK', { items: 9 })
+}
+
+// FINALFIX shape B guards (Nam, HT-06): chủ ngữ gerund / mệnh đề
+// chính ghi sai role phải render đúng và không movable; 6 ca âm
+// tính đã chốt giữ nguyên. Fixture + corpus pin đúng số bản sao.
+{
+  const asmB = (chunks, movable = []) => deriveMovableAdjuncts({
+    chunks: chunks.map(([id, role, text]) => ({ id, role, text })),
+    precedence: chunks.slice(1).map((c, i) => [chunks[i][0], c[0]]),
+    movable, equivalent: [],
+  })
+  const rolesB = part => part.chunks.map(c => c.role).join(',')
+  const movableB = (part, id) => (part.movable || [])
+    .some(g => (g.ids || []).includes(id))
+  const movableFixtureB = (id, text) => [{ ids: [id], variants: {
+    [id]: { initial: text, medial: text, final: text } } }]
+
+  // de71-2025 g7 s3
+  const de71B = asmB([
+    ['c1', 'main_clause', 'Even where a flight is discretionary,'],
+    ['c2', 'adverbial', 'discouraging it does little to shift demand'],
+    ['c3', 'condition_clause',
+      'if the train alternative is too slow or infrequent to be usable.'],
+  ], movableFixtureB('c2', 'discouraging it does little to shift demand'))
+  assert.equal(rolesB(de71B), 'concession_clause,main_clause,condition_clause',
+    'FINALFIX-B de71 roles')
+  assert.equal(movableB(de71B, 'c2'), false, 'FINALFIX-B de71 main not movable')
+  // de79-2025 b2s1
+  const de79B = asmB([
+    ['c1', 'main_clause', 'For short urban journeys where cycling is safe,'],
+    ['c2', 'adverbial', 'replacing car trips'],
+    ['c3', 'prepositional_phrase', 'with bicycle travel'],
+    ['c4', 'verb_phrase', 'is'],
+    ['c5', 'complement', 'generally the better development.'],
+  ])
+  assert.equal(rolesB(de79B),
+    'prepositional_phrase,subject_np,prepositional_phrase,verb_phrase,complement',
+    'FINALFIX-B de79 roles')
+  assert.equal(movableB(de79B, 'c2'), false, 'FINALFIX-B de79 subject not movable')
+  // de85-2026 intro1
+  const de85B = asmB([
+    ['c1', 'adverbial',
+      'Adapting to a warming climate, rather than trying to halt it,'],
+    ['c2', 'verb_phrase', 'is proposed'],
+    ['c3', 'complement', 'as the wiser course.'],
+  ], movableFixtureB('c1',
+    'Adapting to a warming climate, rather than trying to halt it,'))
+  assert.equal(rolesB(de85B), 'subject_np,verb_phrase,complement',
+    'FINALFIX-B de85 intro1 roles')
+  assert.equal(movableB(de85B, 'c1'), false,
+    'FINALFIX-B de85 subject not movable')
+  // de113-2026 b2s1
+  const de113B = asmB([
+    ['c1', 'adverbial', 'Relocating large companies,'],
+    ['c2', 'subject_np', 'factories and their employees to the countryside'],
+    ['c3', 'verb_phrase', 'can solve'],
+    ['c4', 'complement', 'much of the traffic and housing pressure on '
+      + 'major cities by distributing jobs and housing demand more widely.'],
+  ], movableFixtureB('c1', 'Relocating large companies,'))
+  assert.equal(rolesB(de113B), 'subject_np,subject_np,verb_phrase,complement',
+    'FINALFIX-B de113 roles')
+  assert.equal(movableB(de113B, 'c1'), false,
+    'FINALFIX-B de113 subject not movable')
+  // de66-2025 b2s1: tách PP + subject
+  const de66B = asmB([
+    ['c1', 'main_clause', 'For fields where a degree is not essential, '
+      + 'vocational education, entrepreneurship and workplace progression'],
+    ['c2', 'verb_phrase', 'can lead'],
+    ['c3', 'prepositional_phrase', 'to success just as reliably.'],
+  ])
+  assert.equal(rolesB(de66B),
+    'prepositional_phrase,subject_np,verb_phrase,prepositional_phrase',
+    'FINALFIX-B de66 split roles')
+  assert.equal(de66B.chunks.map(c => c.text).join(' '),
+    'For fields where a degree is not essential, vocational education, '
+      + 'entrepreneurship and workplace progression can lead '
+      + 'to success just as reliably.',
+    'FINALFIX-B de66 split reconstructs sentence')
+  assert((de66B.precedence || []).some(([a, b]) => a === 'c1' && b === 'c1b')
+    && (de66B.precedence || []).some(([a, b]) => a === 'c1b' && b === 'c2'),
+    'FINALFIX-B de66 split precedence')
+  // Trật tự gốc theo id chưa tách vẫn được nhận (mở rộng c1b),
+  // đảo PP/chủ ngữ bị từ chối.
+  const de66RawB = {
+    chunks: [
+      { id: 'c1', role: 'main_clause',
+        text: 'For fields where a degree is not essential, '
+          + 'vocational education, entrepreneurship and '
+          + 'workplace progression' },
+      { id: 'c2', role: 'verb_phrase', text: 'can lead' },
+      { id: 'c3', role: 'prepositional_phrase',
+        text: 'to success just as reliably.' },
+    ],
+    precedence: [['c1', 'c2'], ['c2', 'c3']],
+    movable: [], equivalent: [],
+  }
+  assert(checkAssemblyOrder(de66RawB, ['c1', 'c2', 'c3']).ok,
+    'FINALFIX-B de66 raw original order accepted')
+  assert(checkAssemblyOrder(de66RawB, ['c1', 'c1b', 'c2', 'c3']).ok,
+    'FINALFIX-B de66 derived order accepted')
+  assert(!checkAssemblyOrder(de66RawB, ['c1b', 'c1', 'c2', 'c3']).ok,
+    'FINALFIX-B de66 subject-before-PP rejected')
+  // de35-2026 x3: complement -> main_clause
+  const de35B = asmB([
+    ['c1', 'complement', 'Checking that fact early gives the student time'],
+    ['c2', 'adverbial', 'to compare a recognised route'],
+    ['c3', 'prepositional_phrase', 'with the one they first considered.'],
+  ])
+  assert.equal(rolesB(de35B), 'main_clause,complement,prepositional_phrase',
+    'FINALFIX-B de35 roles')
+  assert.equal(movableB(de35B, 'c1'), false, 'FINALFIX-B de35 main not movable')
+
+  // Âm tính giữ nguyên: de85 result, de102 Working/Banning, de22 Living.
+  const negativeB = [
+    [['c1', 'main_clause',
+      'At some point the town may have to relocate buildings'],
+     ['c2', 'subject_np', 'that earlier defences'],
+     ['c3', 'verb_phrase', 'were designed to protect.']],
+    [['c1', 'subject_np', 'Working on that decision in training'],
+     ['c2', 'verb_phrase', 'gives'],
+     ['c3', 'complement',
+      'the players something concrete to do with their disappointment.']],
+    [['c1', 'subject_np', 'Banning competitions'],
+     ['c2', 'verb_phrase', 'removes'],
+     ['c3', 'complement', 'that public judgement']],
+    [['c1', 'subject_np', 'Living together'],
+     ['c2', 'verb_phrase', 'allows'],
+     ['c3', 'complement', 'relatives to notice small needs that might '
+      + 'never justify arranging a separate visit.']],
+  ]
+  for (const chunks of negativeB) {
+    const part = asmB(chunks)
+    assert.equal(rolesB(part), chunks.map(c => c[1]).join(','),
+      `FINALFIX-B negative unchanged: ${chunks[0][2]}`)
+    assert.equal(movableB(part, 'c1'), false,
+      `FINALFIX-B negative not movable: ${chunks[0][2]}`)
+  }
+
+  // Corpus pin: đúng số bản sao đã quét, render đúng role/movable.
+  const avB = readJson('academic-v2.json')
+  const corpusB = {
+    de71: [/discouraging it does little/,
+      'concession_clause,main_clause,condition_clause', 'c2', 1],
+    de79: [/replacing car trips with bicycle travel/,
+      'prepositional_phrase,subject_np,prepositional_phrase,verb_phrase,complement',
+      'c2', 1],
+    de85intro: [/Adapting to a warming climate/,
+      'subject_np,verb_phrase,complement', 'c1', 1],
+    de113: [/Relocating large companies/,
+      'subject_np,subject_np,verb_phrase,complement', 'c1', 1],
+    de66: [/For fields where a degree is not essential/,
+      'prepositional_phrase,subject_np,verb_phrase,prepositional_phrase',
+      'c1b', 1],
+    de35: [/Checking that fact early/,
+      'main_clause,complement,prepositional_phrase', 'c1', 3],
+    de85result: [/At some point the town/,
+      'main_clause,subject_np,verb_phrase', 'c1', 1],
+    de102working: [/Working on that decision in training/,
+      'subject_np,verb_phrase,complement', 'c1', 2],
+    de102banning: [/Banning competitions/,
+      'subject_np,verb_phrase,complement,adverbial', 'c1', 1],
+    de22: [/Living together allows/,
+      'subject_np,verb_phrase,complement', 'c1', 2],
+  }
+  const countsB = Object.fromEntries(
+    Object.keys(corpusB).map(k => [k, 0]))
+  for (const prompt of avB.prompts) {
+    for (const stance of Object.values(prompt.stances || {})) {
+      for (const t of stance.tab3_sentence_structure || []) {
+        for (const [key, [re, roles, id]] of Object.entries(corpusB)) {
+          if (!re.test(t.example_en || '')) continue
+          const parts = Array.isArray(t.assembly)
+            ? t.assembly : [t.assembly]
+          for (const raw of parts) {
+            const part = deriveMovableAdjuncts(raw, t.example_en)
+            assert.equal(rolesB(part), roles,
+              `FINALFIX-B corpus ${key} roles: ${t.example_en}`)
+            assert.equal(movableB(part, id), false,
+              `FINALFIX-B corpus ${key} not movable: ${t.example_en}`)
+            countsB[key]++
+          }
+        }
+      }
+    }
+  }
+  for (const [key, [, , , expected]] of Object.entries(corpusB)) {
+    assert.equal(countsB[key], expected,
+      `FINALFIX-B corpus ${key} count recount exact`)
+  }
+  console.log('finalfix-nam-b guards: OK', { fixtures: 6, negatives: 4,
+    corpus: countsB })
 }
 
 for (const message of warnings.slice(0, 20)) console.log('warning:', message)
