@@ -5883,12 +5883,12 @@
     {
      "term": "retrain",
      "ipa_br": "/ˌriːˈtreɪn/",
-     "pos": "verb",
-     "vi": "đào tạo lại (kỹ năng mới)",
+     "pos": "verb [I/T]",
+     "vi": "[I] học nghề/kỹ năng mới; [T] đào tạo lại ai",
      "near_synonym": "learn new skills",
      "near_synonym_conditions": "Learn new skills chung chung; retrain là học kỹ năng mới để đổi việc/vai trò.",
      "example_en": "Workers may need to retrain.",
-     "example_vi": "Người lao động có thể cần đào tạo lại.",
+     "example_vi": "Người lao động có thể cần học nghề mới.",
      "usage_kind": "in_sentence",
      "source_url": "https://dictionary.cambridge.org/dictionary/english/retrain",
      "source_name": "Cambridge Dictionary (UK)"

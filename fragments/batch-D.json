@@ -3273,8 +3273,8 @@
     {
      "term": "harmonise",
      "ipa_br": "/ˈhɑːmənaɪz/",
-     "pos": "verb",
-     "vi": "hài hoà hoá (luật)",
+     "pos": "verb [I/T]",
+     "vi": "[T] hài hoà hoá (luật); [I] harmonise with: tương thích với nhau",
      "near_synonym": "unify",
      "near_synonym_conditions": "Unify là hợp nhất thành một; harmonise là làm tương thích, vẫn giữ hệ thống riêng.",
      "example_en": "Harmonising trade laws could reduce disputes.",
@@ -4003,8 +4003,8 @@
     {
      "term": "coordinate",
      "ipa_br": "/kəʊˈɔːdɪneɪt/",
-     "pos": "verb",
-     "vi": "điều phối",
+     "pos": "verb [I/T]",
+     "vi": "[T] điều phối; [I] coordinate with: phối hợp với",
      "near_synonym": "organise",
      "near_synonym_conditions": "Organise là tổ chức nói chung; coordinate là phối hợp nhiều bên cùng hành động.",
      "example_en": "International bodies coordinate cross-border action.",

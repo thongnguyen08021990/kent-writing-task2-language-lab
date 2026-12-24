@@ -18654,16 +18654,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Overall, public money should prioritise digital provision over traditional libraries: duplicate print holdings and buildings should be cut, and any remaining guidance or study space should be provided as a targeted service rather than as a reason to preserve libraries in their present form.",
-            "vi": "Nhìn chung, ngân sách công nên ưu tiên dịch vụ số hơn thư viện truyền thống: kho in trùng lặp và cơ sở vật chất nên bị cắt giảm, và hướng dẫn hay chỗ học còn lại nên được cung cấp như dịch vụ có mục tiêu thay vì lý do giữ thư viện ở hình thức hiện tại.",
-            "idea": "Khép lập luận B: ưu tiên số nói chung, cắt kho in/cơ sở, hỗ trợ còn lại là dịch vụ có mục tiêu",
+            "en": "Overall, public money should prioritise digital provision over traditional libraries, because extensive print collections can duplicate services already available online.",
+            "vi": "Nhìn chung, ngân sách công nên ưu tiên dịch vụ số hơn thư viện truyền thống, vì kho in lớn có thể trùng lặp các dịch vụ đã có trực tuyến.",
+            "idea": "Khép lập luận B: ưu tiên dịch vụ số hơn thư viện truyền thống; kho in lớn trùng lặp dịch vụ đã có trực tuyến",
             "words": [
               "prioritise digital provision over traditional libraries",
-              "duplicate print holdings and buildings should be cut"
+              "duplicate services already available online"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Overall, public money should prioritise digital [nội dung] over traditional libraries: duplicate print holdings and buildings should be cut, and any remaining guidance or study space should be provided as a targeted [nội dung] rather than as a reason to preserve libraries in their present form."
+            "structure": "Overall, public money should prioritise digital [nội dung] over traditional libraries, because extensive print [nội dung] can duplicate services already available online."
           }
         },
         "route_labels": {
@@ -24440,16 +24440,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Overall, because the potential downside could be irreversible and global, deliberate messaging should not proceed, with or without international agreement.",
-            "vi": "Nhìn chung, vì hậu quả tiềm tàng có thể không thể đảo ngược và mang quy mô toàn cầu, việc gửi thông điệp có chủ đích không nên tiến hành, dù có hay không có thỏa thuận quốc tế.",
-            "idea": "Khép lập luận: Nhìn chung, vì hậu quả tiềm tàng có thể không thể đảo ngược và mang quy mô toàn cầu, việc gửi thông điệp có chủ đích không nên tiến hành, dù có hay không có thỏa thuận quốc tế",
+            "en": "Overall, because the potential downside could be irreversible and global, deliberate messaging should not proceed.",
+            "vi": "Nhìn chung, vì hậu quả tiềm tàng có thể không thể đảo ngược và mang quy mô toàn cầu, việc gửi thông điệp có chủ đích không nên tiến hành.",
+            "idea": "Khép lập luận: Nhìn chung, vì hậu quả tiềm tàng có thể không thể đảo ngược và mang quy mô toàn cầu, việc gửi thông điệp có chủ đích không nên tiến hành",
             "words": [
               "potential downside",
               "downside could be irreversible"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Overall, because the potential [nội dung] could be irreversible and global, [nội dung] messaging should not proceed, with or without international agreement."
+            "structure": "Overall, because the potential [nội dung] could be irreversible and global, [nội dung] messaging should not proceed."
           }
         },
         "route_labels": {
@@ -95751,16 +95751,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I therefore favour stopping economic growth rather than pursuing cleaner growth: redistribution, public services and protecting land and water can reduce poverty without destroying livelihoods.",
-            "vi": "Vì vậy, tôi ủng hộ dừng tăng trưởng kinh tế thay vì theo đuổi tăng trưởng sạch hơn: phân phối lại, dịch vụ công và bảo vệ đất, nước có thể giảm nghèo mà không phá hoại sinh kế.",
-            "idea": "Khép lập luận B: dừng tăng trưởng kinh tế thay vì tăng trưởng sạch hơn, giảm nghèo bằng phân phối/dịch vụ/bảo vệ đất nước",
+            "en": "I therefore favour stopping economic growth, because expanding production damages the environment and can destroy the livelihoods it is meant to improve.",
+            "vi": "Vì vậy, tôi ủng hộ dừng tăng trưởng kinh tế, vì mở rộng sản xuất gây hại cho môi trường và có thể phá hoại sinh kế mà nó được cho là sẽ cải thiện.",
+            "idea": "Khép lập luận B: dừng tăng trưởng kinh tế; mở rộng sản xuất hại môi trường và phá hoại sinh kế",
             "words": [
-              "stopping economic growth rather than pursuing cleaner growth",
-              "reduce poverty without destroying livelihoods"
+              "stopping economic growth",
+              "destroy the livelihoods"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I therefore favour stopping economic growth rather than pursuing cleaner growth: redistribution, public services and protecting land and water can reduce poverty without destroying [nội dung]."
+            "structure": "I therefore favour stopping economic [nội dung], because expanding production damages the [nội dung] and can destroy the livelihoods it is meant to improve."
           }
         },
         "route_labels": {
@@ -102850,16 +102850,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, charities should help only people in their own country. Urgent suffering abroad deserves a response, but that response should come from governments and international agencies rather than from charities diverting funds from unmet needs at home.",
-            "vi": "Xét chung, tổ chức từ thiện nên chỉ giúp người trong nước mình. Đau khổ cấp bách ở nước ngoài xứng đáng có phản ứng, nhưng phản ứng đó nên đến từ chính phủ và tổ chức quốc tế thay vì tổ chức từ thiện chuyển quỹ khỏi nhu cầu chưa đáp ứng trong nước.",
-            "idea": "Kết luận A: chỉ trong nước; khủng hoảng ngoài do nhà nước/quốc tế",
+            "en": "On balance, charities should help only people in their own country, because pressing local needs remain unmet and domestic organisations can be held to account more directly.",
+            "vi": "Xét chung, tổ chức từ thiện nên chỉ giúp người trong nước mình, vì nhu cầu địa phương cấp bách vẫn chưa được đáp ứng và tổ chức trong nước có thể bị yêu cầu giải trình trực tiếp hơn.",
+            "idea": "Kết luận A: chỉ giúp trong nước; nhu cầu địa phương chưa đáp ứng, tổ chức trong nước giải trình trực tiếp hơn",
             "words": [
               "only people in their own country",
-              "unmet needs at home"
+              "pressing local needs remain unmet"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, charities should help only [nội dung] in their own [nội dung]. Urgent suffering [nội dung] deserves a [nội dung], but that [nội dung] should come from governments and international agencies rather than from charities diverting funds from [nội dung] needs at [nội dung]."
+            "structure": "On balance, charities should help only [nội dung] in their own [nội dung], because pressing local [nội dung] remain unmet and domestic organisations can be held to account more directly."
           }
         },
         "route_labels": {

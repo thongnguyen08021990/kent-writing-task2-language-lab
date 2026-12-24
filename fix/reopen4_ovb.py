@@ -482,9 +482,9 @@ MOVABLE_FIX = {
 # Hand-read candidate pool (unique chunk sequences, detectors
 # overlap; see docstring). Fixed = record instances rechunked.
 READ_CANDIDATES = 680
-PIN_PARTS = 8592
+PIN_PARTS = 8588  # HT-08 layer1 recount: 4 conclusion gop 2 cau thanh 1 (8592->8588)
 PIN_MOVABLE_GROUPS = 2495  # HT-06 fullread recount exact (B rechunk stored movable 2375->2495)
-PIN_CHUNKS = 34357  # HT-06 fullread recount exact (B rechunk chunks 34317->34357)
+PIN_CHUNKS = 34335  # HT-08 layer1 recount exact (34357->34335, 9 conclusion rechunk)
 
 
 def iter_records(data):

@@ -16,7 +16,7 @@
   "paraphrases": 540,
   "cloze": 5125,
   "assembly_records": 8294,
-  "assembly_parts": 8592
+  "assembly_parts": 8588
  },
  "prompts": [
   {
@@ -21176,7 +21176,7 @@
      "pos": "verb phrase",
      "vi": "nhập khẩu càng ít càng tốt",
      "near_synonym": "minimise imports",
-     "near_synonym_conditions": "Minimise imports không nói rõ mức tối thiểu tuyệt đối như as little as possible.",
+     "near_synonym_conditions": "Minimise imports gần nghĩa; as little as possible nhấn mạnh mức tối thiểu một cách tường minh.",
      "example_en": "A country should import as little as possible.",
      "example_vi": "Một quốc gia nên nhập khẩu càng ít càng tốt.",
      "usage_kind": "in_sentence",
@@ -37041,15 +37041,15 @@
        "route": "-",
        "mark": "S1",
        "title": "Khép lập luận",
-       "en": "I completely disagree with spending public money on artworks: public budgets should therefore fund essential services and infrastructure rather than artworks, while voluntary private and community funding can still support attractive public art without diverting government resources.",
-       "vi": "Tôi hoàn toàn không đồng ý với việc chi tiền công cho tác phẩm nghệ thuật: vì vậy ngân sách công nên tài trợ dịch vụ thiết yếu và hạ tầng thay vì tác phẩm nghệ thuật, trong khi nguồn tài trợ tự nguyện từ tư nhân và cộng đồng vẫn có thể hỗ trợ nghệ thuật công cộng hấp dẫn mà không phân tán nguồn lực nhà nước.",
-       "idea": "Khép lập luận: hoàn toàn không đồng ý chi tiền công cho nghệ thuật; ngân sách công cho dịch vụ thiết yếu, hạ tầng; tài trợ tư nhân, cộng đồng cho nghệ thuật",
+       "en": "I completely disagree with spending public money on artworks: public budgets should fund essential services and infrastructure rather than artworks.",
+       "vi": "Tôi hoàn toàn không đồng ý với việc chi tiền công cho tác phẩm nghệ thuật: ngân sách công nên tài trợ dịch vụ thiết yếu và hạ tầng thay vì tác phẩm nghệ thuật.",
+       "idea": "Khép lập luận: hoàn toàn không đồng ý chi tiền công cho nghệ thuật; ngân sách công cho dịch vụ thiết yếu và hạ tầng thay vì nghệ thuật",
        "words": [
         "completely disagree",
         "rather than artworks",
-        "voluntary private and community funding"
+        "essential services and infrastructure"
        ],
-       "structure": "I completely disagree with spending public [nội dung] on artworks: public budgets should therefore fund essential services and [nội dung] rather than artworks, while voluntary private and [nội dung] funding can still support attractive public [nội dung] without diverting government resources."
+       "structure": "I completely disagree with spending public [nội dung] on artworks: public budgets should fund essential services and [nội dung] rather than artworks."
       }
      ],
      "tab3_sentence_structure": [
@@ -37742,12 +37742,12 @@
       {
        "slot": "conclusion",
        "function": "Khép lập luận",
-       "formula": "I completely disagree with spending public [nội dung] on artworks: public budgets should therefore fund essential services and [nội dung] rather than artworks, while voluntary private and [nội dung] funding can still support attractive public [nội dung] without diverting government resources.",
-       "example_en": "I completely disagree with spending public money on artworks: public budgets should therefore fund essential services and infrastructure rather than artworks, while voluntary private and community funding can still support attractive public art without diverting government resources.",
+       "formula": "I completely disagree with spending public [nội dung] on artworks: public budgets should fund essential services and [nội dung] rather than artworks.",
+       "example_en": "I completely disagree with spending public money on artworks: public budgets should fund essential services and infrastructure rather than artworks.",
        "cloze": {
         "span": {
-         "start": 137,
-         "end": 148,
+         "start": 127,
+         "end": 138,
          "text": "rather than"
         },
         "target": "preposition",
@@ -37772,25 +37772,19 @@
          {
           "id": "c3",
           "role": "main_clause",
-          "text": "public budgets should therefore fund essential services and infrastructure"
+          "text": "public budgets should fund essential services and infrastructure"
          },
          {
           "id": "c4",
           "role": "adverbial",
-          "text": "rather than artworks,"
-         },
-         {
-          "id": "c5",
-          "role": "concession_clause",
-          "text": "while voluntary private and community funding can still support attractive public art"
-         },
-         {
-          "id": "c6",
-          "role": "adverbial",
-          "text": "without diverting government resources."
+          "text": "rather than artworks."
          }
         ],
         "precedence": [
+         [
+          "c1",
+          "c2"
+         ],
          [
           "c2",
           "c3"
@@ -37798,18 +37792,6 @@
          [
           "c3",
           "c4"
-         ],
-         [
-          "c5",
-          "c6"
-         ],
-         [
-          "c1",
-          "c2"
-         ],
-         [
-          "c4",
-          "c5"
          ]
         ],
         "movable": [],
@@ -37821,7 +37803,7 @@
       "Mở bài: Một số người đề xuất chính phủ nên tài trợ tác phẩm nghệ thuật ở không gian chung, chẳng hạn tranh và tượng, để thị trấn và thành phố trở thành nơi sống dễ chịu hơn → Tôi hoàn toàn không đồng ý với việc dùng ngân sách nhà nước để tài trợ tác phẩm nghệ thuật, vì nguồn lực này nên dành cho dịch vụ thiết yếu; việc làm đẹp bằng nghệ thuật có thể dựa vào tài trợ tư nhân và cộng đồng.",
       "Thân bài 1: Chính phủ nên ưu tiên những khoản đầu tư thực tiễn trực tiếp đáp ứng nhu cầu cơ bản của người dân → Ngân sách công hạn chế phải được phân bổ trước hết cho các dịch vụ thiết yếu như y tế, giáo dục và cơ sở hạ tầng giao thông → Nếu không có cơ sở hạ tầng và dịch vụ công phù hợp, các thành phố không thể vận hành hiệu quả bất kể trông chúng đẹp đến đâu → Việc chuyển ngân sách khan hiếm khỏi dịch vụ cấp thiết có thể làm tăng cảm nhận về bất bình đẳng và giảm niềm tin vào quyết định chi tiêu công → Ví dụ, thành phố còn thiếu hệ thống nước sạch có thể phải ưu tiên hạ tầng đó trước một công trình nghệ thuật đắt tiền.",
       "Thân bài 2: Nghệ thuật công cộng có thể được tài trợ mà không cần chính phủ trực tiếp chi tiền → Doanh nghiệp, nhà phát triển bất động sản, tổ chức từ thiện và tổ chức văn hóa có thể hỗ trợ tranh tường, tượng hoặc công trình nghệ thuật khi dự án tạo giá trị về danh tiếng, thương mại hoặc cộng đồng → Chính phủ có thể tạo điều kiện cấp phép và kết nối chủ dự án với nhà tài trợ tự nguyện thay vì dùng thuế để trả chi phí → Điều này cho phép thành phố cải thiện không gian công cộng đồng thời giữ lại nhiều ngân sách công hơn cho các dịch vụ mà người dân phụ thuộc hằng ngày → Ví dụ, một nhóm nghệ thuật cộng đồng có thể đặt vẽ tranh tường bằng tiền quyên góp từ doanh nghiệp địa phương, vừa cải thiện quảng trường công cộng vừa giữ ngân sách thành phố cho các hạng mục sửa chữa thiết yếu.",
-      "Kết bài: Tôi hoàn toàn không đồng ý với việc chi tiền công cho tác phẩm nghệ thuật: vì vậy ngân sách công nên tài trợ dịch vụ thiết yếu và hạ tầng thay vì tác phẩm nghệ thuật, trong khi nguồn tài trợ tự nguyện từ tư nhân và cộng đồng vẫn có thể hỗ trợ nghệ thuật công cộng hấp dẫn mà không phân tán nguồn lực nhà nước."
+      "Kết bài: Tôi hoàn toàn không đồng ý với việc chi tiền công cho tác phẩm nghệ thuật: ngân sách công nên tài trợ dịch vụ thiết yếu và hạ tầng thay vì tác phẩm nghệ thuật."
      ]
     }
    }
@@ -150032,8 +150014,8 @@
     {
      "term": "harmonise",
      "ipa_br": "/ˈhɑːmənaɪz/",
-     "pos": "verb",
-     "vi": "hài hoà hoá (luật)",
+     "pos": "verb [I/T]",
+     "vi": "[T] hài hoà hoá (luật); [I] harmonise with: tương thích với nhau",
      "near_synonym": "unify",
      "near_synonym_conditions": "Unify là hợp nhất thành một; harmonise là làm tương thích, vẫn giữ hệ thống riêng.",
      "example_en": "Governments could harmonise trade laws to reduce disputes.",
@@ -157199,8 +157181,8 @@
     {
      "term": "coordinate",
      "ipa_br": "/kəʊˈɔːdɪneɪt/",
-     "pos": "verb",
-     "vi": "điều phối",
+     "pos": "verb [I/T]",
+     "vi": "[T] điều phối; [I] coordinate with: phối hợp với",
      "near_synonym": "organise",
      "near_synonym_conditions": "Organise là tổ chức nói chung; coordinate là phối hợp nhiều bên cùng hành động.",
      "example_en": "International bodies coordinate cross-border action.",
@@ -170158,8 +170140,8 @@
     {
      "term": "resign",
      "ipa_br": "/rɪˈzaɪn/",
-     "pos": "verb",
-     "vi": "từ chức, nghỉ việc (chủ động)",
+     "pos": "verb [I/T]",
+     "vi": "[I] từ chức, nghỉ việc (chủ động); [T] resign your post/job: từ bỏ chức vụ/công việc",
      "near_synonym": "quit",
      "near_synonym_conditions": "Quit thông dụng và có thể đột ngột; resign trang trọng, thường có thông báo.",
      "example_en": "An employee could resign after saving living expenses.",
@@ -177870,14 +177852,14 @@
        "route": "-",
        "mark": "S1",
        "title": "Khép lập luận",
-       "en": "On balance, charitable organisations should help only people in their own country because local responsibility and accountability are strongest there; overseas need, however severe, should be met by organisations in those countries rather than by diverting charitable resources abroad.",
-       "vi": "Nhìn chung, tổ chức từ thiện chỉ nên giúp người trong nước mình vì trách nhiệm địa phương và giải trình mạnh nhất ở đó; nhu cầu ở nước ngoài, dù nghiêm trọng, nên do tổ chức ở các nước đó đáp ứng thay vì chuyển nguồn lực từ thiện ra nước ngoài.",
-       "idea": "Kết quan điểm A: chỉ đất nước của mình",
+       "en": "On balance, charitable organisations should help only people in their own country because local responsibility and accountability are strongest there.",
+       "vi": "Nhìn chung, tổ chức từ thiện chỉ nên giúp người trong nước mình vì trách nhiệm địa phương và giải trình mạnh nhất ở đó.",
+       "idea": "Kết quan điểm A: chỉ giúp trong nước; trách nhiệm và giải trình địa phương mạnh nhất ở đó",
        "words": [
         "should help only people",
         "local responsibility and accountability"
        ],
-       "structure": "On balance, charitable organisations should help only [nội dung] in their own [nội dung] because local [nội dung] and [nội dung] are strongest there; overseas need, however severe, should be met by organisations in those countries rather than by diverting charitable resources abroad."
+       "structure": "On balance, charitable organisations should help only [nội dung] in their own [nội dung] because local [nội dung] and [nội dung] are strongest there."
       }
      ],
      "tab3_sentence_structure": [
@@ -178548,8 +178530,8 @@
       {
        "slot": "conclusion",
        "function": "Khép lập luận",
-       "formula": "On balance, charitable organisations should help only [nội dung] in their own [nội dung] because local [nội dung] and [nội dung] are strongest there; overseas need, however severe, should be met by organisations in those countries rather than by diverting charitable resources abroad.",
-       "example_en": "On balance, charitable organisations should help only people in their own country because local responsibility and accountability are strongest there; overseas need, however severe, should be met by organisations in those countries rather than by diverting charitable resources abroad.",
+       "formula": "On balance, charitable organisations should help only [nội dung] in their own [nội dung] because local [nội dung] and [nội dung] are strongest there.",
+       "example_en": "On balance, charitable organisations should help only people in their own country because local responsibility and accountability are strongest there.",
        "cloze": {
         "span": {
          "start": 0,
@@ -178584,17 +178566,7 @@
          {
           "id": "c4",
           "role": "subordinate_clause",
-          "text": "because local responsibility and accountability are strongest there;"
-         },
-         {
-          "id": "c5",
-          "role": "main_clause",
-          "text": "overseas need, however severe, should be met by organisations in those countries"
-         },
-         {
-          "id": "c6",
-          "role": "adverbial",
-          "text": "rather than by diverting charitable resources abroad."
+          "text": "because local responsibility and accountability are strongest there."
          }
         ],
         "precedence": [
@@ -178609,14 +178581,6 @@
          [
           "c3",
           "c4"
-         ],
-         [
-          "c4",
-          "c5"
-         ],
-         [
-          "c5",
-          "c6"
          ]
         ],
         "movable": [],
@@ -178628,7 +178592,7 @@
       "Mở bài: Tổ chức từ thiện chỉ nên giúp người trong nước mình, một số người nghĩ vậy, trong khi những người khác tin viện trợ nên đến với bất kỳ ai thực sự cần, bất kể họ sống ở đâu → Dù một số người cho rằng tổ chức từ thiện nên giúp bất kỳ ai thực sự cần bất kể họ sống ở đâu, tôi tin tổ chức từ thiện chỉ nên giúp người trong nước mình, vì hiểu biết địa phương và trách nhiệm giải trình làm trách nhiệm đó rõ hơn và hỗ trợ hiệu quả hơn.",
       "Thân bài 1: Người ủng hộ viện trợ theo nhu cầu cho rằng tổ chức từ thiện nên viện trợ cho bất kỳ ai thực sự cần, bất kể họ sống ở đâu → Người dân ở vùng chiến tranh, khu vực bị nạn đói và vùng thiên tai thường đối mặt với đau khổ nghiêm trọng hơn nhiều so với người ở các nước phát triển → Cung cấp y tế, thực phẩm và chỗ trú cho người ở vùng khủng hoảng có thể đáp ứng nhu cầu cứu sống mà nguồn lực địa phương không đáp ứng được → Các tổ chức từ thiện toàn cầu có thể giải quyết khủng hoảng cấp bách nhất, ngăn chặn đau khổ hàng loạt và thúc đẩy ổn định quốc tế lâu dài → Các tổ chức quốc tế như Médecins Sans Frontières và UNICEF cung cấp viện trợ cứu sống ở các vùng xung đột trên toàn thế giới.",
       "Thân bài 2: Tôi tin tổ chức từ thiện chỉ nên giúp người trong nước mình, giải quyết nhu cầu cấp thiết của cộng đồng mình thay vì gửi viện trợ ra nước ngoài → Mọi quốc gia đều có công dân khó khăn, bao gồm người vô gia cư, người nghèo và người dễ bị tổn thương, những người có nhu cầu có thể bị bỏ qua → Tập trung ở địa phương có thể giúp tổ chức từ thiện kiểm tra nhu cầu và kết quả dễ hơn nhờ liên hệ trực tiếp giữa người đóng góp với người nhận → Viện trợ trong nước thường mang lại cải thiện rõ ràng, tức thời và đo lường được hơn trong cuộc sống người dân → Ví dụ, một quỹ địa phương có thể gặp trực tiếp gia đình cần trợ giúp và xác nhận việc hỗ trợ có giúp họ tiếp cận bữa ăn hoặc chỗ ở ổn định hơn hay không.",
-      "Kết bài: Nhìn chung, tổ chức từ thiện chỉ nên giúp người trong nước mình vì trách nhiệm địa phương và giải trình mạnh nhất ở đó; nhu cầu ở nước ngoài, dù nghiêm trọng, nên do tổ chức ở các nước đó đáp ứng thay vì chuyển nguồn lực từ thiện ra nước ngoài."
+      "Kết bài: Nhìn chung, tổ chức từ thiện chỉ nên giúp người trong nước mình vì trách nhiệm địa phương và giải trình mạnh nhất ở đó."
      ]
     },
     "view_b_stronger": {
@@ -197548,15 +197512,15 @@
        "route": "-",
        "mark": "S1",
        "title": "Khép lập luận",
-       "en": "I oppose providing free housing as an entitlement because its long-term funding demands and difficulties in delivering homes fairly and promptly make targeted, means-tested assistance a more workable response. I completely disagree that the government should provide free housing to everyone who cannot afford it.",
-       "vi": "Tôi phản đối cung cấp nhà ở miễn phí như một quyền hưởng vì nhu cầu tài trợ dài hạn và khó khăn trong việc cấp nhà công bằng, kịp thời khiến hỗ trợ có mục tiêu, xét thu nhập là cách ứng phó khả thi hơn. Tôi hoàn toàn không đồng ý chính phủ nên cung cấp nhà ở miễn phí cho mọi người không đủ khả năng chi trả.",
-       "idea": "Kết: bác bỏ quyền được hưởng miễn phí",
+       "en": "I completely disagree that the government should provide free housing to everyone who cannot afford it, because the long-term cost of building and maintaining those homes can exceed public budgets.",
+       "vi": "Tôi hoàn toàn không đồng ý với việc chính phủ cung cấp nhà ở miễn phí cho mọi người không đủ khả năng chi trả, vì chi phí dài hạn để xây dựng và duy trì những ngôi nhà đó có thể vượt quá ngân sách công.",
+       "idea": "Kết: hoàn toàn không đồng ý cấp nhà miễn phí; chi phí dài hạn xây và duy trì nhà có thể vượt ngân sách công",
        "words": [
         "completely disagree",
-        "free housing as an entitlement",
-        "means-tested assistance"
+        "provide free housing to everyone",
+        "exceed public budgets"
        ],
-       "structure": "I oppose providing free housing as an entitlement because its [nội dung] funding demands and difficulties in delivering homes fairly and promptly make targeted, means-tested [nội dung] a more workable [nội dung]. I completely disagree that the government should provide free housing to everyone who cannot afford it."
+       "structure": "I completely disagree that the [nội dung] should provide free housing to everyone who cannot afford it, because the long-term [nội dung] of building and maintaining those homes can exceed public [nội dung]."
       }
      ],
      "tab3_sentence_structure": [
@@ -198265,90 +198229,57 @@
       {
        "slot": "conclusion",
        "function": "Khép lập luận",
-       "formula": "I oppose providing free housing as an entitlement because its [nội dung] funding demands and difficulties in delivering homes fairly and promptly make targeted, means-tested [nội dung] a more workable [nội dung]. I completely disagree that the government should provide free housing to everyone who cannot afford it.",
-       "example_en": "I oppose providing free housing as an entitlement because its long-term funding demands and difficulties in delivering homes fairly and promptly make targeted, means-tested assistance a more workable response. I completely disagree that the government should provide free housing to everyone who cannot afford it.",
+       "formula": "I completely disagree that the [nội dung] should provide free housing to everyone who cannot afford it, because the long-term [nội dung] of building and maintaining those homes can exceed public [nội dung].",
+       "example_en": "I completely disagree that the government should provide free housing to everyone who cannot afford it, because the long-term cost of building and maintaining those homes can exceed public budgets.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
-       "assembly": [
-        {
-         "chunks": [
-          {
-           "id": "c1",
-           "role": "subject_np",
-           "text": "I"
-          },
-          {
-           "id": "c2",
-           "role": "verb_phrase",
-           "text": "oppose"
-          },
-          {
-           "id": "c3",
-           "role": "complement",
-           "text": "providing free housing as an entitlement"
-          },
-          {
-           "id": "c4",
-           "role": "subordinate_clause",
-           "text": "because its long-term funding demands and difficulties in delivering homes fairly and promptly make targeted, means-tested assistance a more workable response."
-          }
+       "assembly": {
+        "chunks": [
+         {
+          "id": "c1",
+          "role": "subject_np",
+          "text": "I"
+         },
+         {
+          "id": "c2",
+          "role": "verb_phrase",
+          "text": "completely disagree"
+         },
+         {
+          "id": "c3",
+          "role": "that_clause",
+          "text": "that the government should provide free housing to everyone who cannot afford it,"
+         },
+         {
+          "id": "c4",
+          "role": "subordinate_clause",
+          "text": "because the long-term cost of building and maintaining those homes can exceed public budgets."
+         }
+        ],
+        "precedence": [
+         [
+          "c1",
+          "c2"
          ],
-         "precedence": [
-          [
-           "c1",
-           "c2"
-          ],
-          [
-           "c2",
-           "c3"
-          ],
-          [
-           "c3",
-           "c4"
-          ]
+         [
+          "c2",
+          "c3"
          ],
-         "movable": [],
-         "equivalent": []
-        },
-        {
-         "chunks": [
-          {
-           "id": "c1",
-           "role": "subject_np",
-           "text": "I"
-          },
-          {
-           "id": "c2",
-           "role": "verb_phrase",
-           "text": "completely disagree"
-          },
-          {
-           "id": "c3",
-           "role": "that_clause",
-           "text": "that the government should provide free housing to everyone who cannot afford it."
-          }
-         ],
-         "precedence": [
-          [
-           "c1",
-           "c2"
-          ],
-          [
-           "c2",
-           "c3"
-          ]
-         ],
-         "movable": [],
-         "equivalent": []
-        }
-       ]
+         [
+          "c3",
+          "c4"
+         ]
+        ],
+        "movable": [],
+        "equivalent": []
+       }
       }
      ],
      "tab4_argument_chain": [
       "Mở bài: Vì nhà ở là nhu cầu cơ bản của con người, nhà nước nên cung cấp nhà ở miễn phí cho mọi người không đủ khả năng chi trả, một số người lập luận → Tôi hoàn toàn không đồng ý chính phủ nên cung cấp nhà ở miễn phí cho mọi người không đủ khả năng chi trả: hỗ trợ nhà ở không nên là quyền hưởng miễn phí vô điều kiện, mà là hỗ trợ có mục tiêu, xét thu nhập đối với tiền thuê hoặc chỗ ở khẩn cấp tạm thời, vì chi phí thường xuyên và rào cản triển khai khiến cung cấp miễn phí không khả thi.",
       "Thân bài 1: Chi phí xây dựng và bảo trì nhà ở miễn phí cho mọi hộ đủ điều kiện có thể vượt khả năng của ngân sách công → Xây nhà cần đất, vật liệu và lao động có tay nghề, tất cả đều tốn kém, trong khi sửa chữa, tiện ích và quản lý lại phát sinh thêm chi phí năm này qua năm khác → Nếu chính phủ cam kết cấp nhà miễn phí mà không bảo đảm nguồn kinh phí lâu dài, chi phí sửa chữa và bảo trì thiết yếu có thể cạnh tranh với ngân sách cho các dịch vụ công khác → Trong những giai đoạn ngân sách chịu áp lực, việc duy trì các nghĩa vụ nhà ở có thể làm giảm nguồn lực dành cho trường học, phòng khám hoặc giao thông công cộng → Ví dụ, một chính quyền địa phương phải đối mặt với hóa đơn sửa chữa tăng cao có thể hoãn nâng cấp các phòng khám công để duy trì an toàn cho quỹ nhà ở.",
       "Thân bài 2: Cam kết cung cấp nhà miễn phí cho tất cả những người cần giúp đỡ có thể không đáp ứng được nhu cầu thực tế nếu thiếu nhà phù hợp và các điều kiện xét duyệt quá cứng nhắc cản trở việc triển khai → Việc quy hoạch và xây dựng nhà ở cần thời gian, trong khi ngưỡng thu nhập cứng có thể loại trừ những gia đình có hoàn cảnh chỉ khác đôi chút so với người đủ điều kiện → Một cam kết pháp lý không thể lập tức tạo ra nhà phù hợp khi thiếu đất đã được phê duyệt, thợ lành nghề và vật liệu → Ví dụ, thành phố có thể duyệt cấp nhà miễn phí cho hàng trăm người nhưng không tìm được quỹ đất gần giao thông công cộng → Các gia đình vẫn phải chờ dù chính sách đã chính thức ghi nhận nhu cầu của họ.",
-      "Kết bài: Tôi phản đối cung cấp nhà ở miễn phí như một quyền hưởng vì nhu cầu tài trợ dài hạn và khó khăn trong việc cấp nhà công bằng, kịp thời khiến hỗ trợ có mục tiêu, xét thu nhập là cách ứng phó khả thi hơn. Tôi hoàn toàn không đồng ý chính phủ nên cung cấp nhà ở miễn phí cho mọi người không đủ khả năng chi trả."
+      "Kết bài: Tôi hoàn toàn không đồng ý với việc chính phủ cung cấp nhà ở miễn phí cho mọi người không đủ khả năng chi trả, vì chi phí dài hạn để xây dựng và duy trì những ngôi nhà đó có thể vượt quá ngân sách công."
      ]
     }
    }
@@ -254189,14 +254120,14 @@
        "route": "-",
        "mark": "S1",
        "title": "Khép lập luận",
-       "en": "Cities should therefore use targeted traffic management instead of making centres largely car-free, because broad car restrictions can create serious access problems and shift rather than solve some urban costs. I completely disagree that city centres should be made largely car-free.",
-       "vi": "Vì vậy, thành phố nên quản lý giao thông có mục tiêu thay vì làm trung tâm phần lớn không ô tô, vì hạn chế rộng có thể tạo vấn đề tiếp cận nghiêm trọng và chỉ chuyển một số chi phí đô thị sang nơi khác. Tôi hoàn toàn không đồng ý với việc làm cho trung tâm thành phố phần lớn không còn ô tô.",
-       "idea": "Khép lập luận: Vì vậy, thành phố nên quản lý giao thông có mục tiêu thay vì làm trung tâm phần lớn không ô tô, vì hạn chế rộng có thể tạo vấn đề tiếp cận nghiêm trọng và chỉ chuyển một số chi phí đô thị sang nơi khác. Tôi hoàn toàn không đồng ý với việc làm cho trung tâm thành phố phần lớn không còn ô tô",
+       "en": "I completely disagree that city centres should be made largely car-free, because broad restrictions can impose disproportionate mobility costs on people who need door-to-door transport.",
+       "vi": "Tôi hoàn toàn không đồng ý với việc làm cho trung tâm thành phố phần lớn không còn ô tô, vì những hạn chế rộng có thể áp đặt chi phí di chuyển không cân xứng lên những người cần phương tiện đi thẳng đến nơi.",
+       "idea": "Khép lập luận: hoàn toàn không đồng ý làm trung tâm phần lớn không ô tô; hạn chế rộng gây chi phí di chuyển không cân xứng cho người cần đi thẳng đến nơi",
        "words": [
         "completely disagree",
         "largely car-free"
        ],
-       "structure": "Cities should therefore use targeted traffic management instead of making centres largely [nội dung], because [nội dung] restrictions can create serious access problems and shift rather than solve some urban costs. I completely disagree that [nội dung] centres should be made largely [nội dung]."
+       "structure": "I completely disagree that [nội dung] centres should be made largely [nội dung], because broad [nội dung] can impose disproportionate mobility costs on people who need door-to-door [nội dung]."
       }
      ],
      "tab3_sentence_structure": [
@@ -254946,118 +254877,67 @@
       {
        "slot": "conclusion",
        "function": "Khép lập luận",
-       "formula": "Cities should therefore use targeted traffic management instead of making centres largely [nội dung], because [nội dung] restrictions can create serious access problems and shift rather than solve some urban costs. I completely disagree that [nội dung] centres should be made largely [nội dung].",
-       "example_en": "Cities should therefore use targeted traffic management instead of making centres largely car-free, because broad car restrictions can create serious access problems and shift rather than solve some urban costs. I completely disagree that city centres should be made largely car-free.",
+       "formula": "I completely disagree that [nội dung] centres should be made largely [nội dung], because broad [nội dung] can impose disproportionate mobility costs on people who need door-to-door [nội dung].",
+       "example_en": "I completely disagree that city centres should be made largely car-free, because broad restrictions can impose disproportionate mobility costs on people who need door-to-door transport.",
        "cloze": {
         "span": {
-         "start": 28,
-         "end": 36,
-         "text": "targeted"
+         "start": 13,
+         "end": 21,
+         "text": "disagree"
         },
-        "target": "collocation_head",
+        "target": "verb_pattern",
         "answers": [
-         "targeted"
+         "disagree"
         ],
-        "hintVi": "Tính từ đứng trước traffic management: quản lý giao thông có mục tiêu cụ thể."
+        "hintVi": "Động từ chính đi với mệnh đề that ngay sau chỗ trống."
        },
-       "assembly": [
-        {
-         "chunks": [
-          {
-           "id": "c1",
-           "role": "subject_np",
-           "text": "Cities"
-          },
-          {
-           "id": "c2",
-           "role": "verb_phrase",
-           "text": "should therefore use"
-          },
-          {
-           "id": "c3",
-           "role": "complement",
-           "text": "targeted traffic management"
-          },
-          {
-           "id": "c4",
-           "role": "adverbial",
-           "text": "instead of making centres largely car-free,"
-          },
-          {
-           "id": "c5",
-           "role": "subordinate_clause",
-           "text": "because broad car restrictions can create serious access problems"
-          },
-          {
-           "id": "c6",
-           "role": "verb_phrase",
-           "text": "and shift rather than solve some urban costs."
-          }
+       "assembly": {
+        "chunks": [
+         {
+          "id": "c1",
+          "role": "subject_np",
+          "text": "I"
+         },
+         {
+          "id": "c2",
+          "role": "verb_phrase",
+          "text": "completely disagree"
+         },
+         {
+          "id": "c3",
+          "role": "that_clause",
+          "text": "that city centres should be made largely car-free,"
+         },
+         {
+          "id": "c4",
+          "role": "subordinate_clause",
+          "text": "because broad restrictions can impose disproportionate mobility costs on people who need door-to-door transport."
+         }
+        ],
+        "precedence": [
+         [
+          "c1",
+          "c2"
          ],
-         "precedence": [
-          [
-           "c1",
-           "c2"
-          ],
-          [
-           "c2",
-           "c3"
-          ],
-          [
-           "c3",
-           "c4"
-          ],
-          [
-           "c4",
-           "c5"
-          ],
-          [
-           "c5",
-           "c6"
-          ]
+         [
+          "c2",
+          "c3"
          ],
-         "movable": [],
-         "equivalent": []
-        },
-        {
-         "chunks": [
-          {
-           "id": "c1",
-           "role": "subject_np",
-           "text": "I"
-          },
-          {
-           "id": "c2",
-           "role": "verb_phrase",
-           "text": "completely disagree"
-          },
-          {
-           "id": "c3",
-           "role": "that_clause",
-           "text": "that city centres should be made largely car-free."
-          }
-         ],
-         "precedence": [
-          [
-           "c1",
-           "c2"
-          ],
-          [
-           "c2",
-           "c3"
-          ]
-         ],
-         "movable": [],
-         "equivalent": []
-        }
-       ]
+         [
+          "c3",
+          "c4"
+         ]
+        ],
+        "movable": [],
+        "equivalent": []
+       }
       }
      ],
      "tab4_argument_chain": [
       "Mở bài: Trung tâm thành phố nên được làm cho phần lớn không có ô tô để giảm ô nhiễm và cải thiện chất lượng sống, theo một quan điểm → Tôi hoàn toàn không đồng ý với việc làm cho trung tâm thành phố phần lớn không còn ô tô, vì những hạn chế lớn có thể làm giảm khả năng tiếp cận của người có nhu cầu thiết yếu và chỉ chuyển giao thông, ô nhiễm cùng hoạt động thương mại sang khu vực xung quanh.",
       "Thân bài 1: Biến trung tâm thành khu vực gần như không xe có thể làm giảm khả năng tiếp cận của những người có hành trình khó thay thế bằng phương tiện công cộng → Người cao tuổi, người khuyết tật, thợ kỹ thuật, người chăm sóc và một số gia đình có thể cần phương tiện đi thẳng đến nơi thay vì điểm xe buýt hoặc ga ở xa → Nếu ngoại lệ quá hẹp hoặc phức tạp, những người này phải chịu hành trình dài hơn, chi phí cao hơn hoặc giảm khả năng tiếp cận dịch vụ trung tâm → Vì vậy, chính sách có thể cải thiện không gian công cho một số người nhưng lại áp đặt chi phí di chuyển không cân xứng lên nhóm khác → Ví dụ, một bệnh nhân hạn chế khả năng đi lại có thể lỡ hẹn khi điểm trả khách được phép gần nhất ở cách đó nhiều con phố → Ví dụ, một cụ ông dùng khung tập đi có thể phải nhờ hàng xóm lái xe vòng quanh khu vực hạn chế chỉ để tới hiệu thuốc cách nhà vài phút.",
       "Thân bài 2: Hạn chế xe quy mô lớn ở trung tâm còn có thể đẩy giao thông, ô nhiễm và một phần hoạt động thương mại sang các khu vực lân cận thay vì loại bỏ chúng → Người lái xe vẫn cần đi qua hoặc đến thành phố có thể chuyển sang đường vành đai, đỗ bên ngoài khu hạn chế hoặc đi vòng xa hơn → Nếu nhu cầu đi ô tô vẫn cao, việc đổi hướng xe có thể dồn thêm lưu lượng lên một số ít tuyến đường ngay ngoài trung tâm → Đường phố trong khu hạn chế có thể yên tĩnh hơn, trong khi cư dân ngay bên ngoài phải chịu hàng xe dài hơn và tiếp xúc nhiều hơn với khí thải → Chẳng hạn, ô tô chuyển hướng khỏi một phố mua sắm ở trung tâm có thể nối đuôi qua các nhà dân và một trường tiểu học trên tuyến giáp ranh.",
-      "Kết bài: Vì vậy, thành phố nên quản lý giao thông có mục tiêu thay vì làm trung tâm phần lớn không ô tô, vì hạn chế rộng có thể tạo vấn đề tiếp cận nghiêm trọng và chỉ chuyển một số chi phí đô thị sang nơi khác. Tôi hoàn toàn không đồng ý với việc làm cho trung tâm thành phố phần lớn không còn ô tô."
+      "Kết bài: Tôi hoàn toàn không đồng ý với việc làm cho trung tâm thành phố phần lớn không còn ô tô, vì những hạn chế rộng có thể áp đặt chi phí di chuyển không cân xứng lên những người cần phương tiện đi thẳng đến nơi."
      ]
     }
    }
@@ -268706,12 +268586,12 @@
     {
      "term": "retrain",
      "ipa_br": "/ˌriːˈtreɪn/",
-     "pos": "verb",
-     "vi": "đào tạo lại (kỹ năng mới)",
+     "pos": "verb [I/T]",
+     "vi": "[I] học nghề/kỹ năng mới; [T] đào tạo lại ai",
      "near_synonym": "learn new skills",
      "near_synonym_conditions": "Learn new skills chung chung; retrain là học kỹ năng mới để đổi việc/vai trò.",
      "example_en": "Workers may need to retrain.",
-     "example_vi": "Người lao động có thể cần đào tạo lại.",
+     "example_vi": "Người lao động có thể cần học nghề mới.",
      "usage_kind": "in_sentence",
      "source_url": "https://dictionary.cambridge.org/dictionary/english/retrain",
      "source_name": "Cambridge Dictionary (UK) — exact headword"
@@ -285383,15 +285263,15 @@
        "route": "-",
        "mark": "S1",
        "title": "Khép lập luận",
-       "en": "Interviews should therefore not decide whom to employ at all; selection should rest on direct evidence of job-relevant ability. I completely agree that interviews are not a reliable way to decide whom to employ.",
-       "vi": "Phỏng vấn vì vậy hoàn toàn không nên quyết định thuê ai; việc lựa chọn nên dựa trên bằng chứng trực tiếp về năng lực liên quan đến công việc. Tôi hoàn toàn đồng ý rằng phỏng vấn không phải cách đáng tin cậy để quyết định thuê ai.",
-       "idea": "Khép lập luận: Phỏng vấn vì vậy hoàn toàn không nên quyết định thuê ai; việc lựa chọn nên dựa trên bằng chứng trực tiếp về năng lực liên quan đến công việc. Tôi hoàn toàn đồng ý rằng phỏng vấn không phải cách đáng tin cậy để quyết định thuê ai",
+       "en": "I completely agree that interviews are not a reliable way to decide whom to employ, because subjective impressions, bias and rehearsed answers can decide the outcome.",
+       "vi": "Tôi hoàn toàn đồng ý rằng phỏng vấn không phải cách đáng tin cậy để quyết định thuê ai, vì ấn tượng chủ quan, thiên vị và câu trả lời luyện trước có thể quyết định kết quả.",
+       "idea": "Khép lập luận: hoàn toàn đồng ý phỏng vấn không đáng tin để quyết định thuê ai; ấn tượng chủ quan, thiên vị và câu trả lời luyện trước có thể quyết định kết quả",
        "words": [
-        "direct evidence of job-relevant ability",
         "completely agree",
-        "reliable way"
+        "reliable way",
+        "subjective impressions, bias and rehearsed answers"
        ],
-       "structure": "Interviews should therefore not decide whom to employ at all; [nội dung] should rest on direct [nội dung] of job-relevant [nội dung]. I completely agree that interviews are not a reliable [nội dung] to decide whom to employ."
+       "structure": "I completely agree that interviews are not a reliable [nội dung] to decide whom to employ, because subjective [nội dung], bias and rehearsed answers can decide the [nội dung]."
       }
      ],
      "tab3_sentence_structure": [
@@ -286097,100 +285977,67 @@
       {
        "slot": "conclusion",
        "function": "Khép lập luận",
-       "formula": "Interviews should therefore not decide whom to employ at all; [nội dung] should rest on direct [nội dung] of job-relevant [nội dung]. I completely agree that interviews are not a reliable [nội dung] to decide whom to employ.",
-       "example_en": "Interviews should therefore not decide whom to employ at all; selection should rest on direct evidence of job-relevant ability. I completely agree that interviews are not a reliable way to decide whom to employ.",
+       "formula": "I completely agree that interviews are not a reliable [nội dung] to decide whom to employ, because subjective [nội dung], bias and rehearsed answers can decide the [nội dung].",
+       "example_en": "I completely agree that interviews are not a reliable way to decide whom to employ, because subjective impressions, bias and rehearsed answers can decide the outcome.",
        "cloze": {
         "span": {
-         "start": 87,
-         "end": 93,
-         "text": "direct"
+         "start": 13,
+         "end": 18,
+         "text": "agree"
         },
-        "target": "collocation_head",
+        "target": "verb_pattern",
         "answers": [
-         "direct"
+         "agree"
         ],
-        "hintVi": "Tính từ đứng trước “evidence” trong cụm danh từ của câu mẫu."
+        "hintVi": "Động từ chính đi với mệnh đề that ngay sau chỗ trống."
        },
-       "assembly": [
-        {
-         "chunks": [
-          {
-           "id": "c1",
-           "role": "subject_np",
-           "text": "Interviews"
-          },
-          {
-           "id": "c2",
-           "role": "verb_phrase",
-           "text": "should therefore not decide"
-          },
-          {
-           "id": "c3",
-           "role": "complement",
-           "text": "whom to employ at all;"
-          },
-          {
-           "id": "c4",
-           "role": "main_clause",
-           "text": "selection should rest on direct evidence of job-relevant ability."
-          }
+       "assembly": {
+        "chunks": [
+         {
+          "id": "c1",
+          "role": "subject_np",
+          "text": "I"
+         },
+         {
+          "id": "c2",
+          "role": "verb_phrase",
+          "text": "completely agree"
+         },
+         {
+          "id": "c3",
+          "role": "that_clause",
+          "text": "that interviews are not a reliable way to decide whom to employ,"
+         },
+         {
+          "id": "c4",
+          "role": "subordinate_clause",
+          "text": "because subjective impressions, bias and rehearsed answers can decide the outcome."
+         }
+        ],
+        "precedence": [
+         [
+          "c1",
+          "c2"
          ],
-         "precedence": [
-          [
-           "c1",
-           "c2"
-          ],
-          [
-           "c2",
-           "c3"
-          ],
-          [
-           "c3",
-           "c4"
-          ]
+         [
+          "c2",
+          "c3"
          ],
-         "movable": [],
-         "equivalent": []
-        },
-        {
-         "chunks": [
-          {
-           "id": "c1",
-           "role": "subject_np",
-           "text": "I"
-          },
-          {
-           "id": "c2",
-           "role": "verb_phrase",
-           "text": "completely agree"
-          },
-          {
-           "id": "c3",
-           "role": "that_clause",
-           "text": "that interviews are not a reliable way to decide whom to employ."
-          }
-         ],
-         "precedence": [
-          [
-           "c1",
-           "c2"
-          ],
-          [
-           "c2",
-           "c3"
-          ]
-         ],
-         "movable": [],
-         "equivalent": []
-        }
-       ]
+         [
+          "c3",
+          "c4"
+         ]
+        ],
+        "movable": [],
+        "equivalent": []
+       }
       }
      ],
      "tab4_argument_chain": [
       "Mở bài: Nhiều công ty lớn dựa vào phỏng vấn như một cách cơ bản để tuyển chọn nhân viên, nhưng một số người nghi ngờ phỏng vấn có thể xác định một cách đáng tin cậy nên thuê ai → Tôi hoàn toàn đồng ý rằng phỏng vấn không phải cách đáng tin cậy để quyết định thuê ai: ngay cả phỏng vấn có cấu trúc cũng đo ấn tượng và câu trả lời luyện trước hơn năng lực làm việc thật.",
       "Thân bài 1: Phỏng vấn không đáng tin vì ấn tượng chủ quan, thiên vị và câu trả lời luyện trước quyết định kết quả, dù câu hỏi được đặt cẩn thận thế nào → Người phỏng vấn thường dựa vào trực giác và ấn tượng đầu tiên, có thể bị ảnh hưởng bởi thiên kiến vô thức liên quan đến ngoại hình hoặc xuất thân → Bằng cách cho phép ứng viên luyện tập câu trả lời và trau chuốt phần trình bày, phỏng vấn thường thưởng kỹ năng trình bày hơn năng lực thực sự → Nếu phần trình bày được đánh giá cao hơn năng lực gắn công việc, công ty có thể chọn ứng viên chưa phù hợp và phải chịu chi phí tuyển lại → Ví dụ, một ứng viên có thể kể lại trôi chảy câu chuyện đã luyện tập về một dự án nhóm thành công mà không giải thích rõ phần việc chính họ đã đóng góp.",
       "Thân bài 2: Chỉ bằng chứng trực tiếp về chính công việc, như bài làm mẫu, mới cho thấy ứng viên có thực sự làm được việc hay không; phỏng vấn, có cấu trúc hay không, không thể → Bài làm mẫu và bài kiểm tra có cấu trúc yêu cầu ứng viên thể hiện năng lực liên quan trong điều kiện có thể so sánh thay vì chỉ mô tả năng lực → Bằng cách tái hiện nhiệm vụ cốt lõi dưới giới hạn chung về thời gian và nguồn lực, bài thực hành làm rõ những lựa chọn quyết định hiệu quả công việc → Ứng viên thiết kế đồ họa có thể được yêu cầu chỉnh một bố cục đơn giản theo đề bài khách hàng trong thời gian cố định → Người đánh giá nhìn thấy sản phẩm cuối cùng và những quyết định đã đưa ra, thay vì chỉ nghe kể thành tích trước đây.",
-      "Kết bài: Phỏng vấn vì vậy hoàn toàn không nên quyết định thuê ai; việc lựa chọn nên dựa trên bằng chứng trực tiếp về năng lực liên quan đến công việc. Tôi hoàn toàn đồng ý rằng phỏng vấn không phải cách đáng tin cậy để quyết định thuê ai."
+      "Kết bài: Tôi hoàn toàn đồng ý rằng phỏng vấn không phải cách đáng tin cậy để quyết định thuê ai, vì ấn tượng chủ quan, thiên vị và câu trả lời luyện trước có thể quyết định kết quả."
      ]
     },
     "completely_disagree": {
@@ -313409,7 +313256,7 @@
      "pos": "adjective",
      "vi": "có quy mô/phạm vi lớn; nhiều",
      "near_synonym": "lengthy",
-     "near_synonym_conditions": "Lengthy chỉ độ dài thời gian và dễ mang sắc thái chê; extensive nói quy mô, phạm vi hoặc lượng lớn, không tự nó có nghĩa quá dài.",
+     "near_synonym_conditions": "Lengthy nhấn độ dài kéo dài (thời gian hoặc văn bản), dễ mang sắc thái chê; extensive nói quy mô/phạm vi.",
      "example_en": "Admittedly, an extensive compulsory art course can restrict students’ subject choices or strain schools with limited teaching resources.",
      "example_vi": "Phải thừa nhận rằng một chương trình mỹ thuật bắt buộc có thời lượng và nội dung lớn có thể hạn chế lựa chọn môn học của học sinh hoặc gây áp lực lên những trường thiếu nguồn lực giảng dạy.",
      "usage_kind": "expansion",
@@ -332249,7 +332096,7 @@
      "pos": "noun phrase [U]",
      "vi": "tác động của giáo viên",
      "near_synonym": "teacher influence",
-     "near_synonym_conditions": "Chỉ dùng khi tác động rõ/mạnh; of đọc /əv/.",
+     "near_synonym_conditions": "Impact là tác động/kết quả; influence là ảnh hưởng dần; of đọc /əv/.",
      "example_en": "The impact of teachers can be seen in pupils' reading habits.",
      "example_vi": "Tác động của giáo viên thấy được trong thói quen đọc của học sinh.",
      "usage_kind": "expansion",
@@ -332276,8 +332123,8 @@
      "vi": "phát triển xã hội",
      "near_synonym": "social skills",
      "near_synonym_conditions": "Skills là kỹ năng; development là quá trình phát triển.",
-     "example_en": "Whether teachers become the stronger influence on children's intellectual and social development once school begins remains a subject of debate.",
-     "example_vi": "Việc giáo viên có trở thành ảnh hưởng mạnh hơn đối với sự phát triển trí tuệ và xã hội của trẻ em khi các em bắt đầu đi học hay không vẫn là một chủ đề gây tranh luận.",
+     "example_en": "Whether teachers become a stronger influence than parents on children's intellectual and social development once school begins remains a subject of debate.",
+     "example_vi": "Việc giáo viên có trở thành ảnh hưởng mạnh hơn cha mẹ đối với sự phát triển trí tuệ và xã hội của trẻ em khi các em bắt đầu đi học hay không vẫn là một chủ đề gây tranh luận.",
      "usage_kind": "in_sentence",
      "source_url": "https://dictionary.cambridge.org/dictionary/english/social",
      "source_name": "Cambridge Dictionary (UK) — component/lemma headword: social"
@@ -369736,14 +369583,14 @@
        "route": "-",
        "mark": "S1",
        "title": "Khép lập luận",
-       "en": "Overall, public money should prioritise digital provision over traditional libraries: duplicate print holdings and buildings should be cut, and any remaining guidance or study space should be provided as a targeted service rather than as a reason to preserve libraries in their present form.",
-       "vi": "Nhìn chung, ngân sách công nên ưu tiên dịch vụ số hơn thư viện truyền thống: kho in trùng lặp và cơ sở vật chất nên bị cắt giảm, và hướng dẫn hay chỗ học còn lại nên được cung cấp như dịch vụ có mục tiêu thay vì lý do giữ thư viện ở hình thức hiện tại.",
-       "idea": "Khép lập luận B: ưu tiên số nói chung, cắt kho in/cơ sở, hỗ trợ còn lại là dịch vụ có mục tiêu",
+       "en": "Overall, public money should prioritise digital provision over traditional libraries, because extensive print collections can duplicate services already available online.",
+       "vi": "Nhìn chung, ngân sách công nên ưu tiên dịch vụ số hơn thư viện truyền thống, vì kho in lớn có thể trùng lặp các dịch vụ đã có trực tuyến.",
+       "idea": "Khép lập luận B: ưu tiên dịch vụ số hơn thư viện truyền thống; kho in lớn trùng lặp dịch vụ đã có trực tuyến",
        "words": [
         "prioritise digital provision over traditional libraries",
-        "duplicate print holdings and buildings should be cut"
+        "duplicate services already available online"
        ],
-       "structure": "Overall, public money should prioritise digital [nội dung] over traditional libraries: duplicate print holdings and buildings should be cut, and any remaining guidance or study space should be provided as a targeted [nội dung] rather than as a reason to preserve libraries in their present form."
+       "structure": "Overall, public money should prioritise digital [nội dung] over traditional libraries, because extensive print [nội dung] can duplicate services already available online."
       }
      ],
      "tab3_sentence_structure": [
@@ -370483,8 +370330,8 @@
       {
        "slot": "conclusion",
        "function": "Khép lập luận",
-       "formula": "Overall, public money should prioritise digital [nội dung] over traditional libraries: duplicate print holdings and buildings should be cut, and any remaining guidance or study space should be provided as a targeted [nội dung] rather than as a reason to preserve libraries in their present form.",
-       "example_en": "Overall, public money should prioritise digital provision over traditional libraries: duplicate print holdings and buildings should be cut, and any remaining guidance or study space should be provided as a targeted service rather than as a reason to preserve libraries in their present form.",
+       "formula": "Overall, public money should prioritise digital [nội dung] over traditional libraries, because extensive print [nội dung] can duplicate services already available online.",
+       "example_en": "Overall, public money should prioritise digital provision over traditional libraries, because extensive print collections can duplicate services already available online.",
        "cloze": null,
        "clozeReasonVi": "Chưa có bài điền chỗ trống được kiểm chứng cho câu này.",
        "assembly": {
@@ -370507,22 +370354,12 @@
          {
           "id": "c4",
           "role": "complement",
-          "text": "digital provision over traditional libraries:"
+          "text": "digital provision over traditional libraries,"
          },
          {
           "id": "c5",
-          "role": "main_clause",
-          "text": "duplicate print holdings and buildings should be cut,"
-         },
-         {
-          "id": "c6",
-          "role": "main_clause",
-          "text": "and any remaining guidance or study space should be provided as a targeted service"
-         },
-         {
-          "id": "c7",
-          "role": "adverbial",
-          "text": "rather than as a reason to preserve libraries in their present form."
+          "role": "subordinate_clause",
+          "text": "because extensive print collections can duplicate services already available online."
          }
         ],
         "precedence": [
@@ -370537,14 +370374,6 @@
          [
           "c4",
           "c5"
-         ],
-         [
-          "c5",
-          "c6"
-         ],
-         [
-          "c6",
-          "c7"
          ]
         ],
         "movable": [
@@ -370568,7 +370397,7 @@
       "Mở bài: Mọi người có quan điểm khác nhau về việc thư viện vẫn là nơi quan trọng để tìm thông tin và sách hay đã trở thành sự lãng phí tiền bạc và tài nguyên khi máy tính tiên tiến đã xuất hiện → Dù thư viện có thể cung cấp hướng dẫn hoặc chỗ học hữu ích, tôi coi quan điểm thứ hai mạnh hơn nói chung: máy tính tiên tiến đã khiến thư viện truyền thống thành cách dùng ngân sách công kém hiệu quả, vì dịch vụ số cung cấp thông tin nhanh và rẻ hơn, và sự hỗ trợ thư viện mang lại có thể được cung cấp mà không cần duy trì kho tài liệu vật lý tốn kém.",
       "Thân bài 1: Người ủng hộ thư viện công cộng cho rằng thư viện vẫn có giá trị khi cung cấp hướng dẫn, thiết bị dùng chung hoặc chỗ học mà chỉ một máy tính cá nhân không thể bảo đảm → Tùy nhu cầu còn thiếu, nhân viên hoặc cơ sở vật chất thư viện có thể giúp người dùng đánh giá nguồn tin, thực hiện tác vụ số hoặc tập trung học tập trong thời gian dài → Có thể dùng công cụ tìm kiếm chưa tự giúp người đọc biết kết quả nào đáng tin hoặc phù hợp → Thủ thư có thể hướng dẫn cách xác định nguồn của một nhận định và đối chiếu với bằng chứng từ ấn phẩm độc lập → Người đọc sau đó có thể tự áp dụng các bước kiểm tra khi cần thông tin lần sau mà không phải chờ người khác tìm hộ.",
       "Thân bài 2: Máy tính hiện đại làm giảm nhu cầu đối với kho sách thư viện truyền thống vì thông tin số được phân phối nhanh và rẻ hơn → Người dùng có thể tra cứu cơ sở dữ liệu lớn từ xa bất cứ lúc nào. Vì vậy, duy trì kho tài liệu in lớn có thể trùng lặp với dịch vụ đã có trên mạng → Ví dụ, một chi nhánh thư viện địa phương có thể gia hạn các ấn phẩm in cho những tạp chí phổ biến dù cùng những đầu báo đó đã có sẵn qua gói đăng ký tạp chí số của thư viện → Duy trì kho sách in có thể tốn kinh phí ngay cả khi phần lớn nội dung đã có trên mạng cho độc giả địa phương → Thư viện vẫn cần không gian và thời gian nhân viên để lưu trữ, lập danh mục và thay bản in → Khoản chi đó thay vào đó có thể tài trợ tài liệu số và hỗ trợ có mục tiêu mà độc giả chưa có được.",
-      "Kết bài: Nhìn chung, ngân sách công nên ưu tiên dịch vụ số hơn thư viện truyền thống: kho in trùng lặp và cơ sở vật chất nên bị cắt giảm, và hướng dẫn hay chỗ học còn lại nên được cung cấp như dịch vụ có mục tiêu thay vì lý do giữ thư viện ở hình thức hiện tại."
+      "Kết bài: Nhìn chung, ngân sách công nên ưu tiên dịch vụ số hơn thư viện truyền thống, vì kho in lớn có thể trùng lặp các dịch vụ đã có trực tuyến."
      ]
     }
    }
@@ -387379,14 +387208,14 @@
        "route": "-",
        "mark": "S1",
        "title": "Khép lập luận",
-       "en": "Overall, because the potential downside could be irreversible and global, deliberate messaging should not proceed, with or without international agreement.",
-       "vi": "Nhìn chung, vì hậu quả tiềm tàng có thể không thể đảo ngược và mang quy mô toàn cầu, việc gửi thông điệp có chủ đích không nên tiến hành, dù có hay không có thỏa thuận quốc tế.",
-       "idea": "Khép lập luận: Nhìn chung, vì hậu quả tiềm tàng có thể không thể đảo ngược và mang quy mô toàn cầu, việc gửi thông điệp có chủ đích không nên tiến hành, dù có hay không có thỏa thuận quốc tế",
+       "en": "Overall, because the potential downside could be irreversible and global, deliberate messaging should not proceed.",
+       "vi": "Nhìn chung, vì hậu quả tiềm tàng có thể không thể đảo ngược và mang quy mô toàn cầu, việc gửi thông điệp có chủ đích không nên tiến hành.",
+       "idea": "Khép lập luận: Nhìn chung, vì hậu quả tiềm tàng có thể không thể đảo ngược và mang quy mô toàn cầu, việc gửi thông điệp có chủ đích không nên tiến hành",
        "words": [
         "potential downside",
         "downside could be irreversible"
        ],
-       "structure": "Overall, because the potential [nội dung] could be irreversible and global, [nội dung] messaging should not proceed, with or without international agreement."
+       "structure": "Overall, because the potential [nội dung] could be irreversible and global, [nội dung] messaging should not proceed."
       }
      ],
      "tab3_sentence_structure": [
@@ -388223,8 +388052,8 @@
       {
        "slot": "conclusion",
        "function": "Khép lập luận",
-       "formula": "Overall, because the potential [nội dung] could be irreversible and global, [nội dung] messaging should not proceed, with or without international agreement.",
-       "example_en": "Overall, because the potential downside could be irreversible and global, deliberate messaging should not proceed, with or without international agreement.",
+       "formula": "Overall, because the potential [nội dung] could be irreversible and global, [nội dung] messaging should not proceed.",
+       "example_en": "Overall, because the potential downside could be irreversible and global, deliberate messaging should not proceed.",
        "cloze": {
         "span": {
          "start": 0,
@@ -388259,12 +388088,7 @@
          {
           "id": "c4",
           "role": "verb_phrase",
-          "text": "should not proceed,"
-         },
-         {
-          "id": "c5",
-          "role": "prepositional_phrase",
-          "text": "with or without international agreement."
+          "text": "should not proceed."
          }
         ],
         "precedence": [
@@ -388279,10 +388103,6 @@
          [
           "c3",
           "c4"
-         ],
-         [
-          "c4",
-          "c5"
          ]
         ],
         "movable": [],
@@ -388294,7 +388114,7 @@
       "Mở bài: Việc gửi thông điệp tới sự sống thông minh trên các hành tinh khác thu hút một số nhà khoa học, trong khi người khác coi việc liên lạc là quá nguy hiểm → Mặc dù một hồi đáp có thể mang lại lợi ích khoa học lớn, tôi phản đối việc gửi thông điệp ngay cả sau khi có thỏa thuận quốc tế, vì chủ động thông báo sự hiện diện của Trái Đất có thể tạo ra những rủi ro không thể đảo ngược mà không thỏa thuận nào loại bỏ được.",
       "Thân bài 1: Người ủng hộ gửi thông điệp vào vũ trụ cho rằng gửi thông điệp có thể mang lại lợi ích khoa học lớn nếu một nền văn minh khác hồi đáp → Liên lạc được xác nhận sẽ làm thay đổi hiểu biết về sự sống, trí tuệ và vị trí của loài người trong vũ trụ → Việc thực sự gửi một tín hiệu riêng biệt và được ghi chép cẩn thận có thể tạo cơ hội kiểm chứng hồi đáp mà chỉ lắng nghe không đem lại → Các nhà nghiên cứu có thể lưu mẫu tín hiệu và thời điểm phát để đối chiếu mọi hồi đáp xuất hiện sau đó với nội dung đã gửi → Ví dụ, các nhà nghiên cứu có thể gửi một chuỗi xung ngắn với nhịp điệu đặc trưng và ghi lại mẫu chính xác của nó, để một phản hồi lặp lại nhịp điệu đó nhiều năm sau có thể được đối chiếu với bản ghi và xác nhận là một cuộc trao đổi thực sự → Nếu tín hiệu về sau chứa đặc điểm liên hệ với thông điệp đã phát và được xác minh độc lập, nó sẽ là bằng chứng về sự trao đổi thay vì chỉ phát hiện tín hiệu.",
       "Thân bài 2: Chủ động công bố sự hiện diện của Trái Đất có thể tạo ra rủi ro an ninh chưa biết vì không thể đánh giá ý định và năng lực của sự sống ngoài hành tinh → Tín hiệu phát đi có thể tiết lộ vị trí của chúng ta mà không có gì bảo đảm bên nhận có ý định hòa bình hoặc có trình độ công nghệ tương đương → Quyết định tiếp tục lắng nghe có thể được xem xét lại khi có bằng chứng mới, còn tín hiệu đã phát không thể đơn giản thu hồi → Khi thông điệp rời Trái Đất, các chính phủ về sau không thể đổi nội dung hay chọn người có thể nhận nó → Khác biệt này quan trọng vì quyết định đưa ra khi còn rất nhiều điều chưa biết có thể để lại hệ quả lâu hơn cả đời những người đã quyết định → Ví dụ, thông điệp mã hoá được gửi từ một kính thiên văn vô tuyến ở Puerto Rico vào năm 1974 không thể thu hồi, bất kể các thế hệ sau quyết định thế nào về rủi ro của việc tiết lộ vị trí của Trái Đất.",
-      "Kết bài: Nhìn chung, vì hậu quả tiềm tàng có thể không thể đảo ngược và mang quy mô toàn cầu, việc gửi thông điệp có chủ đích không nên tiến hành, dù có hay không có thỏa thuận quốc tế."
+      "Kết bài: Nhìn chung, vì hậu quả tiềm tàng có thể không thể đảo ngược và mang quy mô toàn cầu, việc gửi thông điệp có chủ đích không nên tiến hành."
      ]
     }
    }
@@ -422560,12 +422380,12 @@
     {
      "term": "retrain",
      "ipa_br": "/ˌriːˈtreɪn/",
-     "pos": "verb",
-     "vi": "đào tạo lại, học nghề mới",
+     "pos": "verb [I/T]",
+     "vi": "[I] học nghề/kỹ năng mới; [T] đào tạo lại ai",
      "near_synonym": "change careers",
      "near_synonym_conditions": "Change careers là đổi nghề; retrain là quá trình học kỹ năng để đổi việc.",
      "example_en": "A break may give workers time to retrain.",
-     "example_vi": "Một quãng nghỉ có thể cho người lao động thời gian đào tạo lại.",
+     "example_vi": "Một quãng nghỉ có thể cho người lao động thời gian học nghề mới.",
      "usage_kind": "expansion",
      "source_url": "https://dictionary.cambridge.org/dictionary/english/retrain",
      "source_name": "Cambridge Dictionary (UK) — exact headword"
@@ -451786,12 +451606,12 @@
     {
      "term": "retrain",
      "ipa_br": "/ˌriːˈtreɪn/",
-     "pos": "verb",
-     "vi": "đào tạo lại để làm việc mới",
+     "pos": "verb [I/T]",
+     "vi": "[I] học nghề/kỹ năng mới; [T] đào tạo lại ai",
      "near_synonym": "find a new job",
      "near_synonym_conditions": "Find a new job là kết quả; retrain là học kỹ năng mới.",
      "example_en": "Workers may need months to retrain.",
-     "example_vi": "Người lao động có thể cần nhiều tháng đào tạo lại.",
+     "example_vi": "Người lao động có thể cần nhiều tháng học nghề mới.",
      "usage_kind": "in_sentence",
      "source_url": "https://dictionary.cambridge.org/dictionary/english/retrain",
      "source_name": "Cambridge Dictionary (UK) — exact headword"
@@ -473080,7 +472900,7 @@
      "pos": "noun phrase",
      "vi": "tỷ lệ rác được tái chế",
      "near_synonym": "recycling rates",
-     "near_synonym_conditions": "Không thay khi nói xu hướng chung không số liệu.",
+     "near_synonym_conditions": "Hai cụm gần nghĩa; proportion là tỉ lệ của tổng lượng rác, rates thường dùng cho tỉ lệ theo địa phương/thời kỳ.",
      "example_en": "The proportion of waste recycled remains low.",
      "example_vi": "Tỷ lệ rác được tái chế vẫn thấp.",
      "usage_kind": "expansion",
@@ -484045,7 +483865,7 @@
      "pos": "noun phrase",
      "vi": "phòng ngừa rác thải",
      "near_synonym": "avoid waste",
-     "near_synonym_conditions": "Avoid waste là tránh tạo rác hoặc lãng phí trong hành vi cụ thể; waste prevention là phòng ngừa rác thải từ đầu ở cấp hệ thống, chính sách.",
+     "near_synonym_conditions": "Waste prevention là danh từ chỉ việc ngăn rác phát sinh từ đầu (mọi cấp); avoid waste là cụm động từ chỉ hành vi cụ thể.",
      "example_en": "Schools teach recycling and waste prevention.",
      "example_vi": "Trường dạy tái chế và phòng ngừa rác thải.",
      "usage_kind": "in_sentence",
@@ -514018,7 +513838,7 @@
      "pos": "noun [C]",
      "vi": "đường bờ biển",
      "near_synonym": "coastline",
-     "near_synonym_conditions": "Coastline là đường bờ trên bản đồ/quy mô lớn; shoreline là mép nước tại chỗ.",
+     "near_synonym_conditions": "Coastline là đường bờ biển; shoreline là mép nước nơi đất gặp nước (biển/hồ/sông), hai từ chồng lấn nhiều.",
      "example_en": "Homes stand close to the shoreline.",
      "example_vi": "Nhà cửa nằm sát đường bờ biển.",
      "usage_kind": "in_sentence",
@@ -594467,8 +594287,8 @@
     {
      "term": "annotate",
      "ipa_br": "/ˈænəteɪt/",
-     "pos": "verb",
-     "vi": "chú thích (vào văn bản)",
+     "pos": "verb [I/T]",
+     "vi": "[T] chú thích (vào văn bản); [I] ghi chú",
      "near_synonym": "make notes on",
      "near_synonym_conditions": "Make notes on dùng được cả khi ghi riêng; annotate là ghi trực tiếp lên văn bản.",
      "example_en": "Books allow learners to control pace, annotate and revisit detailed material without the distraction or pacing imposed by audiovisual media.",
@@ -599963,7 +599783,7 @@
      "pos": "noun [C]",
      "vi": "điểm đến",
      "near_synonym": "endpoint",
-     "near_synonym_conditions": "Không thay thế trực tiếp: endpoint là thuật ngữ kỹ thuật, không dùng cho điểm đến đi lại.",
+     "near_synonym_conditions": "Endpoint là điểm cuối của tuyến/hành trình, sắc thái kỹ thuật hơn; destination là điểm đến nói chung.",
      "example_en": "Each destination on the route needs safe parking for bicycles.",
      "example_vi": "Mỗi điểm đến trên tuyến cần chỗ gửi xe đạp an toàn.",
      "usage_kind": "in_sentence",
@@ -604225,8 +604045,8 @@
     {
      "term": "enrol",
      "ipa_br": "/ɪnˈrəʊl/",
-     "pos": "verb",
-     "vi": "nhập học, đăng ký học",
+     "pos": "verb [I/T]",
+     "vi": "[I] nhập học, đăng ký học; [T] enrol students on a course: ghi danh cho học viên",
      "near_synonym": "register",
      "near_synonym_conditions": "Register rộng hơn, enrol gắn khóa học/trường.",
      "example_en": "A universal tuition scheme would pay the same fee for a student from a wealthy household and one who could not enrol without help.",
@@ -620061,14 +619881,14 @@
        "route": "-",
        "mark": "S1",
        "title": "Khép lập luận",
-       "en": "I therefore favour stopping economic growth rather than pursuing cleaner growth: redistribution, public services and protecting land and water can reduce poverty without destroying livelihoods.",
-       "vi": "Vì vậy, tôi ủng hộ dừng tăng trưởng kinh tế thay vì theo đuổi tăng trưởng sạch hơn: phân phối lại, dịch vụ công và bảo vệ đất, nước có thể giảm nghèo mà không phá hoại sinh kế.",
-       "idea": "Khép lập luận B: dừng tăng trưởng kinh tế thay vì tăng trưởng sạch hơn, giảm nghèo bằng phân phối/dịch vụ/bảo vệ đất nước",
+       "en": "I therefore favour stopping economic growth, because expanding production damages the environment and can destroy the livelihoods it is meant to improve.",
+       "vi": "Vì vậy, tôi ủng hộ dừng tăng trưởng kinh tế, vì mở rộng sản xuất gây hại cho môi trường và có thể phá hoại sinh kế mà nó được cho là sẽ cải thiện.",
+       "idea": "Khép lập luận B: dừng tăng trưởng kinh tế; mở rộng sản xuất hại môi trường và phá hoại sinh kế",
        "words": [
-        "stopping economic growth rather than pursuing cleaner growth",
-        "reduce poverty without destroying livelihoods"
+        "stopping economic growth",
+        "destroy the livelihoods"
        ],
-       "structure": "I therefore favour stopping economic growth rather than pursuing cleaner growth: redistribution, public services and protecting land and water can reduce poverty without destroying [nội dung]."
+       "structure": "I therefore favour stopping economic [nội dung], because expanding production damages the [nội dung] and can destroy the livelihoods it is meant to improve."
       }
      ],
      "tab3_sentence_structure": [
@@ -620726,19 +620546,19 @@
       {
        "slot": "conclusion",
        "function": "Khép lập luận",
-       "formula": "I therefore favour stopping economic growth rather than pursuing cleaner growth: redistribution, public services and protecting land and water can reduce poverty without destroying [nội dung].",
-       "example_en": "I therefore favour stopping economic growth rather than pursuing cleaner growth: redistribution, public services and protecting land and water can reduce poverty without destroying livelihoods.",
+       "formula": "I therefore favour stopping economic [nội dung], because expanding production damages the [nội dung] and can destroy the livelihoods it is meant to improve.",
+       "example_en": "I therefore favour stopping economic growth, because expanding production damages the environment and can destroy the livelihoods it is meant to improve.",
        "cloze": {
         "span": {
-         "start": 81,
-         "end": 95,
-         "text": "redistribution"
+         "start": 12,
+         "end": 18,
+         "text": "favour"
         },
-        "target": "collocation_head",
+        "target": "verb_pattern",
         "answers": [
-         "redistribution"
+         "favour"
         ],
-        "hintVi": "Danh từ chủ ngữ trong cụm …, public services and protecting land and water can reduce poverty (phân phối lại)."
+        "hintVi": "Động từ trong mẫu I therefore … stopping economic growth (ủng hộ việc làm gì)."
        },
        "assembly": {
         "chunks": [
@@ -620755,17 +620575,17 @@
          {
           "id": "c3",
           "role": "complement",
-          "text": "stopping economic growth"
+          "text": "stopping economic growth,"
          },
          {
           "id": "c4",
-          "role": "adverbial",
-          "text": "rather than pursuing cleaner growth: redistribution, public services and protecting land and water can reduce poverty"
+          "role": "subordinate_clause",
+          "text": "because expanding production damages the environment"
          },
          {
           "id": "c5",
-          "role": "adverbial",
-          "text": "without destroying livelihoods."
+          "role": "verb_phrase",
+          "text": "and can destroy the livelihoods it is meant to improve."
          }
         ],
         "precedence": [
@@ -620795,7 +620615,7 @@
       "Mở bài: Mở rộng kinh tế, với một số người, là con đường duy nhất thoát khỏi đói và nghèo cùng cực, trong khi với người khác chính sự mở rộng đó phá hủy thiên nhiên và nên chấm dứt → Dù tăng trưởng kinh tế có thể tạo việc làm và nguồn thu, tôi cho rằng nó nên bị dừng, vì mở rộng sản xuất gây hại cho môi trường và phá hoại sức khỏe, nông nghiệp và sinh kế mà chính sách giảm nghèo cần bảo vệ; thay vào đó, đói nghèo nên được xử lý trực tiếp.",
       "Thân bài 1: Người ủng hộ tăng trưởng kinh tế cho rằng đó là cách duy nhất để chấm dứt đói nghèo vì nó mở rộng việc làm, nguồn thu thuế và nguồn lực dành cho dịch vụ cơ bản → Khi năng suất và đầu tư tăng, nhiều hộ gia đình có thể có thu nhập ổn định và chính phủ có thể tài trợ y tế, giáo dục và hạ tầng → Doanh nghiệp chế biến thực phẩm có thể tạo việc đều ở vùng mà nhiều hộ trước phụ thuộc thu nhập thất thường → Mức lương ổn định, dễ dự liệu giúp người lao động lên kế hoạch chi cho thực phẩm mỗi tuần → Sự ổn định có thể giảm khả năng hộ phải bớt bữa khi ít việc tạm thời.",
       "Thân bài 2: Tăng trưởng kinh tế nên bị dừng vì mở rộng sản xuất, với nhiên liệu hóa thạch, khai thác và chuyển đổi đất, gây hại cho môi trường và phá hoại sinh kế → Ô nhiễm và mất hệ sinh thái có thể làm suy yếu nông nghiệp, sức khỏe và sinh kế, tạo ra chi phí mà thước đo thu nhập thông thường không phản ánh → Khu công nghiệp mới có thể thêm việc làm trong khi lấy đất mà vài hộ trước dùng để trồng thực phẩm → Một số người có thể tìm được việc ở đó, nhưng người khác có thể mất hoa màu và thu nhập mà không tiếp cận được việc mới → Sản lượng có thể tăng trong khi một nhóm hộ kém khả năng tự nuôi sống hoặc kiếm sống hơn.",
-      "Kết bài: Vì vậy, tôi ủng hộ dừng tăng trưởng kinh tế thay vì theo đuổi tăng trưởng sạch hơn: phân phối lại, dịch vụ công và bảo vệ đất, nước có thể giảm nghèo mà không phá hoại sinh kế."
+      "Kết bài: Vì vậy, tôi ủng hộ dừng tăng trưởng kinh tế, vì mở rộng sản xuất gây hại cho môi trường và có thể phá hoại sinh kế mà nó được cho là sẽ cải thiện."
      ]
     }
    }
@@ -642765,14 +642585,14 @@
        "route": "-",
        "mark": "S1",
        "title": "Khép lập luận",
-       "en": "On balance, charities should help only people in their own country. Urgent suffering abroad deserves a response, but that response should come from governments and international agencies rather than from charities diverting funds from unmet needs at home.",
-       "vi": "Xét chung, tổ chức từ thiện nên chỉ giúp người trong nước mình. Đau khổ cấp bách ở nước ngoài xứng đáng có phản ứng, nhưng phản ứng đó nên đến từ chính phủ và tổ chức quốc tế thay vì tổ chức từ thiện chuyển quỹ khỏi nhu cầu chưa đáp ứng trong nước.",
-       "idea": "Kết luận A: chỉ trong nước; khủng hoảng ngoài do nhà nước/quốc tế",
+       "en": "On balance, charities should help only people in their own country, because pressing local needs remain unmet and domestic organisations can be held to account more directly.",
+       "vi": "Xét chung, tổ chức từ thiện nên chỉ giúp người trong nước mình, vì nhu cầu địa phương cấp bách vẫn chưa được đáp ứng và tổ chức trong nước có thể bị yêu cầu giải trình trực tiếp hơn.",
+       "idea": "Kết luận A: chỉ giúp trong nước; nhu cầu địa phương chưa đáp ứng, tổ chức trong nước giải trình trực tiếp hơn",
        "words": [
         "only people in their own country",
-        "unmet needs at home"
+        "pressing local needs remain unmet"
        ],
-       "structure": "On balance, charities should help only [nội dung] in their own [nội dung]. Urgent suffering [nội dung] deserves a [nội dung], but that [nội dung] should come from governments and international agencies rather than from charities diverting funds from [nội dung] needs at [nội dung]."
+       "structure": "On balance, charities should help only [nội dung] in their own [nội dung], because pressing local [nội dung] remain unmet and domestic organisations can be held to account more directly."
       }
      ],
      "tab3_sentence_structure": [
@@ -643430,8 +643250,8 @@
       {
        "slot": "conclusion",
        "function": "Khép lập luận",
-       "formula": "On balance, charities should help only [nội dung] in their own [nội dung]. Urgent suffering [nội dung] deserves a [nội dung], but that [nội dung] should come from governments and international agencies rather than from charities diverting funds from [nội dung] needs at [nội dung].",
-       "example_en": "On balance, charities should help only people in their own country. Urgent suffering abroad deserves a response, but that response should come from governments and international agencies rather than from charities diverting funds from unmet needs at home.",
+       "formula": "On balance, charities should help only [nội dung] in their own [nội dung], because pressing local [nội dung] remain unmet and domestic organisations can be held to account more directly.",
+       "example_en": "On balance, charities should help only people in their own country, because pressing local needs remain unmet and domestic organisations can be held to account more directly.",
        "cloze": {
         "span": {
          "start": 0,
@@ -643446,104 +643266,62 @@
         ],
         "hintVi": "Cụm cân trọng lượng hai phía trước khi chốt lập trường."
        },
-       "assembly": [
-        {
-         "chunks": [
-          {
-           "id": "c1",
-           "role": "linker",
-           "text": "On balance,"
-          },
-          {
-           "id": "c2",
-           "role": "subject_np",
-           "text": "charities"
-          },
-          {
-           "id": "c3",
-           "role": "verb_phrase",
-           "text": "should help"
-          },
-          {
-           "id": "c4",
-           "role": "complement",
-           "text": "only people in their own country."
-          }
+       "assembly": {
+        "chunks": [
+         {
+          "id": "c1",
+          "role": "linker",
+          "text": "On balance,"
+         },
+         {
+          "id": "c2",
+          "role": "subject_np",
+          "text": "charities"
+         },
+         {
+          "id": "c3",
+          "role": "verb_phrase",
+          "text": "should help"
+         },
+         {
+          "id": "c4",
+          "role": "complement",
+          "text": "only people in their own country,"
+         },
+         {
+          "id": "c5",
+          "role": "subordinate_clause",
+          "text": "because pressing local needs remain unmet and domestic organisations can be held to account more directly."
+         }
+        ],
+        "precedence": [
+         [
+          "c1",
+          "c2"
          ],
-         "precedence": [
-          [
-           "c1",
-           "c2"
-          ],
-          [
-           "c2",
-           "c3"
-          ],
-          [
-           "c3",
-           "c4"
-          ]
+         [
+          "c2",
+          "c3"
          ],
-         "movable": [],
-         "equivalent": []
-        },
-        {
-         "chunks": [
-          {
-           "id": "c1",
-           "role": "subject_np",
-           "text": "Urgent suffering"
-          },
-          {
-           "id": "c2",
-           "role": "verb_phrase",
-           "text": "abroad deserves"
-          },
-          {
-           "id": "c3",
-           "role": "complement",
-           "text": "a response,"
-          },
-          {
-           "id": "c4",
-           "role": "main_clause",
-           "text": "but that response should come from governments and international agencies"
-          },
-          {
-           "id": "c5",
-           "role": "adverbial",
-           "text": "rather than from charities diverting funds from unmet needs at home."
-          }
+         [
+          "c3",
+          "c4"
          ],
-         "precedence": [
-          [
-           "c1",
-           "c2"
-          ],
-          [
-           "c2",
-           "c3"
-          ],
-          [
-           "c3",
-           "c4"
-          ],
-          [
-           "c4",
-           "c5"
-          ]
-         ],
-         "movable": [],
-         "equivalent": []
-        }
-       ]
+         [
+          "c4",
+          "c5"
+         ]
+        ],
+        "movable": [],
+        "equivalent": []
+       }
       }
      ],
      "tab4_argument_chain": [
       "Mở bài: Liệu việc cho đi nên ở trong biên giới nước của người tặng hay theo nhu cầu lớn nhất bất kể nơi phát sinh gây chia rẽ ý kiến → Dù người rất cần hỗ trợ ở nước ngoài xứng đáng được giúp, tôi cho rằng tổ chức từ thiện nên chỉ giúp người trong nước mình, nơi nhu cầu địa phương chưa đáp ứng, trách nhiệm giải trình với nhà tài trợ và hiểu biết địa phương làm trách nhiệm của họ rõ nhất.",
       "Thân bài 1: Người ủng hộ viện trợ nơi nhu cầu lớn nhất cho rằng các tổ chức từ thiện nên mở rộng viện trợ ở bất cứ nơi nào cần cấp bách nhất, vì khủng hoảng nhân đạo không thể bị giới hạn bởi biên giới quốc gia → Người dân ở vùng chiến tranh, khu vực bị nạn đói và vùng thiên tai thường đối mặt với đau khổ nghiêm trọng hơn nhiều so với người ở các nước phát triển → Tổ chức có thể mở rộng dịch vụ sẵn có trong nước hoặc cung cấp nơi trú khẩn cấp ở vùng nhiều gia đình vừa mất nhà → Nếu dịch vụ trong nước vẫn hoạt động và gia đình ở nước ngoài không có chỗ ở, hậu quả trước mắt của trì hoãn sẽ khác → Tiền đưa tới tình huống khẩn cấp có thể đáp ứng nhu cầu không thể chờ đợt tài trợ sau.",
       "Thân bài 2: Tôi cho rằng tổ chức từ thiện nên chỉ giúp người trong nước mình, vì nhu cầu cấp bách tại chỗ vẫn chưa được đáp ứng và nhà tài trợ có thể buộc tổ chức trong nước giải trình trực tiếp hơn → Mọi quốc gia đều có công dân khó khăn, gồm người vô gia cư, người nghèo và người dễ bị tổn thương, mà nhu cầu của họ có thể bị bỏ qua nếu quỹ từ thiện gửi ra nước ngoài trong khi dịch vụ địa phương vẫn thiếu kinh phí → Tổ chức từ thiện làm đều ở một thị trấn có thể nghe nhân viên trường nói vài gia đình thiếu bữa dù chưa từng tìm đến văn phòng hỗ trợ → Quan hệ sẵn có có thể giúp tổ chức xác định nhu cầu và hỗ trợ theo cách các gia đình sẵn lòng tiếp nhận → Tổ chức ít hiểu khu vực có thể không nhận diện được các hộ đó nhanh như vậy.",
-      "Kết bài: Xét chung, tổ chức từ thiện nên chỉ giúp người trong nước mình. Đau khổ cấp bách ở nước ngoài xứng đáng có phản ứng, nhưng phản ứng đó nên đến từ chính phủ và tổ chức quốc tế thay vì tổ chức từ thiện chuyển quỹ khỏi nhu cầu chưa đáp ứng trong nước."
+      "Kết bài: Xét chung, tổ chức từ thiện nên chỉ giúp người trong nước mình, vì nhu cầu địa phương cấp bách vẫn chưa được đáp ứng và tổ chức trong nước có thể bị yêu cầu giải trình trực tiếp hơn."
      ]
     }
    }
@@ -643703,8 +643481,8 @@
      "vi": "nhà ở vị trí thuận lợi",
      "near_synonym": "housing in a good location",
      "near_synonym_conditions": "Cụm giải thích tự nhiên; well-located là tính từ ghép trang trọng.",
-     "example_en": "The policy can prevent well-located housing.",
-     "example_vi": "Chính sách có thể ngăn nhà ở vị trí thuận lợi.",
+     "example_en": "Planning rules should encourage well-located housing near public transport.",
+     "example_vi": "Quy định quy hoạch nên khuyến khích nhà ở vị trí thuận lợi gần phương tiện giao thông công cộng.",
      "usage_kind": "in_sentence",
      "source_url": "https://dictionary.cambridge.org/dictionary/english/located",
      "source_name": "Cambridge Dictionary (UK) — component/lemma headword: located"

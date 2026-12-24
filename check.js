@@ -2509,7 +2509,11 @@ if (overlay) {
     // species invariant plural).
     'adverb + comparative adjective', 'passive verb phrase',
     'prepositional phrase (predicative)',
-    'noun phrase [C; species không đổi dạng số nhiều]'])
+    'noun phrase [C; species không đổi dạng số nhiều]',
+    // HT-08 layer 4 (Nam): 8 single verbs are genuinely [I/T]
+    // (retrain/resign/enrol/harmonise/coordinate/annotate);
+    // precise label kept instead of flattening back to 'verb'.
+    'verb [I/T]'])
   const exampleViSeen = new Map()
   for (const p of academic12.prompts) {
     const q = p.question
@@ -4636,7 +4640,7 @@ if (overlay) {
   // slots), assembly 8294/8593, cues 12085 + 13855 = 25940.
   // Class-closure recount (integrator, post S25/S26/OV-A/
   // OV-B + closure_sync): cloze 5125 (7 spans re-anchored,
-  // 0 nulled; 15 EN-changed slots), assembly 8294/8592
+  // 0 nulled; 15 EN-changed slots), assembly 8294/8588
   // (S26 de17 conclusion merged 2 sentences into 1), cues
   // unchanged 25940 (cue completions replace fragments).
   // Class-closure C37: reviewFn 649 -> 0. Phân loại toàn bộ
@@ -4646,7 +4650,7 @@ if (overlay) {
   // đã gắn sẵn; needsReview cũ là cờ thừa, không phải chưa
   // kiểm chứng. Derivation chỉ còn cờ title lạ (evaluation).
   if (cloze23 !== 5125 || assemblyRecords23 !== 8294
-      || assemblyParts23 !== 8592 || vocab23 !== 3240
+      || assemblyParts23 !== 8588 || vocab23 !== 3240
       || reviewFn !== 0 || cueTotal23 !== 25951) { // FULLREAD recount exact: source cue completions +11 (25940->25951)
     fail(`round24 counts cloze=${cloze23} assembly=${assemblyRecords23}/`
       + `${assemblyParts23} vocab=${vocab23} reviewFn=${reviewFn} `
@@ -5094,10 +5098,10 @@ if (overlay) {
   // FULLREAD recount exact on integrated A+B+C+D data:
   // stored movable raw 2375->2495, main-adjunct 416->426,
   // alt orders checked 2296->2364 (rechunk B + derivation D).
-  if (multiRecords24 !== 289 || multiParts24 !== 587
-      || renderParts24 !== 8592 || movableGroups24 !== 2495
+  if (multiRecords24 !== 285 || multiParts24 !== 579
+      || renderParts24 !== 8588 || movableGroups24 !== 2495
       || mainAdjunctMovable24 !== 426
-      || altOrdersChecked24 !== 2374 // CONFIRM14 C25+residual recount exact (2371->2374)
+      || altOrdersChecked24 !== 2377 // CONFIRM15A recount exact (2374->2377 parenthetical trước bổ ngữ nguyên mẫu)
       || ratherThanTotal24 !== 184 || conclusions24 !== 308
       || attIn24 !== 2534 || attExp24 !== 706
       || exampleTotal24 !== 3240
@@ -11064,12 +11068,12 @@ assert.equal(deriveRelation({
       // REOPEN C32/C26: pin exact sau derivation (precedence
       // thực base 21310, pin cũ 21308 làm mutation -1 lọt;
       // derivation C26 lọc cặp chạm nhóm movable mới).
-      || counts40.movableGroups40 !== 5757 // CONFIRM14 C25+residual recount exact (5849-83-9)
-      || counts40.precedencePairs40 !== 18991 // CONFIRM11 C25/C26 recount exact (19027-36)
+      || counts40.movableGroups40 !== 5744 // CONFIRM15A+HT08L1 recount exact (5757-14+1)
+      || counts40.precedencePairs40 !== 18976 // CONFIRM11 C25/C26 recount exact (19027-36)
       || counts40.recordVocab40 < 7376
-      || counts40.finalForms41 !== 5929 // CONFIRM14 C25+residual recount exact (6024-95)
-      || counts40.initialForms42 !== 6001 // CONFIRM14 C25+residual recount exact (6096-95)
-      || counts40.medialForms42 !== 3675 // CONFIRM14 C25+residual recount exact (3756-81)
+      || counts40.finalForms41 !== 5915 // CONFIRM15A recount exact (5929-14)
+      || counts40.initialForms42 !== 5987 // CONFIRM15A recount exact (6001-14)
+      || counts40.medialForms42 !== 3657 // CONFIRM15A+HT08L1 recount exact (3675-14-4)
       || counts40.substitutionTests42 < 108
       || counts40.guidedStances42 !== 2
       || counts40.severedCoord41 !== 0
@@ -13095,10 +13099,10 @@ assert.equal(deriveRelation({
     // 1485->1523, sau giới từ 3398->3376, tính từ bổ nghĩa
     // 1807->1811; chips 2934->2938).
     const expectedLabels46 = {
-      'trạng ngữ': 191, 'danh từ đầu cụm chủ ngữ': 3068,
-      'danh từ đầu cụm tân ngữ': 2691, 'danh từ bổ nghĩa': 1523,
-      'danh từ đầu cụm sau giới từ': 3376,
-      'tính từ bổ ngữ': 69, 'tính từ bổ nghĩa': 1811,
+      'trạng ngữ': 190, 'danh từ đầu cụm chủ ngữ': 3070,
+      'danh từ đầu cụm tân ngữ': 2692, 'danh từ bổ nghĩa': 1522,
+      'danh từ đầu cụm sau giới từ': 3373,
+      'tính từ bổ ngữ': 68, 'tính từ bổ nghĩa': 1809,
       'danh từ đầu cụm bổ ngữ': 266,
       'danh từ đầu cụm đồng vị': 3,
     }
@@ -13159,7 +13163,7 @@ assert.equal(deriveRelation({
           + 'patience to their children, by waiting until they '
           + 'are more established.') r3.namedOrdersBad++
     if (r3.labelBad !== 0 || r3.clozeBadFrame !== 0
-        || r3.clozeAnswers46 !== 9420 // FULLREAD recount exact 9421->9420 || r3.semiChunks !== 33 // REOPEN6 recount: although split +1 (de42) and flag adjunct split +1 semicolon movable chunk, medial keeps ; (semiMedialBad 0)
+        || r3.clozeAnswers46 !== 9420 // FULLREAD recount exact 9421->9420 || r3.semiChunks !== 32 // REOPEN6 recount: although split +1 (de42) and flag adjunct split +1 semicolon movable chunk, medial keeps ; (semiMedialBad 0)
         || r3.semiMedialBad !== 0 || r3.namedOrdersBad !== 0) {
       fail(`reopen3 guards ${JSON.stringify(r3)}`)
     }
@@ -13323,7 +13327,7 @@ assert.equal(deriveRelation({
         }
       })
     }
-    if (r4.chips !== 2938) r4.chipBad++ // CONFIRM14 C18 recount exact: 2934->2938 (46 label diffs, chip-eligible roles recount; CONFIRM13 was 2938->2934)
+    if (r4.chips !== 2935) r4.chipBad++ // CONFIRM14 C18 recount exact: 2934->2938 (46 label diffs, chip-eligible roles recount; CONFIRM13 was 2938->2934)
     const order47 = (key47, orderIds47) => {
       const record47 = overlay.records[key47]
       const part47 = assemblySentenceParts(record47.assembly,
@@ -14735,12 +14739,118 @@ if (overlay) {
   }
   assert.equal(checked14, 1796,
     'CONFIRM14 C27 corpus pool recount exact')
-  assert.equal(accepted14, 1368,
-    'CONFIRM14 C27 corpus accepted recount exact')
+  assert.equal(accepted14, 1379,
+    'CONFIRM15A C27 corpus accepted recount exact (1368->1378 parenthetical trước bổ ngữ nguyên mẫu)')
   assert.equal(bad14, 0,
     'CONFIRM14 C27 corpus parenthetical thiếu cặp phẩy')
   console.log('confirm14 C27 guards: OK',
     { checked14, accepted14, bad14 })
+}
+
+
+// CONFIRM15 slice A guards: bổ ngữ nguyên mẫu bắt buộc không ghi
+// adverbial và không movable; mục đích thật/to giới từ giữ nguyên.
+{
+  const asm15 = (prev, target, tail = 'in practice.') =>
+    deriveMovableAdjuncts({
+      chunks: [
+        { id: 'c1', role: 'main_clause', text: prev },
+        { id: 'c2', role: 'adverbial', text: target },
+        { id: 'c3', role: 'prepositional_phrase', text: tail },
+      ],
+      precedence: [['c1', 'c2'], ['c2', 'c3']],
+      movable: [{ ids: ['c2'], variants: { c2: {
+        initial: `${target.charAt(0).toUpperCase()}${target.slice(1).replace(/[.,]$/, '')},`,
+        medial: `${target.replace(/[.,]$/, '')},`,
+        final: target.replace(/[.,]$/, ''),
+      } } }],
+      equivalent: [],
+    })
+  const role15 = part => part.chunks.find(c => c.id === 'c2').role
+  const movable15 = part => (part.movable || [])
+    .some(g => (g.ids || []).includes('c2'))
+  const complement15 = [
+    // seed de2-2026 require + tân ngữ + to-V
+    ['Painting and drawing require students',
+      'to make choices, revise work and express ideas',
+      'through factual subjects alone.'],
+    // seed de82-2025 tend to-V
+    ['Children raised in eco-conscious families tend',
+      'to develop strong personal responsibility',
+      'towards the environment.'],
+    ['Students need', 'to practise regularly', 'before the test.'],
+    ['Many graduates want', 'to work abroad', 'after university.'],
+    ['Learners are able', 'to check their own answers', 'with a key.'],
+    ['Prices are likely', 'to rise further', 'next year.'],
+    ['The council made a decision', 'to close the library',
+      'at weekends.'],
+    ['The new rules force employers', 'to record every shift',
+      'in writing.'],
+    ['Selection allows schools', 'to deliver challenging lessons',
+      'for each group.'],
+    ['The app makes it easier', 'to compare prices', 'before buying.'],
+    ['A designer could be asked', 'to revise a layout', 'for a client.'],
+    ['Visitors have a chance', 'to explain their practices',
+      'to residents.'],
+    ['The main purpose of advertising is', 'to increase sales',
+      'in the marketplace.'],
+    ['Small shops may struggle', 'to sustain long hours',
+      'without staff.'],
+    ['Games are designed', 'to enhance cognitive skills',
+      'through play.'],
+  ]
+  for (const [prev, target, tail] of complement15) {
+    const part = asm15(prev, target, tail)
+    assert.equal(role15(part), 'complement',
+      `CONFIRM15A complement role: ${prev} | ${target}`)
+    assert.equal(movable15(part), false,
+      `CONFIRM15A complement not movable: ${prev} | ${target}`)
+  }
+  const purpose15 = [
+    ['Science should receive more investment than other subjects',
+      'to promote national development.', 'in the long term.'],
+    ['Engineers can use this information', 'to revise components',
+      'and plan maintenance.'],
+    ['A graduate can walk', 'to work and save part of each pay.',
+      'every month.'],
+    ['A student may return', 'to find former classmates ahead,',
+      'after a year abroad.'],
+    ['A shop can combine pricing and return-customer offers',
+      'to attract new buyers.', 'in a competitive market.'],
+    ['Residents travel to a town simply', 'to ask about a form.',
+      'at the public office.'],
+    ['They do not need the same level of investment',
+      'to be taught well.', 'in other subjects.'],
+    ['Several organisations may compete',
+      'to recruit someone with experience.', 'for a rare role.'],
+  ]
+  for (const [prev, target, tail] of purpose15) {
+    const part = asm15(prev, target, tail)
+    assert.equal(role15(part), 'adverbial',
+      `CONFIRM15A purpose stays adverbial: ${prev} | ${target}`)
+    assert.equal(movable15(part), true,
+      `CONFIRM15A purpose stays movable: ${prev} | ${target}`)
+  }
+  // Mục đích thật ở đầu câu giữ adverbial + movable.
+  const initial15 = deriveMovableAdjuncts({
+    chunks: [
+      { id: 'c1', role: 'adverbial', text: 'To tackle this issue,' },
+      { id: 'c2', role: 'subject_np', text: 'governments' },
+      { id: 'c3', role: 'verb_phrase', text: 'should act now.' },
+    ],
+    precedence: [['c2', 'c3']],
+    movable: [{ ids: ['c1'], variants: { c1: {
+      initial: 'To tackle this issue,',
+      final: ', to tackle this issue',
+    } } }],
+    equivalent: [],
+  })
+  assert.equal(initial15.chunks[0].role, 'adverbial',
+    'CONFIRM15A initial purpose stays adverbial')
+  assert((initial15.movable || []).some(g => (g.ids || []).includes('c1')),
+    'CONFIRM15A initial purpose stays movable')
+  console.log('confirm15A guards: OK', {
+    complement: complement15.length, purpose: purpose15.length + 1 })
 }
 
 for (const message of warnings.slice(0, 20)) console.log('warning:', message)

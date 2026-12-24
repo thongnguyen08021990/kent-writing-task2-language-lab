@@ -212,8 +212,8 @@
     {
      "term": "resign",
      "ipa_br": "/rɪˈzaɪn/",
-     "pos": "verb",
-     "vi": "từ chức, nghỉ việc (chủ động)",
+     "pos": "verb [I/T]",
+     "vi": "[I] từ chức, nghỉ việc (chủ động); [T] resign your post/job: từ bỏ chức vụ/công việc",
      "near_synonym": "quit",
      "near_synonym_conditions": "Quit thông dụng và có thể đột ngột; resign trang trọng, thường có thông báo.",
      "example_en": "An employee could resign after saving living expenses.",

@@ -13512,17 +13512,17 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I completely disagree with spending public money on artworks: public budgets should therefore fund essential services and infrastructure rather than artworks, while voluntary private and community funding can still support attractive public art without diverting government resources.",
-            "vi": "Tôi hoàn toàn không đồng ý với việc chi tiền công cho tác phẩm nghệ thuật: vì vậy ngân sách công nên tài trợ dịch vụ thiết yếu và hạ tầng thay vì tác phẩm nghệ thuật, trong khi nguồn tài trợ tự nguyện từ tư nhân và cộng đồng vẫn có thể hỗ trợ nghệ thuật công cộng hấp dẫn mà không phân tán nguồn lực nhà nước.",
-            "idea": "Khép lập luận: hoàn toàn không đồng ý chi tiền công cho nghệ thuật; ngân sách công cho dịch vụ thiết yếu, hạ tầng; tài trợ tư nhân, cộng đồng cho nghệ thuật",
+            "en": "I completely disagree with spending public money on artworks: public budgets should fund essential services and infrastructure rather than artworks.",
+            "vi": "Tôi hoàn toàn không đồng ý với việc chi tiền công cho tác phẩm nghệ thuật: ngân sách công nên tài trợ dịch vụ thiết yếu và hạ tầng thay vì tác phẩm nghệ thuật.",
+            "idea": "Khép lập luận: hoàn toàn không đồng ý chi tiền công cho nghệ thuật; ngân sách công cho dịch vụ thiết yếu và hạ tầng thay vì nghệ thuật",
             "words": [
               "completely disagree",
               "rather than artworks",
-              "voluntary private and community funding"
+              "essential services and infrastructure"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I completely disagree with spending public [nội dung] on artworks: public budgets should therefore fund essential services and [nội dung] rather than artworks, while voluntary private and [nội dung] funding can still support attractive public [nội dung] without diverting government resources."
+            "structure": "I completely disagree with spending public [nội dung] on artworks: public budgets should fund essential services and [nội dung] rather than artworks."
           }
         },
         "route_labels": {
@@ -33913,15 +33913,15 @@
             },
             "b1g7_de38_body1_g7_full_peer_pressure_consequence": {
               "section": "body1",
-              "en": "A higher minimum age delays the opportunity for these trips during the period the rule is designed to protect.",
-              "vi": "Nâng tuổi tối thiểu trì hoãn cơ hội thực hiện những chuyến đi như vậy trong giai đoạn mà quy định hướng tới bảo vệ.",
-              "idea": "Hệ quả: Nâng tuổi tối thiểu trì hoãn cơ hội thực hiện những chuyến đi như vậy trong giai đoạn mà quy định hướng tới bảo vệ (ý chính)",
+              "en": "A higher minimum age delays the opportunity for these trips until drivers are past the years when they most need protection.",
+              "vi": "Nâng tuổi tối thiểu trì hoãn cơ hội thực hiện những chuyến đi như vậy cho tới khi người lái đã qua những năm họ cần được bảo vệ nhất.",
+              "idea": "Hệ quả: Nâng tuổi tối thiểu trì hoãn cơ hội thực hiện những chuyến đi như vậy cho tới khi người lái đã qua những năm họ cần được bảo vệ nhất (ý chính)",
               "words": [
                 "opportunity for these trips"
               ],
               "mark": "S4",
               "title": "Hệ quả",
-              "structure": "A higher [nội dung] delays the [nội dung] for these trips during the [nội dung] the rule is designed to protect."
+              "structure": "A higher [nội dung] delays the [nội dung] for these trips until drivers are past the [nội dung] when they most need protection."
             },
             "b1g7_de38_body1_g7_full_peer_pressure_illustration": {
               "section": "body1",
@@ -66173,16 +66173,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "On balance, charitable organisations should help only people in their own country because local responsibility and accountability are strongest there; overseas need, however severe, should be met by organisations in those countries rather than by diverting charitable resources abroad.",
-            "vi": "Nhìn chung, tổ chức từ thiện chỉ nên giúp người trong nước mình vì trách nhiệm địa phương và giải trình mạnh nhất ở đó; nhu cầu ở nước ngoài, dù nghiêm trọng, nên do tổ chức ở các nước đó đáp ứng thay vì chuyển nguồn lực từ thiện ra nước ngoài.",
-            "idea": "Kết quan điểm A: chỉ đất nước của mình",
+            "en": "On balance, charitable organisations should help only people in their own country because local responsibility and accountability are strongest there.",
+            "vi": "Nhìn chung, tổ chức từ thiện chỉ nên giúp người trong nước mình vì trách nhiệm địa phương và giải trình mạnh nhất ở đó.",
+            "idea": "Kết quan điểm A: chỉ giúp trong nước; trách nhiệm và giải trình địa phương mạnh nhất ở đó",
             "words": [
               "should help only people",
               "local responsibility and accountability"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "On balance, charitable organisations should help only [nội dung] in their own [nội dung] because local [nội dung] and [nội dung] are strongest there; overseas need, however severe, should be met by organisations in those countries rather than by diverting charitable resources abroad."
+            "structure": "On balance, charitable organisations should help only [nội dung] in their own [nội dung] because local [nội dung] and [nội dung] are strongest there."
           }
         },
         "route_labels": {
@@ -73192,17 +73192,17 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I oppose providing free housing as an entitlement because its long-term funding demands and difficulties in delivering homes fairly and promptly make targeted, means-tested assistance a more workable response. I completely disagree that the government should provide free housing to everyone who cannot afford it.",
-            "vi": "Tôi phản đối cung cấp nhà ở miễn phí như một quyền hưởng vì nhu cầu tài trợ dài hạn và khó khăn trong việc cấp nhà công bằng, kịp thời khiến hỗ trợ có mục tiêu, xét thu nhập là cách ứng phó khả thi hơn. Tôi hoàn toàn không đồng ý chính phủ nên cung cấp nhà ở miễn phí cho mọi người không đủ khả năng chi trả.",
-            "idea": "Kết: bác bỏ quyền được hưởng miễn phí",
+            "en": "I completely disagree that the government should provide free housing to everyone who cannot afford it, because the long-term cost of building and maintaining those homes can exceed public budgets.",
+            "vi": "Tôi hoàn toàn không đồng ý với việc chính phủ cung cấp nhà ở miễn phí cho mọi người không đủ khả năng chi trả, vì chi phí dài hạn để xây dựng và duy trì những ngôi nhà đó có thể vượt quá ngân sách công.",
+            "idea": "Kết: hoàn toàn không đồng ý cấp nhà miễn phí; chi phí dài hạn xây và duy trì nhà có thể vượt ngân sách công",
             "words": [
               "completely disagree",
-              "free housing as an entitlement",
-              "means-tested assistance"
+              "provide free housing to everyone",
+              "exceed public budgets"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I oppose providing free housing as an entitlement because its [nội dung] funding demands and difficulties in delivering homes fairly and promptly make targeted, means-tested [nội dung] a more workable [nội dung]. I completely disagree that the government should provide free housing to everyone who cannot afford it."
+            "structure": "I completely disagree that the [nội dung] should provide free housing to everyone who cannot afford it, because the long-term [nội dung] of building and maintaining those homes can exceed public [nội dung]."
           }
         },
         "route_labels": {
@@ -93214,16 +93214,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Cities should therefore use targeted traffic management instead of making centres largely car-free, because broad car restrictions can create serious access problems and shift rather than solve some urban costs. I completely disagree that city centres should be made largely car-free.",
-            "vi": "Vì vậy, thành phố nên quản lý giao thông có mục tiêu thay vì làm trung tâm phần lớn không ô tô, vì hạn chế rộng có thể tạo vấn đề tiếp cận nghiêm trọng và chỉ chuyển một số chi phí đô thị sang nơi khác. Tôi hoàn toàn không đồng ý với việc làm cho trung tâm thành phố phần lớn không còn ô tô.",
-            "idea": "Khép lập luận: Vì vậy, thành phố nên quản lý giao thông có mục tiêu thay vì làm trung tâm phần lớn không ô tô, vì hạn chế rộng có thể tạo vấn đề tiếp cận nghiêm trọng và chỉ chuyển một số chi phí đô thị sang nơi khác. Tôi hoàn toàn không đồng ý với việc làm cho trung tâm thành phố phần lớn không còn ô tô",
+            "en": "I completely disagree that city centres should be made largely car-free, because broad restrictions can impose disproportionate mobility costs on people who need door-to-door transport.",
+            "vi": "Tôi hoàn toàn không đồng ý với việc làm cho trung tâm thành phố phần lớn không còn ô tô, vì những hạn chế rộng có thể áp đặt chi phí di chuyển không cân xứng lên những người cần phương tiện đi thẳng đến nơi.",
+            "idea": "Khép lập luận: hoàn toàn không đồng ý làm trung tâm phần lớn không ô tô; hạn chế rộng gây chi phí di chuyển không cân xứng cho người cần đi thẳng đến nơi",
             "words": [
               "completely disagree",
               "largely car-free"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Cities should therefore use targeted traffic management instead of making centres largely [nội dung], because [nội dung] restrictions can create serious access problems and shift rather than solve some urban costs. I completely disagree that [nội dung] centres should be made largely [nội dung]."
+            "structure": "I completely disagree that [nội dung] centres should be made largely [nội dung], because broad [nội dung] can impose disproportionate mobility costs on people who need door-to-door [nội dung]."
           }
         },
         "route_labels": {
@@ -104789,17 +104789,17 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "Interviews should therefore not decide whom to employ at all; selection should rest on direct evidence of job-relevant ability. I completely agree that interviews are not a reliable way to decide whom to employ.",
-            "vi": "Phỏng vấn vì vậy hoàn toàn không nên quyết định thuê ai; việc lựa chọn nên dựa trên bằng chứng trực tiếp về năng lực liên quan đến công việc. Tôi hoàn toàn đồng ý rằng phỏng vấn không phải cách đáng tin cậy để quyết định thuê ai.",
-            "idea": "Khép lập luận: Phỏng vấn vì vậy hoàn toàn không nên quyết định thuê ai; việc lựa chọn nên dựa trên bằng chứng trực tiếp về năng lực liên quan đến công việc. Tôi hoàn toàn đồng ý rằng phỏng vấn không phải cách đáng tin cậy để quyết định thuê ai",
+            "en": "I completely agree that interviews are not a reliable way to decide whom to employ, because subjective impressions, bias and rehearsed answers can decide the outcome.",
+            "vi": "Tôi hoàn toàn đồng ý rằng phỏng vấn không phải cách đáng tin cậy để quyết định thuê ai, vì ấn tượng chủ quan, thiên vị và câu trả lời luyện trước có thể quyết định kết quả.",
+            "idea": "Khép lập luận: hoàn toàn đồng ý phỏng vấn không đáng tin để quyết định thuê ai; ấn tượng chủ quan, thiên vị và câu trả lời luyện trước có thể quyết định kết quả",
             "words": [
-              "direct evidence of job-relevant ability",
               "completely agree",
-              "reliable way"
+              "reliable way",
+              "subjective impressions, bias and rehearsed answers"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "Interviews should therefore not decide whom to employ at all; [nội dung] should rest on direct [nội dung] of job-relevant [nội dung]. I completely agree that interviews are not a reliable [nội dung] to decide whom to employ."
+            "structure": "I completely agree that interviews are not a reliable [nội dung] to decide whom to employ, because subjective [nội dung], bias and rehearsed answers can decide the [nội dung]."
           }
         },
         "route_labels": {

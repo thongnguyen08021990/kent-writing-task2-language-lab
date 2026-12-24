@@ -3701,7 +3701,7 @@
      "pos": "noun",
      "vi": "đường bờ biển",
      "near_synonym": "coastline",
-     "near_synonym_conditions": "Coastline là đường bờ trên bản đồ/quy mô lớn; shoreline là mép nước tại chỗ.",
+     "near_synonym_conditions": "Coastline là đường bờ biển; shoreline là mép nước nơi đất gặp nước (biển/hồ/sông), hai từ chồng lấn nhiều.",
      "example_en": "Homes stand close to the shoreline.",
      "example_vi": "Nhà cửa nằm sát đường bờ biển.",
      "usage_kind": "in_sentence",

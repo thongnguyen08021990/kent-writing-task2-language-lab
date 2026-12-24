@@ -3526,12 +3526,12 @@
     {
      "term": "retrain",
      "ipa_br": "/ˌriːˈtreɪn/",
-     "pos": "verb",
-     "vi": "đào tạo lại, học nghề mới",
+     "pos": "verb [I/T]",
+     "vi": "[I] học nghề/kỹ năng mới; [T] đào tạo lại ai",
      "near_synonym": "change careers",
      "near_synonym_conditions": "Change careers là đổi nghề; retrain là quá trình học kỹ năng để đổi việc.",
      "example_en": "A break may give workers time to retrain.",
-     "example_vi": "Một quãng nghỉ có thể cho người lao động thời gian đào tạo lại.",
+     "example_vi": "Một quãng nghỉ có thể cho người lao động thời gian học nghề mới.",
      "usage_kind": "in_sentence",
      "source_url": "https://dictionary.cambridge.org/dictionary/english/retrain",
      "source_name": "Cambridge Dictionary (UK)"
@@ -13353,12 +13353,12 @@
     {
      "term": "retrain",
      "ipa_br": "/ˌriːˈtreɪn/",
-     "pos": "verb",
-     "vi": "đào tạo lại để làm việc mới",
+     "pos": "verb [I/T]",
+     "vi": "[I] học nghề/kỹ năng mới; [T] đào tạo lại ai",
      "near_synonym": "find a new job",
      "near_synonym_conditions": "Find a new job là kết quả; retrain là học kỹ năng mới.",
      "example_en": "Workers may need months to retrain.",
-     "example_vi": "Người lao động có thể cần nhiều tháng đào tạo lại.",
+     "example_vi": "Người lao động có thể cần nhiều tháng học nghề mới.",
      "usage_kind": "in_sentence",
      "source_url": "https://dictionary.cambridge.org/dictionary/english/retrain",
      "source_name": "Cambridge Dictionary (UK)"

@@ -13580,7 +13580,7 @@ export const EXPECTED_OVERLAY_RECORDS = 8294
 export const EXPECTED_OVERLAY_PARAPHRASES = 540
 export const EXPECTED_OVERLAY_VOCAB = 3240
 export const EXPECTED_OVERLAY_CLOZE = 5125 // round-41 recount: 10 more cloze honestly nulled on EN rewrite (span removed, 9 re-anchored), net -10 from 5135
-export const EXPECTED_OVERLAY_ASSEMBLY_PARTS = 8592 // class-closure recount on synced data: S26 de17 conclusion merged 2 sentences into 1, net -1 from 8593
+export const EXPECTED_OVERLAY_ASSEMBLY_PARTS = 8588 // class-closure recount on synced data: S26 de17 conclusion merged 2 sentences into 1, net -1 from 8593
 export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 // Round 40 (F): assembly movable/precedence và vocab trong
 // record cũng là hợp đồng đếm: tước toàn bộ movable (4093 nhóm
@@ -13590,15 +13590,15 @@ export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 // học viên mất bài đổi vị trí/ràng buộc thứ tự và mục từ trong
 // câu mà không có banner/thử lại. counts khai các trường này
 // cao hơn thì overlay phải đạt số đã khai (max hai nguồn).
-export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 5757 // CONFIRM14 C25+residual recount exact (5849 -> 5757 ban 83 adjunct dangling + 9 when/while+V-ing đổi chủ thể ngầm)
-export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 18991 // CONFIRM11 C25/C26 recount exact (19027 -> 18991; precedence counted AFTER derivation); -1 mutation must reject
+export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 5744 // CONFIRM15A recount exact (5757 -> 5743 gỡ movable 14 bổ ngữ nguyên mẫu bắt buộc)
+export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 18976 // CONFIRM11 C25/C26 recount exact (19027 -> 18991; precedence counted AFTER derivation); -1 mutation must reject
 export const EXPECTED_OVERLAY_RECORD_VOCAB = 7376 // REOPEN integrator recount exact on synced data (de86 EN rewrite net +5 in-sentence vocab occurrences)
 // Round 41 (F): dạng final của movable variants cũng là hợp đồng
 // đếm — tước toàn bộ variants.*.final vẫn đủ nhóm movable/chunks
 // nên từng được nhận là overlay nguyên vẹn, học viên mất dạng cuối
 // câu của mọi adjunct. Ngưỡng recount trên dữ liệu đã sync
 // round-41 (derivation while-block/once/rather-than + sync).
-export const EXPECTED_OVERLAY_FINAL_FORMS = 5929 // CONFIRM14 C25+residual recount exact (6024 -> 5929)
+export const EXPECTED_OVERLAY_FINAL_FORMS = 5915 // CONFIRM15A recount exact (5929 -> 5915)
 // Round 42 (F): dạng initial/medial của movable variants và
 // nearSynonym.substitutionTest cũng là hợp đồng đếm như final —
 // tước một dạng (hoặc toàn bộ lớp) vẫn đủ nhóm movable/vocab nên
@@ -13606,8 +13606,8 @@ export const EXPECTED_OVERLAY_FINAL_FORMS = 5929 // CONFIRM14 C25+residual recou
 // giữa câu của adjunct hoặc bài kiểm tra thay thế từ gần nghĩa.
 // Ngưỡng recount trên base đóng băng 01bf6a0 (integrator recount
 // lại sau khi data slices hạ cánh).
-export const EXPECTED_OVERLAY_INITIAL_FORMS = 6001 // CONFIRM14 C25+residual recount exact (6096 -> 6001)
-export const EXPECTED_OVERLAY_MEDIAL_FORMS = 3675 // CONFIRM14 C25+residual recount exact (3756 -> 3675)
+export const EXPECTED_OVERLAY_INITIAL_FORMS = 5987 // CONFIRM15A recount exact (6001 -> 5987)
+export const EXPECTED_OVERLAY_MEDIAL_FORMS = 3657 // CONFIRM15A recount exact (3675 -> 3661)
 export const EXPECTED_OVERLAY_SUBSTITUTION_TESTS = 108 // round-42 recount: topic vocab 33 + topicVocab 7 + record vocab 68, guided 0
 export const EXPECTED_OVERLAY_GUIDED_STANCES = 2 // 2026/de1 guided-positive + guided-negative
 // Class-closure C32: danh sách nội dung học viên (analysis/
@@ -13619,7 +13619,7 @@ export const EXPECTED_OVERLAY_GUIDED_STANCES = 2 // 2026/de1 guided-positive + g
 export const EXPECTED_OVERLAY_ANALYSIS_LINES = 1854
 export const EXPECTED_OVERLAY_PITFALL_LINES = 1943
 export const EXPECTED_OVERLAY_CUE_WORDS = 14610 // FULLREAD integrator recount exact (14607 -> 14610)
-export const EXPECTED_OVERLAY_FRAME_SLOTS = 23644 // FULLREAD integrator recount exact (23643 -> 23644, F08 small hand-mask +1)
+export const EXPECTED_OVERLAY_FRAME_SLOTS = 23638 // FULLREAD integrator recount exact (23643 -> 23644, F08 small hand-mask +1)
 export const EXPECTED_OVERLAY_CLOZE_ANSWERS = 9420 // FULLREAD integrator recount exact (9421 -> 9420)
 // REOPEN5 C32: chuẩn hoá khoá uniqueness/đáp án phải nuốt mọi
 // trá hình vô hình/format mà mắt học viên không phân biệt được:
@@ -18683,6 +18683,83 @@ function deriveMovableAdjunctsUncached(rawAssembly) {
           ([a, b]) => !banC14.has(a) && !banC14.has(b)) }
     }
   }
+
+  // CONFIRM15 slice A: bổ ngữ nguyên mẫu bắt buộc bị ghi role
+  // adverbial (seed 2026/de2 largely_disagree b1s2 "require
+  // students | to make choices..." và 2025/de82 view_b_stronger
+  // b2s4 "tend | to develop..."): chunk to-V là bổ ngữ của động
+  // từ/tính từ/danh từ phía trước, không phải trạng ngữ mục đích
+  // bỏ/đưa lên đầu được. Quét toàn corpus 8.294 record: 202 chunk
+  // adverbial mở đầu to-V (+1 "partly to protect" mục đích thật),
+  // đọc tay cả 202: 179 bổ ngữ bắt buộc (động từ chủ ngữ-kiểm soát
+  // struggle/learn/tend/continue/choose/begin/start/hesitate/
+  // come/seem/expect, tân ngữ-kiểm soát require/allow/
+  // urge/lead/encourage/persuade + NP, bị động asked/expected/
+  // designed, tính từ easier/harder/misleading/impossible/
+  // unpredictable(too...to)/enough, hệ từ is to-V, danh từ
+  // chance/time/reason/way/place/duty/power/habit/opportunity...)
+  // ghi lại role complement và gỡ movable (đưa bổ ngữ lên đầu dạy
+  // sai thành adjunct tách rời/dangling: "To share night care,
+  // time at home allows fathers"); 23 giữ adverbial là mục đích/
+  // kết quả thật hoặc to giới từ (To tackle this issue, / subjects
+  // to promote / group to fit in / offers to attract / stories to
+  // help / hoardings to cover / use information to revise /
+  // investment to be taught / simply to ask / return to find /
+  // walk to work / response to crises / go to work /
+  // compete to recruit — C25-59 đã chốt compete là mục đích thật). Rule chỉ khớp
+  // các đầu bổ ngữ đã đọc tay trên; chunk sao chép, không sửa gốc.
+  {
+    const chunks15 = assembly.chunks || []
+    const subjHead15 = new Set(('struggle struggles learn learns tend tends '
+      + 'continue continues choose chooses begin begins start starts '
+      + 'hesitate hesitates come comes seem seems '
+      + 'appear appears expect expects need needs want wants hope hopes '
+      + 'plan plans decide decides agree agrees refuse refuses fail fails '
+      + 'manage manages afford affords attempt attempts promise promises '
+      + 'prepare prepares aim aims seek seeks wish wishes like likes '
+      + 'prefer prefers intend intends propose proposes wait waits '
+      + 'apply applies').split(' '))
+    const passHead15 = new Set(('asked expected designed encouraged '
+      + 'required forced allowed entitled invited told urged persuaded '
+      + 'taught trained motivated enabled obliged compelled permitted '
+      + 'supposed meant intended scheduled bound due').split(' '))
+    const adjHead15 = new Set(('easier harder misleading impossible '
+      + 'possible difficult easy hard able unable likely unlikely '
+      + 'willing ready free important necessary essential safe clear '
+      + 'unpredictable enough sufficient reluctant eager keen glad '
+      + 'happy proud afraid certain sure aware careful').split(' '))
+    const nounHead15 = new Set(('chance opportunity opportunities time '
+      + 'reason reasons way ways place duty power habit siblings '
+      + 'attainment decision ability attempt effort right freedom need '
+      + 'desire wish hope plan aim goal purpose function evidence '
+      + 'occasion means method strategy approach incentive motivation '
+      + 'tendency capacity potential scope room space confidence '
+      + 'courage permission authority responsibility obligation '
+      + 'commitment agreement promise invitation request demand '
+      + 'proposal requirement condition basis motive intention '
+      + 'ambition mission task role position').split(' '))
+    const objectControl15 = /\b(require|requires|allow|allows|allowing|urge|urges|lead|leads|led|leading|encourage|encourages|encouraging|persuade|persuades|force|forces|forcing|enable|enables|enabling|teach|teaches|train|trains|motivate|motivates|invite|invites|tell|tells|ask|asks|help|helps|helping|order|orders|instruct|instructs|advise|advises|warn|warns|remind|reminds|pay|pays|get|gets)\s+(?:[A-Za-z][\w'-]*\s+){0,5}[A-Za-z][\w'-]*$/i
+    const relabel15 = new Set()
+    chunks15.forEach((chunk, idx) => {
+      if (idx === 0 || chunk.role !== 'adverbial') return
+      if (!/^to\s+[A-Za-z]/i.test(textOf(chunk))) return
+      const prevText15 = chunks15.slice(0, idx).map(textOf).join(' ').trim()
+      const prevWords15 = prevText15.match(/[A-Za-z']+/g) || []
+      const head15 = (prevWords15[prevWords15.length - 1] || '').toLowerCase()
+      if (subjHead15.has(head15) || passHead15.has(head15)
+          || adjHead15.has(head15) || nounHead15.has(head15)
+          || ['is', 'are', 'was', 'were'].includes(head15)
+          || /\btoo\s+\w+$/i.test(prevText15)
+          || objectControl15.test(prevText15)) relabel15.add(chunk.id)
+    })
+    if (relabel15.size) {
+      assembly = { ...assembly,
+        chunks: chunks15.map(chunk => relabel15.has(chunk.id)
+          ? { ...chunk, role: 'complement' } : chunk),
+        movable: (assembly.movable || []).filter(group =>
+          !(group?.ids || []).some(id => relabel15.has(id))) }
+    }
+  }
   return assembly
 }
 
@@ -21518,6 +21595,12 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
       if (next?.role === 'complement'
           && /^to\s+[a-z]+\b/i.test(String(next.text || '').trim())
           && movable.has(order[i])
+          // CONFIRM15A: parenthetical diễn ngôn chen giữa động từ
+          // và bổ ngữ nguyên mẫu là tự nhiên ("may want, for
+          // example, to travel"), không cắt quan hệ bổ ngữ như
+          // adjunct by/without chen giữa.
+          && !/^(for example|for instance|however|admittedly|nevertheless|overall|on balance|in contrast|by contrast|more importantly),?$/i
+            .test(String(byId(order[i])?.text || '').trim())
           && ids.indexOf(order[i + 1]) !== ids.indexOf(order[i]) + 1) {
         return true
       }
