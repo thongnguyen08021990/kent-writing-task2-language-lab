@@ -12644,6 +12644,25 @@ export function correctClozeHintVi(cloze, en) {
     return 'Cụm giới thiệu lựa chọn bị loại trừ; lựa chọn được ưu tiên đứng trước chỗ trống.'
   }
   const quoted = (hint.match(/“([^”]+)”/) || [])[1] || ''
+  // G2G3 lát Poet (pool d): hint "Phân từ bổ nghĩa đi với X" sai quan hệ
+  if (/^Phân từ bổ nghĩa/.test(hint)) {
+    const beforeG = String(en).slice(0, span.start)
+    const spanG = String(span.text || '').trim()
+    const spendG = beforeG.match(/\b(spend|spends|spent|spending)\b[^,;]*\s$/i)
+    if (/ing$/i.test(spanG) && spendG) {
+      const phraseG = beforeG.slice(spendG.index).trim()
+      return `Động từ dạng V-ing sau cấu trúc “${phraseG}”, với “${quoted}” là tân ngữ của động từ V-ing trong câu mẫu.`
+    }
+    if (/ing$/i.test(spanG) && /\bwhile\s+(still\s+)?$/i.test(beforeG)) {
+      return `Động từ dạng V-ing trong mệnh đề trạng ngữ “while …”, đi với “${quoted}” trong câu mẫu.`
+    }
+    if (/ing$/i.test(spanG) && /\bstays awake\s+$/i.test(beforeG)) {
+      return `Động từ dạng V-ing làm trạng ngữ chỉ cách thức đi kèm “stays awake”, với “${quoted}” là tân ngữ trong câu mẫu.`
+    }
+    if (/\bto be\b[^,;]*,\s*not\s+$/i.test(beforeG)) {
+      return `Phân từ quá khứ trong cấu trúc bị động phối hợp “to be …, not …”, đi với “${quoted}” trong câu mẫu.`
+    }
+  }
   // CONFIRM10 C24 (de29-2025 supervised): gợi ý nêu danh từ bổ
   // nghĩa đầu tiên sau chỗ trống làm đầu cụm ("supervised [job]
   // training" ghi bổ nghĩa cho job, đầu cụm thật là training).
@@ -13590,15 +13609,15 @@ export const EXPECTED_OVERLAY_CHAIN_STEPS = 2520
 // học viên mất bài đổi vị trí/ràng buộc thứ tự và mục từ trong
 // câu mà không có banner/thử lại. counts khai các trường này
 // cao hơn thì overlay phải đạt số đã khai (max hai nguồn).
-export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 5743 // FINALFIX-B recount exact (5745-2: de71 main + de113 subject movable removed)
-export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 18976 // FINALFIX-B recount exact (18975+1 de66 PP/subject split); -1 mutation must reject
+export const EXPECTED_OVERLAY_MOVABLE_GROUPS = 5738 // FINALFIX-B recount exact (5745-2: de71 main + de113 subject movable removed)
+export const EXPECTED_OVERLAY_PRECEDENCE_PAIRS = 19053 // FINALFIX-B recount exact (18975+1 de66 PP/subject split); -1 mutation must reject
 export const EXPECTED_OVERLAY_RECORD_VOCAB = 7376 // REOPEN integrator recount exact on synced data (de86 EN rewrite net +5 in-sentence vocab occurrences)
 // Round 41 (F): dạng final của movable variants cũng là hợp đồng
 // đếm — tước toàn bộ variants.*.final vẫn đủ nhóm movable/chunks
 // nên từng được nhận là overlay nguyên vẹn, học viên mất dạng cuối
 // câu của mọi adjunct. Ngưỡng recount trên dữ liệu đã sync
 // round-41 (derivation while-block/once/rather-than + sync).
-export const EXPECTED_OVERLAY_FINAL_FORMS = 5914 // FINALFIX-B recount exact (5916-2)
+export const EXPECTED_OVERLAY_FINAL_FORMS = 5908 // FINALFIX-B recount exact (5916-2)
 // Round 42 (F): dạng initial/medial của movable variants và
 // nearSynonym.substitutionTest cũng là hợp đồng đếm như final —
 // tước một dạng (hoặc toàn bộ lớp) vẫn đủ nhóm movable/vocab nên
@@ -13606,8 +13625,8 @@ export const EXPECTED_OVERLAY_FINAL_FORMS = 5914 // FINALFIX-B recount exact (59
 // giữa câu của adjunct hoặc bài kiểm tra thay thế từ gần nghĩa.
 // Ngưỡng recount trên base đóng băng 01bf6a0 (integrator recount
 // lại sau khi data slices hạ cánh).
-export const EXPECTED_OVERLAY_INITIAL_FORMS = 5986 // FINALFIX-B recount exact (5988-2)
-export const EXPECTED_OVERLAY_MEDIAL_FORMS = 3655 // FINALFIX-B recount exact (3657-2)
+export const EXPECTED_OVERLAY_INITIAL_FORMS = 5980 // FINALFIX-B recount exact (5988-2)
+export const EXPECTED_OVERLAY_MEDIAL_FORMS = 3649 // FINALFIX-B recount exact (3657-2)
 export const EXPECTED_OVERLAY_SUBSTITUTION_TESTS = 108 // round-42 recount: topic vocab 33 + topicVocab 7 + record vocab 68, guided 0
 export const EXPECTED_OVERLAY_GUIDED_STANCES = 2 // 2026/de1 guided-positive + guided-negative
 // Class-closure C32: danh sách nội dung học viên (analysis/
@@ -13756,8 +13775,20 @@ const SEVERED_CUE_END_E = new Set(('the a an each every any no '
   + 'neither some can could will would shall should may might '
   + 'must is are was were be been being has have had do does did '
   + 'very too so quite rather highly').split(' '))
+export function isUsableSingleTopicOverlay(overlay) {
+  if (!overlay || typeof overlay !== 'object' || typeof overlay.singleTopicKey !== 'string') return false
+  const key = overlay.singleTopicKey
+  if (!/^202[56]\/de\d+$/.test(key)) return false
+  const t = overlay.topics?.[key]
+  if (!t || typeof t !== 'object') return false
+  const stances = overlay.stances && typeof overlay.stances === 'object' ? Object.keys(overlay.stances) : []
+  const records = overlay.records && typeof overlay.records === 'object' ? Object.keys(overlay.records) : []
+  return stances.length > 0 && stances.every(k => k.startsWith(key + '/')) &&
+    records.length > 0 && records.every(k => k.startsWith(key + '/'))
+}
 export function isUsableOverlay(overlay) {
   if (!overlay || typeof overlay !== 'object') return false
+  if (typeof overlay.singleTopicKey === 'string') return isUsableSingleTopicOverlay(overlay)
   // Round 36 (F): đủ số lượng vẫn chưa đủ — overlay "rỗng ruột"
   // (vocab {}, paraphrase en có vi trống, chain bước là object/
   // chuỗi rỗng, cloze span/answers hỏng) từng qua được mọi
@@ -18969,6 +19000,461 @@ function deriveMovableAdjunctsUncached(rawAssembly) {
           !(group?.ids || []).some(id => banMovableB.has(id))) }
     }
   }
+  // G2G3 lát NAM (HT-06, Nam 11 ID): chunk complement gộp mệnh đề
+  // hệ quả độc lập ", so + mệnh đề chính" (seed 2026/de23 b2s2
+  // "large databases remotely at any time, so maintaining extensive
+  // physical collections may duplicate...") dạy sai quan hệ: phần
+  // sau "so" là mệnh đề chính phối hợp hệ quả, không phải bổ ngữ
+  // của động từ trước. Quét toàn corpus render: pool complement
+  // chứa "(^|, )so" = 21, đọc tay: 17 blocking thật (14 gộp
+  // ", so" + 3 de84-2025 chunk complement mở đầu thẳng "so
+  // requiring..."), 4 âm tính giữ nguyên (de35-2026 x3 "so crowded
+  // ... that..." bổ ngữ kết quả của become; de94-2025 "so heavily
+  // on..." trạng từ mức độ trong bổ ngữ của depends). Khóa theo
+  // signature nguyên văn 11 text đã đọc tay (17 record): tách
+  // complement + main_clause hệ quả (de8-2026 đầu tách cũng là
+  // mệnh đề chính "the ranking reverses...", ghi main_clause cả
+  // hai; de88-2026 đuôi "so following bulletins..." là chủ ngữ
+  // gerund của mệnh đề hệ quả, VP ở chunk sau, vẫn main_clause
+  // như tiền lệ chunk main_clause mảnh), de84 ghi lại main_clause
+  // không tách. Precedence: đầu -> đuôi, cạnh vào giữ ở đầu, cạnh
+  // ra chuyển sang đuôi; cả hai không movable. Chunk sao chép
+  // trong derivation, không sửa dữ liệu gốc.
+  {
+    const splitSo = new Map([ // [text, [role đầu, role đuôi]]
+      ['species towards extinction, so stronger legal protection '
+        + 'and protected reserves are needed to reduce both '
+        + 'pressures.', ['complement', 'main_clause']], // de31-2025 conclusion
+      ['ever more land, energy and raw materials, so each increase '
+        + 'in output claims resources that ecosystems and poor '
+        + 'households already use.', ['complement', 'main_clause']], // de53-2025 b1s3
+      ['susceptibility to disease, metabolism, and longevity, so '
+        + 'people with similar lifestyles may experience very '
+        + 'different health outcomes.', ['complement', 'main_clause']], // de95-2025
+      ['the ranking reverses with circumstances, so security and '
+        + 'satisfaction each take priority for different workers '
+        + 'rather than one mattering more', ['main_clause', 'main_clause']], // de8-2026
+      ['substantial emissions, so avoiding an unnecessary trip can '
+        + 'reduce the emissions associated with that journey.',
+        ['complement', 'main_clause']], // de15-2026 x3
+      ['large databases remotely at any time, so maintaining '
+        + 'extensive physical collections may duplicate services '
+        + 'already available online.', ['complement', 'main_clause']], // de23-2026 x3
+      ['quality of life, so protecting income is not the only '
+        + 'consideration.', ['complement', 'main_clause']], // de46-2026 b2s1
+      ['economic, cultural and civic value, so confining them to '
+        + 'the smaller share of funding would weaken national '
+        + 'development itself.', ['complement', 'main_clause']], // de56-2026 b2s1
+      ['closer together, so fewer and shorter trips are needed in '
+        + 'the first place.', ['complement', 'main_clause']], // de82-2026 b2s1
+      ['no relation to ordinary existence, so following bulletins '
+        + 'in print or on screen', ['complement', 'subject_np']], // de88-2026 intro1
+      // Mở rộng pool role khác chứa ", so" (Nam thật POOL-G2G3):
+      // adverbial gộp mệnh đề hệ quả độc lập -> tách main_clause
+      ['rather than simply reduced crime, so effective policy must '
+        + 'preserve its preventive benefits',
+        ['adverbial', 'main_clause']], // de46-2025 conclusion
+      ['because of tiredness, digital distraction and passive '
+        + 'lessons, so both home routines and classroom practice '
+        + 'need to change.', ['adverbial', 'main_clause']],
+        // de47-2026 intro2
+      ['while relieving existing shortages, so neither regional '
+        + 'development nor housing expansion has to work alone.',
+        ['adverbial', 'main_clause']], // de91-2026 b2s2
+      // subject_np gộp cả mệnh đề chính đầu + chủ ngữ mệnh đề hệ quả
+      ['Redistribution without growth merely reshuffles a fixed '
+        + 'total, so every gain for one poor household',
+        ['main_clause', 'subject_np']], // de53-2025 disagree b1s3
+      ['Public transport, by contrast, runs on fixed routes and '
+        + 'timetables, so it', ['main_clause', 'subject_np']],
+        // de89-2025 b2s3
+      // verb_phrase gộp mệnh đề mục đích so that phụ thuộc
+      ['and record its exact pattern, so that a reply echoing that '
+        + 'rhythm years later could be checked against the record '
+        + 'and confirmed as a genuine exchange.',
+        ['verb_phrase', 'subordinate_clause']], // de29-2026 ill1
+      // Không sửa (đọc tay): de28-2026 adverbial chứa rather-than +
+      // so-that mục đích, cả hai là adjunct nên adverbial đúng rộng;
+      // de64-2025/de83-2025/de129-2026 main_clause chứa hai mệnh đề
+      // chính phối hợp, role main_clause đúng cho cả chunk.
+    ])
+    const relabelSo = new Set([
+      'so requiring financial content for every pupil can compete '
+        + 'with time for literacy, mathematics and science.',
+    ]) // de84-2025 x3: cả chunk là mệnh đề hệ quả
+    const chunksSo = assembly.chunks || []
+    let nextChunksSo = chunksSo
+    let nextPrecedenceSo = assembly.precedence || []
+    const banMovableSo = new Set()
+    let changedSo = false
+    for (const chunk of chunksSo) {
+      if (!['complement', 'adverbial', 'subject_np', 'verb_phrase']
+          .includes(chunk.role)) continue
+      const textSo = textOf(chunk)
+      if (relabelSo.has(textSo)) {
+        nextChunksSo = nextChunksSo.map(c => c.id === chunk.id
+          ? { ...c, role: 'main_clause' } : c)
+        banMovableSo.add(chunk.id)
+        changedSo = true
+        continue
+      }
+      if (!splitSo.has(textSo)) continue
+      const cutSo = textSo.indexOf(', so ')
+      if (cutSo < 0) continue
+      const tailIdSo = `${chunk.id}b`
+      const [headRoleSo, tailRoleSo] = splitSo.get(textSo)
+      const headSo = { ...chunk, role: headRoleSo,
+        text: textSo.slice(0, cutSo + 1) }
+      const tailSo = { id: tailIdSo, role: tailRoleSo,
+        text: textSo.slice(cutSo + 2) }
+      nextChunksSo = nextChunksSo.flatMap(c => c.id === chunk.id
+        ? [headSo, tailSo] : [c])
+      nextPrecedenceSo = [
+        ...nextPrecedenceSo.filter(([a, b]) =>
+          a !== chunk.id && b !== chunk.id),
+        [chunk.id, tailIdSo],
+        ...nextPrecedenceSo.filter(([a]) => a === chunk.id)
+          .map(([, b]) => [tailIdSo, b]),
+        ...nextPrecedenceSo.filter(([, b]) => b === chunk.id)
+          .map(([a]) => [a, chunk.id]),
+      ]
+      banMovableSo.add(chunk.id)
+      banMovableSo.add(tailIdSo)
+      changedSo = true
+    }
+    if (changedSo) {
+      assembly = { ...assembly,
+        chunks: nextChunksSo,
+        precedence: nextPrecedenceSo,
+        movable: (assembly.movable || []).filter(group =>
+          !(group?.ids || []).some(id => banMovableSo.has(id))) }
+    }
+  }
+  // G2G3 lát Poet (Nam 11 ID, ranh giới chunk G2/G3; đặt sau
+  // FINALFIX-B, signature nguyên văn như shape B): complement gộp
+  // mệnh đề phối hợp độc lập ", and + NP + modal/finite" (pool a)
+  // hoặc VP phối hợp thứ hai "and + V nguyên thể" sau modal
+  // (pool b), verb_phrase cắt tính từ khỏi NP sau / chứa tân ngữ
+  // đầu danh sách phối hợp + dấu phẩy (pool c). Quét toàn kho
+  // 8.294 record render + đọc tay: pool a 15 record/10 câu —
+  // sửa 12 (de67x3, de69-2025, de71-2025, de69-2026x2,
+  // de141x2 + conclusion, de146), loại de48/de31 (cả hai vế
+  // phối hợp nằm trong that-complement của believe, nhãn
+  // complement đúng) và de2x2 (whether...and whether phối hợp
+  // trong complement); pool b tinh lọc 17/10 — sửa de63x3 +
+  // de141x2, loại NP phối hợp (de65/de82/de145/de153), bare-
+  // infinitive phối hợp sau help (de89/de142x3), where-clause
+  // phối hợp (de134); pool c: VP+dấu phẩy+complement 20/11 —
+  // sửa de101, còn lại VP không chứa tân ngữ danh sách (mệnh đề
+  // whereas/so/because/whatever, phân từ bị động phối hợp,
+  // that-content) thuộc shape khác; VP modal+have+adj 65/41 —
+  // sửa de26x2, còn lại bị động/tính từ vị ngữ đúng biên.
+  // Tách chunk: mảnh đầu giữ id gốc, mảnh sau id "<id>b"/"<id>c",
+  // precedence vào -> mảnh đầu, ra -> mảnh cuối, nối chuỗi các
+  // mảnh; mảnh tách không movable. Dịch biên (de26/de101) giữ
+  // nguyên id/role/precedence/movable. Không sửa dữ liệu gốc,
+  // trừ EN phi bản xứ de141 "face extra time and cost" đã đồng
+  // bộ thành "face longer journeys and higher costs" trong
+  // 2026.json + academic-v2.json nên signature dưới đây là văn
+  // bản mới.
+  {
+    const chunksG = assembly.chunks || []
+    const sigG = chunksG.map(c => `${c.role}:${textOf(c)}`).join(' | ')
+    // splitsG: id gốc -> [{role, text}, ...] theo thứ tự câu
+    // shiftsG: id -> text mới (dịch biên, giữ role)
+    let splitsG = null
+    let shiftsG = null
+    const splitAtG = (idx, pieces) => {
+      splitsG = new Map([[chunksG[idx].id, pieces]])
+    }
+    if (sigG.startsWith('subject_np:Deliveries | '
+          + 'verb_phrase:may take | complement:longer and cost '
+          + 'more, and disabled travellers and workers with poor '
+          + 'public-transport alternatives may face longer journeys '
+          + 'and higher costs on restriction days.')) {
+      // de141-2026 b1s2/b2s2: "take longer" + VP2 "cost more" +
+      // mệnh đề phối hợp độc lập chủ ngữ mới.
+      splitAtG(2, [
+        { role: 'complement', text: 'longer' },
+        { role: 'verb_phrase', text: 'and cost more,' },
+        { role: 'main_clause',
+          text: 'and disabled travellers and workers with poor '
+            + 'public-transport alternatives may face longer '
+            + 'journeys and higher costs on restriction days.' },
+      ])
+    } else if (sigG.startsWith('subject_np:A society | '
+          + 'verb_phrase:could have narrow | '
+          + 'complement:income gaps |')) {
+      // de26-2026 b1s2/b2s2: tính từ "narrow" thuộc NP tân ngữ.
+      shiftsG = new Map([
+        [chunksG[1].id, 'could have'],
+        [chunksG[2].id, 'narrow income gaps'],
+      ])
+    } else if (sigG.startsWith('subject_np:A child who spends '
+          + 'most evenings watching television | '
+          + 'verb_phrase:may lose | complement:sleep and miss '
+          + 'opportunities for physical play |')) {
+      // de63-2025 b1s5/b2s5 x3: VP2 "miss opportunities..." dùng
+      // chung modal "may", không phải tân ngữ của "lose".
+      splitAtG(2, [
+        { role: 'complement', text: 'sleep' },
+        { role: 'verb_phrase',
+          text: 'and miss opportunities for physical play' },
+      ])
+    } else if (sigG.startsWith('adverbial:By devoting excessive '
+          + 'time to work or study, | subject_np:individuals | '
+          + 'verb_phrase:may neglect family, | '
+          + 'complement:friendships, and personal well-being.')) {
+      // de101-2025 b2s3: tân ngữ phối hợp ba NP thuộc complement.
+      shiftsG = new Map([
+        [chunksG[2].id, 'may neglect'],
+        [chunksG[3].id, 'family, friendships, and personal well-being.'],
+      ])
+    } else if (sigG.startsWith('subject_np:Governments and NGOs | '
+          + 'verb_phrase:have | complement:finite budgets, and '
+          + 'funding every species would inevitably dilute the '
+          + 'impact of conservation programmes.')) {
+      // de67-2025 x3 (pool a).
+      splitAtG(2, [
+        { role: 'complement', text: 'finite budgets,' },
+        { role: 'main_clause',
+          text: 'and funding every species would inevitably dilute '
+            + 'the impact of conservation programmes.' },
+      ])
+    } else if (sigG.startsWith('subject_np:Adolescents | '
+          + 'verb_phrase:should bear | complement:age-appropriate '
+          + 'responsibility for their actions, and parents should '
+          + 'not be punished for a child\'s offence; |')) {
+      // de69-2025 conclusion (pool a).
+      splitAtG(2, [
+        { role: 'complement',
+          text: 'age-appropriate responsibility for their actions,' },
+        { role: 'main_clause',
+          text: 'and parents should not be punished for a child\'s '
+            + 'offence;' },
+      ])
+    } else if (sigG.startsWith('subject_np:Road emissions | '
+          + 'verb_phrase:should be addressed | '
+          + 'complement:directly through car regulation, and '
+          + 'discouraging flights should not be used as a substitute '
+          + 'policy, |')) {
+      // de71-2025 conclusion (pool a); adverbial "especially
+      // where..." phía sau bổ nghĩa mệnh đề chính thứ hai.
+      splitAtG(2, [
+        { role: 'complement',
+          text: 'directly through car regulation,' },
+        { role: 'main_clause',
+          text: 'and discouraging flights should not be used as a '
+            + 'substitute policy,' },
+      ])
+    } else if (sigG.startsWith('subject_np:A large salary gap | '
+          + 'verb_phrase:can weaken | complement:morale, and '
+          + 'paying a much higher fixed salary regardless of results '
+          + 'can reward failure |')) {
+      // de69-2026 x2 (pool a); "rather than..." phía sau bổ
+      // nghĩa "reward failure" của mệnh đề chính thứ hai.
+      splitAtG(2, [
+        { role: 'complement', text: 'morale,' },
+        { role: 'main_clause',
+          text: 'and paying a much higher fixed salary regardless '
+            + 'of results can reward failure' },
+      ])
+    } else if (sigG.startsWith('subject_np:A quieter centre that '
+          + 'is easier to cross | verb_phrase:offers | '
+          + 'complement:a direct gain, and evidence from the day '
+          + 'can improve future transport decisions.')) {
+      // de141-2026 conclusion câu 2 (pool a).
+      splitAtG(2, [
+        { role: 'complement', text: 'a direct gain,' },
+        { role: 'main_clause',
+          text: 'and evidence from the day can improve future '
+            + 'transport decisions.' },
+      ])
+    } else if (sigG.includes('verb_phrase:are | '
+          + 'complement:distinct public purposes, and neither is '
+          + 'merely what remains after the other is funded.')) {
+      // de146-2026 conclusion (pool a).
+      const idxG = chunksG.findIndex(c => c.role === 'complement'
+        && textOf(c).startsWith('distinct public purposes, and '
+          + 'neither is merely'))
+      if (idxG >= 0) splitAtG(idxG, [
+        { role: 'complement', text: 'distinct public purposes,' },
+        { role: 'main_clause',
+          text: 'and neither is merely what remains after the '
+            + 'other is funded.' },
+      ])
+    } else {
+      // Pool bổ sung complement chứa ", and" (Nam ghi 199 bản
+      // sao; quét render HEAD được 200 record/109 câu, sau các
+      // tách pool a trên còn 189/102): đọc tay 102 câu — phần
+      // lớn là danh sách NP/tính từ Oxford, phối hợp to-infinitive
+      // hoặc bare-infinitive trong complement, that/whether/because
+      // phối hợp hợp lệ; 17 record/15 câu dưới đây là mệnh đề
+      // phối hợp độc lập (hoặc VP2 de77, mệnh đề kết quả de95)
+      // bị gộp vào complement nên tách main_clause/verb_phrase.
+      // Khóa nguyên văn toàn bộ text complement từng ca.
+      const poolAndG = [
+        // de10-2025 b2s1
+        ['complement',
+          'essential for developing deep expertise in any '
+            + 'professional field,',
+          'main_clause',
+          'and every additional subject competes for that scarce time.'],
+        // de23-2025 + de52-2026 conclusion
+        ['complement',
+          'largely driven by career and financial pressures,',
+          'main_clause',
+          'and its advantages generally outweigh its disadvantages '
+            + 'for parents and children.'],
+        // de28-2025 intro1
+        ['complement',
+          'long periods away from their families for work or '
+            + 'other reasons,',
+          'main_clause',
+          'and both the causes and the effects on individuals and '
+            + 'their families deserve examination.'],
+        // de35-2025 b1s2 x2
+        ['complement', 'enormous carbon emissions,', 'main_clause',
+          'and tourism infrastructure often damages fragile '
+            + 'ecosystems and local communities.'],
+        // de63-2025 conclusion
+        ['complement', 'what children learn,', 'main_clause',
+          'and excessive viewing determines how much of it they '
+            + 'absorb and what it crowds out.'],
+        // de66-2025 b1s2
+        ['complement',
+          'compulsory for professions such as medicine, law and '
+            + 'engineering,',
+          'main_clause',
+          'and employers still use them as a screening device.'],
+        // de66-2025 b2s4
+        ['complement', 'matching the route to the goal,',
+          'main_clause',
+          'and for a large share of goals the practical route '
+            + 'matches better.'],
+        // de68-2025 b1s2; "leaving them..." sau bổ nghĩa vế hai.
+        ['complement', 'to hire people with criminal convictions,',
+          'main_clause',
+          'and communities often reject those with criminal records,'],
+        // de70-2025 b1s2
+        ['complement', 'all expensive,', 'main_clause',
+          'and maintaining homes over time adds further costs for '
+            + 'repairs, utilities and management.'],
+        // de77-2025 intro2: VP2 "commission firms" dùng chung
+        // "must decide" bị gộp sau wh-complement.
+        ['complement',
+          'how many homes are built, where, at what price and '
+            + 'for whom,',
+          'verb_phrase',
+          'and commission firms merely to deliver that programme.'],
+        // de95-2025 b1turn13: mệnh đề kết quả "so ..." độc lập.
+        ['complement',
+          'susceptibility to disease, metabolism, and longevity,',
+          'main_clause',
+          'so people with similar lifestyles may experience very '
+            + 'different health outcomes.'],
+        // de99-2026 intro2: because-clause + mệnh đề phối hợp.
+        ['subordinate_clause',
+          'because people often copy popular styles to fit in,',
+          'main_clause',
+          'and digital platforms spread the same trends quickly.'],
+        // de134-2026 b1_six_p_result; even-if sau bổ nghĩa vế hai.
+        ['complement', 'little attention,', 'main_clause',
+          'and independent comparison gives the reader another '
+            + 'basis for deciding'],
+        // de151-2026 b1_six_p_detail: hai mệnh đề sau dấu hai chấm.
+        ['complement', 'predictable in advance:', 'main_clause',
+          'a first minor offence brings a supervised community '
+            + 'sentence, and repeated minor offending brings custody.'],
+        // de154-2026 conclusion: vế phối hợp chứa although nhượng bộ.
+        ['complement', 'public welfare,', 'main_clause',
+          'and although energy use, waste and traffic must be '
+            + 'managed, those costs do not outweigh the gains in '
+            + 'daily life.'],
+      ]
+      for (const [headRoleG, headTextG, tailRoleG, tailTextG]
+          of poolAndG) {
+        const idxG = chunksG.findIndex(c => c.role === 'complement'
+          && textOf(c) === `${headTextG} ${tailTextG}`)
+        if (idxG >= 0) {
+          splitAtG(idxG, [
+            { role: headRoleG, text: headTextG },
+            { role: tailRoleG, text: tailTextG },
+          ])
+          break
+        }
+      }
+    }
+    if (splitsG || shiftsG) {
+      const banG = new Set()
+      let nextChunksG = chunksG.map(chunk => shiftsG?.has(chunk.id)
+        ? { ...chunk, text: shiftsG.get(chunk.id) } : chunk)
+      let nextPrecedenceG = assembly.precedence || []
+      if (splitsG) {
+        for (const [idG, piecesG] of splitsG) {
+          const pieceIdsG = piecesG.map((_, i) =>
+            i === 0 ? idG : `${idG}${'bc'[i - 1]}`)
+          pieceIdsG.forEach(pid => banG.add(pid))
+          nextChunksG = nextChunksG.flatMap(chunk =>
+            chunk.id === idG
+              ? piecesG.map((piece, i) => i === 0
+                  ? { ...chunk, role: piece.role, text: piece.text }
+                  : { id: pieceIdsG[i], role: piece.role,
+                      text: piece.text })
+              : [chunk])
+          const lastIdG = pieceIdsG[pieceIdsG.length - 1]
+          nextPrecedenceG = [
+            ...nextPrecedenceG.filter(([a, b]) =>
+              a !== idG && b !== idG),
+            ...pieceIdsG.slice(1).map((pid, i) =>
+              [pieceIdsG[i], pid]),
+            ...nextPrecedenceG.filter(([a]) => a === idG)
+              .map(([, b]) => [lastIdG, b]),
+            ...nextPrecedenceG.filter(([, b]) => b === idG)
+              .map(([a]) => [a, idG]),
+          ]
+        }
+      }
+      assembly = { ...assembly,
+        chunks: nextChunksG,
+        precedence: nextPrecedenceG,
+        movable: (assembly.movable || []).filter(group =>
+          !(group?.ids || []).some(id => banG.has(id))) }
+    }
+  }
+  {
+    const curChunks = assembly.chunks || []
+    const curIds = new Set(curChunks.map(c => c.id))
+    const splitBanned = new Set()
+    const splitPairs = []
+    for (let i = 0; i < curChunks.length; i++) {
+      const id = curChunks[i].id
+      if (/^[a-z]+\d+[bc]$/.test(id)) {
+        const base = id.slice(0, -1)
+        if (curIds.has(base)) {
+          splitBanned.add(base)
+          splitBanned.add(id)
+          if (i > 0 && (curChunks[i - 1].id === base
+              || curChunks[i - 1].id === `${base}b`)) {
+            splitPairs.push([curChunks[i - 1].id, id])
+          }
+        }
+      }
+    }
+    if (splitBanned.size && (assembly.movable || []).some(g =>
+          (g?.ids || []).some(id => splitBanned.has(id)))) {
+      const hasPrec = new Set((assembly.precedence || [])
+        .map(([a, b]) => `${a}>${b}`))
+      const extraPrec = splitPairs.filter(
+        ([a, b]) => !hasPrec.has(`${a}>${b}`))
+      assembly = { ...assembly,
+        movable: (assembly.movable || []).filter(g =>
+          !(g?.ids || []).some(id => splitBanned.has(id))),
+        precedence: extraPrec.length
+          ? [...(assembly.precedence || []), ...extraPrec]
+          : assembly.precedence }
+    }
+  }
   return assembly
 }
 
@@ -19319,11 +19805,12 @@ export function checkAssemblyOrder(rawAssembly, chosenIds) {
   if (Array.isArray(chosenIds)) {
     const rawIdsB = (rawAssembly?.chunks || []).map(c => c.id)
     const splitTailB = ids.filter(id => !rawIdsB.includes(id)
-      && rawIdsB.includes(id.replace(/b$/, ''))
+      && rawIdsB.includes(id.replace(/[bc]$/, ''))
       && !chosenIds.includes(id))
     if (splitTailB.length) {
       chosenIdsB = chosenIds.flatMap(id => [id,
-        ...splitTailB.filter(tail => tail === `${id}b`)])
+        ...splitTailB.filter(tail =>
+          tail === `${id}b` || tail === `${id}c`)])
     }
   }
   if (!Array.isArray(chosenIdsB) || chosenIdsB.length !== ids.length
@@ -22396,6 +22883,10 @@ export function languageLab(root, topic, records, sections, current, year, optio
   if (options.overlay === undefined) {
     overlayPending = typeof fetch === 'function'
   } else if (options.overlay && typeof options.overlay === 'object'
+      && typeof options.overlay.singleTopicKey === 'string'
+      && isUsableSingleTopicOverlay(options.overlay)) {
+    overlay = options.overlay
+  } else if (options.overlay && typeof options.overlay === 'object'
       && normalizeOverlayCache.has(options.overlay)
       && isUsableOverlay(normalizeOverlayCache.get(options.overlay))) {
     overlay = normalizeOverlayCache.get(options.overlay)
@@ -22513,7 +23004,8 @@ export function languageLab(root, topic, records, sections, current, year, optio
   // Trạng thái bài tập theo khoá câu: overlay về muộn nâng cấp bản
   // suy giảm, đổi tab/đoạn, hay vẽ lại đều không xoá đáp án đang làm,
   // mảnh đã ghép, phản hồi đã chấm, hay câu minh họa đã mở.
-  const exerciseState = new Map()
+  const exerciseState = options.exerciseState instanceof Map ? options.exerciseState : new Map()
+  const notifyExercise = () => { try { options.onExerciseChange?.() } catch { /* caller tự xử lý */ } }
   const stateFor = key => {
     if (!exerciseState.has(key)) exerciseState.set(key, {})
     return exerciseState.get(key)
@@ -22547,7 +23039,11 @@ export function languageLab(root, topic, records, sections, current, year, optio
   root.setAttribute('aria-busy', String(overlayPending))
   root.replaceChildren(make('style', '', css), bar, sheet)
   bar.append(make('strong', '', 'Language Lab'), tabs)
-  if (!root.classList.contains('gw-lab')) bar.append(btn('Đóng', () => root.closest('dialog')?.close()))
+  if (root.classList.contains('gw-lab')) {
+    if (typeof options.onExpand === 'function') bar.append(btn('⤢ Mở rộng', options.onExpand))
+  } else {
+    bar.append(btn('Đóng', () => root.closest('dialog')?.close()))
+  }
 
   const select = make('select')
   select.dataset.focusKey = 'section-select'
@@ -22634,7 +23130,8 @@ export function languageLab(root, topic, records, sections, current, year, optio
   function drawParaphrase(grid) {
     const intro1 = bySlot('intro1'), intro2 = bySlot('intro2')
     const para = lookupStanceOverlay()?.paraphrase
-    const transforms = Array.isArray(para?.transforms) ? para.transforms : []
+    const showParaDetails = !options.progressive || Boolean(intro1)
+    const transforms = showParaDetails && Array.isArray(para?.transforms) ? para.transforms : []
     const fromSpans = transforms.map((t, i) => ({ ...t.from, cls: `hl${i % 4}` }))
     const toSpans = transforms.map((t, i) => ({ ...t.to, cls: `hl${i % 4}` }))
     grid.append(
@@ -22645,7 +23142,7 @@ export function languageLab(root, topic, records, sections, current, year, optio
     )
     sheet.append(grid)
     sheet.append(box('coverage', 'Tab này cố định ở Introduction; bộ chọn đoạn vẫn giữ nguyên vị trí đang học ở các tab khác.'))
-    if (transforms.length) {
+    if (showParaDetails && transforms.length) {
       sheet.append(tile('Từng phép biến đổi', '', 'TRONG CÂU', ...transforms.map((t, i) => {
         const row = box('hint')
         row.append(
@@ -22657,7 +23154,7 @@ export function languageLab(root, topic, records, sections, current, year, optio
         )
         return row
       })))
-    } else if (!(para?.analysisVi || []).some(line => String(line || '').trim())
+    } else if (showParaDetails && !(para?.analysisVi || []).some(line => String(line || '').trim())
         && !(para?.pitfallsVi || []).some(line => String(line || '').trim())) {
       sheet.append(tile('Phân tích biến đổi', 'missing', missingLayerLabel(),
         box('vi', missingText(
@@ -22678,7 +23175,7 @@ export function languageLab(root, topic, records, sections, current, year, optio
         taskNote ? box('vi', taskNote) : null,
         (analysisLines.length || pitfallLines.length) ? list : null))
     }
-    if (para?.preserved) {
+    if (showParaDetails && para?.preserved) {
       const labels = {
         subject: 'Chủ thể', quantifier: 'Lượng từ', certainty: 'Mức chắc chắn',
         scope: 'Phạm vi', bothSides: 'Cả hai phía của đề', taskDemand: 'Yêu cầu của đề',
@@ -22696,7 +23193,7 @@ export function languageLab(root, topic, records, sections, current, year, optio
       sheet.append(tile('Lập trường đã chọn (Introduction, câu 2) — ý kiến của người viết, không phải phát biểu của đề',
         '', 'TRONG CÂU', enBox(intro2.record.en), ...ideaVi(intro2.record)))
     }
-    const alternatives = Array.isArray(para?.alternatives)
+    const alternatives = showParaDetails && Array.isArray(para?.alternatives)
       ? para.alternatives.filter(a => a?.en && a.en !== intro1?.record.en) : []
     alternatives.slice(0, 2).forEach(alt => {
       sheet.append(tile('Cách viết khác', 'suggest', 'GỢI Ý VIẾT LẠI',
@@ -22782,8 +23279,9 @@ export function languageLab(root, topic, records, sections, current, year, optio
     const shownTerms = new Set([...groups.values()].map(g => String(g.item.lemma || '').toLowerCase()))
     // Round 41 (F): lập trường guided dùng Tab 2 riêng của guided
     // (stance.vocab từ prompts[].guided), không dùng vocab đề thường.
-    const topicVocab = (lookupStanceOverlay()?.vocab
-        || overlay?.topics[`${year}/${topic.id}`]?.vocab || [])
+    const topicVocab = (!options.progressive
+        ? (lookupStanceOverlay()?.vocab || overlay?.topics[`${year}/${topic.id}`]?.vocab || [])
+        : [])
       .filter(item => item.term && !shownTerms.has(item.term.toLowerCase()))
     if (topicVocab.length) {
       const extraGrid = box('grid')
@@ -22839,7 +23337,7 @@ export function languageLab(root, topic, records, sections, current, year, optio
     input.type = 'text'
     input.dataset.focusKey = `${entry.key}|cloze-input`
     input.value = saved.value || ''
-    input.addEventListener('input', () => { saved.value = input.value })
+    input.addEventListener('input', () => { saved.value = input.value; notifyExercise() })
     input.setAttribute('aria-label',
       `Chỗ trống: ${maskClozeAnswers(cloze.hintVi || cloze.target || 'yếu tố cấu trúc trong câu', cloze)}`)
     input.setAttribute('autocomplete', 'off')
@@ -22862,6 +23360,7 @@ export function languageLab(root, topic, records, sections, current, year, optio
       saved.feedbackText = feedback.textContent
       saved.feedbackClass = feedback.className
       saved.revealDisabled = revealBtn.disabled
+      notifyExercise()
     }
     const revealBtn = btn('Xem đáp án', () => {
       feedback.className = 'hint'
@@ -23057,6 +23556,7 @@ export function languageLab(root, topic, records, sections, current, year, optio
     const renderPieces = () => {
       saved.chosen = [...chosen]
       saved.attempt = attempt
+      notifyExercise()
       const focusedKey = doc.activeElement?.dataset?.focusKey || ''
       const ownFocus = focusedKey
         .startsWith(`${entry.key}|assembly:${partIndex}:`) ? focusedKey : null
@@ -23102,6 +23602,7 @@ export function languageLab(root, topic, records, sections, current, year, optio
     const saveFeedback = () => {
       saved.feedbackText = feedback.textContent
       saved.feedbackClass = feedback.className
+      notifyExercise()
     }
     const checkBtn = btn('Kiểm tra', () => {
         if (chosen.length !== chunks.length) {
@@ -23245,6 +23746,7 @@ export function languageLab(root, topic, records, sections, current, year, optio
       const assemblyRefreshers = []
       const exampleBtn = btn('Xem câu minh họa', () => {
         entrySaved.exampleRevealed = true
+        notifyExercise()
         exampleBtn.replaceWith(enBox(entry.record.en))
       })
       exampleBtn.dataset.focusKey = `${entry.key}|example`
@@ -23259,6 +23761,7 @@ export function languageLab(root, topic, records, sections, current, year, optio
           clozeAttempted = true
           entrySaved.clozeAttempted = true
           entrySaved.exampleUnlocked = true
+          notifyExercise()
           // Bỏ che đáp án trong ý/khung/chip/ghi chú cùng lúc bài ghép
           // câu bỏ che: lần thử đầu tiên, đúng hay sai.
           for (const [node, original] of maskedNodes) {
@@ -23269,6 +23772,7 @@ export function languageLab(root, topic, records, sections, current, year, optio
           exampleBtn.textContent = 'Xem câu minh họa'
         } else if (!clozeData) {
           entrySaved.exampleUnlocked = true
+          notifyExercise()
           exampleBtn.disabled = false
           exampleBtn.textContent = 'Xem câu minh họa'
         }
@@ -23331,7 +23835,7 @@ export function languageLab(root, topic, records, sections, current, year, optio
   function drawLinking() {
     sheet.append(box('coverage',
       'Chuỗi đầy đủ theo thứ tự bài viết; đoạn đang chọn được viền cam, các nút nối qua đoạn được nhấn mạnh.'))
-    const chain = lookupStanceOverlay()?.argumentChain || []
+    const chain = !options.progressive ? (lookupStanceOverlay()?.argumentChain || []) : []
     if (chain.length) {
       const list = make('ul', 'checklist')
       for (const line of chain) list.append(make('li', '', line))
@@ -23471,9 +23975,27 @@ export function languageLab(root, topic, records, sections, current, year, optio
       b.tabIndex = active === i ? 0 : -1
     })
     select.value = section
+    select.hidden = !availableSections.length
     const strip = box('strip'), grid = box('grid')
     strip.append(make('strong', '', topic.title || topic.id || 'Language Lab'), select)
     sheet.replaceChildren(strip)
+    if (typeof options.renderControls === 'function') {
+      const extraControls = options.renderControls(doc)
+      if (extraControls) sheet.append(extraControls)
+    }
+    if (options.progressive && !entries.length && !options.promptUnlocked) {
+      sheet.id = `${instanceId}-panel`
+      sheet.setAttribute('role', 'tabpanel')
+      sheet.setAttribute('aria-labelledby', `${instanceId}-tab-${active}`)
+      sheet.append(tile(
+        'Ngữ liệu mở dần theo tiến độ tư duy',
+        '',
+        'GUIDED WRITING',
+        box('vi', 'Trả lời câu hỏi tư duy của từng câu trong Guided Writing để mở dần ngữ liệu tương ứng (Diễn đạt lại, Từ vựng & IPA, Cấu trúc câu & Bài tập ghép câu, Liên kết lập luận).'),
+        box('vi', 'Sau khi hoàn thành toàn bộ câu hỏi tư duy của đề này, toàn bộ 4 tab ngữ liệu sẽ luôn được mở đầy đủ và lưu giữ cố định cho những lần vào lại sau.')
+      ))
+      return
+    }
     if (overlayPending) {
       const status = box('coverage',
         'Đang tải phân tích chi tiết… Tạm hiện câu mẫu và cụm từ then chốt; phân tích/bài tập sẽ hiện khi tải xong.')

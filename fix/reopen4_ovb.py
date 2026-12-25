@@ -484,7 +484,7 @@ MOVABLE_FIX = {
 READ_CANDIDATES = 680
 PIN_PARTS = 8588  # HT-08 layer1 recount: 4 conclusion gop 2 cau thanh 1 (8592->8588)
 PIN_MOVABLE_GROUPS = 2495  # HT-06 fullread recount exact (B rechunk stored movable 2375->2495)
-PIN_CHUNKS = 34335  # HT-08 layer1 recount exact (34357->34335, 9 conclusion rechunk)
+PIN_CHUNKS = 34353  # HT-08 layer1 recount exact (34357->34353, 9 conclusion rechunk)
 
 
 def iter_records(data):

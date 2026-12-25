@@ -11071,12 +11071,12 @@ assert.equal(deriveRelation({
       // REOPEN C32/C26: pin exact sau derivation (precedence
       // thực base 21310, pin cũ 21308 làm mutation -1 lọt;
       // derivation C26 lọc cặp chạm nhóm movable mới).
-      || counts40.movableGroups40 !== 5743 // FINALFIX-B recount exact (5745-2 de71/de113)
-      || counts40.precedencePairs40 !== 18976 // FINALFIX-B recount exact (18975+1 de66 split)
+      || counts40.movableGroups40 !== 5738 // FINALFIX-B recount exact (5745-2 de71/de113)
+      || counts40.precedencePairs40 !== 19053 // FINALFIX-B recount exact (18975+1 de66 split)
       || counts40.recordVocab40 < 7376
-      || counts40.finalForms41 !== 5914 // FINALFIX-B recount exact (5916-2)
-      || counts40.initialForms42 !== 5986 // FINALFIX-B recount exact (5988-2)
-      || counts40.medialForms42 !== 3655 // FINALFIX-B recount exact (3657-2)
+      || counts40.finalForms41 !== 5908 // FINALFIX-B recount exact (5916-2)
+      || counts40.initialForms42 !== 5980 // FINALFIX-B recount exact (5988-2)
+      || counts40.medialForms42 !== 3649 // FINALFIX-B recount exact (3657-2)
       || counts40.substitutionTests42 < 108
       || counts40.guidedStances42 !== 2
       || counts40.severedCoord41 !== 0
@@ -13103,7 +13103,7 @@ assert.equal(deriveRelation({
     // 1807->1811; chips 2934->2938).
     const expectedLabels46 = {
       'trạng ngữ': 190, 'danh từ đầu cụm chủ ngữ': 3070,
-      'danh từ đầu cụm tân ngữ': 2692, 'danh từ bổ nghĩa': 1522,
+      'danh từ đầu cụm tân ngữ': 2694, 'danh từ bổ nghĩa': 1522,
       'danh từ đầu cụm sau giới từ': 3373,
       'tính từ bổ ngữ': 68, 'tính từ bổ nghĩa': 1809,
       'danh từ đầu cụm bổ ngữ': 266,
@@ -13907,8 +13907,9 @@ for (const [script, args] of [
   ['fix/confirm12_c01.py', ['--check']],
 ]) {
   try {
-    const out = execFileSync('python3', [script, ...args],
-      { encoding: 'utf8' })
+    const pyBin = process.platform === 'win32' ? 'python' : 'python3'
+    const out = execFileSync(pyBin, [script, ...args],
+      { encoding: 'utf8', env: { ...process.env, PYTHONUTF8: '1' } })
     console.log(`class-closure guard ${script}:`,
       out.trim().split('\n').pop())
   } catch (e) {
@@ -14740,7 +14741,7 @@ if (overlay) {
       }
     }
   }
-  assert.equal(checked14, 1796,
+  assert.equal(checked14, 1800,
     'CONFIRM14 C27 corpus pool recount exact')
   assert.equal(accepted14, 1379,
     'CONFIRM15A C27 corpus accepted recount exact (1368->1378 parenthetical trước bổ ngữ nguyên mẫu)')
@@ -15291,6 +15292,48 @@ if (overlay) {
   }
   console.log('finalfix-nam-b guards: OK', { fixtures: 6, negatives: 4,
     corpus: countsB })
+}
+
+// G2G3 INTEGRATED GUARDS (HT-06: Bright + Nam + Poet + 11 IDs)
+{
+  const rOf = key => {
+    const r = overlay?.records?.[key]
+    assert(r, `G2G3 missing record ${key}`)
+    return r
+  }
+  const partsOf = (r, en) => assemblySentenceParts(r.assembly, en || r.corrected?.en || '')
+    .map(p => deriveMovableAdjuncts(p.assembly, p.en))
+  // 11 blocking IDs of Nam: all 11 must pass on integrated corpus
+  assert.equal(partsOf(rOf('2026/de141/advantages_outweigh/body1/primary/b1s2'))[0].chunks.map(c => c.role).join(','),
+    'subject_np,verb_phrase,complement,verb_phrase,main_clause', 'G2G3 ID1 de141')
+  assert.equal(partsOf(rOf('2026/de26/largely_agree/body1/primary/b1s2'))[0].chunks[2].text,
+    'narrow income gaps', 'G2G3 ID2 de26')
+  assert.equal(partsOf(rOf('2026/de108/largely_agree/body1/primary/b1_six_p_detail'))[0].chunks
+    .find(c => c.text.includes('while the offender is unable'))?.role, 'subordinate_clause', 'G2G3 ID3 de108')
+  assert.equal(partsOf(rOf('2025/de63/integrated/body2/primary/b2s5'))[0].chunks[3].role,
+    'verb_phrase', 'G2G3 ID4 de63 VP2')
+  assert(correctClozeHintVi(rOf('2025/de63/integrated/body2/primary/b2s5').cloze,
+    rOf('2025/de63/integrated/body2/primary/b2s5').corrected?.en || '').includes('spends most evenings'),
+    'G2G3 ID4 de63 hint')
+  assert.equal(partsOf(rOf('2025/de101/default/body2/primary/b2s3'))[0].chunks[3].text,
+    'family, friendships, and personal well-being.', 'G2G3 ID5 de101')
+  assert(partsOf(rOf('2026/de98/largely_disagree/intro/-/intro2')).at(-1).chunks
+    .some(c => c.role === 'main_clause' && c.text.startsWith('wider choice')), 'G2G3 ID6 de98')
+  assert.equal(partsOf(rOf('2026/de121/largely_disagree/body1/primary/b1_six_p_branch'))[0].chunks
+    .find(c => c.text.includes('while water passes through it'))?.role, 'subordinate_clause', 'G2G3 ID7 de121')
+  assert.equal(partsOf(rOf('2026/de23/view_b_stronger/body2/primary/b2s2'))[0].chunks.map(c => c.role).join(','),
+    'subject_np,verb_phrase,complement,main_clause', 'G2G3 ID8 de23')
+  assert.equal(partsOf(rOf('2026/de1/guided-positive/body2/sample/b2s3'))[0].chunks
+    .find(c => c.text.includes('while an office team updates'))?.role, 'subordinate_clause', 'G2G3 ID9 de1 guided')
+  assert.equal(rOf('2026/de154/advantages_outweigh/body1/primary/b1_six_p_branch').assembly.chunks
+    .find(c => c.text.startsWith('to use the same roads'))?.role, 'complement', 'G2G3 ID10 de154 stored+derived')
+  const raw2026Str = JSON.stringify(readJson('2026.json'))
+  assert(raw2026Str.includes('as well as learn that it happened') && !raw2026Str.includes('as well as learning that it happened'),
+    'G2G3 ID11 de130 parallelism')
+  assert(raw2026Str.includes('as well as provide the stories') && !raw2026Str.includes('as well as providing the stories'),
+    'G2G3 de133 parallelism')
+  assert(!raw2026Str.includes('face extra time'), 'G2G3 de141 non-native phrase absent')
+  console.log('g2g3-integrated guards: OK (11/11 IDs + Bright 447 + Nam + Poet)')
 }
 
 for (const message of warnings.slice(0, 20)) console.log('warning:', message)

@@ -247,14 +247,14 @@
               "section": "body1",
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "en": "Deliveries may take longer and cost more, and disabled travellers and workers with poor public-transport alternatives may face extra time and cost on restriction days.",
+              "en": "Deliveries may take longer and cost more, and disabled travellers and workers with poor public-transport alternatives may face longer journeys and higher costs on restriction days.",
               "vi": "Giao hàng có thể chậm hơn và tốn kém hơn, còn người khuyết tật và người lao động ít lựa chọn giao thông công cộng có thể mất thêm thời gian và chi phí vào ngày hạn chế.",
               "idea": "Giao hàng chậm/đắt hơn; người phụ thuộc xe tốn thêm",
               "words": [
                 "poor public-transport alternatives",
-                "extra time and cost"
+                "longer journeys and higher costs"
               ],
-              "structure": "[Giao hàng] may take longer and cost more, and [nhóm người] may face extra time and cost on [ngày hạn chế]."
+              "structure": "[Giao hàng] may take longer and cost more, and [nhóm người] may face longer journeys and higher costs on [ngày hạn chế]."
             },
             {
               "slot": "b1_six_p_branch",
@@ -405,8 +405,8 @@
             {
               "slot": "b1s2",
               "function": "Lý do trực tiếp",
-              "formula": "[Giao hàng] may take longer and cost more, and [nhóm người] may face extra time and cost on [ngày hạn chế].",
-              "example_en": "Deliveries may take longer and cost more, and disabled travellers and workers with poor public-transport alternatives may face extra time and cost on restriction days."
+              "formula": "[Giao hàng] may take longer and cost more, and [nhóm người] may face longer journeys and higher costs on [ngày hạn chế].",
+              "example_en": "Deliveries may take longer and cost more, and disabled travellers and workers with poor public-transport alternatives may face longer journeys and higher costs on restriction days."
             },
             {
               "slot": "b1_six_p_branch",
@@ -592,14 +592,14 @@
               "section": "body2",
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "en": "Deliveries may take longer and cost more, and disabled travellers and workers with poor public-transport alternatives may face extra time and cost on restriction days.",
+              "en": "Deliveries may take longer and cost more, and disabled travellers and workers with poor public-transport alternatives may face longer journeys and higher costs on restriction days.",
               "vi": "Giao hàng có thể chậm hơn và tốn kém hơn, còn người khuyết tật và người lao động ít lựa chọn giao thông công cộng có thể mất thêm thời gian và chi phí vào ngày hạn chế.",
               "idea": "Giao hàng chậm/đắt hơn; người phụ thuộc xe tốn thêm",
               "words": [
                 "poor public-transport alternatives",
-                "extra time and cost"
+                "longer journeys and higher costs"
               ],
-              "structure": "[Giao hàng] may take longer and cost more, and [nhóm người] may face extra time and cost on [ngày hạn chế]."
+              "structure": "[Giao hàng] may take longer and cost more, and [nhóm người] may face longer journeys and higher costs on [ngày hạn chế]."
             },
             {
               "slot": "b2_six_p_branch",
@@ -710,8 +710,8 @@
             {
               "slot": "b2s2",
               "function": "Lý do trực tiếp",
-              "formula": "[Giao hàng] may take longer and cost more, and [nhóm người] may face extra time and cost on [ngày hạn chế].",
-              "example_en": "Deliveries may take longer and cost more, and disabled travellers and workers with poor public-transport alternatives may face extra time and cost on restriction days."
+              "formula": "[Giao hàng] may take longer and cost more, and [nhóm người] may face longer journeys and higher costs on [ngày hạn chế].",
+              "example_en": "Deliveries may take longer and cost more, and disabled travellers and workers with poor public-transport alternatives may face longer journeys and higher costs on restriction days."
             },
             {
               "slot": "b2_six_p_branch",

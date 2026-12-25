@@ -93431,7 +93431,7 @@
             },
             "b2_six_a_detail": {
               "section": "body2",
-              "en": "Its words and melody let younger listeners encounter the feelings attached to that departure as well as learning that it happened.",
+              "en": "Its words and melody let younger listeners encounter the feelings attached to that departure as well as learn that it happened.",
               "vi": "Lời và giai điệu cho người trẻ tiếp xúc cảm xúc gắn với lần ra đi cùng với việc biết sự kiện từng xảy ra.",
               "idea": "Cụ thể hóa: Lời và giai điệu cho người trẻ tiếp xúc cảm xúc gắn với lần ra đi cùng với việc biết sự kiện từng xảy ra (ý chính)",
               "words": [
@@ -93440,7 +93440,7 @@
               ],
               "mark": "S4",
               "title": "Cụ thể hóa",
-              "structure": "Its words and [nội dung] let younger listeners encounter the feelings attached to that [nội dung] as well as learning that it happened."
+              "structure": "Its words and [nội dung] let younger listeners encounter the feelings attached to that [nội dung] as well as learn that it happened."
             },
             "b2_six_a_result": {
               "section": "body2",
@@ -96714,16 +96714,16 @@
         "conclusion": {
           "conclusion": {
             "section": "conclusion",
-            "en": "I give priority to producing programmes domestically because it preserves the ability to tell local stories as well as providing the stories themselves. Foreign programmes can broaden audiences’ understanding and inform local production, especially where producers still have opportunities to develop their own work.",
+            "en": "I give priority to producing programmes domestically because it preserves the ability to tell local stories as well as provide the stories themselves. Foreign programmes can broaden audiences’ understanding and inform local production, especially where producers still have opportunities to develop their own work.",
             "vi": "Tôi ưu tiên sản xuất trong nước vì giữ năng lực kể chuyện địa phương bên cạnh cung cấp bản thân câu chuyện. Chương trình ngoại mở rộng hiểu biết khán giả và hỗ trợ sản xuất nội địa, nhất là khi người làm còn cơ hội phát triển tác phẩm riêng.",
             "idea": "Khép lập luận: Tôi ưu tiên sản xuất trong nước vì giữ năng lực kể chuyện địa phương bên cạnh cung cấp bản thân câu chuyện. Chương trình ngoại mở rộng hiểu biết khán giả và hỗ trợ sản xuất nội địa, nhất là khi người làm còn cơ hội phát triển tác phẩm riêng",
             "words": [
-              "tell local stories as well as providing the stories themselves",
+              "tell local stories as well as provide the stories themselves",
               "broaden audiences’ understanding"
             ],
             "mark": "S1",
             "title": "Khép lập luận",
-            "structure": "I give [nội dung] to producing programmes domestically because it preserves the [nội dung] to tell local stories as well as providing the stories themselves. Foreign programmes can broaden [nội dung] understanding and inform local [nội dung], especially where producers still have opportunities to develop their own work."
+            "structure": "I give [nội dung] to producing programmes domestically because it preserves the [nội dung] to tell local stories as well as provide the stories themselves. Foreign programmes can broaden [nội dung] understanding and inform local [nội dung], especially where producers still have opportunities to develop their own work."
           }
         },
         "route_labels": {
@@ -101268,16 +101268,16 @@
             },
             "b1s2": {
               "section": "body1",
-              "en": "Deliveries may take longer and cost more, and disabled travellers and workers with poor public-transport alternatives may face extra time and cost on restriction days.",
-              "vi": "Giao hàng có thể chậm hơn và tốn kém hơn, còn người khuyết tật và người lao động ít lựa chọn giao thông công cộng có thể mất thêm thời gian và chi phí vào ngày hạn chế.",
+              "en": "Deliveries may take longer and cost more, and disabled travellers and workers with poor public-transport alternatives may face longer journeys and higher costs on restriction days.",
+              "vi": "Giao hàng có thể chậm hơn và tốn kém hơn, còn người khuyết tật và người lao động ít lựa chọn giao thông công cộng có thể phải đi xa hơn và tốn kém hơn vào ngày hạn chế.",
               "idea": "Giao hàng chậm/đắt hơn; người phụ thuộc xe tốn thêm",
               "words": [
                 "poor public-transport alternatives",
-                "extra time and cost"
+                "longer journeys and higher costs"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Deliveries may take longer and cost more, and disabled travellers and workers with [nội dung] alternatives may face [nội dung] and cost on [nội dung] days."
+              "structure": "Deliveries may take longer and cost more, and disabled travellers and workers with [nội dung] alternatives may face longer [nội dung] and higher costs on [nội dung] days."
             },
             "b1_six_p_branch": {
               "section": "body1",
@@ -101334,15 +101334,15 @@
             },
             "b1s2": {
               "section": "body1",
-              "en": "Deliveries, disabled travellers and workers with poor public-transport alternatives may face extra time and cost on restriction days.",
-              "vi": "Giao hàng, người khuyết tật và người lao động có lựa chọn giao thông công cộng kém có thể mất thêm thời gian và chi phí vào ngày hạn chế.",
-              "idea": "Lý do trực tiếp: Người khuyết tật và người lao động có lựa chọn giao thông công cộng kém có thể mất thêm thời gian và chi phí vào ngày hạn chế",
+              "en": "Deliveries, disabled travellers and workers with poor public-transport alternatives may face longer journeys and higher costs on restriction days.",
+              "vi": "Giao hàng, người khuyết tật và người lao động có lựa chọn giao thông công cộng kém có thể phải đi xa hơn và tốn kém hơn vào ngày hạn chế.",
+              "idea": "Lý do trực tiếp: Người khuyết tật và người lao động có lựa chọn giao thông công cộng kém có thể phải đi xa hơn và tốn kém hơn vào ngày hạn chế",
               "words": [
                 "workers with poor public-transport alternatives"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Deliveries, disabled travellers and workers with [nội dung] alternatives may face [nội dung] and cost on [nội dung] days."
+              "structure": "Deliveries, disabled travellers and workers with [nội dung] alternatives may face longer [nội dung] and higher costs on [nội dung] days."
             },
             "b1_six_a_branch": {
               "section": "body1",
@@ -101724,16 +101724,16 @@
             },
             "b2s2": {
               "section": "body2",
-              "en": "Deliveries may take longer and cost more, and disabled travellers and workers with poor public-transport alternatives may face extra time and cost on restriction days.",
-              "vi": "Giao hàng có thể chậm hơn và tốn kém hơn, còn người khuyết tật và người lao động ít lựa chọn giao thông công cộng có thể mất thêm thời gian và chi phí vào ngày hạn chế.",
+              "en": "Deliveries may take longer and cost more, and disabled travellers and workers with poor public-transport alternatives may face longer journeys and higher costs on restriction days.",
+              "vi": "Giao hàng có thể chậm hơn và tốn kém hơn, còn người khuyết tật và người lao động ít lựa chọn giao thông công cộng có thể phải đi xa hơn và tốn kém hơn vào ngày hạn chế.",
               "idea": "Giao hàng chậm/đắt hơn; người phụ thuộc xe tốn thêm",
               "words": [
                 "poor public-transport alternatives",
-                "extra time and cost"
+                "longer journeys and higher costs"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Deliveries may take longer and cost more, and disabled travellers and workers with [nội dung] alternatives may face [nội dung] and cost on [nội dung] days."
+              "structure": "Deliveries may take longer and cost more, and disabled travellers and workers with [nội dung] alternatives may face longer [nội dung] and higher costs on [nội dung] days."
             },
             "b2_six_p_branch": {
               "section": "body2",
@@ -101790,15 +101790,15 @@
             },
             "b2s2": {
               "section": "body2",
-              "en": "Deliveries, disabled travellers and workers with poor public-transport alternatives may face extra time and cost on restriction days.",
-              "vi": "Giao hàng, người khuyết tật và người lao động có lựa chọn giao thông công cộng kém có thể mất thêm thời gian và chi phí vào ngày hạn chế.",
-              "idea": "Lý do trực tiếp: Người khuyết tật và người lao động có lựa chọn giao thông công cộng kém có thể mất thêm thời gian và chi phí vào ngày hạn chế",
+              "en": "Deliveries, disabled travellers and workers with poor public-transport alternatives may face longer journeys and higher costs on restriction days.",
+              "vi": "Giao hàng, người khuyết tật và người lao động có lựa chọn giao thông công cộng kém có thể phải đi xa hơn và tốn kém hơn vào ngày hạn chế.",
+              "idea": "Lý do trực tiếp: Người khuyết tật và người lao động có lựa chọn giao thông công cộng kém có thể phải đi xa hơn và tốn kém hơn vào ngày hạn chế",
               "words": [
                 "workers with poor public-transport alternatives"
               ],
               "mark": "S2",
               "title": "Lý do trực tiếp",
-              "structure": "Deliveries, disabled travellers and workers with [nội dung] alternatives may face [nội dung] and cost on [nội dung] days."
+              "structure": "Deliveries, disabled travellers and workers with [nội dung] alternatives may face longer [nội dung] and higher costs on [nội dung] days."
             },
             "b2_six_a_branch": {
               "section": "body2",

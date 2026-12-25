@@ -222,7 +222,7 @@ CUE_EDITS = [
 # Post-fix hand-read reject-pool pins (candidate generators on alt
 # routes, unique EN+cue): count + sha256 of sorted "EN\tcue" lines.
 POOL_PINS = {  # CONFIRM9FIX C28 recount exact (48 cue expansions; pool delta only from those cue strings)
-    "a_content_next": (470, "858a665605ec978c9f6af784312fc33c26f73138590777b132d5a930c60a5e86"),  # CONFIRM10FIX recount
+    "a_content_next": (470, "92cf044a89c6e12102803d7921477b99718559913d7d450ba81b7fd15ee33457"),  # CONFIRM10FIX recount
     "a_ambig_next": (96, "744d37418598df7c72949b9bf4cee89f3b34e77a7bcfd279bf4a9dd7272192a6"),
     "a_more_next": (54, "8cfa693417c17ef3f77d05a2b4feb819ff00a3ab6e4bd14e33e2e3ab2f5fcbb5"),  # CONFIRM10FIX recount
     "b_turn_convert_transform": (18, "8f2d5d9f8b70ac770c493e54a90326c76848269641c36fb88228062512a09aba"),

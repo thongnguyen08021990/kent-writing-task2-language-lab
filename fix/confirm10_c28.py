@@ -570,8 +570,7 @@ def check(root):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--root', default=str(Path.home() /
-                    'workspace/language-lab-fix'))
+    ap.add_argument('--root', default=str(Path(__file__).resolve().parent.parent))
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--check', action='store_true')
     args = ap.parse_args(argv)

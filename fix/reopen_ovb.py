@@ -616,7 +616,7 @@ SPECS = [
       ("complement", "school experiences"),
       ("prepositional_phrase",
        "through habits and expectations formed at home,"),
-      ("concession_clause",
+      ("subordinate_clause",
        "while parents also control sleep, media use and many "
        "friendships.")]),
     # S2 same shape: reporting / subordinate verb severed from its

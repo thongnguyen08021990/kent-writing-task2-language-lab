@@ -9984,14 +9984,14 @@
               "section": "conclusion",
               "mark": "S1",
               "title": "Khép lập luận",
-              "en": "I give priority to producing programmes domestically because it preserves the ability to tell local stories as well as providing the stories themselves. Foreign programmes can broaden audiences’ understanding and inform local production, especially where producers still have opportunities to develop their own work.",
+              "en": "I give priority to producing programmes domestically because it preserves the ability to tell local stories as well as provide the stories themselves. Foreign programmes can broaden audiences’ understanding and inform local production, especially where producers still have opportunities to develop their own work.",
               "vi": "Tôi ưu tiên sản xuất trong nước vì giữ năng lực kể chuyện địa phương bên cạnh cung cấp bản thân câu chuyện. Chương trình ngoại mở rộng hiểu biết khán giả và hỗ trợ sản xuất nội địa, nhất là khi người làm còn cơ hội phát triển tác phẩm riêng.",
               "idea": "Tôi ưu tiên sản xuất trong nước vì giữ năng lực kể chuyện địa phương bên cạnh cung",
               "words": [
                 "tell local stories",
                 "broaden audiences’ understanding"
               ],
-              "structure": "I give priority to producing programmes domestically because it preserves the ability to [tell local stories] as well as providing the stories themselves. Foreign programmes can [broaden audiences’ understanding] and inform local production, especially where producers still have opportunities to develop their own work."
+              "structure": "I give priority to producing programmes domestically because it preserves the ability to [tell local stories] as well as provide the stories themselves. Foreign programmes can [broaden audiences’ understanding] and inform local production, especially where producers still have opportunities to develop their own work."
             }
           ],
           "tab3_sentence_structure": [
@@ -10070,8 +10070,8 @@
             {
               "slot": "conclusion",
               "function": "Khép lập luận",
-              "formula": "I give priority to producing programmes domestically because it preserves the ability to [tell local stories] as well as providing the stories themselves. Foreign programmes can [broaden audiences’ understanding] and inform local production, especially where producers still have opportunities to develop their own work.",
-              "example_en": "I give priority to producing programmes domestically because it preserves the ability to tell local stories as well as providing the stories themselves. Foreign programmes can broaden audiences’ understanding and inform local production, especially where producers still have opportunities to develop their own work."
+              "formula": "I give priority to producing programmes domestically because it preserves the ability to [tell local stories] as well as provide the stories themselves. Foreign programmes can [broaden audiences’ understanding] and inform local production, especially where producers still have opportunities to develop their own work.",
+              "example_en": "I give priority to producing programmes domestically because it preserves the ability to tell local stories as well as provide the stories themselves. Foreign programmes can broaden audiences’ understanding and inform local production, especially where producers still have opportunities to develop their own work."
             }
           ],
           "tab4_argument_chain": [
